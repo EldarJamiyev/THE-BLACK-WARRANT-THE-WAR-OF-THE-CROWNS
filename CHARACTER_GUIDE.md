@@ -57,7 +57,6 @@ STRATEGIC BASELINE (ESTIMATED): The modern Ashen Empire has 5.0–6.2 million re
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -68,7 +67,6 @@ STRATEGIC BASELINE (ESTIMATED): The modern Ashen Empire has 5.0–6.2 million re
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 82 |
 | command | 82 |
@@ -106,7 +104,6 @@ QUICK REFERENCE SUMMARY: Darius’s wife and influential diplomatic leader at th
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -117,7 +114,6 @@ QUICK REFERENCE SUMMARY: Darius’s wife and influential diplomatic leader at th
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 69 |
 | command | 57 |
@@ -169,7 +165,6 @@ FORCE CONTEXT: The modern Ashen Empire's professional army is estimated at 42,00
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -180,7 +175,6 @@ FORCE CONTEXT: The modern Ashen Empire's professional army is estimated at 42,00
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 73 |
 | command | 61 |
@@ -218,7 +212,6 @@ QUICK REFERENCE SUMMARY: Darius’s methodical supreme field commander, focused 
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -229,7 +222,6 @@ QUICK REFERENCE SUMMARY: Darius’s methodical supreme field commander, focused 
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 77 |
 | command | 79 |
@@ -277,7 +269,6 @@ These figures apply to Darius's empire, not the Severed Legions.
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -288,7 +279,6 @@ These figures apply to Darius's empire, not the Severed Legions.
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 79 |
 | command | 79 |
@@ -326,7 +316,6 @@ QUICK REFERENCE SUMMARY: Widowed empress and mother of Darius, retaining prestig
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -337,7 +326,6 @@ QUICK REFERENCE SUMMARY: Widowed empress and mother of Darius, retaining prestig
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 73 |
 | command | 61 |
@@ -370,7 +358,6 @@ Grand Vizier of the Aurevannis Chancery · Ashen Treasury is recorded as chancel
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -381,7 +368,6 @@ Grand Vizier of the Aurevannis Chancery · Ashen Treasury is recorded as chancel
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 83 |
 | command | 58 |
@@ -416,7 +402,6 @@ Imperial Chancellor of Avarra · Chair of the Pass Council is recorded as chance
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -427,7 +412,6 @@ Imperial Chancellor of Avarra · Chair of the Pass Council is recorded as chance
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 80 |
 | command | 55 |
@@ -479,7 +463,6 @@ Mountain terrain and noble-held routes mean about 15,000–20,000 can normally b
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -490,7 +473,6 @@ Mountain terrain and noble-held routes mean about 15,000–20,000 can normally b
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 72 |
 | command | 60 |
@@ -538,7 +520,6 @@ Garrisons and noble contingents remain distinct until lawfully assembled.
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -549,7 +530,6 @@ Garrisons and noble contingents remain distinct until lawfully assembled.
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 80 |
 | command | 80 |
@@ -582,7 +562,6 @@ Highland Heir of Falcrest · Warden of the Pass-Guard is recorded as royal heir 
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -593,7 +572,6 @@ Highland Heir of Falcrest · Warden of the Pass-Guard is recorded as royal heir 
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 81 |
 | command | 81 |
@@ -637,7 +615,6 @@ She believes the empire can modernise without losing its identity. Her story ask
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -648,7 +625,6 @@ She believes the empire can modernise without losing its identity. Her story ask
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 80 |
 | command | 60 |
@@ -683,7 +659,6 @@ Elder Son of House Sarven · The Heir of Two Fires is recorded as warrior heir w
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -694,7 +669,6 @@ Elder Son of House Sarven · The Heir of Two Fires is recorded as warrior heir w
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 80 |
 | command | 82 |
@@ -727,7 +701,6 @@ Great Khan of the Eastern Steppe Empire is recorded as ruler within Eastern Step
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -738,7 +711,6 @@ Great Khan of the Eastern Steppe Empire is recorded as ruler within Eastern Step
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 81 |
 | command | 81 |
@@ -790,7 +762,6 @@ FORCE CONTEXT: The Eastern Steppe central standing force is estimated at 15,000�
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -801,7 +772,6 @@ FORCE CONTEXT: The Eastern Steppe central standing force is estimated at 15,000�
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 71 |
 | command | 59 |
@@ -849,7 +819,6 @@ STRATEGIC BASELINE (ESTIMATED): The Eastern Steppe central standing force is abo
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -860,7 +829,6 @@ STRATEGIC BASELINE (ESTIMATED): The Eastern Steppe central standing force is abo
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 78 |
 | command | 78 |
@@ -893,7 +861,6 @@ Younger Son of House Sarven · Keeper of the Household is recorded as household 
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -904,7 +871,6 @@ Younger Son of House Sarven · Keeper of the Household is recorded as household 
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 85 |
 | command | 60 |
@@ -948,7 +914,6 @@ Tumar can become Arslan's strongest ally or most dangerous rival. The outcome de
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -959,7 +924,6 @@ Tumar can become Arslan's strongest ally or most dangerous rival. The outcome de
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 69 |
 | command | 57 |
@@ -1009,7 +973,6 @@ Hadran's command ends at the Domain's legal frontier unless Eldar expressly auth
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -1020,7 +983,6 @@ Hadran's command ends at the Domain's legal frontier unless Eldar expressly auth
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 81 |
 | command | 83 |
@@ -1053,7 +1015,6 @@ Jarl of Frostspire Bastion · Northern Assembly Spokesman is recorded as regiona
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -1064,7 +1025,6 @@ Jarl of Frostspire Bastion · Northern Assembly Spokesman is recorded as regiona
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 72 |
 | command | 60 |
@@ -1102,7 +1062,6 @@ FORCE SCALE: Rovan's conventional Imperial Army has approximately 26,000–32,00
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -1113,7 +1072,6 @@ FORCE SCALE: Rovan's conventional Imperial Army has approximately 26,000–32,00
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 77 |
 | command | 77 |
@@ -1151,7 +1109,6 @@ QUICK REFERENCE SUMMARY: Commands rugged mountain passes guarding Valedorn’s n
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -1162,7 +1119,6 @@ QUICK REFERENCE SUMMARY: Commands rugged mountain passes guarding Valedorn’s n
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 75 |
 | command | 62 |
@@ -1212,7 +1168,6 @@ STRATEGIC BASELINE (ESTIMATED): Garam has 3.2–3.8 million residents including 
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -1223,7 +1178,6 @@ STRATEGIC BASELINE (ESTIMATED): Garam has 3.2–3.8 million residents including 
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 78 |
 | command | 78 |
@@ -1277,7 +1231,6 @@ This is not the Banner's roster and does not confer entry into the Domain.
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -1288,7 +1241,6 @@ This is not the Banner's roster and does not confer entry into the Domain.
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 68 |
 | command | 56 |
@@ -1332,7 +1284,6 @@ POSTHUMOUS RULE: After Eldar's confirmed death, the Regency Council chaired by S
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -1343,7 +1294,6 @@ POSTHUMOUS RULE: After Eldar's confirmed death, the Regency Council chaired by S
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 67 |
 | command | 55 |
@@ -1387,7 +1337,6 @@ Her family—Tomas Rell and Neris Dorr—keeps the cost of public representation
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -1398,7 +1347,6 @@ Her family—Tomas Rell and Neris Dorr—keeps the cost of public representation
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 78 |
 | command | 45 |
@@ -1444,7 +1392,6 @@ His patrols do not add troops to the 1,000-member establishment.
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -1455,7 +1402,6 @@ His patrols do not add troops to the 1,000-member establishment.
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 76 |
 | command | 78 |
@@ -1495,7 +1441,6 @@ SUCCESSION AND EVIDENCE: Under House law, Cassian and his eligible descendants s
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -1506,7 +1451,6 @@ SUCCESSION AND EVIDENCE: Under House law, Cassian and his eligible descendants s
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 67 |
 | command | 55 |
@@ -1548,7 +1492,6 @@ POSTHUMOUS CUSTODY LIMIT: If Eldar is alive but unreachable or incapacitated, Ce
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -1559,7 +1502,6 @@ POSTHUMOUS CUSTODY LIMIT: If Eldar is alive but unreachable or incapacitated, Ce
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 78 |
 | command | 80 |
@@ -1597,7 +1539,6 @@ QUICK REFERENCE SUMMARY: Plain-spoken senior captain with decades of campaigns b
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -1608,7 +1549,6 @@ QUICK REFERENCE SUMMARY: Plain-spoken senior captain with decades of campaigns b
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 80 |
 | command | 82 |
@@ -1646,7 +1586,6 @@ QUICK REFERENCE SUMMARY: Disciplined and honorable knight commanding the Banner�
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -1657,7 +1596,6 @@ QUICK REFERENCE SUMMARY: Disciplined and honorable knight commanding the Banner�
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 80 |
 | command | 82 |
@@ -1690,7 +1628,6 @@ The Acknowledged Son of House Garamov is recorded as dynastic family youth withi
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -1701,7 +1638,6 @@ The Acknowledged Son of House Garamov is recorded as dynastic family youth withi
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 71 |
 | command | 59 |
@@ -1739,7 +1675,6 @@ Dorrik is married to assayist Sella, and their daughter Tarin wishes to become a
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -1750,7 +1685,6 @@ Dorrik is married to assayist Sella, and their daughter Tarin wishes to become a
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 70 |
 | command | 49 |
@@ -1897,7 +1831,6 @@ GLOBAL WORLD RULE: Strictly non-supernatural. These descriptors concern human re
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 100 |
 | command | 100 |
 | diplomacy | 100 |
@@ -1909,7 +1842,6 @@ GLOBAL WORLD RULE: Strictly non-supernatural. These descriptors concern human re
 ### Peak-human canon
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 100 |
 | intelligence | 100 |
@@ -1932,7 +1864,6 @@ GLOBAL WORLD RULE: Strictly non-supernatural. These descriptors concern human re
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 100 |
 | command | 100 |
@@ -1992,7 +1923,6 @@ His recorded professional arc addresses survey provenance, interim protection an
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -2003,7 +1933,6 @@ His recorded professional arc addresses survey provenance, interim protection an
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 93 |
 | command | 51 |
@@ -2046,7 +1975,6 @@ CURRENT SUPPLY BASELINE: The Banner's total is 1,000; quartermaster and transpor
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -2057,7 +1985,6 @@ CURRENT SUPPLY BASELINE: The Banner's total is 1,000; quartermaster and transpor
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 75 |
 | command | 77 |
@@ -2094,7 +2021,6 @@ Korvin Varga is the Master Engineer of the Deep Reach beneath the Garamov Domain
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 88 |
 | command | 84 |
 | martial | 74 |
@@ -2103,7 +2029,6 @@ Korvin Varga is the Master Engineer of the Deep Reach beneath the Garamov Domain
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 88 |
 | command | 84 |
@@ -2148,7 +2073,6 @@ The Household’s Courtesy · Senior Lady of the Inner Household is recorded as 
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -2159,7 +2083,6 @@ The Household’s Courtesy · Senior Lady of the Inner Household is recorded as 
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 82 |
 | command | 57 |
@@ -2201,7 +2124,6 @@ Passage terms identify entrants, purpose, crossing and duration; courtesy or sig
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -2212,7 +2134,6 @@ Passage terms identify entrants, purpose, crossing and duration; courtesy or sig
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 77 |
 | command | 54 |
@@ -2245,7 +2166,6 @@ The Literate Companion · Lady of the Inner Household is recorded as household c
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -2256,7 +2176,6 @@ The Literate Companion · Lady of the Inner Household is recorded as household c
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 85 |
 | command | 60 |
@@ -2298,7 +2217,6 @@ Civil care-taking does not alter succession or grant the civil Regent command of
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -2309,7 +2227,6 @@ Civil care-taking does not alter succession or grant the civil Regent command of
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 80 |
 | command | 55 |
@@ -2349,7 +2266,6 @@ CURRENT FORCE ACCOUNTING: The Provost Marshal enforces discipline across the 1,0
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -2360,7 +2276,6 @@ CURRENT FORCE ACCOUNTING: The Provost Marshal enforces discipline across the 1,0
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 85 |
 | command | 80 |
@@ -2402,7 +2317,6 @@ These categories sum to 15,800. Reservists are drawn from this population, not a
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -2413,7 +2327,6 @@ These categories sum to 15,800. Reservists are drawn from this population, not a
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 80 |
 | command | 55 |
@@ -2455,7 +2368,6 @@ Strategy must account for readiness—about 420 within 24 hours, 650 within 72 h
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -2466,7 +2378,6 @@ Strategy must account for readiness—about 420 within 24 hours, 650 within 72 h
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 80 |
 | command | 82 |
@@ -2508,7 +2419,6 @@ CONTINUITY AND ACCOUNTS: The Seneschal's household and estate administration con
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -2519,7 +2429,6 @@ CONTINUITY AND ACCOUNTS: The Seneschal's household and estate administration con
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 80 |
 | command | 55 |
@@ -2561,7 +2470,6 @@ These are distinct jobs within the same 1,000 sworn members; the 360–420 campa
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -2572,7 +2480,6 @@ These are distinct jobs within the same 1,000 sworn members; the 360–420 campa
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 78 |
 | command | 80 |
@@ -2614,7 +2521,6 @@ This is for the whole 1,000-member establishment, not an amount per soldier or a
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -2625,7 +2531,6 @@ This is for the whole 1,000-member establishment, not an amount per soldier or a
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 80 |
 | command | 82 |
@@ -2667,7 +2572,6 @@ Central stores target one spare serviceable weapon per ten issued in common clas
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -2678,7 +2582,6 @@ Central stores target one spare serviceable weapon per ten issued in common clas
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 76 |
 | command | 78 |
@@ -2711,7 +2614,6 @@ The Last Measure · First Preceptor · Keeper of the Seven Courts is recorded as
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -2722,7 +2624,6 @@ The Last Measure · First Preceptor · Keeper of the Seven Courts is recorded as
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 67 |
 | command | 55 |
@@ -2764,7 +2665,6 @@ CURRENT FORCE ACCOUNTING: The Banner allocates 60 primary-duty billets to engine
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -2775,7 +2675,6 @@ CURRENT FORCE ACCOUNTING: The Banner allocates 60 primary-duty billets to engine
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 76 |
 | command | 78 |
@@ -2817,7 +2716,6 @@ GLOBAL WORLD RULE: Strictly non-supernatural. These descriptors concern human re
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -2828,7 +2726,6 @@ GLOBAL WORLD RULE: Strictly non-supernatural. These descriptors concern human re
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 75 |
 | command | 77 |
@@ -2870,7 +2767,6 @@ Replenished stores target one spare serviceable weapon per ten issued in common 
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -2881,7 +2777,6 @@ Replenished stores target one spare serviceable weapon per ten issued in common 
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 81 |
 | command | 83 |
@@ -2925,7 +2820,6 @@ CURRENT ESTABLISHMENT: Odran's intelligence remit is one specialist function ins
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -2936,7 +2830,6 @@ CURRENT ESTABLISHMENT: Odran's intelligence remit is one specialist function ins
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 76 |
 | command | 78 |
@@ -2978,7 +2871,6 @@ Casualties and recovering personnel are recorded separately from fit field stren
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -2989,7 +2881,6 @@ Casualties and recovering personnel are recorded separately from fit field stren
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 79 |
 | command | 81 |
@@ -3031,7 +2922,6 @@ Household and Banner treatment, supply, recovery and duty-status records remain 
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -3042,7 +2932,6 @@ Household and Banner treatment, supply, recovery and duty-status records remain 
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 80 |
 | command | 55 |
@@ -3075,7 +2964,6 @@ The Quiet Routine · Senior Household Attendant is recorded as senior household 
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -3086,7 +2974,6 @@ The Quiet Routine · Senior Household Attendant is recorded as senior household 
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 85 |
 | command | 60 |
@@ -3130,7 +3017,6 @@ ILLUSTRATIVE NORMAL-YEAR LEDGER (SM): Receipts 137,000; spending 132,000; operat
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -3141,7 +3027,6 @@ ILLUSTRATIVE NORMAL-YEAR LEDGER (SM): Receipts 137,000; spending 132,000; operat
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 79 |
 | command | 81 |
@@ -3185,7 +3070,6 @@ Muster reports must count fit, wounded, recovering, missing and vacant billets s
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -3196,7 +3080,6 @@ Muster reports must count fit, wounded, recovering, missing and vacant billets s
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 79 |
 | command | 81 |
@@ -3234,7 +3117,6 @@ QUICK REFERENCE SUMMARY: Resolute veteran who carries and defends the crowned-ra
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -3245,7 +3127,6 @@ QUICK REFERENCE SUMMARY: Resolute veteran who carries and defends the crowned-ra
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 81 |
 | command | 76 |
@@ -3287,7 +3168,6 @@ Mature intake normally completes 20–35 admissions per year, mainly replacing l
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -3298,7 +3178,6 @@ Mature intake normally completes 20–35 admissions per year, mainly replacing l
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 77 |
 | command | 79 |
@@ -3340,7 +3219,6 @@ CONTINUITY: Kael retains his assault-command office. Toğrul remains Eldar’s h
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -3351,7 +3229,6 @@ CONTINUITY: Kael retains his assault-command office. Toğrul remains Eldar’s h
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 75 |
 | command | 77 |
@@ -3397,7 +3274,6 @@ CURRENT FORCE DISTINCTION: The Domain's permanent territorial/security establish
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -3408,7 +3284,6 @@ CURRENT FORCE DISTINCTION: The Domain's permanent territorial/security establish
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 76 |
 | command | 78 |
@@ -3450,7 +3325,6 @@ CURRENT FORCE ACCOUNTING: The Banner's roster contains 120 archers, counted with
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -3461,7 +3335,6 @@ CURRENT FORCE ACCOUNTING: The Banner's roster contains 120 archers, counted with
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 77 |
 | command | 79 |
@@ -3499,7 +3372,6 @@ QUICK REFERENCE SUMMARY: Commands the personal guard protecting Eldar, Serella, 
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -3510,7 +3382,6 @@ QUICK REFERENCE SUMMARY: Commands the personal guard protecting Eldar, Serella, 
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 80 |
 | command | 55 |
@@ -3552,7 +3423,6 @@ Every horse needs feed, water, care and rest.
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -3563,7 +3433,6 @@ Every horse needs feed, water, care and rest.
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 80 |
 | command | 55 |
@@ -3605,7 +3474,6 @@ POSTHUMOUS DUTY: Upon Eldar's confirmed death, Serella chairs the Regency Counci
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -3616,7 +3484,6 @@ POSTHUMOUS DUTY: Upon Eldar's confirmed death, Serella chairs the Regency Counci
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 73 |
 | command | 61 |
@@ -3652,7 +3519,6 @@ Tavian Rusk is Sergeant-Major of the Black Banner and Keeper of the Field Roll. 
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -3663,7 +3529,6 @@ Tavian Rusk is Sergeant-Major of the Black Banner and Keeper of the Field Roll. 
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 82 |
 | command | 77 |
@@ -3711,7 +3576,6 @@ At Eldar's age twenty-four, Toğrul twenty and Kael Draven twenty-seven, Toğrul
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -3722,7 +3586,6 @@ At Eldar's age twenty-four, Toğrul twenty and Kael Draven twenty-seven, Toğrul
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 86 |
 | command | 68 |
@@ -3776,7 +3639,6 @@ STRENGTH CAUTION: The modern Ashen Empire's estimated 42,000–50,000 standing a
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -3787,7 +3649,6 @@ STRENGTH CAUTION: The modern Ashen Empire's estimated 42,000–50,000 standing a
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 71 |
 | command | 59 |
@@ -3820,7 +3681,6 @@ Castellan of the Hollow Crown Citadel is recorded as ancient threat within Hollo
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -3831,7 +3691,6 @@ Castellan of the Hollow Crown Citadel is recorded as ancient threat within Hollo
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 70 |
 | command | 58 |
@@ -3885,7 +3744,6 @@ The 80–140 registered military river craft are distinct from private commercia
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -3896,7 +3754,6 @@ The 80–140 registered military river craft are distinct from private commercia
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 72 |
 | command | 60 |
@@ -3944,7 +3801,6 @@ About 80–140 registered military river craft serve the army; commercial barges
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -3955,7 +3811,6 @@ About 80–140 registered military river craft serve the army; commercial barges
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 80 |
 | command | 80 |
@@ -3988,7 +3843,6 @@ Chair of the Five-Mouths Delta Syndicate is recorded as guildmaster within Ordel
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -3999,7 +3853,6 @@ Chair of the Five-Mouths Delta Syndicate is recorded as guildmaster within Ordel
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 75 |
 | command | 54 |
@@ -4032,7 +3885,6 @@ Imperial High Steward · Brother to Empress Talia Ordel is recorded as steward w
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -4043,7 +3895,6 @@ Imperial High Steward · Brother to Empress Talia Ordel is recorded as steward w
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 81 |
 | command | 56 |
@@ -4087,7 +3938,6 @@ Jorin respects Dain Orrow's knowledge of crossings but sometimes finds Dain's di
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -4098,7 +3948,6 @@ Jorin respects Dain Orrow's knowledge of crossings but sometimes finds Dain's di
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 76 |
 | command | 78 |
@@ -4142,7 +3991,6 @@ Mina's flaw is her belief that a well-designed contract can solve more human pro
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -4153,7 +4001,6 @@ Mina's flaw is her belief that a well-designed contract can solve more human pro
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 70 |
 | command | 49 |
@@ -4186,7 +4033,6 @@ Troutmarket Customary-Rights Advocate · The River Oath is recorded as community
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -4197,7 +4043,6 @@ Troutmarket Customary-Rights Advocate · The River Oath is recorded as community
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 79 |
 | command | 46 |
@@ -4241,7 +4086,6 @@ He is independent, not an official royal historian or omniscient narrator. His c
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -4252,7 +4096,6 @@ He is independent, not an official royal historian or omniscient narrator. His c
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 83 |
 | command | 47 |
@@ -4287,7 +4130,6 @@ Mistress of the Neutrality Chancery · Silvercross is recorded as diplomat withi
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -4298,7 +4140,6 @@ Mistress of the Neutrality Chancery · Silvercross is recorded as diplomat withi
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 76 |
 | command | 53 |
@@ -4338,7 +4179,6 @@ STRATEGIC BASELINE (ESTIMATED): Veyrmark's 500,000–800,000 residents are serve
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -4349,7 +4189,6 @@ STRATEGIC BASELINE (ESTIMATED): Veyrmark's 500,000–800,000 residents are serve
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 77 |
 | command | 64 |
@@ -4382,7 +4221,6 @@ Comparative Jurist & Interpreter · The Two-Ledger Witness is recorded as schola
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -4393,7 +4231,6 @@ Comparative Jurist & Interpreter · The Two-Ledger Witness is recorded as schola
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 80 |
 | command | 44 |
@@ -4426,7 +4263,6 @@ Senior Assayist of the Silvercross Banking Guild is recorded as banker within Pr
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -4437,7 +4273,6 @@ Senior Assayist of the Silvercross Banking Guild is recorded as banker within Pr
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 73 |
 | command | 52 |
@@ -4483,7 +4318,6 @@ Her succession is proposed rather than settled. Captains, merchants, ports, and 
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -4494,7 +4328,6 @@ Her succession is proposed rather than settled. Captains, merchants, ports, and 
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 80 |
 | command | 80 |
@@ -4546,7 +4379,6 @@ Its fleet estimates 55–75 ocean-going warships, 90–130 armed escorts/coastal
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -4557,7 +4389,6 @@ Its fleet estimates 55–75 ocean-going warships, 90–130 armed escorts/coastal
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 69 |
 | command | 57 |
@@ -4590,7 +4421,6 @@ Commander of the Iron-Boom Fleet · Skeld Admiralty is recorded as admiral withi
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -4601,7 +4431,6 @@ Commander of the Iron-Boom Fleet · Skeld Admiralty is recorded as admiral withi
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 81 |
 | command | 83 |
@@ -4634,7 +4463,6 @@ Harbour Jarl of Sea-Wolf Cove · Keeper of the Articles is recorded as local sov
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -4645,7 +4473,6 @@ Harbour Jarl of Sea-Wolf Cove · Keeper of the Articles is recorded as local sov
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 72 |
 | command | 60 |
@@ -4693,7 +4520,6 @@ About 55–65% of warships are normally ready in an ordinary season because ship
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -4704,7 +4530,6 @@ About 55–65% of warships are normally ready in an ordinary season because ship
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 82 |
 | command | 82 |
@@ -4737,7 +4562,6 @@ Master of the Saltspire Slipways · Skeld Hull Guild is recorded as guildmaster 
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -4748,7 +4572,6 @@ Master of the Saltspire Slipways · Skeld Hull Guild is recorded as guildmaster 
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 76 |
 | command | 55 |
@@ -4790,7 +4613,6 @@ Grey Pennon is not a polity, territorial garrison or addition to any standing-ar
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -4801,7 +4623,6 @@ Grey Pennon is not a polity, territorial garrison or addition to any standing-ar
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 78 |
 | command | 80 |
@@ -4849,7 +4670,6 @@ Deren's private conflict is whether he can speak candidly when a profitable prop
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -4860,7 +4680,6 @@ Deren's private conflict is whether he can speak candidly when a profitable prop
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 83 |
 | command | 58 |
@@ -4893,7 +4712,6 @@ Speaker of the Marcher Free Towns · League Assembly is recorded as official wit
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -4904,7 +4722,6 @@ Speaker of the Marcher Free Towns · League Assembly is recorded as official wit
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 68 |
 | command | 56 |
@@ -4942,7 +4759,6 @@ QUICK REFERENCE SUMMARY: Military governor responsible for river forts, trade cr
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -4953,7 +4769,6 @@ QUICK REFERENCE SUMMARY: Military governor responsible for river forts, trade cr
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 68 |
 | command | 56 |
@@ -4988,7 +4803,6 @@ Head of the Merciful Lantern Almoners · Saint's Rest Abbey is recorded as cleri
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -4999,7 +4813,6 @@ Head of the Merciful Lantern Almoners · Saint's Rest Abbey is recorded as cleri
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 85 |
 | command | 44 |
@@ -5032,7 +4845,6 @@ Senior Canonist of the Orthodox Lantern Wing · Lumenhold is recorded as cleric 
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -5043,7 +4855,6 @@ Senior Canonist of the Orthodox Lantern Wing · Lumenhold is recorded as cleric 
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 85 |
 | command | 44 |
@@ -5079,7 +4890,6 @@ Arven Talm is a common-born Lumenhold lay preacher and relief speaker, raised by
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -5090,7 +4900,6 @@ Arven Talm is a common-born Lumenhold lay preacher and relief speaker, raised by
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 82 |
 | command | 41 |
@@ -5131,7 +4940,6 @@ Elector of the Church of First Light · Ruler of Lumenhold is recorded as electo
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -5142,7 +4950,6 @@ Elector of the Church of First Light · Ruler of Lumenhold is recorded as electo
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 74 |
 | command | 61 |
@@ -5190,7 +4997,6 @@ STRATEGIC BASELINE (ESTIMATED): Thornwald has 3.0–4.0 million residents and 24
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -5201,7 +5007,6 @@ STRATEGIC BASELINE (ESTIMATED): Thornwald has 3.0–4.0 million residents and 24
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 79 |
 | command | 79 |
@@ -5251,7 +5056,6 @@ FORCE CONTEXT: Thornwald's standing force is estimated at 24,000–30,000, with 
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -5262,7 +5066,6 @@ FORCE CONTEXT: Thornwald's standing force is estimated at 24,000–30,000, with 
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 69 |
 | command | 57 |
@@ -5295,7 +5098,6 @@ Senior Forest Vassal of Stag's Leap · Thornwald Moot is recorded as regional lo
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -5306,7 +5108,6 @@ Senior Forest Vassal of Stag's Leap · Thornwald Moot is recorded as regional lo
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 73 |
 | command | 61 |
@@ -5339,7 +5140,6 @@ Factor-General of the Thornwald Timber & Charcoal Guild is recorded as guildmast
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -5350,7 +5150,6 @@ Factor-General of the Thornwald Timber & Charcoal Guild is recorded as guildmast
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 71 |
 | command | 50 |
@@ -5392,7 +5191,6 @@ Some nobles will interpret restraint as weakness. If he proves his courage throu
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -5403,7 +5201,6 @@ Some nobles will interpret restraint as weakness. If he proves his courage throu
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 76 |
 | command | 76 |
@@ -5447,7 +5244,6 @@ Sela's story can reveal the cost of war through practical choices: whom to evacu
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -5458,7 +5254,6 @@ Sela's story can reveal the cost of war through practical choices: whom to evacu
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 70 |
 | command | 58 |
@@ -5498,7 +5293,6 @@ QUICK REFERENCE SUMMARY: Scarred, incorruptible commander protecting the palace 
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -5509,7 +5303,6 @@ QUICK REFERENCE SUMMARY: Scarred, incorruptible commander protecting the palace 
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 75 |
 | command | 77 |
@@ -5549,7 +5342,6 @@ QUIZ FACT: Which resource gives Countess Elsbeth significant leverage? Correct a
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -5560,7 +5352,6 @@ QUIZ FACT: Which resource gives Countess Elsbeth significant leverage? Correct a
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 79 |
 | command | 66 |
@@ -5598,7 +5389,6 @@ QUICK REFERENCE SUMMARY: A hardened commander who argues that centralized force 
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -5609,7 +5399,6 @@ QUICK REFERENCE SUMMARY: A hardened commander who argues that centralized force 
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 79 |
 | command | 79 |
@@ -5647,7 +5436,6 @@ QUICK REFERENCE SUMMARY: Chief herald responsible for noble titles, coats of arm
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -5658,7 +5446,6 @@ QUICK REFERENCE SUMMARY: Chief herald responsible for noble titles, coats of arm
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 73 |
 | command | 61 |
@@ -5691,7 +5478,6 @@ High Justiciar of Valedorn · Senior Jurist of the High Throne is recorded as ju
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -5702,7 +5488,6 @@ High Justiciar of Valedorn · Senior Jurist of the High Throne is recorded as ju
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 89 |
 | command | 47 |
@@ -5738,7 +5523,6 @@ Kerran Vale is a common-born Valedorn Crown Custody Examiner and, on Campaign Da
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -5749,7 +5533,6 @@ Kerran Vale is a common-born Valedorn Crown Custody Examiner and, on Campaign Da
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 87 |
 | command | 45 |
@@ -5789,7 +5572,6 @@ The King Whose Death Broke the Crown is recorded as historical monarch within Va
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -5800,7 +5582,6 @@ The King Whose Death Broke the Crown is recorded as historical monarch within Va
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 71 |
 | command | 59 |
@@ -5846,7 +5627,6 @@ ESSENCE: A gentle, feminine, golden-hearted young noblewoman whose boundless ent
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -5857,7 +5637,6 @@ ESSENCE: A gentle, feminine, golden-hearted young noblewoman whose boundless ent
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 69 |
 | command | 57 |
@@ -5895,7 +5674,6 @@ QUICK REFERENCE SUMMARY: An aristocratic claimant invoking an overlooked older r
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -5906,7 +5684,6 @@ QUICK REFERENCE SUMMARY: An aristocratic claimant invoking an overlooked older r
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 82 |
 | command | 82 |
@@ -5939,7 +5716,6 @@ Baroness of Blackfen Causeway & Moat Ashcombe is recorded as regional lord withi
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -5950,7 +5726,6 @@ Baroness of Blackfen Causeway & Moat Ashcombe is recorded as regional lord withi
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 69 |
 | command | 57 |
@@ -5988,7 +5763,6 @@ QUICK REFERENCE SUMMARY: Isolde’s personal intelligence chief, directing couri
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -5999,7 +5773,6 @@ QUICK REFERENCE SUMMARY: Isolde’s personal intelligence chief, directing couri
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 75 |
 | command | 59 |
@@ -6037,7 +5810,6 @@ QUICK REFERENCE SUMMARY: Protocol-focused chamberlain managing audiences, ceremo
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -6048,7 +5820,6 @@ QUICK REFERENCE SUMMARY: Protocol-focused chamberlain managing audiences, ceremo
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 71 |
 | command | 59 |
@@ -6086,7 +5857,6 @@ QUICK REFERENCE SUMMARY: Blunt lord of Ironvale’s mines and foundries, supplyi
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -6097,7 +5867,6 @@ QUICK REFERENCE SUMMARY: Blunt lord of Ironvale’s mines and foundries, supplyi
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 75 |
 | command | 62 |
@@ -6135,7 +5904,6 @@ QUICK REFERENCE SUMMARY: Senior overlord of the Western Houses whose power rests
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -6146,7 +5914,6 @@ QUICK REFERENCE SUMMARY: Senior overlord of the Western Houses whose power rests
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 74 |
 | command | 61 |
@@ -6184,7 +5951,6 @@ QUICK REFERENCE SUMMARY: Politically agile representative of commercial towns wh
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -6195,7 +5961,6 @@ QUICK REFERENCE SUMMARY: Politically agile representative of commercial towns wh
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 76 |
 | command | 63 |
@@ -6237,7 +6002,6 @@ Mara works around Redmill Market and helps organize specific petitions when neig
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -6248,7 +6012,6 @@ Mara works around Redmill Market and helps organize specific petitions when neig
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 84 |
 | command | 51 |
@@ -6286,7 +6049,6 @@ QUICK REFERENCE SUMMARY: The scholarly physician who attended Aldric during his 
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -6297,7 +6059,6 @@ QUICK REFERENCE SUMMARY: The scholarly physician who attended Aldric during his 
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 67 |
 | command | 55 |
@@ -6335,7 +6096,6 @@ QUICK REFERENCE SUMMARY: Elusive intermediary who exploits vulnerabilities and c
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -6346,7 +6106,6 @@ QUICK REFERENCE SUMMARY: Elusive intermediary who exploits vulnerabilities and c
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 69 |
 | command | 53 |
@@ -6384,7 +6143,6 @@ QUICK REFERENCE SUMMARY: Aldric III’s surviving legitimate son and principal h
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -6395,7 +6153,6 @@ QUICK REFERENCE SUMMARY: Aldric III’s surviving legitimate son and principal h
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 81 |
 | command | 81 |
@@ -6433,7 +6190,6 @@ QUICK REFERENCE SUMMARY: A secondary claimant favored by merchants, guilds, comm
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -6444,7 +6200,6 @@ QUICK REFERENCE SUMMARY: A secondary claimant favored by merchants, guilds, comm
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 81 |
 | command | 81 |
@@ -6482,7 +6237,6 @@ QUICK REFERENCE SUMMARY: Dignified widow of Aldric III and protective mother of 
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -6493,7 +6247,6 @@ QUICK REFERENCE SUMMARY: Dignified widow of Aldric III and protective mother of 
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 73 |
 | command | 61 |
@@ -6533,7 +6286,6 @@ HIGH THRONE DISTINCTION: Isolde's control of Valedorn and presidency of the asse
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -6544,7 +6296,6 @@ HIGH THRONE DISTINCTION: Isolde's control of Valedorn and presidency of the asse
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 78 |
 | command | 78 |
@@ -6577,7 +6328,6 @@ The First Queen · Mother of Queen Isolde is recorded as historical monarch with
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -6588,7 +6338,6 @@ The First Queen · Mother of Queen Isolde is recorded as historical monarch with
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 69 |
 | command | 57 |
@@ -6630,7 +6379,6 @@ He holds no official toll, port or territorial office. He does not control Black
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -6641,7 +6389,6 @@ He holds no official toll, port or territorial office. He does not control Black
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 74 |
 | command | 53 |
@@ -6683,7 +6430,6 @@ QUIZ FACT: What is explicitly unresolved about Ser Garrick Vane? Correct answer:
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -6694,7 +6440,6 @@ QUIZ FACT: What is explicitly unresolved about Ser Garrick Vane? Correct answer:
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 75 |
 | command | 77 |
@@ -6732,7 +6477,6 @@ QUICK REFERENCE SUMMARY: Charismatic organizer who leads strikes and raids on ab
 
 | Attribute | Value |
 |---|---:|
-|---|---:|
 | honour | 72 |
 | command | 68 |
 | diplomacy | 65 |
@@ -6743,7 +6487,6 @@ QUICK REFERENCE SUMMARY: Charismatic organizer who leads strikes and raids on ab
 ### Dossier statistics
 
 | Attribute | Value |
-|---|---:|
 |---|---:|
 | honour | 71 |
 | command | 59 |
