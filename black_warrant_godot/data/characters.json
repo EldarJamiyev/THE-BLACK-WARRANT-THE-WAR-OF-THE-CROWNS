@@ -249,9 +249,10 @@
       },
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
-        "Reconnaissance Captain",
-        "Field scouts, routes and direct observation",
-        "No human-source network command"
+        "Reconnaissance",
+        "Frontier awareness",
+        "Route reporting",
+        "Exclusive scope: field scouts, routes, terrain and direct observations; Odran owns human informants/counterintelligence and Lucien synthesizes reports."
       ]
     },
     {
@@ -297,9 +298,10 @@
       },
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
-        "Private court connections",
-        "Informal introductions and personal messages",
-        "No formal envoy or treaty authority"
+        "Private court-network access (not intelligence source custody)",
+        "Diplomatic discretion",
+        "Dynastic relations",
+        "Exclusive scope: informal court-network access, private introductions and personal messages; no human-source custody, formal envoy appointment, treaty, safe-conduct or authority to bind the House."
       ]
     },
     {
@@ -347,9 +349,10 @@
       },
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
-        "Captain-General / designated second",
-        "Command continuity and lawful delegation",
-        "Does not displace Field Marshal"
+        "Operational command",
+        "Force readiness",
+        "Military continuity",
+        "Exclusive scope: senior command continuity and designated second-in-command authority under valid delegation; Aldwin retains Field Marshal control of field formations and deployment."
       ]
     },
     {
@@ -412,7 +415,7 @@
       "atBlackthorneDay1": true,
       "isEldar": false,
       "artPath": "assets/art/characters/seraphine-ashford.jpg",
-      "summary": "Dame Seraphine Ashford leads an elite knight company within the Black Banner's cavalry arm, responsible for its internal discipline, training and tactical execution after assignment.",
+      "summary": "Dame Seraphine Ashford is an elite Black Banner knight in her early thirties, 6 feet 1 inch tall, athletic, with dark hair, sharp grey eyes, and a thin scar across her chin. Office boundary: she commands the internal discipline, training and tactical execution of her elite company within the cavalry arm; Roderic commands the arm and Aldwin directs field deployment.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -443,9 +446,10 @@
       },
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
-        "Elite knight company command",
-        "Internal cavalry-company discipline and execution",
-        "Not commander of the whole cavalry arm"
+        "The Lady of the Elite Knights office",
+        "Garamov Domain service",
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: internal command, discipline, preparation and execution of her elite knight/vanguard company within Roderic's cavalry arm; not command of the whole cavalry arm."
       ]
     },
     {
@@ -460,7 +464,7 @@
       "atBlackthorneDay1": true,
       "isEldar": false,
       "artPath": "assets/art/characters/Darian Garamov — The Acknowledged Son of House Garamov.jpg",
-      "summary": "Eldar's acknowledged son by Eveline Rosenthal, age thirteen at Campaign Day 1; family member with no office or automatic succession claim. Serella remains the established House heir.",
+      "summary": "The Acknowledged Son of House Garamov is recorded as dynastic family youth within Garamov Domain; current seat: Blackthorne Keep. The in-game register does not yet contain a longer verified biography. Identity limit: acknowledged son and family member, not an office-holder; no automatic succession claim, and Serella remains the established House heir.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -490,9 +494,10 @@
       },
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
-        "Acknowledged son of Eldar Garamov",
-        "Dynastic family member",
-        "No office or automatic succession claim"
+        "Acknowledged son and family relationship; not an office",
+        "Garamov Domain service",
+        "Campaign Day 1 responsibilities",
+        "Exclusive status: Eldar's acknowledged son and family member, not an office-holder; no automatic succession claim, with Serella remaining the established heir."
       ]
     },
     {
@@ -537,9 +542,11 @@
       },
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
-        "First Justiciar of the High Court",
-        "Independent jurisdiction and adjudication",
-        "No military investigation command"
+        "First Justiciar",
+        "Independent adjudication",
+        "Evidence and procedure",
+        "Reasoned remedies",
+        "Exclusive scope: independent High Court jurisdiction, admissibility, findings and remedies; Garrick investigates Banner offences and preserves military evidence."
       ]
     },
     {
@@ -554,7 +561,7 @@
       "atBlackthorneDay1": true,
       "isEldar": false,
       "artPath": "assets/art/characters/LADY BEATRICE FENWICK — “THE HOUSEHOLD'S COURTESY · SENIOR LADY OF THE INNER HOUSEHOLD”.jpg",
-      "summary": "Senior Lady of the Inner Household; owns formal protocol, precedence, introductions, seating and ceremony sequence, not personal attendance or clinical care.",
+      "summary": "The Household’s Courtesy · Senior Lady of the Inner Household is recorded as household lady within Garamov Domain; current seat: Blackthorne Keep. The in-game register does not yet contain a longer verified biography. Office boundary: owns formal protocol, precedence, introductions, seating and ceremony sequence, not practical personal attendance or clinical care.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -584,8 +591,10 @@
       },
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
-        "Formal household protocol",
-        "Precedence, seating, introductions and ceremony"
+        "The Household’s Courtesy office",
+        "Garamov Domain service",
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: formal household protocol, precedence, seating, receptions and ceremony sequence; not practical personal attendance or literary companionship."
       ]
     },
     {
@@ -648,7 +657,7 @@
       "atBlackthorneDay1": true,
       "isEldar": false,
       "artPath": "assets/art/characters/LADY YSORIA VALE — “THE LITERATE COMPANION · LADY OF THE INNER HOUSEHOLD”.jpg",
-      "summary": "Literate Companion of the Inner Household; owns private reading, literary companionship and cultural conversation, not official records, ceremony or personal care.",
+      "summary": "The Literate Companion · Lady of the Inner Household is recorded as household companion within Garamov Domain; current seat: Blackthorne Keep. The in-game register does not yet contain a longer verified biography. Office boundary: owns private literary companionship, reading and cultural conversation, not protocol, official records or practical personal care.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -678,8 +687,10 @@
       },
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
-        "Private literary companionship",
-        "Reading, cultural conversation and intellectual company"
+        "The Literate Companion office",
+        "Garamov Domain service",
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: private reading, literary companionship and cultural conversation; not official recordkeeping, formal protocol or practical personal attendance."
       ]
     },
     {
@@ -725,9 +736,10 @@
       },
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
-        "House Chancellor and Keeper of the Seal",
-        "Authenticated charters and formal instruments",
-        "Does not determine lineage or negotiate policy"
+        "Keeper of the Seal office",
+        "Garamov Domain service",
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: authentication, custody and sealing of properly authorized House instruments; Serella establishes dynastic facts and Lucien advises on political terms."
       ]
     },
     {
@@ -773,9 +785,10 @@
       },
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
-        "Banner Provost Marshal",
-        "Military investigation, custody and discipline",
-        "No High Court adjudication"
+        "Discipline administration",
+        "Military order",
+        "Personnel process",
+        "Exclusive scope: Banner offence investigations, military evidence and custody; Halric independently determines High Court jurisdiction and adjudication."
       ]
     },
     {
@@ -821,9 +834,10 @@
       },
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
-        "Warden of the Lands",
-        "Rural estates, tenants, rents and harvests",
-        "No stablemaster or household staff authority"
+        "Warden of the Lands office",
+        "Garamov Domain service",
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: rural estates, tenants, rents, harvests and local land matters; Tristan owns private stables, Harlan owns Banner transport and Garran coordinates household access/scheduling."
       ]
     },
     {
@@ -838,7 +852,7 @@
       "atBlackthorneDay1": true,
       "isEldar": false,
       "artPath": "assets/art/characters/lucien-veyne.jpg",
-      "summary": "Lord Lucien Veyne is House Garamov's strategic and political counsellor: he synthesizes received reports into plans and negotiated options; Odran owns human sources and Torren owns field reconnaissance.",
+      "summary": "Lord Lucien Veyne, age thirty-four, is Eldar's chief strategist, diplomatic adviser, and coordinator of intelligence planning. Tall and lean, with silver-blond hair, pale skin, sharp features, and ice-grey eyes, he keeps black-and-silver armor… Jurisdiction: strategic/political synthesis and delegated negotiation. Odran owns human sources and source protection; Torren owns field scouting and direct observations.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -869,9 +883,10 @@
       },
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
-        "Master of Strategic and Political Counsel",
-        "Synthesis, scenarios and diplomatic negotiation",
-        "No source custody or field scouting command"
+        "Master of Strategic & Political Counsel office",
+        "Garamov Domain service",
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: strategic and political synthesis, scenario assessment and delegated negotiation; Odran owns human sources and Torren owns direct field reconnaissance."
       ]
     },
     {
@@ -917,9 +932,11 @@
       },
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
-        "Service-roll clerk to Chief Steward",
-        "Attendance, shift and handover records",
-        "Requisition correspondence; no command or expenditure authority"
+        "Household service-roll records under the Chief Steward",
+        "Shift, delivery and handover accountability",
+        "Garamov Domain household service",
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: service-roll, attendance, shift/handover and requisition records; no current Seneschal office, staff command, stock custody or expenditure authority."
       ]
     },
     {
@@ -965,9 +982,10 @@
       },
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
-        "Black Banner cavalry-arm command",
-        "Mounted readiness and cavalry operations",
-        "Coordinates within Aldwin's field deployment"
+        "Cavalry operations",
+        "Mounted readiness",
+        "Field command",
+        "Exclusive scope: command of the Banner cavalry arm and mounted readiness within Aldwin's Field Marshal deployment; Seraphine commands her company internally."
       ]
     },
     {
@@ -1013,9 +1031,10 @@
       },
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
-        "Black Banner payroll execution",
-        "Verified muster, disbursement and arrears",
-        "No treasury allocation or budget-setting authority"
+        "Military accounts",
+        "Pay records",
+        "Supply accountability",
+        "Exclusive scope: verified individual Banner payroll, receipts and arrears within Ysabet's single authorized allocation; no treasury-wide budget or reallocation authority."
       ]
     },
     {
@@ -1061,9 +1080,10 @@
       },
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
-        "Banner armoury custodian",
-        "Inventory, issue, return and condition records",
-        "Inspection and serviceability register"
+        "Armoury custody",
+        "Equipment readiness",
+        "Inventory control",
+        "Exclusive scope: central Banner armoury custody, inventory, issue/return, inspections and serviceability; Hadrik performs specialist forge work. One existing 40-billet allocation is counted once."
       ]
     },
     {
@@ -1109,9 +1129,10 @@
       },
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
-        "Banner field and siege engineering",
-        "Sappers, earthworks and campaign bridges",
-        "Not Deep Reach or Keep facilities maintenance"
+        "Military engineering",
+        "Works coordination",
+        "Material readiness",
+        "Exclusive scope: Banner field/siege engineering, sappers, earthworks and campaign bridges; Korvin owns Deep Reach subsurface works, Garran Keep maintenance and Hadrik forge manufacture."
       ]
     },
     {
@@ -1157,9 +1178,10 @@
       },
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
-        "Castellan and Chief Steward",
-        "Keep operations and civilian access",
-        "Household scheduling and maintenance coordination"
+        "Castellan of Blackthorne Keep & Chief Steward office",
+        "Garamov Domain service",
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: Keep operations, civilian access, keys, watch administration and household scheduling; not armed-force command, treasury, stock certification or specialist clinical/engineering decisions."
       ]
     },
     {
@@ -1205,9 +1227,10 @@
       },
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
-        "Master of Intelligence and Informant Network",
-        "Human sources, verification and counterintelligence",
-        "No command over field scouts"
+        "Master of Intelligence & Informant Network office",
+        "Garamov Domain service",
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: human intelligence sources, source reliability/protection, courier verification and counterintelligence; Torren owns physical scouting, Lucien strategic analysis."
       ]
     },
     {
@@ -1255,9 +1278,10 @@
       },
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
-        "Chief Physician / Chief Surgeon",
-        "Banner institutional and battlefield medicine",
-        "Acute triage and infirmary standards"
+        "The Keeper of Life office",
+        "Garamov Domain service",
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: Banner institutional medicine, battlefield triage, acute/complex cases and infirmary standards; Isolde owns routine resident-household medical care."
       ]
     },
     {
@@ -1303,9 +1327,10 @@
       },
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
-        "House Garamov Resident Physician",
-        "Routine and continuing family/household care",
-        "Preventive care and clinical follow-up"
+        "The Quiet Healer office",
+        "Garamov Domain service",
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: House Garamov Resident Physician for routine, preventive and continuing family/household care; Elowen owns Banner institutional medicine and battlefield triage."
       ]
     },
     {
@@ -1320,7 +1345,7 @@
       "atBlackthorneDay1": true,
       "isEldar": false,
       "artPath": "assets/art/characters/MISTRESS NELLA REED — “THE QUIET ROUTINE · SENIOR HOUSEHOLD ATTENDANT”.jpg",
-      "summary": "Senior Household Attendant; owns assigned practical personal attendance and daily routine, not medical decisions, protocol or literary programming.",
+      "summary": "The Quiet Routine · Senior Household Attendant is recorded as senior household attendant within Garamov Domain; current seat: Blackthorne Keep. The in-game register does not yet contain a longer verified biography. Office boundary: owns practical personal attendance and daily routine, not medical decisions, formal protocol or literary companionship.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -1350,8 +1375,10 @@
       },
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
-        "Practical personal attendance",
-        "Daily routine, belongings and discreet errands"
+        "The Quiet Routine office",
+        "Garamov Domain service",
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: assigned practical personal attendance, daily routine and belongings; not clinical decisions, formal protocol or literary companionship."
       ]
     },
     {
@@ -1397,9 +1424,10 @@
       },
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
-        "House treasury authority",
-        "Budget allocation and expenditure approval",
-        "Reserves, contracts and financial audit"
+        "The Lord Treasurer of Blackthorne Keep office",
+        "Garamov Domain service",
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: House treasury, allocations, reserves and expenditure authorization; physical custodians verify stock, while Benedict executes individual Banner payroll."
       ]
     },
     {
@@ -1445,9 +1473,10 @@
       },
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
-        "Black Banner Field Marshal",
-        "Formations, readiness and field deployment",
-        "Operates within Eldar's authorized mission"
+        "Master of Field Deployments, Readiness & Drill office",
+        "Garamov Domain service",
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: field formations, readiness and operational deployment within Eldar's mission; Cedric preserves senior command continuity but does not displace the Field Marshal."
       ]
     },
     {
@@ -1541,9 +1570,10 @@
       },
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
-        "Black Banner martial drillmaster",
-        "Weapons and practical combat instruction",
-        "Initial martial assessment"
+        "Weapons training",
+        "Arms standards",
+        "Combat instruction",
+        "Exclusive scope: practical Banner martial instruction, weapons drills and initial martial assessment; Edran independently owns Academy curriculum, examinations and formal qualification."
       ]
     },
     {
@@ -1647,9 +1677,10 @@
       },
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
-        "Domain territorial and estate forces",
-        "Independent household garrisons and levies",
-        "Does not command the Black Banner by default"
+        "The House Marshal office",
+        "Garamov Domain service",
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: Domain territorial and estate forces within the existing 700-person establishment; not Banner command, Keep civilian-access administration or family close protection."
       ]
     },
     {
@@ -1743,9 +1774,10 @@
       },
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
-        "Captain of the Household Guard",
-        "Assigned family close-protection detail",
-        "Not a territorial garrison commander"
+        "The Shield at the Door office",
+        "Garamov Domain service",
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: assigned family close-protection detail; Malcolm commands Domain territorial forces, Garran administers Keep access and Toğrul is Eldar's personal champion."
       ]
     },
     {
@@ -1791,9 +1823,10 @@
       },
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
-        "Keeper of House Garamov's Stables",
-        "Private mounts, breeding and equine care",
-        "No Banner cavalry or campaign remount command"
+        "Keeper of the Stables office",
+        "Garamov Domain service",
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: House Garamov private stables, riding mounts, breeding and equine care; Hugh owns estates, Harlan owns Banner campaign remount logistics, Garran handles household scheduling/access."
       ]
     },
     {
@@ -1839,9 +1872,10 @@
       },
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
-        "Keeper of the Dynastic Register",
-        "Lineage, succession and House constitutional records",
-        "Does not authenticate seals or bind political terms"
+        "Keeper of the Dynastic Register & House Adviser office",
+        "Garamov Domain service",
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: Dynastic Register, lineage, succession evidence and House constitutional memory; Alistair authenticates seals and Lucien advises/negotiates terms."
       ]
     },
     {
@@ -1955,9 +1989,11 @@
       },
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
-        "Personal household champion",
-        "Eldar's close protection",
-        "No independent guard or Banner command"
+        "Household champion",
+        "Personal protection",
+        "Close-combat specialist",
+        "Younger full brother of Eldar",
+        "Exclusive scope: Eldar's personal household champion, not commander of Roland's detail, Domain garrison or Banner; directed loyalty remains 100/100 and adds no headcount."
       ],
       "milestones": [
         {
@@ -2575,8 +2611,10 @@
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "First Master of the Ironvein Guilds",
-        "Mining, smelting and foundry production",
-        "Not treasury or finished armament fabrication"
+        "Mining and smelting",
+        "Foundry production",
+        "Workplace safety",
+        "Exclusive scope: Ironvein mining, smelting, foundry production and safe guild labour; not treasury, finished weapon/armour fabrication or Keep maintenance."
       ]
     },
     {
@@ -3388,9 +3426,10 @@
       },
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
-        "Lord Quartermaster and Great Survey Keeper",
-        "Banner stores, field transport and survey custody",
-        "Not private household stables or Deep Reach engineering"
+        "The Lord Quartermaster & Great Survey Keeper office",
+        "Garamov Domain service",
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: Banner quartermaster, field provisions, transport, pack capacity, campaign remount logistics and Great Survey custody; not private stables or Deep Reach engineering."
       ]
     },
     {
@@ -4800,7 +4839,7 @@
       "atBlackthorneDay1": false,
       "isEldar": false,
       "artPath": "assets/art/extended/edran-thalen.webp",
-      "summary": "First Preceptor and head of the Academy at Blackthorne Ward; owns curriculum, formal officer education, examinations and qualification standards, not Banner field drills or deployment.",
+      "summary": "The Last Measure · First Preceptor · Keeper of the Seven Courts is recorded as academy headmaster within Garamov Domain; current seat: Blackthorne Ward. The in-game register does not yet contain a longer verified biography. Office scope: Academy curriculum, formal instruction, examinations and qualification standards at Blackthorne Ward; practical Banner martial drills remain Gareth Blackthorn's responsibility.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -4830,9 +4869,10 @@
       },
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
-        "First Preceptor / Academy headmaster",
-        "Curriculum and formal examinations",
-        "Officer education and qualification standards"
+        "Officer education",
+        "Training standards",
+        "Institutional stewardship",
+        "Exclusive scope: Academy curriculum, formal instruction, examination and qualification at Blackthorne Ward; Gareth owns practical Banner martial drills, and Edran does not deploy troops."
       ]
     },
     {
@@ -4878,9 +4918,10 @@
       },
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
-        "Master Armorer and specialist smith",
-        "Forge manufacture and metal repair",
-        "Technical work routed through central armory custody"
+        "Master Armorer & Warden Commander of Frostgate office",
+        "Garamov Domain service",
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: specialist forging, fabrication and metal repair; Corvin owns central armoury custody, inspection, issue/return and serviceability records."
       ]
     },
     {
@@ -6314,8 +6355,10 @@
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
         "Master Engineer of the Deep Reach",
-        "Lawful five-stratum subsurface works",
-        "Not Banner field engineering"
+        "Five-stratum engineering oversight",
+        "Survey and structural records",
+        "Lawful subsurface infrastructure",
+        "Exclusive scope: lawful five-stratum Deep Reach subsurface engineering and survey under Eldar's writ; Edric owns Banner field engineering and Garran ordinary Keep maintenance."
       ],
       "traits": [
         "Deep Reach Architect",
