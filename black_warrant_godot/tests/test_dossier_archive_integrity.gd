@@ -156,6 +156,16 @@ func test_character_jurisdiction_topic_keeps_each_office_in_its_lane() -> void:
 	assert_true(CampaignState.get_character_jurisdiction("togrul_garamov").contains("100/100"), "Toğrul's personal loyalty must remain protected.")
 	assert_true(CampaignState.get_character_jurisdiction("cassian_garamov").contains("Eveline Rosenthal"), "Cassian's court epithet must not become a formal envoy appointment.")
 	assert_true(CampaignState.get_character_jurisdiction("darian_garamov").contains("no automatic succession"), "Acknowledged status must not invent a succession claim.")
+	var odran_scope: String = CampaignState.get_character_jurisdiction("odran_voss")
+	var torren_scope: String = CampaignState.get_character_jurisdiction("torren_reed")
+	var lucien_scope: String = CampaignState.get_character_jurisdiction("lucien_veyne")
+	var gareth_scope: String = CampaignState.get_character_jurisdiction("gareth_blackthorn")
+	var aldwin_scope: String = CampaignState.get_character_jurisdiction("aldwin_crowe")
+	assert_true(odran_scope.contains("source provenance") and odran_scope.contains("not physical courier escort"), "Odran authenticates sources but does not escort couriers.")
+	assert_true(torren_scope.contains("physical route security and courier escort"), "Torren owns physical courier escort and route security.")
+	assert_true(lucien_scope.contains("does not run either collection group"), "Lucien analyses and advises without owning source operations.")
+	assert_true(gareth_scope.contains("Individual practical Banner martial instruction"), "Gareth owns individual martial instruction.")
+	assert_true(aldwin_scope.contains("collective unit drills"), "Aldwin owns collective field drills and formation readiness.")
 	var runtime_character_ids: Array[String] = []
 	for character_v: Variant in Vault.characters:
 		var character_record: Dictionary = character_v as Dictionary
