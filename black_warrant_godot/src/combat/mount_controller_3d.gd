@@ -21,6 +21,7 @@ const GEAR_SPEEDS: Dictionary = {
 const COUCH_MIN_SPEED: float = 10.2
 const TRAMPLE_MIN_SPEED: float = 9.0
 const GRAVITY: float = 18.0
+const MORTUUS_GLB_PATH: String = "res://assets_3d/mounts/mortuus_destrier.glb"
 
 var horse_name: String = "Mortuus"
 var horse_hp: float = 220.0
@@ -57,7 +58,7 @@ func _ready() -> void:
 
 	saddle_seat = Node3D.new()
 	saddle_seat.name = "SaddleSeat3D"
-	saddle_seat.position = Vector3(0.0, 1.38, 0.08)
+	saddle_seat.position = Vector3(0.0, 1.35, 0.05)
 	add_child(saddle_seat)
 
 	_build_destrier_visual()
@@ -68,90 +69,23 @@ func _build_destrier_visual() -> void:
 	add_child(root)
 	horse_visual = root
 
-	# Grounded dark charcoal destrier charger with barded neck, saddle & flowing tail (low draw call batched PBR!)
-	var hide_mat := StandardMaterial3D.new()
-	hide_mat.albedo_color = Color(0.09, 0.09, 0.105)
-	hide_mat.roughness = 0.72
-	hide_mat.metallic = 0.06
-	var barding_mat := StandardMaterial3D.new()
-	barding_mat.albedo_color = Color(0.16, 0.17, 0.21)
-	barding_mat.metallic = 0.72
-	barding_mat.roughness = 0.36
-	var crimson_mat := StandardMaterial3D.new()
-	crimson_mat.albedo_color = Color(0.42, 0.10, 0.11)
-	crimson_mat.roughness = 0.86
-	var brass_mat := StandardMaterial3D.new()
-	brass_mat.albedo_color = Color(0.76, 0.60, 0.28)
-	brass_mat.metallic = 0.82
-	brass_mat.roughness = 0.32
-
-	var body_st := SurfaceTool.new()
-	body_st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var barrel := CapsuleMesh.new()
-	barrel.radius = 0.44
-	barrel.height = 1.78
-	body_st.append_from(barrel, 0, Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(0.0, 1.18, 0.0)))
-	var neck := CapsuleMesh.new()
-	neck.radius = 0.23
-	neck.height = 0.95
-	body_st.append_from(neck, 0, Transform3D(Basis(Vector3.RIGHT, -0.58), Vector3(0.0, 1.56, -0.78)))
-	var head := BoxMesh.new()
-	head.size = Vector3(0.24, 0.26, 0.58)
-	body_st.append_from(head, 0, Transform3D(Basis(Vector3.RIGHT, 0.38), Vector3(0.0, 1.88, -1.16)))
-	# Four articulated legs
-	for lx: float in [-0.26, 0.26]:
-		for lz: float in [-0.62, 0.62]:
-			var leg := CylinderMesh.new()
-			leg.top_radius = 0.095
-			leg.bottom_radius = 0.072
-			leg.height = 1.05
-			leg.radial_segments = 8
-			body_st.append_from(leg, 0, Transform3D(Basis.IDENTITY, Vector3(lx, 0.52, lz)))
-	var tail := CylinderMesh.new()
-	tail.top_radius = 0.07
-	tail.bottom_radius = 0.03
-	tail.height = 0.88
-	tail.radial_segments = 6
-	body_st.append_from(tail, 0, Transform3D(Basis(Vector3.RIGHT, 0.35), Vector3(0.0, 0.96, 1.02)))
-	var body_mi := MeshInstance3D.new()
-	body_mi.mesh = body_st.commit()
-	body_mi.material_override = hide_mat
-	root.add_child(body_mi)
-
-	# Crimson House Garamov Caparison & Armored Chanfron + Saddle
-	var cap_mi := MeshInstance3D.new()
-	var cap_b := BoxMesh.new()
-	cap_b.size = Vector3(0.96, 0.62, 1.56)
-	cap_mi.mesh = cap_b
-	cap_mi.position = Vector3(0.0, 1.06, 0.04)
-	cap_mi.material_override = crimson_mat
-	root.add_child(cap_mi)
-
-	var armor_st := SurfaceTool.new()
-	armor_st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var chanfron := BoxMesh.new()
-	chanfron.size = Vector3(0.26, 0.10, 0.50)
-	armor_st.append_from(chanfron, 0, Transform3D(Basis(Vector3.RIGHT, 0.38), Vector3(0.0, 1.98, -1.18)))
-	var peytral := BoxMesh.new()
-	peytral.size = Vector3(0.86, 0.44, 0.22)
-	armor_st.append_from(peytral, 0, Transform3D(Basis.IDENTITY, Vector3(0.0, 1.18, -0.84)))
-	var saddle := BoxMesh.new()
-	saddle.size = Vector3(0.62, 0.20, 0.66)
-	armor_st.append_from(saddle, 0, Transform3D(Basis.IDENTITY, Vector3(0.0, 1.56, 0.08)))
-	var armor_mi := MeshInstance3D.new()
-	armor_mi.mesh = armor_st.commit()
-	armor_mi.material_override = barding_mat
-	root.add_child(armor_mi)
-
-	var trim_mi := MeshInstance3D.new()
-	var trim_b := BoxMesh.new()
-	trim_b.size = Vector3(0.98, 0.06, 1.58)
-	trim_mi.mesh = trim_b
-	trim_mi.position = Vector3(0.0, 0.77, 0.04)
-	trim_mi.material_override = brass_mat
-	root.add_child(trim_mi)
-
+	var inst: Node3D = WeaponSocketRig.load_glb_instance(MORTUUS_GLB_PATH)
+	if inst == null:
+		push_error("MountController3D: failed to load artist-sculpted warhorse GLB at %s" % MORTUUS_GLB_PATH)
+		_visual_base_y = 0.0
+		return
+	inst.name = "MortuusDestrierGLB"
+	inst.position = Vector3.ZERO
+	inst.scale = Vector3.ONE
+	root.add_child(inst)
+	_enable_shadows_recursive(inst)
 	_visual_base_y = 0.0
+
+func _enable_shadows_recursive(node: Node) -> void:
+	if node is GeometryInstance3D:
+		(node as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	for child: Node in node.get_children():
+		_enable_shadows_recursive(child)
 
 static func compute_gear_target_speed(gait: int) -> float:
 	return float(GEAR_SPEEDS.get(clampi(gait, Gait.REVERSE, Gait.GALLOP), 0.0))
