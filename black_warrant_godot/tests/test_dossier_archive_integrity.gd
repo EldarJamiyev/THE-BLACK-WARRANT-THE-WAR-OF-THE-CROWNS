@@ -345,6 +345,43 @@ func test_cassian_public_identity_has_no_confidential_leak() -> void:
 		if str(card.get("id", "")) in ["ext_479", "ext_600", "ext_646", "ext_683", "ext_706", "ext_720", "ext_758", "ext_759", "ext_1057"]:
 			assert_eq(str(card.get("visibility", "")), "confidential", "Cassian-linked investigation record must be hidden from ordinary Archive access.")
 
+func test_household_and_academy_story_dispatches_are_playable_without_state_inflation() -> void:
+	var backup: Dictionary = CampaignState.serialize_state()
+	var backup_speed: int = CampaignState.speed
+	var cases: Array = [
+		{"day": 9, "id": "household_empty_chair", "character": "ysoria_vale"},
+		{"day": 10, "id": "household_missing_glove", "character": "nella_reed"},
+		{"day": 12, "id": "academy_mark_will_not_move", "character": "edran_thalen"}
+	]
+	for case_v: Variant in cases:
+		var case_data: Dictionary = case_v as Dictionary
+		CampaignState.campaign_day = int(case_data["day"])
+		CampaignState.speed = 1
+		var captured: Dictionary = {}
+		var callback := func(dispatch: Dictionary) -> void:
+			captured["dispatch"] = dispatch.duplicate(true)
+		CampaignState.dispatch_offered.connect(callback)
+		CampaignState._check_frontier_dispatches()
+		CampaignState.dispatch_offered.disconnect(callback)
+		var dispatch: Dictionary = captured.get("dispatch", {}) as Dictionary
+		assert_eq(str(dispatch.get("id", "")), str(case_data["id"]))
+		var choices: Array = dispatch.get("choices", []) as Array
+		assert_eq(choices.size(), 3)
+		var treasury_before: int = CampaignState.treasury_sm
+		var grain_before: int = CampaignState.winter_grain_t
+		var banner_before: int = CampaignState.black_banner_active
+		var trust_before: int = CampaignState.get_character_trust(str(case_data["character"]))
+		CampaignState.resolve_dispatch_choice(choices[0] as Dictionary)
+		assert_eq(CampaignState.get_character_trust(str(case_data["character"])), mini(100, trust_before + 2))
+		assert_eq(CampaignState.treasury_sm, treasury_before, "Character story decisions must not invent or spend money.")
+		assert_eq(CampaignState.winter_grain_t, grain_before, "Character story decisions must not create or consume grain.")
+		assert_eq(CampaignState.black_banner_active, banner_before, "Character story decisions must not alter sworn strength.")
+		assert_true(str((choices[0] as Dictionary).get("note", "")).length() > 20)
+	var saved: Dictionary = CampaignState.serialize_state()
+	assert_true((saved.get("chronicle", []) as Array).size() >= (backup.get("chronicle", []) as Array).size() + 3)
+	CampaignState.deserialize_state(backup)
+	CampaignState.speed = backup_speed
+
 func test_new_character_story_cards_are_linked_to_the_correct_dossiers() -> void:
 	var card_by_id: Dictionary = {}
 	for card_v: Variant in Vault.story_cards:
