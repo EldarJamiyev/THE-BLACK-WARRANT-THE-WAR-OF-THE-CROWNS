@@ -158,7 +158,7 @@ func populate(ch: Dictionary) -> void:
 		note.autowrap_mode = TextServer.AUTOWRAP_WORD
 		UITokens.style_serif_label(note, 12, UITokens.INK_MUTED, true)
 		lv.add_child(note)
-	elif str(ch.get("biographyStatus", "")) == "authored-development":
+	if str(ch.get("biographyStatus", "")) == "authored-development":
 		var note := Label.new()
 		note.text = "AUTHORED CHARACTER DEVELOPMENT · This profile develops present motives, voice and playable behaviour from the recorded office. It does not claim an undocumented past."
 		note.autowrap_mode = TextServer.AUTOWRAP_WORD
