@@ -52,6 +52,8 @@ var _armory_preview_timer: float = 0.0
 var _lmb_held: bool = false
 var _rmb_held: bool = false
 var _hit_shake: float = 0.0
+var _interact_sphere: SphereShape3D = null
+var _interact_query: PhysicsShapeQueryParameters3D = null
 
 func _ready() -> void:
 	collision_layer = (1 << 1) # Layer 2: Player
@@ -76,6 +78,14 @@ func _ready() -> void:
 	stand_check.target_position = Vector3(0.0, 0.65, 0.0)
 	stand_check.collision_mask = 1
 	add_child(stand_check)
+
+	# Pre-allocate reusable interaction sweep shape & query once in _ready() (zero per-tick GC allocations!)
+	_interact_sphere = SphereShape3D.new()
+	_interact_sphere.radius = 3.2
+	_interact_query = PhysicsShapeQueryParameters3D.new()
+	_interact_query.shape = _interact_sphere
+	_interact_query.collision_mask = (1 << 5) # Layer 6: Interact
+	_interact_query.exclude = [get_rid()]
 
 	# Real rigged Eldar Garamov in dignified sheathed Keep stance (zero horizontal tray shield or drawn sword in his own hall!)
 	rig = WeaponSocketRig.new()
@@ -409,8 +419,9 @@ func _physics_process(delta: float) -> void:
 		var accel: float = GROUND_ACCEL if is_on_floor() else (GROUND_ACCEL * AIR_ACCEL_MULT)
 		horiz = horiz.move_toward(wish_dir * max_spd, accel * delta)
 		if not combat_enabled:
-			var target_b: Basis = Basis.looking_at(wish_dir, Vector3.UP)
-			rig.basis = rig.basis.slerp(target_b, 1.0 - exp(-12.0 * delta))
+			var target_b: Basis = Basis.looking_at(wish_dir, Vector3.UP).orthonormalized()
+			var cur_q: Quaternion = rig.basis.orthonormalized().get_rotation_quaternion()
+			rig.basis = Basis(cur_q.slerp(target_b.get_rotation_quaternion(), 1.0 - exp(-12.0 * delta))).orthonormalized()
 	else:
 		if is_on_floor():
 			horiz = horiz.move_toward(Vector3.ZERO, GROUND_FRICTION * delta)
@@ -418,7 +429,9 @@ func _physics_process(delta: float) -> void:
 	# In combat mode, Eldar (+Z character forward) always faces straight toward his camera aim (-Z) cleanly!
 	if combat_enabled and rig != null:
 		var aim_fwd: Vector3 = -Basis(Vector3.UP, _yaw).z
-		rig.basis = rig.basis.slerp(Basis.looking_at(-aim_fwd, Vector3.UP), 1.0 - exp(-16.0 * delta))
+		var aim_b: Basis = Basis.looking_at(-aim_fwd, Vector3.UP).orthonormalized()
+		var cur_q2: Quaternion = rig.basis.orthonormalized().get_rotation_quaternion()
+		rig.basis = Basis(cur_q2.slerp(aim_b.get_rotation_quaternion(), 1.0 - exp(-16.0 * delta))).orthonormalized()
 
 	# Step Bannerlord 4-directional combat & manual Crossbow state
 	var is_mounted: bool = mounted_on != null and is_instance_valid(mounted_on)
@@ -470,16 +483,12 @@ func _physics_process(delta: float) -> void:
 		_update_interaction_ray()
 
 func _update_interaction_ray() -> void:
-	# Strict camera-forward cone + Layer-1 LOS interactable selector (NEVER targets Eldar or NPCs behind camera!)
+	# Strict camera-forward cone + Layer-1 LOS interactable selector (zero per-tick allocations!)
+	if _interact_query == null:
+		return
 	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
-	var sphere := SphereShape3D.new()
-	sphere.radius = 3.2
-	var q := PhysicsShapeQueryParameters3D.new()
-	q.shape = sphere
-	q.transform = Transform3D(Basis.IDENTITY, global_position + Vector3(0.0, 1.0, 0.0))
-	q.collision_mask = (1 << 5) # Layer 6: Interact
-	q.exclude = [get_rid()]
-	var hits: Array[Dictionary] = space.intersect_shape(q, 16)
+	_interact_query.transform = Transform3D(Basis.IDENTITY, global_position + Vector3(0.0, 1.0, 0.0))
+	var hits: Array[Dictionary] = space.intersect_shape(_interact_query, 16)
 
 	var cam_fwd: Vector3 = -camera.global_transform.basis.z if camera != null else -rig.global_transform.basis.z
 	cam_fwd.y = 0.0

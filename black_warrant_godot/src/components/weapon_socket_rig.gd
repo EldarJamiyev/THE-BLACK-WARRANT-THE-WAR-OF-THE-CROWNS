@@ -1,17 +1,47 @@
 class_name WeaponSocketRig
 extends Node3D
-## WeaponSocketRig — Strict Godot 4.8 BoneAttachment3D -> GripOffset -> WeaponMount Hierarchy (Rules #3, #101-#125).
-## Zero _process()/LookAt weapon chasing, zero finger/wrist attachments, unit (1,1,1) mount scale, <0.05m palm-to-grip QA.
+## WeaponSocketRig — Strict Godot 4.8 BoneAttachment3D -> GripOffset -> WeaponMount + Native Mixamo AnimationTree.
+## Drives all 28-bone combat rigs via real motion-captured Mixamo clips (`mixamo_medieval_library.glb`)
+## with upper-body bone-masked AnimationNodeBlend2 (zero procedural GDScript Euler swing/block bone hacks!).
 
-const ANIM_IDLE: StringName = &"Idle-loop"
-const ANIM_WALK: StringName = &"Walk-loop"
-const ANIM_RUN: StringName = &"Run-loop"
-const ANIM_ATTACK: StringName = &"Attack_Slash"
-const ANIM_BLOCK: StringName = &"Block_Shieldwall"
-const ANIM_FLINCH: StringName = &"Hit_Flinch"
+const MIXAMO_LIB_PATH: String = "res://assets/animations/mixamo_medieval_library.glb"
+
+const ANIM_IDLE: StringName = &"mixamo/idle_combat"
+const ANIM_IDLE_COMBAT: StringName = &"mixamo/idle_combat"
+const ANIM_IDLE_CALM: StringName = &"mixamo/idle_calm"
+const ANIM_WALK: StringName = &"mixamo/walk"
+const ANIM_WALK_COMBAT: StringName = &"mixamo/walk_combat"
+const ANIM_RUN: StringName = &"mixamo/run"
+const ANIM_RUN_COMBAT: StringName = &"mixamo/run_combat"
+const ANIM_STRAFE_LEFT: StringName = &"mixamo/strafe_left"
+const ANIM_STRAFE_RIGHT: StringName = &"mixamo/strafe_right"
+const ANIM_ATTACK: StringName = &"mixamo/slash_left"
+const ANIM_SLASH_LEFT: StringName = &"mixamo/slash_left"
+const ANIM_SLASH_RIGHT: StringName = &"mixamo/slash_right"
+const ANIM_OVERHEAD: StringName = &"mixamo/overhead"
+const ANIM_THRUST: StringName = &"mixamo/thrust"
+const ANIM_BLOCK: StringName = &"mixamo/shield_block"
+const ANIM_FLINCH: StringName = &"mixamo/hit_react"
+const ANIM_BATTLECRY: StringName = &"mixamo/battlecry"
+const ANIM_RANGED_AIM: StringName = &"mixamo/ranged_aim"
+const ANIM_DEATH: StringName = &"mixamo/death_flat"
 const ANIM_GRIP: StringName = &"Grip_Pose"
 
+const UPPER_BODY_MASK_BONES: Array[String] = [
+	"spine", "chest", "neck", "head",
+	"shoulder.L", "upper_arm.L", "lower_arm.L", "hand.L", "weapon_socket_l",
+	"shoulder.R", "upper_arm.R", "lower_arm.R", "hand.R", "weapon_socket_r",
+	"back_socket"
+]
+
+const LOOPING_MIXAMO_CLIPS: Array[String] = [
+	"idle_calm", "idle_combat", "walk", "walk_combat", "run", "run_combat",
+	"strafe_left", "strafe_right", "shield_block", "ranged_aim"
+]
+
 static var _glb_template_cache: Dictionary = {}
+static var _mixamo_raw_anims: Dictionary = {}
+static var _mixamo_loaded: bool = false
 static var _armor_shader: Shader = null
 static var _cape_shader: Shader = null
 
@@ -32,9 +62,20 @@ var equipped_right: WeaponData = null
 var equipped_left: WeaponData = null
 var stance_mode: StringName = &"none"
 var is_keep_sheathed: bool = false
+
+var _has_mixamo: bool = false
+var _is_dead_anim: bool = false
 var _anim_tree: AnimationTree = null
+var _lower_anim_node: AnimationNodeAnimation = null
+var _upper_anim_node: AnimationNodeAnimation = null
+var _upper_blend_node: AnimationNodeBlend2 = null
+var _lower_clip: StringName = &"mixamo/idle_calm"
+var _upper_clip: StringName = &"mixamo/idle_combat"
+var _upper_weight: float = 0.0
+var _last_attack_trigger_phase: int = -1
+var _last_attack_trigger_dir: int = -1
+
 var _head_hidden: bool = false
-var _hidden_head_saved_mats: Dictionary = {}
 var _cape_mesh_node: MeshInstance3D = null
 var _mesh_instances: Array[MeshInstance3D] = []
 var _flash_timer: float = 0.0
@@ -55,9 +96,10 @@ static func clear_template_cache() -> void:
 		if n is Node and is_instance_valid(n):
 			(n as Node).free()
 	_glb_template_cache.clear()
+	_mixamo_raw_anims.clear()
+	_mixamo_loaded = false
 
 static func load_glb_instance(res_path: String) -> Node3D:
-	# Prefer Godot-imported PackedScene (zero detached template leaks, native VRAM compression!)
 	if ResourceLoader.exists(res_path):
 		var packed: PackedScene = ResourceLoader.load(res_path) as PackedScene
 		if packed != null:
@@ -83,6 +125,38 @@ static func load_glb_instance(res_path: String) -> Node3D:
 		generated.free()
 	return null
 
+static func _ensure_mixamo_cache_loaded() -> void:
+	if _mixamo_loaded:
+		return
+	_mixamo_loaded = true
+	var lib_scene: Node3D = load_glb_instance(MIXAMO_LIB_PATH)
+	if lib_scene == null:
+		DebugLog.warn("WeaponSocketRig", "Mixamo animation library missing: %s" % MIXAMO_LIB_PATH)
+		return
+	var ap: AnimationPlayer = _find_anim_player_recursive(lib_scene)
+	if ap != null:
+		for lib_name: StringName in ap.get_animation_library_list():
+			var lib: AnimationLibrary = ap.get_animation_library(lib_name)
+			if lib == null:
+				continue
+			for aname: StringName in lib.get_animation_list():
+				var a: Animation = lib.get_animation(aname)
+				if a != null:
+					_mixamo_raw_anims[String(aname)] = a.duplicate(true)
+	lib_scene.free()
+
+static func _find_anim_player_recursive(n: Node) -> AnimationPlayer:
+	if n is AnimationPlayer:
+		return n as AnimationPlayer
+	for c: Node in n.get_children():
+		var found: AnimationPlayer = _find_anim_player_recursive(c)
+		if found != null:
+			return found
+	return null
+
+func has_mixamo_library() -> bool:
+	return _has_mixamo
+
 func setup_character(glb_path: String, require_skeleton: bool = true) -> bool:
 	character_glb_path = glb_path
 	for child: Node in get_children():
@@ -90,6 +164,9 @@ func setup_character(glb_path: String, require_skeleton: bool = true) -> bool:
 	_mesh_instances.clear()
 	skeleton = null
 	anim_player = null
+	_anim_tree = null
+	_has_mixamo = false
+	_is_dead_anim = false
 
 	var char_root: Node3D = load_glb_instance(glb_path)
 	if char_root == null:
@@ -108,18 +185,170 @@ func setup_character(glb_path: String, require_skeleton: bool = true) -> bool:
 	_cache_bone_rests()
 	_create_socket_hierarchy()
 	_add_ground_contact_shadow()
-	play_anim(ANIM_IDLE)
-	if anim_player != null and anim_player.is_playing():
-		anim_player.seek(randf() * maxf(0.1, anim_player.current_animation_length), true)
-		skeleton.force_update_all_bone_transforms()
-		if right_socket != null:
-			right_socket.on_skeleton_update()
-		if left_socket != null:
-			left_socket.on_skeleton_update()
+
+	# Attach shared Mixamo mocap AnimationLibrary + AnimationTree to all 28-bone combat skeletons
+	if skeleton.find_bone("pelvis") >= 0:
+		_attach_mixamo_animation_tree(char_root)
+
+	if _has_mixamo:
+		set_mixamo_layers(ANIM_IDLE_CALM, ANIM_IDLE_COMBAT, 0.0)
+	else:
+		play_anim(&"Idle-loop")
+		if anim_player != null and anim_player.is_playing():
+			anim_player.seek(randf() * maxf(0.1, anim_player.current_animation_length), true)
+	skeleton.force_update_all_bone_transforms()
+	if right_socket != null:
+		right_socket.on_skeleton_update()
+	if left_socket != null:
+		left_socket.on_skeleton_update()
 	return true
 
+func _attach_mixamo_animation_tree(char_root: Node3D) -> void:
+	_ensure_mixamo_cache_loaded()
+	if _mixamo_raw_anims.is_empty():
+		return
+	if anim_player == null:
+		anim_player = AnimationPlayer.new()
+		anim_player.name = "AnimationPlayer"
+		char_root.add_child(anim_player)
+	anim_player.callback_mode_process = AnimationPlayer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
+	var ap_root: Node = anim_player.get_node_or_null(anim_player.root_node)
+	if ap_root == null:
+		ap_root = char_root
+		anim_player.root_node = anim_player.get_path_to(ap_root)
+	var skel_rel: String = String(ap_root.get_path_to(skeleton))
+
+	var mix_lib := AnimationLibrary.new()
+	for clip_key: String in _mixamo_raw_anims.keys():
+		var src_a: Animation = _mixamo_raw_anims[clip_key] as Animation
+		if src_a == null:
+			continue
+		var a: Animation = src_a.duplicate(true) as Animation
+		a.loop_mode = Animation.LOOP_LINEAR if (clip_key in LOOPING_MIXAMO_CLIPS) else Animation.LOOP_NONE
+		for t_i: int in range(a.get_track_count()):
+			var tp: String = String(a.track_get_path(t_i))
+			var colon: int = tp.find(":")
+			if colon >= 0:
+				var bone_sub: String = tp.substr(colon + 1)
+				a.track_set_path(t_i, NodePath("%s:%s" % [skel_rel, bone_sub]))
+		mix_lib.add_animation(StringName(clip_key), a)
+
+	if anim_player.has_animation_library(&"mixamo"):
+		anim_player.remove_animation_library(&"mixamo")
+	anim_player.add_animation_library(&"mixamo", mix_lib)
+
+	# Build native Godot 4.8 AnimationTree with upper-body BoneMask AnimationNodeBlend2
+	var tree := AnimationTree.new()
+	tree.name = "MixamoAnimTree"
+	tree.callback_mode_process = AnimationTree.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
+	var blend_tree := AnimationNodeBlendTree.new()
+
+	_lower_anim_node = AnimationNodeAnimation.new()
+	_lower_anim_node.animation = ANIM_IDLE_CALM
+	blend_tree.add_node(&"lower", _lower_anim_node, Vector2(-320, -60))
+
+	_upper_anim_node = AnimationNodeAnimation.new()
+	_upper_anim_node.animation = ANIM_IDLE_COMBAT
+	blend_tree.add_node(&"upper", _upper_anim_node, Vector2(-320, 120))
+
+	_upper_blend_node = AnimationNodeBlend2.new()
+	_upper_blend_node.filter_enabled = true
+	for bname: String in UPPER_BODY_MASK_BONES:
+		_upper_blend_node.set_filter_path(NodePath("%s:%s" % [skel_rel, bname]), true)
+	blend_tree.add_node(&"upper_blend", _upper_blend_node, Vector2(0, 20))
+
+	blend_tree.connect_node(&"upper_blend", 0, &"lower")
+	blend_tree.connect_node(&"upper_blend", 1, &"upper")
+	blend_tree.connect_node(&"output", 0, &"upper_blend")
+
+	tree.tree_root = blend_tree
+	char_root.add_child(tree)
+	tree.anim_player = tree.get_path_to(anim_player)
+	tree.set("parameters/upper_blend/blend_amount", 0.0)
+	tree.active = true
+	_anim_tree = tree
+	_has_mixamo = true
+
+func set_mixamo_layers(lower_anim: StringName, upper_anim: StringName = &"", upper_weight: float = 0.0, restart_upper: bool = false) -> void:
+	if not _has_mixamo or _anim_tree == null:
+		return
+	if not lower_anim.is_empty() and anim_player.has_animation(lower_anim):
+		if _lower_clip != lower_anim:
+			_lower_clip = lower_anim
+			_lower_anim_node.animation = lower_anim
+	if not upper_anim.is_empty() and anim_player.has_animation(upper_anim):
+		if _upper_clip != upper_anim or restart_upper:
+			_upper_clip = upper_anim
+			_upper_anim_node.animation = upper_anim
+	_upper_weight = clampf(upper_weight, 0.0, 1.0)
+	_anim_tree.set("parameters/upper_blend/blend_amount", _upper_weight)
+
+func sample_mixamo_pose(clip_name: String, norm_t: float) -> bool:
+	## Deterministic headless QA / turntable sampler: evaluates exact Mixamo clip at normalized time t in [0..1].
+	if not _has_mixamo or anim_player == null or skeleton == null:
+		return false
+	var full_name: StringName = StringName("mixamo/" + clip_name) if not clip_name.begins_with("mixamo/") else StringName(clip_name)
+	if not anim_player.has_animation(full_name):
+		return false
+	if _anim_tree != null:
+		_anim_tree.active = false
+	var a: Animation = anim_player.get_animation(full_name)
+	if a == null:
+		return false
+	anim_player.stop()
+	anim_player.play(full_name, 0.0)
+	var seek_t: float = clampf(norm_t, 0.0, 1.0) * maxf(0.001, a.length)
+	anim_player.seek(seek_t, true, true)
+	anim_player.advance(0.0)
+	skeleton.force_update_all_bone_transforms()
+	if right_socket != null:
+		right_socket.on_skeleton_update()
+	if left_socket != null:
+		left_socket.on_skeleton_update()
+	_sync_cape_to_chest(clip_name == "death_flat" and norm_t >= 0.35)
+	return true
+
+func _sync_cape_to_chest(is_fallen: bool) -> void:
+	if _cape_mesh_node == null or not is_instance_valid(_cape_mesh_node):
+		return
+	if is_fallen or _is_dead_anim or _head_hidden:
+		_cape_mesh_node.visible = false
+		return
+	_cape_mesh_node.visible = true
+	if skeleton != null:
+		var ch_idx: int = skeleton.find_bone("chest")
+		if ch_idx >= 0:
+			var ch_xf: Transform3D = skeleton.get_bone_global_pose(ch_idx)
+			# Track chest yaw + gentle clamped back drape pitch so cape NEVER clips through torso in overhead twists
+			# and NEVER floats detached as a stiff vertical plank during crouched shield_block!
+			var ch_fwd: Vector3 = ch_xf.basis.z
+			var horiz_fwd := Vector3(ch_fwd.x, 0.0, ch_fwd.z)
+			var yaw: float = atan2(horiz_fwd.x, horiz_fwd.z) if horiz_fwd.length_squared() > 0.001 else 0.0
+			var spine_up: Vector3 = ch_xf.basis.y.normalized()
+			var lean_dot: float = clampf(spine_up.dot(horiz_fwd.normalized() if horiz_fwd.length_squared() > 0.001 else Vector3.BACK), -0.35, 0.55)
+			var drape_pitch: float = -clampf(lean_dot * 0.30, -0.12, 0.22)
+			var back_dir := Vector3(-sin(yaw), 0.0, -cos(yaw))
+			# Cape mesh vertices already start at z = -0.15m behind origin; keep top flush with shoulder blades (+0.01m back).
+			_cape_mesh_node.position = ch_xf.origin + Vector3(0.0, 0.14, 0.0) + back_dir * 0.01
+			_cape_mesh_node.basis = (Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, drape_pitch)).orthonormalized()
+
+func resume_mixamo_tree() -> void:
+	if _has_mixamo and _anim_tree != null:
+		_anim_tree.active = true
+
+func play_mixamo_death() -> void:
+	_is_dead_anim = true
+	_combat_pose_active = false
+	stance_mode = &"none"
+	_sync_cape_to_chest(true)
+	if _has_mixamo and anim_player != null:
+		if _anim_tree != null:
+			_anim_tree.active = false
+		anim_player.speed_scale = 2.0
+		anim_player.play(ANIM_DEATH, 0.08)
+		_current_anim = ANIM_DEATH
+
 func _add_ground_contact_shadow() -> void:
-	# Soft dark radial ground contact shadow anchoring character feet to floors & terrain (Fix #13)
 	var disc := MeshInstance3D.new()
 	disc.name = "GroundContactShadow"
 	var q := PlaneMesh.new()
@@ -156,8 +385,6 @@ func _cache_bone_rests() -> void:
 		}
 
 func apply_armor_palette(base_col: Color, metallic: float = 0.74, roughness: float = 0.40, trim_col: Color = Color(0.74, 0.58, 0.28)) -> void:
-	# Preserve authentic multi-material PBR textures on sculpted knight GLBs (VISUAL_STYLE.md Slice 2)
-	# while applying grounded faction color grading (blackened steel for Eldar, crimson iron for Hostiles).
 	var tint := Color(
 		clampf(base_col.r * 1.65, 0.16, 0.92),
 		clampf(base_col.g * 1.65, 0.16, 0.92),
@@ -176,7 +403,6 @@ func apply_armor_palette(base_col: Color, metallic: float = 0.74, roughness: flo
 				if std_m.albedo_texture != null or std_m.normal_texture != null or surf_cnt > 1:
 					has_textured_pbr = true
 					var dup: StandardMaterial3D = std_m.duplicate() as StandardMaterial3D
-					# Multiply material albedo by grounded faction tint so white/pale meshes become blackened steel or crimson iron
 					var avg_luma: float = dup.albedo_color.r * 0.3 + dup.albedo_color.g * 0.59 + dup.albedo_color.b * 0.11
 					var grade_w: float = 0.86 if avg_luma > 0.60 else 0.55
 					dup.albedo_color = dup.albedo_color.lerp(dup.albedo_color * tint, grade_w)
@@ -205,13 +431,10 @@ func apply_armor_palette(base_col: Color, metallic: float = 0.74, roughness: flo
 			mi.material_override = sm
 
 func apply_character_regalia(archetype: StringName) -> void:
-	## Zero Coded 3D Geometry (VISUAL_STYLE.md): never bolt primitive spheres, toruses, or boxes
-	## onto sculpted knight GLBs. Attach only a clean draped cloth cape where canonically worn.
 	if skeleton == null:
 		return
 	if _cape_shader == null:
 		_cape_shader = load("res://shaders/cape_cloth.gdshader") as Shader
-
 	var chest_att: BoneAttachment3D = _attach_socket(&"chest", "RegaliaChest")
 	match archetype:
 		&"eldar":
@@ -223,11 +446,9 @@ func apply_character_regalia(archetype: StringName) -> void:
 		&"hostile":
 			_add_flowing_cape(chest_att, Color(0.34, 0.09, 0.09), Color(0.14, 0.06, 0.06), 1.10, 0.52)
 		_:
-			# Civilian/noble courtiers (Aliya, Korvin, Alistair) wear their authentic sculpted medieval garments cleanly
 			pass
 
 func _add_flowing_cape(_chest_att: BoneAttachment3D, outer_col: Color, inner_col: Color, length: float, width: float) -> void:
-	# Sleek shoulder-draped medieval wool cloak with natural vertical pleats (clamped close to back — NEVER a 5m floor ramp!)
 	var cloak_len: float = minf(length, 0.98)
 	var cloak_w: float = minf(width, 0.48)
 	var st := SurfaceTool.new()
@@ -278,13 +499,11 @@ func _add_flowing_cape(_chest_att: BoneAttachment3D, outer_col: Color, inner_col
 			sm.set_shader_parameter("fabric_rough", wrgh)
 			sm.set_shader_parameter("use_fabric_maps", true)
 		cape.material_override = sm
-	# Attach directly to rig root (upright world-Y shoulders at y=1.38m) so spine/chest bone pitch NEVER tilts cape into a horizontal ramp!
 	cape.position = Vector3(0.0, 1.38, -0.02)
 	add_child(cape)
 	_cape_mesh_node = cape
 
 func get_cape_max_back_extent() -> float:
-	## QA Helper: returns maximum horizontal extent (m) of cape behind character torso (must be < 0.35m, zero 5m floor stretch!).
 	if _cape_mesh_node == null or not is_instance_valid(_cape_mesh_node) or _cape_mesh_node.mesh == null:
 		return 0.0
 	var aabb: AABB = _cape_mesh_node.mesh.get_aabb()
@@ -301,7 +520,6 @@ func set_head_visible(vis: bool) -> void:
 	set_first_person_culled(not vis)
 
 func set_first_person_culled(culled: bool) -> void:
-	## Sets Eldar's meshes to SHADOWS_ONLY whenever camera pulls < 0.88m or FPS mode is active (0% helmet/pauldron/neck clipping!).
 	if _head_hidden == culled:
 		return
 	_head_hidden = culled
@@ -320,34 +538,12 @@ func set_first_person_culled(culled: bool) -> void:
 		left_weapon_mount.visible = (not culled) and (not is_keep_sheathed)
 
 func setup_locomotion_blend_tree() -> void:
-	## Clones AnimationLibrary per-rig and disables upper-arm/forearm/hand tracks on Walk/Run so AnimationPlayer NEVER
-	## overrides our natural arms-down stride or 4-directional Bannerlord combat poses with a 45-deg scarecrow A-pose!
-	if anim_player == null:
+	if _has_mixamo:
+		resume_mixamo_tree()
 		return
-	anim_player.callback_mode_process = AnimationPlayer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
-	var lib_names: Array[StringName] = anim_player.get_animation_library_list()
-	for lib_name: StringName in lib_names:
-		var orig_lib: AnimationLibrary = anim_player.get_animation_library(lib_name)
-		if orig_lib == null:
-			continue
-		var dup_lib := AnimationLibrary.new()
-		for anim_name: StringName in orig_lib.get_animation_list():
-			var src_anim: Animation = orig_lib.get_animation(anim_name)
-			if src_anim == null:
-				continue
-			var a: Animation = src_anim.duplicate(true) as Animation
-			var astr: String = String(anim_name)
-			if astr in ["Idle", "Walk", "Run", "Idle-loop", "Walk-loop", "Run-loop"]:
-				a.loop_mode = Animation.LOOP_LINEAR
-			if astr in ["Walk", "Run", "Walk-loop", "Run-loop"]:
-				for t_i: int in range(a.get_track_count()):
-					var tp: String = str(a.track_get_path(t_i))
-					if tp.contains("upper_arm") or tp.contains("lower_arm") or tp.contains("hand.") or tp.contains("shoulder"):
-						a.track_set_enabled(t_i, false)
-			dup_lib.add_animation(anim_name, a)
-		anim_player.remove_animation_library(lib_name)
-		anim_player.add_animation_library(lib_name, dup_lib)
-	play_anim(ANIM_IDLE)
+	if anim_player != null:
+		anim_player.callback_mode_process = AnimationPlayer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
+		play_anim(&"Idle-loop")
 
 func set_combat_upper_body_pose(active_combat: bool, phase: int = 0, attack_dir: int = 0, norm_t: float = 0.0, has_shield: bool = true) -> void:
 	_combat_pose_active = active_combat
@@ -355,21 +551,65 @@ func set_combat_upper_body_pose(active_combat: bool, phase: int = 0, attack_dir:
 	_combat_pose_dir = attack_dir
 	_combat_pose_t = clampf(norm_t, 0.0, 1.0)
 	_combat_has_shield = has_shield
+	if not _has_mixamo or _is_dead_anim:
+		return
+	if not active_combat:
+		_last_attack_trigger_phase = -1
+		if stance_mode == &"crossbow_aim":
+			set_mixamo_layers(_lower_clip, ANIM_RANGED_AIM, 1.0)
+		else:
+			set_mixamo_layers(_lower_clip, ANIM_IDLE_COMBAT, 0.0)
+		return
+	# Drive genuine Mixamo upper-body mocap clips via AnimationNodeBlend2 bone mask!
+	var upper_target: StringName = ANIM_IDLE_COMBAT
+	var restart: bool = false
+	match phase:
+		1, 2: # CHAMBER / ACTIVE — map 4-directional Bannerlord strikes to real Mixamo slash/chop/thrust clips!
+			match attack_dir:
+				0: upper_target = ANIM_SLASH_LEFT
+				1: upper_target = ANIM_SLASH_RIGHT
+				2: upper_target = ANIM_OVERHEAD
+				3: upper_target = ANIM_THRUST
+			if _last_attack_trigger_phase != phase or _last_attack_trigger_dir != attack_dir:
+				restart = (phase == 1)
+				_last_attack_trigger_phase = phase
+				_last_attack_trigger_dir = attack_dir
+		3: # RECOVERY
+			upper_target = ANIM_IDLE_COMBAT
+			_last_attack_trigger_phase = 3
+		4, 5: # BLOCKING / BASHING
+			upper_target = ANIM_BLOCK
+			_last_attack_trigger_phase = phase
+		6: # STAGGERED
+			upper_target = ANIM_FLINCH
+			restart = (_last_attack_trigger_phase != 6)
+			_last_attack_trigger_phase = 6
+		_:
+			upper_target = ANIM_IDLE_COMBAT
+			_last_attack_trigger_phase = 0
+	set_mixamo_layers(_lower_clip, upper_target, 1.0, restart)
 
 func update_locomotion_blend(speed_ratio: float) -> void:
+	if _is_dead_anim:
+		return
 	var sr: float = clampf(speed_ratio, 0.0, 1.0)
+	if _has_mixamo:
+		resume_mixamo_tree()
+		var lower_target: StringName
+		if sr > 0.65:
+			lower_target = ANIM_RUN_COMBAT if _combat_pose_active else ANIM_RUN
+		elif sr > 0.06:
+			lower_target = ANIM_WALK_COMBAT if _combat_pose_active else ANIM_WALK
+		else:
+			lower_target = ANIM_IDLE_COMBAT if _combat_pose_active else ANIM_IDLE_CALM
+		var want_upper_w: float = 1.0 if (_combat_pose_active or stance_mode == &"crossbow_aim") else 0.0
+		var want_upper_clip: StringName = ANIM_RANGED_AIM if (stance_mode == &"crossbow_aim" and not _combat_pose_active) else _upper_clip
+		set_mixamo_layers(lower_target, want_upper_clip, want_upper_w)
+		return
 	if sr > 0.06:
-		stance_mode = &"keep_walk_arms"
-		if anim_player != null:
-			var want_anim: StringName = ANIM_RUN if sr > 0.68 else ANIM_WALK
-			anim_player.speed_scale = lerpf(0.95, 1.45, sr)
-			play_anim(want_anim)
+		play_anim(&"Run-loop" if sr > 0.68 else &"Walk-loop")
 	else:
-		stance_mode = &"keep_relaxed"
-		if anim_player != null and anim_player.is_playing():
-			anim_player.stop()
-			_current_anim = &""
-		_apply_natural_stance(_stance_phase)
+		play_anim(&"Idle-loop")
 
 func get_leg_bone_rotation(bone_name: String = "thigh.L") -> Quaternion:
 	if skeleton == null:
@@ -380,8 +620,6 @@ func get_leg_bone_rotation(bone_name: String = "thigh.L") -> Quaternion:
 	return skeleton.get_bone_pose_rotation(idx)
 
 func set_keep_sheathed(sheathed: bool) -> void:
-	## Inside Blackthorne Keep Great Hall, Eldar keeps arms holstered/sheathed cleanly on his back/flank
-	## (eliminating drawn cross-body sword swing and horizontal tray shield indoors while keeping BoneAttachment3D <0.05m intact).
 	is_keep_sheathed = sheathed
 	if right_weapon_mount != null:
 		right_weapon_mount.visible = not sheathed
@@ -389,7 +627,6 @@ func set_keep_sheathed(sheathed: bool) -> void:
 		left_weapon_mount.visible = not sheathed
 
 func get_upper_arm_angle_from_vertical_deg() -> float:
-	## QA Helper: returns average angle (degrees) of upper_arm.L/R away from world -Y (T-pose=90, A-pose=45+, relaxed<30).
 	if skeleton == null:
 		return 0.0
 	skeleton.force_update_all_bone_transforms()
@@ -409,16 +646,30 @@ func get_upper_arm_angle_from_vertical_deg() -> float:
 
 func set_stance_mode(mode: StringName) -> void:
 	stance_mode = mode
+	if _has_mixamo and not _is_dead_anim:
+		resume_mixamo_tree()
+		match mode:
+			&"keep_relaxed", &"councilor_formal":
+				set_mixamo_layers(ANIM_IDLE_CALM, ANIM_IDLE_CALM, 0.0)
+			&"crossbow_aim":
+				set_mixamo_layers(ANIM_RANGED_AIM, ANIM_RANGED_AIM, 1.0)
+			&"shieldwall_brace":
+				set_mixamo_layers(ANIM_IDLE_COMBAT, ANIM_BLOCK, 1.0)
+			&"sovereign_ready", &"halberd_guard":
+				set_mixamo_layers(ANIM_IDLE_COMBAT, ANIM_IDLE_COMBAT, 1.0)
+			_:
+				set_mixamo_layers(ANIM_IDLE_CALM, ANIM_IDLE_CALM, 0.0)
+		return
 	if mode == &"councilor_formal":
-		# Relaxed courtier GLBs already have baked Idle-loop breathing in natural lowered-arm rest pose!
 		if anim_player != null and anim_player.has_animation("Idle-loop"):
-			play_anim(ANIM_IDLE)
+			play_anim(&"Idle-loop")
 			return
 	if mode != &"none" and anim_player != null:
 		anim_player.stop()
-		_apply_natural_stance(0.0)
+		_apply_courtier_stance(0.0)
 
 func _aim_bone_direction(bname: String, child_name: String, desired_dir: Vector3) -> void:
+	# Used ONLY for 20-bone non-combat Keep courtiers without Mixamo skeleton
 	if skeleton == null or not _rest_pose_cache.has(bname) or not _rest_pose_cache.has(child_name):
 		return
 	var b_info: Dictionary = _rest_pose_cache[bname] as Dictionary
@@ -429,8 +680,7 @@ func _aim_bone_direction(bname: String, child_name: String, desired_dir: Vector3
 	var rest_dir: Vector3 = (c_rest.origin - b_rest.origin).normalized()
 	if rest_dir.length_squared() < 0.001:
 		return
-	var tgt: Vector3 = desired_dir.normalized()
-	var world_delta := Quaternion(rest_dir, tgt)
+	var world_delta := Quaternion(rest_dir, desired_dir.normalized())
 	var rest_q: Quaternion = b_rest.basis.get_rotation_quaternion()
 	var target_global_q: Quaternion = world_delta * rest_q
 	var parent_idx: int = skeleton.get_bone_parent(b_idx)
@@ -442,84 +692,26 @@ func _aim_bone_direction(bname: String, child_name: String, desired_dir: Vector3
 	skeleton.set_bone_pose_rotation(b_idx, local_q)
 	skeleton.force_update_bone_child_transform(b_idx)
 
-func _apply_natural_stance(t: float) -> void:
-	if skeleton == null or stance_mode == &"none":
+func _apply_courtier_stance(t: float) -> void:
+	# Strictly for 20-bone civilian Keep courtiers (Aliya, Korvin, Alistair) that do not use the 28-bone combat rig
+	if _has_mixamo or skeleton == null or stance_mode == &"none":
 		return
 	var breath: float = sin(t * 1.65) * 0.025
 	if _rest_pose_cache.has("chest"):
 		var ch_idx: int = int((_rest_pose_cache["chest"] as Dictionary)["idx"])
 		var ch_rest_q: Quaternion = skeleton.get_bone_rest(ch_idx).basis.get_rotation_quaternion()
 		skeleton.set_bone_pose_rotation(ch_idx, ch_rest_q * Quaternion.from_euler(Vector3(breath, 0.0, 0.0)))
-	match stance_mode:
-		&"keep_relaxed":
-			# Relaxed Great Hall stance: arms hung naturally beside hips (zero outward A-pose flare!)
-			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.04, -0.996, -0.05))
-			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(-0.03, -0.985, -0.15))
-			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.04, -0.996, -0.05))
-			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(0.03, -0.985, -0.15))
-		&"keep_walk_arms":
-			# Natural arms-down stride swing pulled 25-deg inward beside hips (eliminates flared walk arms!)
-			var swing: float = sin(t * 7.2) * 0.22
-			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.03, -0.975, -0.06 + swing))
-			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(-0.02, -0.94, -0.20 + swing * 0.80))
-			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.03, -0.975, -0.06 - swing))
-			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(0.02, -0.94, -0.20 - swing * 0.80))
-		&"sovereign_ready":
-			# Dignified regal standing stance (+Z forward in skeleton space): sword poised forward-up, shield braced vertically on outer left forearm
-			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.20, -0.88, 0.42))
-			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(-0.14, -0.42, 0.89))
-			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.22, -0.88, 0.42))
-			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(0.08, -0.52, 0.85))
-		&"shieldwall_brace":
-			# Battle-ready medieval shieldwall guard (+Z forward): left shield vertical & forward, right weapon held ready-upward
-			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.22, -0.84, 0.49))
-			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(-0.12, -0.28, 0.95))
-			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.18, -0.78, 0.59))
-			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(-0.16, -0.22, 0.96))
-		&"crossbow_aim":
-			# Grounded two-handed arbalest aim stance (+Z forward, upper arms < 35 deg from torso — ZERO 90-deg T-pose!)
-			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.14, -0.86, 0.49))
-			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(0.10, -0.14, 0.98))
-			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.16, -0.84, 0.52))
-			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(-0.28, -0.08, 0.95))
-		&"councilor_formal":
-			# Dignified aristocratic standing stance: arms naturally down at sides, forearms gently folded forward (+Z)
-			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.12, -0.98, 0.14))
-			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(0.28, -0.74, 0.60))
-			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.12, -0.98, 0.14))
-			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(-0.28, -0.74, 0.60))
-		&"aliya_regal":
-			# Graceful poised noblewoman stance: eliminates outward chicken-wing elbow flare completely!
-			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.08, -0.99, 0.08))
-			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(0.22, -0.84, 0.48))
-			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.08, -0.99, 0.08))
-			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(-0.22, -0.84, 0.48))
-		&"halberd_guard":
-			# Marshal standing at attention holding halberd upright in right hand (+Z forward), left arm relaxed at side
-			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.18, -0.88, 0.44))
-			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(-0.06, -0.22, 0.97))
-			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.12, -0.98, 0.12))
-			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(-0.16, -0.82, 0.54))
+	if stance_mode == &"aliya_regal":
+		_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.08, -0.99, 0.08))
+		_aim_bone_direction("lower_arm.R", "hand.R", Vector3(0.22, -0.84, 0.48))
+		_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.08, -0.99, 0.08))
+		_aim_bone_direction("lower_arm.L", "hand.L", Vector3(-0.22, -0.84, 0.48))
+	elif stance_mode == &"councilor_formal":
+		_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.12, -0.98, 0.14))
+		_aim_bone_direction("lower_arm.R", "hand.R", Vector3(0.28, -0.74, 0.60))
+		_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.12, -0.98, 0.14))
+		_aim_bone_direction("lower_arm.L", "hand.L", Vector3(-0.28, -0.74, 0.60))
 	skeleton.force_update_all_bone_transforms()
-	if right_socket != null:
-		right_socket.on_skeleton_update()
-		if equipped_right != null and right_weapon_mount != null and right_weapon_mount.visible:
-			if stance_mode == &"crossbow_aim":
-				_align_right_weapon_in_rig_space(Vector3(0.0, 0.06, 0.998), Vector3.UP)
-			elif stance_mode == &"halberd_guard":
-				_align_right_weapon_in_rig_space(Vector3(-0.04, 0.99, 0.14), Vector3(0.0, 0.0, 1.0))
-			elif stance_mode == &"shieldwall_brace" or stance_mode == &"sovereign_ready":
-				if equipped_right.weapon_type == WeaponData.WeaponType.MELEE_POLEARM:
-					_align_right_weapon_in_rig_space(Vector3(-0.08, 0.88, 0.47), Vector3(0.0, 0.0, 1.0))
-				else:
-					_align_right_weapon_in_rig_space(Vector3(-0.16, 0.74, 0.65), Vector3(0.0, 0.0, 1.0))
-	if left_socket != null:
-		left_socket.on_skeleton_update()
-		if equipped_left != null and left_weapon_mount != null and left_weapon_mount.visible and equipped_left.weapon_type == WeaponData.WeaponType.SHIELD:
-			if stance_mode == &"shieldwall_brace":
-				_align_left_shield_in_rig_space(Vector3(0.18, 0.0, 0.98))
-			else:
-				_align_left_shield_in_rig_space(Vector3(0.52, 0.0, 0.85))
 
 func _collect_rig_nodes(node: Node) -> void:
 	if node is Skeleton3D and skeleton == null:
@@ -532,7 +724,6 @@ func _collect_rig_nodes(node: Node) -> void:
 		_collect_rig_nodes(child)
 
 func _create_socket_hierarchy() -> void:
-	# Right Hand Weapon Socket: Skeleton3D -> BoneAttachment3D -> GripOffset -> WeaponMount
 	right_socket = _attach_socket(&"weapon_socket_r", "RightHandSocket")
 	right_grip_offset = Node3D.new()
 	right_grip_offset.name = "RightGripOffset"
@@ -542,7 +733,6 @@ func _create_socket_hierarchy() -> void:
 	right_weapon_mount.scale = Vector3.ONE
 	right_grip_offset.add_child(right_weapon_mount)
 
-	# Left Hand Shield / Standard Socket
 	left_socket = _attach_socket(&"weapon_socket_l", "LeftHandSocket")
 	left_grip_offset = Node3D.new()
 	left_grip_offset.name = "LeftGripOffset"
@@ -552,7 +742,6 @@ func _create_socket_hierarchy() -> void:
 	left_weapon_mount.scale = Vector3.ONE
 	left_grip_offset.add_child(left_weapon_mount)
 
-	# Back Holster Socket
 	back_socket = _attach_socket(&"back_socket", "BackSocket")
 	back_weapon_mount = Node3D.new()
 	back_weapon_mount.name = "BackWeaponMount"
@@ -590,11 +779,9 @@ func equip_weapon(weapon: WeaponData) -> bool:
 	grip.position = weapon.grip_offset_pos
 	grip.rotation_degrees = weapon.grip_offset_rot_deg
 	mount.add_child(w_inst)
-	# Enforce grounded matte dark-iron/oak PBR on shields & weapons so Cedric's halberd & shields NEVER glow pure white!
 	if weapon.weapon_id == "wpn_kite_shield" or weapon.weapon_id == "wpn_black_banner_halberd" or weapon.weapon_id == "wpn_garamov_longsword":
 		apply_matte_weapon_materials(w_inst)
 
-	# Standard TipMarker / MuzzlePoint inside weapon mount (Rule #104)
 	var tip := Marker3D.new()
 	tip.name = "TipMarker"
 	tip.position = Vector3(0.0, 0.0, -weapon.reach_meters * 0.65)
@@ -623,7 +810,6 @@ static func apply_matte_weapon_materials(node: Node) -> void:
 						1.0
 					)
 					if mname.contains("wood") or mname.contains("leather"):
-						# Weathered dark bog-oak / blackened steel face (eliminates bright tan plywood shield look!)
 						bm.albedo_color = Color(0.13, 0.125, 0.12)
 						bm.metallic = 0.24
 						bm.roughness = 0.72
@@ -643,11 +829,43 @@ static func apply_matte_weapon_materials(node: Node) -> void:
 		apply_matte_weapon_materials(c)
 
 func play_anim(anim_name: StringName, force_restart: bool = false) -> void:
+	if _is_dead_anim:
+		return
+	if _has_mixamo:
+		resume_mixamo_tree()
+		match anim_name:
+			ANIM_IDLE, &"Idle-loop", &"Idle":
+				set_mixamo_layers(ANIM_IDLE_COMBAT, ANIM_IDLE_COMBAT, 0.0)
+			ANIM_IDLE_CALM:
+				set_mixamo_layers(ANIM_IDLE_CALM, ANIM_IDLE_CALM, 0.0)
+			ANIM_WALK, ANIM_WALK_COMBAT, &"Walk-loop", &"Walk":
+				var w_upper: float = 1.0 if stance_mode == &"crossbow_aim" else 0.0
+				var u_clip: StringName = ANIM_RANGED_AIM if stance_mode == &"crossbow_aim" else ANIM_IDLE_COMBAT
+				set_mixamo_layers(ANIM_WALK_COMBAT, u_clip, w_upper)
+			ANIM_RUN, ANIM_RUN_COMBAT, &"Run-loop", &"Run":
+				var r_upper: float = 1.0 if stance_mode == &"crossbow_aim" else 0.0
+				var ru_clip: StringName = ANIM_RANGED_AIM if stance_mode == &"crossbow_aim" else ANIM_IDLE_COMBAT
+				set_mixamo_layers(ANIM_RUN_COMBAT, ru_clip, r_upper)
+			ANIM_BLOCK, &"Block_Shieldwall":
+				set_mixamo_layers(ANIM_IDLE_COMBAT, ANIM_BLOCK, 1.0)
+			ANIM_ATTACK, ANIM_SLASH_LEFT, ANIM_SLASH_RIGHT, ANIM_OVERHEAD, ANIM_THRUST, &"Attack_Slash":
+				var atk_clip: StringName = anim_name if anim_player.has_animation(anim_name) else ANIM_SLASH_LEFT
+				set_mixamo_layers(ANIM_IDLE_COMBAT, atk_clip, 1.0, force_restart)
+			ANIM_FLINCH, &"Hit_Flinch":
+				set_mixamo_layers(_lower_clip, ANIM_FLINCH, 1.0, force_restart)
+			ANIM_RANGED_AIM:
+				set_mixamo_layers(ANIM_RANGED_AIM, ANIM_RANGED_AIM, 1.0)
+			ANIM_BATTLECRY:
+				set_mixamo_layers(ANIM_IDLE_COMBAT, ANIM_BATTLECRY, 1.0, force_restart)
+			_:
+				if anim_player.has_animation(anim_name):
+					set_mixamo_layers(anim_name, anim_name, 0.0)
+		_current_anim = anim_name
+		return
 	if anim_player == null:
 		return
 	var target: String = String(anim_name)
 	if not anim_player.has_animation(target):
-		# Try without -loop suffix fallback
 		var alt: String = target.replace("-loop", "")
 		if anim_player.has_animation(alt):
 			target = alt
@@ -658,7 +876,6 @@ func play_anim(anim_name: StringName, force_restart: bool = false) -> void:
 	var anim: Animation = anim_player.get_animation(target)
 	if anim != null and (target.ends_with("-loop") or target == "Idle" or target == "Walk" or target == "Run"):
 		anim.loop_mode = Animation.LOOP_LINEAR
-	# Use 0.0 blend so Godot 4.8 AnimationMixer immediately activates skeletal leg tracks without blend-lock!
 	anim_player.play(target, 0.0)
 	_current_anim = StringName(target)
 
@@ -671,133 +888,7 @@ func trigger_hit_flash() -> void:
 		if is_instance_valid(mi):
 			mi.set_instance_shader_parameter(&"flash_amount", 1.0)
 
-func _align_right_weapon_in_rig_space(blade_dir_rig: Vector3, edge_hint_rig: Vector3 = Vector3(0.0, 0.0, 1.0)) -> void:
-	## All weapon GLBs (longsword, halberd, crossbow) run along local +Y!
-	## Aligns right_grip_offset strictly in world space so blade/barrel NEVER skewers horizontally across waist!
-	if right_socket == null or right_grip_offset == null:
-		return
-	var rig_b: Basis = global_transform.basis.orthonormalized()
-	var y_axis: Vector3 = (rig_b * blade_dir_rig.normalized()).normalized()
-	var z_hint: Vector3 = (rig_b * edge_hint_rig.normalized()).normalized()
-	if absf(y_axis.dot(z_hint)) > 0.96:
-		z_hint = rig_b * Vector3.RIGHT
-	var x_axis: Vector3 = y_axis.cross(z_hint).normalized()
-	var z_axis: Vector3 = x_axis.cross(y_axis).normalized()
-	var desired_world_b := Basis(x_axis, y_axis, z_axis).orthonormalized()
-	var sock_b: Basis = right_socket.global_transform.basis.orthonormalized()
-	right_grip_offset.basis = (sock_b.inverse() * desired_world_b).orthonormalized()
-	right_grip_offset.position = _recoil_offset
-
-func _align_left_shield_in_rig_space(face_dir_rig: Vector3) -> void:
-	## Keeps wpn_kite_shield strictly VERTICAL (+Y = world UP) with armored iron face OUTWARD (wooden grip straps against forearm)!
-	## Note: wpn_kite_shield.glb armored face points along local -Z, wooden straps along local +Z!
-	if left_socket == null or left_grip_offset == null:
-		return
-	var rig_b: Basis = global_transform.basis.orthonormalized()
-	var outer_w: Vector3 = rig_b * face_dir_rig.normalized()
-	outer_w.y = 0.0
-	outer_w = outer_w.normalized() if outer_w.length_squared() > 0.001 else rig_b.z.normalized()
-	var z_axis: Vector3 = -outer_w
-	var up_w: Vector3 = Vector3.UP
-	var right_w: Vector3 = up_w.cross(z_axis).normalized()
-	var desired_world_b := Basis(right_w, up_w, z_axis).orthonormalized()
-	var sock_b: Basis = left_socket.global_transform.basis.orthonormalized()
-	left_grip_offset.basis = (sock_b.inverse() * desired_world_b).orthonormalized()
-	left_grip_offset.position = Vector3.ZERO
-
-func _apply_combat_upper_body_pose() -> void:
-	if skeleton == null:
-		return
-	# char_eldar_garamov.glb is +Z FORWARD in skeleton local space (-X = right side, +X = left side).
-	# Phase: 0=IDLE, 1=CHAMBER, 2=ACTIVE, 3=RECOVERY, 4=BLOCKING, 5=BASHING, 6=STAGGERED
-	# Dir: 0=LEFT, 1=RIGHT, 2=OVERHEAD, 3=THRUST
-	var r_up := Vector3(-0.24, -0.84, 0.48)
-	var r_lo := Vector3(-0.18, -0.34, 0.92)
-	var l_up := Vector3(0.26, -0.82, 0.50)
-	var l_lo := Vector3(0.12, -0.38, 0.91)
-	var blade_dir := Vector3(-0.22, 0.72, 0.66)
-	var shield_face := Vector3(0.55, 0.0, 0.83)
-	match _combat_pose_phase:
-		1: # CHAMBER — clear Bannerlord 4-directional windups
-			match _combat_pose_dir:
-				0: # LEFT slash windup (coil right hand at right flank)
-					r_up = Vector3(-0.52, -0.54, 0.66)
-					r_lo = Vector3(-0.44, 0.24, 0.86)
-					blade_dir = Vector3(-0.76, 0.56, 0.33)
-				1: # RIGHT slash windup (draw hilt across front-left chest)
-					r_up = Vector3(0.18, -0.62, 0.76)
-					r_lo = Vector3(0.52, 0.14, 0.84)
-					blade_dir = Vector3(0.68, 0.54, 0.49)
-				2: # OVERHEAD chop windup (raise hilt cleanly above right brow)
-					r_up = Vector3(-0.22, 0.70, 0.68)
-					r_lo = Vector3(-0.12, 0.84, 0.53)
-					blade_dir = Vector3(-0.14, 0.92, -0.36)
-				3: # THRUST windup (draw hilt back beside right hip, blade aimed dead forward!)
-					r_up = Vector3(-0.28, -0.78, -0.55)
-					r_lo = Vector3(-0.12, -0.16, 0.98)
-					blade_dir = Vector3(-0.08, 0.10, 0.99)
-		2: # ACTIVE — crisp forward strike arcs across front!
-			var s: float = clampf(_combat_pose_t, 0.0, 1.0)
-			match _combat_pose_dir:
-				0: # LEFT -> sweep right-to-left in front
-					r_up = Vector3(-0.52, -0.54, 0.66).lerp(Vector3(0.32, -0.56, 0.76), s)
-					r_lo = Vector3(-0.44, 0.24, 0.86).lerp(Vector3(0.56, -0.14, 0.81), s)
-					blade_dir = Vector3(-0.76, 0.56, 0.33).lerp(Vector3(0.70, -0.06, 0.71), s)
-				1: # RIGHT -> sweep left-to-right in front
-					r_up = Vector3(0.18, -0.62, 0.76).lerp(Vector3(-0.50, -0.54, 0.68), s)
-					r_lo = Vector3(0.52, 0.14, 0.84).lerp(Vector3(-0.58, -0.14, 0.80), s)
-					blade_dir = Vector3(0.68, 0.54, 0.49).lerp(Vector3(-0.74, -0.06, 0.67), s)
-				2: # OVERHEAD -> chop downward cleanly in front
-					r_up = Vector3(-0.22, 0.70, 0.68).lerp(Vector3(-0.16, -0.74, 0.65), s)
-					r_lo = Vector3(-0.12, 0.84, 0.53).lerp(Vector3(-0.08, -0.52, 0.85), s)
-					blade_dir = Vector3(-0.14, 0.92, -0.36).lerp(Vector3(-0.10, -0.22, 0.97), s)
-				3: # THRUST -> lunge blade straight forward (+Z)!
-					r_up = Vector3(-0.28, -0.78, -0.55).lerp(Vector3(-0.10, -0.18, 0.98), s)
-					r_lo = Vector3(-0.12, -0.16, 0.98).lerp(Vector3(-0.04, 0.04, 0.99), s)
-					blade_dir = Vector3(-0.04, 0.06, 0.997)
-		3: # RECOVERY — tight guard return
-			r_up = Vector3(-0.22, -0.82, 0.53)
-			r_lo = Vector3(-0.16, -0.36, 0.92)
-			blade_dir = Vector3(-0.20, 0.68, 0.70)
-		4: # BLOCKING — kite shield held VERTICALLY across CENTER CHEST at shoulder-to-waist height (NEVER raised above ears!)
-			if _combat_has_shield:
-				l_up = Vector3(0.22, -0.78, 0.58)
-				l_lo = Vector3(-0.46, -0.14, 0.87)
-				r_up = Vector3(-0.22, -0.88, 0.42)
-				r_lo = Vector3(-0.18, -0.44, 0.88)
-				blade_dir = Vector3(-0.24, 0.76, 0.60)
-				shield_face = Vector3(0.0, 0.0, 1.0)
-			else:
-				r_up = Vector3(0.10, -0.35, 0.93)
-				r_lo = Vector3(-0.36, 0.18, 0.91)
-				blade_dir = Vector3(0.45, 0.82, 0.35)
-		5: # BASHING — shove vertical kite shield straight forward (+Z)!
-			l_up = Vector3(0.08, -0.22, 0.97)
-			l_lo = Vector3(-0.22, 0.06, 0.97)
-			shield_face = Vector3(0.0, 0.0, 1.0)
-		6: # STAGGERED — compact recoiled guard (zero wide T-pose flare!)
-			r_up = Vector3(-0.34, -0.78, 0.52)
-			r_lo = Vector3(-0.36, -0.40, 0.84)
-			l_up = Vector3(0.34, -0.78, 0.52)
-			l_lo = Vector3(0.36, -0.40, 0.84)
-			blade_dir = Vector3(-0.38, 0.64, 0.66)
-			shield_face = Vector3(0.65, 0.0, 0.76)
-	_aim_bone_direction("upper_arm.R", "lower_arm.R", r_up)
-	_aim_bone_direction("lower_arm.R", "hand.R", r_lo)
-	_aim_bone_direction("upper_arm.L", "lower_arm.L", l_up)
-	_aim_bone_direction("lower_arm.L", "hand.L", l_lo)
-	skeleton.force_update_all_bone_transforms()
-	if right_socket != null:
-		right_socket.on_skeleton_update()
-		if equipped_right != null and not is_keep_sheathed:
-			_align_right_weapon_in_rig_space(blade_dir, Vector3(0.0, 0.0, 1.0))
-	if left_socket != null:
-		left_socket.on_skeleton_update()
-		if equipped_left != null and not is_keep_sheathed and equipped_left.weapon_type == WeaponData.WeaponType.SHIELD:
-			_align_left_shield_in_rig_space(shield_face)
-
 func get_right_hand_to_weapon_world_dist() -> float:
-	## QA Helper: exact world distance (m) from hand.R bone to right_weapon_mount origin (must be <= 0.12m, never at waist!).
 	if skeleton == null or right_weapon_mount == null:
 		return 999.0
 	var h_idx: int = skeleton.find_bone("hand.R")
@@ -810,7 +901,6 @@ func get_right_hand_to_weapon_world_dist() -> float:
 	return hand_w.distance_to(right_weapon_mount.global_position)
 
 func get_left_hand_to_shield_world_dist() -> float:
-	## QA Helper: exact world distance (m) from hand.L bone to left_weapon_mount origin (must be <= 0.15m!).
 	if skeleton == null or left_weapon_mount == null:
 		return 999.0
 	var h_idx: int = skeleton.find_bone("hand.L")
@@ -823,31 +913,20 @@ func get_left_hand_to_shield_world_dist() -> float:
 	return hand_w.distance_to(left_weapon_mount.global_position)
 
 func get_shield_verticality_dot() -> float:
-	## QA Helper: abs(dot(shield_up, Vector3.UP)) — must be > 0.85 (strictly vertical, NEVER flat dinner-tray!).
 	if left_weapon_mount == null:
 		return 0.0
 	return absf(left_weapon_mount.global_transform.basis.y.normalized().dot(Vector3.UP))
 
 func flatten_corpse_limbs() -> void:
-	## Straightens thighs, shins & relaxes arms flush to torso on death (eliminates rigid bent-knee lawn-chair V-shape!).
+	if _has_mixamo:
+		play_mixamo_death()
+		return
 	_combat_pose_active = false
 	stance_mode = &"none"
 	if anim_player != null and anim_player.is_playing():
 		anim_player.stop()
-	if skeleton == null:
-		return
-	for bname: String in ["pelvis", "spine", "chest", "thigh.L", "thigh.R", "shin.L", "shin.R", "foot.L", "foot.R"]:
-		var bi: int = skeleton.find_bone(bname)
-		if bi >= 0:
-			skeleton.set_bone_pose_rotation(bi, skeleton.get_bone_rest(bi).basis.get_rotation_quaternion())
-	_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.18, -0.96, 0.18))
-	_aim_bone_direction("lower_arm.R", "hand.R", Vector3(-0.22, -0.94, 0.24))
-	_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.18, -0.96, 0.18))
-	_aim_bone_direction("lower_arm.L", "hand.L", Vector3(0.22, -0.94, 0.24))
-	skeleton.force_update_all_bone_transforms()
 
 func get_blade_combat_idle_up_forward_dot() -> float:
-	## QA Helper: verifies sword blade (+Y axis of right_weapon_mount) points UP-FORWARD, never sideways across waist!
 	if right_weapon_mount == null:
 		return 0.0
 	var blade_w: Vector3 = right_weapon_mount.global_transform.basis.y.normalized()
@@ -855,26 +934,19 @@ func get_blade_combat_idle_up_forward_dot() -> float:
 	return blade_w.dot(want_w)
 
 func get_shield_block_alignment_dot(cam_fwd: Vector3) -> float:
-	## QA Helper: returns dot(-shield_armored_normal, cam_fwd). Armored outer face is local -Z, so -(-Z) = +Z -> dot < -0.75 when facing opponent!
 	if left_weapon_mount == null:
 		return 0.0
 	var armored_out: Vector3 = -left_weapon_mount.global_transform.basis.z.normalized()
 	return (-armored_out).dot(cam_fwd.normalized())
 
 func _process(delta: float) -> void:
-	if _combat_pose_active:
-		_apply_combat_upper_body_pose()
-	elif stance_mode != &"none" and stance_mode != &"councilor_formal":
+	if not _has_mixamo and stance_mode != &"none" and stance_mode != &"councilor_formal":
 		_stance_phase += delta
-		_apply_natural_stance(_stance_phase)
+		_apply_courtier_stance(_stance_phase)
 
 func _physics_process(delta: float) -> void:
-	if _combat_pose_active:
-		_apply_combat_upper_body_pose()
-	elif stance_mode != &"none" and stance_mode != &"councilor_formal":
-		_stance_phase += delta
-		_apply_natural_stance(_stance_phase)
-
+	if _has_mixamo:
+		_sync_cape_to_chest(_is_dead_anim)
 	# Damped harmonic spring recoil on GripOffset (Rule #106)
 	if right_grip_offset != null and equipped_right != null:
 		var stiffness: float = 180.0
@@ -895,7 +967,6 @@ func _physics_process(delta: float) -> void:
 					mi.set_instance_shader_parameter(&"flash_amount", 0.0)
 
 func measure_hand_to_weapon_distance(hand: String = "right") -> float:
-	## Exact QA metric: Euclidean distance (m) between skeleton socket bone pose and WeaponMount grip origin.
 	if skeleton == null:
 		return 999.0
 	var bname: String = "weapon_socket_l" if hand == "left" else "weapon_socket_r"

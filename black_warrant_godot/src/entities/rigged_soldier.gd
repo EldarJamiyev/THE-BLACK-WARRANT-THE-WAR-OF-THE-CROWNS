@@ -270,6 +270,9 @@ func step_ai(delta: float, all_units: Array[RiggedSoldier], order: String, token
 	if is_dead:
 		if not _death_initialized:
 			_init_surface_aligned_death()
+		if rig != null and rig.has_mixamo_library():
+			# Real Mixamo death_flat animation collapses the soldier cleanly onto the floor in-place!
+			return
 		if _death_collapse_t < 1.0:
 			_death_collapse_t = minf(1.0, _death_collapse_t + delta * 2.6)
 			var ease_t: float = 1.0 - pow(1.0 - _death_collapse_t, 2.0)
@@ -335,8 +338,9 @@ func step_ai(delta: float, all_units: Array[RiggedSoldier], order: String, token
 					move_mult = 1.05
 				elif dist > 3.4 and _target_unit.global_position.z < 2.2:
 					# Hold tight defensive shieldwall on south crest (does NOT rush up the arch!)
-					var face_b: Basis = Basis.looking_at(dir_enemy, Vector3.UP)
-					basis = basis.slerp(face_b, 1.0 - exp(-10.0 * delta))
+					var face_b: Basis = Basis.looking_at(dir_enemy, Vector3.UP).orthonormalized()
+					var cur_q: Quaternion = basis.orthonormalized().get_rotation_quaternion()
+					basis = Basis(cur_q.slerp(face_b.get_rotation_quaternion(), 1.0 - exp(-10.0 * delta))).orthonormalized()
 					if rig != null:
 						rig.play_anim(WeaponSocketRig.ANIM_BLOCK)
 					return
@@ -365,9 +369,10 @@ func step_ai(delta: float, all_units: Array[RiggedSoldier], order: String, token
 		steer.y = 0.0
 		var move_dir: Vector3 = steer.normalized() if steer.length_squared() > 0.001 else dir
 
-		# Smooth quaternion facing along movement direction
-		var target_basis: Basis = Basis.looking_at(move_dir, Vector3.UP)
-		basis = basis.slerp(target_basis, 1.0 - exp(-9.0 * delta))
+		# Smooth orthonormal quaternion facing along movement direction
+		var target_basis: Basis = Basis.looking_at(move_dir, Vector3.UP).orthonormalized()
+		var move_q: Quaternion = basis.orthonormalized().get_rotation_quaternion()
+		basis = Basis(move_q.slerp(target_basis.get_rotation_quaternion(), 1.0 - exp(-9.0 * delta))).orthonormalized()
 
 		# Smooth arch-climbing locomotion constrained strictly to walkable bank & bridge corridor (zero river entry!)
 		var step_xz: Vector3 = Vector3(move_dir.x, 0.0, move_dir.z) * (unit_data.move_speed * move_mult * delta)
@@ -400,8 +405,9 @@ func step_ai(delta: float, all_units: Array[RiggedSoldier], order: String, token
 				global_position.x = clampf(global_position.x, -BRIDGE_HALF_WIDTH + 0.18, BRIDGE_HALF_WIDTH - 0.18)
 			snap_to_walkable_surface()
 
-		var face_basis: Basis = Basis.looking_at(dir_enemy, Vector3.UP)
-		basis = basis.slerp(face_basis, 1.0 - exp(-10.0 * delta))
+		var face_basis: Basis = Basis.looking_at(dir_enemy, Vector3.UP).orthonormalized()
+		var combat_q: Quaternion = basis.orthonormalized().get_rotation_quaternion()
+		basis = Basis(combat_q.slerp(face_basis.get_rotation_quaternion(), 1.0 - exp(-10.0 * delta))).orthonormalized()
 
 		if _attack_cd <= 0.0:
 			var got_token: bool = is_ranged or tokens.request_token(get_instance_id(), _target_unit.get_instance_id())
