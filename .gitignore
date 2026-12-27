@@ -13,10 +13,7 @@ __pycache__/
 *.blend1
 .blender-8k.lock
 assets/studio_8k_master/
-scratch/raw_3d/
-scratch/pbr-cache/
-scratch/sketchfab/
-scratch/qa/
+scratch/
 black_warrant_godot/.godot/
 
 # Google Drive for Desktop temp and metadata files
