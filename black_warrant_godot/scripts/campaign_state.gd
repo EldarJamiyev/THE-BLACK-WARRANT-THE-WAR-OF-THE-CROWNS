@@ -971,6 +971,22 @@ func get_character_jurisdiction(char_id: String) -> String:
 func _winter_ledger_parley_note(char_id: String) -> String:
 	if winter_ledger_choice.is_empty():
 		return ""
+	if winter_ledger_followup_resolved:
+		match winter_ledger_choice:
+			"reweigh":
+				match char_id:
+					"mathias_wrenford": return " The independent count is entered beside my original roll; the eleven-sack variance is confirmed, but its cause remains unknown."
+					"garran_holt": return " The witnessed count is entered; no finding identifies a culprit or authorizes an accusation."
+				"ysabet_marlowe": return " The 12 SM count fee is closed in the treasury record; no grain purchase or delivery was made."
+			"reserve_order":
+				match char_id:
+					"mathias_wrenford": return " I recorded the inspected two-tonne delivery only after the store hands signed its receipt."
+					"garran_holt": return " The inspected two-tonne delivery is now physically in store; its receipt does not resolve the earlier variance."
+					"ysabet_marlowe": return " The 18 SM reserve order is closed against a received two-tonne delivery; the original variance remains separate."
+			"hold":
+				match char_id:
+					"mathias_wrenford": return " The original and current entries remain side by side; the provisional account is still open and no cause is established."
+					"garran_holt": return " No independent inspection took place; the account remains provisional and the store was not adjusted."
 	match winter_ledger_choice:
 		"reweigh":
 			match char_id:
