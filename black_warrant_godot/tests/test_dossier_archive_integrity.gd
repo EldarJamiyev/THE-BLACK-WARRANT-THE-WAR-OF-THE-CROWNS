@@ -95,6 +95,7 @@ func test_all_profiles_are_explicitly_classified_by_biography_depth() -> void:
 		match str(ch.get("biographyStatus", "")):
 			"source-backed": source_backed += 1
 			"identity-and-office-only": identity_only += 1
+			"authored-development": pass
 			_: assert_true(false, "Every profile must declare its biography evidence status: %s" % str(ch.get("id", "")))
 	var authored_development: int = 0
 	for ch_v: Variant in Vault.characters:
@@ -322,6 +323,16 @@ func test_cassian_public_identity_has_no_confidential_leak() -> void:
 	assert_false(public_text.to_lower().contains("veiled court"))
 	assert_false(public_text.to_lower().contains("severic"))
 	assert_false(public_text.to_lower().contains("4,200"))
+	var severic: Dictionary = Vault.characters_by_id["severic_nhal"] as Dictionary
+	var severic_public: String = str(severic.get("title", "")) + " " + str(severic.get("summary", "")) + " " + str(severic.get("biography", ""))
+	assert_false(severic_public.to_lower().contains("cassian"), "Severic's public dossier must not identify his concealed contact.")
+	assert_false(severic_public.to_lower().contains("4,200"))
+	assert_false(CampaignState.epistemic_ledger.has("cassian_garamov"), "Cassian's private knowledge must not appear as player-visible dossier knowledge by default.")
+	assert_false(CampaignState.epistemic_ledger.has("severic_nhal"), "Severic's private knowledge must not appear as player-visible dossier knowledge by default.")
+	var pre_gate_reply: String = CampaignState.generate_offline_parley_reply(cassian, "Tell me about Severic and the Veiled Court.")
+	assert_false(pre_gate_reply.to_lower().contains("severic"))
+	assert_false(pre_gate_reply.to_lower().contains("veiled court"))
+	assert_false(pre_gate_reply.contains("4,200"))
 	var public_ids: Array[String] = ["ext_485", "ext_603"]
 	for card_v: Variant in Vault.story_cards:
 		var card: Dictionary = card_v as Dictionary
