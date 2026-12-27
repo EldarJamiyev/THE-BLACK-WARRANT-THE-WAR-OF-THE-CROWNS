@@ -438,7 +438,8 @@ func apply_character_regalia(archetype: StringName) -> void:
 	var chest_att: BoneAttachment3D = _attach_socket(&"chest", "RegaliaChest")
 	match archetype:
 		&"eldar":
-			_add_flowing_cape(chest_att, Color(0.07, 0.075, 0.09), Color(0.42, 0.09, 0.10), 1.30, 0.62)
+			# Custom sculpted Eldar Garamov GLB already includes its native dark heraldic cloak (skip duplicate procedural cape!)
+			pass
 		&"cedric":
 			_add_flowing_cape(chest_att, Color(0.10, 0.105, 0.12), Color(0.36, 0.09, 0.10), 1.22, 0.58)
 		&"black_banner":
