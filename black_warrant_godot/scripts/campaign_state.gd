@@ -43,6 +43,7 @@ var elector_standings: Dictionary = {
 var deep_reach_survey_pct: Array = [78, 62, 44, 26, 12]
 var winter_ledger_choice: String = "" # reweigh, reserve_order or hold; persisted Day 3 story branch.
 var winter_ledger_followup_resolved: bool = false # Day 7 report/receipt has been processed.
+var cassian_inquiry: Dictionary = { "evidence": [], "offered_days": [] } # Private, player-saved two-source inquiry; no default knowledge.
 var chronicle: Array = [
 	"Campaign Day 1 · Late Autumn · 06:00 (Dawn Watch) — King Aldric III is dead. The High Throne of Valedorn stands vacant.",
 	"Blackthorne Keep: 200 active central cadre of the 1,000 sworn Black Banner stand ready along the 565 km closed frontier.",
@@ -333,6 +334,8 @@ func _check_frontier_dispatches() -> void:
 					{ "label": "Offer Lawful Mutual Compact (+200 SM)", "grain": 0, "sm": 200, "elector": "", "note": "Eldar affirmed Second Compact trade parity without draining winter reserves." }
 				]
 			})
+		5:
+			_offer_cassian_inquiry_dispatch()
 		6:
 			speed = 0
 			dispatch_offered.emit({
@@ -380,6 +383,119 @@ func _check_frontier_dispatches() -> void:
 								{ "label": "Keep the Discrepancy Provisional; Make No Accusation", "winter_ledger_followup_resolved": true, "note": "The eleven-sack variance remains unresolved in the provisional account. No expenditure, inventory adjustment or accusation was made." }
 							]
 						})
+		8:
+			_offer_cassian_inquiry_dispatch()
+		11:
+			_offer_cassian_inquiry_dispatch()
+
+func _offer_cassian_inquiry_dispatch() -> void:
+	if has_cassian_inquiry_access():
+		return
+	var offered_days: Array = cassian_inquiry.get("offered_days", []) as Array
+	if offered_days.has(campaign_day):
+		return
+	offered_days.append(campaign_day)
+	cassian_inquiry["offered_days"] = offered_days
+	speed = 0
+	dispatch_offered.emit({
+		"id": "sealed_commercial_inquiry",
+		"title": "SEALED COMMERCIAL RECORDS · INDEPENDENT VERIFICATION",
+		"subtitle": "Campaign Day %d · Separate Merchant and Carrier Custody" % campaign_day,
+		"body": "Two commercial records have surfaced through separate custodians: a merchant-factor account ledger and a carrier's retained correspondence copy. Their dates and marks may be relevant to a private household matter, but neither record alone identifies a responsible person or proves wrongdoing. You may pay for independent authentication of either original. A verified entry is kept under sovereign seal; it does not become a public accusation or a Chronicle finding.",
+		"choices": _build_cassian_inquiry_choices()
+	})
+
+func _build_cassian_inquiry_choices() -> Array:
+	var choices: Array = []
+	var existing: Dictionary = {}
+	for record_v: Variant in _get_verified_cassian_evidence():
+		var record: Dictionary = record_v as Dictionary
+		existing[str(record.get("kind", ""))] = true
+	if not existing.has("factor_account_ledger") and treasury_sm >= 12:
+		choices.append({
+			"label": "Authenticate the Four-Note Factor Ledger (-12 SM)",
+			"sm": -12,
+			"cassian_evidence": {
+				"kind": "factor_account_ledger",
+				"provenance": "Merchant-factor original account ledger cross-checked against a separately retained notarial duplicate; four promissory notes and their 4,200 SM total match.",
+				"confidence": 0.80,
+				"verified": true
+			},
+			"note": "An independently held merchant-factor record was authenticated and placed under sovereign seal. No public finding or accusation was issued."
+		})
+	if not existing.has("carrier_correspondence_copy") and treasury_sm >= 16:
+		choices.append({
+			"label": "Authenticate the Carrier's Correspondence Copy (-16 SM)",
+			"sm": -16,
+			"cassian_evidence": {
+				"kind": "carrier_correspondence_copy",
+				"provenance": "A carrier's separately retained dispatch copy was matched to the independent gate-stamp register and the dated receipt sequence.",
+				"confidence": 0.78,
+				"verified": true
+			},
+			"note": "A separately preserved carrier record was authenticated and placed under sovereign seal. Its meaning remains private and no public finding was issued."
+		})
+	choices.append({
+		"label": "Defer the Inquiry · Make No Accusation",
+		"note": "The commercial inquiry remains unresolved. No private conclusion is entered and no person is accused."
+	})
+	return choices
+
+func _get_verified_cassian_evidence() -> Array:
+	var valid: Array = []
+	var seen_kinds: Dictionary = {}
+	var seen_provenance: Dictionary = {}
+	var stored: Array = cassian_inquiry.get("evidence", []) as Array
+	for record_v: Variant in stored:
+		if typeof(record_v) != TYPE_DICTIONARY:
+			continue
+		var record: Dictionary = record_v as Dictionary
+		var kind: String = str(record.get("kind", "")).strip_edges()
+		var provenance: String = str(record.get("provenance", "")).strip_edges()
+		if kind.is_empty() or provenance.is_empty():
+			continue
+		if not bool(record.get("verified", false)) or float(record.get("confidence", 0.0)) < 0.72:
+			continue
+		if seen_kinds.has(kind) or seen_provenance.has(provenance):
+			continue
+		seen_kinds[kind] = true
+		seen_provenance[provenance] = true
+		valid.append(record)
+	return valid
+
+func cassian_inquiry_evidence_count() -> int:
+	return _get_verified_cassian_evidence().size()
+
+func has_cassian_inquiry_access() -> bool:
+	return cassian_inquiry_evidence_count() >= 2
+
+func record_cassian_evidence(kind: String, provenance: String, confidence: float, verified: bool) -> bool:
+	var clean_kind: String = kind.strip_edges()
+	var clean_provenance: String = provenance.strip_edges()
+	if clean_kind.is_empty() or clean_provenance.is_empty() or not verified or confidence < 0.72:
+		return false
+	for record_v: Variant in _get_verified_cassian_evidence():
+		var record: Dictionary = record_v as Dictionary
+		if str(record.get("kind", "")) == clean_kind or str(record.get("provenance", "")) == clean_provenance:
+			return false
+	var stored: Array = cassian_inquiry.get("evidence", []) as Array
+	stored.append({
+		"kind": clean_kind,
+		"provenance": clean_provenance,
+		"confidence": clampf(confidence, 0.0, 1.0),
+		"verified": true,
+		"recorded_day": campaign_day
+	})
+	cassian_inquiry["evidence"] = stored
+	add_chronicle("An independent commercial record was authenticated and placed under sovereign seal; no public finding was issued.")
+	state_changed.emit()
+	return true
+
+func get_cassian_confidential_summary() -> String:
+	if not has_cassian_inquiry_access():
+		return ""
+	return "TWO-SOURCE FINDING — PRIVATE SOVEREIGN ACCESS ONLY. The authenticated factor ledger establishes a joint-and-several surety arrangement involving four promissory notes totalling 4,200 SM after a partner default. The independently retained carrier correspondence corroborates contact with Master Severic Nhal and an exchange in which silence and acquisition of the notes were tied to selected household schedules, moods and grain-import timings. The records establish financial pressure and a compromised information channel. They do not prove Cassian intended the ruin of House Garamov, that he commanded the Veiled Court, or that every later security failure came from this channel. This is not a confession, treason bar or High Court judgment; confrontation and remedy remain separate decisions."
+
 func resolve_dispatch_choice(choice: Dictionary) -> void:
 	treasury_sm = max(0, treasury_sm + int(choice.get("sm", 0)))
 	winter_grain_t = max(0, winter_grain_t + int(choice.get("grain", 0)))
@@ -402,6 +518,15 @@ func resolve_dispatch_choice(choice: Dictionary) -> void:
 			adjust_character_trust(str(choice["trust_character"]), int(choice["trust_delta"]), str(choice.get("trust_reason", "Winter Ledger decision recorded.")))
 	if bool(choice.get("winter_ledger_followup_resolved", false)):
 		winter_ledger_followup_resolved = true
+	var evidence_v: Variant = choice.get("cassian_evidence", {})
+	if typeof(evidence_v) == TYPE_DICTIONARY:
+		var evidence: Dictionary = evidence_v as Dictionary
+		record_cassian_evidence(
+			str(evidence.get("kind", "")),
+			str(evidence.get("provenance", "")),
+			float(evidence.get("confidence", 0.0)),
+			bool(evidence.get("verified", false))
+		)
 	add_chronicle(str(choice.get("note", "Sovereign decree sealed.")))
 	AudioManager.play_sfx("wax-seal")
 	state_changed.emit()
@@ -832,6 +957,20 @@ func generate_offline_parley_reply(character: Dictionary, player_line: String, t
 	var q: String = player_line.strip_edges().to_lower()
 	var key: String = topic_key.strip_edges().to_lower()
 
+	if cid == "cassian_garamov" and (key == "cassian_inquiry" or q.contains("severic") or q.contains("veiled court") or q.contains("promissory") or q.contains("4,200") or q.contains("surety") or q.contains("secret debt")):
+		if has_cassian_inquiry_access():
+			return get_cassian_confidential_summary()
+		return "Cassian studies the wording before answering: \"A family name can be damaged by a careless inference. Bring an authenticated record, not a repeated tale, and I will answer what the evidence actually proves.\""
+	if key == "household_story":
+		match cid:
+			"beatrice_fenwick": return "Beatrice checks the seating plan once more: \"Precedence should make a guest's place clear, not make a lesser guest feel lesser. If the order is wrong, I will correct it openly rather than disguise the error.\""
+			"ysoria_vale": return "Ysoria closes the book with one finger marking the page: \"A line of poetry may change the temperature of a room. It cannot authenticate a charter or make a promise on behalf of the House.\""
+			"nella_reed": return "Nella notices the loosened glove seam before the receiving bell: \"I can mend what is in my hands and ask for the minutes I need. I cannot make a physician's decision or change the order of the reception.\""
+	if key == "academy_lesson":
+		match cid:
+			"edran_thalen": return "Edran sets the examination board flat: \"Eleven strong marks do not erase the twelfth. An honest weakness can be taught; a false pass only conceals it.\""
+			"darian_garamov": return "Darian glances at the blunted practice sword: \"I won the points. I did not become Garrick Vane, and I know the difference. Show me the part of my footwork that still fails.\""
+
 	if cid == "eldar_garamov":
 		if q.is_empty() and key.is_empty():
 			return "\"Honour without vanity. Strength without arrogance. Loyalty without blindness.\" Grand Duke Eldar Garamov reviews the 565-kilometer frontier ledger (Watch Readiness %d%% · Academy Tier %d) with unhurried precision." % [
@@ -962,7 +1101,7 @@ func get_character_jurisdiction(char_id: String) -> String:
 		"korvin_varga": return "Lawful five-stratum Deep Reach subsurface engineering and survey under Eldar's writ; not Banner field engineering."
 		"dorrik_vask": return "Ironvein mining, smelting and foundry guild production; not treasury, military works or finished weapon fabrication."
 		"harlan_wycliffe": return "Banner quartermaster stores, campaign transport, pack capacity and Great Survey custody; not private stables or Deep Reach engineering."
-		"cassian_garamov": return "Private court introductions and messages, not formal diplomacy. Eveline Rosenthal is Principal Envoy; Cassian cannot sign, offer safe conduct or bind the House."
+		"cassian_garamov": return "Private court introductions and personal messages only; no formal envoy appointment, state negotiation, safe conduct or authority to bind the House. Eveline Rosenthal is Principal Envoy."
 		"darian_garamov": return "Acknowledged son and family member, not an office-holder; no automatic succession claim. Serella remains established heir."
 		"eveline_rosenthal": return "Formal Principal Envoy authority. Cassian's private introduction is not an authorized negotiation or sealed agreement."
 		_:
@@ -1030,7 +1169,7 @@ func _sanitize_complete_sentence(raw: String) -> String:
 		s += "."
 	return s
 
-const SAVE_VERSION: int = 5
+const SAVE_VERSION: int = 6
 var equipped_right_weapon: String = "wpn_garamov_longsword"
 var equipped_left_weapon: String = "wpn_kite_shield"
 
@@ -1039,9 +1178,10 @@ func serialize_state() -> Dictionary:
 		_init_strategy_state()
 	return {
 		"save_version": SAVE_VERSION,
-		"schema": "bw_godot_v5",
+		"schema": "bw_godot_v6",
 		"winter_ledger_choice": winter_ledger_choice,
 		"winter_ledger_followup_resolved": winter_ledger_followup_resolved,
+		"cassian_inquiry": cassian_inquiry.duplicate(true),
 		"campaign_day": campaign_day,
 		"hour_of_day": hour_of_day,
 		"season": season,
@@ -1084,6 +1224,10 @@ func deserialize_state(parsed: Dictionary) -> bool:
 	var saved_ledger_choice: String = str(parsed.get("winter_ledger_choice", ""))
 	winter_ledger_choice = saved_ledger_choice if saved_ledger_choice in ["", "reweigh", "reserve_order", "hold"] else ""
 	winter_ledger_followup_resolved = bool(parsed.get("winter_ledger_followup_resolved", false))
+	if ver >= 6 and typeof(parsed.get("cassian_inquiry")) == TYPE_DICTIONARY:
+		cassian_inquiry = (parsed.get("cassian_inquiry", {}) as Dictionary).duplicate(true)
+	else:
+		cassian_inquiry = { "evidence": [], "offered_days": [] }
 	campaign_day = int(parsed.get("campaign_day", 1))
 	hour_of_day = int(parsed.get("hour_of_day", 6))
 	season = str(parsed.get("season", "Late Autumn"))
