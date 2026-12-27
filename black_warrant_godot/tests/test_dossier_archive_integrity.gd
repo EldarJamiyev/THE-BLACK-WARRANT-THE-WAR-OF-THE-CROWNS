@@ -327,6 +327,7 @@ func test_cassian_public_identity_has_no_confidential_leak() -> void:
 	var severic_public: String = str(severic.get("title", "")) + " " + str(severic.get("summary", "")) + " " + str(severic.get("biography", ""))
 	assert_false(severic_public.to_lower().contains("cassian"), "Severic's public dossier must not identify his concealed contact.")
 	assert_false(severic_public.to_lower().contains("4,200"))
+	assert_false(severic_public.to_lower().contains("4,200"))
 	assert_false(CampaignState.epistemic_ledger.has("cassian_garamov"), "Cassian's private knowledge must not appear as player-visible dossier knowledge by default.")
 	assert_false(CampaignState.epistemic_ledger.has("severic_nhal"), "Severic's private knowledge must not appear as player-visible dossier knowledge by default.")
 	var pre_gate_reply: String = CampaignState.generate_offline_parley_reply(cassian, "Tell me about Severic and the Veiled Court.")
@@ -343,6 +344,30 @@ func test_cassian_public_identity_has_no_confidential_leak() -> void:
 			assert_false(entry.to_lower().contains("4,200"))
 		if str(card.get("id", "")) in ["ext_479", "ext_600", "ext_646", "ext_683", "ext_706", "ext_720", "ext_758", "ext_759", "ext_1057"]:
 			assert_eq(str(card.get("visibility", "")), "confidential", "Cassian-linked investigation record must be hidden from ordinary Archive access.")
+
+func test_new_character_story_cards_are_linked_to_the_correct_dossiers() -> void:
+	var card_by_id: Dictionary = {}
+	for card_v: Variant in Vault.story_cards:
+		var card: Dictionary = card_v as Dictionary
+		card_by_id[str(card.get("id", ""))] = card
+	assert_true(card_by_id.has("ext_1055"))
+	assert_true(card_by_id.has("ext_1056"))
+	assert_true(card_by_id.has("ext_1057"))
+	var household_ids: Array[String] = ["beatrice_fenwick", "ysoria_vale", "nella_reed"]
+	for cid: String in household_ids:
+		var ch: Dictionary = Vault.characters_by_id[cid] as Dictionary
+		assert_true((ch.get("archiveRecordIds", []) as Array).has("ext_1055"), "Household development card must be linked from %s." % cid)
+	var academy_ids: Array[String] = ["edran_thalen", "darian_garamov"]
+	for cid: String in academy_ids:
+		var ch: Dictionary = Vault.characters_by_id[cid] as Dictionary
+		assert_true((ch.get("archiveRecordIds", []) as Array).has("ext_1056"), "Academy/family story card must be linked from %s." % cid)
+	var cassian: Dictionary = Vault.characters_by_id["cassian_garamov"] as Dictionary
+	assert_true((cassian.get("archiveRecordIds", []) as Array).has("ext_1057"), "The confidential inquiry must be discoverable through Cassian's dossier after access is granted.")
+	for pair: Array in [["ext_1055", household_ids], ["ext_1056", academy_ids]]:
+		var card: Dictionary = card_by_id[str(pair[0])] as Dictionary
+		var ids: Array = pair[1] as Array
+		for cid_v: Variant in ids:
+			assert_true((card.get("entityIds", []) as Array).has(str(cid_v)))
 
 func test_cassian_inquiry_requires_two_independent_verified_evidence_kinds_and_saves() -> void:
 	var backup: Dictionary = CampaignState.serialize_state()
