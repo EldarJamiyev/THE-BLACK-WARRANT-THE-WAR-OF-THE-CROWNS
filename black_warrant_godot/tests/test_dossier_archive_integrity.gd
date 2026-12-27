@@ -349,6 +349,7 @@ func test_cassian_inquiry_requires_two_independent_verified_evidence_kinds_and_s
 	var backup_speed: int = CampaignState.speed
 	CampaignState.cassian_inquiry = { "evidence": [], "offered_days": [] }
 	assert_false(CampaignState.has_cassian_inquiry_access())
+	assert_false(CampaignState.record_cassian_evidence("arbitrary_story_rumour", "a convenient unverified rumour", 0.99, true), "Only the two named independently authenticated evidence types may be accepted.")
 	assert_false(CampaignState.record_cassian_evidence("factor_account_ledger", "unverified source", 0.90, false))
 	assert_false(CampaignState.record_cassian_evidence("factor_account_ledger", "low confidence source", 0.71, true))
 	assert_true(CampaignState.record_cassian_evidence("factor_account_ledger", "independent factor ledger", 0.80, true))
@@ -362,6 +363,18 @@ func test_cassian_inquiry_requires_two_independent_verified_evidence_kinds_and_s
 	assert_eq(int(snapshot.get("save_version", 0)), 6)
 	assert_true(CampaignState.deserialize_state(snapshot))
 	assert_true(CampaignState.has_cassian_inquiry_access(), "The two-source finding must survive save/load.")
+	var forged: Dictionary = snapshot.duplicate(true)
+	forged["cassian_inquiry"] = {
+		"evidence": [
+			{"kind": "fabricated_source_one", "provenance": "same story, first copy", "confidence": 0.99, "verified": true},
+			{"kind": "fabricated_source_two", "provenance": "same story, second copy", "confidence": 0.99, "verified": true}
+		],
+		"offered_days": []
+	}
+	assert_true(CampaignState.deserialize_state(forged))
+	assert_false(CampaignState.has_cassian_inquiry_access(), "A forged save containing unsupported evidence kinds must not unlock the secret.")
+	assert_true(CampaignState.deserialize_state(snapshot))
+	assert_true(CampaignState.has_cassian_inquiry_access())
 	var legacy: Dictionary = snapshot.duplicate(true)
 	legacy["save_version"] = 5
 	legacy.erase("cassian_inquiry")
