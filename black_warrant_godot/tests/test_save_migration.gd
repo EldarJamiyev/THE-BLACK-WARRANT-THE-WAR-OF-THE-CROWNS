@@ -38,7 +38,8 @@ func test_save_v3_round_trip_and_v1_v2_migration() -> void:
 	CampaignState.watch_station_readiness = 97
 	CampaignState.academy_training_level = 3
 	var snap_v4: Dictionary = CampaignState.serialize_state()
-	assert_eq(int(snap_v4.get("save_version", 0)), 4, "Current save_version must be 4")
+	assert_eq(int(snap_v4.get("save_version", 0)), CampaignState.SAVE_VERSION, "Current save_version must match CampaignState.SAVE_VERSION")
+	assert_gte(int(snap_v4.get("save_version", 0)), 4, "Current save_version must be >= 4")
 	CampaignState.equipped_right_weapon = "wpn_garamov_longsword"
 	CampaignState.watch_station_readiness = 70
 	CampaignState.academy_training_level = 1

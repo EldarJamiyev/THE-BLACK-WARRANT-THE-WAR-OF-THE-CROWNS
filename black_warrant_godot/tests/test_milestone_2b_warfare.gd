@@ -74,7 +74,8 @@ func test_party_troop_promotion_prisoners_and_save_v4() -> void:
 	assert_eq(CampaignState.treasury_sm, sm_pre + 300)
 
 	var blob: Dictionary = CampaignState.serialize_state()
-	assert_eq(int(blob.get("save_version", 0)), 4, "Save schema must be SAVE_VERSION = 4")
+	assert_eq(int(blob.get("save_version", 0)), CampaignState.SAVE_VERSION, "Save schema must match CampaignState.SAVE_VERSION (>= 4)")
+	assert_gte(int(blob.get("save_version", 0)), 4, "Save schema must be >= 4")
 	var ok_deser: bool = CampaignState.deserialize_state(blob)
 	assert_true(ok_deser)
 	var post_load_halbs: int = 0

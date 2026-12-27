@@ -46,17 +46,27 @@ func _ready() -> void:
 	_set_arena_collision_enabled(false)
 
 func _build_duel_arena() -> void:
-	# Warm golden-hour northern courtyard directional light (< 350 total draw calls!)
+	# Warm sunlit northern courtyard directional light (-46 deg elevation clears the 5.6m curtain walls!) + skylight bounce fill
 	var sun := DirectionalLight3D.new()
-	sun.light_color = Color(1.0, 0.84, 0.64)
-	sun.light_energy = 1.62
+	sun.light_color = Color(1.0, 0.88, 0.72)
+	sun.light_energy = 2.05
 	sun.shadow_enabled = true
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
-	sun.directional_shadow_max_distance = 42.0
+	sun.directional_shadow_max_distance = 46.0
 	sun.shadow_bias = 0.03
 	sun.shadow_normal_bias = 1.5
-	sun.rotation_degrees = Vector3(-22.0, -42.0, 0.0)
+	sun.rotation_degrees = Vector3(-46.0, -35.0, 0.0)
 	add_child(sun)
+
+	var sky_fill := OmniLight3D.new()
+	sky_fill.name = "CourtyardSkylightFill"
+	sky_fill.light_color = Color(0.86, 0.91, 0.98)
+	sky_fill.light_energy = 1.75
+	sky_fill.omni_range = 36.0
+	sky_fill.omni_attenuation = 0.45
+	sky_fill.shadow_enabled = false
+	sky_fill.position = Vector3(0.0, 11.5, 0.0)
+	add_child(sky_fill)
 
 	# Ground collider + packed courtyard earth/slate floor
 	var gbody := StaticBody3D.new()
@@ -86,14 +96,14 @@ func _build_duel_arena() -> void:
 	rfm.height = 0.08
 	rfm.radial_segments = 32
 	ring_floor.mesh = rfm
-	var dirt_mat: StandardMaterial3D = Vault.make_pbr_material("wet_mud", Color(0.50, 0.44, 0.35), Vector3(0.42, 0.42, 0.42), true, 0.95, 0.0, 1.15)
-	dirt_mat.metallic_specular = 0.06
+	var dirt_mat: StandardMaterial3D = Vault.make_pbr_material("slate_floor", Color(0.76, 0.67, 0.54), Vector3(0.42, 0.42, 0.42), true, 0.95, 0.0, 1.05)
+	dirt_mat.metallic_specular = 0.04
 	ring_floor.material_override = dirt_mat
 	ring_floor.position.y = -0.01
 	add_child(ring_floor)
 
 	# Carved stone arena kerb + 16 oak fence posts + rope rail + solid circular boundary collider (batched for minimal DC!)
-	var stone_mat: StandardMaterial3D = Vault.make_pbr_material("castle_stone", Color(0.44, 0.45, 0.48), Vector3(0.45, 0.45, 0.45), true, 0.88)
+	var stone_mat: StandardMaterial3D = Vault.make_pbr_material("castle_stone", Color(0.58, 0.56, 0.54), Vector3(0.45, 0.45, 0.45), true, 0.88)
 	var oak_mat: StandardMaterial3D = Vault.make_pbr_material("dark_oak", Color(0.36, 0.27, 0.19), Vector3(0.8, 0.8, 0.8), true, 0.84)
 	var rope_mat := StandardMaterial3D.new()
 	rope_mat.albedo_color = Color(0.58, 0.48, 0.34)

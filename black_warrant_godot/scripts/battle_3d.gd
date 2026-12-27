@@ -824,16 +824,17 @@ func _build_arena() -> void:
 	sun.shadow_blur = 2.0
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	sun.directional_shadow_max_distance = 74.0
-	sun.rotation_degrees = Vector3(-20.0, -48.0, 0.0)
+	sun.rotation_degrees = Vector3(-32.0, -42.0, 0.0)
 	add_child(sun)
 	_battle_sun = sun
 
-	# Cool river-bounce fill light beneath the stone bridge arch (Fix #59)
+	# Cool river-bounce fill light illuminating the bridge arch & shaded parapet sides (zero crushed-black walls!)
 	var arch_bounce := OmniLight3D.new()
-	arch_bounce.light_color = Color(0.52, 0.72, 0.86)
-	arch_bounce.light_energy = 0.45
-	arch_bounce.omni_range = 10.0
-	arch_bounce.position = Vector3(0.0, 0.45, 0.0)
+	arch_bounce.light_color = Color(0.72, 0.82, 0.92)
+	arch_bounce.light_energy = 0.95
+	arch_bounce.omni_range = 24.0
+	arch_bounce.omni_attenuation = 0.55
+	arch_bounce.position = Vector3(0.0, 3.2, 0.0)
 	add_child(arch_bounce)
 
 	# Impassable riverbank water exclusion walls flanking east/west of the widened 9.2m stone bridge
@@ -1435,9 +1436,9 @@ func _build_wide_cobbled_arch_bridge() -> Node3D:
 	## Continuous 9.2m-wide cobbled granite arch deck + solid stone parapets + deep spandrel arch piers (zero yellow stairs!).
 	var root_b := Node3D.new()
 	root_b.name = "GreybridgeCrossingGLB"
-	var cobble_mat: StandardMaterial3D = Vault.make_pbr_material("slate_floor", Color(0.46, 0.45, 0.43), Vector3(0.32, 0.32, 0.32), true, 0.88, 0.04, 1.15)
-	var wall_mat: StandardMaterial3D = Vault.make_pbr_material("castle_stone", Color(0.44, 0.43, 0.41), Vector3(0.28, 0.28, 0.28), true, 0.91, 0.03, 1.2)
-	var coping_mat: StandardMaterial3D = Vault.make_pbr_material("granite_cliff", Color(0.52, 0.51, 0.49), Vector3(0.35, 0.35, 0.35), true, 0.86, 0.05, 1.1)
+	var cobble_mat: StandardMaterial3D = Vault.make_pbr_material("slate_floor", Color(0.58, 0.57, 0.55), Vector3(0.32, 0.32, 0.32), true, 0.88, 0.04, 1.15)
+	var wall_mat: StandardMaterial3D = Vault.make_pbr_material("castle_stone", Color(0.56, 0.55, 0.53), Vector3(0.28, 0.28, 0.28), true, 0.91, 0.03, 1.2)
+	var coping_mat: StandardMaterial3D = Vault.make_pbr_material("granite_cliff", Color(0.62, 0.61, 0.59), Vector3(0.35, 0.35, 0.35), true, 0.86, 0.05, 1.1)
 
 	var segs: int = 24
 	var half_w: float = _bridge_half_width

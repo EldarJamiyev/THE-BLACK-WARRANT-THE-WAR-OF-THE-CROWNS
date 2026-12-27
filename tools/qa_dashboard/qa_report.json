@@ -1,0 +1,60 @@
+{
+  "tool": "build_qa_dashboard.py",
+  "contact_sheet": "contact_sheet_1280x720.jpg",
+  "tiles": [
+    {
+      "width": 2880,
+      "height": 1659,
+      "mean_luma": 0.3184,
+      "crushed_black_pct": 0.0,
+      "clipped_white_pct": 0.0,
+      "file": "02_campaign_map_3d.png",
+      "title": "World3D Campaign Map"
+    },
+    {
+      "width": 2880,
+      "height": 1659,
+      "mean_luma": 0.1482,
+      "crushed_black_pct": 2.87,
+      "clipped_white_pct": 0.01,
+      "file": "07_walkable_keep_3d.png",
+      "title": "Keep3D Great Hall"
+    },
+    {
+      "width": 2880,
+      "height": 1659,
+      "mean_luma": 0.1166,
+      "crushed_black_pct": 4.05,
+      "clipped_white_pct": 0.0,
+      "file": "07b_keep_side_profile.png",
+      "title": "Keep3D Side Profile"
+    },
+    {
+      "width": 1600,
+      "height": 900,
+      "mean_luma": 0.0603,
+      "crushed_black_pct": 46.4,
+      "clipped_white_pct": 0.0,
+      "file": "12_duel_1v1_tps.png",
+      "title": "Duel3D Courtyard TPS"
+    },
+    {
+      "width": 2880,
+      "height": 1659,
+      "mean_luma": 0.1738,
+      "crushed_black_pct": 8.23,
+      "clipped_white_pct": 0.0,
+      "file": "05b_battle_mid_combat.png",
+      "title": "Battle3D Greybridge"
+    },
+    {
+      "width": 1600,
+      "height": 900,
+      "mean_luma": 0.236,
+      "crushed_black_pct": 0.0,
+      "clipped_white_pct": 0.0,
+      "file": "18_battle_aftermath_modal.png",
+      "title": "Battle Aftermath Modal"
+    }
+  ]
+}

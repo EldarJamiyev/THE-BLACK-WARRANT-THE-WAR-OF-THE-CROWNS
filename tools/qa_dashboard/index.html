@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>The Black Warrant — QA Telemetry Workbench</title>
+<style>
+  body { background:#15120f; color:#ede2cd; font-family:system-ui,sans-serif; margin:20px; }
+  h1 { color:#d8b56c; margin-bottom:6px; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:14px 0; }
+  .card { background:#211a15; border:1px solid #8a6d3b; border-radius:6px; padding:10px; }
+  .ok { color:#7cd992; } .warn { color:#f2b866; } .bad { color:#ef6b63; }
+  img { max-width:100%; border:1px solid #8a6d3b; border-radius:4px; }
+  pre { background:#0e0c0a; padding:12px; border-radius:6px; overflow:auto; font-size:12px; }
+</style>
+</head>
+<body>
+  <h1>The Black Warrant — Visual QA &amp; Luma Telemetry Workbench</h1>
+  <img src="contact_sheet_1280x720.jpg" alt="1280x720 3x2 QA Contact Sheet" />
+  <div id="cards" class="grid"></div>
+  <pre id="raw"></pre>
+  <script>
+    fetch('qa_report.json').then(r => r.json()).then(d => {
+      document.getElementById('raw').textContent = JSON.stringify(d, null, 2);
+      const c = document.getElementById('cards');
+      for (const t of d.tiles || []) {
+        const cls = t.crushed_black_pct <= 4.0 ? 'ok' : (t.crushed_black_pct <= 12.0 ? 'warn' : 'bad');
+        c.innerHTML += `<div class="card"><b>${t.title}</b><br/>Mean Luma: ${t.mean_luma}<br/>Crushed Black: <span class="${cls}">${t.crushed_black_pct}%</span> | Clipped White: ${t.clipped_white_pct}%</div>`;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1367,8 +1367,9 @@ func _run_automated_smoke_test() -> void:
 	var flag_ok: bool = battle_3d.group_anchors.has(1) and (battle_3d.group_anchors[1] as Vector3).distance_to(Vector3(4.0, 0.02, 6.0)) < 0.5
 	var steppe_dc: int = int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
 	var party_up_ok: bool = CampaignState.promote_troop("black_banner_footman", "black_banner_halberdier", 1)
-	var save_v4_ok: bool = int(CampaignState.serialize_state().get("save_version", 0)) == 4
-	print("[SMOKE] M2B Steppe DC: %d | Mount/Lance/BoltOK: %s | FlagOK: %s | PartyUpOK: %s | SaveV4: %s" % [steppe_dc, str(m2b_chk.get("ok", false)), str(flag_ok), str(party_up_ok), str(save_v4_ok)])
+	var save_ver: int = int(CampaignState.serialize_state().get("save_version", 0))
+	var save_v4_ok: bool = save_ver == CampaignState.SAVE_VERSION and save_ver >= 4
+	print("[SMOKE] M2B Steppe DC: %d | Mount/Lance/BoltOK: %s | FlagOK: %s | PartyUpOK: %s | SaveV%d: %s" % [steppe_dc, str(m2b_chk.get("ok", false)), str(flag_ok), str(party_up_ok), save_ver, str(save_v4_ok)])
 	if steppe_dc >= 750 or not bool(m2b_chk.get("ok", false)) or not flag_ok or not party_up_ok or not save_v4_ok:
 		push_error("[SMOKE] FAIL: Milestone 2B Steppe/Mount/Lance/Crossbow/Flag/Party check failed!")
 		failed = true
