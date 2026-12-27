@@ -196,7 +196,7 @@ func _build_great_hall() -> void:
 			_set_shadows_recursive(brazier, false)
 			add_child(brazier)
 		_add_contact_shadow(sp, Vector2(1.25, 1.25), 0.55)
-		add_child(_make_crisp_flame_assembly(sp + Vector3(0.0, 1.12, 0.0), 0.72, 16, false))
+		add_child(_make_crisp_flame_assembly(sp + Vector3(0.0, 0.84, 0.0), 0.78, 18, true))
 		var l := OmniLight3D.new()
 		l.light_color = Color(1.0, 0.62, 0.26)
 		l.light_energy = 1.35

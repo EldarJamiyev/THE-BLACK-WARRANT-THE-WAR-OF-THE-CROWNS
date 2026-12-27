@@ -18,6 +18,7 @@ var vfx_pool: VfxPool = null
 var _duel_spec: Dictionary = {}
 var _arena_bodies: Array[StaticBody3D] = []
 var _brazier_lights: Array[OmniLight3D] = []
+var _brazier_flames: Array[GPUParticles3D] = []
 var _spectators: Array[Node3D] = []
 var _hitstop_timer: float = 0.0
 var _ai_decision_timer: float = 0.0
@@ -159,7 +160,7 @@ func _build_duel_arena() -> void:
 	rope_mi.position.y = 1.05
 	add_child(rope_mi)
 
-	# 4 Flickering Courtyard Watch Braziers around the Duel Ring
+	# 4 Flickering Courtyard Watch Braziers around the Duel Ring with crisp vertical fire + rising embers seated in bowl!
 	for b_ang_deg: float in [45.0, 135.0, 225.0, 315.0]:
 		var rad: float = deg_to_rad(b_ang_deg)
 		var bp := Vector3(cos(rad) * (RING_RADIUS + 1.4), 0.0, sin(rad) * (RING_RADIUS + 1.4))
@@ -168,12 +169,15 @@ func _build_duel_arena() -> void:
 			bz.position = bp
 			bz.scale = Vector3.ONE * 0.65
 			add_child(bz)
+		var fl: GPUParticles3D = _make_courtyard_brazier_flame(bp + Vector3(0.0, 0.86, 0.0))
+		add_child(fl)
+		_brazier_flames.append(fl)
 		var bl := OmniLight3D.new()
 		bl.light_color = Color(1.0, 0.60, 0.24)
 		bl.light_energy = 1.25
 		bl.omni_range = 13.0
 		bl.shadow_enabled = false
-		bl.position = bp + Vector3(0.0, 1.9, 0.0)
+		bl.position = bp + Vector3(0.0, 1.55, 0.0)
 		add_child(bl)
 		_brazier_lights.append(bl)
 
@@ -307,6 +311,9 @@ func start_duel(spec: Dictionary) -> void:
 	_set_arena_collision_enabled(true)
 	active = true
 	visible = true
+	for fl_p: GPUParticles3D in _brazier_flames:
+		if is_instance_valid(fl_p):
+			fl_p.emitting = true
 	_duel_ended = false
 	_end_delay = 0.0
 	_duel_victory = false
@@ -351,6 +358,9 @@ func start_duel(spec: Dictionary) -> void:
 func end_duel_and_hide() -> void:
 	active = false
 	visible = false
+	for fl_p: GPUParticles3D in _brazier_flames:
+		if is_instance_valid(fl_p):
+			fl_p.emitting = false
 	_set_arena_collision_enabled(false)
 	if eldar != null:
 		eldar.active_control = false
@@ -358,6 +368,69 @@ func end_duel_and_hide() -> void:
 		eldar.set_combat_mode(false)
 	if vfx_pool != null:
 		vfx_pool.reset_pool()
+
+func _make_courtyard_brazier_flame(pos: Vector3) -> GPUParticles3D:
+	var gp := GPUParticles3D.new()
+	gp.name = "DuelBrazierFlame3D"
+	gp.position = pos
+	gp.amount = 20
+	gp.lifetime = 0.58
+	gp.emitting = false
+	var pm := ParticleProcessMaterial.new()
+	pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_RING
+	pm.emission_ring_radius = 0.14
+	pm.emission_ring_inner_radius = 0.0
+	pm.emission_ring_height = 0.04
+	pm.direction = Vector3(0.0, 1.0, 0.0)
+	pm.spread = 11.0
+	pm.initial_velocity_min = 0.55
+	pm.initial_velocity_max = 1.25
+	pm.gravity = Vector3(0.0, 0.45, 0.0)
+	pm.scale_min = 0.55
+	pm.scale_max = 1.05
+	var cgrad := Gradient.new()
+	cgrad.offsets = PackedFloat32Array([0.0, 0.40, 0.80, 1.0])
+	cgrad.colors = PackedColorArray([
+		Color(1.0, 0.86, 0.42, 0.88),
+		Color(0.98, 0.44, 0.10, 0.65),
+		Color(0.62, 0.14, 0.03, 0.28),
+		Color(0.18, 0.04, 0.01, 0.0)
+	])
+	var cramp := GradientTexture1D.new()
+	cramp.gradient = cgrad
+	pm.color_ramp = cramp
+	gp.process_material = pm
+	var q := QuadMesh.new()
+	q.size = Vector2(0.24, 0.52)
+	var grad := Gradient.new()
+	grad.offsets = PackedFloat32Array([0.0, 0.48, 1.0])
+	grad.colors = PackedColorArray([Color(1.0, 0.92, 0.65, 0.95), Color(1.0, 0.46, 0.10, 0.55), Color(0.5, 0.08, 0.01, 0.0)])
+	var gtex := GradientTexture2D.new()
+	gtex.gradient = grad
+	gtex.fill = GradientTexture2D.FILL_RADIAL
+	gtex.fill_from = Vector2(0.5, 0.55)
+	gtex.fill_to = Vector2(0.5, 0.05)
+	gtex.width = 32
+	gtex.height = 32
+	var qmat := StandardMaterial3D.new()
+	qmat.albedo_texture = gtex
+	qmat.vertex_color_use_as_albedo = true
+	qmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	qmat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	qmat.billboard_mode = BaseMaterial3D.BILLBOARD_FIXED_Y
+	qmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	qmat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+	q.material = qmat
+	gp.draw_pass_1 = q
+	return gp
+
+func are_all_braziers_lit() -> bool:
+	if _brazier_flames.is_empty():
+		return false
+	for fl: GPUParticles3D in _brazier_flames:
+		if not is_instance_valid(fl) or not fl.emitting:
+			return false
+	return true
 
 func get_opponent_hp_ratio() -> float:
 	return clampf(opp_combat.hp / maxf(1.0, opp_combat.max_hp), 0.0, 1.0)
@@ -568,15 +641,15 @@ func _physics_process(delta: float) -> void:
 
 	_step_duelist_ai(delta)
 
-	# Check win/loss conditions (flush ground collapse — never sinks half-underground!)
+	# Check win/loss conditions (flush flat-leg ground collapse — zero bent-knee lawn-chair V-shape!)
 	if opp_combat.hp <= 0.0:
 		_duel_ended = true
 		_duel_victory = true
 		_end_delay = 1.15
 		_cheer_timer = 3.0
-		opp_rig.set_combat_upper_body_pose(false)
-		opp_root.rotation_degrees.x = -84.0
-		opp_root.position.y = 0.24
+		opp_rig.flatten_corpse_limbs()
+		opp_root.rotation_degrees.x = -88.0
+		opp_root.position.y = 0.14
 		combat_callout.emit("HONOR DUEL VICTORY!", UITokens.BRASS_BRIGHT)
 		AudioManager.play_sfx("war-horn")
 	elif eldar.combat_state.hp <= 0.0:

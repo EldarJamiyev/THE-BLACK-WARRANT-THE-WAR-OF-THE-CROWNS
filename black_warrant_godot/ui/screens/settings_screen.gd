@@ -104,16 +104,19 @@ func _ready() -> void:
 	avb.add_child(_make_slider_row("audio", "Master Audio Bus", GameSettings.master_vol, func(v: float) -> void:
 		GameSettings.master_vol = v
 		GameSettings.apply_settings()
+		GameSettings.save_settings()
 		_set_callout("Master Bus · Soft-limited output governing all realm audio (%d%%)" % int(roundf(v * 100.0)))
 	))
 	avb.add_child(_make_slider_row("chronicle", "Music Bus (40 MP3 Tracks)", GameSettings.music_vol, func(v: float) -> void:
 		GameSettings.music_vol = v
 		GameSettings.apply_settings()
+		GameSettings.save_settings()
 		_set_callout("Music Bus · Adaptive 40-track medieval orchestral soundtrack (%d%%)" % int(roundf(v * 100.0)))
 	))
 	avb.add_child(_make_slider_row("host", "SFX Bus (Steel, Horns, Parley)", GameSettings.sfx_vol, func(v: float) -> void:
 		GameSettings.sfx_vol = v
 		GameSettings.apply_settings()
+		GameSettings.save_settings()
 		_set_callout("SFX Bus · Grounded steel clashes, war horns, hooves, and wax seals (%d%%)" % int(roundf(v * 100.0)))
 	))
 
@@ -124,22 +127,29 @@ func _ready() -> void:
 		func(on: bool) -> void:
 			GameSettings.vsync_enabled = on
 			GameSettings.apply_settings()
+			GameSettings.save_settings()
 	))
 	col_r.add_child(_make_toggle_card(
-		"Performance Telemetry Overlay", "FPS · Adaptive Tier · Draw Calls · Orphans", false,
+		"Performance Telemetry Overlay", "FPS · Adaptive Tier · Draw Calls · Orphans", GameSettings.telemetry_enabled,
 		"Telemetry · Displays live Vulkan FPS, active FSR resolution scale, draw calls (<1,500), and zero-orphan status",
-		func(on: bool) -> void: Events.telemetry_toggled.emit(on)
+		func(on: bool) -> void:
+			GameSettings.telemetry_enabled = on
+			GameSettings.save_settings()
+			Events.telemetry_toggled.emit(on)
 	))
 	col_r.add_child(_make_toggle_card(
 		"Accessibility: Toggle Crouch", "Off = Hold Ctrl", GameSettings.toggle_crouch,
 		"Toggle Crouch · Press Ctrl once to kneel in Blackthorne Keep, or disable to hold",
-		func(on: bool) -> void: GameSettings.toggle_crouch = on
+		func(on: bool) -> void:
+			GameSettings.toggle_crouch = on
+			GameSettings.save_settings()
 	))
 	var sens_card := PanelContainer.new()
 	sens_card.add_theme_stylebox_override("panel", UITokens.make_slate_card_style())
 	sens_card.mouse_entered.connect(func() -> void: _set_callout("Camera Sensitivity · Scales orbit & third-person look speed"))
 	sens_card.add_child(_make_slider_row("atlas", "Camera Sensitivity", (GameSettings.camera_sensitivity - 0.5) / 1.5, func(v: float) -> void:
 		GameSettings.camera_sensitivity = lerpf(0.5, 2.0, v)
+		GameSettings.save_settings()
 		_set_callout("Camera Sensitivity · Orbit & Keep look speed set to %.2fx" % GameSettings.camera_sensitivity)
 	))
 	col_r.add_child(sens_card)
@@ -177,7 +187,7 @@ func _ready() -> void:
 	b_save.icon = UITokens.icon("war_table")
 	b_save.expand_icon = false
 	b_save.custom_minimum_size = Vector2(275, 44)
-	b_save.add_theme_stylebox_override("normal", UITokens.make_brass_primary_style())
+	UITokens.apply_gold_cta_style(b_save)
 	b_save.add_theme_font_override("font", UITokens.font_display())
 	b_save.add_theme_font_size_override("font_size", 14)
 	b_save.pressed.connect(func() -> void:

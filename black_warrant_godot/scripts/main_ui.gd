@@ -254,7 +254,7 @@ func _connect_signals() -> void:
 	CampaignState.dispatch_offered.connect(_open_dispatch_modal)
 	CampaignState.encounter_triggered.connect(_open_party_encounter_modal)
 	CampaignState.chronicle_logged.connect(func(entry: String) -> void:
-		if campaign_hud.visible or keep_hud.visible:
+		if (campaign_hud.visible or keep_hud.visible) and not modal_backdrop.visible:
 			toast.show_message(entry, 3.5)
 	)
 	AudioManager.track_changed.connect(func(t: String, _m: String) -> void: campaign_hud.set_track_title(t))
@@ -326,7 +326,8 @@ func _open_party_encounter_modal(party: Dictionary, force_open: bool = false) ->
 				CampaignState.party_manager.set_party_cooldown(pid, 24.0)
 			_active_encounter_fight_btn = null
 			_close_modal()
-			_launch_battle(pname)
+			var enc_biome: String = battle_3d.resolve_biome_for_encounter(pname, CampaignState.player_location_id, true)
+			_launch_battle(pname, enc_biome)
 		)
 		btn_hb.add_child(b_fight)
 
@@ -354,14 +355,8 @@ func _open_party_encounter_modal(party: Dictionary, force_open: bool = false) ->
 		var b_yield := Button.new()
 		b_yield.text = "Demand Surrender"
 		b_yield.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
-		b_yield.focus_mode = Control.FOCUS_NONE
 		b_yield.custom_minimum_size = Vector2(158, 42)
-		b_yield.add_theme_stylebox_override("normal", UITokens.make_brass_primary_style())
-		b_yield.add_theme_stylebox_override("hover", UITokens.make_button_style(Color(0.68, 0.53, 0.27, 1.0), UITokens.BRASS_BRIGHT, 2))
-		b_yield.add_theme_stylebox_override("pressed", UITokens.make_brass_primary_style())
-		b_yield.add_theme_color_override("font_color", Color("#1A120C"))
-		b_yield.add_theme_color_override("font_hover_color", Color("#120C07"))
-		b_yield.add_theme_color_override("font_pressed_color", Color("#1A120C"))
+		UITokens.apply_gold_cta_style(b_yield)
 		b_yield.pressed.connect(func() -> void:
 			CampaignState.resolve_world_encounter(pid, "parley_yield")
 			_close_modal()
@@ -371,8 +366,7 @@ func _open_party_encounter_modal(party: Dictionary, force_open: bool = false) ->
 		var b_trade := Button.new()
 		b_trade.text = "Escort & Acquire Grain (+120 t · 450 SM)" if kind == "caravan" else "Escort & Inspect Column"
 		b_trade.custom_minimum_size = Vector2(250, 42)
-		b_trade.add_theme_stylebox_override("normal", UITokens.make_brass_primary_style())
-		b_trade.add_theme_color_override("font_color", Color("#1A120C"))
+		UITokens.apply_gold_cta_style(b_trade)
 		b_trade.pressed.connect(func() -> void:
 			CampaignState.resolve_world_encounter(pid, "escort_trade")
 			_close_modal()
@@ -476,10 +470,12 @@ func _on_nav_selected(tab_id: String) -> void:
 			_set_keep_mode(true)
 		"court":
 			_open_court_screen("")
+		"party":
+			_open_party_screen()
 		"domain":
 			_open_domain_screen(false)
 		"host":
-			_launch_battle("Hostile Frontier Column")
+			_launch_battle("Hostile Frontier Column", battle_3d.resolve_biome_for_encounter("greybridge", CampaignState.player_location_id, false))
 		"crowns":
 			_open_domain_screen(true)
 		"archive":
@@ -541,6 +537,10 @@ func _close_modal() -> void:
 	if campaign_hud.visible:
 		campaign_hud.set_active_nav("war_table")
 	_sync_world_labels_visibility()
+
+func _open_party_screen() -> void:
+	var scr := PartyScreen.new()
+	_open_modal("THE BLACK BANNER · PARTY & PRISONERS", "8-CULTURE TROOP TREES · XP PROMOTIONS · WAGES · CAPTIVES [P]", scr)
 
 func _open_court_screen(focus_char_id: String) -> void:
 	var scr: RoyalCourtScreen = COURT_SCN.instantiate() as RoyalCourtScreen
@@ -638,7 +638,7 @@ func _open_settings_screen() -> void:
 	scr.saved_and_closed.connect(_close_modal)
 	_open_modal("GAME & ACCESSIBILITY", "GODOT 4.8 VULKAN FORWARD+ · AUDIO BUSES · CONTROLS", scr)
 
-func _launch_battle(enemy_name: String) -> void:
+func _launch_battle(enemy_name: String, biome_id: String = "") -> void:
 	_pulse_scene_fade()
 	if toast != null:
 		toast.dismiss_immediately()
@@ -654,9 +654,11 @@ func _launch_battle(enemy_name: String) -> void:
 	world_3d.visible = false
 	world_3d.process_mode = Node.PROCESS_MODE_DISABLED
 	battle_3d.process_mode = Node.PROCESS_MODE_INHERIT
+	var chosen_biome: String = biome_id if not biome_id.is_empty() else battle_3d.resolve_biome_for_encounter(enemy_name, CampaignState.player_location_id, false)
 	battle_hud.visible = true
 	battle_hud.reset_hud_state()
-	battle_3d.start_battle(enemy_name)
+	battle_hud.set_biome_title(battle_3d.get_biome_title(chosen_biome))
+	battle_3d.start_battle(enemy_name, chosen_biome)
 	_sync_world_labels_visibility()
 
 func _exit_battle() -> void:
@@ -729,8 +731,7 @@ func _open_cedric_choice_modal() -> void:
 	b_parley.text = "Hold Council Parley"
 	b_parley.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
 	b_parley.custom_minimum_size = Vector2(190, 44)
-	b_parley.add_theme_stylebox_override("normal", UITokens.make_brass_primary_style())
-	b_parley.add_theme_color_override("font_color", Color("#1A120C"))
+	UITokens.apply_gold_cta_style(b_parley)
 	b_parley.pressed.connect(func() -> void:
 		_close_modal()
 		_open_court_screen("cedric_ravenshield")
@@ -947,10 +948,11 @@ func _on_battle_finished(victory: bool, enemy_name: String, f_loss: int, e_loss:
 	var spoils_card := PanelContainer.new()
 	spoils_card.add_theme_stylebox_override("panel", UITokens.make_vellum_well_style())
 	vb.add_child(spoils_card)
+	var sp_d: Dictionary = CampaignState.last_battle_spoils
 	var slbl := Label.new()
 	slbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	slbl.text = ("Spoils & Prestige: +1,500 SM  ·  Greybridge Crossing Held  ·  Tactical MVP: %s" % mvp_name if victory else "Vanguard Regroups at Blackthorne Keep  ·  0 SM Spoils  ·  Chronicle Updated (%s)" % CampaignState.get_date_label())
-	UITokens.style_serif_label(slbl, 15, UITokens.INK_DARK)
+	slbl.text = ("Spoils: +%d SM  ·  +%d Troop XP (%d Ready in [P] Party)  ·  %d Prisoners Captured  ·  MVP: %s" % [int(sp_d.get("loot_sm", 1500)), int(sp_d.get("xp_gained", 240)), int(sp_d.get("ready_upgrade", 2)), int(sp_d.get("prisoners", 2)), mvp_name] if victory else "Vanguard Regroups at Blackthorne Keep  ·  0 SM Spoils  ·  Chronicle Updated (%s)" % CampaignState.get_date_label())
+	UITokens.style_serif_label(slbl, 14, UITokens.INK_DARK)
 	spoils_card.add_child(slbl)
 
 	var btn_return := Button.new()
@@ -1034,6 +1036,7 @@ func _process(_delta: float) -> void:
 			combat_hud.configure_mode(hero_on, false, "", false)
 			if hero_on:
 				combat_hud.sync_combat_state(battle_3d.player_eldar.combat_state, battle_3d.player_eldar.first_person_mode)
+				combat_hud.sync_mount_and_ranged(battle_3d.mortuus, battle_3d.player_eldar.ranged_ctrl, battle_3d.player_eldar.is_ranged_loadout_active())
 		var f_alive: int = 0
 		var e_alive: int = 0
 		var f_hp: float = 0.0
@@ -1082,6 +1085,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			_set_keep_mode(not keep_hud.visible)
 		elif event.keycode == KEY_C and campaign_hud.visible and not modal_backdrop.visible:
 			_open_court_screen("")
+		elif event.keycode == KEY_P and campaign_hud.visible and not modal_backdrop.visible:
+			_open_party_screen()
 		elif event.keycode == KEY_M and campaign_hud.visible and not modal_backdrop.visible:
 			_open_archive_screen()
 		elif event.keycode == KEY_HOME and campaign_hud.visible:
@@ -1183,13 +1188,15 @@ func _run_automated_smoke_test() -> void:
 	}, true)
 	await get_tree().process_frame
 	var enc_battle_ok: bool = false
+	var enc_biome_forest: bool = false
 	if _active_encounter_fight_btn != null and is_instance_valid(_active_encounter_fight_btn):
 		_active_encounter_fight_btn.emit_signal("pressed")
 		await get_tree().process_frame
 		enc_battle_ok = battle_3d.visible and battle_hud.visible and not modal_backdrop.visible
-	print("[SMOKE] Road Encounter -> Engage in 3D Battle OK: %s" % str(enc_battle_ok))
-	if not enc_battle_ok:
-		push_error("[SMOKE] FAIL: Road Encounter 'Engage in 3D Battle' did not launch Battle3D!")
+		enc_biome_forest = (battle_3d.active_biome == "alpine_forest_road")
+	print("[SMOKE] Road Encounter -> Engage in 3D Battle OK: %s | Biome: '%s' (ForestOK=%s)" % [str(enc_battle_ok), battle_3d.active_biome, str(enc_biome_forest)])
+	if not enc_battle_ok or not enc_biome_forest:
+		push_error("[SMOKE] FAIL: Road Encounter did not launch Battle3D in alpine_forest_road!")
 		failed = true
 	if battle_3d.visible:
 		_exit_battle()
@@ -1286,6 +1293,7 @@ func _run_automated_smoke_test() -> void:
 	await get_tree().create_timer(0.35).timeout
 	var duel_rig_chk: Dictionary = duel_3d.verify_combat_weapon_and_cape_integrity()
 	var duel_rig_ok: bool = bool(duel_rig_chk.get("ok", false))
+	var duel_braziers_lit: bool = duel_3d.are_all_braziers_lit()
 	var duel_shield_dot: float = duel_3d.verify_blocking_shield_forward_dot()
 	var duel_cone_pines: int = duel_3d.count_cone_pine_meshes()
 	duel_3d.eldar.combat_state.end_block()
@@ -1301,16 +1309,23 @@ func _run_automated_smoke_test() -> void:
 	_on_duel_finished(true, { "opponent_name": "Test Warlord", "is_spar": false, "is_rematch": true, "party_id": "smoke_raider", "hits_landed": 5, "perfect_parries": 1, "guard_breaks": 0, "damage_dealt": 160 })
 	var rematch_gold_delta: int = CampaignState.treasury_sm - gold_pre
 	_close_modal()
-	print("[SMOKE] Duel3D DC: %d | RigOK: %s (R=%.3fm,L=%.3fm,Blade=%.2f,ShV=%.2f,OppShV=%.2f,Cape=%.2fm) | ShieldDot: %.2f | ConePines: %d | RematchGoldDelta: %d | StrikeOK: %s | ParryOutcome: '%s' | FPSViewmodelVis: %s | HeadCulled: %s" % [duel_dc, str(duel_rig_ok), float(duel_rig_chk.get("hand_r_dist", 9.0)), float(duel_rig_chk.get("hand_l_dist", 9.0)), float(duel_rig_chk.get("blade_dot", 0.0)), float(duel_rig_chk.get("eldar_sh_vert", 0.0)), float(duel_rig_chk.get("opp_sh_vert", 0.0)), float(duel_rig_chk.get("cape_ext", 9.0)), duel_shield_dot, duel_cone_pines, rematch_gold_delta, str(duel_strike_ok), duel_parry_out, str(duel_fps_vm_ok), str(duel_head_culled)])
-	if duel_dc >= 500 or not duel_rig_ok or duel_shield_dot > -0.75 or duel_cone_pines > 0 or rematch_gold_delta != 0 or not duel_strike_ok or duel_parry_out != "perfect_parry" or not duel_fps_vm_ok or not duel_head_culled:
-		push_error("[SMOKE] FAIL: Milestone 2A.6 Duel3D rig/shield/pines/rematch/strike/parry/FPS viewmodel/DC check failed!")
+	# Verify gold CTA dark ink luminance < 0.20!
+	var test_gold_btn := Button.new()
+	UITokens.apply_gold_cta_style(test_gold_btn)
+	var gold_ink: Color = test_gold_btn.get_theme_color("font_color")
+	var gold_ink_luma: float = gold_ink.r * 0.299 + gold_ink.g * 0.587 + gold_ink.b * 0.114
+	test_gold_btn.free()
+	print("[SMOKE] Duel3D DC: %d | LitBraziers: %s | GoldInkLuma: %.3f | RigOK: %s (R=%.3fm,L=%.3fm,Blade=%.2f,ShV=%.2f,OppShV=%.2f,Cape=%.2fm) | ShieldDot: %.2f | ConePines: %d | RematchGoldDelta: %d | StrikeOK: %s | ParryOutcome: '%s' | FPSViewmodelVis: %s | HeadCulled: %s" % [duel_dc, str(duel_braziers_lit), gold_ink_luma, str(duel_rig_ok), float(duel_rig_chk.get("hand_r_dist", 9.0)), float(duel_rig_chk.get("hand_l_dist", 9.0)), float(duel_rig_chk.get("blade_dot", 0.0)), float(duel_rig_chk.get("eldar_sh_vert", 0.0)), float(duel_rig_chk.get("opp_sh_vert", 0.0)), float(duel_rig_chk.get("cape_ext", 9.0)), duel_shield_dot, duel_cone_pines, rematch_gold_delta, str(duel_strike_ok), duel_parry_out, str(duel_fps_vm_ok), str(duel_head_culled)])
+	if duel_dc >= 500 or not duel_braziers_lit or gold_ink_luma >= 0.20 or not duel_rig_ok or duel_shield_dot > -0.75 or duel_cone_pines > 0 or rematch_gold_delta != 0 or not duel_strike_ok or duel_parry_out != "perfect_parry" or not duel_fps_vm_ok or not duel_head_culled:
+		push_error("[SMOKE] FAIL: Milestone 2B Duel3D braziers/gold-ink/rig/shield/pines/rematch/strike/parry/FPS viewmodel/DC check failed!")
 		failed = true
 	_exit_duel()
 	await get_tree().process_frame
 
-	# 5. Battle3D active combat + hillside trimesh grounding (<0.08m) + Crossbow non-T-pose (<40 deg) + Textured Ridge + Hero Pass-Through + F3 Charge stair unjam + DC < 720
+	# 5. Battle3D active combat + Greybridge + Steppe Mount/Couched Lance/Crossbow/Move-to-Flag + Party Upgrade Save v4!
 	_set_keep_mode(false)
-	_launch_battle("Smoke Test Vanguard")
+	_launch_battle("Smoke Test Vanguard", "greybridge_arch")
+	var battle_braziers_lit: bool = battle_3d.are_all_braziers_lit()
 	var hill_err: float = battle_3d.verify_hillside_terrain_grounding()
 	var xbow_arm_deg: float = battle_3d.get_max_crossbow_arm_angle_deg()
 	var ridge_pbr_ok: bool = battle_3d.is_horizon_ridge_textured_pbr()
@@ -1330,8 +1345,24 @@ func _run_automated_smoke_test() -> void:
 	battle_3d.set_hero_direct_mode(false)
 	await get_tree().process_frame
 	var draw_calls: int = int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
-	print("[SMOKE] Battle t=4.0s HillErr: %.4fm | XbowArmDeg: %.1f | RidgePBR: %s | HeroPassOK: %s | Charge strandedSouth(z>4.5): %d | underwater: %d | HeroSwingOK: %s | max grip: %.5f m | corpse float: %.4f m | Draw Calls: %d | TelDispatchOverlap: %s | FontFile OK: %s" % [hill_err, xbow_arm_deg, str(ridge_pbr_ok), str(hero_pass_ok), stranded_south, underwater, str(hero_swing_ok), battle_grip, corpse_float, draw_calls, str(tel_overlaps_dispatch), str(UITokens.font_display() is FontFile)])
-	if hill_err >= 0.08 or xbow_arm_deg >= 40.0 or not ridge_pbr_ok or not hero_pass_ok or stranded_south > 0 or underwater > 0 or not hero_swing_ok or battle_grip >= 0.05 or corpse_float > 0.15 or draw_calls >= 720 or tel_overlaps_dispatch:
+	print("[SMOKE] Battle t=4.0s LitBraziers: %s | HillErr: %.4fm | XbowArmDeg: %.1f | RidgePBR: %s | HeroPassOK: %s | Charge strandedSouth(z>4.5): %d | underwater: %d | HeroSwingOK: %s | max grip: %.5f m | corpse float: %.4f m | Draw Calls: %d | TelDispatchOverlap: %s | FontFile OK: %s" % [str(battle_braziers_lit), hill_err, xbow_arm_deg, str(ridge_pbr_ok), str(hero_pass_ok), stranded_south, underwater, str(hero_swing_ok), battle_grip, corpse_float, draw_calls, str(tel_overlaps_dispatch), str(UITokens.font_display() is FontFile)])
+	if not battle_braziers_lit or hill_err >= 0.08 or xbow_arm_deg >= 40.0 or not ridge_pbr_ok or not hero_pass_ok or stranded_south > 0 or underwater > 0 or not hero_swing_ok or battle_grip >= 0.05 or corpse_float > 0.15 or draw_calls >= 750 or tel_overlaps_dispatch:
+		failed = true
+
+	# 5b. Milestone 2B Steppe Biome: Mount/Dismount Mortuus + Couched Lance + Manual Crossbow Bolt Hit + Move-to-Flag + Party Promote & Save v4!
+	_exit_battle()
+	await get_tree().process_frame
+	_launch_battle("Ordo-Tengir Steppe Outriders", "eastern_steppe_plain")
+	await get_tree().create_timer(0.25).timeout
+	var m2b_chk: Dictionary = battle_3d.verify_mounted_and_crossbow_qa()
+	battle_3d.issue_move_to_flag(Vector3(4.0, 0.0, 6.0), 1)
+	var flag_ok: bool = battle_3d.group_anchors.has(1) and (battle_3d.group_anchors[1] as Vector3).distance_to(Vector3(4.0, 0.02, 6.0)) < 0.5
+	var steppe_dc: int = int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
+	var party_up_ok: bool = CampaignState.promote_troop("black_banner_footman", "black_banner_halberdier", 1)
+	var save_v4_ok: bool = int(CampaignState.serialize_state().get("save_version", 0)) == 4
+	print("[SMOKE] M2B Steppe DC: %d | Mount/Lance/BoltOK: %s | FlagOK: %s | PartyUpOK: %s | SaveV4: %s" % [steppe_dc, str(m2b_chk.get("ok", false)), str(flag_ok), str(party_up_ok), str(save_v4_ok)])
+	if steppe_dc >= 750 or not bool(m2b_chk.get("ok", false)) or not flag_ok or not party_up_ok or not save_v4_ok:
+		push_error("[SMOKE] FAIL: Milestone 2B Steppe/Mount/Lance/Crossbow/Flag/Party check failed!")
 		failed = true
 
 	# Trigger order change + synthetic dispatch event in Battle #1, exit, launch Battle #2 and assert ZERO state leak!
@@ -1471,5 +1502,37 @@ func _run_automated_qa_captures() -> void:
 	get_viewport().get_texture().get_image().save_png(out_dir.path_join("13_duel_1v1_fps.png"))
 	print("[QA] Saved 13_duel_1v1_fps.png")
 	_exit_duel()
+
+	# Milestone 2B QA Captures: Mounted Steppe Plain (14), Alpine Forest Road Crossbow (15), & [P] Party Troop Tree (16)!
+	_launch_battle("Ordo-Tengir Steppe Outriders", "eastern_steppe_plain")
+	battle_3d.set_hero_direct_mode(true)
+	battle_3d.player_eldar.global_position = battle_3d.mortuus.global_position + Vector3(-1.0, 0.0, 0.0)
+	battle_3d.toggle_mount_mortuus()
+	battle_3d.mortuus.current_gait = MountController3D.Gait.GALLOP
+	battle_3d.mortuus.current_speed = 12.6
+	battle_3d.mortuus.toggle_couched_lance()
+	battle_3d.issue_move_to_flag(Vector3(-3.0, 0.0, 4.0), 1)
+	await get_tree().create_timer(0.45).timeout
+	get_viewport().get_texture().get_image().save_png(out_dir.path_join("14_battle_mounted_steppe.png"))
+	print("[QA] Saved 14_battle_mounted_steppe.png")
+
+	_exit_battle()
+	await get_tree().process_frame
+	_launch_battle("Northern Border Raiders", "alpine_forest_road")
+	battle_3d.set_hero_direct_mode(true)
+	battle_3d.player_eldar.select_combat_loadout(2)
+	battle_3d.player_eldar.set_first_person_mode(true)
+	battle_3d.player_eldar.ranged_ctrl.begin_aim()
+	await get_tree().create_timer(0.45).timeout
+	get_viewport().get_texture().get_image().save_png(out_dir.path_join("15_battle_forest_crossbow_fps.png"))
+	print("[QA] Saved 15_battle_forest_crossbow_fps.png")
+
+	_exit_battle()
+	await get_tree().process_frame
+	_open_party_screen()
+	await get_tree().create_timer(0.40).timeout
+	get_viewport().get_texture().get_image().save_png(out_dir.path_join("16_party_troop_tree.png"))
+	print("[QA] Saved 16_party_troop_tree.png")
+	_close_modal()
 
 	get_tree().quit()

@@ -7,8 +7,24 @@ extends Node3D
 signal battle_finished(victory: bool, enemy_name: String, friendly_losses: int, enemy_losses: int, mvp_name: String)
 signal combat_callout(msg: String, col: Color)
 
+const BIOME_GREYBRIDGE: String = "greybridge_arch"
+const BIOME_FOREST_ROAD: String = "alpine_forest_road"
+const BIOME_STEPPE: String = "eastern_steppe_plain"
+
 var battle_cam: Camera3D
 var player_eldar: EldarController = null
+var mortuus: MountController3D = null
+var active_biome: String = BIOME_GREYBRIDGE
+var selected_group: int = 0 # 0=All, 1=Infantry, 2=Ranged, 3=Cavalry, 4=House Guard
+var group_formations: Dictionary = { 0: "shieldwall", 1: "shieldwall", 2: "loose", 3: "wedge", 4: "circle" }
+var group_anchors: Dictionary = {}
+var _move_flag_node: Node3D = null
+var _active_bolts: Array[Dictionary] = []
+var _greybridge_nodes: Array[Node3D] = []
+var _forest_biome_root: Node3D = null
+var _steppe_biome_root: Node3D = null
+var _forest_collider: StaticBody3D = null
+var _steppe_collider: StaticBody3D = null
 var _player_damage_dealt: float = 0.0
 var _player_kills: int = 0
 var soldiers: Array[RiggedSoldier] = []
@@ -67,6 +83,7 @@ func _ready() -> void:
 	add_child(vfx_pool)
 
 	_build_arena()
+	_build_extra_biomes_and_flag()
 	player_eldar = EldarController.new()
 	player_eldar.name = "BattlePlayableEldar"
 	player_eldar.visible = false
@@ -74,6 +91,17 @@ func _ready() -> void:
 	add_child(player_eldar)
 	player_eldar.combat_swing_tick.connect(_on_player_eldar_swing_tick)
 	player_eldar.combat_bash_triggered.connect(_on_player_eldar_bash)
+	player_eldar.ranged_bolt_fired.connect(_on_player_bolt_fired)
+	player_eldar.mount_toggle_requested.connect(toggle_mount_mortuus)
+
+	mortuus = MountController3D.new()
+	mortuus.name = "MortuusWarhorse3D"
+	mortuus.visible = false
+	add_child(mortuus)
+	mortuus.charge_trample_tick.connect(_on_mortuus_trample)
+	mortuus.lance_impact_tick.connect(_on_mortuus_couched_lance)
+	mortuus.horse_fell.connect(func() -> void: combat_callout.emit("MORTUUS FALLEN — FIGHTING ON FOOT!", Color(0.95, 0.52, 0.44)))
+
 	_collect_battle_particles(self)
 	_set_battle_particles_emitting(false)
 
@@ -875,18 +903,18 @@ func _build_arena() -> void:
 	else:
 		_build_bridge_collision_and_navmesh(null)
 
-	# Real 8K Blender Watch Braziers with crisp flame cores, rising embers & bounded 0.85-1.15 warm flicker
+	# Real 8K Blender Watch Braziers with crisp flame cores, rising embers & bounded 0.85-1.15 warm flicker seated cleanly inside rebuilt bowl (y=1.88)!
 	for bp: Vector3 in [Vector3(-4.4, 0.0, 7.2), Vector3(4.4, 0.0, 7.2), Vector3(-4.4, 0.0, -7.2), Vector3(4.4, 0.0, -7.2)]:
 		var bz: Node3D = _load_glb_normalized("watch-brazier-heather", 1.18, 0.05)
 		if bz != null:
 			bz.position = bp
 			add_child(bz)
-		add_child(_make_brazier_flame(bp + Vector3(0.0, 1.50, 0.0)))
+		add_child(_make_brazier_flame(bp + Vector3(0.0, 1.88, 0.0)))
 		var bl := OmniLight3D.new()
 		bl.light_color = Color(1.0, 0.58, 0.22)
 		bl.light_energy = 1.0
 		bl.omni_range = 10.5
-		bl.position = bp + Vector3(0.0, 2.0, 0.0)
+		bl.position = bp + Vector3(0.0, 2.25, 0.0)
 		add_child(bl)
 		_brazier_lights.append(bl)
 
@@ -927,6 +955,219 @@ func _build_arena() -> void:
 	_rally_wave.visible = false
 	add_child(_rally_wave)
 
+static func resolve_biome_for_encounter(scenario_id: String, settlement_id: String = "", is_road_ambush: bool = false) -> String:
+	## Deterministic Bannerlord encounter-to-biome router (never sends open road ambushes to Greybridge Crossing!).
+	var s_low: String = (scenario_id + " " + settlement_id).to_lower()
+	if s_low.contains("steppe") or s_low.contains("altai") or s_low.contains("ordo") or s_low.contains("kara") or s_low.contains("khagan") or s_low.contains("plain") or s_low.contains("eastern"):
+		return BIOME_STEPPE
+	if is_road_ambush or s_low.contains("road") or s_low.contains("raider") or s_low.contains("skirmish") or s_low.contains("forest") or s_low.contains("ambush") or s_low.contains("bandit"):
+		return BIOME_FOREST_ROAD
+	if s_low.contains("bridge") or s_low.contains("greybridge") or s_low.contains("crossing") or s_low.contains("river") or s_low.contains("gorge"):
+		return BIOME_GREYBRIDGE
+	return BIOME_GREYBRIDGE
+
+static func get_biome_title(biome_id: String) -> String:
+	match biome_id:
+		BIOME_FOREST_ROAD: return "ALPINE FOREST ROAD — MOUNTAIN AMBUSH"
+		BIOME_STEPPE: return "EASTERN STEPPE PLAIN — CAVALRY CHARGE FIELD"
+		_: return "GREYBRIDGE CROSSING — HOLD THE STONE ARCH"
+
+static func compute_formation_slot(formation: String, idx: int, count: int, anchor: Vector3, facing_dir: Vector3 = Vector3.FORWARD) -> Vector3:
+	## Deterministic Bannerlord unit-group slot math for Line, Shieldwall, Loose, Circle & Wedge!
+	var n: int = maxi(1, count)
+	var i: int = clampi(idx, 0, n - 1)
+	var fwd: Vector3 = Vector3(facing_dir.x, 0.0, facing_dir.z)
+	fwd = fwd.normalized() if fwd.length_squared() > 0.001 else Vector3.FORWARD
+	var right: Vector3 = Vector3(-fwd.z, 0.0, fwd.x).normalized()
+	match formation:
+		"shieldwall":
+			var cols: int = maxi(4, int(ceili(float(n) * 0.5)))
+			var col: int = i % cols
+			var row: int = int(i / cols)
+			var x_off: float = (float(col) - float(cols - 1) * 0.5) * 1.05
+			var z_off: float = -float(row) * 1.15
+			return anchor + right * x_off + fwd * z_off
+		"loose":
+			var cols_l: int = maxi(4, int(ceili(sqrt(float(n)) * 1.6)))
+			var col_l: int = i % cols_l
+			var row_l: int = int(i / cols_l)
+			return anchor + right * ((float(col_l) - float(cols_l - 1) * 0.5) * 2.45) + fwd * (-float(row_l) * 2.35)
+		"circle":
+			var ang: float = float(i) * TAU / float(n)
+			var rad: float = maxf(2.4, float(n) * 0.34)
+			return anchor + right * (cos(ang) * rad) + fwd * (sin(ang) * rad)
+		"wedge":
+			# Cavalry spearhead triangle (index 0 at tip, widening cleanly behind!)
+			var row_w: int = 0
+			var rem: int = i
+			while rem >= (row_w + 1):
+				rem -= (row_w + 1)
+				row_w += 1
+			var x_w: float = (float(rem) - float(row_w) * 0.5) * 1.85
+			var z_w: float = -float(row_w) * 1.90
+			return anchor + right * x_w + fwd * z_w
+		_: # "line"
+			var cols_n: int = maxi(5, int(ceili(float(n) * 0.65)))
+			var col_n: int = i % cols_n
+			var row_n: int = int(i / cols_n)
+			return anchor + right * ((float(col_n) - float(cols_n - 1) * 0.5) * 1.55) + fwd * (-float(row_n) * 1.55)
+
+func _build_extra_biomes_and_flag() -> void:
+	# Tag Greybridge-specific nodes so biome switching cleanly isolates river/bridge geometry
+	for nm: String in ["CurvedGorgeRiver3D", "GreybridgeCrossingGLB"]:
+		var n: Node3D = get_node_or_null(nm) as Node3D
+		if n != null:
+			_greybridge_nodes.append(n)
+
+	# 1. ALPINE FOREST ROAD BIOME (for Road Raider Ambush encounters — dense timberline + rocky outcrops + compacted dirt road!)
+	_forest_biome_root = Node3D.new()
+	_forest_biome_root.name = "ForestRoadBiomeRoot"
+	_forest_biome_root.visible = false
+	add_child(_forest_biome_root)
+
+	var f_floor := MeshInstance3D.new()
+	var fpm := PlaneMesh.new()
+	fpm.size = Vector2(160.0, 160.0)
+	f_floor.mesh = fpm
+	f_floor.material_override = Vault.make_pbr_material("meadow_grass", Color(0.24, 0.29, 0.21), Vector3(0.08, 0.08, 0.08), true, 0.93)
+	f_floor.position.y = 0.0
+	_forest_biome_root.add_child(f_floor)
+
+	var f_road := MeshInstance3D.new()
+	var frm := PlaneMesh.new()
+	frm.size = Vector2(7.6, 150.0)
+	f_road.mesh = frm
+	f_road.material_override = Vault.make_pbr_material("wet_mud", Color(0.36, 0.31, 0.24), Vector3(0.25, 0.25, 0.25), true, 0.90)
+	f_road.position.y = 0.03
+	_forest_biome_root.add_child(f_road)
+
+	var rock_mat: StandardMaterial3D = Vault.make_pbr_material("granite_cliff", Color(0.38, 0.40, 0.43), Vector3(0.4, 0.4, 0.4), true, 0.92)
+	var rock_st := SurfaceTool.new()
+	rock_st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rng_f := RandomNumberGenerator.new()
+	rng_f.seed = 99421
+	for i: int in range(28):
+		var side: float = -1.0 if (i % 2 == 0) else 1.0
+		var rx: float = side * rng_f.randf_range(5.6, 18.0)
+		var rz: float = rng_f.randf_range(-28.0, 28.0)
+		var b_sph := SphereMesh.new()
+		b_sph.radius = rng_f.randf_range(0.85, 1.85)
+		b_sph.height = b_sph.radius * 1.25
+		b_sph.radial_segments = 8
+		b_sph.rings = 5
+		rock_st.append_from(b_sph, 0, Transform3D(Basis(Vector3.UP, rng_f.randf_range(0.0, TAU)), Vector3(rx, b_sph.radius * 0.35, rz)))
+	var f_rocks := MeshInstance3D.new()
+	f_rocks.mesh = rock_st.commit()
+	f_rocks.material_override = rock_mat
+	_forest_biome_root.add_child(f_rocks)
+
+	_forest_collider = StaticBody3D.new()
+	_forest_collider.name = "ForestRoadCollider3D"
+	_forest_collider.collision_layer = 0
+	var fcol := CollisionShape3D.new()
+	var fbox := BoxShape3D.new()
+	fbox.size = Vector3(160.0, 1.0, 160.0)
+	fcol.shape = fbox
+	fcol.position = Vector3(0.0, -0.5, 0.0)
+	_forest_collider.add_child(fcol)
+	add_child(_forest_collider)
+
+	# 2. EASTERN STEPPE PLAIN BIOME (wide golden-grass plain built for cavalry charges & couched lances!)
+	_steppe_biome_root = Node3D.new()
+	_steppe_biome_root.name = "SteppePlainBiomeRoot"
+	_steppe_biome_root.visible = false
+	add_child(_steppe_biome_root)
+
+	var s_floor := MeshInstance3D.new()
+	var spm := PlaneMesh.new()
+	spm.size = Vector2(220.0, 220.0)
+	s_floor.mesh = spm
+	s_floor.material_override = Vault.make_pbr_material("meadow_grass", Color(0.56, 0.48, 0.28), Vector3(0.06, 0.06, 0.06), true, 0.94)
+	s_floor.position.y = 0.0
+	_steppe_biome_root.add_child(s_floor)
+
+	_steppe_collider = StaticBody3D.new()
+	_steppe_collider.name = "SteppePlainCollider3D"
+	_steppe_collider.collision_layer = 0
+	var scol := CollisionShape3D.new()
+	var sbox := BoxShape3D.new()
+	sbox.size = Vector3(220.0, 1.0, 220.0)
+	scol.shape = sbox
+	scol.position = Vector3(0.0, -0.5, 0.0)
+	_steppe_collider.add_child(scol)
+	add_child(_steppe_collider)
+
+	# 3. Glowing Antique-Gold Tactical Move-to-Flag Chevron Banner (F1 -> Move-to-Flag!)
+	_move_flag_node = Node3D.new()
+	_move_flag_node.name = "TacticalMoveFlag3D"
+	_move_flag_node.visible = false
+	var flag_mat := StandardMaterial3D.new()
+	flag_mat.albedo_color = Color(0.92, 0.76, 0.36, 0.92)
+	flag_mat.emission_enabled = true
+	flag_mat.emission = Color(0.90, 0.72, 0.30) * 1.4
+	flag_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	var pole := MeshInstance3D.new()
+	var pm := CylinderMesh.new()
+	pm.top_radius = 0.04
+	pm.bottom_radius = 0.05
+	pm.height = 2.6
+	pole.mesh = pm
+	pole.position.y = 1.3
+	pole.material_override = flag_mat
+	_move_flag_node.add_child(pole)
+	var penn := MeshInstance3D.new()
+	var bpen := BoxMesh.new()
+	bpen.size = Vector3(1.1, 0.55, 0.04)
+	penn.mesh = bpen
+	penn.position = Vector3(0.55, 2.25, 0.0)
+	penn.material_override = flag_mat
+	_move_flag_node.add_child(penn)
+	var ring := MeshInstance3D.new()
+	var trm := TorusMesh.new()
+	trm.inner_radius = 0.95
+	trm.outer_radius = 1.15
+	ring.mesh = trm
+	ring.scale = Vector3(1.0, 0.16, 1.0)
+	ring.position.y = 0.08
+	ring.material_override = flag_mat
+	_move_flag_node.add_child(ring)
+	add_child(_move_flag_node)
+
+func _apply_biome_visibility(biome_id: String) -> void:
+	active_biome = biome_id
+	var is_gb: bool = (biome_id == BIOME_GREYBRIDGE)
+	var is_fr: bool = (biome_id == BIOME_FOREST_ROAD)
+	var is_st: bool = (biome_id == BIOME_STEPPE)
+	for gn: Node3D in _greybridge_nodes:
+		if is_instance_valid(gn):
+			gn.visible = is_gb
+	# Hide Greybridge terrain & forest conifers on Eastern Steppe Plain so open cavalry plains stay <600 DC & unobstructed!
+	for child: Node in get_children():
+		if child is MeshInstance3D or child is MultiMeshInstance3D:
+			var cn: String = child.name
+			if cn == "AlpineHorizonRidge3D":
+				continue
+			if cn.contains("Terrain") or cn.contains("Gorge") or cn.contains("River"):
+				(child as Node3D).visible = is_gb
+			elif cn.contains("Forest") or cn.contains("Conifer") or cn.contains("Pine") or cn.contains("Grass"):
+				(child as Node3D).visible = not is_st
+	if _grass_mmi != null:
+		_grass_mmi.visible = not is_st
+	var gb_col: StaticBody3D = get_node_or_null("GreybridgeCollision3D") as StaticBody3D
+	if gb_col != null:
+		gb_col.collision_layer = 1 if is_gb else 0
+	var gorge_col: StaticBody3D = get_node_or_null("GorgeTerrainCollider3D") as StaticBody3D
+	if gorge_col != null:
+		gorge_col.collision_layer = 1 if is_gb else 0
+	if _forest_biome_root != null:
+		_forest_biome_root.visible = is_fr
+	if _forest_collider != null:
+		_forest_collider.collision_layer = 1 if is_fr else 0
+	if _steppe_biome_root != null:
+		_steppe_biome_root.visible = is_st
+	if _steppe_collider != null:
+		_steppe_collider.collision_layer = 1 if is_st else 0
+
 func reset_battle_state() -> void:
 	## Centralized deterministic reset preventing ANY state leak between consecutive battles.
 	Engine.time_scale = 1.0
@@ -944,16 +1185,29 @@ func reset_battle_state() -> void:
 	_player_damage_dealt = 0.0
 	_player_kills = 0
 	current_order = "shieldwall"
+	selected_group = 0
+	group_anchors.clear()
+	if _move_flag_node != null:
+		_move_flag_node.visible = false
+	_clear_active_bolts()
 	_cam_target = _default_cam_target
 	_cam_yaw = 0.72
 	_cam_pitch = -0.46
 	_cam_dist = 29.0
 	_clear_units()
 
-func start_battle(enemy_name: String) -> void:
+func _clear_active_bolts() -> void:
+	for b: Dictionary in _active_bolts:
+		var mn: Node = b.get("node") as Node
+		if mn != null and is_instance_valid(mn):
+			mn.queue_free()
+	_active_bolts.clear()
+
+func start_battle(enemy_name: String, biome_id: String = BIOME_GREYBRIDGE) -> void:
 	enemy_label = enemy_name
 	reset_battle_state()
 	_set_arena_collision_enabled(true)
+	_apply_biome_visibility(biome_id)
 	_set_battle_particles_emitting(true)
 	active = true
 	visible = true
@@ -963,7 +1217,9 @@ func start_battle(enemy_name: String) -> void:
 	AudioManager.play_sfx("war-horn")
 
 	var idx: int = 0
-	# 1. Grand Duke Eldar Garamov leading the Black Banner Vanguard at the South Bridgehead
+	var open_field: bool = (biome_id != BIOME_GREYBRIDGE)
+	var eldar_z: float = 15.0 if open_field else 10.2
+	# 1. Grand Duke Eldar Garamov leading the Black Banner Vanguard
 	var eldar_data := UnitData.new()
 	eldar_data.unit_id = "eldar_garamov"
 	eldar_data.display_name = "Grand Duke Eldar Garamov"
@@ -974,12 +1230,20 @@ func start_battle(enemy_name: String) -> void:
 	eldar_data.armor_class = UnitData.ArmorClass.PLATE
 	eldar_data.max_hp = 240.0
 	eldar_data.move_speed = 5.4
-	eldar_soldier = _spawn_soldier(eldar_data, Vector3(0.0, 0.0, 10.2), idx)
+	eldar_soldier = _spawn_soldier(eldar_data, Vector3(0.0, 0.0, eldar_z), idx)
+	eldar_soldier.group_id = 4
+	eldar_soldier.is_open_field = open_field
 	if eldar_soldier.rig != null:
 		eldar_soldier.rig.apply_armor_palette(Color(0.14, 0.155, 0.19), 0.84, 0.28, Color(0.82, 0.65, 0.30))
 		eldar_soldier.rig.apply_character_regalia(&"eldar")
 	eldar_soldier.damage_interceptor = Callable(self, "_intercept_eldar_damage")
 	idx += 1
+
+	# Spawn Eldar's Rideable Warhorse Mortuus right beside him (ready to mount with [F]!)
+	if mortuus != null:
+		var m_pos := Vector3(2.4, sample_walkable_height(2.4, eldar_z + 0.5) + 0.05, eldar_z + 0.5)
+		mortuus.reset_mount(m_pos, 0.0)
+		mortuus.visible = true
 
 	# Sync Playable Bannerlord Action Eldar (starts directly playable on interactive launches; tactical overview on automated QA!)
 	if player_eldar != null:
@@ -1012,7 +1276,9 @@ func start_battle(enemy_name: String) -> void:
 		d.offhand_weapon_id = "wpn_war_standard" if (i == 0) else "wpn_kite_shield"
 		d.armor_class = UnitData.ArmorClass.SHIELDWALL
 		d.max_hp = 96.0
-		var u: RiggedSoldier = _spawn_soldier(d, banner_positions[i], idx)
+		var u: RiggedSoldier = _spawn_soldier(d, banner_positions[i] + (Vector3(0, 0, 4.0) if open_field else Vector3.ZERO), idx)
+		u.group_id = 3 if (i >= 5 and open_field) else 1
+		u.is_open_field = open_field
 		if u.rig != null:
 			u.rig.apply_armor_palette(Color(0.21, 0.23, 0.27), 0.74, 0.36)
 			u.rig.apply_character_regalia(&"black_banner")
@@ -1029,7 +1295,9 @@ func start_battle(enemy_name: String) -> void:
 		cx.offhand_weapon_id = ""
 		cx.armor_class = UnitData.ArmorClass.MAIL
 		cx.max_hp = 85.0
-		var xu: RiggedSoldier = _spawn_soldier(cx, pos_x, idx)
+		var xu: RiggedSoldier = _spawn_soldier(cx, pos_x + (Vector3(0, 0, 4.0) if open_field else Vector3.ZERO), idx)
+		xu.group_id = 2
+		xu.is_open_field = open_field
 		if xu.rig != null:
 			xu.rig.apply_armor_palette(Color(0.25, 0.24, 0.22), 0.48, 0.54)
 			xu.rig.apply_character_regalia(&"black_banner")
@@ -1053,7 +1321,8 @@ func start_battle(enemy_name: String) -> void:
 		ed.armor_class = UnitData.ArmorClass.MAIL
 		ed.max_hp = 118.0
 		ed.move_speed = 3.9
-		var s: RiggedSoldier = _spawn_soldier(ed, enemy_positions[j], idx)
+		var s: RiggedSoldier = _spawn_soldier(ed, enemy_positions[j] + (Vector3(0, 0, -4.0) if open_field else Vector3.ZERO), idx)
+		s.is_open_field = open_field
 		s.rotation_degrees.y = 180.0
 		if s.rig != null:
 			s.rig.apply_armor_palette(Color(0.38, 0.14, 0.14), 0.64, 0.42, Color(0.55, 0.50, 0.48))
@@ -1061,6 +1330,8 @@ func start_battle(enemy_name: String) -> void:
 		idx += 1
 
 func sample_walkable_height(wx: float, wz: float) -> float:
+	if active_biome != BIOME_GREYBRIDGE:
+		return 0.02
 	if absf(wz) <= _bridge_z_max + 0.4 and absf(wx) <= _bridge_half_width + 0.35:
 		return _sample_bridge_deck_y(wz)
 	return maxf(0.0, _gorge_height(wx, wz))
@@ -1270,10 +1541,15 @@ func end_battle_and_hide() -> void:
 	active = false
 	visible = false
 	if player_eldar != null:
+		if mortuus != null and mortuus.is_mounted():
+			mortuus.dismount_rider()
 		player_eldar.active_control = false
 		player_eldar.visible = false
 		player_eldar.set_keep_mouse_captured(false)
 		player_eldar.set_combat_mode(false)
+	if mortuus != null:
+		mortuus.visible = false
+	_clear_active_bolts()
 	_set_battle_particles_emitting(false)
 	_set_arena_collision_enabled(false)
 	_clear_units()
@@ -1555,15 +1831,189 @@ func issue_order(order_id: String) -> void:
 	if order_id == "hero_mode":
 		toggle_hero_direct_mode()
 		return
+	if order_id.begins_with("group_"):
+		selected_group = clampi(int(order_id.trim_prefix("group_")), 0, 4)
+		combat_callout.emit("GROUP [%d] SELECTED" % selected_group, UITokens.BRASS_BRIGHT)
+		return
+	if order_id.begins_with("fmt_"):
+		set_group_formation(order_id.trim_prefix("fmt_"), selected_group)
+		return
+	if order_id == "move_flag":
+		var flag_pt: Vector3 = _compute_move_flag_target()
+		issue_move_to_flag(flag_pt, selected_group)
+		return
+	if order_id == "follow":
+		if player_eldar != null:
+			issue_move_to_flag(player_eldar.global_position, selected_group)
+			combat_callout.emit("FOLLOW ME! (GROUP %d)" % selected_group, UITokens.BRASS_BRIGHT)
+		return
 	current_order = order_id
 	for s: RiggedSoldier in soldiers:
 		if is_instance_valid(s) and not s.is_dead:
-			s.force_repath()
+			if selected_group == 0 or s.group_id == selected_group:
+				s.formation_anchor = Vector3.INF
+				s.force_repath()
 	if order_id == "charge":
 		AudioManager.play_sfx("war-horn")
 	elif order_id == "volley":
 		_trigger_manual_volley()
 		AudioManager.play_sfx("crossbow-volley")
+
+func _compute_move_flag_target() -> Vector3:
+	var cam: Camera3D = player_eldar.camera if (_hero_direct_mode and player_eldar != null and player_eldar.camera != null) else battle_cam
+	if cam != null:
+		var fwd: Vector3 = -cam.global_transform.basis.z
+		fwd.y = 0.0
+		fwd = fwd.normalized() if fwd.length_squared() > 0.001 else Vector3.FORWARD
+		var base_p: Vector3 = player_eldar.global_position if (_hero_direct_mode and player_eldar != null) else _cam_target
+		var tgt: Vector3 = base_p + fwd * 8.0
+		tgt.x = clampf(tgt.x, -30.0, 30.0)
+		tgt.z = clampf(tgt.z, -24.0, 24.0)
+		tgt.y = sample_walkable_height(tgt.x, tgt.z)
+		return tgt
+	return Vector3(0.0, sample_walkable_height(0.0, 4.0), 4.0)
+
+func issue_move_to_flag(world_pos: Vector3, grp: int = 0) -> void:
+	var clamped := Vector3(clampf(world_pos.x, -32.0, 32.0), sample_walkable_height(world_pos.x, world_pos.z), clampf(world_pos.z, -24.0, 24.0))
+	group_anchors[grp] = clamped
+	if _move_flag_node != null:
+		_move_flag_node.position = clamped
+		_move_flag_node.visible = true
+	var fmt: String = str(group_formations.get(grp, "line"))
+	var members: Array[RiggedSoldier] = []
+	for s: RiggedSoldier in soldiers:
+		if is_instance_valid(s) and not s.is_dead and s.unit_data != null and s.unit_data.friendly:
+			if grp == 0 or s.group_id == grp:
+				members.append(s)
+	for i: int in range(members.size()):
+		members[i].formation_mode = fmt
+		members[i].formation_anchor = compute_formation_slot(fmt, i, members.size(), clamped, Vector3.FORWARD)
+		members[i].force_repath()
+	combat_callout.emit("MOVE TO FLAG · %s" % fmt.to_upper(), UITokens.BRASS_BRIGHT)
+	AudioManager.play_sfx("war-horn")
+
+func set_group_formation(fmt: String, grp: int = 0) -> void:
+	group_formations[grp] = fmt
+	if group_anchors.has(grp):
+		issue_move_to_flag(group_anchors[grp] as Vector3, grp)
+	else:
+		var anchor: Vector3 = player_eldar.global_position if (player_eldar != null and _hero_direct_mode) else Vector3(0.0, 0.0, 6.0)
+		issue_move_to_flag(anchor, grp)
+
+func toggle_mount_mortuus() -> bool:
+	if mortuus == null or not is_instance_valid(mortuus) or mortuus.is_dead or player_eldar == null or not _hero_direct_mode:
+		return false
+	if mortuus.is_mounted():
+		mortuus.dismount_rider()
+		combat_callout.emit("DISMOUNTED MORTUUS", UITokens.IVORY)
+		return false
+	if player_eldar.global_position.distance_to(mortuus.global_position) <= 4.8:
+		if mortuus.mount_rider(player_eldar):
+			combat_callout.emit("MOUNTED MORTUUS · W/S GAITS · [X] COUCH LANCE", UITokens.BRASS_BRIGHT)
+			return true
+	return false
+
+func _on_mortuus_trample(origin: Vector3, spd: float) -> void:
+	if not active:
+		return
+	for s: RiggedSoldier in soldiers:
+		if is_instance_valid(s) and not s.is_dead and s.unit_data != null and not s.unit_data.friendly:
+			if s.global_position.distance_to(origin) <= 1.75:
+				s.last_attacker_name = "Mortuus Charge"
+				var pre: float = s.hp
+				s.apply_damage(16.0 + spd * 1.4, WeaponData.DamageType.IMPACT, vfx_pool, true, origin)
+				_player_damage_dealt += maxf(0.0, pre - s.hp)
+				if s.is_dead:
+					_player_kills += 1
+				combat_callout.emit("HORSE CHARGE TRAMPLE!", UITokens.BRASS_BRIGHT)
+
+func _on_mortuus_couched_lance(tip_pos: Vector3, dmg: float) -> void:
+	if not active:
+		return
+	for s: RiggedSoldier in soldiers:
+		if is_instance_valid(s) and not s.is_dead and s.unit_data != null and not s.unit_data.friendly:
+			if (s.global_position + Vector3(0.0, 1.15, 0.0)).distance_to(tip_pos) <= 1.65:
+				s.last_attacker_name = "Eldar Couched Lance"
+				var pre: float = s.hp
+				s.apply_damage(dmg, WeaponData.DamageType.ARMOR_PIERCING, vfx_pool, true, mortuus.global_position)
+				_player_damage_dealt += maxf(0.0, pre - s.hp)
+				if s.is_dead:
+					_player_kills += 1
+				_hitstop_timer = 0.045
+				if player_eldar != null:
+					player_eldar.add_camera_shake(0.35)
+				AudioManager.play_sfx("sword-draw")
+				combat_callout.emit("COUCHED LANCE STRIKE! (%d)" % int(dmg), Color(1.0, 0.88, 0.42))
+				break
+
+func _on_player_bolt_fired(origin: Vector3, vel: Vector3, dmg: float) -> void:
+	var bolt := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = 0.015
+	cm.bottom_radius = 0.018
+	cm.height = 0.52
+	bolt.mesh = cm
+	var bmat := StandardMaterial3D.new()
+	bmat.albedo_color = Color(0.24, 0.19, 0.14)
+	bmat.metallic = 0.35
+	bmat.roughness = 0.55
+	bolt.material_override = bmat
+	bolt.position = origin
+	add_child(bolt)
+	_active_bolts.append({ "node": bolt, "pos": origin, "vel": vel, "dmg": dmg, "life": 3.5, "stuck": false })
+
+func _step_active_bolts(delta: float) -> void:
+	for i: int in range(_active_bolts.size() - 1, -1, -1):
+		var b: Dictionary = _active_bolts[i]
+		b["life"] = float(b["life"]) - delta
+		var mn: Node3D = b["node"] as Node3D
+		if float(b["life"]) <= 0.0 or mn == null or not is_instance_valid(mn):
+			if mn != null and is_instance_valid(mn):
+				mn.queue_free()
+			_active_bolts.remove_at(i)
+			continue
+		if bool(b["stuck"]):
+			continue
+		var cur_p: Vector3 = b["pos"] as Vector3
+		var cur_v: Vector3 = b["vel"] as Vector3
+		var nxt: Dictionary = RangedWeaponController.step_parabolic_bolt(cur_p, cur_v, delta)
+		var next_p: Vector3 = nxt["pos"] as Vector3
+		var next_v: Vector3 = nxt["vel"] as Vector3
+		b["pos"] = next_p
+		b["vel"] = next_v
+		mn.position = next_p
+		if next_v.length_squared() > 0.01:
+			var dir_n: Vector3 = next_v.normalized()
+			mn.basis = Basis.looking_at(dir_n, Vector3.UP) * Basis(Vector3.RIGHT, PI * 0.5)
+		# Check enemy soldier cylinder hit + 1.8x Headshot evaluation
+		var hit_soldier: bool = false
+		for s: RiggedSoldier in soldiers:
+			if not is_instance_valid(s) or s.is_dead or s.unit_data == null or s.unit_data.friendly:
+				continue
+			var dxz: float = Vector2(next_p.x - s.global_position.x, next_p.z - s.global_position.z).length()
+			var dy: float = next_p.y - s.global_position.y
+			if dxz <= 0.62 and dy >= 0.05 and dy <= 1.95:
+				var res: Dictionary = RangedWeaponController.evaluate_bolt_hit(next_p.y, s.global_position.y, next_v.length(), float(b["dmg"]))
+				var hit_dmg: float = float(res["damage"])
+				var is_hs: bool = bool(res["headshot"])
+				s.last_attacker_name = "Eldar Arbalest"
+				var pre: float = s.hp
+				s.apply_damage(hit_dmg, WeaponData.DamageType.ARMOR_PIERCING, vfx_pool, is_hs, cur_p)
+				_player_damage_dealt += maxf(0.0, pre - s.hp)
+				if s.is_dead:
+					_player_kills += 1
+				if is_hs:
+					AudioManager.play_sfx("sword-draw")
+					combat_callout.emit("HEADSHOT! 1.8x (%d)" % int(hit_dmg), Color(1.0, 0.88, 0.42))
+				mn.queue_free()
+				_active_bolts.remove_at(i)
+				hit_soldier = true
+				break
+		if hit_soldier:
+			continue
+		if next_p.y <= sample_walkable_height(next_p.x, next_p.z) + 0.03:
+			b["stuck"] = true
+			b["life"] = minf(float(b["life"]), 1.8)
 
 func _trigger_manual_volley() -> void:
 	var enemies: Array[RiggedSoldier] = []
@@ -1606,8 +2056,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton
-		if _hero_direct_mode and mb.button_index == MOUSE_BUTTON_LEFT and mb.pressed:
-			_perform_eldar_cleave()
+		if _hero_direct_mode:
 			return
 		if mb.button_index == MOUSE_BUTTON_WHEEL_UP and mb.pressed:
 			_cam_dist = clampf(_cam_dist * 0.88, 12.0, 56.0)
@@ -1624,14 +2073,28 @@ func _unhandled_input(event: InputEvent) -> void:
 			_cam_pitch = clampf(_cam_pitch - mm.relative.y * 0.004, -1.15, -0.22)
 	elif event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo:
 		var kc: Key = (event as InputEventKey).keycode
-		if kc == KEY_F1:
-			issue_order("hold")
+		if kc == KEY_0:
+			issue_order("group_0")
+		elif kc == KEY_1:
+			issue_order("group_1")
+		elif kc == KEY_2:
+			issue_order("group_2")
+		elif kc == KEY_3:
+			issue_order("group_3")
+		elif kc == KEY_4:
+			issue_order("group_4")
+		elif kc == KEY_F1:
+			issue_order("move_flag")
 		elif kc == KEY_F2:
 			issue_order("shieldwall")
 		elif kc == KEY_F3:
 			issue_order("charge")
 		elif kc == KEY_F4:
 			issue_order("volley")
+		elif kc == KEY_F5:
+			issue_order("fmt_wedge")
+		elif kc == KEY_F6:
+			issue_order("fmt_circle")
 		elif kc == KEY_Q:
 			trigger_sovereign_rally()
 		elif kc == KEY_T:
@@ -1681,10 +2144,11 @@ func _step_eldar_direct_control(_delta: float) -> void:
 		if _hero_direct_mode:
 			set_hero_direct_mode(false)
 		return
-	# Keep player_eldar strictly on walkable bank & Greybridge arch corridor (zero river entry!)
-	player_eldar.global_position.x = clampf(player_eldar.global_position.x, -26.0, 26.0)
-	player_eldar.global_position.z = clampf(player_eldar.global_position.z, -20.0, 20.0)
-	if absf(player_eldar.global_position.z) < _bridge_z_max:
+	# Keep player_eldar strictly on walkable bank & Greybridge arch corridor (or wide open field on Forest Road / Steppe!)
+	var max_xz: float = 48.0 if active_biome != BIOME_GREYBRIDGE else 26.0
+	player_eldar.global_position.x = clampf(player_eldar.global_position.x, -max_xz, max_xz)
+	player_eldar.global_position.z = clampf(player_eldar.global_position.z, -max_xz, max_xz)
+	if active_biome == BIOME_GREYBRIDGE and absf(player_eldar.global_position.z) < _bridge_z_max:
 		player_eldar.global_position.x = clampf(player_eldar.global_position.x, -_bridge_half_width + 0.25, _bridge_half_width - 0.25)
 	# Mirror playable Eldar position & HP onto eldar_soldier for tactical minimap, aura ring & AI targeting!
 	eldar_soldier.global_position = player_eldar.global_position
@@ -1732,14 +2196,19 @@ func _physics_process(delta: float) -> void:
 
 	if _hero_direct_mode:
 		_step_eldar_direct_control(delta)
+	_step_active_bolts(delta)
 
 	var alive_f: int = 0
 	var alive_e: int = 0
+	var phys_f: int = Engine.get_physics_frames()
 	for s: RiggedSoldier in soldiers:
 		if not is_instance_valid(s):
 			continue
 		if not (_hero_direct_mode and s == eldar_soldier):
-			s.step_ai(delta, soldiers, current_order, token_manager, vfx_pool)
+			# Distance AI throttling for large 40-100 soldier battles (smooth >=45 FPS)
+			var far_lod: bool = battle_cam != null and s.global_position.distance_squared_to(battle_cam.global_position) > 900.0
+			if not far_lod or (phys_f % 2 == s.unit_index % 2):
+				s.step_ai(delta * (2.0 if far_lod else 1.0), soldiers, current_order, token_manager, vfx_pool)
 		if not s.is_dead and s.unit_data != null:
 			if s.unit_data.friendly:
 				alive_f += 1
@@ -1816,3 +2285,60 @@ func verify_hero_passthrough_to_bridge_crest() -> bool:
 		player_eldar.move_and_slide()
 	var reached_crest: bool = player_eldar.global_position.z <= 1.0
 	return ring_hidden and mask_world_only and reached_crest
+
+func are_all_braziers_lit() -> bool:
+	var lit_cnt: int = 0
+	for gp: GPUParticles3D in _battle_particles:
+		if is_instance_valid(gp) and gp.emitting:
+			lit_cnt += 1
+	return lit_cnt >= 4
+
+func verify_mounted_and_crossbow_qa() -> Dictionary:
+	## QA Assertion: mounts Mortuus, accelerates to Gallop, lands a couched lance hit, dismounts, switches to Crossbow & hits enemy!
+	if player_eldar == null or mortuus == null:
+		return { "ok": false }
+	set_hero_direct_mode(true)
+	player_eldar.global_position = mortuus.global_position + Vector3(-1.2, 0.0, 0.0)
+	var mounted_ok: bool = toggle_mount_mortuus()
+	mortuus.current_gait = MountController3D.Gait.GALLOP
+	mortuus.current_speed = 13.0
+	var couched_ok: bool = mortuus.toggle_couched_lance()
+	var enemy_t: RiggedSoldier = null
+	var enemy_t2: RiggedSoldier = null
+	for s: RiggedSoldier in soldiers:
+		if is_instance_valid(s) and not s.is_dead and s.unit_data != null and not s.unit_data.friendly:
+			if enemy_t == null:
+				enemy_t = s
+			elif enemy_t2 == null:
+				enemy_t2 = s
+				break
+	var lance_hit_ok: bool = false
+	var bolt_hit_ok: bool = false
+	if enemy_t != null:
+		var hp0: float = enemy_t.hp
+		_on_mortuus_couched_lance(enemy_t.global_position + Vector3(0.0, 1.15, 0.0), MountController3D.compute_couched_lance_damage(34.0, 13.0))
+		lance_hit_ok = enemy_t.hp < hp0
+	var dismounted_ok: bool = not toggle_mount_mortuus()
+	player_eldar.select_combat_loadout(2) # Blackthorne Siege Crossbow
+	player_eldar.ranged_ctrl.begin_aim()
+	player_eldar.ranged_ctrl.aim_bloom_deg = 0.0
+	var bolt_tgt: RiggedSoldier = enemy_t2 if (enemy_t2 != null and not enemy_t2.is_dead) else enemy_t
+	if bolt_tgt != null and not bolt_tgt.is_dead:
+		var hp1: float = bolt_tgt.hp
+		var origin_p: Vector3 = bolt_tgt.global_position + Vector3(0.0, 1.55, 2.4)
+		var dir_e: Vector3 = ((bolt_tgt.global_position + Vector3(0.0, 1.52, 0.0)) - origin_p).normalized()
+		var shot: Dictionary = player_eldar.ranged_ctrl.release_shot(origin_p, dir_e)
+		if not shot.is_empty():
+			_on_player_bolt_fired(origin_p, dir_e * RangedWeaponController.BOLT_SPEED, float(shot["damage"]))
+			for _f: int in range(18):
+				_step_active_bolts(0.012)
+			bolt_hit_ok = bolt_tgt.hp < hp1
+	player_eldar.select_combat_loadout(0)
+	return {
+		"ok": mounted_ok and couched_ok and lance_hit_ok and dismounted_ok and bolt_hit_ok,
+		"mounted": mounted_ok,
+		"couched": couched_ok,
+		"lance_hit": lance_hit_ok,
+		"dismounted": dismounted_ok,
+		"bolt_hit": bolt_hit_ok
+	}

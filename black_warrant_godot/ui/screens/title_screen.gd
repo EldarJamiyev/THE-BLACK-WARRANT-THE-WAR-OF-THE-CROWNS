@@ -92,7 +92,7 @@ func _build_ui() -> void:
 	var b_new := Button.new()
 	b_new.text = "Begin Day 1 Campaign"
 	b_new.custom_minimum_size = Vector2(360, 50)
-	b_new.add_theme_stylebox_override("normal", UITokens.make_brass_primary_style())
+	UITokens.apply_gold_cta_style(b_new)
 	b_new.add_theme_font_override("font", UITokens.font_display())
 	b_new.add_theme_font_size_override("font_size", 16)
 	b_new.pressed.connect(func() -> void: begin_campaign_requested.emit())

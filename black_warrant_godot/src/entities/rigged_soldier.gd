@@ -17,6 +17,10 @@ var max_hp: float = 100.0
 var morale: float = 100.0
 var is_dead: bool = false
 var unit_index: int = 0
+var group_id: int = 1 # 1=Infantry, 2=Ranged, 3=Cavalry, 4=House Guard
+var formation_mode: String = "shieldwall"
+var formation_anchor: Vector3 = Vector3.INF
+var is_open_field: bool = false
 var active_order: String = "shieldwall"
 var last_attacker_name: String = ""
 var damage_dealt_total: float = 0.0
@@ -157,6 +161,8 @@ func apply_damage(amount: float, dmg_type: WeaponData.DamageType, vfx_pool: VfxP
 
 func _init_surface_aligned_death() -> void:
 	_death_initialized = true
+	if rig != null:
+		rig.flatten_corpse_limbs()
 	_death_start_basis = basis.orthonormalized()
 	# Dual raycast (feet + forward fall point) so fallen soldiers align flush to sloped bridge steps & NEVER hover mid-air!
 	var fall_dir: Vector3 = -global_transform.basis.z
@@ -231,6 +237,8 @@ func _compute_separation(all_units: Array[RiggedSoldier]) -> Vector3:
 	return sep
 
 func _resolve_waypoint(target_pos: Vector3) -> Vector3:
+	if is_open_field:
+		return target_pos
 	# Clean widened bridge stair funnel: strictly forward centerline through south/north stairs (zero stair-lip deadlock!)
 	var my_z: float = global_position.z
 	var tgt_z: float = target_pos.z
@@ -299,19 +307,22 @@ func step_ai(delta: float, all_units: Array[RiggedSoldier], order: String, token
 	var engage_dist: float = (2.65 if order == "charge" else 16.5) if is_ranged else 2.25
 	var sep: Vector3 = _compute_separation(all_units)
 
-	if dist > engage_dist or (unit_data.friendly and order == "charge" and global_position.z > 4.2):
+	if dist > engage_dist or (not is_open_field and unit_data.friendly and order == "charge" and global_position.z > 4.2):
 		var move_mult: float = 1.0
 		var desired_target: Vector3 = _target_unit.global_position
 		if unit_data.friendly:
-			if order == "hold":
+			if formation_anchor != Vector3.INF and order != "charge" and global_position.distance_to(formation_anchor) > 0.85 and dist > 4.2:
+				desired_target = formation_anchor
+				move_mult = 1.15
+			elif order == "hold":
 				move_mult = 0.25
 			elif order == "charge":
 				move_mult = 1.52
 				# Explicit bridge-crest intermediate waypoint (x=lane_x, z=0.0) so 100% of south-bank units climb cleanly onto the arch!
-				if global_position.z > 3.5:
+				if not is_open_field and global_position.z > 3.5:
 					var lane_cx: float = clampf(float((unit_index % 4) - 1.5) * 0.68, -1.5, 1.5)
 					desired_target = Vector3(lane_cx, global_position.y, 0.0)
-			elif order == "shieldwall" and not is_ranged:
+			elif order == "shieldwall" and not is_ranged and not is_open_field:
 				# Disciplined 2-rank Shieldwall HOLDS firmly at the south bridgehead crest (z = 5.4..6.6) until hostiles enter melee range!
 				var local_i: int = maxi(0, unit_index)
 				var slot_col: int = local_i % 4
@@ -361,11 +372,11 @@ func step_ai(delta: float, all_units: Array[RiggedSoldier], order: String, token
 		# Smooth arch-climbing locomotion constrained strictly to walkable bank & bridge corridor (zero river entry!)
 		var step_xz: Vector3 = Vector3(move_dir.x, 0.0, move_dir.z) * (unit_data.move_speed * move_mult * delta)
 		var next_pos: Vector3 = global_position + step_xz
-		if absf(next_pos.z) < RIVER_HALF_Z:
+		if not is_open_field and absf(next_pos.z) < RIVER_HALF_Z:
 			next_pos.x = clampf(next_pos.x, -BRIDGE_HALF_WIDTH + 0.18, BRIDGE_HALF_WIDTH - 0.18)
 		else:
-			next_pos.x = clampf(next_pos.x, -34.0, 34.0)
-			next_pos.z = clampf(next_pos.z, -24.0, 24.0)
+			next_pos.x = clampf(next_pos.x, -44.0, 44.0)
+			next_pos.z = clampf(next_pos.z, -40.0, 40.0)
 		global_position.x = next_pos.x
 		global_position.z = next_pos.z
 		snap_to_walkable_surface()
@@ -385,7 +396,7 @@ func step_ai(delta: float, all_units: Array[RiggedSoldier], order: String, token
 		if sep.length_squared() > 0.01:
 			global_position.x += sep.x * 1.35 * delta
 			global_position.z += sep.z * 1.35 * delta
-			if absf(global_position.z) < RIVER_HALF_Z:
+			if not is_open_field and absf(global_position.z) < RIVER_HALF_Z:
 				global_position.x = clampf(global_position.x, -BRIDGE_HALF_WIDTH + 0.18, BRIDGE_HALF_WIDTH - 0.18)
 			snap_to_walkable_surface()
 

@@ -24,6 +24,7 @@ static var voice_vol: float = 0.90
 static var camera_shake_scale: float = 0.85
 static var subtitles_enabled: bool = true
 static var toggle_crouch: bool = true
+static var telemetry_enabled: bool = false
 
 static func _is_automated_cli() -> bool:
 	if DisplayServer.get_name() == "headless":
@@ -66,6 +67,7 @@ static func load_settings() -> void:
 		camera_shake_scale = clampf(float(cfg.get_value("access", "camera_shake", 0.85)), 0.0, 1.0)
 		subtitles_enabled = bool(cfg.get_value("access", "subtitles", true))
 		toggle_crouch = bool(cfg.get_value("access", "toggle_crouch", true))
+		telemetry_enabled = bool(cfg.get_value("access", "telemetry_enabled", false))
 	apply_settings()
 
 static func save_settings() -> void:
@@ -90,6 +92,7 @@ static func save_settings() -> void:
 	cfg.set_value("access", "camera_shake", camera_shake_scale)
 	cfg.set_value("access", "subtitles", subtitles_enabled)
 	cfg.set_value("access", "toggle_crouch", toggle_crouch)
+	cfg.set_value("access", "telemetry_enabled", telemetry_enabled)
 	cfg.save(CFG_PATH)
 
 static func apply_settings() -> void:

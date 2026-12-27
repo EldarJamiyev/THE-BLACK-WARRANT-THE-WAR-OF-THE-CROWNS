@@ -58,6 +58,10 @@ var character_trust: Dictionary = {}
 var epistemic_ledger: Dictionary = {}
 var watch_station_readiness: int = 92
 var academy_training_level: int = 1
+var party_troops: Array[Dictionary] = []
+var party_prisoners: Array[Dictionary] = []
+var party_morale: int = 92
+var last_battle_spoils: Dictionary = {}
 
 var ai_http: HTTPRequest
 var _env_keys: Dictionary = {}
@@ -88,6 +92,13 @@ func _init_strategy_state() -> void:
 		party_manager = CampaignPartyManager.new()
 	if party_manager.parties.is_empty():
 		party_manager.initialize_default_parties(Vault.settlements_by_id, Vault.routes)
+	if party_troops.is_empty():
+		party_troops = TroopTreeData.create_default_black_banner_roster()
+		black_banner_active = TroopTreeData.get_total_troop_count(party_troops)
+	if party_prisoners.is_empty():
+		party_prisoners = [
+			{ "id": "ashen_conscript", "name": "Ashen Border Raider", "count": 3, "ransom_sm": 75 }
+		]
 
 func _load_optional_env_keys() -> void:
 	var env_path: String = Vault.resolve_repo_asset(".env")
@@ -604,13 +615,145 @@ func fund_deep_reach_survey(stratum_idx: int) -> void:
 	AudioManager.play_sfx("parchment-unfold")
 	state_changed.emit()
 
+func compute_daily_party_wages() -> int:
+	if party_troops.is_empty():
+		party_troops = TroopTreeData.create_default_black_banner_roster()
+	return TroopTreeData.compute_daily_wages(party_troops)
+
+func compute_party_speed_breakdown() -> Dictionary:
+	var cav_r: float = TroopTreeData.compute_cavalry_ratio(party_troops)
+	var base_kmh: float = 4.8
+	var cav_bonus: float = cav_r * 2.4
+	var winter_pen: float = -1.1 if is_winter else 0.0
+	var pris_cnt: int = 0
+	for p: Variant in party_prisoners:
+		if p is Dictionary:
+			pris_cnt += int((p as Dictionary).get("count", 0))
+	var pris_pen: float = -minf(0.8, float(pris_cnt) * 0.04)
+	var total: float = clampf(base_kmh + cav_bonus + winter_pen + pris_pen, 3.0, 8.2)
+	var note: String = "+%.1f Cav" % cav_bonus if cav_bonus >= 0.3 else ("Winter Slow" if is_winter else "Balanced")
+	return { "total_kmh": total, "cav_bonus": cav_bonus, "winter_pen": winter_pen, "pris_pen": pris_pen, "note": note }
+
+func promote_troop(from_id: String, to_id: String, qty: int = 1) -> bool:
+	if party_troops.is_empty():
+		party_troops = TroopTreeData.create_default_black_banner_roster()
+	var n: int = maxi(1, qty)
+	var src_row: Dictionary = {}
+	for r: Dictionary in party_troops:
+		if str(r.get("id", "")) == from_id:
+			src_row = r
+			break
+	if src_row.is_empty():
+		return false
+	var avail_cnt: int = int(src_row.get("count", 0))
+	var avail_up: int = int(src_row.get("ready_upgrade", 0))
+	var actual: int = mini(n, mini(avail_cnt, avail_up))
+	if actual <= 0:
+		return false
+	src_row["count"] = avail_cnt - actual
+	src_row["ready_upgrade"] = avail_up - actual
+	var found_dst: bool = false
+	for r2: Dictionary in party_troops:
+		if str(r2.get("id", "")) == to_id:
+			r2["count"] = int(r2.get("count", 0)) + actual
+			found_dst = true
+			break
+	if not found_dst:
+		party_troops.append({ "id": to_id, "count": actual, "xp": 0, "ready_upgrade": 0 })
+	black_banner_active = TroopTreeData.get_total_troop_count(party_troops)
+	var dst_name: String = str(TroopTreeData.get_def(to_id).get("name", to_id))
+	add_chronicle("Promoted %d warrior(s) to %s." % [actual, dst_name])
+	AudioManager.play_sfx("wax-seal")
+	state_changed.emit()
+	return true
+
+func recruit_prisoner(prisoner_id: String) -> bool:
+	for i: int in range(party_prisoners.size() - 1, -1, -1):
+		var pr: Dictionary = party_prisoners[i]
+		if str(pr.get("id", "")) == prisoner_id and int(pr.get("count", 0)) > 0:
+			pr["count"] = int(pr.get("count", 0)) - 1
+			if int(pr["count"]) <= 0:
+				party_prisoners.remove_at(i)
+			var dst_id: String = prisoner_id if TroopTreeData.TROOP_DEFS.has(prisoner_id) else "garamov_levy"
+			var merged: bool = false
+			for r: Dictionary in party_troops:
+				if str(r.get("id", "")) == dst_id:
+					r["count"] = int(r.get("count", 0)) + 1
+					merged = true
+					break
+			if not merged:
+				party_troops.append({ "id": dst_id, "count": 1, "xp": 0, "ready_upgrade": 0 })
+			black_banner_active = TroopTreeData.get_total_troop_count(party_troops)
+			party_morale = maxi(50, party_morale - 1)
+			add_chronicle("Recruited 1 sworn captive into the Black Banner roster.")
+			state_changed.emit()
+			return true
+	return false
+
+func ransom_prisoner(prisoner_id: String) -> int:
+	for i: int in range(party_prisoners.size() - 1, -1, -1):
+		var pr: Dictionary = party_prisoners[i]
+		if str(pr.get("id", "")) == prisoner_id and int(pr.get("count", 0)) > 0:
+			var cnt: int = int(pr.get("count", 0))
+			var payout: int = cnt * int(pr.get("ransom_sm", 70))
+			treasury_sm += payout
+			party_prisoners.remove_at(i)
+			add_chronicle("Ransomed %d captive(s) (%s) for +%d SM." % [cnt, str(pr.get("name", prisoner_id)), payout])
+			AudioManager.play_sfx("wax-seal")
+			state_changed.emit()
+			return payout
+	return 0
+
 func apply_battle_outcome(victory: bool, enemy_name: String, friendly_losses: int, enemy_losses: int) -> void:
-	black_banner_active = max(40, black_banner_active - friendly_losses)
+	if party_troops.is_empty():
+		party_troops = TroopTreeData.create_default_black_banner_roster()
+	# Deduct real casualties across roster rows cleanly
+	var rem_loss: int = maxi(0, friendly_losses)
+	for r: Dictionary in party_troops:
+		if rem_loss <= 0:
+			break
+		var c: int = int(r.get("count", 0))
+		if c > 4:
+			var take: int = mini(rem_loss, c - 4)
+			r["count"] = c - take
+			r["ready_upgrade"] = mini(int(r.get("ready_upgrade", 0)), int(r["count"]))
+			rem_loss -= take
+	black_banner_active = maxi(40, TroopTreeData.get_total_troop_count(party_troops))
+
+	var loot_sm: int = 0
+	var xp_gained: int = 0
+	var pris_cap: int = 0
+	var ready_added: int = 0
 	if victory:
-		treasury_sm += 1500
-		add_chronicle("VICTORY against %s! Friendly casualties: %d. Enemy routed/lost: %d. Field prestige secured." % [enemy_name, friendly_losses, enemy_losses])
+		loot_sm = 1200 + enemy_losses * 45
+		xp_gained = 160 + enemy_losses * 28
+		pris_cap = clampi(int(enemy_losses / 3) + 1, 1, 5)
+		treasury_sm += loot_sm
+		party_morale = mini(100, party_morale + 3)
+		# Grant XP & mark upgradeable troops ready for promotion
+		for r2: Dictionary in party_troops:
+			var tdef: Dictionary = TroopTreeData.get_def(str(r2.get("id", "")))
+			var ups: Array = tdef.get("upgrades", []) as Array
+			if not ups.is_empty() and int(r2.get("count", 0)) > 0:
+				var add_r: int = mini(2, int(r2.get("count", 0)) - int(r2.get("ready_upgrade", 0)))
+				if add_r > 0:
+					r2["ready_upgrade"] = int(r2.get("ready_upgrade", 0)) + add_r
+					ready_added += add_r
+		# Add captured prisoners to baggage train
+		var p_id: String = "steppe_nomad" if enemy_name.to_lower().contains("steppe") else "ashen_conscript"
+		var merged_p: bool = false
+		for pr: Dictionary in party_prisoners:
+			if str(pr.get("id", "")) == p_id:
+				pr["count"] = int(pr.get("count", 0)) + pris_cap
+				merged_p = true
+				break
+		if not merged_p:
+			party_prisoners.append({ "id": p_id, "name": "%s Captive" % enemy_name.substr(0, 22), "count": pris_cap, "ransom_sm": 80 })
+		add_chronicle("VICTORY against %s! +%d SM spoils · +%d Troop XP (%d ready to promote) · %d prisoners captured." % [enemy_name, loot_sm, xp_gained, ready_added, pris_cap])
 	else:
+		party_morale = maxi(45, party_morale - 4)
 		add_chronicle("Tactical withdrawal against %s. Friendly casualties: %d. Vanguard regroups at Blackthorne Keep." % [enemy_name, friendly_losses])
+	last_battle_spoils = { "loot_sm": loot_sm, "xp_gained": xp_gained, "prisoners": pris_cap, "ready_upgrade": ready_added }
 	state_changed.emit()
 
 func add_chronicle(entry: String) -> void:
@@ -740,7 +883,7 @@ func _sanitize_complete_sentence(raw: String) -> String:
 		s += "."
 	return s
 
-const SAVE_VERSION: int = 3
+const SAVE_VERSION: int = 4
 var equipped_right_weapon: String = "wpn_garamov_longsword"
 var equipped_left_weapon: String = "wpn_kite_shield"
 
@@ -749,7 +892,7 @@ func serialize_state() -> Dictionary:
 		_init_strategy_state()
 	return {
 		"save_version": SAVE_VERSION,
-		"schema": "bw_godot_v3",
+		"schema": "bw_godot_v4",
 		"campaign_day": campaign_day,
 		"hour_of_day": hour_of_day,
 		"season": season,
@@ -776,6 +919,9 @@ func serialize_state() -> Dictionary:
 		"academy_cadets_trained": strategy_engine.academy_cadets_trained,
 		"party_fatigue": party_fatigue,
 		"party_follow_active": party_follow_active,
+		"party_morale": party_morale,
+		"party_troops": party_troops.duplicate(true),
+		"party_prisoners": party_prisoners.duplicate(true),
 		"world_parties": party_manager.serialize() if party_manager != null else {}
 	}
 
@@ -850,6 +996,20 @@ func deserialize_state(parsed: Dictionary) -> bool:
 	strategy_engine.watch_station_readiness = watch_station_readiness
 	party_fatigue = clampf(float(parsed.get("party_fatigue", 0.0)), 0.0, 100.0)
 	party_follow_active = bool(parsed.get("party_follow_active", false))
+	party_morale = clampi(int(parsed.get("party_morale", 92)), 20, 100)
+	if ver >= 4 and typeof(parsed.get("party_troops")) == TYPE_ARRAY and not (parsed["party_troops"] as Array).is_empty():
+		party_troops.clear()
+		for tv: Variant in (parsed["party_troops"] as Array):
+			if tv is Dictionary:
+				party_troops.append((tv as Dictionary).duplicate(true))
+		party_prisoners.clear()
+		if typeof(parsed.get("party_prisoners")) == TYPE_ARRAY:
+			for pv: Variant in (parsed["party_prisoners"] as Array):
+				if pv is Dictionary:
+					party_prisoners.append((pv as Dictionary).duplicate(true))
+	else:
+		party_troops = TroopTreeData.create_default_black_banner_roster()
+		party_prisoners = [{ "id": "ashen_conscript", "name": "Ashen Border Raider", "count": 3, "ransom_sm": 75 }]
 	if party_manager == null:
 		party_manager = CampaignPartyManager.new()
 	var wp_dict: Dictionary = parsed.get("world_parties", {}) as Dictionary if typeof(parsed.get("world_parties")) == TYPE_DICTIONARY else {}

@@ -574,30 +574,31 @@ func count_transparent_settlement_materials() -> int:
 			stack.append(c)
 	return bad
 
-func _nudge_out_of_river(u: float, v: float) -> Vector2:
-	# Ensure zero watchtowers or capitals (including Valedorn) sit inside or straddling a river fork!
+func _nudge_out_of_river(u: float, v: float, wide_clearance: bool = false) -> Vector2:
+	# Ensure zero watchtowers or capitals (including Valedorn!) sit inside or straddling a Y-river fork!
 	if river_img == null:
 		return Vector2(u, v)
 	var rw: int = river_img.get_width()
 	var rh: int = river_img.get_height()
 	var px0: int = clampi(int(u * float(rw - 1)), 0, rw - 1)
 	var py0: int = clampi(int(v * float(rh - 1)), 0, rh - 1)
+	var pad: int = 5 if wide_clearance else 2
 	var max_r: float = 0.0
-	for oy: int in [-2, 0, 2]:
-		for ox: int in [-2, 0, 2]:
+	for oy: int in [-pad, 0, pad]:
+		for ox: int in [-pad, 0, pad]:
 			max_r = maxf(max_r, river_img.get_pixel(clampi(px0 + ox, 0, rw - 1), clampi(py0 + oy, 0, rh - 1)).r)
-	if max_r < 0.12:
+	if max_r < (0.06 if wide_clearance else 0.12):
 		return Vector2(u, v)
-	for rad: int in range(3, 22, 2):
+	for rad: int in range(pad + 2, 34 if wide_clearance else 22, 2):
 		for d_i: int in range(16):
 			var ang: float = float(d_i) * TAU / 16.0
-			var tx: int = clampi(px0 + int(roundf(cos(ang) * float(rad))), 3, rw - 4)
-			var ty: int = clampi(py0 + int(roundf(sin(ang) * float(rad))), 3, rh - 4)
+			var tx: int = clampi(px0 + int(roundf(cos(ang) * float(rad))), pad + 1, rw - pad - 2)
+			var ty: int = clampi(py0 + int(roundf(sin(ang) * float(rad))), pad + 1, rh - pad - 2)
 			var local_max: float = 0.0
-			for oy2: int in [-2, 0, 2]:
-				for ox2: int in [-2, 0, 2]:
+			for oy2: int in [-pad, 0, pad]:
+				for ox2: int in [-pad, 0, pad]:
 					local_max = maxf(local_max, river_img.get_pixel(tx + ox2, ty + oy2).r)
-			if local_max < 0.06:
+			if local_max < 0.04:
 				var tu: float = float(tx) / float(rw - 1)
 				var tv: float = float(ty) / float(rh - 1)
 				if height_img != null and height_img.get_pixel(tx, ty).a > 0.9:
@@ -680,8 +681,14 @@ func _get_biome_settlement_prefab(prefab_name: String, target_span: float, sink_
 		var sc: float = target_span / max_h
 		inst.scale = Vector3.ONE * sc
 		var c: Vector3 = aabb.get_center()
-		# Harbors & village hamlets have underground pilings/foundation skirts extending below local y=0 — NEVER lift by -aabb.position.y!
-		var local_y: float = 0.0 if prefab_name == "naval_harbor_with_docks" else (-0.12 if prefab_name == "village_hamlet" else (-aabb.position.y * sc - sink_y))
+		# Harbors, village hamlets & walled capitals have underground pilings/foundation skirts below local y=0 — NEVER lift into tall barrel-stumps!
+		var local_y: float = -aabb.position.y * sc - sink_y
+		if prefab_name == "naval_harbor_with_docks":
+			local_y = 0.0
+		elif prefab_name == "village_hamlet":
+			local_y = -0.12
+		elif prefab_name == "imperial_capital_cathedral" or prefab_name == "river_capital_walled":
+			local_y = -0.22
 		inst.position = Vector3(-c.x * sc, local_y, -c.z * sc)
 	return wrapper
 
@@ -721,8 +728,8 @@ func _classify_settlement_biome_prefab(s: Dictionary, u: float, v: float, pos: V
 	var is_steppe: bool = sid.contains("kara") or sname.contains("kuduk") or sid.contains("ordo") or sname.contains("tengir") or sid.contains("altai") or sname.contains("bazar") or sname.contains("bazaar") or biome.contains("steppe") or biome.contains("desert") or biome.contains("arid") or biome.contains("oasis") or pol_id.contains("khagan") or pol_id.contains("steppe") or pol_id.contains("qara")
 
 	if is_port:
-		var port_span: float = 7.2 if sid == "krakens_reach" else (5.4 if (is_cap or pop >= 40000) else 3.4)
-		return { "prefab": "naval_harbor_with_docks", "span": port_span, "foot": 5.4, "coastal": true, "steppe": false }
+		var port_span: float = 8.4 if sid == "krakens_reach" else (5.6 if (is_cap or pop >= 40000) else 3.6)
+		return { "prefab": "naval_harbor_with_docks", "span": port_span, "foot": 5.6, "coastal": true, "steppe": false }
 	if is_steppe:
 		return { "prefab": "steppe_citadel", "span": 3.1 if is_cap else 2.3, "foot": 3.6, "coastal": false, "steppe": true }
 	# Grand Imperial Cathedral Capitals (Valedorn & Aurevannis) get unique Gothic Cathedral Citadel silhouette!
@@ -747,20 +754,23 @@ func _build_settlements_3d() -> void:
 		var u := float(s.get("nx", 0.5))
 		var v := float(s.get("ny", 0.5))
 		if sid != "blackthorne_keep" and sid != "greybridge":
-			var nudged: Vector2 = _nudge_out_of_river(u, v)
+			var nudged: Vector2 = _nudge_out_of_river(u, v, sid == "valedorn_city" or sid == "valedorn" or sid == "aurevannis")
 			u = nudged.x
 			v = nudged.y
 		var pos := uv_to_world(u, v)
 		var is_cap: bool = bool(s.get("isCapital", false))
 		var pol_col: Color = Vault.get_polity_color(str(s.get("polityId", "")))
 		var spec: Dictionary = _classify_settlement_biome_prefab(s, u, v, pos)
-		# Snap ALL coastal harbors strictly to ocean waterline y = 0.12 (pilings plunge below sea level — zero 15m stilts!)
+		# Snap ALL coastal harbors strictly to ocean waterline y = 0.14 (pilings plunge below sea level — zero 15m stilts!)
 		if bool(spec["coastal"]):
 			var shore_uv: Vector2 = _snap_to_coastal_shoreline(u, v)
 			u = shore_uv.x
 			v = shore_uv.y
 			pos = uv_to_world(u, v)
-			pos.y = 0.12
+			# Project Kraken's Reach piers visibly outward into the open bay (+Z toward camera) so docks & sails are never hidden behind hills!
+			if sid == "krakens_reach":
+				pos.z += 2.6
+			pos.y = 0.14
 		if bool(spec["steppe"]):
 			_steppe_zones.append(pos)
 		_settlement_positions[sid] = pos
@@ -770,7 +780,7 @@ func _build_settlements_3d() -> void:
 		node.position = pos
 		# Deterministic per-settlement yaw variation so towns & keeps NEVER look like identically stamped clones!
 		var seed_h: int = abs(sid.hash())
-		var yaw_deg: float = 0.0 if (sid == "blackthorne_keep" or sid == "frostgate" or sid == "greybridge" or sid == "widows_notch") else float(seed_h % 360)
+		var yaw_deg: float = 0.0 if (sid == "blackthorne_keep" or sid == "frostgate" or sid == "greybridge" or sid == "widows_notch" or sid == "krakens_reach") else float(seed_h % 360)
 		node.rotation = Vector3(0.0, deg_to_rad(yaw_deg), 0.0)
 		holder.add_child(node)
 
@@ -837,6 +847,16 @@ func _build_settlements_3d() -> void:
 				glow.omni_range = 5.5
 				glow.position = Vector3(0.0, 1.6, 0.0)
 				node.add_child(glow)
+			# Surround Valedorn & Aurevannis cathedrals with an outer ring of medieval cottages (zero isolated stump-tower!)
+			if sid == "valedorn_city" or sid == "valedorn" or sid == "aurevannis":
+				for ci: int in range(5):
+					var c_ang: float = float(ci) * TAU / 5.0 + 0.4
+					var sub_v: Node3D = _get_biome_settlement_prefab("village_hamlet", 1.55, 0.0)
+					if sub_v != null:
+						sub_v.position = Vector3(cos(c_ang) * 2.55, -0.08, sin(c_ang) * 2.55)
+						sub_v.rotation.y = c_ang + PI * 0.5
+						_set_shadow_and_range_recursive(sub_v, false, 88.0)
+						node.add_child(sub_v)
 
 		if custom_glb != null:
 			if sid == "greybridge" or sid == "widows_notch":

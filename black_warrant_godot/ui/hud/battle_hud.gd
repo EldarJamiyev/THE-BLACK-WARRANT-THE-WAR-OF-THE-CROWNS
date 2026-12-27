@@ -235,6 +235,31 @@ func _build_bottom_orders() -> void:
 	bar.add_theme_stylebox_override("panel", UITokens.make_oak_bar_style(false))
 	add_child(bar)
 
+	# Compact Bannerlord Group (0-4) & Formation (Line/Shieldwall/Loose/Circle/Wedge) Command Strip above bottom bar
+	var grp_bar := PanelContainer.new()
+	grp_bar.anchor_left = 0.5
+	grp_bar.anchor_top = 1.0
+	grp_bar.anchor_right = 0.5
+	grp_bar.anchor_bottom = 1.0
+	grp_bar.offset_left = -480
+	grp_bar.offset_right = 480
+	grp_bar.offset_top = -114
+	grp_bar.offset_bottom = -78
+	grp_bar.add_theme_stylebox_override("panel", UITokens.make_oak_bar_style(false))
+	add_child(grp_bar)
+	var ghb := HBoxContainer.new()
+	ghb.alignment = BoxContainer.ALIGNMENT_CENTER
+	ghb.add_theme_constant_override("separation", 5)
+	grp_bar.add_child(ghb)
+	for g_spec: Array in [["[0] All", "group_0"], ["[1] Inf", "group_1"], ["[2] Xbow", "group_2"], ["[3] Cav", "group_3"], ["[4] Guard", "group_4"], ["Flag", "move_flag"], ["Follow", "follow"], ["Line", "fmt_line"], ["Loose", "fmt_loose"], ["Circle", "fmt_circle"], ["Wedge", "fmt_wedge"]]:
+		var gb := Button.new()
+		gb.text = str(g_spec[0])
+		gb.custom_minimum_size = Vector2(74, 28)
+		gb.add_theme_font_size_override("font_size", 11)
+		var goid: String = str(g_spec[1])
+		gb.pressed.connect(func() -> void: order_issued.emit(goid))
+		ghb.add_child(gb)
+
 	var hb := HBoxContainer.new()
 	hb.alignment = BoxContainer.ALIGNMENT_CENTER
 	hb.add_theme_constant_override("separation", 6)
@@ -269,7 +294,7 @@ func _build_bottom_orders() -> void:
 		ab.text = str(spec[0])
 		ab.icon = UITokens.icon(str(spec[2]))
 		ab.custom_minimum_size = Vector2(114, 42)
-		ab.add_theme_stylebox_override("normal", UITokens.make_brass_primary_style())
+		UITokens.apply_gold_cta_style(ab)
 		ab.add_theme_font_override("font", UITokens.font_display())
 		ab.add_theme_font_size_override("font_size", 13)
 		var aid: String = str(spec[1])
@@ -290,6 +315,10 @@ func _build_bottom_orders() -> void:
 	b_ret.add_theme_font_size_override("font_size", 14)
 	b_ret.pressed.connect(func() -> void: exit_requested.emit())
 	hb.add_child(b_ret)
+
+func set_biome_title(title_text: String) -> void:
+	if _lbl_title != null:
+		_lbl_title.text = title_text
 
 func set_active_order(oid: String) -> void:
 	if _lbl_order_badge != null:

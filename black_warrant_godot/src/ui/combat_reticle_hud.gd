@@ -12,6 +12,10 @@ var _bar_stam: ProgressBar = null
 var _bar_shield: ProgressBar = null
 var _lbl_hp: Label = null
 var _lbl_stance: Label = null
+var _mount_panel: PanelContainer = null
+var _bar_horse_hp: ProgressBar = null
+var _lbl_horse: Label = null
+var _lbl_ammo: Label = null
 var _duel_top_bar: PanelContainer = null
 var _duel_title: Label = null
 var _duel_opp_name: Label = null
@@ -23,6 +27,9 @@ var _phase: int = 0
 var _parry_flash: float = 0.0
 var _combat_visible: bool = false
 var _fps_dot_only: bool = false
+var _ranged_mode: bool = false
+var _ranged_tightness: float = 0.0
+var _ranged_reloading: bool = false
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -61,9 +68,9 @@ func _build_vitals_card() -> void:
 	_vitals_panel.anchor_right = 1.0
 	_vitals_panel.anchor_top = 1.0
 	_vitals_panel.anchor_bottom = 1.0
-	_vitals_panel.offset_left = -286
+	_vitals_panel.offset_left = -342
 	_vitals_panel.offset_right = -18
-	_vitals_panel.offset_top = -204
+	_vitals_panel.offset_top = -216
 	_vitals_panel.offset_bottom = -88
 	_vitals_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_vitals_panel.add_theme_stylebox_override("panel", UITokens.make_oak_bar_style(false))
@@ -102,6 +109,42 @@ func _build_vitals_card() -> void:
 	_lbl_stance.text = "LMB Slash · RMB Block · [E] Bash · [R] FPS"
 	UITokens.style_ui_label(_lbl_stance, 10, Color("#DCD0BA"))
 	vb.add_child(_lbl_stance)
+
+	_lbl_ammo = Label.new()
+	_lbl_ammo.text = ""
+	_lbl_ammo.visible = false
+	UITokens.style_mono_label(_lbl_ammo, 11, UITokens.BRASS_BRIGHT)
+	vb.add_child(_lbl_ammo)
+
+	# Separate Warhorse (Mortuus) HP & Gait Bar nested neatly right above Eldar's vitals card!
+	_mount_panel = PanelContainer.new()
+	_mount_panel.anchor_left = 1.0
+	_mount_panel.anchor_right = 1.0
+	_mount_panel.anchor_top = 1.0
+	_mount_panel.anchor_bottom = 1.0
+	_mount_panel.offset_left = -342
+	_mount_panel.offset_right = -18
+	_mount_panel.offset_top = -268
+	_mount_panel.offset_bottom = -220
+	_mount_panel.visible = false
+	_mount_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_mount_panel.add_theme_stylebox_override("panel", UITokens.make_oak_bar_style(false))
+	add_child(_mount_panel)
+
+	var mvb := VBoxContainer.new()
+	mvb.add_theme_constant_override("separation", 4)
+	mvb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_mount_panel.add_child(mvb)
+
+	_lbl_horse = Label.new()
+	_lbl_horse.text = "MORTUUS · HALT · 220 / 220"
+	UITokens.style_mono_label(_lbl_horse, 11, UITokens.BRASS_BRIGHT)
+	mvb.add_child(_lbl_horse)
+
+	_bar_horse_hp = _make_vital_bar(Color(0.68, 0.44, 0.22))
+	_bar_horse_hp.max_value = 220.0
+	_bar_horse_hp.value = 220.0
+	mvb.add_child(_bar_horse_hp)
 
 func _build_duel_banner() -> void:
 	_duel_top_bar = PanelContainer.new()
@@ -176,6 +219,8 @@ func configure_mode(show_combat: bool, show_duel_banner: bool = false, opp_name:
 	visible = show_combat or fps_dot
 	if _vitals_panel != null:
 		_vitals_panel.visible = show_combat
+	if _mount_panel != null and not show_combat:
+		_mount_panel.visible = false
 	if _duel_top_bar != null:
 		_duel_top_bar.visible = show_duel_banner
 		if not opp_name.is_empty():
@@ -219,6 +264,27 @@ func sync_combat_state(cs: BannerlordCombatState, fps_mode: bool, opp_hp_ratio: 
 	if _reticle_canvas != null:
 		_reticle_canvas.queue_redraw()
 
+func sync_mount_and_ranged(mount_ctrl: MountController3D, ranged_ctrl: RangedWeaponController, is_ranged: bool) -> void:
+	_ranged_mode = is_ranged
+	if ranged_ctrl != null and is_ranged:
+		_ranged_tightness = ranged_ctrl.get_reticle_tightness()
+		_ranged_reloading = (ranged_ctrl.phase == RangedWeaponController.RangedPhase.RELOADING)
+		if _lbl_ammo != null:
+			_lbl_ammo.visible = true
+			_lbl_ammo.text = ("ARBALEST RELOADING..." if _ranged_reloading else "BOLTS: %d / %d  ·  Hold LMB Aim  ·  [Z] Swap" % [ranged_ctrl.ammo, ranged_ctrl.max_ammo])
+	elif _lbl_ammo != null:
+		_lbl_ammo.visible = false
+	if _mount_panel != null:
+		var mounted: bool = mount_ctrl != null and is_instance_valid(mount_ctrl) and mount_ctrl.is_mounted()
+		_mount_panel.visible = _combat_visible and mounted
+		if mounted:
+			var lance_tag: String = " · COUCHED LANCE" if mount_ctrl.couched_lance_active else " · [X] Couch · [F] Dismount"
+			_lbl_horse.text = "MORTUUS · %s · %d/%d%s" % [mount_ctrl.get_gait_label(), int(ceilf(mount_ctrl.horse_hp)), int(mount_ctrl.horse_max_hp), lance_tag]
+			_bar_horse_hp.max_value = mount_ctrl.horse_max_hp
+			_bar_horse_hp.value = mount_ctrl.horse_hp
+	if _reticle_canvas != null:
+		_reticle_canvas.queue_redraw()
+
 func _process(delta: float) -> void:
 	if _callout_timer > 0.0:
 		_callout_timer = maxf(0.0, _callout_timer - delta)
@@ -238,6 +304,17 @@ func _draw_reticle() -> void:
 	var center_col: Color = Color(0.95, 0.96, 1.0, 0.95) if _parry_flash > 0.1 else Color(0.88, 0.74, 0.40, 0.90)
 	_reticle_canvas.draw_circle(c, 2.5, center_col)
 	if _fps_dot_only or not _combat_visible:
+		return
+
+	if _ranged_mode:
+		# Bannerlord closing dynamic crossbow/archery reticle (tightens with steadiness, blooms on movement!)
+		var gap: float = lerpf(38.0, 8.0, _ranged_tightness)
+		var tick: float = 11.0
+		var rcol: Color = Color(0.75, 0.50, 0.28, 0.72) if _ranged_reloading else Color(0.96, 0.82, 0.44, 0.94)
+		_reticle_canvas.draw_line(c + Vector2(-gap - tick, 0), c + Vector2(-gap, 0), rcol, 2.0)
+		_reticle_canvas.draw_line(c + Vector2(gap, 0), c + Vector2(gap + tick, 0), rcol, 2.0)
+		_reticle_canvas.draw_line(c + Vector2(0, -gap - tick), c + Vector2(0, -gap), rcol, 2.0)
+		_reticle_canvas.draw_line(c + Vector2(0, gap), c + Vector2(0, gap + tick), rcol, 2.0)
 		return
 
 	# 4-Direction Antique-Gold Combat Chevrons (Left=0, Right=1, Overhead=2, Thrust=3)

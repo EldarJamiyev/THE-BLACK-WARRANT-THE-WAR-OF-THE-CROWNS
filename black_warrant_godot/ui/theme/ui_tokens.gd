@@ -270,12 +270,26 @@ static func make_crimson_button_style() -> StyleBoxFlat:
 	return sb
 
 static func make_brass_primary_style() -> StyleBoxFlat:
-	var sb := make_button_style(Color(0.58, 0.44, 0.21, 0.98), BRASS_BRIGHT, 2)
+	var sb := make_button_style(Color(0.76, 0.60, 0.28, 1.0), BRASS_BRIGHT, 2)
 	sb.content_margin_left = 16
 	sb.content_margin_right = 16
 	sb.content_margin_top = 10
 	sb.content_margin_bottom = 10
 	return sb
+
+static func apply_gold_cta_style(btn: Button) -> void:
+	## Globally enforces dark charcoal-ink (#140E08, luminance < 0.08) across ALL 5 button states on antique-gold CTAs!
+	if btn == null:
+		return
+	btn.focus_mode = Control.FOCUS_NONE
+	btn.add_theme_stylebox_override("normal", make_brass_primary_style())
+	btn.add_theme_stylebox_override("hover", make_button_style(Color(0.84, 0.68, 0.34, 1.0), Color("#FFF0C0"), 2))
+	btn.add_theme_stylebox_override("pressed", make_button_style(Color(0.66, 0.52, 0.24, 1.0), BRASS_BRIGHT, 2))
+	btn.add_theme_color_override("font_color", Color("#140E08"))
+	btn.add_theme_color_override("font_hover_color", Color("#0B0704"))
+	btn.add_theme_color_override("font_pressed_color", Color("#140E08"))
+	btn.add_theme_color_override("font_focus_color", Color("#140E08"))
+	btn.add_theme_color_override("font_hover_pressed_color", Color("#0B0704"))
 
 static func make_walnut_header_style() -> StyleBoxFlat:
 	var sb := StyleBoxFlat.new()

@@ -503,7 +503,7 @@ func _apply_natural_stance(t: float) -> void:
 	skeleton.force_update_all_bone_transforms()
 	if right_socket != null:
 		right_socket.on_skeleton_update()
-		if equipped_right != null and not is_keep_sheathed:
+		if equipped_right != null and right_weapon_mount != null and right_weapon_mount.visible:
 			if stance_mode == &"crossbow_aim":
 				_align_right_weapon_in_rig_space(Vector3(0.0, 0.06, 0.998), Vector3.UP)
 			elif stance_mode == &"halberd_guard":
@@ -515,7 +515,7 @@ func _apply_natural_stance(t: float) -> void:
 					_align_right_weapon_in_rig_space(Vector3(-0.16, 0.74, 0.65), Vector3(0.0, 0.0, 1.0))
 	if left_socket != null:
 		left_socket.on_skeleton_update()
-		if equipped_left != null and not is_keep_sheathed and equipped_left.weapon_type == WeaponData.WeaponType.SHIELD:
+		if equipped_left != null and left_weapon_mount != null and left_weapon_mount.visible and equipped_left.weapon_type == WeaponData.WeaponType.SHIELD:
 			if stance_mode == &"shieldwall_brace":
 				_align_left_shield_in_rig_space(Vector3(0.18, 0.0, 0.98))
 			else:
@@ -623,12 +623,19 @@ static func apply_matte_weapon_materials(node: Node) -> void:
 						1.0
 					)
 					if mname.contains("wood") or mname.contains("leather"):
-						bm.albedo_color = Color(0.24, 0.17, 0.12)
-						bm.metallic = 0.08
-						bm.roughness = 0.76
+						# Weathered dark bog-oak / blackened steel face (eliminates bright tan plywood shield look!)
+						bm.albedo_color = Color(0.13, 0.125, 0.12)
+						bm.metallic = 0.24
+						bm.roughness = 0.72
 					else:
-						bm.metallic = minf(bm.metallic, 0.42)
-						bm.roughness = maxf(bm.roughness, 0.52)
+						bm.albedo_color = Color(
+							minf(bm.albedo_color.r, 0.28),
+							minf(bm.albedo_color.g, 0.28),
+							minf(bm.albedo_color.b, 0.30),
+							1.0
+						)
+						bm.metallic = minf(bm.metallic, 0.54)
+						bm.roughness = maxf(bm.roughness, 0.48)
 					bm.metallic_specular = 0.32
 					bm.emission_enabled = false
 					mi.set_surface_override_material(s_i, bm)
@@ -752,17 +759,17 @@ func _apply_combat_upper_body_pose() -> void:
 			r_up = Vector3(-0.22, -0.82, 0.53)
 			r_lo = Vector3(-0.16, -0.36, 0.92)
 			blade_dir = Vector3(-0.20, 0.68, 0.70)
-		4: # BLOCKING — kite shield held VERTICALLY straight in front of chest (zero cape pass-through!)
+		4: # BLOCKING — kite shield held VERTICALLY across CENTER CHEST at shoulder-to-waist height (NEVER raised above ears!)
 			if _combat_has_shield:
-				l_up = Vector3(0.14, -0.54, 0.83)
-				l_lo = Vector3(-0.34, 0.08, 0.93)
-				r_up = Vector3(-0.26, -0.82, 0.51)
-				r_lo = Vector3(-0.18, -0.38, 0.91)
-				blade_dir = Vector3(-0.26, 0.78, 0.56)
+				l_up = Vector3(0.22, -0.78, 0.58)
+				l_lo = Vector3(-0.46, -0.14, 0.87)
+				r_up = Vector3(-0.22, -0.88, 0.42)
+				r_lo = Vector3(-0.18, -0.44, 0.88)
+				blade_dir = Vector3(-0.24, 0.76, 0.60)
 				shield_face = Vector3(0.0, 0.0, 1.0)
 			else:
-				r_up = Vector3(0.12, 0.24, 0.96)
-				r_lo = Vector3(-0.34, 0.34, 0.87)
+				r_up = Vector3(0.10, -0.35, 0.93)
+				r_lo = Vector3(-0.36, 0.18, 0.91)
 				blade_dir = Vector3(0.45, 0.82, 0.35)
 		5: # BASHING — shove vertical kite shield straight forward (+Z)!
 			l_up = Vector3(0.08, -0.22, 0.97)
@@ -820,6 +827,24 @@ func get_shield_verticality_dot() -> float:
 	if left_weapon_mount == null:
 		return 0.0
 	return absf(left_weapon_mount.global_transform.basis.y.normalized().dot(Vector3.UP))
+
+func flatten_corpse_limbs() -> void:
+	## Straightens thighs, shins & relaxes arms flush to torso on death (eliminates rigid bent-knee lawn-chair V-shape!).
+	_combat_pose_active = false
+	stance_mode = &"none"
+	if anim_player != null and anim_player.is_playing():
+		anim_player.stop()
+	if skeleton == null:
+		return
+	for bname: String in ["pelvis", "spine", "chest", "thigh.L", "thigh.R", "shin.L", "shin.R", "foot.L", "foot.R"]:
+		var bi: int = skeleton.find_bone(bname)
+		if bi >= 0:
+			skeleton.set_bone_pose_rotation(bi, skeleton.get_bone_rest(bi).basis.get_rotation_quaternion())
+	_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.18, -0.96, 0.18))
+	_aim_bone_direction("lower_arm.R", "hand.R", Vector3(-0.22, -0.94, 0.24))
+	_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.18, -0.96, 0.18))
+	_aim_bone_direction("lower_arm.L", "hand.L", Vector3(0.22, -0.94, 0.24))
+	skeleton.force_update_all_bone_transforms()
 
 func get_blade_combat_idle_up_forward_dot() -> float:
 	## QA Helper: verifies sword blade (+Y axis of right_weapon_mount) points UP-FORWARD, never sideways across waist!

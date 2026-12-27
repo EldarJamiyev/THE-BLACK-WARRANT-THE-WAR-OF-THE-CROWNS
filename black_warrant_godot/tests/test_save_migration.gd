@@ -33,16 +33,16 @@ func test_save_v3_round_trip_and_v1_v2_migration() -> void:
 	assert_eq(CampaignState.equipped_right_weapon, "wpn_black_banner_halberd")
 	assert_eq(CampaignState.academy_training_level, 1, "v2 migration initializes academy level")
 
-	# Test v3 full round-trip
+	# Test v4 full round-trip (preserving v1/v2/v3 backward-compatible migration!)
 	CampaignState.equipped_right_weapon = "wpn_black_banner_halberd"
 	CampaignState.watch_station_readiness = 97
 	CampaignState.academy_training_level = 3
-	var snap_v3: Dictionary = CampaignState.serialize_state()
-	assert_eq(int(snap_v3.get("save_version", 0)), 3, "Current save_version must be 3")
+	var snap_v4: Dictionary = CampaignState.serialize_state()
+	assert_eq(int(snap_v4.get("save_version", 0)), 4, "Current save_version must be 4")
 	CampaignState.equipped_right_weapon = "wpn_garamov_longsword"
 	CampaignState.watch_station_readiness = 70
 	CampaignState.academy_training_level = 1
-	assert_true(CampaignState.deserialize_state(snap_v3), "v3 payload must round-trip cleanly")
+	assert_true(CampaignState.deserialize_state(snap_v4), "v4 payload must round-trip cleanly")
 	assert_eq(CampaignState.equipped_right_weapon, "wpn_black_banner_halberd")
 	assert_eq(CampaignState.watch_station_readiness, 97)
 	assert_eq(CampaignState.academy_training_level, 3)

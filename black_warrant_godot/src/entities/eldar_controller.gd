@@ -6,6 +6,8 @@ extends CharacterBody3D
 
 signal combat_swing_tick(blade_base: Vector3, blade_tip: Vector3, attack_dir: int, damage: float)
 signal combat_bash_triggered(origin: Vector3, forward_dir: Vector3)
+signal ranged_bolt_fired(origin: Vector3, velocity: Vector3, damage: float)
+signal mount_toggle_requested()
 
 const MOVE_SPEED: float = 4.8
 const SPRINT_SPEED: float = 7.4
@@ -29,6 +31,9 @@ var col_shape: CollisionShape3D
 var stand_check: ShapeCast3D
 var inventory: InventoryResource
 var combat_state: BannerlordCombatState = BannerlordCombatState.new()
+var ranged_ctrl: RangedWeaponController = RangedWeaponController.new()
+var active_loadout_idx: int = 0 # 0=Sword&Shield, 1=Halberd/Lance, 2=Siege Crossbow
+var mounted_on: MountController3D = null
 
 var active_control: bool = false
 var combat_enabled: bool = false
@@ -126,6 +131,8 @@ func set_combat_mode(enabled: bool, max_hp_val: float = 160.0) -> void:
 	combat_enabled = enabled
 	_lmb_held = false
 	_rmb_held = false
+	active_loadout_idx = 0
+	ranged_ctrl.reset(24)
 	var has_sh: bool = not CampaignState.equipped_left_weapon.is_empty()
 	combat_state.reset(max_hp_val, has_sh)
 	if rig != null:
@@ -136,6 +143,47 @@ func set_combat_mode(enabled: bool, max_hp_val: float = 160.0) -> void:
 	if fps_viewmodel != null:
 		fps_viewmodel.sync_equipped_weapons(CampaignState.equipped_right_weapon, CampaignState.equipped_left_weapon, enabled)
 
+func is_ranged_loadout_active() -> bool:
+	return combat_enabled and active_loadout_idx == 2
+
+func select_combat_loadout(idx: int) -> void:
+	if not combat_enabled:
+		return
+	active_loadout_idx = posmod(idx, 3)
+	ranged_ctrl.cancel_aim()
+	var w_right: String = "wpn_garamov_longsword"
+	var show_left: bool = true
+	if active_loadout_idx == 1:
+		w_right = "wpn_black_banner_halberd"
+		show_left = false
+	elif active_loadout_idx == 2:
+		w_right = "wpn_heavy_crossbow"
+		show_left = false
+	equip_weapon_id(w_right)
+	combat_state.has_shield = show_left
+	if fps_viewmodel != null:
+		fps_viewmodel.sync_equipped_weapons(w_right, CampaignState.equipped_left_weapon if show_left else "", combat_enabled)
+	if rig != null:
+		if rig.left_weapon_mount != null:
+			rig.left_weapon_mount.visible = show_left and (not rig._head_hidden)
+		if active_loadout_idx == 2:
+			rig.set_combat_upper_body_pose(false)
+			rig.set_stance_mode(&"crossbow_aim")
+		else:
+			rig.set_combat_upper_body_pose(true, int(combat_state.phase), int(combat_state.selected_dir), 0.0, show_left)
+	AudioManager.play_sfx("sword-draw")
+
+func set_mounted_on(mount: MountController3D) -> void:
+	mounted_on = mount
+	if col_shape != null:
+		col_shape.disabled = (mounted_on != null)
+	if mounted_on != null:
+		velocity = Vector3.ZERO
+		if spring_arm != null and not first_person_mode:
+			spring_arm.spring_length = 4.65
+	elif spring_arm != null and not first_person_mode:
+		spring_arm.spring_length = 3.65 if combat_enabled else 4.2
+
 func set_first_person_mode(fps_on: bool) -> void:
 	first_person_mode = fps_on
 	if spring_arm != null:
@@ -145,7 +193,8 @@ func set_first_person_mode(fps_on: bool) -> void:
 	if fps_viewmodel != null:
 		fps_viewmodel.visible = first_person_mode
 		var show_w: bool = combat_enabled or _armory_preview_timer > 0.0
-		fps_viewmodel.sync_equipped_weapons(CampaignState.equipped_right_weapon, CampaignState.equipped_left_weapon, show_w)
+		var show_sh: String = CampaignState.equipped_left_weapon if (not combat_enabled or active_loadout_idx == 0) else ""
+		fps_viewmodel.sync_equipped_weapons(CampaignState.equipped_right_weapon, show_sh, show_w)
 
 func add_camera_shake(amount: float) -> void:
 	_hit_shake = maxf(_hit_shake, amount * GameSettings.camera_shake_scale)
@@ -211,6 +260,8 @@ func trigger_focused_interact() -> bool:
 func _unhandled_input(event: InputEvent) -> void:
 	if not active_control:
 		return
+	if mounted_on != null and is_instance_valid(mounted_on):
+		mounted_on.handle_mount_input(event)
 	if event is InputEventKey and event.keycode == KEY_ALT:
 		if event.pressed:
 			set_keep_mouse_captured(false)
@@ -219,26 +270,43 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_R:
 		set_first_person_mode(not first_person_mode)
 		CampaignState.add_chronicle("Camera View: First-Person (FPS) Viewmodel Active." if first_person_mode else "Camera View: Third-Person (TPS) Action Camera.")
+	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_Z and combat_enabled:
+		select_combat_loadout(active_loadout_idx + 1)
+	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F and combat_enabled:
+		mount_toggle_requested.emit()
 	elif event is InputEventMouseButton:
 		var mb: InputEventMouseButton = event as InputEventMouseButton
+		if combat_enabled and mb.pressed and (mb.button_index == MOUSE_BUTTON_WHEEL_UP or mb.button_index == MOUSE_BUTTON_WHEEL_DOWN):
+			select_combat_loadout(active_loadout_idx + (1 if mb.button_index == MOUSE_BUTTON_WHEEL_UP else -1))
+			return
 		if mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT and not _mouse_captured_in_keep and not GameSettings._is_automated_cli():
 			set_keep_mouse_captured(true)
 			if not combat_enabled:
 				return
 		if combat_enabled:
-			if mb.button_index == MOUSE_BUTTON_LEFT:
-				_lmb_held = mb.pressed
-				if mb.pressed:
-					if combat_state.begin_chamber(combat_state.selected_dir):
-						AudioManager.play_sfx("sword-draw")
-				else:
-					combat_state.release_swing()
-			elif mb.button_index == MOUSE_BUTTON_RIGHT:
-				_rmb_held = mb.pressed
-				if mb.pressed:
-					combat_state.begin_block(combat_state.selected_dir)
-				else:
-					combat_state.end_block()
+			if is_ranged_loadout_active():
+				if mb.button_index == MOUSE_BUTTON_LEFT:
+					_lmb_held = mb.pressed
+					if mb.pressed:
+						ranged_ctrl.begin_aim()
+					else:
+						fire_crossbow_shot()
+				elif mb.button_index == MOUSE_BUTTON_RIGHT and mb.pressed:
+					ranged_ctrl.cancel_aim()
+			else:
+				if mb.button_index == MOUSE_BUTTON_LEFT:
+					_lmb_held = mb.pressed
+					if mb.pressed:
+						if combat_state.begin_chamber(combat_state.selected_dir):
+							AudioManager.play_sfx("sword-draw")
+					else:
+						combat_state.release_swing()
+				elif mb.button_index == MOUSE_BUTTON_RIGHT:
+					_rmb_held = mb.pressed
+					if mb.pressed:
+						combat_state.begin_block(combat_state.selected_dir)
+					else:
+						combat_state.end_block()
 	elif event is InputEventMouseMotion and (_mouse_captured_in_keep or Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)):
 		var mm: InputEventMouseMotion = event as InputEventMouseMotion
 		_yaw -= mm.relative.x * 0.0045 * GameSettings.camera_sensitivity
@@ -269,6 +337,17 @@ func _unhandled_input(event: InputEvent) -> void:
 				combat_bash_triggered.emit(global_position + Vector3(0.0, 1.15, 0.0), -Basis(Vector3.UP, _yaw).z)
 		else:
 			trigger_focused_interact()
+
+func fire_crossbow_shot() -> Dictionary:
+	if not is_ranged_loadout_active():
+		return {}
+	var aim_f: Vector3 = -camera.global_transform.basis.z if camera != null else -Basis(Vector3.UP, _yaw).z
+	var muzzle: Vector3 = (camera.global_position if camera != null else (global_position + Vector3(0.0, 1.55, 0.0))) + aim_f * 0.65
+	var shot: Dictionary = ranged_ctrl.release_shot(muzzle, aim_f)
+	if not shot.is_empty():
+		AudioManager.play_sfx("crossbow-volley")
+		ranged_bolt_fired.emit(shot["origin"] as Vector3, shot["velocity"] as Vector3, float(shot["damage"]))
+	return shot
 
 func _try_set_crouch(want: bool) -> void:
 	if not want and stand_check != null and stand_check.is_colliding():
@@ -341,20 +420,28 @@ func _physics_process(delta: float) -> void:
 		var aim_fwd: Vector3 = -Basis(Vector3.UP, _yaw).z
 		rig.basis = rig.basis.slerp(Basis.looking_at(-aim_fwd, Vector3.UP), 1.0 - exp(-16.0 * delta))
 
-	# Step Bannerlord 4-directional combat state & emit active swept weapon-blade segment checks
+	# Step Bannerlord 4-directional combat & manual Crossbow state
+	var is_mounted: bool = mounted_on != null and is_instance_valid(mounted_on)
+	var eff_speed: float = absf(mounted_on.current_speed) if is_mounted else horiz.length()
 	if combat_enabled:
-		if _rmb_held and combat_state.phase == BannerlordCombatState.CombatPhase.IDLE:
-			combat_state.begin_block(combat_state.selected_dir)
-		combat_state.step(delta)
-		if rig != null:
-			rig.set_combat_upper_body_pose(true, int(combat_state.phase), int(combat_state.active_dir if combat_state.phase == BannerlordCombatState.CombatPhase.CHAMBER or combat_state.phase == BannerlordCombatState.CombatPhase.ACTIVE else combat_state.selected_dir), combat_state.get_active_swing_progress(), combat_state.has_shield and combat_state.shield_hp > 0.0)
-		if combat_state.phase == BannerlordCombatState.CombatPhase.ACTIVE and not combat_state.hit_registered_this_swing:
-			var wd: WeaponData = rig.equipped_right if (rig != null and rig.equipped_right != null) else WeaponData.make_preset("wpn_garamov_longsword")
-			var aim_f: Vector3 = -Basis(Vector3.UP, _yaw).z
-			var blade_base: Vector3 = global_position + Vector3(0.0, 1.25, 0.0) + aim_f * 0.35
-			var blade_tip: Vector3 = blade_base + aim_f * maxf(1.65, wd.reach_meters)
-			var dmg: float = combat_state.compute_strike_damage(wd.base_damage, horiz.length(), combat_state.active_dir)
-			combat_swing_tick.emit(blade_base, blade_tip, int(combat_state.active_dir), dmg)
+		ranged_ctrl.step(delta, eff_speed, is_mounted)
+		if is_ranged_loadout_active():
+			if rig != null:
+				rig.set_combat_upper_body_pose(false)
+				rig.set_stance_mode(&"crossbow_aim")
+		else:
+			if _rmb_held and combat_state.phase == BannerlordCombatState.CombatPhase.IDLE:
+				combat_state.begin_block(combat_state.selected_dir)
+			combat_state.step(delta)
+			if rig != null:
+				rig.set_combat_upper_body_pose(true, int(combat_state.phase), int(combat_state.active_dir if combat_state.phase == BannerlordCombatState.CombatPhase.CHAMBER or combat_state.phase == BannerlordCombatState.CombatPhase.ACTIVE else combat_state.selected_dir), combat_state.get_active_swing_progress(), combat_state.has_shield and combat_state.shield_hp > 0.0)
+			if combat_state.phase == BannerlordCombatState.CombatPhase.ACTIVE and not combat_state.hit_registered_this_swing:
+				var wd: WeaponData = rig.equipped_right if (rig != null and rig.equipped_right != null) else WeaponData.make_preset("wpn_garamov_longsword")
+				var aim_f: Vector3 = -Basis(Vector3.UP, _yaw).z
+				var blade_base: Vector3 = global_position + Vector3(0.0, 1.25, 0.0) + aim_f * 0.35
+				var blade_tip: Vector3 = blade_base + aim_f * maxf(2.15 if is_mounted else 1.65, wd.reach_meters)
+				var dmg: float = combat_state.compute_strike_damage(wd.base_damage, eff_speed, combat_state.active_dir)
+				combat_swing_tick.emit(blade_base, blade_tip, int(combat_state.active_dir), dmg)
 	else:
 		if _armory_preview_timer > 0.0:
 			_armory_preview_timer = maxf(0.0, _armory_preview_timer - delta)
@@ -363,16 +450,17 @@ func _physics_process(delta: float) -> void:
 				rig.set_stance_mode(&"keep_relaxed")
 
 	# Drive real locomotion + arms-down posture & FPS viewmodel!
-	var speed_ratio: float = clampf(horiz.length() / SPRINT_SPEED, 0.0, 1.0)
+	var speed_ratio: float = 0.0 if is_mounted else clampf(horiz.length() / SPRINT_SPEED, 0.0, 1.0)
 	if _armory_preview_timer <= 0.0 or combat_enabled:
 		rig.update_locomotion_blend(speed_ratio)
-	rig.set_cape_motion(speed_ratio)
+	rig.set_cape_motion(clampf(eff_speed / 12.0, 0.0, 1.0))
 	if fps_viewmodel != null and fps_viewmodel.visible:
 		fps_viewmodel.update_viewmodel(delta, speed_ratio, combat_state if combat_enabled else null, combat_enabled or _armory_preview_timer > 0.0)
 
-	velocity.x = horiz.x
-	velocity.z = horiz.z
-	move_and_slide()
+	if not is_mounted:
+		velocity.x = horiz.x
+		velocity.z = horiz.z
+		move_and_slide()
 
 	# Smooth sprint FOV kick (Rule #137)
 	var target_fov: float = BASE_FOV + (6.0 if sprinting else 0.0)

@@ -73,19 +73,22 @@ float ridged_fbm(vec2 p) {
 }
 
 float sample_smooth_river(vec2 uv) {
-	vec2 px = vec2(1.0 / 1024.0, 1.0 / 512.0) * 1.45;
-	float c = texture(river_tex, uv).r * 0.28;
+	// Gentle organic lateral meander breaking straight geometric north-south canal ditches across the continent
+	vec2 m_uv = uv + vec2(sin(uv.y * 26.0 + uv.x * 5.0) * 0.0042 + cos(uv.y * 54.0) * 0.0018, sin(uv.x * 32.0) * 0.0014);
+	m_uv = clamp(m_uv, vec2(0.001), vec2(0.999));
+	vec2 px = vec2(1.0 / 1024.0, 1.0 / 512.0) * 1.75;
+	float c = texture(river_tex, m_uv).r * 0.28;
 	float orth = (
-		texture(river_tex, uv + vec2(px.x, 0.0)).r +
-		texture(river_tex, uv - vec2(px.x, 0.0)).r +
-		texture(river_tex, uv + vec2(0.0, px.y)).r +
-		texture(river_tex, uv - vec2(0.0, px.y)).r
+		texture(river_tex, m_uv + vec2(px.x, 0.0)).r +
+		texture(river_tex, m_uv - vec2(px.x, 0.0)).r +
+		texture(river_tex, m_uv + vec2(0.0, px.y)).r +
+		texture(river_tex, m_uv - vec2(0.0, px.y)).r
 	) * 0.12;
 	float diag = (
-		texture(river_tex, uv + vec2(px.x, px.y)).r +
-		texture(river_tex, uv + vec2(-px.x, px.y)).r +
-		texture(river_tex, uv + vec2(px.x, -px.y)).r +
-		texture(river_tex, uv + vec2(-px.x, -px.y)).r
+		texture(river_tex, m_uv + vec2(px.x, px.y)).r +
+		texture(river_tex, m_uv + vec2(-px.x, px.y)).r +
+		texture(river_tex, m_uv + vec2(px.x, -px.y)).r +
+		texture(river_tex, m_uv + vec2(-px.x, -px.y)).r
 	) * 0.06;
 	return c + orth + diag;
 }

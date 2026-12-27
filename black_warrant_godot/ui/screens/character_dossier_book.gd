@@ -239,7 +239,7 @@ func populate(ch: Dictionary) -> void:
 	b_locate.text = "Locate on Atlas"
 	b_locate.custom_minimum_size = Vector2(168, 36)
 	b_locate.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	b_locate.add_theme_stylebox_override("normal", UITokens.make_brass_primary_style())
+	UITokens.apply_gold_cta_style(b_locate)
 	var target_loc_id: String = loc_id
 	b_locate.pressed.connect(func() -> void: locate_on_atlas_requested.emit(target_loc_id))
 	footer_hb.add_child(b_locate)

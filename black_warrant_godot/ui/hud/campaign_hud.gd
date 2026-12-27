@@ -181,11 +181,12 @@ func _build_left_rail() -> void:
 	var items: Array = [
 		["war_table", "war_table", "War Table", "[1] Living 3D Continent"],
 		["keep", "keep", "Keep [K]", "[K] Walk Blackthorne Great Hall"],
-		["court", "court", "Court [C]", "[C] The Royal Court & Parley (127 Persons)"],
+		["court", "court", "Court [C]", "[C] The Royal Court & Parley (128 Persons)"],
+		["party", "host", "Party [P]", "[P] Party Roster, Troop Upgrades & Prisoners"],
 		["domain", "realm", "Domain", "Garamov Domain, Academy & Deep Reach"],
-		["host", "host", "Host", "The Black Banner — 3D Tactical Drill"],
+		["host", "host", "Battle", "The Black Banner — 3D Tactical Drill"],
 		["crowns", "diplomacy", "Crowns", "Foreign Crowns & 13-Polity Treaties"],
-		["archive", "chronicle", "Archive", "[M] The Grand Archive (1,025 Story Cards)"],
+		["archive", "chronicle", "Archive", "[M] The Grand Archive (1,063 Story Cards)"],
 		["settings", "settings", "Settings", "Game, Vulkan & Accessibility"]
 	]
 	for entry: Variant in items:
