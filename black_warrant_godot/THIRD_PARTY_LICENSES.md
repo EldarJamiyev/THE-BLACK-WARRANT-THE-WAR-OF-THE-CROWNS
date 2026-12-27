@@ -31,6 +31,11 @@ All external code and 3D/texture/audio assets integrated into `black_warrant_god
 - **Peasant** (`cc029597c54e4b0ba8c4d0702f17629e`, by `jubabuba2512`) — **CC-BY-4.0** (https://sketchfab.com/3d-models/peasant-cc029597c54e4b0ba8c4d0702f17629e)
 - **Panok ship (Panokseon)** (`c1ca5bb2964a49cfabb55e7e17b020e6`, by `heat_of_fusion`) — **CC-BY-4.0** (https://sketchfab.com/3d-models/panok-ship-panokseon-c1ca5bb2964a49cfabb55e7e17b020e6)
 
+## Slice 1A Artist-Sculpted Architecture, Harbor & Warhorse Assets (Added 2026-12-27)
+- **Medieval Watchtower** (`41cabc241d2f4200ad7c2dc7024874db`, by `Mutasim` — used in `assets_3d/settlements/alpine_keep.glb` and harbor bastion in `assets_3d/settlements/naval_harbor_with_docks.glb`) — **CC-BY-4.0** (https://sketchfab.com/3d-models/medieval-watchtower-41cabc241d2f4200ad7c2dc7024874db)
+- **Wooden Pier_22_MB** (`5ef5b1a858f34583858c0b711d569573`, by `Mehdi Shahsavan` — used in `assets_3d/settlements/naval_harbor_with_docks.glb`) — **CC-BY-4.0** (https://sketchfab.com/3d-models/wooden-pier-22-mb-5ef5b1a858f34583858c0b711d569573)
+- **Armored Horse** (`98c3f1c40a6b422dba76bf5403e0a3d8`, by `naminoff` — used in `assets_3d/mounts/mortuus_destrier.glb` and `assets_3d/parties/mounted_eldar_mortuus.glb`) — **CC-BY-4.0** (https://sketchfab.com/3d-models/armored-horse-98c3f1c40a6b422dba76bf5403e0a3d8)
+
 ## Packaged Typography (SIL Open Font License 1.1)
 - **Cinzel** (`black_warrant_godot/assets/fonts/Cinzel-Bold.ttf`, Natanael Gama / Google Fonts) — **SIL OFL 1.1**
 - **Source Sans 3** (`black_warrant_godot/assets/fonts/SourceSans3-Regular.ttf`, Adobe / Google Fonts) — **SIL OFL 1.1**
