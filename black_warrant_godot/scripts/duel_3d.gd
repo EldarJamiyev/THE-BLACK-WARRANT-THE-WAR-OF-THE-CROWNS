@@ -58,15 +58,15 @@ func _build_duel_arena() -> void:
 	sun.rotation_degrees = Vector3(-46.0, -35.0, 0.0)
 	add_child(sun)
 
-	var sky_fill := OmniLight3D.new()
-	sky_fill.name = "CourtyardSkylightFill"
-	sky_fill.light_color = Color(0.86, 0.91, 0.98)
-	sky_fill.light_energy = 1.75
-	sky_fill.omni_range = 36.0
-	sky_fill.omni_attenuation = 0.45
-	sky_fill.shadow_enabled = false
-	sky_fill.position = Vector3(0.0, 11.5, 0.0)
-	add_child(sky_fill)
+	var courtyard_sky_fill := OmniLight3D.new()
+	courtyard_sky_fill.name = "CourtyardSkylightFill"
+	courtyard_sky_fill.light_color = Color(0.86, 0.91, 0.98)
+	courtyard_sky_fill.light_energy = 1.75
+	courtyard_sky_fill.omni_range = 36.0
+	courtyard_sky_fill.omni_attenuation = 0.45
+	courtyard_sky_fill.shadow_enabled = false
+	courtyard_sky_fill.position = Vector3(0.0, 11.5, 0.0)
+	add_child(courtyard_sky_fill)
 
 	# Ground collider + packed courtyard earth/slate floor
 	var gbody := StaticBody3D.new()
