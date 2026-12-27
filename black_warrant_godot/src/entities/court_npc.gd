@@ -49,7 +49,7 @@ func setup_npc(cid: String, dname: String, rtitle: String, glb: String, wid: Str
 			_is_far_throttled = true
 			if rig.anim_player != null:
 				rig.anim_player.advance(randf_range(0.0, 2.2))
-			rig.apply_court_arm_adduction(_court_stance_idx)
+			rig.set_court_adduction_stance(_court_stance_idx)
 	elif archetype == &"cedric":
 		rig.apply_armor_palette(armor_tint, 0.62, 0.40)
 		rig.apply_character_regalia(archetype)
@@ -103,10 +103,7 @@ func _process(delta: float) -> void:
 	if rig == null or not is_visible_in_tree():
 		return
 	_sway_phase += delta
-	# Maintain natural adducted court arm stance atop live Mixamo torso/breathing evaluation (zero flared A-pose arms!)
-	if rig.has_mixamo_library():
-		rig.apply_court_arm_adduction(_court_stance_idx)
-	# Quiet deference: orient toward Eldar Garamov (+Z character forward), throttle distant animation ticks (18 Hz > 8m, 60 Hz <= 8m),
+	# Keep quiet deference: orient toward Eldar Garamov (+Z character forward), throttle distant animation ticks (18 Hz > 8m, 60 Hz <= 8m),
 	# apply smooth head LookAt within 4.8m, and hardware dither-fade if camera gets within 0.85m (zero camera-inside-head clipping!)
 	if _track_target != null and is_instance_valid(_track_target):
 		var to_p: Vector3 = _track_target.global_position - global_position

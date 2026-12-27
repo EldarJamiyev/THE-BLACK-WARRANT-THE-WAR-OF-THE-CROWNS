@@ -83,6 +83,7 @@ var _head_hidden: bool = false
 var _cape_mesh_node: MeshInstance3D = null
 var _mesh_instances: Array[MeshInstance3D] = []
 var _flash_timer: float = 0.0
+var court_adduction_stance: int = -1
 var _recoil_offset: Vector3 = Vector3.ZERO
 var _recoil_vel: Vector3 = Vector3.ZERO
 var _current_anim: StringName = &""
@@ -171,6 +172,11 @@ func set_anim_paused(paused: bool) -> void:
 func set_anim_tick_hz(hz: float) -> void:
 	## Distance-based animation throttling (60 Hz near, 15-20 Hz far) — keeps full GPU skinning active with zero A-pose freezing!
 	if _anim_tree == null or not _has_mixamo:
+		return
+	if court_adduction_stance >= 0:
+		# Drive tree manually in _physics_process so apply_court_arm_adduction() ALWAYS runs AFTER AnimationTree evaluation!
+		_anim_tick_interval = (1.0 / 60.0) if (hz <= 0.0 or hz >= 55.0) else (1.0 / clampf(hz, 6.0, 30.0))
+		_anim_tree.callback_mode_process = AnimationTree.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 		return
 	if hz <= 0.0 or hz >= 55.0:
 		_anim_tick_interval = 0.0
@@ -778,6 +784,14 @@ func set_stance_mode(mode: StringName) -> void:
 		anim_player.stop()
 		_apply_courtier_stance(0.0)
 
+func set_court_adduction_stance(stance_idx: int) -> void:
+	court_adduction_stance = stance_idx
+	if stance_idx >= 0:
+		if _anim_tree != null and _has_mixamo and _anim_tree.callback_mode_process != AnimationTree.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL:
+			_anim_tick_interval = 1.0 / 60.0
+			_anim_tree.callback_mode_process = AnimationTree.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+		apply_court_arm_adduction(stance_idx)
+
 func apply_court_arm_adduction(stance_idx: int) -> void:
 	## Pulls wide sculpted bind-pose arms naturally down/inward into 4 grounded medieval court stances
 	## without altering any character .glb skin or mesh (keeps wrist_span_x / shoulder_width <= 1.20!).
@@ -1068,7 +1082,7 @@ func apply_spring_recoil(impulse: Vector3) -> void:
 func trigger_hit_flash() -> void:
 	_flash_timer = 0.12
 	for mi: MeshInstance3D in _mesh_instances:
-		if is_instance_valid(mi):
+		if is_instance_valid(mi) and mi.material_override is ShaderMaterial:
 			mi.set_instance_shader_parameter(&"flash_amount", 1.0)
 
 func get_right_hand_to_weapon_world_dist() -> float:
@@ -1135,6 +1149,8 @@ func _physics_process(delta: float) -> void:
 			if _anim_tick_accum >= _anim_tick_interval:
 				_anim_tree.advance(_anim_tick_accum)
 				_anim_tick_accum = 0.0
+		if court_adduction_stance >= 0 and not _is_dead_anim:
+			apply_court_arm_adduction(court_adduction_stance)
 		_sync_cape_to_chest(_is_dead_anim)
 	# Damped harmonic spring recoil on GripOffset (Rule #106)
 	if right_grip_offset != null and equipped_right != null:
@@ -1152,7 +1168,7 @@ func _physics_process(delta: float) -> void:
 		_flash_timer = maxf(0.0, _flash_timer - delta)
 		if is_zero_approx(_flash_timer):
 			for mi: MeshInstance3D in _mesh_instances:
-				if is_instance_valid(mi):
+				if is_instance_valid(mi) and mi.material_override is ShaderMaterial:
 					mi.set_instance_shader_parameter(&"flash_amount", 0.0)
 
 func measure_hand_to_weapon_distance(hand: String = "right") -> float:
