@@ -5374,7 +5374,7 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 - Covert assignments
 - Discretion
 - Source protection
-**Primary Story Card:** #ext_479
+**Primary Story Card:** Confidential inquiry record; withheld from the public guide and ordinary Archive access.
 **Related Story Cards:** Confidential investigation records are withheld from this public guide.
 **Record ID:** `severic_nhal`
 </details>
