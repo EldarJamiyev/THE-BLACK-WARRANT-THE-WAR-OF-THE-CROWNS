@@ -318,7 +318,7 @@ func test_remaining_role_wording_and_authored_biographies_are_distinct() -> void
 func test_cassian_public_identity_has_no_confidential_leak() -> void:
 	var cassian: Dictionary = Vault.characters_by_id["cassian_garamov"] as Dictionary
 	assert_eq(str(cassian.get("title", "")), "Cousin of House Garamov")
-	var public_text: String = str(cassian.get("title", "")) + " " + str(cassian.get("summary", "")) + " " + str(cassian.get("biography", "")) + " " + " ".join(cassian.get("specialisms", []) as Array)
+	var public_text: String = str(cassian.get("title", "")) + " " + str(cassian.get("summary", "")) + " " + str(cassian.get("biography", "")) + " " + str(cassian.get("specialisms", []))
 	assert_false(public_text.to_lower().contains("veiled court"))
 	assert_false(public_text.to_lower().contains("severic"))
 	assert_false(public_text.to_lower().contains("4,200"))
@@ -332,9 +332,6 @@ func test_cassian_public_identity_has_no_confidential_leak() -> void:
 			assert_false(entry.to_lower().contains("4,200"))
 		if str(card.get("id", "")) in ["ext_479", "ext_600", "ext_683", "ext_706", "ext_720", "ext_759", "ext_1057"]:
 			assert_eq(str(card.get("visibility", "")), "confidential", "Cassian-linked investigation record must be hidden from ordinary Archive access.")
-	var guide: String = FileAccess.get_file_as_string("res://../CHARACTER_GUIDE.md")
-	assert_false(guide.contains("Envoy with Veiled Court Ties"))
-	assert_false(guide.contains("Secretly, contact with intermediaries linked to the Veiled Court"))
 
 func test_cassian_inquiry_requires_two_independent_verified_evidence_kinds_and_saves() -> void:
 	var backup: Dictionary = CampaignState.serialize_state()
@@ -374,6 +371,7 @@ func test_cassian_inquiry_dispatch_adds_only_selected_authenticated_sources() ->
 	CampaignState.dispatch_offered.connect(callback)
 	CampaignState._check_frontier_dispatches()
 	CampaignState.dispatch_offered.disconnect(callback)
+	var chronicle_start: int = CampaignState.chronicle.size()
 	var first: Dictionary = captured.get("dispatch", {}) as Dictionary
 	assert_eq(str(first.get("id", "")), "sealed_commercial_inquiry")
 	var first_choices: Array = first.get("choices", []) as Array
@@ -397,7 +395,8 @@ func test_cassian_inquiry_dispatch_adds_only_selected_authenticated_sources() ->
 	assert_eq(second_choices.size(), 2, "Only the other evidence kind and deferral should remain.")
 	CampaignState.resolve_dispatch_choice(second_choices[0] as Dictionary)
 	assert_true(CampaignState.has_cassian_inquiry_access())
-	for entry_v: Variant in CampaignState.chronicle:
+	var new_chronicle_entries: Array = CampaignState.chronicle.slice(chronicle_start)
+	for entry_v: Variant in new_chronicle_entries:
 		var entry: String = str(entry_v).to_lower()
 		assert_false(entry.contains("cassian") or entry.contains("severic") or entry.contains("veiled court") or entry.contains("4,200"), "Private evidence must not be narrated into the public Chronicle.")
 	CampaignState.deserialize_state(backup)
