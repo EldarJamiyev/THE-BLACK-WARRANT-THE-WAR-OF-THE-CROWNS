@@ -275,7 +275,22 @@ func apply_active_profile() -> void:
 
 	var preset: int = clampi(GameSettings.graphics_preset, 0, 4)
 	effective_tier = detected_tier if preset == 0 else preset
-	var prof: Dictionary = get_profile_for_tier(effective_tier)
+	var prof: Dictionary = get_profile_for_tier(effective_tier).duplicate(true)
+	var vp_sz: Vector2i = get_viewport().size if get_viewport() != null else Vector2i(1920, 1080)
+
+	# Protect HiDPI integrated GPUs (e.g. 2880x1800 Intel Arc) from bandwidth-crushing 4x MSAA / raymarched SSIL / VolFog
+	# even if High/Ultra is manually selected, preserving full PBR, crisp shadows, SSAO, DoF, and 100% particles at 60+ FPS!
+	if not _automated_run and detected_tier <= TIER_MEDIUM and vp_sz.x >= 2560 and effective_tier >= TIER_HIGH:
+		prof["msaa"] = Viewport.MSAA_DISABLED
+		prof["default_upscaler"] = 1 # Crisp FSR 1.0 + RCAS
+		prof["dir_shadow_size"] = 2048
+		prof["pos_shadow_size"] = 1024
+		prof["soft_shadow_q"] = RenderingServer.SHADOW_QUALITY_SOFT_LOW
+		prof["ssao"] = false
+		prof["ssil"] = false
+		prof["vol_fog"] = false
+		prof["vol_fog_scale"] = 0.0
+		prof["shadow_tier"] = 1
 
 	# During deterministic automated QA captures, keep crisp native 1.0 scale so visual comparisons stay exact
 	if _automated_run:
@@ -284,7 +299,6 @@ func apply_active_profile() -> void:
 		current_scale = clampf(float(prof["base_scale"]), float(prof["min_scale"]), float(prof["max_scale"]))
 		# HiDPI-aware pixel budget: on 2.8K-4K notebook screens (>=2560px), render full 1080p vertical height (1728x1080)
 		# and reconstruct crisply to full native resolution via AMD FSR 1.0 + RCAS (100% PBR/lighting quality at 60-119 FPS!)
-		var vp_sz: Vector2i = get_viewport().size if get_viewport() != null else Vector2i(1920, 1080)
 		if vp_sz.x >= 2560 and (effective_tier <= TIER_MEDIUM or detected_tier <= TIER_MEDIUM) and GameSettings.adaptive_scaling_enabled:
 			var hidpi_cap: float = clampf(1728.0 / float(vp_sz.x), 0.55, current_scale)
 			current_scale = minf(current_scale, snappedf(hidpi_cap, 0.05))

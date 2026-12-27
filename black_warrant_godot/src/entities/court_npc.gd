@@ -35,10 +35,12 @@ func setup_npc(cid: String, dname: String, rtitle: String, glb: String, wid: Str
 	add_child(rig)
 	rig.setup_character(char_glb, false)
 	if archetype == &"sculpted":
-		# Preserve full artist-painted PBR textures & clean artist-sculpted rest pose in Keep3D (zero per-frame AnimationTree cost!)
+		# Preserve full artist-painted PBR textures & rest pose in Keep3D; detach static GPU skinning
+		# so 23 hall characters pay ZERO per-frame Vulkan compute skinning cost while keeping full 28-bone rigs for Duel/Battle!
 		if rig.skeleton != null:
 			rig.skeleton.reset_bone_poses()
 		rig.set_anim_paused(true)
+		_detach_static_skinning_recursive(rig)
 	elif archetype == &"cedric":
 		rig.apply_armor_palette(armor_tint, 0.62, 0.40)
 		rig.apply_character_regalia(archetype)
@@ -102,6 +104,14 @@ func get_interact_label() -> String:
 	if character_id == "cedric_ravenshield":
 		return "Parley or 1v1 Honor Spar with %s" % display_name
 	return "Parley with %s" % display_name
+
+static func _detach_static_skinning_recursive(node: Node) -> void:
+	if node is MeshInstance3D:
+		var mi: MeshInstance3D = node as MeshInstance3D
+		mi.skin = null
+		mi.skeleton = NodePath("")
+	for c: Node in node.get_children():
+		_detach_static_skinning_recursive(c)
 
 func _apply_courtier_garb_palette(node: Node, archetype: StringName) -> void:
 	## Applies grounded medieval fabric/leather albedo grading ONLY to clothing slots (NEVER darkens human skin/face slots!).

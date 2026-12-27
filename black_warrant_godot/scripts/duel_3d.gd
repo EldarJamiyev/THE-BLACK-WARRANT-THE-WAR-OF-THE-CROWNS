@@ -306,8 +306,9 @@ func _build_duel_arena() -> void:
 		spec_rig.setup_character(sglb, false)
 		if spec_rig.skeleton != null:
 			spec_rig.skeleton.reset_bone_poses()
-		# Freeze spectator skeletal evaluation cleanly (zero per-frame skinning cost!)
+		# Freeze spectator skeletal evaluation & detach static GPU skinning (zero per-frame skinning cost!)
 		spec_rig.set_anim_paused(true)
+		CourtNPC._detach_static_skinning_recursive(spec_rig)
 		_spectators.append(spec_rig)
 
 func _spawn_duelists() -> void:

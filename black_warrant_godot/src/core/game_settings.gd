@@ -71,6 +71,8 @@ static func load_settings() -> void:
 	apply_settings()
 
 static func save_settings() -> void:
+	if _is_automated_cli():
+		return
 	var cfg := ConfigFile.new()
 	cfg.set_value("meta", "version", SETTINGS_VERSION)
 	cfg.set_value("video", "vsync", vsync_enabled)
