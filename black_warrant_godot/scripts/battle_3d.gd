@@ -165,17 +165,9 @@ func _compute_mesh_aabb(node: Node3D, parent_xf: Transform3D = Transform3D.IDENT
 	return { "valid": has_box, "aabb": combined }
 
 func _load_glb_normalized(mid: String, target_span: float, sink_y: float = 0.15) -> Node3D:
-	var abs_p: String = ProjectSettings.globalize_path("res://assets_3d/%s.glb" % mid)
-	if not FileAccess.file_exists(abs_p):
+	var n3: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/%s.glb" % mid)
+	if n3 == null:
 		return null
-	var doc := GLTFDocument.new()
-	var state := GLTFState.new()
-	if doc.append_from_file(abs_p, state) != OK:
-		return null
-	var inst: Node = doc.generate_scene(state)
-	if not (inst is Node3D):
-		return null
-	var n3: Node3D = inst as Node3D
 	var wrapper := Node3D.new()
 	wrapper.add_child(n3)
 	var res: Dictionary = _compute_mesh_aabb(n3)
