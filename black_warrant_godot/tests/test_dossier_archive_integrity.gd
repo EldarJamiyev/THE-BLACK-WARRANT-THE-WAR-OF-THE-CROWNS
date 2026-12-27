@@ -412,13 +412,15 @@ func test_cassian_inquiry_requires_two_independent_verified_evidence_kinds_and_s
 	CampaignState.cassian_inquiry = { "evidence": [], "offered_days": [] }
 	assert_false(CampaignState.has_cassian_inquiry_access())
 	assert_false(CampaignState.record_cassian_evidence("arbitrary_story_rumour", "a convenient unverified rumour", 0.99, true), "Only the two named independently authenticated evidence types may be accepted.")
-	assert_false(CampaignState.record_cassian_evidence("factor_account_ledger", "unverified source", 0.90, false))
-	assert_false(CampaignState.record_cassian_evidence("factor_account_ledger", "low confidence source", 0.71, true))
-	assert_true(CampaignState.record_cassian_evidence("factor_account_ledger", "independent factor ledger", 0.80, true))
+	assert_false(CampaignState.record_cassian_evidence("factor_account_ledger", "fabricated factor ledger", 0.80, true), "An approved evidence label with invented provenance must not be accepted.")
+	assert_false(CampaignState.record_cassian_evidence("factor_account_ledger", "Merchant-factor original account ledger cross-checked against a separately retained notarial duplicate; four promissory notes and their 4,200 SM total match.", 0.90, false))
+	assert_false(CampaignState.record_cassian_evidence("factor_account_ledger", "Merchant-factor original account ledger cross-checked against a separately retained notarial duplicate; four promissory notes and their 4,200 SM total match.", 0.71, true))
+	assert_true(CampaignState.record_cassian_evidence("factor_account_ledger", "Merchant-factor original account ledger cross-checked against a separately retained notarial duplicate; four promissory notes and their 4,200 SM total match.", 0.80, true))
 	assert_false(CampaignState.has_cassian_inquiry_access(), "One source must not disclose the private file.")
 	assert_false(CampaignState.record_cassian_evidence("factor_account_ledger", "a second copy of the same kind", 0.95, true), "Duplicate evidence kinds must not increase the threshold.")
-	assert_false(CampaignState.record_cassian_evidence("carrier_correspondence_copy", "independent carrier copy", 0.70, true))
-	assert_true(CampaignState.record_cassian_evidence("carrier_correspondence_copy", "independent carrier copy", 0.78, true))
+	assert_false(CampaignState.record_cassian_evidence("carrier_correspondence_copy", "A carrier's forged dispatch copy", 0.78, true))
+	assert_false(CampaignState.record_cassian_evidence("carrier_correspondence_copy", "A carrier's separately retained dispatch copy was matched to the independent gate-stamp register and the dated receipt sequence.", 0.70, true))
+	assert_true(CampaignState.record_cassian_evidence("carrier_correspondence_copy", "A carrier's separately retained dispatch copy was matched to the independent gate-stamp register and the dated receipt sequence.", 0.78, true))
 	assert_true(CampaignState.has_cassian_inquiry_access())
 	assert_true(CampaignState.get_cassian_confidential_summary().contains("4,200 SM"))
 	var snapshot: Dictionary = CampaignState.serialize_state()
@@ -435,6 +437,16 @@ func test_cassian_inquiry_requires_two_independent_verified_evidence_kinds_and_s
 	}
 	assert_true(CampaignState.deserialize_state(forged))
 	assert_false(CampaignState.has_cassian_inquiry_access(), "A forged save containing unsupported evidence kinds must not unlock the secret.")
+	var fabricated_provenance: Dictionary = snapshot.duplicate(true)
+	fabricated_provenance["cassian_inquiry"] = {
+		"evidence": [
+			{"kind": "factor_account_ledger", "provenance": "fabricated factor ledger", "confidence": 0.80, "verified": true, "recorded_day": CampaignState.campaign_day},
+			{"kind": "carrier_correspondence_copy", "provenance": "fabricated carrier copy", "confidence": 0.78, "verified": true, "recorded_day": CampaignState.campaign_day}
+		],
+		"offered_days": []
+	}
+	assert_true(CampaignState.deserialize_state(fabricated_provenance))
+	assert_false(CampaignState.has_cassian_inquiry_access(), "A save with approved labels but fabricated provenance must not unlock the secret.")
 	assert_true(CampaignState.deserialize_state(snapshot))
 	assert_true(CampaignState.has_cassian_inquiry_access())
 	var legacy: Dictionary = snapshot.duplicate(true)
