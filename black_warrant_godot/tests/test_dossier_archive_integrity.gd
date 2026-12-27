@@ -115,7 +115,7 @@ func test_character_jurisdiction_topic_keeps_each_office_in_its_lane() -> void:
 		"mathias_wrenford": "service roll",
 		"mistress_elowen": "institutional medicine",
 		"isolde_fenwick": "Resident Physician",
-		"seraphine_ashford": "elite knight company",
+		"seraphine_ashford": "heavy/shock cavalry",
 		"roderic_vale": "cavalry arm",
 		"ysabet_marlowe": "treasury",
 		"benedict_crownhall": "payroll",
