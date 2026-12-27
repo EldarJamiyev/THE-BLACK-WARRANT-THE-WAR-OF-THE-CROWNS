@@ -143,13 +143,13 @@ func _build_great_hall() -> void:
 				add_child(wtorch)
 			add_child(_make_crisp_flame_assembly(Vector3(torch_x + (0.14 if x_p < 0.0 else -0.14), 3.62, z_p + 0.48), 0.56, 12, false))
 
-		# Artist-sculpted Medieval Stone Arch spanning East-West between paired pillars (Zero coded BoxMesh arches!)
-		var arch_inst: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/keep/stone_arch.glb")
-		if arch_inst != null:
-			arch_inst.position = Vector3(0.0, 0.0, z_p)
-			arch_inst.scale = Vector3(1.0, 0.90, 0.42)
-			_set_shadows_recursive(arch_inst, false)
-			add_child(arch_inst)
+		# Sleek Dark-Basalt Overhead Gothic Vault Rib spanning East-West between paired pillars at ceiling height (y=8.4..10.5m, keeping aisles wide open!)
+		for arch_seg: int in range(7):
+			var frac: float = float(arch_seg) / 6.0
+			var ax: float = lerpf(-7.2, 7.2, frac)
+			var arch_h: float = 8.4 + sin(frac * PI) * 2.1
+			var tilt: float = cos(frac * PI) * 0.42
+			_add_decor_box_xform(Transform3D(Basis(Vector3.FORWARD, -tilt), Vector3(ax, arch_h, z_p)), Vector3(2.6, 0.52, 0.62), pillar_mat)
 
 	# Tall Gothic Lancet Windows on West Wall casting cool Nordic blue-silver dawn shafts!
 	_build_gothic_dawn_windows(pillar_mat)

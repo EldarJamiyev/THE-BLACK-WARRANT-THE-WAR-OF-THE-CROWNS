@@ -164,9 +164,10 @@ func _build_duel_arena() -> void:
 		add_child(bl)
 		_brazier_lights.append(bl)
 
-	# Artist-Sculpted Blackthorne Castle Courtyard Battlement Wall Ring + North Arched Gatehouse (Zero BoxMesh brick drum!)
+	# Artist-Sculpted Blackthorne Castle Courtyard Stone Wall Ring (weathered northern castle masonry) + North Arched Gatehouse!
 	var wall_r: float = RING_RADIUS + 4.8
 	var wall_segs: int = 16
+	var dark_wall_mat: StandardMaterial3D = Vault.make_pbr_material("castle_stone", Color(0.46, 0.44, 0.42), Vector3(0.42, 0.42, 0.42), true, 0.90, 0.02, 1.15)
 	for wi: int in range(wall_segs):
 		var wa: float = float(wi) * TAU / float(wall_segs)
 		# Leave north gatehouse opening clear at wa ~ 3*PI/2 (-Z)
@@ -177,6 +178,13 @@ func _build_duel_arena() -> void:
 			wseg.position = Vector3(cos(wa) * wall_r, 0.0, sin(wa) * wall_r)
 			wseg.rotation.y = -wa + PI * 0.5
 			wseg.scale = Vector3(1.18, 1.15, 1.15)
+			var wstack: Array[Node] = [wseg]
+			while not wstack.is_empty():
+				var cur: Node = wstack.pop_back() as Node
+				if cur is MeshInstance3D:
+					(cur as MeshInstance3D).material_override = dark_wall_mat
+				for ch: Node in cur.get_children():
+					wstack.append(ch)
 			add_child(wseg)
 
 	var gate_inst: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/duel/castle_gatehouse.glb")
