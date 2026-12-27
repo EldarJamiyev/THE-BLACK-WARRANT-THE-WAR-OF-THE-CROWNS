@@ -452,7 +452,7 @@ func _get_verified_cassian_evidence() -> Array:
 		var record: Dictionary = record_v as Dictionary
 		var kind: String = str(record.get("kind", "")).strip_edges()
 		var provenance: String = str(record.get("provenance", "")).strip_edges()
-		if kind.is_empty() or provenance.is_empty():
+		if kind not in ["factor_account_ledger", "carrier_correspondence_copy"] or provenance.is_empty():
 			continue
 		if not bool(record.get("verified", false)) or float(record.get("confidence", 0.0)) < 0.72:
 			continue
@@ -472,7 +472,7 @@ func has_cassian_inquiry_access() -> bool:
 func record_cassian_evidence(kind: String, provenance: String, confidence: float, verified: bool) -> bool:
 	var clean_kind: String = kind.strip_edges()
 	var clean_provenance: String = provenance.strip_edges()
-	if clean_kind.is_empty() or clean_provenance.is_empty() or not verified or confidence < 0.72:
+	if clean_kind not in ["factor_account_ledger", "carrier_correspondence_copy"] or clean_provenance.is_empty() or not verified or confidence < 0.72:
 		return false
 	for record_v: Variant in _get_verified_cassian_evidence():
 		var record: Dictionary = record_v as Dictionary
@@ -1225,7 +1225,13 @@ func deserialize_state(parsed: Dictionary) -> bool:
 	winter_ledger_choice = saved_ledger_choice if saved_ledger_choice in ["", "reweigh", "reserve_order", "hold"] else ""
 	winter_ledger_followup_resolved = bool(parsed.get("winter_ledger_followup_resolved", false))
 	if ver >= 6 and typeof(parsed.get("cassian_inquiry")) == TYPE_DICTIONARY:
-		cassian_inquiry = (parsed.get("cassian_inquiry", {}) as Dictionary).duplicate(true)
+		var loaded_inquiry: Dictionary = (parsed.get("cassian_inquiry", {}) as Dictionary).duplicate(true)
+		var loaded_evidence: Variant = loaded_inquiry.get("evidence", [])
+		var loaded_days: Variant = loaded_inquiry.get("offered_days", [])
+		cassian_inquiry = {
+			"evidence": (loaded_evidence as Array).duplicate(true) if typeof(loaded_evidence) == TYPE_ARRAY else [],
+			"offered_days": (loaded_days as Array).duplicate() if typeof(loaded_days) == TYPE_ARRAY else []
+		}
 	else:
 		cassian_inquiry = { "evidence": [], "offered_days": [] }
 	campaign_day = int(parsed.get("campaign_day", 1))
