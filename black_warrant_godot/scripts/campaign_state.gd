@@ -933,7 +933,7 @@ func get_character_jurisdiction(char_id: String) -> String:
 		"mathias_wrenford": return "Service roll, attendance, shifts, handovers and requisitions. Records are not approvals; cannot command staff, certify stores or spend."
 		"mistress_elowen": return "Banner institutional medicine, battlefield triage, evacuation and complex infirmary care. Isolde is Resident Physician for routine household care."
 		"isolde_fenwick": return "House Garamov Resident Physician for routine, preventive and continuing household care. Elowen leads Banner institutional medicine and battlefield triage."
-		"seraphine_ashford": return "Internal command of the elite knight company: discipline, preparation and tactical execution. Roderic commands the cavalry arm; Aldwin directs field deployment."
+		"seraphine_ashford": return "Internal command of the heavy/shock cavalry company: discipline, preparation and tactical execution. Roderic commands the cavalry arm; Aldwin directs field deployment."
 		"roderic_vale": return "Banner cavalry-arm command and mounted readiness. Aldwin retains field-marshal deployment; Seraphine commands her company internally."
 		"ysabet_marlowe": return "House treasury, expenditure approval, allocations and reserves. Benedict executes individual Banner payroll inside one approved allocation."
 		"benedict_crownhall": return "Verified Banner muster and individual payroll execution, receipts and arrears. Ysabet controls treasury allocation; no reallocation or household purchasing."
