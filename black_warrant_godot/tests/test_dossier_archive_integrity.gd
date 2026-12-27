@@ -176,19 +176,32 @@ func test_winter_ledger_dispatch_choice_is_persisted_and_v4_saves_migrate() -> v
 	var choices: Array = dispatch.get("choices", []) as Array
 	assert_eq(choices.size(), 3)
 	var first: Dictionary = choices[0] as Dictionary
-	assert_eq(int(first.get("sm", 0)), -120)
+	assert_eq(int(first.get("sm", 0)), -12)
 	assert_eq(str(first.get("winter_ledger_choice", "")), "reweigh")
 	assert_true(str(first.get("note", "")).contains("no theft finding"), "Do not turn an unexplained variance into an accusation.")
 	var treasury_before: int = CampaignState.treasury_sm
 	var trust_before: int = CampaignState.get_character_trust("mathias_wrenford")
 	CampaignState.resolve_dispatch_choice(first)
-	assert_eq(CampaignState.treasury_sm, treasury_before - 120)
+	assert_eq(CampaignState.treasury_sm, treasury_before - 12)
 	assert_eq(CampaignState.winter_ledger_choice, "reweigh")
 	assert_true(CampaignState.get_character_trust("mathias_wrenford") >= trust_before)
 	var snapshot: Dictionary = CampaignState.serialize_state()
 	assert_eq(str(snapshot.get("winter_ledger_choice", "")), "reweigh")
 	assert_true(CampaignState.deserialize_state(snapshot))
 	assert_eq(CampaignState.winter_ledger_choice, "reweigh", "Selected branch must survive save/load.")
+	CampaignState.campaign_day = 7
+	var followup_capture: Dictionary = {}
+	var followup_callback := func(dispatch: Dictionary) -> void:
+		followup_capture["dispatch"] = dispatch.duplicate(true)
+	CampaignState.dispatch_offered.connect(followup_callback)
+	CampaignState._check_frontier_dispatches()
+	CampaignState.dispatch_offered.disconnect(followup_callback)
+	var followup: Dictionary = followup_capture.get("dispatch", {}) as Dictionary
+	assert_eq(str(followup.get("id", "")), "winter_ledger_followup")
+	var followup_choices: Array = followup.get("choices", []) as Array
+	assert_eq(followup_choices.size(), 1)
+	CampaignState.resolve_dispatch_choice(followup_choices[0] as Dictionary)
+	assert_true(CampaignState.winter_ledger_followup_resolved)
 	var legacy: Dictionary = snapshot.duplicate(true)
 	legacy["save_version"] = 4
 	legacy.erase("winter_ledger_choice")
@@ -208,3 +221,43 @@ func test_archive_has_the_cross_cast_jurisdiction_story_record() -> void:
 			assert_true((card.get("locationIds", []) as Array).has("blackthorne_keep"))
 			break
 	assert_true(found, "The shared story record must be accessible in the Sovereign Archive.")
+
+
+func test_winter_ledger_reserve_delivery_changes_stock_only_on_receipt() -> void:
+	var backup: Dictionary = CampaignState.serialize_state()
+	var backup_speed: int = CampaignState.speed
+	CampaignState.campaign_day = 3
+	CampaignState.speed = 1
+	CampaignState.winter_ledger_choice = ""
+	CampaignState.winter_ledger_followup_resolved = false
+	var captured: Dictionary = {}
+	var callback := func(dispatch: Dictionary) -> void:
+		captured["dispatch"] = dispatch.duplicate(true)
+	CampaignState.dispatch_offered.connect(callback)
+	CampaignState._check_frontier_dispatches()
+	CampaignState.dispatch_offered.disconnect(callback)
+	var dispatch: Dictionary = captured.get("dispatch", {}) as Dictionary
+	var choices: Array = dispatch.get("choices", []) as Array
+	assert_eq(choices.size(), 3)
+	var reserve_choice: Dictionary = choices[1] as Dictionary
+	assert_eq(int(reserve_choice.get("sm", 0)), -18)
+	var grain_before_order: int = CampaignState.winter_grain_t
+	CampaignState.resolve_dispatch_choice(reserve_choice)
+	assert_eq(CampaignState.winter_grain_t, grain_before_order, "An order is not physical grain.")
+	assert_eq(CampaignState.winter_ledger_choice, "reserve_order")
+	CampaignState.campaign_day = 7
+	var receipt_capture: Dictionary = {}
+	var receipt_callback := func(receipt: Dictionary) -> void:
+		receipt_capture["dispatch"] = receipt.duplicate(true)
+	CampaignState.dispatch_offered.connect(receipt_callback)
+	CampaignState._check_frontier_dispatches()
+	CampaignState.dispatch_offered.disconnect(receipt_callback)
+	var receipt: Dictionary = receipt_capture.get("dispatch", {}) as Dictionary
+	assert_eq(str(receipt.get("id", "")), "winter_ledger_followup")
+	var receipt_choices: Array = receipt.get("choices", []) as Array
+	assert_eq(int((receipt_choices[0] as Dictionary).get("grain", 0)), 2)
+	CampaignState.resolve_dispatch_choice(receipt_choices[0] as Dictionary)
+	assert_eq(CampaignState.winter_grain_t, grain_before_order + 2, "The stock ledger changes only when the delivery is received.")
+	assert_true(CampaignState.winter_ledger_followup_resolved)
+	CampaignState.deserialize_state(backup)
+	CampaignState.speed = backup_speed
