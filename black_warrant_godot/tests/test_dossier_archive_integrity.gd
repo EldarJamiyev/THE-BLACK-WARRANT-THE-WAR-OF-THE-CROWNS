@@ -3,7 +3,7 @@ extends GutTest
 
 func test_roster_has_minimum_player_facing_identity() -> void:
 	assert_eq(Vault.characters.size(), 128)
-	assert_eq(Vault.story_cards.size(), 1064)
+	assert_eq(Vault.story_cards.size(), 1067)
 	var seen: Dictionary = {}
 	for ch_v: Variant in Vault.characters:
 		var ch: Dictionary = ch_v as Dictionary
@@ -95,9 +95,16 @@ func test_all_profiles_are_explicitly_classified_by_biography_depth() -> void:
 		match str(ch.get("biographyStatus", "")):
 			"source-backed": source_backed += 1
 			"identity-and-office-only": identity_only += 1
+			"authored-development": pass
 			_: assert_true(false, "Every profile must declare its biography evidence status: %s" % str(ch.get("id", "")))
-	assert_eq(source_backed, 96)
-	assert_eq(identity_only, 32)
+	var authored_development: int = 0
+	for ch_v: Variant in Vault.characters:
+		var ch: Dictionary = ch_v as Dictionary
+		if str(ch.get("biographyStatus", "")) == "authored-development":
+			authored_development += 1
+	assert_eq(source_backed, 98)
+	assert_eq(identity_only, 27)
+	assert_eq(authored_development, 3)
 
 func test_dossier_back_navigation_preserves_origin_context() -> void:
 	var main_source: String = FileAccess.get_file_as_string("res://scripts/main_ui.gd")
@@ -275,3 +282,234 @@ func test_winter_ledger_reserve_delivery_changes_stock_only_on_receipt() -> void
 	assert_true(CampaignState.winter_ledger_followup_resolved)
 	CampaignState.deserialize_state(backup)
 	CampaignState.speed = backup_speed
+
+
+
+func test_remaining_role_wording_and_authored_biographies_are_distinct() -> void:
+	var odran: Dictionary = Vault.characters_by_id["odran_voss"] as Dictionary
+	var lucien: Dictionary = Vault.characters_by_id["lucien_veyne"] as Dictionary
+	var corvin: Dictionary = Vault.characters_by_id["corvin_steelwright"] as Dictionary
+	var garran: Dictionary = Vault.characters_by_id["garran_holt"] as Dictionary
+	assert_false(str(odran.get("biography", "")).contains("serves Lucien Veyne in intelligence coordination"))
+	assert_true(str(odran.get("biography", "")).contains("supplies graded reporting to Lucien"))
+	assert_false(str(lucien.get("summary", "")).contains("coordinator of intelligence planning"))
+	assert_true(str(lucien.get("biography", "")).contains("does not recruit, task or command either collection group"))
+	assert_true(str(corvin.get("biography", "")).contains("central armory custodian"))
+	assert_true(str(corvin.get("biography", "")).contains("Hadrik Stonehand"))
+	assert_false(str(corvin.get("biography", "")).contains("forge craftsmen"))
+	assert_true(str(garran.get("biography", "")).contains("administers gate procedures"))
+	assert_true(str(garran.get("biography", "")).contains("does not command armed garrisons"))
+
+	for cid: String in ["beatrice_fenwick", "ysoria_vale", "nella_reed"]:
+		var ch: Dictionary = Vault.characters_by_id[cid] as Dictionary
+		assert_eq(str(ch.get("biographyStatus", "")), "authored-development")
+		assert_true(str(ch.get("biography", "")).contains("STORY CRUCIBLE"))
+		assert_true(str(ch.get("biography", "")).contains("does not assert an undocumented"))
+	var edran: Dictionary = Vault.characters_by_id["edran_thalen"] as Dictionary
+	var darian: Dictionary = Vault.characters_by_id["darian_garamov"] as Dictionary
+	assert_eq(int(edran.get("age", 0)), 56)
+	assert_eq(str(edran.get("biographyStatus", "")), "source-backed")
+	assert_true(str(edran.get("biography", "")).contains("poor coordination"))
+	assert_true(str(edran.get("biography", "")).contains("does not humiliate a student for honest failure"))
+	assert_eq(int(darian.get("age", 0)), 13)
+	assert_eq(str(darian.get("biographyStatus", "")), "source-backed")
+	assert_true(str(darian.get("biography", "")).contains("3–2 points sparring exhibition"))
+	assert_true(str(darian.get("biography", "")).contains("Serella remains the established House heir"))
+
+func test_cassian_public_identity_has_no_confidential_leak() -> void:
+	var cassian: Dictionary = Vault.characters_by_id["cassian_garamov"] as Dictionary
+	assert_eq(str(cassian.get("title", "")), "Cousin of House Garamov")
+	var public_text: String = str(cassian.get("title", "")) + " " + str(cassian.get("summary", "")) + " " + str(cassian.get("biography", "")) + " " + str(cassian.get("specialisms", []))
+	assert_false(public_text.to_lower().contains("veiled court"))
+	assert_false(public_text.to_lower().contains("severic"))
+	assert_false(public_text.to_lower().contains("4,200"))
+	var severic: Dictionary = Vault.characters_by_id["severic_nhal"] as Dictionary
+	var severic_public: String = str(severic.get("title", "")) + " " + str(severic.get("summary", "")) + " " + str(severic.get("biography", ""))
+	assert_false(severic_public.to_lower().contains("cassian"), "Severic's public dossier must not identify his concealed contact.")
+	assert_false(severic_public.to_lower().contains("4,200"))
+	assert_false(severic_public.to_lower().contains("4,200"))
+	assert_false(CampaignState.epistemic_ledger.has("cassian_garamov"), "Cassian's private knowledge must not appear as player-visible dossier knowledge by default.")
+	assert_false(CampaignState.epistemic_ledger.has("severic_nhal"), "Severic's private knowledge must not appear as player-visible dossier knowledge by default.")
+	var pre_gate_reply: String = CampaignState.generate_offline_parley_reply(cassian, "Tell me about Severic and the Veiled Court.")
+	assert_false(pre_gate_reply.to_lower().contains("severic"))
+	assert_false(pre_gate_reply.to_lower().contains("veiled court"))
+	assert_false(pre_gate_reply.contains("4,200"))
+	var public_ids: Array[String] = ["ext_485", "ext_603"]
+	for card_v: Variant in Vault.story_cards:
+		var card: Dictionary = card_v as Dictionary
+		if public_ids.has(str(card.get("id", ""))):
+			var entry: String = str(card.get("title", "")) + " " + str(card.get("keys", "")) + " " + str(card.get("entry", ""))
+			assert_false(entry.to_lower().contains("veiled court"))
+			assert_false(entry.to_lower().contains("severic"))
+			assert_false(entry.to_lower().contains("4,200"))
+		if str(card.get("id", "")) in ["ext_479", "ext_600", "ext_646", "ext_683", "ext_706", "ext_710", "ext_720", "ext_758", "ext_759", "ext_1057"]:
+			assert_eq(str(card.get("visibility", "")), "confidential", "Cassian-linked investigation record must be hidden from ordinary Archive access.")
+
+func test_household_and_academy_story_dispatches_are_playable_without_state_inflation() -> void:
+	var backup: Dictionary = CampaignState.serialize_state()
+	var backup_speed: int = CampaignState.speed
+	var cases: Array = [
+		{"day": 9, "id": "household_empty_chair", "character": "ysoria_vale"},
+		{"day": 10, "id": "household_missing_glove", "character": "nella_reed"},
+		{"day": 12, "id": "academy_mark_will_not_move", "character": "edran_thalen"}
+	]
+	for case_v: Variant in cases:
+		var case_data: Dictionary = case_v as Dictionary
+		CampaignState.campaign_day = int(case_data["day"])
+		CampaignState.speed = 1
+		var captured: Dictionary = {}
+		var callback := func(dispatch: Dictionary) -> void:
+			captured["dispatch"] = dispatch.duplicate(true)
+		CampaignState.dispatch_offered.connect(callback)
+		CampaignState._check_frontier_dispatches()
+		CampaignState.dispatch_offered.disconnect(callback)
+		var dispatch: Dictionary = captured.get("dispatch", {}) as Dictionary
+		assert_eq(str(dispatch.get("id", "")), str(case_data["id"]))
+		var choices: Array = dispatch.get("choices", []) as Array
+		assert_eq(choices.size(), 3)
+		var treasury_before: int = CampaignState.treasury_sm
+		var grain_before: int = CampaignState.winter_grain_t
+		var banner_before: int = CampaignState.black_banner_active
+		var trust_before: int = CampaignState.get_character_trust(str(case_data["character"]))
+		CampaignState.resolve_dispatch_choice(choices[0] as Dictionary)
+		assert_eq(CampaignState.get_character_trust(str(case_data["character"])), mini(100, trust_before + 2))
+		assert_eq(CampaignState.treasury_sm, treasury_before, "Character story decisions must not invent or spend money.")
+		assert_eq(CampaignState.winter_grain_t, grain_before, "Character story decisions must not create or consume grain.")
+		assert_eq(CampaignState.black_banner_active, banner_before, "Character story decisions must not alter sworn strength.")
+		assert_true(str((choices[0] as Dictionary).get("note", "")).length() > 20)
+	var saved: Dictionary = CampaignState.serialize_state()
+	assert_true((saved.get("chronicle", []) as Array).size() >= (backup.get("chronicle", []) as Array).size() + 3)
+	CampaignState.deserialize_state(backup)
+	CampaignState.speed = backup_speed
+
+func test_new_character_story_cards_are_linked_to_the_correct_dossiers() -> void:
+	var card_by_id: Dictionary = {}
+	for card_v: Variant in Vault.story_cards:
+		var card: Dictionary = card_v as Dictionary
+		card_by_id[str(card.get("id", ""))] = card
+	assert_true(card_by_id.has("ext_1055"))
+	assert_true(card_by_id.has("ext_1056"))
+	assert_true(card_by_id.has("ext_1057"))
+	var household_ids: Array[String] = ["beatrice_fenwick", "ysoria_vale", "nella_reed"]
+	for cid: String in household_ids:
+		var ch: Dictionary = Vault.characters_by_id[cid] as Dictionary
+		assert_true((ch.get("archiveRecordIds", []) as Array).has("ext_1055"), "Household development card must be linked from %s." % cid)
+	var academy_ids: Array[String] = ["edran_thalen", "darian_garamov"]
+	for cid: String in academy_ids:
+		var ch: Dictionary = Vault.characters_by_id[cid] as Dictionary
+		assert_true((ch.get("archiveRecordIds", []) as Array).has("ext_1056"), "Academy/family story card must be linked from %s." % cid)
+	var cassian: Dictionary = Vault.characters_by_id["cassian_garamov"] as Dictionary
+	assert_true((cassian.get("archiveRecordIds", []) as Array).has("ext_1057"), "The confidential inquiry must be discoverable through Cassian's dossier after access is granted.")
+	for pair: Array in [["ext_1055", household_ids], ["ext_1056", academy_ids]]:
+		var card: Dictionary = card_by_id[str(pair[0])] as Dictionary
+		var ids: Array = pair[1] as Array
+		for cid_v: Variant in ids:
+			assert_true((card.get("entityIds", []) as Array).has(str(cid_v)))
+
+func test_cassian_inquiry_requires_two_independent_verified_evidence_kinds_and_saves() -> void:
+	var backup: Dictionary = CampaignState.serialize_state()
+	var backup_speed: int = CampaignState.speed
+	CampaignState.cassian_inquiry = { "evidence": [], "offered_days": [] }
+	assert_false(CampaignState.has_cassian_inquiry_access())
+	assert_false(CampaignState.record_cassian_evidence("arbitrary_story_rumour", "a convenient unverified rumour", 0.99, true), "Only the two named independently authenticated evidence types may be accepted.")
+	assert_false(CampaignState.record_cassian_evidence("factor_account_ledger", "fabricated factor ledger", 0.80, true), "An approved evidence label with invented provenance must not be accepted.")
+	assert_false(CampaignState.record_cassian_evidence("factor_account_ledger", "Merchant-factor original account ledger cross-checked against a separately retained notarial duplicate; four promissory notes and their 4,200 SM total match.", 0.90, false))
+	assert_false(CampaignState.record_cassian_evidence("factor_account_ledger", "Merchant-factor original account ledger cross-checked against a separately retained notarial duplicate; four promissory notes and their 4,200 SM total match.", 0.71, true))
+	assert_true(CampaignState.record_cassian_evidence("factor_account_ledger", "Merchant-factor original account ledger cross-checked against a separately retained notarial duplicate; four promissory notes and their 4,200 SM total match.", 0.80, true))
+	assert_false(CampaignState.has_cassian_inquiry_access(), "One source must not disclose the private file.")
+	assert_false(CampaignState.record_cassian_evidence("factor_account_ledger", "a second copy of the same kind", 0.95, true), "Duplicate evidence kinds must not increase the threshold.")
+	assert_false(CampaignState.record_cassian_evidence("carrier_correspondence_copy", "A carrier's forged dispatch copy", 0.78, true))
+	assert_false(CampaignState.record_cassian_evidence("carrier_correspondence_copy", "A carrier's separately retained dispatch copy was matched to the independent gate-stamp register and the dated receipt sequence.", 0.70, true))
+	assert_true(CampaignState.record_cassian_evidence("carrier_correspondence_copy", "A carrier's separately retained dispatch copy was matched to the independent gate-stamp register and the dated receipt sequence.", 0.78, true))
+	assert_true(CampaignState.has_cassian_inquiry_access())
+	assert_true(CampaignState.get_cassian_confidential_summary().contains("4,200 SM"))
+	var snapshot: Dictionary = CampaignState.serialize_state()
+	assert_eq(int(snapshot.get("save_version", 0)), 6)
+	assert_true(CampaignState.deserialize_state(snapshot))
+	assert_true(CampaignState.has_cassian_inquiry_access(), "The two-source finding must survive save/load.")
+	var forged: Dictionary = snapshot.duplicate(true)
+	forged["cassian_inquiry"] = {
+		"evidence": [
+			{"kind": "fabricated_source_one", "provenance": "same story, first copy", "confidence": 0.99, "verified": true},
+			{"kind": "fabricated_source_two", "provenance": "same story, second copy", "confidence": 0.99, "verified": true}
+		],
+		"offered_days": []
+	}
+	assert_true(CampaignState.deserialize_state(forged))
+	assert_false(CampaignState.has_cassian_inquiry_access(), "A forged save containing unsupported evidence kinds must not unlock the secret.")
+	var fabricated_provenance: Dictionary = snapshot.duplicate(true)
+	fabricated_provenance["cassian_inquiry"] = {
+		"evidence": [
+			{"kind": "factor_account_ledger", "provenance": "fabricated factor ledger", "confidence": 0.80, "verified": true, "recorded_day": CampaignState.campaign_day},
+			{"kind": "carrier_correspondence_copy", "provenance": "fabricated carrier copy", "confidence": 0.78, "verified": true, "recorded_day": CampaignState.campaign_day}
+		],
+		"offered_days": []
+	}
+	assert_true(CampaignState.deserialize_state(fabricated_provenance))
+	assert_false(CampaignState.has_cassian_inquiry_access(), "A save with approved labels but fabricated provenance must not unlock the secret.")
+	assert_true(CampaignState.deserialize_state(snapshot))
+	assert_true(CampaignState.has_cassian_inquiry_access())
+	var legacy: Dictionary = snapshot.duplicate(true)
+	legacy["save_version"] = 5
+	legacy.erase("cassian_inquiry")
+	assert_true(CampaignState.deserialize_state(legacy), "Existing v5 saves must remain loadable.")
+	assert_false(CampaignState.has_cassian_inquiry_access(), "Pre-inquiry saves must not inherit later evidence.")
+	CampaignState.deserialize_state(backup)
+	CampaignState.speed = backup_speed
+
+func test_cassian_inquiry_dispatch_adds_only_selected_authenticated_sources() -> void:
+	var backup: Dictionary = CampaignState.serialize_state()
+	var backup_speed: int = CampaignState.speed
+	CampaignState.campaign_day = 5
+	CampaignState.speed = 1
+	CampaignState.cassian_inquiry = { "evidence": [], "offered_days": [] }
+	var captured: Dictionary = {}
+	var callback := func(dispatch: Dictionary) -> void:
+		captured["dispatch"] = dispatch.duplicate(true)
+	CampaignState.dispatch_offered.connect(callback)
+	CampaignState._check_frontier_dispatches()
+	CampaignState.dispatch_offered.disconnect(callback)
+	var chronicle_start: int = CampaignState.chronicle.size()
+	var first: Dictionary = captured.get("dispatch", {}) as Dictionary
+	assert_eq(str(first.get("id", "")), "sealed_commercial_inquiry")
+	var first_choices: Array = first.get("choices", []) as Array
+	assert_eq(first_choices.size(), 3)
+	var first_evidence_choice: Dictionary = first_choices[0] as Dictionary
+	var grain_treasury_before: int = CampaignState.treasury_sm
+	CampaignState.resolve_dispatch_choice(first_evidence_choice)
+	assert_eq(CampaignState.treasury_sm, grain_treasury_before - 12)
+	assert_eq(CampaignState.cassian_inquiry_evidence_count(), 1)
+	assert_false(CampaignState.has_cassian_inquiry_access())
+	CampaignState.campaign_day = 8
+	var second_capture: Dictionary = {}
+	var second_callback := func(dispatch: Dictionary) -> void:
+		second_capture["dispatch"] = dispatch.duplicate(true)
+	CampaignState.dispatch_offered.connect(second_callback)
+	CampaignState._check_frontier_dispatches()
+	CampaignState.dispatch_offered.disconnect(second_callback)
+	var second: Dictionary = second_capture.get("dispatch", {}) as Dictionary
+	assert_eq(str(second.get("id", "")), "sealed_commercial_inquiry")
+	var second_choices: Array = second.get("choices", []) as Array
+	assert_eq(second_choices.size(), 2, "Only the other evidence kind and deferral should remain.")
+	CampaignState.resolve_dispatch_choice(second_choices[0] as Dictionary)
+	assert_true(CampaignState.has_cassian_inquiry_access())
+	var new_chronicle_entries: Array = CampaignState.chronicle.slice(chronicle_start)
+	for entry_v: Variant in new_chronicle_entries:
+		var entry: String = str(entry_v).to_lower()
+		assert_false(entry.contains("cassian") or entry.contains("severic") or entry.contains("veiled court") or entry.contains("4,200"), "Private evidence must not be narrated into the public Chronicle.")
+	CampaignState.deserialize_state(backup)
+	CampaignState.speed = backup_speed
+
+func test_confidential_archive_and_character_topics_are_gated_and_connected() -> void:
+	var archive_source: String = FileAccess.get_file_as_string("res://ui/screens/sovereign_archive.gd")
+	var dossier_source: String = FileAccess.get_file_as_string("res://ui/screens/character_dossier_book.gd")
+	var court_source: String = FileAccess.get_file_as_string("res://ui/screens/royal_court.gd")
+	assert_true(archive_source.contains("has_cassian_inquiry_access"), "Archive list and card open paths must check confidential access.")
+	assert_true(dossier_source.contains("has_cassian_inquiry_access"), "Character-linked confidential cards must check access.")
+	assert_true(dossier_source.contains("authored-development"), "Dossiers must distinguish authored present-tense development from verified history.")
+	assert_true(court_source.contains("household_story"))
+	assert_true(court_source.contains("academy_lesson"))
+	var household_reply: String = CampaignState.generate_offline_parley_reply(Vault.characters_by_id["beatrice_fenwick"], "Discuss a reception", "household_story")
+	var academy_reply: String = CampaignState.generate_offline_parley_reply(Vault.characters_by_id["edran_thalen"], "Discuss lessons", "academy_lesson")
+	assert_true(household_reply.contains("precedence"))
+	assert_true(academy_reply.contains("Eleven strong marks"))

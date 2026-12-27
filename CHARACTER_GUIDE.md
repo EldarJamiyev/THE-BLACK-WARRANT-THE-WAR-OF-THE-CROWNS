@@ -11,7 +11,7 @@ This is the reader-facing index to the people of *The Black Warrant: The War of 
 
 - **Eldar Garamov** — Grand Duke of House Garamov · The Black Warrant.
 - **Aliya Jamiyeva** — Grand Duchess of House Garamov · First Civil Regent.
-- **Cassian Garamov** — Cousin of House Garamov · Envoy with Veiled Court Ties.
+- **Cassian Garamov** — Cousin of House Garamov.
 - **Cedric Ravenshield** — Second of the Black Banner.
 - **Darian Garamov** — The Acknowledged Son of House Garamov.
 - **Lord Lucien Veyne** — Master of Strategic & Political Counsel.
@@ -1423,19 +1423,21 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 </details>
 
 <details>
-<summary><strong>Cassian Garamov</strong> — Cousin of House Garamov · Envoy with Veiled Court Ties</summary>
+<summary><strong>Cassian Garamov</strong> — Cousin of House Garamov</summary>
 **Role:** companion intrigue · **Polity:** Garamov Domain · **Recorded location:** Blackthorne Keep
 **At a glance**
 
-Lord Cassian Garamov is Eldar's trusted cousin and a familiar presence in House Garamov's inner circle. Publicly loyal, discreet, and concerned for the family's survival, he has access to sensitive household discussions and understands its…
+Lord Cassian Garamov is Eldar's cousin and a familiar member of House Garamov's inner circle. Socially observant, commercially attentive and discreet, he values his family's continuity and seeks influence through useful counsel rather than inherited command.
 [View portrait / artwork](<./assets/art/characters/cassian-garamov.jpg>)
 ### Biography
 
-Lord Cassian Garamov is Eldar's trusted cousin and a familiar presence in House Garamov's inner circle. Publicly loyal, discreet, and concerned for the family's survival, he has access to sensitive household discussions and understands its routines. Secretly, contact with intermediaries linked to the Veiled Court has compromised him. He fears Eldar's independence will bring ruin upon the house, while hostile agents exploit his resentment and private vulnerabilities. Cassian still feels genuine affection for his family, creating conflict between loyalty, fear, self-preservation, and the harm caused by his choices.
+Lord Cassian Garamov is Eldar's cousin and a familiar member of House Garamov's inner circle. Socially observant, commercially attentive and careful with his words, he understands the importance of introductions, commercial terms and the impressions formed in private audiences. His public standing comes from family membership and personal relationships, not a formal diplomatic appointment. He may arrange a private introduction or carry an explicitly personal message, but he cannot negotiate in Eldar's name, offer safe conduct, sign a treaty or bind House Garamov.
 
-QUICK REFERENCE SUMMARY: Eldar’s trusted cousin, privately compromised by the Veiled Court through fear, ambition, and promises of family security. His affection may coexist with harmful choices; suspicion should grow through evidence, not automatic certainty.
+QUICK REFERENCE SUMMARY: Eldar's cousin and a private court connector. Cassian is attentive to commercial and social detail, but his access is personal rather than an official envoy or intelligence appointment.
 
-SUCCESSION AND EVIDENCE: Under House law, Cassian and his eligible descendants stand behind Eldar's eligible descendants and Serella's eligible descendants in the default order. His legal place in the register does not reveal his secret contact with the Veiled Court. A suspicion or unexplained failure cannot automatically disqualify him; a treason bar requires credible evidence, a formal proceeding and a recorded High Court finding. Keep his compromised role hidden until the investigation produces sufficient evidence.
+SUCCESSION AND EVIDENCE: Cassian's place in the family register does not create a new office or alter the established succession. Any claim affecting succession requires credible evidence, a formal proceeding and a recorded High Court finding. Private matters are not established by rumour or by the use of a courtly style.
+
+AUTHORITY BOUNDARY: Cassian may arrange private introductions and carry personal messages. Formal diplomatic authority rests with appointed Principal Envoy Eveline Rosenthal. Cassian has no authority to sign, offer safe conduct, negotiate for the House or bind House Garamov.
 **Biography status:** source-backed
 ### Recorded attributes
 
@@ -1463,9 +1465,10 @@ SUCCESSION AND EVIDENCE: Under House law, Cassian and his eligible descendants s
 _Basis: provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation_
 ### Specialisms
 
-- Court intelligence
-- Diplomatic discretion
-- Dynastic relations
+- Cousin of House Garamov
+- Private court introductions
+- Commercial and social connections
+- No formal envoy, intelligence-source or command authority
 **Primary Story Card:** #ext_485
 **Related Story Cards:** #ext_485, #ext_603
 **Record ID:** `cassian_garamov`
@@ -1617,13 +1620,23 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 </details>
 
 <details>
-<summary><strong>Darian Garamov</strong> — The Acknowledged Son of House Garamov · 13</summary>
+<summary><strong>Darian Garamov</strong> — The Acknowledged Son of House Garamov</summary>
 **Role:** dynastic family youth · **Polity:** Garamov Domain · **Recorded location:** Blackthorne Keep
+**Age:** 13 at Campaign Day 1
 **At a glance**
 
-The Acknowledged Son of House Garamov is recorded as dynastic family youth within Garamov Domain; current seat: Blackthorne Keep. The in-game register does not yet contain a longer verified biography.
-[View portrait / artwork](<./assets/art/characters/Darian%20Garamov%20%E2%80%94%20The%20Acknowledged%20Son%20of%20House%20Garamov.jpg>)
-**Biography status:** identity-and-office-only
+Darian Garamov is Eldar's acknowledged natural son by Lady Eveline Rosenthal and is thirteen at Campaign Day 1. Bright, observant and protective of his family, he studies under Edran Thalen but is neither a Banner recruit nor an automatic heir.
+[View portrait / artwork](<./assets/art/characters/Darian Garamov — The Acknowledged Son of House Garamov.jpg>)
+### Biography
+
+Darian Garamov is Eldar's acknowledged natural son by Lady Eveline Rosenthal and is thirteen at Campaign Day 1. Bright, observant, disciplined and protective of his family, he has directed loyalty and affection toward Eldar at 100/100 without being a mindless instrument. He wants to demonstrate that he can be trusted with responsibility, but his age and limited experience remain real constraints. His potential in martial skill, reasoning and horsemanship is exceptional; it is not completed adult mastery.
+
+Master Edran Thalen instructs him personally as a supervised member of the ruling household. Darian won a 3–2 points sparring exhibition against Ser Garrick Vane using blunted practice weapons and padded protection. A well-timed feint and footwork earned the points; the result did not make him the better soldier or champion. Garrick remains vastly more experienced. Darian also studies the theory of crime, espionage, codes, illicit networks and counter-surveillance. His knowledge is academic and defensive: he is not an operative, criminal, spy or member of Odran Voss's network.
+
+Darian's most difficult question is how to be treated as a son rather than as a succession argument. Eveline remains his mother and independent co-parent. Aliya's warmth is a chosen stepfamily relationship, not an imposed maternal role. Serella remains the established House heir; acknowledgement creates no automatic succession claim. Darian holds no household, administrative, military or diplomatic office and is not a Black Banner recruit or member.
+
+STORY CRUCIBLE — THE SECOND BOUT: After the recorded exhibition, Darian asks to repeat the bout before another audience. Edran asks what the boy wants to prove and refuses a public test that would confuse points with combat maturity. Darian must decide whether to accept a quiet correction session, wait until his technique improves, or admit that the request was more about being seen than about learning.
+**Biography status:** source-backed
 ### Recorded attributes
 
 | Attribute | Value |
@@ -1650,11 +1663,12 @@ The Acknowledged Son of House Garamov is recorded as dynastic family youth withi
 _Basis: provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation_
 ### Specialisms
 
-- The Acknowledged Son of House Garamov office
+- Acknowledged son and family relationship; not an office
 - Garamov Domain service
 - Campaign Day 1 responsibilities
+- Exclusive status: Eldar's acknowledged son and family member, not an office-holder; no automatic succession claim, with Serella remaining the established heir.
 **Primary Story Card:** #ext_1022
-**Related Story Cards:** #ext_1022
+**Related Story Cards:** #ext_1022, #ext_1056
 **Record ID:** `darian_garamov`
 </details>
 
@@ -1893,7 +1907,7 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 
 - **Aliya Jamiyeva:** Spouse · Grand Duchess and First Civil Regent
 - **Serella Garamov:** Elder sister · Keeper of the Dynastic Register
-- **Cassian Garamov:** Cousin · Established family bond and later pressure
+- **Cassian Garamov:** Cousin · Established family bond
 - **Toğrul Garamov:** Younger full brother · Household champion
 - **Cedric Ravenshield:** Captain-General · Second of the Black Banner
 - **Ser Kael Draven:** Senior Banner officer · Assault commander
@@ -2066,9 +2080,18 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 **Role:** household lady · **Polity:** Garamov Domain · **Recorded location:** Blackthorne Keep
 **At a glance**
 
-The Household’s Courtesy · Senior Lady of the Inner Household is recorded as household lady within Garamov Domain; current seat: Blackthorne Keep. The in-game register does not yet contain a longer verified biography.
-[View portrait / artwork](<./assets/art/characters/LADY%20BEATRICE%20FENWICK%20%E2%80%94%20%E2%80%9CTHE%20HOUSEHOLD'S%20COURTESY%20%C2%B7%20SENIOR%20LADY%20OF%20THE%20INNER%20HOUSEHOLD%E2%80%9D.jpg>)
-**Biography status:** identity-and-office-only
+Lady Beatrice Fenwick is the Senior Lady of the Inner Household. She manages formal precedence, introductions, seating, audience arrangements and ceremony sequence. Her story tests whether correct protocol can protect dignity without becoming a weapon.
+[View portrait / artwork](<./assets/art/characters/LADY BEATRICE FENWICK — “THE HOUSEHOLD'S COURTESY · SENIOR LADY OF THE INNER HOUSEHOLD”.jpg>)
+### Biography
+
+Lady Beatrice Fenwick serves as the Senior Lady of the Inner Household, responsible for formal precedence, introductions, seating, audience arrangements and ceremony sequence. She treats protocol as a practical language: a correct introduction tells every guest where they stand, while a small public error can be mistaken for an intentional slight. She takes pride in making difficult receptions appear effortless, but she knows the appearance of ease often depends on careful preparation and decisions made before the doors open.
+
+Her appetite is for an orderly household in which rank is observed without humiliating those who hold less of it. She fears that one careless placement may become a public grievance. Her courteous public manner conceals a firm preference for exact rules; her loyalty is to the household's dignity, not simply to the loudest guest. Under pressure she narrows the available choices and insists on a defensible sequence. She will correct an error rather than falsify precedence to flatter a visitor.
+
+STORY CRUCIBLE — THE EMPTY CHAIR: Two visiting households interpret mourning precedence differently. One chair remains vacant while the receiving bell approaches. Beatrice must decide whether to correct the seating openly, risking an admission that the household's first arrangement was wrong, or preserve the printed order and let an avoidable slight harden. Her decision affects who feels respected, not who gains a new office.
+
+This is authored present-tense character development based on her recorded office. It does not assert an undocumented age, ancestry, family history or earlier incident.
+**Biography status:** authored-development
 ### Recorded attributes
 
 | Attribute | Value |
@@ -2098,8 +2121,9 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 - The Household’s Courtesy office
 - Garamov Domain service
 - Campaign Day 1 responsibilities
+- Exclusive scope: formal household protocol, precedence, seating, receptions and ceremony sequence; not practical personal attendance or literary companionship.
 **Primary Story Card:** #ext_1023
-**Related Story Cards:** #ext_1023
+**Related Story Cards:** #ext_1023, #ext_1055
 **Record ID:** `beatrice_fenwick`
 </details>
 
@@ -2159,9 +2183,18 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 **Role:** household companion · **Polity:** Garamov Domain · **Recorded location:** Blackthorne Keep
 **At a glance**
 
-The Literate Companion · Lady of the Inner Household is recorded as household companion within Garamov Domain; current seat: Blackthorne Keep. The in-game register does not yet contain a longer verified biography.
-[View portrait / artwork](<./assets/art/characters/LADY%20YSORIA%20VALE%20%E2%80%94%20%E2%80%9CTHE%20LITERATE%20COMPANION%20%C2%B7%20LADY%20OF%20THE%20INNER%20HOUSEHOLD%E2%80%9D.jpg>)
-**Biography status:** identity-and-office-only
+Lady Ysoria Vale provides private literary companionship, reading and cultural conversation. She helps people understand the meaning and context of words without claiming authority over formal records, protocol or policy.
+[View portrait / artwork](<./assets/art/characters/LADY YSORIA VALE — “THE LITERATE COMPANION · LADY OF THE INNER HOUSEHOLD”.jpg>)
+### Biography
+
+Lady Ysoria Vale serves as the Literate Companion within the Inner Household. Her work is private reading, literary companionship and cultural conversation. She gives a quiet audience room an intellectual life beyond ceremony, but her role is not that of official archivist, protocol officer or household attendant. A text can illuminate a dispute; it cannot authenticate a charter or make a political promise binding.
+
+Her appetite is for conversation in which a person's ideas matter more than their rank. She fears being treated as decoration or summoned only to make a room appear cultured. Her manner is measured and attentive, and she prefers a precise question to a display of learning. Her loyalty is to honest interpretation and the dignity of those taking part. Under pressure she supplies context, not a convenient quotation; she will not misattribute a line or pretend that a poem is legal evidence.
+
+STORY CRUCIBLE — THE BORROWED LINE: A guest repeats a familiar verse but changes one word, turning a statement of restraint into a boast. Ysoria must decide whether to correct the quotation gently, risk embarrassing the speaker, or let the altered meaning stand and shape the room's response. Her influence is interpretive, not official.
+
+This is authored present-tense character development based on her recorded office. It does not assert an undocumented age, ancestry, education or private history.
+**Biography status:** authored-development
 ### Recorded attributes
 
 | Attribute | Value |
@@ -2191,8 +2224,9 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 - The Literate Companion office
 - Garamov Domain service
 - Campaign Day 1 responsibilities
+- Exclusive scope: private reading, literary companionship and cultural conversation; not official recordkeeping, formal protocol or practical personal attendance.
 **Primary Story Card:** #ext_1024
-**Related Story Cards:** #ext_1024
+**Related Story Cards:** #ext_1024, #ext_1055
 **Record ID:** `ysoria_vale`
 </details>
 
@@ -2253,7 +2287,7 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 **At a glance**
 
 Lord Garrick Morn is the Black Banner's Provost Marshal, responsible for military discipline, camp order, prisoner custody, misconduct investigations, and enforcement of the order's laws.
-[View portrait / artwork](<./assets/art/characters/LORD%20GARRICK%20MORN%20%E2%80%94%20%E2%80%9CTHE%20BLACK%20GAVEL%20%C2%B7%20PROVOST%20MARSHAL%20OF%20THE%20BLACK%20BANNER%E2%80%9D.jpg>)
+[View portrait / artwork](<./assets/art/characters/LORD GARRICK MORN — “THE BLACK GAVEL · PROVOST MARSHAL OF THE BLACK BANNER”.jpg>)
 ### Biography
 
 Lord Garrick Morn is the Black Banner's Provost Marshal, responsible for military discipline, camp order, prisoner custody, misconduct investigations, and enforcement of the order's laws. Stern, impartial, and resistant to favoritism, he believes loyalty does not excuse betrayal or abuse. He respects the authority of field commanders while maintaining independent responsibility for military justice. He reports serious offenses directly to Eldar Garamov and distinguishes firm discipline from needless brutality.
@@ -2261,6 +2295,8 @@ Lord Garrick Morn is the Black Banner's Provost Marshal, responsible for militar
 QUICK REFERENCE SUMMARY: Enforces military law, camp discipline, prisoner custody, and investigations. He rejects favoritism and holds that loyalty to Eldar does not excuse theft, cruelty, or broken oaths.
 
 CURRENT FORCE ACCOUNTING: The Provost Marshal enforces discipline across the 1,000-member Banner but commands no extra force by virtue of office. Investigations, prisoner custody and punishment records must identify the unit and people involved, preserve due process, and never disguise losses or make the roster appear fuller than it is.
+
+JURISDICTION: Garrick investigates Banner offences, preserves military evidence, oversees military prisoner custody and makes disciplinary referrals under Banner law. When a case affects civilian property, rights or a matter within the High Court's jurisdiction, he preserves and submits the evidence; he does not decide the civil claim or issue the Court's finding.
 **Biography status:** source-backed
 ### Recorded attributes
 
@@ -2291,10 +2327,12 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 - Discipline administration
 - Military order
 - Personnel process
+- Exclusive scope: Banner offence investigations, military evidence and custody; Halric independently determines High Court jurisdiction and adjudication.
 **Primary Story Card:** #ext_422
 **Related Story Cards:** #ext_422, #ext_584
 **Record ID:** `garrick_morn`
 </details>
+
 
 <details>
 <summary><strong>Lord Hugh Fenmere</strong> — Warden of the Lands · Estate and Rural Warden</summary>
@@ -2605,11 +2643,23 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 <details>
 <summary><strong>Master Edran Thalen</strong> — The Last Measure · First Preceptor · Keeper of the Seven Courts</summary>
 **Role:** academy headmaster · **Polity:** Garamov Domain · **Recorded location:** Blackthorne Ward
+**Age:** 56 at Campaign Day 1
 **At a glance**
 
-The Last Measure · First Preceptor · Keeper of the Seven Courts is recorded as academy headmaster within Garamov Domain; current seat: Blackthorne Ward. The in-game register does not yet contain a longer verified biography.
+Master Edran Thalen, age 56 at Campaign Day 1, is the headmaster and First Preceptor of the Blackthorne Academy. Born in Blackthorne Ward without noble rank or a celebrated martial tradition, he developed an exacting teaching method after struggling as a young student.
 [View portrait / artwork](<./assets/art/extended/edran-thalen.webp>)
-**Biography status:** identity-and-office-only
+### Biography
+
+Master Edran Thalen is fifty-six at Campaign Day 1, headmaster of the Blackthorne Academy, First Preceptor and Keeper of the Seven Courts. He was born in Blackthorne Ward to a family without noble rank or a celebrated martial tradition. As a young student he had poor coordination, modest endurance and awkward weapon handling; more naturally gifted pupils repeatedly outpaced him. Rather than hide those failures, he became absorbed by a practical question: why did the same explanation help one student and fail another?
+
+He studied balance, distance, timing, breathing, defensive habits, weapon mechanics, mounted movement, conditioning and the effect of pressure on judgment. He compared teaching methods, recorded errors and learned to identify the specific obstacle holding an individual back. His own skill became exceptional through deliberate correction. His defining achievement is the teaching method he built from that process, not a claim that he can defeat every warrior alive.
+
+Composed, observant, patient and demanding, Edran rarely shouts. He does not humiliate a student for honest failure; he regards such humiliation as a failure of instruction because it teaches people to conceal mistakes. He is severe about dishonesty, falsified examinations, reckless endangerment and deliberate refusal to correct a known fault. He remembers each student's strengths, limits and progress. His satisfaction comes from seeing a recruit exceed what their own first assessment suggested.
+
+Edran owns Academy curriculum, formal instruction, examinations, conduct standards and qualification decisions at Blackthorne Ward. Gareth Blackthorn owns practical Banner martial drills and individual weapons instruction within the Banner; Edran's Academy teaching and formal examination remain a separate institutional gate. Edran personally instructs Darian as a member of the ruling household, not as a Banner recruit.
+
+STORY CRUCIBLE — THE MARK THAT WILL NOT MOVE: A student asks whether a near-perfect score in eleven disciplines can compensate for a failure in the twelfth. Edran refuses an average that would hide a weakness. The examination must be repeated when the student is rested and the required equipment is available; the standard is not lowered because a vacancy is inconvenient.
+**Biography status:** source-backed
 ### Recorded attributes
 
 | Attribute | Value |
@@ -2639,8 +2689,9 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 - Officer education
 - Training standards
 - Institutional stewardship
+- Exclusive scope: Academy curriculum, formal instruction, examination and qualification at Blackthorne Ward; Gareth owns practical Banner martial drills, and Edran does not deploy troops.
 **Primary Story Card:** #ext_1044
-**Related Story Cards:** #ext_1044
+**Related Story Cards:** #ext_1044, #ext_1056
 **Record ID:** `edran_thalen`
 </details>
 
@@ -2957,9 +3008,18 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 **Role:** senior household attendant · **Polity:** Garamov Domain · **Recorded location:** Blackthorne Keep
 **At a glance**
 
-The Quiet Routine · Senior Household Attendant is recorded as senior household attendant within Garamov Domain; current seat: Blackthorne Keep. The in-game register does not yet contain a longer verified biography.
-[View portrait / artwork](<./assets/art/characters/MISTRESS%20NELLA%20REED%20%E2%80%94%20%E2%80%9CTHE%20QUIET%20ROUTINE%20%C2%B7%20SENIOR%20HOUSEHOLD%20ATTENDANT%E2%80%9D.jpg>)
-**Biography status:** identity-and-office-only
+Mistress Nella Reed is the Senior Household Attendant. She handles assigned personal attendance, clothing, belongings, errands and practical preparation while protecting privacy and leaving clinical and ceremonial decisions to their proper officers.
+[View portrait / artwork](<./assets/art/characters/MISTRESS NELLA REED — “THE QUIET ROUTINE · SENIOR HOUSEHOLD ATTENDANT”.jpg>)
+### Biography
+
+Mistress Nella Reed serves as Senior Household Attendant, responsible for assigned practical personal attendance and daily routine. She keeps clothing and belongings ready, handles small errands and prepares the immediate details that allow a household member to enter a public room without being distracted by avoidable discomfort. Her work is not clinical care, formal protocol or literary companionship; she knows when a question must go to the physician or the Senior Lady rather than being solved by an attendant.
+
+Her appetite is for a routine that lets people meet their obligations without feeling exposed by ordinary needs. She fears that a private difficulty will become a public embarrassment. Her manner is quiet and unobtrusive, but her loyalty is not servility: it is directed toward the dignity of the person she is assisting. Under pressure she checks the practical detail first—fastening, warmth, a missing item, a dry cloak—and asks only what she needs to know. She will not disclose a confidence or contradict a medical instruction to make a schedule easier.
+
+STORY CRUCIBLE — THE MISSING GLOVE: A guest is due in the receiving room when a glove seam gives way. Nella has little time and no matching thread. She can make a visible temporary repair, ask for a short delay, or tell Beatrice that the guest should not be put on display before the problem is solved. Each choice trades time, discretion and appearance; none gives Nella authority over the reception itself.
+
+This is authored present-tense character development based on her recorded office. It does not assert an undocumented age, ancestry, family relationship or earlier incident.
+**Biography status:** authored-development
 ### Recorded attributes
 
 | Attribute | Value |
@@ -2989,8 +3049,9 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 - The Quiet Routine office
 - Garamov Domain service
 - Campaign Day 1 responsibilities
+- Exclusive scope: assigned practical personal attendance, daily routine and belongings; not clinical decisions, formal protocol or literary companionship.
 **Primary Story Card:** #ext_1025
-**Related Story Cards:** #ext_1025
+**Related Story Cards:** #ext_1025, #ext_1055
 **Record ID:** `nella_reed`
 </details>
 
@@ -6088,9 +6149,9 @@ Master Severic Nhal is a discreet intermediary who operates between selected Vei
 [View portrait / artwork](<./assets/art/characters/Master%20Severic%20Nhal%20%E2%80%94%20The%20Veiled%20Court's%20Hand%20%C2%B7%20Discreet%20Intermediary.jpg>)
 ### Biography
 
-Master Severic Nhal is a discreet intermediary who operates between selected Veiled Court agents and people vulnerable to pressure, resentment, or fear. His background, true loyalties, and access to the Court's leadership are deliberately obscure. Evidence suggests that he exploited Lord Cassian Garamov's anxiety about Eldar's independence and persuaded him that secret cooperation could protect House Garamov from future ruin. Severic avoids direct exposure, relies on messengers and intermediaries, and rarely reveals his complete objective. He may be a senior agent, an ambitious servant of a larger network, or another compromised operator whose own information is incomplete.
+Master Severic Nhal is a discreet intermediary associated with the Veiled Court and people vulnerable to pressure, resentment or fear. His background, true loyalties and access to the Court's leadership remain deliberately obscure. He avoids direct exposure, relies on messengers and intermediaries, and rarely reveals his complete objective. He may be a senior agent, an ambitious servant of a larger network or another compromised operator whose own information is incomplete. His public profile identifies no particular household source or target; any such connection requires a separately established evidence trail.
 
-QUICK REFERENCE SUMMARY: Elusive intermediary who exploits vulnerabilities and compromises Cassian through promises and leverage. He favors coded letters, secret meetings, and deniable agents over open confrontation, but his reach depends on access and evidence can expose him.
+QUICK REFERENCE SUMMARY: Elusive intermediary who favours coded letters, indirect contact and deniable agents over open confrontation. His reach, loyalties and knowledge remain uncertain and must be established through evidence.
 **Biography status:** source-backed
 ### Recorded attributes
 
@@ -6121,8 +6182,8 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 - Covert assignments
 - Discretion
 - Source protection
-**Primary Story Card:** #ext_479
-**Related Story Cards:** #ext_479, #ext_600
+**Primary Story Card:** Confidential inquiry record; withheld from the public guide and ordinary Archive access.
+**Related Story Cards:** Confidential investigation records are withheld from this public guide.
 **Record ID:** `severic_nhal`
 </details>
 
