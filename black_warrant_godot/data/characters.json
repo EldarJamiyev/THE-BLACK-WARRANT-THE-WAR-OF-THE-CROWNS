@@ -258,7 +258,7 @@
     {
       "id": "cassian_garamov",
       "name": "Cassian Garamov",
-      "title": "Cousin of House Garamov · Envoy with Veiled Court Ties",
+      "title": "Cousin of House Garamov",
       "epithet": "",
       "polityId": "garamov_domain",
       "locationId": "blackthorne_keep",
@@ -267,7 +267,7 @@
       "atBlackthorneDay1": true,
       "isEldar": false,
       "artPath": "assets/art/characters/cassian-garamov.jpg",
-      "summary": "Lord Cassian Garamov is Eldar's trusted cousin and a familiar presence in House Garamov's inner circle. Publicly loyal, discreet, and concerned for the family's survival, he has access to sensitive household discussions and understands its…",
+      "summary": "Lord Cassian Garamov is Eldar's cousin and a familiar member of House Garamov's inner circle. Socially observant, commercially attentive and discreet, he values his family's continuity and seeks influence through useful counsel rather than inherited command.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -280,7 +280,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Lord Cassian Garamov is Eldar's trusted cousin and a familiar presence in House Garamov's inner circle. Publicly loyal, discreet, and concerned for the family's survival, he has access to sensitive household discussions and understands its routines. Secretly, contact with intermediaries linked to the Veiled Court has compromised him. He fears Eldar's independence will bring ruin upon the house, while hostile agents exploit his resentment and private vulnerabilities. Cassian still feels genuine affection for his family, creating conflict between loyalty, fear, self-preservation, and the harm caused by his choices.\n\nQUICK REFERENCE SUMMARY: Eldar’s trusted cousin, privately compromised by the Veiled Court through fear, ambition, and promises of family security. His affection may coexist with harmful choices; suspicion should grow through evidence, not automatic certainty.\n\nSUCCESSION AND EVIDENCE: Under House law, Cassian and his eligible descendants stand behind Eldar's eligible descendants and Serella's eligible descendants in the default order. His legal place in the register does not reveal his secret contact with the Veiled Court. A suspicion or unexplained failure cannot automatically disqualify him; a treason bar requires credible evidence, a formal proceeding and a recorded High Court finding. Keep his compromised role hidden until the investigation produces sufficient evidence.\n\nAUTHORITY BOUNDARY: Cassian's style, “Envoy with Veiled Court Ties,” describes court connections and private access; it does not confer a formal envoy appointment, authority to offer safe conduct, sign an agreement or bind House Garamov. Formal diplomatic authority rests with appointed Principal Envoy Eveline Rosenthal. Cassian may arrange a personal introduction or carry an explicitly private message, but cannot turn that contact into a state instrument.",
+      "biography": "Lord Cassian Garamov is Eldar's cousin and a familiar member of House Garamov's inner circle. Socially observant, commercially attentive and careful with his words, he understands the importance of introductions, commercial terms and the impressions formed in private audiences. His public standing comes from family membership and personal relationships, not a formal diplomatic appointment. He may arrange a private introduction or carry an explicitly personal message, but he cannot negotiate in Eldar's name, offer safe conduct, sign a treaty or bind House Garamov.\n\nQUICK REFERENCE SUMMARY: Eldar's cousin and a private court connector. Cassian is attentive to commercial and social detail, but his access is personal rather than an official envoy or intelligence appointment.\n\nSUCCESSION AND EVIDENCE: Cassian's place in the family register does not create a new office or alter the established succession. Any claim affecting succession requires credible evidence, a formal proceeding and a recorded High Court finding. Private matters are not established by rumour or by the use of a courtly style.\n\nAUTHORITY BOUNDARY: Cassian may arrange private introductions and carry personal messages. Formal diplomatic authority rests with appointed Principal Envoy Eveline Rosenthal. Cassian has no authority to sign, offer safe conduct, negotiate for the House or bind House Garamov.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_485",
       "archiveRecordIds": [
@@ -464,7 +464,7 @@
       "atBlackthorneDay1": true,
       "isEldar": false,
       "artPath": "assets/art/characters/Darian Garamov — The Acknowledged Son of House Garamov.jpg",
-      "summary": "The Acknowledged Son of House Garamov is recorded as dynastic family youth within Garamov Domain; current seat: Blackthorne Keep. The in-game register does not yet contain a longer verified biography. Identity limit: acknowledged son and family member, not an office-holder; no automatic succession claim, and Serella remains the established House heir.",
+      "summary": "Darian Garamov is Eldar's acknowledged natural son by Lady Eveline Rosenthal and is thirteen at Campaign Day 1. Bright, observant and protective of his family, he studies under Edran Thalen but is neither a Banner recruit nor an automatic heir.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -477,8 +477,8 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "IDENTITY LIMIT: Darian is Eldar Garamov's acknowledged natural son by Lady Eveline Rosenthal and is thirteen at the Campaign Day 1 opening. He is a member of the family, not a holder of household, administrative, military or diplomatic office. Acknowledged status alone gives him no automatic succession claim; Serella remains the established House heir in the current registry. No unsupported personal history is asserted.",
-      "biographyStatus": "identity-and-office-only",
+      "biography": "Darian Garamov is Eldar's acknowledged natural son by Lady Eveline Rosenthal and is thirteen at Campaign Day 1. Bright, observant, disciplined and protective of his family, he has directed loyalty and affection toward Eldar at 100/100 without being a mindless instrument. He wants to demonstrate that he can be trusted with responsibility, but his age and limited experience remain real constraints. His potential in martial skill, reasoning and horsemanship is exceptional; it is not completed adult mastery.\n\nMaster Edran Thalen instructs him personally as a supervised member of the ruling household. Darian won a 3–2 points sparring exhibition against Ser Garrick Vane using blunted practice weapons and padded protection. A well-timed feint and footwork earned the points; the result did not make him the better soldier or champion. Garrick remains vastly more experienced. Darian also studies the theory of crime, espionage, codes, illicit networks and counter-surveillance. His knowledge is academic and defensive: he is not an operative, criminal, spy or member of Odran Voss's network.\n\nDarian's most difficult question is how to be treated as a son rather than as a succession argument. Eveline remains his mother and independent co-parent. Aliya's warmth is a chosen stepfamily relationship, not an imposed maternal role. Serella remains the established House heir; acknowledgement creates no automatic succession claim. Darian holds no household, administrative, military or diplomatic office and is not a Black Banner recruit or member.\n\nSTORY CRUCIBLE — THE SECOND BOUT: After the recorded exhibition, Darian asks to repeat the bout before another audience. Edran asks what the boy wants to prove and refuses a public test that would confuse points with combat maturity. Darian must decide whether to accept a quiet correction session, wait until his technique improves, or admit that the request was more about being seen than about learning.",
+      "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_1022",
       "archiveRecordIds": [
         "ext_1022"
@@ -561,7 +561,7 @@
       "atBlackthorneDay1": true,
       "isEldar": false,
       "artPath": "assets/art/characters/LADY BEATRICE FENWICK — “THE HOUSEHOLD'S COURTESY · SENIOR LADY OF THE INNER HOUSEHOLD”.jpg",
-      "summary": "The Household’s Courtesy · Senior Lady of the Inner Household is recorded as household lady within Garamov Domain; current seat: Blackthorne Keep. The in-game register does not yet contain a longer verified biography. Office boundary: owns formal protocol, precedence, introductions, seating and ceremony sequence, not practical personal attendance or clinical care.",
+      "summary": "Lady Beatrice Fenwick is the Senior Lady of the Inner Household. She manages formal precedence, introductions, seating, audience arrangements and ceremony sequence. Her story tests whether correct protocol can protect dignity without becoming a weapon.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -574,8 +574,8 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "OFFICE REMIT — The Senior Lady of the Inner Household owns formal protocol: precedence, introductions, seating, reception order, audience arrangements and ceremony sequence. She does not own private medical care, personal attendance or literary companionship. This is an office-scope clarification only; no personal history is asserted.",
-      "biographyStatus": "identity-and-office-only",
+      "biography": "Lady Beatrice Fenwick serves as the Senior Lady of the Inner Household, responsible for formal precedence, introductions, seating, audience arrangements and ceremony sequence. She treats protocol as a practical language: a correct introduction tells every guest where they stand, while a small public error can be mistaken for an intentional slight. She takes pride in making difficult receptions appear effortless, but she knows the appearance of ease often depends on careful preparation and decisions made before the doors open.\n\nHer appetite is for an orderly household in which rank is observed without humiliating those who hold less of it. She fears that one careless placement may become a public grievance. Her courteous public manner conceals a firm preference for exact rules; her loyalty is to the household's dignity, not simply to the loudest guest. Under pressure she narrows the available choices and insists on a defensible sequence. She will correct an error rather than falsify precedence to flatter a visitor.\n\nSTORY CRUCIBLE — THE EMPTY CHAIR: Two visiting households interpret mourning precedence differently. One chair remains vacant while the receiving bell approaches. Beatrice must decide whether to correct the seating openly, risking an admission that the household's first arrangement was wrong, or preserve the printed order and let an avoidable slight harden. Her decision affects who feels respected, not who gains a new office.\n\nThis is authored present-tense character development based on her recorded office. It does not assert an undocumented age, ancestry, family history or earlier incident.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1023",
       "archiveRecordIds": [
         "ext_1023"
@@ -657,7 +657,7 @@
       "atBlackthorneDay1": true,
       "isEldar": false,
       "artPath": "assets/art/characters/LADY YSORIA VALE — “THE LITERATE COMPANION · LADY OF THE INNER HOUSEHOLD”.jpg",
-      "summary": "The Literate Companion · Lady of the Inner Household is recorded as household companion within Garamov Domain; current seat: Blackthorne Keep. The in-game register does not yet contain a longer verified biography. Office boundary: owns private literary companionship, reading and cultural conversation, not protocol, official records or practical personal care.",
+      "summary": "Lady Ysoria Vale provides private literary companionship, reading and cultural conversation. She helps people understand the meaning and context of words without claiming authority over formal records, protocol or policy.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -670,8 +670,8 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "OFFICE REMIT — The Literate Companion provides private literary companionship, reading, cultural conversation and intellectual company within the Inner Household. She is not the official keeper of House records, master of formal protocol or personal attendant responsible for daily practical care. This is an office-scope clarification only; no personal history is asserted.",
-      "biographyStatus": "identity-and-office-only",
+      "biography": "Lady Ysoria Vale serves as the Literate Companion within the Inner Household. Her work is private reading, literary companionship and cultural conversation. She gives a quiet audience room an intellectual life beyond ceremony, but her role is not that of official archivist, protocol officer or household attendant. A text can illuminate a dispute; it cannot authenticate a charter or make a political promise binding.\n\nHer appetite is for conversation in which a person's ideas matter more than their rank. She fears being treated as decoration or summoned only to make a room appear cultured. Her manner is measured and attentive, and she prefers a precise question to a display of learning. Her loyalty is to honest interpretation and the dignity of those taking part. Under pressure she supplies context, not a convenient quotation; she will not misattribute a line or pretend that a poem is legal evidence.\n\nSTORY CRUCIBLE — THE BORROWED LINE: A guest repeats a familiar verse but changes one word, turning a statement of restraint into a boast. Ysoria must decide whether to correct the quotation gently, risk embarrassing the speaker, or let the altered meaning stand and shape the room's response. Her influence is interpretive, not official.\n\nThis is authored present-tense character development based on her recorded office. It does not assert an undocumented age, ancestry, education or private history.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1024",
       "archiveRecordIds": [
         "ext_1024"
@@ -852,7 +852,7 @@
       "atBlackthorneDay1": true,
       "isEldar": false,
       "artPath": "assets/art/characters/lucien-veyne.jpg",
-      "summary": "Lord Lucien Veyne, age thirty-four, is Eldar's chief strategist, diplomatic adviser, and coordinator of intelligence planning. Tall and lean, with silver-blond hair, pale skin, sharp features, and ice-grey eyes, he keeps black-and-silver armor… Jurisdiction: strategic/political synthesis and delegated negotiation. Odran owns human sources and source protection; Torren owns field scouting and direct observations.",
+      "summary": "Lord Lucien Veyne is Eldar's senior strategist and diplomatic adviser. He compares reports, tests competing explanations and advises on political and military consequences. Odran owns human sources and counterintelligence; Torren owns field scouting.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -865,7 +865,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Lord Lucien Veyne, age thirty-four, is Eldar's chief strategist, diplomatic adviser, and coordinator of intelligence planning. Tall and lean, with silver-blond hair, pale skin, sharp features, and ice-grey eyes, he keeps black-and-silver armor immaculate. Brilliant, elegant, sarcastic, patient, and calculating, he excels at strategy, political analysis, diplomacy and interrogation. Odran Voss retains operational counterintelligence and human-source handling. He is deliberately loyal to Eldar. In public he says 'my lord'; in private he calls him 'Eldar.' He respects Aliya and sees Kael as a necessary disaster. His weaknesses include arrogance and overanalysis.\n\nQUICK REFERENCE SUMMARY: Brilliant aristocratic strategist and diplomatic adviser. Cultured, sarcastic, and calculating, he synthesizes reports, reads political landscapes and advises Eldar; Odran owns informant sources and operational counterintelligence.\n\nCURRENT ESTABLISHMENT: Lucien's strategic-planning and diplomatic remit coordinates the existing 1,000-member Banner, not another formation. The Banner has five mixed field companies of 160 and a 200-person central cadre. Strategy must account for actual readiness—about 420 within 24 hours, 650 within 72 hours and up to 800 within seven days—rather than treating the whole establishment as immediately deployable.\n\nStrategy must account for readiness—about 420 within 24 hours, 650 within 72 hours and up to 800 within seven days—not treat the whole establishment as immediately deployable.\n\nANALYTICAL BOUNDARY: Lucien synthesizes received reports into strategic and political assessments, identifies competing explanations and advises on negotiated terms. Odran Voss owns human-source collection, informant reliability, source protection and operational counterintelligence; Torren Reed owns field scouting, physical route security and courier escort. Lucien does not recruit, task or command either collection group, does not conduct counterintelligence operations, cannot guarantee a source's truth and preserves uncertainty when advising Eldar.",
+      "biography": "Lord Lucien Veyne, age thirty-four, is Eldar's senior strategist and diplomatic adviser. Tall and lean, with silver-blond hair, pale skin, sharp features and ice-grey eyes, he keeps his black-and-silver armour immaculate. Brilliant, elegant, sarcastic, patient and calculating, he excels at strategic synthesis, political assessment, diplomacy and negotiation. He is deliberately loyal to Eldar. In public he says 'my lord'; in private he calls him 'Eldar.' He respects Aliya and sees Kael as a necessary disaster. His weaknesses include arrogance and overanalysis.\n\nQUICK REFERENCE SUMMARY: A brilliant aristocratic strategist and diplomatic adviser. Lucien interprets reports, weighs rival explanations and advises Eldar on political and military consequences. He does not recruit informants, command scouts or run operational counterintelligence.\n\nCURRENT ESTABLISHMENT: Lucien's strategic and diplomatic work coordinates decisions affecting the existing 1,000-member Banner; it creates no additional formation. He must account for actual readiness—about 420 within 24 hours, 650 within 72 hours and up to 800 within seven days—rather than treating the whole establishment as immediately deployable.\n\nANALYTICAL BOUNDARY: Lucien synthesizes received reports into strategic and political assessments and negotiates terms under delegated authority. Odran Voss owns human-source collection, reliability, protection and operational counterintelligence. Torren Reed owns field scouting, physical route security and courier escort. Lucien does not recruit, task or command either collection group and preserves uncertainty when advising Eldar.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_510",
       "archiveRecordIds": [
@@ -886,7 +886,7 @@
         "Master of Strategic & Political Counsel office",
         "Garamov Domain service",
         "Campaign Day 1 responsibilities",
-        "Exclusive scope: strategic and political synthesis, scenario assessment and delegated negotiation; Odran owns human sources and Torren owns direct field reconnaissance."
+        "Exclusive scope: strategic and political synthesis, scenario assessment and delegated negotiation; Odran owns human-source operations and counterintelligence; Torren owns field reconnaissance and physical courier escort."
       ]
     },
     {
@@ -1049,7 +1049,7 @@
       "atBlackthorneDay1": true,
       "isEldar": false,
       "artPath": "assets/art/characters/MASTER CORVIN STEELWRIGHT — “THE STEEL KEEPER · BANNER ARMOURY CUSTODIAN”.jpg",
-      "summary": "Master Corvin Steelwright oversees the Black Banner's armouries, weapons maintenance, armor repairs, craftsmen, equipment inspections, and readiness records.",
+      "summary": "Master Corvin Steelwright is the Black Banner's central armory custodian. He controls inventory, issue and return, inspections, condition tags and serviceability records. Specialist metal defects go to Hadrik Stonehand for forge work.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -1062,7 +1062,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Master Corvin Steelwright oversees the Black Banner's armouries, weapons maintenance, armor repairs, craftsmen, equipment inspections, and readiness records. A meticulous master smith with extensive practical experience, he prioritizes durability, reliability, and timely repairs. He coordinates equipment inventories with Harlan Wycliffe while retaining responsibility for technical quality and serviceability. He speaks plainly, distrusts careless workmanship, and understands that neglected equipment can cost more lives than an enemy sword.\n\nQUICK REFERENCE SUMMARY: Manages weapon stores, repairs, armour maintenance, and forge craftsmen. Exacting and pragmatic, he values serviceability over ornament and knows that equipment failures can be fatal.\n\nCURRENT FORCE ACCOUNTING: The Banner's primary-duty roster contains 40 armourers and repair personnel within its total of 1,000. The central stores target one spare serviceable weapon per ten issued in common classes and roughly 10% replaceable armour/tack components when practical. Readiness is measured by serviceable inventory, not by the number of items once issued.\n\nCentral stores target one spare serviceable weapon per ten issued in common classes and roughly 10% replaceable armour/tack components when practical. Readiness is measured by serviceable inventory, not items once issued.\n\nARMOURY BOUNDARY: Corvin owns the Banner's central equipment custody: stock records, issue and return, condition tags, inspection, serviceability status and readiness register. He routes specialist metal defects to Hadrik Stonehand; Hadrik performs forge work and does not control central custody or issue. The existing 40 armourer/repair billets are one shared primary-duty allocation counted once inside the 1,000 sworn members.",
+      "biography": "Master Corvin Steelwright is the Black Banner's central armory custodian. He oversees weapon and armour custody, inventory, issue and return, inspection records, condition tags and serviceability status. Meticulous and exacting, he values durability and reliable records over polished appearances. He coordinates supply records with Harlan Wycliffe and routes specialist metal defects to Hadrik Stonehand; he does not operate Hadrik's forge or command its craftsmen. He understands that an item listed as available is not necessarily safe to issue.\n\nQUICK REFERENCE SUMMARY: Controls the Banner's central armory register and the movement of equipment in and out of service. Corvin inspects, tags and records; Hadrik performs specialist forging and metal repairs.\n\nCURRENT FORCE ACCOUNTING: The Banner's primary-duty roster contains 40 armoury and repair billets within its total of 1,000. This is one allocation, counted once. The central stores target one spare serviceable weapon per ten issued in common classes and roughly 10% replaceable armour/tack components when practical. Readiness is measured by serviceable inventory, not by items once issued.\n\nARMOURY BOUNDARY: Corvin owns central equipment custody, stock records, issue and return, condition tags, inspection, serviceability status and the readiness register. He identifies and routes specialist metal defects to Hadrik; Hadrik performs forge work and does not control central custody or issue. The existing 40 armourer/repair billets remain one shared primary-duty allocation inside the 1,000 sworn members.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_421",
       "archiveRecordIds": [
@@ -1147,7 +1147,7 @@
       "atBlackthorneDay1": true,
       "isEldar": false,
       "artPath": "assets/art/characters/garran-holt.jpg",
-      "summary": "Master Garran Holt is the castellan of Blackthorne Keep, a seasoned officer in his late fifties with close-cropped grey hair, a weathered face, and a ring of keys at his belt.",
+      "summary": "Master Garran Holt is Castellan and Chief Steward of Blackthorne Keep. He administers civilian access, keys, household staff schedules, watch procedures and maintenance. Armed formations remain under their own commanders.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -1160,7 +1160,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Master Garran Holt is the castellan of Blackthorne Keep, a seasoned officer in his late fifties with close-cropped grey hair, a weathered face, and a ring of keys at his belt. He oversees gate procedures, guard rotations, visitor access, servants, repairs, restricted rooms, and emergency readiness. He has served House Garamov for decades and knows the keep's passages, routines, stores, and vulnerabilities. Firm, discreet, and observant, he respects Eldar but reports uncomfortable truths when security is at risk.\n\nQUICK REFERENCE SUMMARY: Vigilant castellan responsible for castle security, watch rotations, visitor access, and maintenance. His decades of service give him detailed knowledge of passages and vulnerabilities, though no system is immune to deception or neglect.\n\n[PEAK PRESENCE: blackthorne_keep] BLACKTHORNE KEEP: Peak Magnificent • Peak Ancient • Peak Imposing • Peak Impenetrable • Peak Majestic. Grounded expression: The ancestral stone stronghold and sovereign seat: layered gates, defensible approaches, disciplined watches, maintained stores and commanding architecture. Impenetrable is a reputation for exceptional security, never immunity to fire, betrayal, siege, sabotage or deprivation.\n\nGLOBAL WORLD RULE: Strictly non-supernatural. These descriptors concern human reputation, architecture, geography, institutions and material capability; no objectively real magic, curses, divine intervention, immortality or supernatural mechanism exists.\n\nJURISDICTION: Garran owns Blackthorne Keep operations, civilian access, keys, watch administration, household service coordination and maintenance scheduling. He coordinates armed watches but does not command Domain garrisons, Roland's close-protection detail or the Black Banner. Mathias records and reports; Garran approves and directs. Ysabet authorizes expenditure, physical custodians verify stock, and specialist officers retain medical, engineering, judicial and equine decisions.",
+      "biography": "Master Garran Holt is the Castellan and Chief Steward of Blackthorne Keep, a seasoned officer in his late fifties with close-cropped grey hair, a weathered face and a ring of keys at his belt. He administers gate procedures, civilian entry, keys, household service schedules, watch rosters, restricted-room access, repairs and emergency routines. He knows the Keep's passages, stores and working habits because he must make the household function every day. Firm, discreet and observant, he reports uncomfortable truths when access or readiness is at risk.\n\nQUICK REFERENCE SUMMARY: Runs the Keep's daily operations and access procedures, including the administration of watches and household work. Garran coordinates the rota and records; he does not command armed garrisons, Roland's family protection detail or the Black Banner.\n\n[PEAK PRESENCE: blackthorne_keep] BLACKTHORNE KEEP: Peak Magnificent • Peak Ancient • Peak Imposing • Peak Impenetrable • Peak Majestic. Grounded expression: The ancestral stone stronghold and sovereign seat: layered gates, defensible approaches, disciplined watches, maintained stores and commanding architecture. Impenetrable is a reputation for exceptional security, never immunity to fire, betrayal, siege, sabotage or deprivation.\n\nGLOBAL WORLD RULE: Strictly non-supernatural. These descriptors concern human reputation, architecture, geography, institutions and material capability; no objectively real magic, curses, divine intervention, immortality or supernatural mechanism exists.\n\nJURISDICTION: Garran owns Blackthorne Keep operations, civilian access, keys, watch administration, household service coordination and maintenance scheduling. He coordinates armed watches but does not command Domain garrisons, Roland's close-protection detail or the Black Banner. Mathias records and reports; Garran approves and directs. Ysabet authorizes expenditure, physical custodians verify stock, and specialist officers retain medical, engineering, judicial and equine decisions.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_492",
       "archiveRecordIds": [
@@ -1196,7 +1196,7 @@
       "atBlackthorneDay1": true,
       "isEldar": false,
       "artPath": "assets/art/characters/odran-voss.jpg",
-      "summary": "Master Odran Voss is Eldar's discreet spymaster, in his early sixties, with silver hair, a neat beard, observant eyes, and an unremarkable appearance. He maintains informants among merchants, servants, travelers, courtiers, and mercenaries.",
+      "summary": "Master Odran Voss is Eldar's discreet spymaster. He protects human informants, tests source reliability and provenance, and handles operational counterintelligence. He supplies graded reports to Lucien Veyne, who independently analyses them for strategy.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -1209,7 +1209,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Master Odran Voss is Eldar's discreet spymaster, in his early sixties, with silver hair, a neat beard, observant eyes, and an unremarkable appearance. He maintains informants among merchants, servants, travelers, courtiers, and mercenaries. Patient and analytical, he rarely accuses without evidence and knows false information can be more dangerous than ignorance. Odran serves Lucien Veyne in intelligence coordination and ultimately answers to Eldar. His network is extensive but fragmented, with informants of varying reliability and access.\n\nQUICK REFERENCE SUMMARY: Eldar’s discreet older spymaster with informants across noble courts, markets, and mercenary circles. Methodical and unassuming, he values corroboration over rumor and works closely with Lucien to supply reliable intelligence.\n\nQUIZ FACT: What is Odran Voss’s primary role? Correct answer: Spymaster. Explanation: Odran manages an informant network and values corroboration over rumor.\n\nCURRENT ESTABLISHMENT: Odran's intelligence remit is one specialist function inside the Black Banner's 1,000 sworn-member establishment, not a separate force. The primary-duty census provides 40 intelligence billets. His verification work complements Torren Reed's 60 primary-duty scouts; reports, scouts and informants are evidence sources, not additional troops outside the roster.\n\nCURRENT ESTABLISHMENT: Odran's intelligence remit is one specialist function inside the Banner's 1,000 sworn-member establishment, not a separate force. His verification work complements Torren Reed's 60 primary-duty scouts; reports, scouts and informants are evidence sources, not extra troops outside the roster.\n\nINTELLIGENCE BOUNDARY: Odran owns human-source recruitment, source protection, informant reliability, authentication of source provenance and message chains, and operational counterintelligence within the existing 40 intelligence billets. He verifies who supplied a report and whether its source or message chain is credible; he does not provide armed courier escort or physical route security. Torren Reed owns physical field reconnaissance, scout patrols and the physical escort/protection of couriers along assigned routes within the existing 60 scout billets. He reports what routes and patrols can directly observe; he does not vet human informants or authenticate their claims. Lucien receives and analyses reports for strategy; Odran neither commands the scouts nor decides the sovereign's response.",
+      "biography": "Master Odran Voss is Eldar's discreet spymaster, in his early sixties, with silver hair, a neat beard, observant eyes and an unremarkable appearance. He maintains a human-source network among merchants, servants, travellers, courtiers and mercenaries. Patient and analytical, he knows that false information can be more dangerous than ignorance. He protects informants, tests provenance and handles counterintelligence; he does not command field scouts or decide the sovereign's response. He supplies assessed reporting to Lucien Veyne, who turns received reports into strategic advice, and ultimately answers to Eldar.\n\nQUICK REFERENCE SUMMARY: Eldar's discreet spymaster, responsible for human informants, source protection, reliability assessment and counterintelligence. He supplies graded reports to Lucien; Lucien analyses them but does not direct Odran's collection network.\n\nCURRENT ESTABLISHMENT: Odran's work occupies the existing 40 intelligence billets within the 1,000-sworn Black Banner. Torren Reed owns the separate 60 scout billets and direct field reconnaissance. Neither source reports nor scouting patrols create extra personnel.\n\nINTELLIGENCE BOUNDARY: Odran recruits and protects human sources, authenticates source provenance and message chains, assesses informant reliability and handles operational counterintelligence. He does not provide armed courier escort or command physical scouts. Torren owns field scouting, route security and courier escort. Lucien receives their reports and owns strategic synthesis, not collection or counterintelligence operations.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_511",
       "archiveRecordIds": [
@@ -1230,7 +1230,7 @@
         "Master of Intelligence & Informant Network office",
         "Garamov Domain service",
         "Campaign Day 1 responsibilities",
-        "Exclusive scope: human-source collection, source reliability/protection, provenance and message-chain verification, and operational counterintelligence; Torren owns physical scouting and courier escort, Lucien strategic analysis."
+        "Exclusive scope: human-source collection, source protection, provenance verification and operational counterintelligence; Torren owns field scouting and physical courier escort; Lucien owns strategic analysis."
       ]
     },
     {
@@ -1345,7 +1345,7 @@
       "atBlackthorneDay1": true,
       "isEldar": false,
       "artPath": "assets/art/characters/MISTRESS NELLA REED — “THE QUIET ROUTINE · SENIOR HOUSEHOLD ATTENDANT”.jpg",
-      "summary": "The Quiet Routine · Senior Household Attendant is recorded as senior household attendant within Garamov Domain; current seat: Blackthorne Keep. The in-game register does not yet contain a longer verified biography. Office boundary: owns practical personal attendance and daily routine, not medical decisions, formal protocol or literary companionship.",
+      "summary": "Mistress Nella Reed is the Senior Household Attendant. She handles assigned personal attendance, clothing, belongings, errands and practical preparation while protecting privacy and leaving clinical and ceremonial decisions to their proper officers.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -1358,8 +1358,8 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "OFFICE REMIT — The Senior Household Attendant handles assigned practical personal attendance and daily routine: clothing and belongings, small errands, immediate domestic preparation and discreet practical assistance. She does not make clinical decisions, direct formal ceremony or own literary programming. This is an office-scope clarification only; no personal history is asserted.",
-      "biographyStatus": "identity-and-office-only",
+      "biography": "Mistress Nella Reed serves as Senior Household Attendant, responsible for assigned practical personal attendance and daily routine. She keeps clothing and belongings ready, handles small errands and prepares the immediate details that allow a household member to enter a public room without being distracted by avoidable discomfort. Her work is not clinical care, formal protocol or literary companionship; she knows when a question must go to the physician or the Senior Lady rather than being solved by an attendant.\n\nHer appetite is for a routine that lets people meet their obligations without feeling exposed by ordinary needs. She fears that a private difficulty will become a public embarrassment. Her manner is quiet and unobtrusive, but her loyalty is not servility: it is directed toward the dignity of the person she is assisting. Under pressure she checks the practical detail first—fastening, warmth, a missing item, a dry cloak—and asks only what she needs to know. She will not disclose a confidence or contradict a medical instruction to make a schedule easier.\n\nSTORY CRUCIBLE — THE MISSING GLOVE: A guest is due in the receiving room when a glove seam gives way. Nella has little time and no matching thread. She can make a visible temporary repair, ask for a short delay, or tell Beatrice that the guest should not be put on display before the problem is solved. Each choice trades time, discretion and appearance; none gives Nella authority over the reception itself.\n\nThis is authored present-tense character development based on her recorded office. It does not assert an undocumented age, ancestry, family relationship or earlier incident.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1025",
       "archiveRecordIds": [
         "ext_1025"
@@ -4835,11 +4835,11 @@
       "polityId": "garamov_domain",
       "locationId": "blackthorne_ward",
       "role": "academy_headmaster",
-      "age": null,
+      "age": 56,
       "atBlackthorneDay1": false,
       "isEldar": false,
       "artPath": "assets/art/extended/edran-thalen.webp",
-      "summary": "The Last Measure · First Preceptor · Keeper of the Seven Courts is recorded as academy headmaster within Garamov Domain; current seat: Blackthorne Ward. The in-game register does not yet contain a longer verified biography. Office scope: Academy curriculum, formal instruction, examinations and qualification standards at Blackthorne Ward; practical Banner martial drills remain Gareth Blackthorn's responsibility.",
+      "summary": "Master Edran Thalen, age 56 at Campaign Day 1, is the headmaster and First Preceptor of the Blackthorne Academy. Born in Blackthorne Ward without noble rank or a celebrated martial tradition, he developed an exacting teaching method after struggling as a young student.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -4852,8 +4852,8 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "OFFICE REMIT — As First Preceptor and Keeper of the Seven Courts at Blackthorne Ward, Edran's remit is Academy instruction, curriculum, formal examinations, conduct standards and qualification decisions. Gareth Blackthorn conducts practical Banner martial drills; Edran does not command those drills or deploy troops. This defines office scope only, not a personal history or completed campaign achievement.",
-      "biographyStatus": "identity-and-office-only",
+      "biography": "Master Edran Thalen is fifty-six at Campaign Day 1, headmaster of the Blackthorne Academy, First Preceptor and Keeper of the Seven Courts. He was born in Blackthorne Ward to a family without noble rank or a celebrated martial tradition. As a young student he had poor coordination, modest endurance and awkward weapon handling; more naturally gifted pupils repeatedly outpaced him. Rather than hide those failures, he became absorbed by a practical question: why did the same explanation help one student and fail another?\n\nHe studied balance, distance, timing, breathing, defensive habits, weapon mechanics, mounted movement, conditioning and the effect of pressure on judgment. He compared teaching methods, recorded errors and learned to identify the specific obstacle holding an individual back. His own skill became exceptional through deliberate correction. His defining achievement is the teaching method he built from that process, not a claim that he can defeat every warrior alive.\n\nComposed, observant, patient and demanding, Edran rarely shouts. He does not humiliate a student for honest failure; he regards such humiliation as a failure of instruction because it teaches people to conceal mistakes. He is severe about dishonesty, falsified examinations, reckless endangerment and deliberate refusal to correct a known fault. He remembers each student's strengths, limits and progress. His satisfaction comes from seeing a recruit exceed what their own first assessment suggested.\n\nEdran owns Academy curriculum, formal instruction, examinations, conduct standards and qualification decisions at Blackthorne Ward. Gareth Blackthorn owns practical Banner martial drills and individual weapons instruction within the Banner; Edran's Academy teaching and formal examination remain a separate institutional gate. Edran personally instructs Darian as a member of the ruling household, not as a Banner recruit.\n\nSTORY CRUCIBLE — THE MARK THAT WILL NOT MOVE: A student asks whether a near-perfect score in eleven disciplines can compensate for a failure in the twelfth. Edran refuses an average that would hide a weakness. The examination must be repeated when the student is rested and the required equipment is available; the standard is not lowered because a vacancy is inconvenient.",
+      "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_1044",
       "archiveRecordIds": [
         "ext_1044"
