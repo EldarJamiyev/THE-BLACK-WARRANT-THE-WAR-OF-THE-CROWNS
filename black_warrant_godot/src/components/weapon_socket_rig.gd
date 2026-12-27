@@ -66,6 +66,10 @@ var is_keep_sheathed: bool = false
 var _has_mixamo: bool = false
 var _is_dead_anim: bool = false
 var _anim_tree: AnimationTree = null
+var _anim_tick_interval: float = 0.0
+var _anim_tick_accum: float = 0.0
+var _dropped_right_weapon: Node3D = null
+var _dropped_left_weapon: Node3D = null
 var _lower_anim_node: AnimationNodeAnimation = null
 var _upper_anim_node: AnimationNodeAnimation = null
 var _upper_blend_node: AnimationNodeBlend2 = null
@@ -164,10 +168,99 @@ func set_anim_paused(paused: bool) -> void:
 	if _anim_tree != null:
 		_anim_tree.active = not paused
 
+func set_anim_tick_hz(hz: float) -> void:
+	## Distance-based animation throttling (60 Hz near, 15-20 Hz far) — keeps full GPU skinning active with zero A-pose freezing!
+	if _anim_tree == null or not _has_mixamo:
+		return
+	if hz <= 0.0 or hz >= 55.0:
+		_anim_tick_interval = 0.0
+		_anim_tree.callback_mode_process = AnimationTree.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
+	else:
+		_anim_tick_interval = 1.0 / clampf(hz, 6.0, 30.0)
+		_anim_tree.callback_mode_process = AnimationTree.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+
+func calibrate_medieval_materials(hide_baked_weapon_mats: bool = false) -> void:
+	## Runtime PBR shader/lighting calibration (never mutates .glb files on disk):
+	##   1. Disables non-diegetic emissive glow (fixes Edric Stoneward's neon-green hands & stray emissives)
+	##   2. Clamps forged steel roughness >= 0.34, metallic <= 0.78, and lifts crushed-black albedo floor >= 0.14
+	##   3. Optionally hides duplicate baked sword surfaces (e.g. MAT_SWORD) when a live BoneAttachment3D weapon is mounted
+	for mi: MeshInstance3D in _mesh_instances:
+		if not is_instance_valid(mi) or mi.mesh == null:
+			continue
+		for s_i: int in range(mi.mesh.get_surface_count()):
+			var smat: Material = mi.get_active_material(s_i)
+			if smat is BaseMaterial3D:
+				var bm: BaseMaterial3D = smat.duplicate() as BaseMaterial3D
+				var mname: String = bm.resource_name.to_lower()
+				if hide_baked_weapon_mats and (mname == "mat_sword" or mname.contains("baked_sword")):
+					bm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+					bm.albedo_color = Color(0.0, 0.0, 0.0, 0.0)
+					bm.emission_enabled = false
+					mi.set_surface_override_material(s_i, bm)
+					continue
+				bm.emission_enabled = false
+				if bm is StandardMaterial3D:
+					(bm as StandardMaterial3D).emission_texture = null
+				if bm.metallic > 0.55:
+					bm.metallic = minf(bm.metallic, 0.76)
+					bm.roughness = maxf(bm.roughness, 0.36)
+					bm.metallic_specular = minf(bm.metallic_specular, 0.48)
+					var max_c: float = maxf(bm.albedo_color.r, maxf(bm.albedo_color.g, bm.albedo_color.b))
+					if max_c < 0.16:
+						bm.albedo_color = Color(maxf(bm.albedo_color.r, 0.16), maxf(bm.albedo_color.g, 0.165), maxf(bm.albedo_color.b, 0.18), bm.albedo_color.a)
+				else:
+					bm.roughness = maxf(bm.roughness, 0.32)
+				mi.set_surface_override_material(s_i, bm)
+
+func get_dropped_left_weapon() -> Node3D:
+	return _dropped_left_weapon
+
+func get_dropped_right_weapon() -> Node3D:
+	return _dropped_right_weapon
+
+func clear_dropped_weapons() -> void:
+	if _dropped_right_weapon != null and is_instance_valid(_dropped_right_weapon):
+		_dropped_right_weapon.queue_free()
+	_dropped_right_weapon = null
+	if _dropped_left_weapon != null and is_instance_valid(_dropped_left_weapon):
+		_dropped_left_weapon.queue_free()
+	_dropped_left_weapon = null
+
+func drop_weapons_on_death(world_parent: Node3D = null) -> void:
+	## Detaches equipped sword & shield from bone sockets so they clatter flat on the arena floor (zero vertical tombstone shields!).
+	var target_parent: Node3D = world_parent if (world_parent != null and is_instance_valid(world_parent)) else (get_parent() as Node3D)
+	if target_parent == null:
+		return
+	var floor_y: float = global_position.y
+	if right_weapon_mount != null and right_weapon_mount.get_child_count() > 0:
+		var r_drop := Node3D.new()
+		r_drop.name = "DroppedRightWeapon"
+		target_parent.add_child(r_drop)
+		for ch: Node in right_weapon_mount.get_children():
+			ch.reparent(r_drop, false)
+		var r_pos: Vector3 = global_position + global_transform.basis.x * 0.42 + global_transform.basis.z * 0.28
+		r_pos.y = floor_y + 0.06
+		r_drop.global_position = r_pos
+		r_drop.global_rotation = Vector3(PI * 0.5, global_rotation.y + 0.45, 0.0)
+		_dropped_right_weapon = r_drop
+	if left_weapon_mount != null and left_weapon_mount.get_child_count() > 0:
+		var l_drop := Node3D.new()
+		l_drop.name = "DroppedLeftShield"
+		target_parent.add_child(l_drop)
+		for ch2: Node in left_weapon_mount.get_children():
+			ch2.reparent(l_drop, false)
+		var l_pos: Vector3 = global_position - global_transform.basis.x * 0.52 + global_transform.basis.z * 0.18
+		l_pos.y = floor_y + 0.08
+		l_drop.global_position = l_pos
+		# Lie flat on the dirt (local +Y shield vertical axis pitched 86 deg to horizontal!)
+		l_drop.global_rotation = Vector3(deg_to_rad(86.0), global_rotation.y - 0.35, 0.0)
+		_dropped_left_weapon = l_drop
+
 func setup_character(glb_path: String, require_skeleton: bool = true) -> bool:
 	character_glb_path = glb_path
 	for child: Node in get_children():
 		child.queue_free()
+	clear_dropped_weapons()
 	_mesh_instances.clear()
 	skeleton = null
 	anim_player = null
@@ -182,6 +275,7 @@ func setup_character(glb_path: String, require_skeleton: bool = true) -> bool:
 	add_child(char_root)
 
 	_collect_rig_nodes(char_root)
+	calibrate_medieval_materials(false)
 	if skeleton == null:
 		if require_skeleton and not glb_path.contains("_engineer") and not glb_path.contains("_chancellor"):
 			DebugLog.error("WeaponSocketRig", "No Skeleton3D found inside %s" % glb_path)
@@ -782,13 +876,17 @@ func equip_weapon(weapon: WeaponData) -> bool:
 	if w_inst == null:
 		return false
 	w_inst.name = weapon.weapon_id
-	w_inst.scale = Vector3.ONE
+	w_inst.scale = Vector3.ONE * (0.82 if weapon.weapon_id == "wpn_kite_shield" else 1.0)
 	mount.scale = Vector3.ONE
 	grip.position = weapon.grip_offset_pos
 	grip.rotation_degrees = weapon.grip_offset_rot_deg
 	mount.add_child(w_inst)
 	if weapon.weapon_id == "wpn_kite_shield" or weapon.weapon_id == "wpn_black_banner_halberd" or weapon.weapon_id == "wpn_garamov_longsword":
 		apply_matte_weapon_materials(w_inst)
+	elif weapon.weapon_id == "wpn_war_standard":
+		_apply_war_standard_cloth_shader(w_inst)
+	if not is_left and character_glb_path.to_lower().contains("cedric"):
+		calibrate_medieval_materials(true)
 
 	var tip := Marker3D.new()
 	tip.name = "TipMarker"
@@ -801,6 +899,27 @@ func equip_weapon(weapon: WeaponData) -> bool:
 		equipped_right = weapon
 	Events.weapon_equipped.emit(weapon.weapon_id, "left" if is_left else "right")
 	return true
+
+static func _apply_war_standard_cloth_shader(node: Node) -> void:
+	if _cape_shader == null:
+		_cape_shader = load("res://shaders/cape_cloth.gdshader") as Shader
+	if node is MeshInstance3D:
+		var mi: MeshInstance3D = node as MeshInstance3D
+		if mi.mesh != null:
+			for s_i: int in range(mi.mesh.get_surface_count()):
+				var smat: Material = mi.get_active_material(s_i)
+				var mname: String = smat.resource_name.to_lower() if smat != null else ""
+				if mname.contains("cloth") or mname.contains("banner"):
+					if _cape_shader != null:
+						var sm := ShaderMaterial.new()
+						sm.shader = _cape_shader
+						sm.set_shader_parameter("cloth_color", Color(0.10, 0.10, 0.12))
+						sm.set_shader_parameter("trim_color", Color(0.56, 0.14, 0.14))
+						sm.set_shader_parameter("wind_strength", 0.085)
+						sm.set_shader_parameter("wind_speed", 3.2)
+						mi.set_surface_override_material(s_i, sm)
+	for c: Node in node.get_children():
+		_apply_war_standard_cloth_shader(c)
 
 static func apply_matte_weapon_materials(node: Node) -> void:
 	if node is MeshInstance3D:
@@ -823,13 +942,13 @@ static func apply_matte_weapon_materials(node: Node) -> void:
 						bm.roughness = 0.72
 					else:
 						bm.albedo_color = Color(
-							minf(bm.albedo_color.r, 0.28),
-							minf(bm.albedo_color.g, 0.28),
-							minf(bm.albedo_color.b, 0.30),
+							clampf(bm.albedo_color.r, 0.34, 0.56),
+							clampf(bm.albedo_color.g, 0.35, 0.56),
+							clampf(bm.albedo_color.b, 0.38, 0.58),
 							1.0
 						)
-						bm.metallic = minf(bm.metallic, 0.54)
-						bm.roughness = maxf(bm.roughness, 0.48)
+						bm.metallic = clampf(bm.metallic, 0.52, 0.72)
+						bm.roughness = clampf(bm.roughness, 0.36, 0.48)
 					bm.metallic_specular = 0.32
 					bm.emission_enabled = false
 					mi.set_surface_override_material(s_i, bm)
@@ -926,6 +1045,7 @@ func get_shield_verticality_dot() -> float:
 	return absf(left_weapon_mount.global_transform.basis.y.normalized().dot(Vector3.UP))
 
 func flatten_corpse_limbs() -> void:
+	drop_weapons_on_death()
 	if _has_mixamo:
 		play_mixamo_death()
 		return
@@ -954,6 +1074,11 @@ func _process(delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	if _has_mixamo:
+		if _anim_tick_interval > 0.0 and _anim_tree != null and _anim_tree.active:
+			_anim_tick_accum += delta
+			if _anim_tick_accum >= _anim_tick_interval:
+				_anim_tree.advance(_anim_tick_accum)
+				_anim_tick_accum = 0.0
 		_sync_cape_to_chest(_is_dead_anim)
 	# Damped harmonic spring recoil on GripOffset (Rule #106)
 	if right_grip_offset != null and equipped_right != null:

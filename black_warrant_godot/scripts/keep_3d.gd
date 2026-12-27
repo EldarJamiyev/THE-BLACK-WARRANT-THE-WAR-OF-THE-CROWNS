@@ -57,9 +57,9 @@ func apply_graphics_profile(prof: Dictionary) -> void:
 			gp.amount_ratio = p_ratio
 
 func _build_great_hall() -> void:
-	# Genuine CC0 Poly Haven 2K PBR Materials (Albedo + OpenGL Normal + Roughness — Fixes #65, #66, #68)
-	var stone_mat: StandardMaterial3D = Vault.make_pbr_material("castle_stone", Color(0.42, 0.43, 0.46), Vector3(0.28, 0.28, 0.28), true, 0.90, 0.02, 1.15)
-	var pillar_mat: StandardMaterial3D = Vault.make_pbr_material("granite_cliff", Color(0.44, 0.46, 0.50), Vector3(0.36, 0.36, 0.36), true, 0.86, 0.02, 1.05)
+	# Genuine CC0 Poly Haven 2K PBR Materials (balanced northern limestone so rear corners & walls never crush to #000000!)
+	var stone_mat: StandardMaterial3D = Vault.make_pbr_material("castle_stone", Color(0.56, 0.57, 0.60), Vector3(0.28, 0.28, 0.28), true, 0.88, 0.02, 1.10)
+	var pillar_mat: StandardMaterial3D = Vault.make_pbr_material("granite_cliff", Color(0.54, 0.56, 0.60), Vector3(0.36, 0.36, 0.36), true, 0.84, 0.02, 1.05)
 	var floor_mat: Material = _make_keep_floor_material()
 	var oak_mat: StandardMaterial3D = Vault.make_pbr_material("dark_oak", Color(0.40, 0.30, 0.22), Vector3(0.65, 0.65, 0.65), true, 0.74, 0.02, 0.95)
 	var dark_iron_mat: StandardMaterial3D = Vault.make_pbr_material("forged_steel", Color(0.18, 0.19, 0.21), Vector3(1.2, 1.2, 1.2), true, 0.40, 0.76, 0.90)
@@ -254,13 +254,18 @@ func _build_great_hall() -> void:
 			_set_shadows_recursive(sp_inst, false)
 			add_child(sp_inst)
 
-	# Two balanced cool Nordic blue fill lights contrasting warm hearth & chandelier firelight (6 total OmniLights -> 60+ FPS!)
-	for cf_pos: Vector3 in [Vector3(-8.5, 4.5, -3.5), Vector3(8.5, 4.5, 2.5)]:
+	# Balanced cool Nordic blue + warm hearth-bounce corner fill lights so walls, benches & dark plate armor read clearly!
+	for cf_spec: Array in [
+		[Vector3(-8.5, 4.8, -3.5), Color(0.62, 0.78, 0.98), 1.05, 22.0],
+		[Vector3(8.5, 4.8, 2.5), Color(0.95, 0.78, 0.56), 0.95, 22.0],
+		[Vector3(-6.2, 5.2, 10.2), Color(0.88, 0.74, 0.58), 0.90, 18.0],
+		[Vector3(6.2, 5.2, -9.8), Color(0.98, 0.72, 0.44), 1.05, 18.0]
+	]:
 		var cool_fill := OmniLight3D.new()
-		cool_fill.light_color = Color(0.54, 0.72, 0.96)
-		cool_fill.light_energy = 0.58
-		cool_fill.omni_range = 20.0
-		cool_fill.position = cf_pos
+		cool_fill.light_color = cf_spec[1] as Color
+		cool_fill.light_energy = float(cf_spec[2])
+		cool_fill.omni_range = float(cf_spec[3])
+		cool_fill.position = cf_spec[0] as Vector3
 		add_child(cool_fill)
 
 	# Interactive Blackthorne Armory Weapon Rack with real mounted 3D weapons!
@@ -277,8 +282,8 @@ func _build_great_hall() -> void:
 
 	# Cool Nordic Dawn Ambient Fill + Restrained Warm Overhead Key (single orthogonal shadow split = <260 draw calls!)
 	var dawn_fill := DirectionalLight3D.new()
-	dawn_fill.light_color = Color(0.62, 0.76, 0.95)
-	dawn_fill.light_energy = 0.34
+	dawn_fill.light_color = Color(0.76, 0.84, 0.96)
+	dawn_fill.light_energy = 0.62
 	dawn_fill.shadow_enabled = true
 	dawn_fill.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 	dawn_fill.directional_shadow_max_distance = 36.0
@@ -290,15 +295,25 @@ func _build_great_hall() -> void:
 	_dawn_fill = dawn_fill
 	_flush_decor_batches()
 
-	# Box-Projected ReflectionProbe for realistic dark steel & hammered brass sheen (Rule #182)
-	var probe := ReflectionProbe.new()
-	probe.update_mode = ReflectionProbe.UPDATE_ONCE
-	probe.box_projection = true
-	probe.size = Vector3(24.0, 11.0, 32.0)
-	probe.position = Vector3(0.0, 5.2, 0.0)
-	probe.intensity = 0.82
-	add_child(probe)
-	_keep_probe = probe
+	# Dual Interior Box-Projected ReflectionProbes (North Hearth Warmth + South Nave Cool Dawn) so dark steel & walls never crush to #000!
+	for rp_spec: Array in [
+		["KeepReflectionProbeNorth", Vector3(0.0, 5.2, -6.5), Vector3(24.0, 11.2, 18.0), Color(0.28, 0.21, 0.16), 1.18],
+		["KeepReflectionProbeSouth", Vector3(0.0, 5.2, 6.5), Vector3(24.0, 11.2, 18.0), Color(0.20, 0.24, 0.30), 1.10]
+	]:
+		var probe := ReflectionProbe.new()
+		probe.name = str(rp_spec[0])
+		probe.update_mode = ReflectionProbe.UPDATE_ONCE
+		probe.interior = true
+		probe.box_projection = true
+		probe.position = rp_spec[1] as Vector3
+		probe.size = rp_spec[2] as Vector3
+		probe.ambient_mode = ReflectionProbe.AMBIENT_COLOR
+		probe.ambient_color = rp_spec[3] as Color
+		probe.ambient_color_energy = 0.85
+		probe.intensity = float(rp_spec[4])
+		add_child(probe)
+		if _keep_probe == null:
+			_keep_probe = probe
 
 	# Great Hall Acoustic Reverb Zone (Rule #293)
 	var rev_area := Area3D.new()
@@ -313,20 +328,29 @@ func _build_great_hall() -> void:
 	add_child(rev_area)
 
 func _build_gothic_dawn_windows(frame_mat: Material) -> void:
+	# Gothic Lancet Windows with recessed stone jambs, diamond leaded mullions & soft cool-gold dawn shafts
 	var glass_mat := StandardMaterial3D.new()
-	glass_mat.albedo_color = Color(0.42, 0.56, 0.76)
+	glass_mat.albedo_color = Color(0.46, 0.60, 0.78)
 	glass_mat.emission_enabled = true
-	glass_mat.emission = Color(0.36, 0.52, 0.74) * 0.62
-	glass_mat.roughness = 0.28
+	glass_mat.emission = Color(0.44, 0.58, 0.76) * 0.72
+	glass_mat.roughness = 0.24
+	var lead_mat := StandardMaterial3D.new()
+	lead_mat.albedo_color = Color(0.14, 0.14, 0.16)
+	lead_mat.metallic = 0.65
+	lead_mat.roughness = 0.45
 
 	for wz: float in [-6.8, 0.0, 6.8]:
-		# Restrained twilight-dawn lancet glass pane recessed in West wall (no clipped white bloom)
+		# Recessed twilight-dawn lancet glass pane + stone arch surround & leaded gothic mullions
 		_add_decor_box(Vector3(-10.92, 5.0, wz), Vector3(0.12, 5.2, 2.0), glass_mat)
-		# Gothic stone mullions & tracery bars
-		_add_decor_box(Vector3(-10.82, 5.0, wz), Vector3(0.14, 5.3, 0.14), frame_mat)
-		_add_decor_box(Vector3(-10.82, 5.4, wz), Vector3(0.14, 0.14, 2.1), frame_mat)
-		_add_decor_box(Vector3(-10.82, 3.4, wz), Vector3(0.14, 0.14, 2.1), frame_mat)
-		_add_decor_box(Vector3(-10.82, 2.35, wz), Vector3(0.32, 0.28, 2.4), frame_mat)
+		_add_decor_box(Vector3(-10.76, 5.0, wz - 1.12), Vector3(0.38, 5.5, 0.28), frame_mat)
+		_add_decor_box(Vector3(-10.76, 5.0, wz + 1.12), Vector3(0.38, 5.5, 0.28), frame_mat)
+		_add_decor_box(Vector3(-10.76, 7.68, wz), Vector3(0.38, 0.36, 2.52), frame_mat)
+		_add_decor_box(Vector3(-10.82, 5.0, wz), Vector3(0.16, 5.3, 0.14), frame_mat)
+		_add_decor_box(Vector3(-10.82, 5.0, wz - 0.52), Vector3(0.10, 5.2, 0.06), lead_mat)
+		_add_decor_box(Vector3(-10.82, 5.0, wz + 0.52), Vector3(0.10, 5.2, 0.06), lead_mat)
+		for my: float in [3.1, 4.1, 5.1, 6.1, 7.0]:
+			_add_decor_box(Vector3(-10.82, my, wz), Vector3(0.12, 0.09, 2.08), frame_mat if (my == 4.1 or my == 6.1) else lead_mat)
+		_add_decor_box(Vector3(-10.80, 2.35, wz), Vector3(0.36, 0.30, 2.52), frame_mat)
 
 		# Cool Nordic blue-silver dawn spotlight casting natural daylight pools across the flagstones
 		var spot := SpotLight3D.new()
@@ -512,13 +536,14 @@ func _build_armory_rack(_oak_mat: Material, _brass_mat: Material, _dark_iron_mat
 	add_child(ar_body)
 	_add_contact_shadow(Vector3(6.2, 0.008, 0.0), Vector2(1.45, 3.45), 0.52)
 
-	# Artist-sculpted Sword Stand + Flanking Full-Plate Armor Trophies + Forge Anvil!
+	# Artist-sculpted Sword Stand (hide oversized Skyrim deer-pelt floor mat surface cleanly!) + Flanking Plate Armor Trophies + Forge Anvil
 	var rack_glb: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/keep/sword_stand.glb")
 	if rack_glb != null:
 		rack_glb.name = "MedievalSwordStand3D"
 		rack_glb.position = Vector3(6.45, 0.0, 0.0)
 		rack_glb.rotation_degrees.y = -90.0
 		rack_glb.scale = Vector3.ONE * 0.52
+		_hide_surface_by_keyword(rack_glb, "deer")
 		_set_shadows_recursive(rack_glb, false)
 		add_child(rack_glb)
 	for at_z: float in [-2.6, 2.6]:
@@ -895,12 +920,26 @@ func _build_archive_lectern(_oak_mat: Material, _brass_mat: Material) -> void:
 			_set_shadows_recursive(bs_glb, false)
 			add_child(bs_glb)
 
-	var lect_interact := _make_interact_prop("ArchiveLecternInteract", lp + Vector3(0.0, 1.0, 0.0), Vector3(1.8, 2.0, 1.8), "Consult Great Survey Archive (%d Records)" % Vault.story_cards.size(), func(_p: Node) -> void:
+	var lect_interact := _make_interact_prop("ArchiveLecternInteract", lp + Vector3(0.55, 1.0, 0.0), Vector3(1.15, 1.8, 1.25), "Consult Great Survey Archive (%d Records)" % Vault.story_cards.size(), func(_p: Node) -> void:
 		Events.keep_mode_requested.emit(false)
 		CampaignState.add_chronicle("Eldar consulted the Great Survey Archive lectern inside Blackthorne Keep.")
 		Events.archive_requested.emit()
 	)
 	add_child(lect_interact)
+
+func _hide_surface_by_keyword(node: Node, kw: String) -> void:
+	if node is MeshInstance3D:
+		var mi: MeshInstance3D = node as MeshInstance3D
+		if mi.mesh != null:
+			for s_i: int in range(mi.mesh.get_surface_count()):
+				var mat: Material = mi.get_active_material(s_i)
+				if mat != null and mat.resource_name.to_lower().contains(kw):
+					var hide_m := StandardMaterial3D.new()
+					hide_m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+					hide_m.albedo_color = Color(0.0, 0.0, 0.0, 0.0)
+					mi.set_surface_override_material(s_i, hide_m)
+	for c: Node in node.get_children():
+		_hide_surface_by_keyword(c, kw)
 
 func _build_vargan_companion() -> void:
 	# Real sculpted Highland Wolf GLB resting visibly in clear foreground sightline beside the War Table & hearth glow!
@@ -915,6 +954,8 @@ func _build_vargan_companion() -> void:
 	var wolf_glb: Node3D = _load_glb_grounded("res://assets/models/characters/char_vargan_wolf.glb", 1.08, 0.0)
 	if wolf_glb != null:
 		wolf_glb.position = Vector3.ZERO
+		# Calibrate Vargan's fur material so highland wolf reads cleanly in warm hearth firelight (never a pitch-black silhouette)
+		_tint_node_materials(wolf_glb, Color(0.42, 0.40, 0.39), 0.78)
 		_set_shadows_recursive(wolf_glb, false)
 		root.add_child(wolf_glb)
 
@@ -1071,34 +1112,34 @@ func _spawn_eldar_and_court() -> void:
 	add_child(eldar)
 	eldar.rig.rotation_degrees.y = 180.0
 
-	# Full Canonical Blackthorne Royal Court, Academy, Engineering & Black Banner Assembly (All 23 unique custom sculpted GLBs!)
+	# Full Canonical Blackthorne Royal Court, Academy, Engineering & Black Banner Assembly distributed across functional hall zones (>=2.2m spacing!)
 	var npcs: Array = [
 		# Inner Sovereign Council flanking the War Table & Hearth
 		["aliya_jamiyeva", "Aliya Jamiyeva", "Sovereign Consort", Vector3(-3.0, 0.0, -3.5), 24.0, Vault.get_character_glb("aliya_jamiyeva"), "", &"none", Color.WHITE, &"sculpted"],
 		["cedric_ravenshield", "Cedric Ravenshield", "Black Banner Marshal", Vector3(3.0, 0.0, -3.5), -24.0, Vault.get_character_glb("cedric_ravenshield"), "", &"none", Color.WHITE, &"sculpted"],
-		["korvin_varga", "Korvin Varga", "Deep Reach Master Engineer", Vector3(-3.5, 0.0, -0.4), 48.0, Vault.get_character_glb("korvin_varga"), "", &"none", Color.WHITE, &"sculpted"],
-		["alistair_penrose", "Lord Alistair Penrose", "House Chancellor", Vector3(3.5, 0.0, -0.2), -48.0, Vault.get_character_glb("alistair_penrose"), "", &"none", Color.WHITE, &"sculpted"],
-		["serella_garamov", "Serella Garamov", "House Advisor", Vector3(-3.3, 0.0, -6.2), 18.0, Vault.get_character_glb("serella_garamov"), "", &"none", Color.WHITE, &"sculpted"],
-		["togrul_garamov", "Toğrul Garamov", "Personal Champion", Vector3(3.3, 0.0, -6.2), -18.0, Vault.get_character_glb("togrul_garamov"), "", &"none", Color.WHITE, &"sculpted"],
-		# Black Banner Senior Commanders & Officers along East/West Nave
-		["roderic_vale", "Lord Roderic Vale", "Banner Cavalry Commander", Vector3(-4.5, 0.0, 1.8), 64.0, Vault.get_character_glb("roderic_vale"), "", &"none", Color.WHITE, &"sculpted"],
-		["garrick_morn", "Lord Garrick Morn", "Banner Provost Marshal", Vector3(4.5, 0.0, 1.8), -64.0, Vault.get_character_glb("garrick_morn"), "", &"none", Color.WHITE, &"sculpted"],
-		["seraphine_ashford", "Dame Seraphine Ashford", "Black Banner Officer", Vector3(-4.5, 0.0, 3.9), 72.0, Vault.get_character_glb("seraphine_ashford"), "", &"none", Color.WHITE, &"sculpted"],
-		["torren_reed", "Captain Torren Reed", "Banner Scoutmaster", Vector3(4.5, 0.0, 3.9), -72.0, Vault.get_character_glb("torren_reed"), "", &"none", Color.WHITE, &"sculpted"],
-		["kael_draven", "Ser Kael Draven", "Black Banner Officer", Vector3(-4.5, 0.0, 6.0), 82.0, Vault.get_character_glb("kael_draven"), "", &"none", Color.WHITE, &"sculpted"],
-		["aldwin_crowe", "Ser Aldwin Crowe", "Black Banner Officer", Vector3(4.5, 0.0, 6.0), -82.0, Vault.get_character_glb("aldwin_crowe"), "", &"none", Color.WHITE, &"sculpted"],
-		["lucien_veyne", "Lord Lucien Veyne", "Senior Officer", Vector3(-4.6, 0.0, -8.8), 28.0, Vault.get_character_glb("lucien_veyne"), "", &"none", Color.WHITE, &"sculpted"],
-		["harlan_wycliffe", "Harlan Wycliffe", "Black Banner Officer", Vector3(4.6, 0.0, -8.8), -28.0, Vault.get_character_glb("harlan_wycliffe"), "", &"none", Color.WHITE, &"sculpted"],
-		["edric_stoneward", "Master Edric Stoneward", "Banner Engineering Chief", Vector3(-5.6, 0.0, -2.5), 72.0, Vault.get_character_glb("edric_stoneward"), "", &"none", Color.WHITE, &"sculpted"],
-		["tavian_rusk", "Tavian Rusk", "Banner Sergeant Major", Vector3(5.4, 0.0, -2.5), -72.0, Vault.get_character_glb("tavian_rusk"), "", &"none", Color.WHITE, &"sculpted"],
-		# Academy Headmaster, Master Armorer, Quartermaster & Household Envoys/Officers
-		["edran_thalen", "Master Edran Thalen", "Academy Headmaster", Vector3(-6.4, 0.0, -5.2), 54.0, Vault.get_character_glb("edran_thalen"), "", &"none", Color.WHITE, &"sculpted"],
-		["hadrik_stonehand", "Master Hadrik Stonehand", "Master Armorer", Vector3(6.2, 0.0, -5.2), -54.0, Vault.get_character_glb("hadrik_stonehand"), "", &"none", Color.WHITE, &"sculpted"],
-		["odran_voss", "Master Odran Voss", "Master Quartermaster", Vector3(-6.4, 0.0, 0.2), 78.0, Vault.get_character_glb("odran_voss"), "", &"none", Color.WHITE, &"sculpted"],
-		["eveline_rosenthal", "Lady Eveline Rosenthal", "Household Envoy", Vector3(6.2, 0.0, 0.2), -78.0, Vault.get_character_glb("eveline_rosenthal"), "", &"none", Color.WHITE, &"sculpted"],
-		["mistress_elowen", "Mistress Elowen", "Court Officer", Vector3(-6.4, 0.0, 3.0), 80.0, Vault.get_character_glb("mistress_elowen"), "", &"none", Color.WHITE, &"sculpted"],
-		["ysabet_marlowe", "Mistress Ysabet Marlowe", "Court Officer", Vector3(6.2, 0.0, 3.0), -80.0, Vault.get_character_glb("ysabet_marlowe"), "", &"none", Color.WHITE, &"sculpted"],
-		["aveline_dorr", "Aveline Dorr", "Community Advocate", Vector3(-3.2, 0.0, 8.2), 145.0, Vault.get_character_glb("aveline_dorr"), "", &"none", Color.WHITE, &"sculpted"]
+		["korvin_varga", "Korvin Varga", "Deep Reach Master Engineer", Vector3(-3.4, 0.0, -0.4), 48.0, Vault.get_character_glb("korvin_varga"), "", &"none", Color.WHITE, &"sculpted"],
+		["alistair_penrose", "Lord Alistair Penrose", "House Chancellor", Vector3(3.4, 0.0, -0.4), -48.0, Vault.get_character_glb("alistair_penrose"), "", &"none", Color.WHITE, &"sculpted"],
+		["serella_garamov", "Serella Garamov", "House Advisor", Vector3(-3.3, 0.0, -6.6), 18.0, Vault.get_character_glb("serella_garamov"), "", &"none", Color.WHITE, &"sculpted"],
+		["togrul_garamov", "Toğrul Garamov", "Personal Champion", Vector3(3.3, 0.0, -6.6), -18.0, Vault.get_character_glb("togrul_garamov"), "", &"none", Color.WHITE, &"sculpted"],
+		# Black Banner Senior Commanders & Officers along East/West Nave (>=2.3m separation)
+		["roderic_vale", "Lord Roderic Vale", "Banner Cavalry Commander", Vector3(-4.4, 0.0, 2.2), 64.0, Vault.get_character_glb("roderic_vale"), "", &"none", Color.WHITE, &"sculpted"],
+		["garrick_morn", "Lord Garrick Morn", "Banner Provost Marshal", Vector3(4.4, 0.0, 2.2), -64.0, Vault.get_character_glb("garrick_morn"), "", &"none", Color.WHITE, &"sculpted"],
+		["seraphine_ashford", "Dame Seraphine Ashford", "Black Banner Officer", Vector3(-4.4, 0.0, 4.8), 72.0, Vault.get_character_glb("seraphine_ashford"), "", &"none", Color.WHITE, &"sculpted"],
+		["torren_reed", "Captain Torren Reed", "Banner Scoutmaster", Vector3(4.4, 0.0, 4.8), -72.0, Vault.get_character_glb("torren_reed"), "", &"none", Color.WHITE, &"sculpted"],
+		["kael_draven", "Ser Kael Draven", "Black Banner Officer", Vector3(-4.4, 0.0, 7.4), 82.0, Vault.get_character_glb("kael_draven"), "", &"none", Color.WHITE, &"sculpted"],
+		["aldwin_crowe", "Ser Aldwin Crowe", "Black Banner Officer", Vector3(4.4, 0.0, 7.4), -82.0, Vault.get_character_glb("aldwin_crowe"), "", &"none", Color.WHITE, &"sculpted"],
+		["lucien_veyne", "Lord Lucien Veyne", "Senior Officer", Vector3(-4.6, 0.0, -9.4), 28.0, Vault.get_character_glb("lucien_veyne"), "", &"none", Color.WHITE, &"sculpted"],
+		["harlan_wycliffe", "Harlan Wycliffe", "Black Banner Officer", Vector3(4.6, 0.0, -9.4), -28.0, Vault.get_character_glb("harlan_wycliffe"), "", &"none", Color.WHITE, &"sculpted"],
+		["edric_stoneward", "Master Edric Stoneward", "Banner Engineering Chief", Vector3(-6.2, 0.0, -3.2), 72.0, Vault.get_character_glb("edric_stoneward"), "", &"none", Color.WHITE, &"sculpted"],
+		["tavian_rusk", "Tavian Rusk", "Banner Sergeant Major", Vector3(5.6, 0.0, -3.2), -72.0, Vault.get_character_glb("tavian_rusk"), "", &"none", Color.WHITE, &"sculpted"],
+		# Academy Headmaster, Master Armorer, Quartermaster & Household Envoys in dedicated alcoves (Eveline clear of Armory!)
+		["edran_thalen", "Master Edran Thalen", "Academy Headmaster", Vector3(-8.4, 0.0, -4.8), 54.0, Vault.get_character_glb("edran_thalen"), "", &"none", Color.WHITE, &"sculpted"],
+		["hadrik_stonehand", "Master Hadrik Stonehand", "Master Armorer", Vector3(7.4, 0.0, -5.6), -54.0, Vault.get_character_glb("hadrik_stonehand"), "", &"none", Color.WHITE, &"sculpted"],
+		["odran_voss", "Master Odran Voss", "Master Quartermaster", Vector3(-8.2, 0.0, 1.4), 78.0, Vault.get_character_glb("odran_voss"), "", &"none", Color.WHITE, &"sculpted"],
+		["eveline_rosenthal", "Lady Eveline Rosenthal", "Household Envoy", Vector3(2.4, 0.0, -10.8), -18.0, Vault.get_character_glb("eveline_rosenthal"), "", &"none", Color.WHITE, &"sculpted"],
+		["mistress_elowen", "Mistress Elowen", "Court Officer", Vector3(-7.6, 0.0, 4.6), 80.0, Vault.get_character_glb("mistress_elowen"), "", &"none", Color.WHITE, &"sculpted"],
+		["ysabet_marlowe", "Mistress Ysabet Marlowe", "Court Officer", Vector3(7.4, 0.0, 4.6), -80.0, Vault.get_character_glb("ysabet_marlowe"), "", &"none", Color.WHITE, &"sculpted"],
+		["aveline_dorr", "Aveline Dorr", "Community Advocate", Vector3(-3.0, 0.0, 10.2), 145.0, Vault.get_character_glb("aveline_dorr"), "", &"none", Color.WHITE, &"sculpted"]
 	]
 	_npc_head_bones.clear()
 	_npc_head_rests.clear()
@@ -1228,21 +1269,10 @@ func _process(_delta: float) -> void:
 	if _vargan_node != null:
 		var perk: float = 0.045 * sin(_vargan_greet_timer * 7.5) if _vargan_greet_timer > 0.0 else 0.0
 		_vargan_greet_timer = maxf(0.0, _vargan_greet_timer - 0.016)
-		_vargan_node.scale.y = 1.0 + sin(t * 1.8) * 0.022 + absf(perk)
+		_vargan_node.scale.y = 1.0 + sin(t * 1.8) * 0.024 + absf(perk)
+		_vargan_node.rotation.z = sin(t * 0.9) * 0.014
 		if eldar != null and is_instance_valid(eldar):
 			var to_eldar: Vector3 = eldar.global_position - _vargan_node.global_position
 			to_eldar.y = 0.0
-			var desired_yaw: float = atan2(to_eldar.x, to_eldar.z) if (to_eldar.length() < 5.0 or _vargan_greet_timer > 0.0) else deg_to_rad(32.0)
+			var desired_yaw: float = atan2(to_eldar.x, to_eldar.z) if (to_eldar.length() < 5.5 or _vargan_greet_timer > 0.0) else deg_to_rad(32.0)
 			_vargan_node.rotation.y = lerp_angle(_vargan_node.rotation.y, desired_yaw, 0.08)
-	# Subtle asynchronous breathing & head-look idle motion on Court Councilors (never perturbs weapon sockets)
-	for k: int in range(_court_npcs.size()):
-		var npc: CourtNPC = _court_npcs[k]
-		if not is_instance_valid(npc) or npc.rig == null or npc.rig.skeleton == null:
-			continue
-		var phase: float = float(k) * 1.65
-		npc.rig.scale.y = 1.0 + sin(t * 1.55 + phase) * 0.008
-		if k < _npc_head_bones.size() and _npc_head_bones[k] >= 0:
-			var look_yaw: float = sin(t * 0.42 + phase) * 0.095
-			var breath_pitch: float = sin(t * 1.55 + phase + 0.5) * 0.032
-			var q_off: Quaternion = Quaternion.from_euler(Vector3(breath_pitch, look_yaw, 0.0))
-			npc.rig.skeleton.set_bone_pose_rotation(_npc_head_bones[k], _npc_head_rests[k] * q_off)

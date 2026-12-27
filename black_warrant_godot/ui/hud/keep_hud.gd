@@ -246,7 +246,9 @@ func _sync_weapons_from_campaign() -> void:
 func _refresh_resources() -> void:
 	if _lbl_resources == null or CampaignState == null:
 		return
-	_lbl_resources.text = "Treasury: %s SM  ·  Grain: %s t  ·  Day %d (%02d:00)" % [
+	_lbl_resources.text = "Party: %d / %d  ·  Treasury: %s SM  ·  Grain: %s t  ·  Day %d (%02d:00)" % [
+		CampaignState.black_banner_active,
+		CampaignState.black_banner_sworn,
 		UITokens.format_int(CampaignState.treasury_sm),
 		UITokens.format_int(CampaignState.winter_grain_t),
 		CampaignState.campaign_day,

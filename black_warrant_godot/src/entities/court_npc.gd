@@ -11,6 +11,10 @@ extends StaticBody3D
 var rig: WeaponSocketRig = null
 var _base_yaw: float = 0.0
 var _track_target: Node3D = null
+var _head_bone_idx: int = -1
+var _head_bone_rest: Quaternion = Quaternion.IDENTITY
+var _mesh_nodes: Array[GeometryInstance3D] = []
+var _is_far_throttled: bool = false
 
 func setup_npc(cid: String, dname: String, rtitle: String, glb: String, wid: String = "", stance: StringName = &"councilor_formal", armor_tint: Color = Color(0.28, 0.27, 0.29), archetype: StringName = &"cedric") -> void:
 	character_id = cid
@@ -35,12 +39,14 @@ func setup_npc(cid: String, dname: String, rtitle: String, glb: String, wid: Str
 	add_child(rig)
 	rig.setup_character(char_glb, false)
 	if archetype == &"sculpted":
-		# Preserve full artist-painted PBR textures & rest pose in Keep3D; detach static GPU skinning
-		# so 23 hall characters pay ZERO per-frame Vulkan compute skinning cost while keeping full 28-bone rigs for Duel/Battle!
-		if rig.skeleton != null:
-			rig.skeleton.reset_bone_poses()
-		rig.set_anim_paused(true)
-		_detach_static_skinning_recursive(rig)
+		# Keep full GPU skinning + relaxed medieval court idle active on all 28-bone rigs (ZERO detached-skin A-pose freezing!)
+		rig.calibrate_medieval_materials(false)
+		if rig.has_mixamo_library():
+			rig.set_stance_mode(&"keep_relaxed")
+			rig.set_anim_tick_hz(18.0)
+			_is_far_throttled = true
+			if rig.anim_player != null:
+				rig.anim_player.advance(randf_range(0.0, 2.2))
 	elif archetype == &"cedric":
 		rig.apply_armor_palette(armor_tint, 0.62, 0.40)
 		rig.apply_character_regalia(archetype)
@@ -49,6 +55,12 @@ func setup_npc(cid: String, dname: String, rtitle: String, glb: String, wid: Str
 		rig.apply_character_regalia(archetype)
 	if archetype != &"sculpted":
 		rig.set_stance_mode(stance)
+	if rig.skeleton != null:
+		_head_bone_idx = rig.skeleton.find_bone("head")
+		if _head_bone_idx >= 0:
+			_head_bone_rest = rig.skeleton.get_bone_rest(_head_bone_idx).basis.get_rotation_quaternion()
+	_mesh_nodes.clear()
+	_collect_geometry_nodes(rig)
 	if not weapon_id.is_empty():
 		rig.equip_weapon(WeaponData.make_preset(weapon_id))
 	# Flat radial contact shadow decal flush on flagstones (zero raised plastic action-figure cylinder stand!)
@@ -88,30 +100,44 @@ func _process(delta: float) -> void:
 	if rig == null or not is_visible_in_tree():
 		return
 	_sway_phase += delta
-	# Subtle grounded aristocratic breathing & weight shift
-	rig.position.y = sin(_sway_phase * 1.45 + global_position.x) * 0.010
-	rig.rotation.z = sin(_sway_phase * 0.72 + global_position.z) * 0.012
-	# Quiet deference: gently orient toward Eldar Garamov (+Z character forward) when he approaches within 8.5m
+	# Quiet deference: orient toward Eldar Garamov (+Z character forward), throttle distant animation ticks (18 Hz > 8m, 60 Hz <= 8m),
+	# apply smooth head LookAt within 4.8m, and hardware dither-fade if camera gets within 0.85m (zero camera-inside-head clipping!)
 	if _track_target != null and is_instance_valid(_track_target):
 		var to_p: Vector3 = _track_target.global_position - global_position
 		to_p.y = 0.0
+		var dist: float = to_p.length()
+		var want_far: bool = dist > 8.0
+		if want_far != _is_far_throttled:
+			_is_far_throttled = want_far
+			rig.set_anim_tick_hz(16.0 if want_far else 60.0)
 		var target_yaw: float = _base_yaw
-		if to_p.length() < 8.5 and to_p.length() > 0.4:
+		if dist < 5.5 and dist > 0.45:
 			target_yaw = atan2(to_p.x, to_p.z)
-		rotation.y = lerp_angle(rotation.y, target_yaw, 1.0 - exp(-delta * 3.8))
+		rotation.y = lerp_angle(rotation.y, target_yaw, 1.0 - exp(-delta * 3.4))
+		# Smooth head-look tracking (+/- 35 deg) when Eldar approaches within 4.8m
+		if _head_bone_idx >= 0 and rig.skeleton != null and dist < 4.8 and dist > 0.35:
+			var local_yaw: float = clampf(wrapf(atan2(to_p.x, to_p.z) - rotation.y, -PI, PI), deg_to_rad(-35.0), deg_to_rad(35.0))
+			var q_head: Quaternion = _head_bone_rest * Quaternion(Vector3.UP, local_yaw)
+			rig.skeleton.set_bone_pose_rotation(_head_bone_idx, q_head)
+		# Camera proximity dither fade (zero camera clipping inside NPC heads/capes!)
+		var cam: Camera3D = get_viewport().get_camera_3d()
+		if cam != null:
+			var cam_d: float = cam.global_position.distance_to(global_position + Vector3(0.0, 1.45, 0.0))
+			var fade: float = clampf(1.0 - ((cam_d - 0.40) / 0.55), 0.0, 0.85)
+			for gm: GeometryInstance3D in _mesh_nodes:
+				if is_instance_valid(gm):
+					gm.transparency = fade
+
+func _collect_geometry_nodes(node: Node) -> void:
+	if node is GeometryInstance3D:
+		_mesh_nodes.append(node as GeometryInstance3D)
+	for c: Node in node.get_children():
+		_collect_geometry_nodes(c)
 
 func get_interact_label() -> String:
 	if character_id == "cedric_ravenshield":
 		return "Parley or 1v1 Honor Spar with %s" % display_name
 	return "Parley with %s" % display_name
-
-static func _detach_static_skinning_recursive(node: Node) -> void:
-	if node is MeshInstance3D:
-		var mi: MeshInstance3D = node as MeshInstance3D
-		mi.skin = null
-		mi.skeleton = NodePath("")
-	for c: Node in node.get_children():
-		_detach_static_skinning_recursive(c)
 
 func _apply_courtier_garb_palette(node: Node, archetype: StringName) -> void:
 	## Applies grounded medieval fabric/leather albedo grading ONLY to clothing slots (NEVER darkens human skin/face slots!).

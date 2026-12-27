@@ -60,8 +60,13 @@ var _nav_region: NavigationRegion3D = null
 var _bridge_deck_profile: PackedFloat32Array = PackedFloat32Array()
 var _bridge_z_min: float = -8.6
 var _bridge_z_max: float = 8.6
-var _bridge_half_width: float = 2.75
+var _bridge_half_width: float = 3.10
 var _bridge_deck_min_y: float = 0.05
+var last_battle_deployed_f: int = 11
+var last_battle_remaining_f: int = 11
+var last_battle_killed_f: int = 0
+var last_battle_wounded_f: int = 0
+var last_battle_deployed_e: int = 10
 var _arena_bodies: Array[StaticBody3D] = []
 var _battle_sun: DirectionalLight3D = null
 var _grass_mmi: MultiMeshInstance3D = null
@@ -893,11 +898,12 @@ func _build_arena() -> void:
 	river.material_override = rshader
 	add_child(river)
 
-	# Real 8K Blender Greybridge Crossing arch (sunk 0.50m into approach banks — Fix #29)
-	var bridge: Node3D = _load_glb_normalized("greybridge-crossing", 17.2, 0.50)
+	# Real 8K Blender Greybridge Crossing arch — widened roadway & softened gentle ramp slope (<=16 deg) to eliminate stair clumping!
+	var bridge: Node3D = _load_glb_normalized("greybridge-crossing", 17.6, 0.50)
 	if bridge != null:
 		bridge.name = "GreybridgeCrossingGLB"
 		bridge.rotation_degrees = Vector3(0.0, 90.0, 0.0)
+		bridge.scale = Vector3(1.0, 0.68, 1.52)
 		add_child(bridge)
 		_build_bridge_collision_and_navmesh(bridge)
 	else:
@@ -1220,12 +1226,12 @@ func start_battle(enemy_name: String, biome_id: String = BIOME_GREYBRIDGE) -> vo
 	var idx: int = 0
 	var open_field: bool = (biome_id != BIOME_GREYBRIDGE)
 	var eldar_z: float = 15.0 if open_field else 10.2
-	# 1. Grand Duke Eldar Garamov leading the Black Banner Vanguard
+	# 1. Grand Duke Eldar Garamov leading the Black Banner Vanguard (loaded strictly via Vault.get_character_glb!)
 	var eldar_data := UnitData.new()
 	eldar_data.unit_id = "eldar_garamov"
 	eldar_data.display_name = "Grand Duke Eldar Garamov"
 	eldar_data.friendly = true
-	eldar_data.character_glb = "res://assets/models/characters/char_eldar_garamov.glb"
+	eldar_data.character_glb = Vault.get_character_glb("eldar_garamov")
 	eldar_data.primary_weapon_id = CampaignState.equipped_right_weapon
 	eldar_data.offhand_weapon_id = CampaignState.equipped_left_weapon
 	eldar_data.armor_class = UnitData.ArmorClass.PLATE
@@ -1235,7 +1241,7 @@ func start_battle(enemy_name: String, biome_id: String = BIOME_GREYBRIDGE) -> vo
 	eldar_soldier.group_id = 4
 	eldar_soldier.is_open_field = open_field
 	if eldar_soldier.rig != null:
-		eldar_soldier.rig.apply_armor_palette(Color(0.14, 0.155, 0.19), 0.84, 0.28, Color(0.82, 0.65, 0.30))
+		eldar_soldier.rig.calibrate_medieval_materials(false)
 		eldar_soldier.rig.apply_character_regalia(&"eldar")
 	eldar_soldier.damage_interceptor = Callable(self, "_intercept_eldar_damage")
 	idx += 1
@@ -1361,9 +1367,15 @@ func start_battle(enemy_name: String, biome_id: String = BIOME_GREYBRIDGE) -> vo
 func sample_walkable_height(wx: float, wz: float) -> float:
 	if active_biome != BIOME_GREYBRIDGE:
 		return 0.02
-	if absf(wz) <= _bridge_z_max + 0.4 and absf(wx) <= _bridge_half_width + 0.35:
-		return _sample_bridge_deck_y(wz)
-	return maxf(0.0, _gorge_height(wx, wz))
+	if absf(wx) <= _bridge_half_width + 0.35:
+		var az: float = absf(wz)
+		if az <= _bridge_z_max:
+			return _sample_bridge_deck_y(wz)
+		elif az <= _bridge_z_max + 1.25:
+			var t_ramp: float = clampf((az - _bridge_z_max) / 1.25, 0.0, 1.0)
+			var edge_y: float = _sample_bridge_deck_y(signf(wz) * _bridge_z_max)
+			return lerpf(edge_y, _gorge_height(wx, wz), t_ramp)
+	return _gorge_height(wx, wz)
 
 func _sample_bridge_deck_y(wz: float) -> float:
 	if _bridge_deck_profile.is_empty():
@@ -1378,13 +1390,9 @@ func _sample_bridge_deck_y(wz: float) -> float:
 func _collect_bridge_roadway_profile(bridge_node: Node3D) -> void:
 	const BINS: int = 17
 	_bridge_deck_profile.resize(BINS)
-	var counts: PackedInt32Array = PackedInt32Array()
-	counts.resize(BINS)
-	var max_ys: PackedFloat32Array = PackedFloat32Array()
-	max_ys.resize(BINS)
-	for i: int in range(BINS):
-		max_ys[i] = -999.0
-		counts[i] = 0
+	var bin_samples: Array[Array] = []
+	for _i: int in range(BINS):
+		bin_samples.append([])
 
 	if bridge_node != null:
 		var stack: Array[Array] = [[bridge_node, bridge_node.transform]]
@@ -1403,12 +1411,10 @@ func _collect_bridge_roadway_profile(bridge_node: Node3D) -> void:
 							var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array
 							for v: Vector3 in verts:
 								var wv: Vector3 = xf * v
-								# Sample strictly center roadway (between stone parapets)
-								if absf(wv.x) <= 1.25 and wv.z >= _bridge_z_min and wv.z <= _bridge_z_max and wv.y > -0.15 and wv.y < 3.4:
+								# Sample strictly center roadway (between stone parapets) using median height (NOT parapet max!)
+								if absf(wv.x) <= 1.25 and wv.z >= _bridge_z_min and wv.z <= _bridge_z_max and wv.y > -0.15 and wv.y < 2.4:
 									var b_idx: int = clampi(int(roundf(((wv.z - _bridge_z_min) / (_bridge_z_max - _bridge_z_min)) * float(BINS - 1))), 0, BINS - 1)
-									if wv.y > max_ys[b_idx]:
-										max_ys[b_idx] = wv.y
-									counts[b_idx] += 1
+									(bin_samples[b_idx] as Array).append(wv.y)
 			for c: Node in cur.get_children():
 				if c is Node3D:
 					stack.append([c, xf * (c as Node3D).transform])
@@ -1416,49 +1422,61 @@ func _collect_bridge_roadway_profile(bridge_node: Node3D) -> void:
 	_bridge_deck_min_y = 999.0
 	for i: int in range(BINS):
 		var z_val: float = lerpf(_bridge_z_min, _bridge_z_max, float(i) / float(BINS - 1))
-		var arch_fallback: float = 0.08 + pow(clampf(1.0 - absf(z_val) / _bridge_z_max, 0.0, 1.0), 0.9) * 1.35
-		var y_val: float = clampf(max_ys[i], 0.05, 2.8) if counts[i] > 0 else arch_fallback
-		# Keep bridge ends smoothly aligned to approach ground height
+		var arch_fallback: float = 0.06 + pow(clampf(1.0 - absf(z_val) / _bridge_z_max, 0.0, 1.0), 0.9) * 0.96
+		var samples: Array = bin_samples[i] as Array
+		var y_val: float = arch_fallback
+		if not samples.is_empty():
+			samples.sort()
+			y_val = clampf(float(samples[int(samples.size() * 0.55)]), 0.04, 1.85)
 		var end_blend: float = smoothstep(0.65, 1.0, absf(z_val) / _bridge_z_max)
-		y_val = lerpf(y_val, maxf(0.04, _gorge_height(0.0, z_val)), end_blend * 0.85)
+		y_val = lerpf(y_val, maxf(0.02, _gorge_height(0.0, z_val)), end_blend * 0.90)
 		_bridge_deck_profile[i] = y_val
-		_bridge_deck_min_y = minf(_bridge_deck_min_y, y_val)
+	# 2-pass 3-tap smoothing so bridge roadway profile is a smooth C1 stone arch (zero step bumps or 0.22m slab mismatch!)
+	for _pass: int in range(2):
+		var sm: PackedFloat32Array = _bridge_deck_profile.duplicate()
+		for i: int in range(1, BINS - 1):
+			sm[i] = _bridge_deck_profile[i - 1] * 0.25 + _bridge_deck_profile[i] * 0.50 + _bridge_deck_profile[i + 1] * 0.25
+		_bridge_deck_profile = sm
+	_bridge_deck_min_y = 999.0
+	for i: int in range(BINS):
+		_bridge_deck_min_y = minf(_bridge_deck_min_y, _bridge_deck_profile[i])
 
 func _build_bridge_collision_and_navmesh(bridge_node: Node3D) -> void:
 	_collect_bridge_roadway_profile(bridge_node)
 
-	# 1. Walkable Bridge Deck Slabs + Smooth Approach Ramps (z = -9.8..+9.8) + Solid Parapet Walls (Layer 1)
+	# 1. Walkable Bridge Deck Slabs matching 17-bin _bridge_deck_profile 1:1 + Smooth Approach Ramps + Solid Parapet Walls (Layer 1)
 	var b_body := StaticBody3D.new()
 	b_body.name = "GreybridgeCollision3D"
 	b_body.collision_layer = 1
-	var segs: int = 14
-	var z_start: float = _bridge_z_min - 1.2
-	var z_end: float = _bridge_z_max + 1.2
-	var seg_len: float = (z_end - z_start) / float(segs)
-	for i: int in range(segs):
-		var z0: float = z_start + float(i) * seg_len
-		var z1: float = z0 + seg_len
+	var slab_zs: Array[float] = [_bridge_z_min - 1.25]
+	for bi: int in range(_bridge_deck_profile.size()):
+		slab_zs.append(lerpf(_bridge_z_min, _bridge_z_max, float(bi) / float(maxi(1, _bridge_deck_profile.size() - 1))))
+	slab_zs.append(_bridge_z_max + 1.25)
+	for i: int in range(slab_zs.size() - 1):
+		var z0: float = slab_zs[i]
+		var z1: float = slab_zs[i + 1]
+		var seg_len: float = z1 - z0
 		var z_mid: float = (z0 + z1) * 0.5
-		var y0: float = 0.0 if absf(z0) > _bridge_z_max else _sample_bridge_deck_y(z0)
-		var y1: float = 0.0 if absf(z1) > _bridge_z_max else _sample_bridge_deck_y(z1)
+		var y0: float = sample_walkable_height(0.0, z0)
+		var y1: float = sample_walkable_height(0.0, z1)
 		var y_mid: float = (y0 + y1) * 0.5
 		var slope_rad: float = atan2(y1 - y0, seg_len)
-		var slab_len: float = sqrt(seg_len * seg_len + (y1 - y0) * (y1 - y0)) + 0.18
+		var slab_len: float = sqrt(seg_len * seg_len + (y1 - y0) * (y1 - y0)) + 0.08
 		var scol := CollisionShape3D.new()
 		var sbox := BoxShape3D.new()
-		sbox.size = Vector3(maxf(3.8, _bridge_half_width * 2.15), 0.35, slab_len)
+		sbox.size = Vector3(maxf(4.2, _bridge_half_width * 2.15), 0.35, slab_len)
 		scol.shape = sbox
-		scol.position = Vector3(0.0, y_mid - 0.175, z_mid)
+		scol.position = Vector3(0.0, y_mid - 0.175 / maxf(0.5, cos(slope_rad)), z_mid)
 		scol.rotation.x = -slope_rad
 		b_body.add_child(scol)
 
-	# Impassable East & West Bridge Parapet Walls preventing units from clipping through stone sides
+	# Impassable East & West Bridge Parapet Walls hugging the exact inner curb so neither Eldar nor hostiles can clip over walls!
 	for px_sign: float in [-1.0, 1.0]:
 		var pcol := CollisionShape3D.new()
 		var pbox := BoxShape3D.new()
-		pbox.size = Vector3(0.50, 3.6, (_bridge_z_max - _bridge_z_min) + 0.4)
+		pbox.size = Vector3(0.55, 4.2, (_bridge_z_max - _bridge_z_min) + 2.6)
 		pcol.shape = pbox
-		pcol.position = Vector3(px_sign * (_bridge_half_width + 0.25), 1.6, 0.0)
+		pcol.position = Vector3(px_sign * (_bridge_half_width + 0.08), 1.9, 0.0)
 		b_body.add_child(pcol)
 	add_child(b_body)
 	_arena_bodies.append(b_body)
@@ -1557,8 +1575,13 @@ func _clear_units() -> void:
 		_eldar_ring.visible = false
 	for s: RiggedSoldier in soldiers:
 		if is_instance_valid(s):
+			if s.rig != null:
+				s.rig.clear_dropped_weapons()
 			s.queue_free()
 	soldiers.clear()
+	for ch: Node in get_children():
+		if ch.name.begins_with("DroppedRightWeapon") or ch.name.begins_with("DroppedLeftShield"):
+			ch.queue_free()
 	if token_manager != null:
 		token_manager.clear_all()
 	if vfx_pool != null:
@@ -2249,6 +2272,8 @@ func _physics_process(delta: float) -> void:
 		_slow_mo = false
 		active = false
 		var victory: bool = (alive_e == 0)
+		var f_deployed: int = 0
+		var e_deployed: int = 0
 		var f_killed: int = 0
 		var f_wounded: int = 0
 		var e_killed: int = 0
@@ -2256,14 +2281,22 @@ func _physics_process(delta: float) -> void:
 			if not is_instance_valid(s) or s.unit_data == null:
 				continue
 			if s.unit_data.friendly:
+				f_deployed += 1
 				if s.is_dead:
 					f_killed += 1
 				elif s.hp < s.max_hp * 0.72:
 					f_wounded += 1
 			else:
+				e_deployed += 1
 				if s.is_dead:
 					e_killed += 1
-		var f_loss: int = f_killed + int(ceili(float(f_wounded) * 0.5))
+		# Single-source-of-truth BattleResult invariant: killed == deployed - remaining (NEVER inflate casualties with wounded!)
+		last_battle_deployed_f = f_deployed
+		last_battle_killed_f = f_killed
+		last_battle_remaining_f = f_deployed - f_killed
+		last_battle_wounded_f = f_wounded
+		last_battle_deployed_e = e_deployed
+		var f_loss: int = f_killed
 		var e_loss: int = e_killed
 		# Compute authentic MVP from actual battle damage/kills (never default to Eldar if player dealt 0 damage!)
 		var mvp_name: String = "Black Banner Vanguard"

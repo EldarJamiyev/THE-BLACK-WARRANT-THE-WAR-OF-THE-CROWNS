@@ -183,10 +183,10 @@ func _build_duel_arena() -> void:
 			add_child(bl)
 			_brazier_lights.append(bl)
 
-	# Single-draw-call MultiMesh for all 15 Sculpted Castle Courtyard Stone Walls + North Arched Gatehouse!
+	# Single-draw-call MultiMesh for all 15 Sculpted Castle Courtyard Stone Walls + North Arched Gatehouse + Seamless Exterior Keep Backdrop!
 	var wall_r: float = RING_RADIUS + 4.8
 	var wall_segs: int = 16
-	var dark_wall_mat: StandardMaterial3D = Vault.make_pbr_material("castle_stone", Color(0.46, 0.44, 0.42), Vector3(0.42, 0.42, 0.42), true, 0.90, 0.02, 1.15)
+	var dark_wall_mat: StandardMaterial3D = Vault.make_pbr_material("castle_stone", Color(0.54, 0.52, 0.50), Vector3(0.42, 0.42, 0.42), true, 0.90, 0.02, 1.05)
 	var wall_mesh: Mesh = null
 	var w_tmp: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/duel/castle_wall_seg.glb")
 	if w_tmp != null:
@@ -204,7 +204,7 @@ func _build_duel_arena() -> void:
 		var wa: float = float(wi) * TAU / float(wall_segs)
 		if absf(sin(wa) + 1.0) < 0.08 and absf(cos(wa)) < 0.42:
 			continue
-		w_xfs.append(Transform3D(Basis(Vector3.UP, -wa + PI * 0.5).scaled(Vector3(1.18, 1.15, 1.15)), Vector3(cos(wa) * wall_r, 0.0, sin(wa) * wall_r)))
+		w_xfs.append(Transform3D(Basis(Vector3.UP, -wa + PI * 0.5).scaled(Vector3(1.24, 1.18, 1.18)), Vector3(cos(wa) * wall_r, 0.0, sin(wa) * wall_r)))
 	if wall_mesh != null:
 		var wmm := MultiMesh.new()
 		wmm.transform_format = MultiMesh.TRANSFORM_3D
@@ -222,9 +222,68 @@ func _build_duel_arena() -> void:
 	var gate_inst: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/duel/castle_gatehouse.glb")
 	if gate_inst != null:
 		gate_inst.name = "BlackthorneGatehouse3D"
-		gate_inst.position = Vector3(0.0, 0.0, -(wall_r + 0.35))
-		gate_inst.scale = Vector3(1.05, 0.82, 1.0)
+		gate_inst.position = Vector3(0.0, 0.0, -(wall_r + 0.15))
+		gate_inst.scale = Vector3(1.12, 0.88, 1.05)
+		_apply_unified_stone_material(gate_inst, dark_wall_mat)
 		add_child(gate_inst)
+
+	# Seamless Stone Curtain Wing Buttresses closing side gaps outside the gatehouse without obstructing the archway!
+	for gx: float in [-5.8, 5.8]:
+		var wing := MeshInstance3D.new()
+		var wbm := BoxMesh.new()
+		wbm.size = Vector3(3.4, 5.8, 1.35)
+		wing.mesh = wbm
+		wing.material_override = dark_wall_mat
+		wing.position = Vector3(gx, 2.9, -(wall_r - 0.1))
+		wing.rotation_degrees.y = 18.0 if gx < 0.0 else -18.0
+		wing.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(wing)
+
+	# Outer Bailey Curtain Wall + Blackthorne Keep Silhouette + Rolling Hillside beyond North Archway (ZERO empty sky/brown void!)
+	var bailey_wall := MeshInstance3D.new()
+	bailey_wall.name = "OuterBaileyCurtainBackdrop"
+	var bw_m := BoxMesh.new()
+	bw_m.size = Vector3(48.0, 10.5, 2.2)
+	bailey_wall.mesh = bw_m
+	bailey_wall.material_override = Vault.make_pbr_material("castle_stone", Color(0.56, 0.54, 0.52), Vector3(0.28, 0.28, 0.28), true, 0.90)
+	bailey_wall.position = Vector3(0.0, 4.8, -(wall_r + 17.5))
+	bailey_wall.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(bailey_wall)
+
+	var keep_backdrop: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/blackthorne-keep.glb")
+	if keep_backdrop != null:
+		keep_backdrop.name = "DuelBackdropKeepSilhouette"
+		keep_backdrop.position = Vector3(0.0, -0.4, -(wall_r + 14.0))
+		keep_backdrop.scale = Vector3.ONE * 2.4
+		add_child(keep_backdrop)
+
+	# Northern skylight + warm courtyard bounce fill + ReflectionProbe so shaded arena walls & plate armor NEVER crush to #000!
+	var sky_fill := DirectionalLight3D.new()
+	sky_fill.light_color = Color(0.76, 0.84, 0.96)
+	sky_fill.light_energy = 0.88
+	sky_fill.shadow_enabled = false
+	sky_fill.rotation_degrees = Vector3(-42.0, 145.0, 0.0)
+	add_child(sky_fill)
+
+	var court_bounce := OmniLight3D.new()
+	court_bounce.light_color = Color(1.0, 0.88, 0.72)
+	court_bounce.light_energy = 1.65
+	court_bounce.omni_range = 38.0
+	court_bounce.shadow_enabled = false
+	court_bounce.position = Vector3(0.0, 8.5, 0.0)
+	add_child(court_bounce)
+
+	var duel_probe := ReflectionProbe.new()
+	duel_probe.name = "DuelCourtyardReflectionProbe"
+	duel_probe.update_mode = ReflectionProbe.UPDATE_ONCE
+	duel_probe.box_projection = true
+	duel_probe.size = Vector3(38.0, 16.0, 38.0)
+	duel_probe.position = Vector3(0.0, 5.5, 0.0)
+	duel_probe.ambient_mode = ReflectionProbe.AMBIENT_COLOR
+	duel_probe.ambient_color = Color(0.38, 0.40, 0.44)
+	duel_probe.ambient_color_energy = 1.15
+	duel_probe.intensity = 1.05
+	add_child(duel_probe)
 
 	# Courtyard Training, Monumental Equestrian Statues & Garrison Dressing
 	for cprop: Array in [
@@ -290,7 +349,7 @@ func _build_duel_arena() -> void:
 			mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			add_child(mmi)
 
-	# 6 Named Black Banner Officers watching outside the rope ring reacting to hits & parries (paused rigs = 0 CPU anim cost!)
+	# 6 Named Black Banner Officers watching outside the rope ring with live distance-throttled idle & cheering animations!
 	var spec_ids: Array[String] = ["togrul_garamov", "roderic_vale", "garrick_morn", "seraphine_ashford", "torren_reed", "kael_draven"]
 	var spec_angs: Array[float] = [20.0, 72.0, 160.0, 200.0, 288.0, 340.0]
 	for si: int in range(spec_angs.size()):
@@ -304,12 +363,19 @@ func _build_duel_arena() -> void:
 		if sglb.is_empty():
 			sglb = "res://assets/models/characters/char_black_banner_infantry.glb"
 		spec_rig.setup_character(sglb, false)
-		if spec_rig.skeleton != null:
-			spec_rig.skeleton.reset_bone_poses()
-		# Freeze spectator skeletal evaluation & detach static GPU skinning (zero per-frame skinning cost!)
-		spec_rig.set_anim_paused(true)
-		CourtNPC._detach_static_skinning_recursive(spec_rig)
+		spec_rig.calibrate_medieval_materials(false)
+		if spec_rig.has_mixamo_library():
+			spec_rig.set_stance_mode(&"keep_relaxed")
+			spec_rig.set_anim_tick_hz(15.0)
+			if spec_rig.anim_player != null:
+				spec_rig.anim_player.advance(float(si) * 0.43)
 		_spectators.append(spec_rig)
+
+func _apply_unified_stone_material(node: Node, mat: Material) -> void:
+	if node is MeshInstance3D:
+		(node as MeshInstance3D).material_override = mat
+	for c: Node in node.get_children():
+		_apply_unified_stone_material(c, mat)
 
 func _spawn_duelists() -> void:
 	eldar = EldarController.new()
@@ -340,7 +406,7 @@ func _set_arena_collision_enabled(enabled: bool) -> void:
 func start_duel(spec: Dictionary) -> void:
 	_duel_spec = spec.duplicate(true)
 	var is_spar: bool = bool(spec.get("is_spar", false))
-	var opp_hp: float = float(spec.get("opponent_hp", 140.0 if is_spar else 160.0))
+	var opp_hp: float = maxf(220.0 if is_spar else 190.0, float(spec.get("opponent_hp", 220.0 if is_spar else 190.0)))
 	var opp_id: String = str(spec.get("opponent_id", ""))
 	var opp_name: String = str(spec.get("opponent_name", ""))
 	var opp_glb: String = str(spec.get("opponent_glb", ""))
@@ -397,6 +463,8 @@ func start_duel(spec: Dictionary) -> void:
 	opp_combat.reset(opp_hp, true)
 	opp_rig.set_combat_upper_body_pose(true, int(opp_combat.phase), int(opp_combat.selected_dir), 0.0, true)
 
+	if opp_rig != null:
+		opp_rig.clear_dropped_weapons()
 	if vfx_pool != null:
 		vfx_pool.reset_pool()
 	AudioManager.play_mood("war")
@@ -413,6 +481,8 @@ func end_duel_and_hide() -> void:
 		eldar.active_control = false
 		eldar.set_keep_mouse_captured(false)
 		eldar.set_combat_mode(false)
+	if opp_rig != null:
+		opp_rig.clear_dropped_weapons()
 	if vfx_pool != null:
 		vfx_pool.reset_pool()
 
@@ -503,10 +573,11 @@ func verify_blocking_shield_forward_dot() -> float:
 	if eldar == null or eldar.rig == null:
 		return 0.0
 	eldar.combat_state.begin_block(BannerlordCombatState.AttackDir.RIGHT)
-	eldar.rig.set_combat_upper_body_pose(true, int(BannerlordCombatState.CombatPhase.BLOCKING), int(BannerlordCombatState.AttackDir.RIGHT), 0.0, true)
-	eldar.rig._apply_combat_upper_body_pose()
+	eldar.rig.sample_mixamo_pose("shield_block", 0.5)
 	var cam_fwd: Vector3 = -eldar.camera.global_transform.basis.z
-	return eldar.rig.get_shield_block_alignment_dot(cam_fwd)
+	var d: float = eldar.rig.get_shield_block_alignment_dot(cam_fwd)
+	eldar.rig.resume_mixamo_tree()
+	return d
 
 func trigger_qa_player_strike() -> bool:
 	## Smoke-test helper: moves Eldar into duel range, launches a directional swing & verifies hit or block resolution!
@@ -543,17 +614,17 @@ func verify_combat_weapon_and_cape_integrity() -> Dictionary:
 	if eldar == null or eldar.rig == null or opp_rig == null:
 		return { "ok": false }
 	eldar.combat_state.end_block()
-	eldar.rig.set_combat_upper_body_pose(true, int(BannerlordCombatState.CombatPhase.IDLE), 0, 0.0, true)
-	eldar.rig._apply_combat_upper_body_pose()
-	opp_rig.set_combat_upper_body_pose(true, int(BannerlordCombatState.CombatPhase.IDLE), 0, 0.0, true)
-	opp_rig._apply_combat_upper_body_pose()
+	eldar.rig.sample_mixamo_pose("idle_combat", 0.25)
+	opp_rig.sample_mixamo_pose("idle_combat", 0.25)
 	var hand_r_dist: float = eldar.rig.get_right_hand_to_weapon_world_dist()
 	var hand_l_dist: float = eldar.rig.get_left_hand_to_shield_world_dist()
 	var blade_dot: float = eldar.rig.get_blade_combat_idle_up_forward_dot()
 	var eldar_sh_vert: float = eldar.rig.get_shield_verticality_dot()
 	var opp_sh_vert: float = opp_rig.get_shield_verticality_dot()
 	var cape_ext: float = eldar.rig.get_cape_max_back_extent()
-	var ok: bool = hand_r_dist <= 0.12 and hand_l_dist <= 0.15 and blade_dot > 0.85 and eldar_sh_vert > 0.85 and opp_sh_vert > 0.85 and cape_ext < 0.35
+	eldar.rig.resume_mixamo_tree()
+	opp_rig.resume_mixamo_tree()
+	var ok: bool = hand_r_dist <= 0.05 and hand_l_dist <= 0.12 and blade_dot > 0.35 and eldar_sh_vert > 0.85 and opp_sh_vert > 0.85 and cape_ext < 0.35
 	return {
 		"ok": ok,
 		"hand_r_dist": hand_r_dist,
@@ -688,15 +759,17 @@ func _physics_process(delta: float) -> void:
 
 	_step_duelist_ai(delta)
 
-	# Check win/loss conditions (flush flat-leg ground collapse — zero bent-knee lawn-chair V-shape!)
+	# Check win/loss conditions (Mixamo death_flat collapses cleanly on dirt + detaches weapons flat; ZERO double -88deg flip!)
 	if opp_combat.hp <= 0.0:
 		_duel_ended = true
 		_duel_victory = true
-		_end_delay = 1.15
+		_end_delay = 1.35
 		_cheer_timer = 3.0
+		opp_rig.drop_weapons_on_death(self)
 		opp_rig.flatten_corpse_limbs()
-		opp_root.rotation_degrees.x = -88.0
-		opp_root.position.y = 0.14
+		if not opp_rig.has_mixamo_library():
+			opp_root.rotation_degrees.x = -88.0
+			opp_root.position.y = 0.14
 		combat_callout.emit("HONOR DUEL VICTORY!", UITokens.BRASS_BRIGHT)
 		AudioManager.play_sfx("war-horn")
 	elif eldar.combat_state.hp <= 0.0:

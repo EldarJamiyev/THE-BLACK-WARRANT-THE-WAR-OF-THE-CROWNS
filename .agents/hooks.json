@@ -1,0 +1,20 @@
+{
+  "PreToolUse": [
+    {
+      "matcher": "edit_file|write_file",
+      "command": "python tools/hooks/block_banned_hacks.py"
+    }
+  ],
+  "PostToolUse": [
+    {
+      "matcher": "edit_file|write_file",
+      "command": "python tools/hooks/gdscript_syntax_check.py"
+    }
+  ],
+  "Stop": [
+    {
+      "matcher": "*",
+      "command": "python tools/hooks/verify_release_gate.py"
+    }
+  ]
+}

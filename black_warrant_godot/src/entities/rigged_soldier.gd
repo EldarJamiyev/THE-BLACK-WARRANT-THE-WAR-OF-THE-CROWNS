@@ -3,9 +3,9 @@ extends CharacterBody3D
 ## RiggedSoldier — Real Skeletal Medieval Combatant with BoneAttachment3D Weapon Sockets,
 ## Organic Scale/Anim Variance, Directional Flank Bonus (+35%), Shieldwall Mitigation, Morale & AttackTokenManager.
 
-const MIN_SEPARATION_DIST: float = 0.88
+const MIN_SEPARATION_DIST: float = 0.92
 const MELEE_DPS_SCALE: float = 0.18
-const BRIDGE_HALF_WIDTH: float = 2.65
+const BRIDGE_HALF_WIDTH: float = 2.95
 const RIVER_HALF_Z: float = 8.4
 
 @export var unit_data: UnitData = null
@@ -162,6 +162,7 @@ func apply_damage(amount: float, dmg_type: WeaponData.DamageType, vfx_pool: VfxP
 func _init_surface_aligned_death() -> void:
 	_death_initialized = true
 	if rig != null:
+		rig.drop_weapons_on_death(get_parent() as Node3D)
 		rig.flatten_corpse_limbs()
 	_death_start_basis = basis.orthonormalized()
 	# Dual raycast (feet + forward fall point) so fallen soldiers align flush to sloped bridge steps & NEVER hover mid-air!

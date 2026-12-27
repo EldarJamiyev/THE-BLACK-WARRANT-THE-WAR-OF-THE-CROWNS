@@ -70,14 +70,16 @@ func _init_spark_pool() -> void:
 		_sparks.append(gp)
 
 func _init_bolt_pool() -> void:
+	# Grounded dark-wood & forged-iron crossbow quarrels (ZERO neon-yellow emissive vertical laser beams!)
 	var shaft := CylinderMesh.new()
-	shaft.top_radius = 0.025
-	shaft.bottom_radius = 0.03
-	shaft.height = 0.72
+	shaft.top_radius = 0.011
+	shaft.bottom_radius = 0.014
+	shaft.height = 0.46
 	var fmat := StandardMaterial3D.new()
-	fmat.albedo_color = Color(0.98, 0.84, 0.46)
-	fmat.emission_enabled = true
-	fmat.emission = Color(0.95, 0.72, 0.30) * 1.1
+	fmat.albedo_color = Color(0.24, 0.18, 0.12)
+	fmat.metallic = 0.35
+	fmat.roughness = 0.62
+	fmat.emission_enabled = false
 
 	for i: int in range(BOLT_POOL_SIZE):
 		var mi := MeshInstance3D.new()
@@ -141,7 +143,7 @@ func _physics_process(delta: float) -> void:
 			var s: Vector3 = b["start"]
 			var e: Vector3 = b["end"]
 			var p: Vector3 = s.lerp(e, t)
-			p.y += sin(t * PI) * 5.2
+			p.y += sin(t * PI) * 2.15
 			var prev: Vector3 = mi.global_position
 			mi.global_position = p
 			if p.distance_squared_to(prev) > 0.0001:

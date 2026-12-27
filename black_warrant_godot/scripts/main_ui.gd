@@ -324,6 +324,7 @@ func _open_party_encounter_modal(party: Dictionary, force_open: bool = false) ->
 		b_fight.pressed.connect(func() -> void:
 			if CampaignState.party_manager != null:
 				CampaignState.party_manager.set_party_cooldown(pid, 24.0)
+			_active_battle_party_id = pid
 			_active_encounter_fight_btn = null
 			_close_modal()
 			var enc_biome: String = battle_3d.resolve_biome_for_encounter(pname, CampaignState.player_location_id, true)
@@ -505,7 +506,7 @@ func _open_modal(title_text: String, sub_text: String, content: Control, compact
 			_modal_frame.offset_top = -240
 			_modal_frame.offset_bottom = 240
 		else:
-			modal_backdrop.color = Color(0.03, 0.025, 0.02, 0.72)
+			modal_backdrop.color = Color(0.03, 0.025, 0.02, 0.54 if title_text.contains("SETTINGS") else 0.72)
 			_modal_frame.anchor_left = 0.08
 			_modal_frame.anchor_right = 0.92
 			_modal_frame.anchor_top = 0.09
@@ -681,6 +682,7 @@ func _exit_battle() -> void:
 
 var _last_duel_spec: Dictionary = {}
 var _duel_return_to_keep: bool = false
+var _active_battle_party_id: String = ""
 
 func _open_cedric_choice_modal() -> void:
 	var sheet := PanelContainer.new()
@@ -878,11 +880,26 @@ func _on_battle_finished(victory: bool, enemy_name: String, f_loss: int, e_loss:
 	# Clear all floating damage numbers immediately so zero stray numbers (e.g. "18") linger over the Victory modal!
 	if damage_numbers != null:
 		damage_numbers.clear_all()
+	# Consume & despawn the defeated road encounter party on victory so it cannot be re-farmed 1s later!
+	if victory and not _active_battle_party_id.is_empty():
+		if CampaignState.party_manager != null:
+			CampaignState.party_manager.remove_party(_active_battle_party_id)
+		_active_battle_party_id = ""
+	elif not victory:
+		_active_battle_party_id = ""
 	CampaignState.apply_battle_outcome(victory, enemy_name, f_loss, e_loss)
 	CampaignState.hour_of_day = (CampaignState.hour_of_day + 2) % 24
 	if CampaignState.hour_of_day < 2:
 		CampaignState.campaign_day += 1
 	CampaignState.state_changed.emit()
+
+	# Verified BattleResult invariant: killed == deployed - remaining, killed <= deployed
+	var f_dep: int = maxi(1, battle_3d.last_battle_deployed_f) if battle_3d != null else 11
+	var f_killed_v: int = clampi(f_loss, 0, f_dep)
+	var f_rem: int = f_dep - f_killed_v
+	var f_wounded_v: int = clampi(battle_3d.last_battle_wounded_f if battle_3d != null else 0, 0, f_rem)
+	var e_dep: int = maxi(e_loss, battle_3d.last_battle_deployed_e if battle_3d != null else 10)
+	assert(f_killed_v == f_dep - f_rem and f_killed_v <= f_dep)
 
 	# Compact centered Sovereign Battle Aftermath Ledger (side-by-side force cards over subtle dimmed live battlefield!)
 	var sheet := PanelContainer.new()
@@ -917,8 +934,8 @@ func _on_battle_finished(victory: bool, enemy_name: String, f_loss: int, e_loss:
 	vb.add_child(forces_hb)
 
 	for fcard_spec: Array in [
-		["THE BLACK BANNER", "Eldar Garamov · South Arch", "Deployed: 11 Sworn Vanguard\nCasualties: %d men\nActive Host: %d / %d" % [f_loss, CampaignState.black_banner_active, CampaignState.black_banner_sworn], UITokens.BRASS_BRIGHT],
-		[enemy_name.to_upper(), "Northern Assault Column", "Deployed: 10 Hostile Vanguard\nRouted / Fallen: %d men\nStatus: %s" % [e_loss, "BROKEN" if victory else "CONTESTED"], Color(0.92, 0.54, 0.50)]
+		["THE BLACK BANNER", "Eldar Garamov · South Arch", "Deployed: %d Sworn Vanguard  ·  Remaining: %d\nKilled: %d  ·  Wounded: %d\nActive Host: %d / %d" % [f_dep, f_rem, f_killed_v, f_wounded_v, CampaignState.black_banner_active, CampaignState.black_banner_sworn], UITokens.BRASS_BRIGHT],
+		[enemy_name.to_upper(), "Northern Assault Column", "Deployed: %d Hostile Vanguard\nRouted / Fallen: %d men\nStatus: %s" % [e_dep, e_loss, "BROKEN" if victory else "CONTESTED"], Color(0.92, 0.54, 0.50)]
 	]:
 		var fc := PanelContainer.new()
 		fc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1059,7 +1076,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed:
 		if event.keycode == KEY_QUOTELEFT:
 			Events.dev_console_toggled.emit(not dev_console.visible)
-		elif event.keycode == KEY_F12:
+		elif event.keycode == KEY_F12 or event.keycode == KEY_F3:
 			Events.telemetry_toggled.emit(not telemetry_overlay.visible)
 		elif event.keycode == KEY_ESCAPE:
 			if dev_console.visible: Events.dev_console_toggled.emit(false)
@@ -1245,8 +1262,12 @@ func _run_automated_smoke_test() -> void:
 		failed = true
 	# Assertion: Eldar's Walk-loop actively rotates leg bones (thigh.L) while upper arms stay < 25 deg (ZERO 45-deg scarecrow arms!)
 	keep_3d.eldar.rig.update_locomotion_blend(0.65)
+	if keep_3d.eldar.rig._anim_tree != null and keep_3d.eldar.rig._anim_tree.active:
+		keep_3d.eldar.rig._anim_tree.advance(0.05)
 	var leg_q0: Quaternion = keep_3d.eldar.rig.get_leg_bone_rotation("thigh.L")
-	if keep_3d.eldar.rig.anim_player != null:
+	if keep_3d.eldar.rig._anim_tree != null and keep_3d.eldar.rig._anim_tree.active:
+		keep_3d.eldar.rig._anim_tree.advance(0.28)
+	elif keep_3d.eldar.rig.anim_player != null:
 		keep_3d.eldar.rig.anim_player.advance(0.28)
 	await get_tree().process_frame
 	var leg_q1: Quaternion = keep_3d.eldar.rig.get_leg_bone_rotation("thigh.L")

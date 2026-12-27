@@ -87,12 +87,13 @@ func _ready() -> void:
 	_interact_query.collision_mask = (1 << 5) # Layer 6: Interact
 	_interact_query.exclude = [get_rid()]
 
-	# Real rigged Eldar Garamov in dignified sheathed Keep stance (zero horizontal tray shield or drawn sword in his own hall!)
+	# Real rigged Eldar Garamov loaded strictly via Vault.get_character_glb("eldar_garamov") across Keep3D, Duel3D & Battle3D!
 	rig = WeaponSocketRig.new()
 	rig.name = "EldarKeepRig"
 	add_child(rig)
-	rig.setup_character("res://assets/models/characters/char_eldar_garamov.glb")
-	rig.apply_armor_palette(Color(0.16, 0.175, 0.21), 0.82, 0.30, Color(0.80, 0.64, 0.30))
+	var eldar_glb: String = Vault.get_character_glb("eldar_garamov")
+	rig.setup_character(eldar_glb)
+	rig.calibrate_medieval_materials(false)
 	rig.apply_character_regalia(&"eldar")
 	rig.set_stance_mode(&"keep_relaxed")
 
@@ -534,7 +535,8 @@ func _update_interaction_ray() -> void:
 			if not is_own_prop_body and hit_col != n3 and hit_pos.distance_to(target_pt) > 0.72:
 				continue
 		var stickiness: float = -0.22 if (n3 == _locked_prompt_target) else 0.0
-		var score: float = dist - (facing_dot * 3.4) + stickiness
+		var npc_priority: float = -0.55 if (n3 is CourtNPC) else (0.45 if n3.name == "ArchiveLecternInteract" else 0.0)
+		var score: float = dist - (facing_dot * 3.4) + stickiness + npc_priority
 		if score < best_score:
 			best_score = score
 			best_node = n3

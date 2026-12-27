@@ -42,9 +42,12 @@ var _couch_cd: float = 0.0
 var _trample_cd: float = 0.0
 var _visual_base_y: float = 0.0
 
+const RIDER_PELVIS_OFFSET_Y: float = 0.88
+
 func _ready() -> void:
-	collision_layer = (1 << 1) # Layer 2: Player/Mount
-	collision_mask = 1 # World/Terrain ONLY (passes freely through friendly infantry ranks!)
+	# Layer 1 while unmounted so Eldar on foot CANNOT clip into Mortuus's torso/belly; switches to Layer 2 while mounted!
+	collision_layer = 1
+	collision_mask = 1
 	floor_snap_length = 0.55
 	floor_max_angle = deg_to_rad(52.0)
 
@@ -58,7 +61,7 @@ func _ready() -> void:
 
 	saddle_seat = Node3D.new()
 	saddle_seat.name = "SaddleSeat3D"
-	saddle_seat.position = Vector3(0.0, 1.35, 0.05)
+	saddle_seat.position = Vector3(0.0, 1.42, 0.04)
 	add_child(saddle_seat)
 
 	_build_destrier_visual()
@@ -132,21 +135,49 @@ func mount_rider(eldar_ctrl: EldarController) -> bool:
 	if is_dead or eldar_ctrl == null or is_mounted():
 		return false
 	rider = eldar_ctrl
+	collision_layer = (1 << 1) # Switch off Layer 1 while mounted so rider SpringArm never collides with own horse
 	current_gait = Gait.WALK
 	rider.set_mounted_on(self)
+	_sync_rider_to_saddle()
 	AudioManager.play_sfx("war-horn")
 	return true
+
+func _sync_rider_to_saddle() -> void:
+	if not is_mounted() or saddle_seat == null:
+		return
+	# Seat rider pelvis cleanly onto Mortuus saddle_seat (y ~= 1.42m -> rider root y ~= horse_y + 0.54m, boots above ground!)
+	rider.global_position = saddle_seat.global_position - Vector3(0.0, RIDER_PELVIS_OFFSET_Y, 0.0)
 
 func dismount_rider() -> bool:
 	if not is_mounted():
 		return false
 	var old_rider: EldarController = rider
 	rider = null
+	collision_layer = 1 # Solid obstacle again while unmounted so rider never walks inside horse belly
 	couched_lance_active = false
 	current_gait = Gait.HALT
-	var side_off: Vector3 = Basis(Vector3.UP, _yaw).x * -1.35
+	var right_v: Vector3 = Basis(Vector3.UP, _yaw).x
+	var fwd_v: Vector3 = -Basis(Vector3.UP, _yaw).z
+	var candidates: Array[Vector3] = [
+		global_position - right_v * 1.45,
+		global_position + right_v * 1.45,
+		global_position - fwd_v * 1.75
+	]
+	var chosen_pos: Vector3 = candidates[0] + Vector3(0.0, 0.08, 0.0)
+	if is_inside_tree():
+		var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
+		for cand: Vector3 in candidates:
+			var wall_q := PhysicsRayQueryParameters3D.create(global_position + Vector3(0.0, 1.0, 0.0), cand + Vector3(0.0, 1.0, 0.0), 1, [get_rid(), old_rider.get_rid()])
+			if not space.intersect_ray(wall_q).is_empty():
+				continue
+			var fl_q := PhysicsRayQueryParameters3D.create(cand + Vector3(0.0, 2.5, 0.0), cand + Vector3(0.0, -3.5, 0.0), 1, [get_rid(), old_rider.get_rid()])
+			var fl_h: Dictionary = space.intersect_ray(fl_q)
+			if not fl_h.is_empty():
+				var hp: Vector3 = fl_h.get("position", cand) as Vector3
+				chosen_pos = Vector3(hp.x, hp.y + 0.05, hp.z)
+				break
 	old_rider.set_mounted_on(null)
-	old_rider.global_position = global_position + side_off + Vector3(0.0, 0.15, 0.0)
+	old_rider.global_position = chosen_pos
 	return true
 
 func toggle_couched_lance() -> bool:
@@ -228,15 +259,17 @@ func _physics_process(delta: float) -> void:
 		velocity.y -= GRAVITY * delta
 	move_and_slide()
 
-	# Organic gallop bob & pitch motion on visual charger
+	# Organic gallop bob, pitch & banking motion on visual charger
 	if horse_visual != null:
 		var spd_n: float = clampf(absf(current_speed) / 13.8, 0.0, 1.0)
 		_stride_phase += delta * lerpf(1.5, 13.5, spd_n)
-		horse_visual.position.y = _visual_base_y + absf(sin(_stride_phase)) * 0.14 * spd_n
-		horse_visual.rotation.x = sin(_stride_phase) * 0.08 * spd_n
+		horse_visual.position.y = _visual_base_y + absf(sin(_stride_phase)) * 0.12 * spd_n
+		horse_visual.rotation.x = sin(_stride_phase) * 0.07 * spd_n
+		var steer_bank: float = Input.get_axis(&"move_right", &"move_left") if is_mounted() else 0.0
+		horse_visual.rotation.z = lerpf(horse_visual.rotation.z, steer_bank * 0.14 * spd_n, 1.0 - exp(-8.0 * delta))
 
 	if is_mounted():
-		rider.global_position = saddle_seat.global_position
+		_sync_rider_to_saddle()
 		if current_speed >= TRAMPLE_MIN_SPEED and _trample_cd <= 0.0:
 			_trample_cd = 0.28
 			charge_trample_tick.emit(global_position + fwd * 1.15, current_speed)
