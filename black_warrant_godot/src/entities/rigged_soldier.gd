@@ -3,10 +3,10 @@ extends CharacterBody3D
 ## RiggedSoldier — Real Skeletal Medieval Combatant with BoneAttachment3D Weapon Sockets,
 ## Organic Scale/Anim Variance, Directional Flank Bonus (+35%), Shieldwall Mitigation, Morale & AttackTokenManager.
 
-const MIN_SEPARATION_DIST: float = 0.92
+const MIN_SEPARATION_DIST: float = 0.96
 const MELEE_DPS_SCALE: float = 0.18
-const BRIDGE_HALF_WIDTH: float = 2.95
-const RIVER_HALF_Z: float = 8.4
+const BRIDGE_HALF_WIDTH: float = 4.42
+const RIVER_HALF_Z: float = 9.4
 
 @export var unit_data: UnitData = null
 
@@ -240,20 +240,20 @@ func _compute_separation(all_units: Array[RiggedSoldier]) -> Vector3:
 func _resolve_waypoint(target_pos: Vector3) -> Vector3:
 	if is_open_field:
 		return target_pos
-	# Clean widened bridge stair funnel: strictly forward centerline through south/north stairs (zero stair-lip deadlock!)
+	# Widened 9.2m cobbled arch bridge funnel: 4 clean parallel lanes (zero staircase deadlock or bank stalling!)
 	var my_z: float = global_position.z
 	var tgt_z: float = target_pos.z
-	var lane_x: float = clampf(float((unit_index % 4) - 1.5) * 0.72, -1.55, 1.55)
-	if my_z > 5.5 and tgt_z < 4.5:
-		if absf(global_position.x) > 1.95 and my_z > 8.2:
-			return Vector3(lane_x, global_position.y, 8.8)
+	var lane_x: float = clampf(float((unit_index % 4) - 1.5) * 1.45, -3.25, 3.25)
+	if my_z > 6.5 and tgt_z < 5.5:
+		if absf(global_position.x) > 3.65 and my_z > 9.4:
+			return Vector3(lane_x, global_position.y, 10.2)
 		return Vector3(lane_x, global_position.y, -1.2)
-	if my_z < -5.5 and tgt_z > -4.5:
-		if absf(global_position.x) > 1.95 and my_z < -8.2:
-			return Vector3(lane_x, global_position.y, -8.8)
+	if my_z < -6.5 and tgt_z > -5.5:
+		if absf(global_position.x) > 3.65 and my_z < -9.4:
+			return Vector3(lane_x, global_position.y, -10.2)
 		return Vector3(lane_x, global_position.y, 1.2)
-	if absf(my_z) <= 8.2 and ((my_z > 0.0 and tgt_z < -1.5) or (my_z < 0.0 and tgt_z > 1.5)):
-		return Vector3(lane_x, global_position.y, clampf(tgt_z, -7.0, 7.0))
+	if absf(my_z) <= 9.2 and ((my_z > 0.0 and tgt_z < -1.5) or (my_z < 0.0 and tgt_z > 1.5)):
+		return Vector3(lane_x, global_position.y, clampf(tgt_z, -8.2, 8.2))
 	if nav_agent != null and nav_agent.is_inside_tree():
 		if _nav_repath_timer <= 0.0:
 			nav_agent.target_position = target_pos
@@ -322,23 +322,23 @@ func step_ai(delta: float, all_units: Array[RiggedSoldier], order: String, token
 				move_mult = 0.25
 			elif order == "charge":
 				move_mult = 1.52
-				# Explicit bridge-crest intermediate waypoint (x=lane_x, z=0.0) so 100% of south-bank units climb cleanly onto the arch!
+				# Explicit bridge-crest intermediate waypoint across 4 parallel lanes so 100% of south-bank units charge smoothly!
 				if not is_open_field and global_position.z > 3.5:
-					var lane_cx: float = clampf(float((unit_index % 4) - 1.5) * 0.68, -1.5, 1.5)
+					var lane_cx: float = clampf(float((unit_index % 4) - 1.5) * 1.45, -3.25, 3.25)
 					desired_target = Vector3(lane_cx, global_position.y, 0.0)
 			elif order == "shieldwall" and not is_ranged and not is_open_field:
-				# Disciplined 2-rank Shieldwall HOLDS firmly at the south bridgehead crest (z = 5.4..6.6) until hostiles enter melee range!
-				var local_i: int = maxi(0, unit_index)
+				# Disciplined 2-rank Shieldwall HOLDS firmly across the widened 9.2m south bridgehead (z = 9.2..10.8)!
+				var local_i: int = maxi(0, unit_index - 1)
 				var slot_col: int = local_i % 4
 				var slot_row: int = mini(1, int(local_i / 4))
-				var slot_x: float = lerpf(-1.60, 1.60, float(slot_col) / 3.0)
-				var slot_z: float = 5.4 + float(slot_row) * 1.25
+				var slot_x: float = lerpf(-3.15, 3.15, float(slot_col) / 3.0)
+				var slot_z: float = 9.2 + float(slot_row) * 1.55
 				var slot_pos := Vector3(slot_x, global_position.y, slot_z)
-				if global_position.distance_to(slot_pos) > 0.75 and dist > 3.4:
+				if global_position.distance_to(slot_pos) > 0.72 and dist > 3.4:
 					desired_target = slot_pos
 					move_mult = 1.05
-				elif dist > 3.4 and _target_unit.global_position.z < 2.2:
-					# Hold tight defensive shieldwall on south crest (does NOT rush up the arch!)
+				elif dist > 3.4 and _target_unit.global_position.z < 5.0:
+					# Hold tight defensive shieldwall on south crest with raised shields
 					var face_b: Basis = Basis.looking_at(dir_enemy, Vector3.UP).orthonormalized()
 					var cur_q: Quaternion = basis.orthonormalized().get_rotation_quaternion()
 					basis = Basis(cur_q.slerp(face_b.get_rotation_quaternion(), 1.0 - exp(-10.0 * delta))).orthonormalized()

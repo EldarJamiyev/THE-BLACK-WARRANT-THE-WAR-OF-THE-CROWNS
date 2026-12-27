@@ -906,18 +906,43 @@ static func _apply_war_standard_cloth_shader(node: Node) -> void:
 	if node is MeshInstance3D:
 		var mi: MeshInstance3D = node as MeshInstance3D
 		if mi.mesh != null:
+			var is_cloth_mesh: bool = false
+			var total_v: int = 0
 			for s_i: int in range(mi.mesh.get_surface_count()):
 				var smat: Material = mi.get_active_material(s_i)
 				var mname: String = smat.resource_name.to_lower() if smat != null else ""
-				if mname.contains("cloth") or mname.contains("banner"):
-					if _cape_shader != null:
-						var sm := ShaderMaterial.new()
-						sm.shader = _cape_shader
-						sm.set_shader_parameter("cloth_color", Color(0.10, 0.10, 0.12))
-						sm.set_shader_parameter("trim_color", Color(0.56, 0.14, 0.14))
-						sm.set_shader_parameter("wind_strength", 0.085)
-						sm.set_shader_parameter("wind_speed", 3.2)
-						mi.set_surface_override_material(s_i, sm)
+				if mname.contains("cloth") or mname.contains("banner") or mi.name.to_lower().contains("cloth") or mi.name.to_lower().contains("banner"):
+					is_cloth_mesh = true
+				var arrs: Array = mi.mesh.surface_get_arrays(s_i)
+				if arrs.size() > Mesh.ARRAY_VERTEX and arrs[Mesh.ARRAY_VERTEX] is PackedVector3Array:
+					total_v += (arrs[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
+			if is_cloth_mesh and _cape_shader != null:
+				var sm := ShaderMaterial.new()
+				sm.shader = _cape_shader
+				sm.set_shader_parameter("cloth_color", Color(0.10, 0.10, 0.12))
+				sm.set_shader_parameter("trim_color", Color(0.56, 0.14, 0.14))
+				sm.set_shader_parameter("wind_strength", 0.095)
+				sm.set_shader_parameter("wind_speed", 3.1)
+				sm.set_shader_parameter("move_sway", 0.38)
+				if total_v < 48:
+					# Replace low-vertex rigid slab banner with a richly subdivided 8x12 (117-vert) wind-rippled cloth mesh!
+					var aabb: AABB = mi.mesh.get_aabb()
+					var pm := PlaneMesh.new()
+					pm.size = Vector2(maxf(0.42, maxf(aabb.size.x, aabb.size.z)), maxf(0.78, aabb.size.y))
+					pm.subdivide_width = 8
+					pm.subdivide_depth = 12
+					var cloth_sub := MeshInstance3D.new()
+					cloth_sub.name = "WarStandardCloth3D"
+					cloth_sub.mesh = pm
+					cloth_sub.material_override = sm
+					cloth_sub.position = aabb.get_center()
+					cloth_sub.rotation_degrees = Vector3(90.0, 0.0, 0.0)
+					mi.mesh = null
+					mi.add_child(cloth_sub)
+					return
+				else:
+					for s_i2: int in range(mi.mesh.get_surface_count()):
+						mi.set_surface_override_material(s_i2, sm)
 	for c: Node in node.get_children():
 		_apply_war_standard_cloth_shader(c)
 
