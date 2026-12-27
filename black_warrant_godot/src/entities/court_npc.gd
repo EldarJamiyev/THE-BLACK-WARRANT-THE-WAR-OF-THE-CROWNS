@@ -33,12 +33,16 @@ func setup_npc(cid: String, dname: String, rtitle: String, glb: String, wid: Str
 
 	rig = WeaponSocketRig.new()
 	add_child(rig)
-	rig.setup_character(char_glb)
-	if archetype == &"cedric":
+	rig.setup_character(char_glb, false)
+	if archetype == &"sculpted":
+		# Preserve full artist-painted PBR textures on custom sculpted canonical cast models!
+		pass
+	elif archetype == &"cedric":
 		rig.apply_armor_palette(armor_tint, 0.62, 0.40)
+		rig.apply_character_regalia(archetype)
 	else:
 		_apply_courtier_garb_palette(rig, archetype)
-	rig.apply_character_regalia(archetype)
+		rig.apply_character_regalia(archetype)
 	rig.set_stance_mode(stance)
 	if not weapon_id.is_empty():
 		rig.equip_weapon(WeaponData.make_preset(weapon_id))

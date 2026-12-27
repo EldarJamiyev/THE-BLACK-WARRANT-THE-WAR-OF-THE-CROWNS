@@ -176,9 +176,33 @@ func _build_great_hall() -> void:
 	if throne_inst != null:
 		throne_inst.name = "SovereignThroneChair3D"
 		throne_inst.position = Vector3(0.0, 0.0, -4.45)
+		throne_inst.scale = Vector3.ONE * 0.90
 		_set_shadows_recursive(throne_inst, false)
 		add_child(throne_inst)
-	_add_contact_shadow(Vector3(0.0, 0.015, -4.45), Vector2(1.55, 1.35), 0.58)
+	_add_contact_shadow(Vector3(0.0, 0.015, -4.45), Vector2(2.10, 1.75), 0.62)
+
+	# King Erik XIV Gilded Parade Shield Crest mounted proudly above the North Hearth Mantle!
+	var crest_sh: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/keep/parade_shield_crest.glb")
+	if crest_sh != null:
+		crest_sh.name = "SovereignHearthShieldCrest3D"
+		crest_sh.position = Vector3(0.0, 4.75, -13.95)
+		crest_sh.rotation_degrees = Vector3(0.0, 0.0, 0.0)
+		_set_shadows_recursive(crest_sh, false)
+		add_child(crest_sh)
+
+	# Sculpted Medieval Wall Shields flanking the Great Hall hearth & armory walls
+	for ws_spec: Array in [
+		[Vector3(-4.5, 4.1, -14.75), Vector3(0.0, 0.0, 0.0)],
+		[Vector3(4.5, 4.1, -14.75), Vector3(0.0, 0.0, 0.0)],
+		[Vector3(9.45, 3.6, -2.5), Vector3(0.0, -90.0, 0.0)],
+		[Vector3(9.45, 3.6, 2.5), Vector3(0.0, -90.0, 0.0)]
+	]:
+		var wsh: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/keep/wall_shield_medieval.glb")
+		if wsh != null:
+			wsh.position = ws_spec[0] as Vector3
+			wsh.rotation_degrees = ws_spec[1] as Vector3
+			_set_shadows_recursive(wsh, false)
+			add_child(wsh)
 
 	# Roaring Artist-Sculpted Stone Hearth Fireplace at North End with Campfire Logs & GPUParticles3D Flames
 	_build_roaring_hearth(stone_mat, pillar_mat, brass_mat, crimson_mat, oak_mat)
@@ -531,11 +555,12 @@ func _build_armory_rack(_oak_mat: Material, _brass_mat: Material, _dark_iron_mat
 		_set_shadows_recursive(anvil_glb, false)
 		add_child(anvil_glb)
 
-	# Mount actual 3D Blackthorne weapons visibly at the Armory Stand
+	# Mount actual 3D Blackthorne weapons + Sovereign Sword of Victory relic at the Armory Stand
 	var rack_weapons: Array = [
 		["res://assets/models/weapons/wpn_garamov_longsword.glb", Vector3(6.05, 1.05, -0.78), Vector3(0.0, 90.0, 12.0)],
 		["res://assets/models/weapons/wpn_black_banner_halberd.glb", Vector3(6.05, 0.95, 0.0), Vector3(0.0, 90.0, 8.0)],
-		["res://assets/models/weapons/wpn_kite_shield.glb", Vector3(5.98, 1.15, 0.82), Vector3(0.0, -90.0, 0.0)]
+		["res://assets/models/weapons/wpn_kite_shield.glb", Vector3(5.98, 1.15, 0.82), Vector3(0.0, -90.0, 0.0)],
+		["res://assets_3d/keep/sword_of_victory.glb", Vector3(6.22, 0.15, -1.35), Vector3(0.0, -90.0, 0.0)]
 	]
 	for rw: Variant in rack_weapons:
 		var a: Array = rw as Array
@@ -1074,12 +1099,22 @@ func _spawn_eldar_and_court() -> void:
 	add_child(eldar)
 	eldar.rig.rotation_degrees.y = 180.0
 
-	# Councilors gathered naturally around the Carved Oak War Table in authentic unhelmeted courtier attire!
+	# Full Canonical Blackthorne Royal Court & Black Banner Officer Assembly (All unique custom sculpted characters!)
 	var npcs: Array = [
-		["aliya_jamiyeva", "Aliya Jamiyeva", "Sovereign Consort", Vector3(-3.0, 0.0, -3.5), 24.0, "res://assets/models/characters/char_aliya_noble.glb", "", &"aliya_regal", Color(0.38, 0.16, 0.21), &"aliya"],
-		["cedric_ravenshield", "Cedric Ravenshield", "Black Banner Marshal", Vector3(3.0, 0.0, -3.5), -24.0, "res://assets/models/characters/char_black_banner_infantry.glb", "wpn_black_banner_halberd", &"halberd_guard", Color(0.20, 0.22, 0.26), &"cedric"],
+		["aliya_jamiyeva", "Aliya Jamiyeva", "Sovereign Consort", Vector3(-3.0, 0.0, -3.5), 24.0, "res://assets/models/characters/char_aliya_noble.glb", "", &"none", Color.WHITE, &"sculpted"],
+		["cedric_ravenshield", "Cedric Ravenshield", "Black Banner Marshal", Vector3(3.0, 0.0, -3.5), -24.0, "res://assets/models/characters/char_cedric_ravenshield.glb", "", &"none", Color.WHITE, &"sculpted"],
 		["korvin_varga", "Korvin Varga", "Deep Reach Master Engineer", Vector3(-3.5, 0.0, -0.4), 48.0, "res://assets/models/characters/char_korvin_engineer.glb", "", &"councilor_formal", Color(0.30, 0.26, 0.21), &"korvin"],
-		["alistair_penrose", "Lord Alistair Penrose", "House Chancellor", Vector3(3.5, 0.0, -0.2), -48.0, "res://assets/models/characters/char_alistair_chancellor.glb", "", &"councilor_formal", Color(0.26, 0.20, 0.15), &"alistair"]
+		["alistair_penrose", "Lord Alistair Penrose", "House Chancellor", Vector3(3.5, 0.0, -0.2), -48.0, "res://assets/models/characters/char_alistair_chancellor.glb", "", &"councilor_formal", Color(0.26, 0.20, 0.15), &"alistair"],
+		["serella_garamov", "Serella Garamov", "House Advisor", Vector3(-3.3, 0.0, -6.2), 18.0, "res://assets/models/characters/char_serella_garamov.glb", "", &"none", Color.WHITE, &"sculpted"],
+		["togrul_garamov", "Toğrul Garamov", "Personal Champion", Vector3(3.3, 0.0, -6.2), -18.0, "res://assets/models/characters/char_togrul_garamov.glb", "", &"none", Color.WHITE, &"sculpted"],
+		["seraphine_ashford", "Dame Seraphine Ashford", "Black Banner Officer", Vector3(-4.5, 0.0, 2.2), 68.0, "res://assets/models/characters/char_seraphine_ashford.glb", "", &"none", Color.WHITE, &"sculpted"],
+		["torren_reed", "Captain Torren Reed", "Banner Scoutmaster", Vector3(4.5, 0.0, 2.2), -68.0, "res://assets/models/characters/char_torren_reed.glb", "", &"none", Color.WHITE, &"sculpted"],
+		["kael_draven", "Ser Kael Draven", "Black Banner Officer", Vector3(-4.5, 0.0, 4.8), 78.0, "res://assets/models/characters/char_kael_draven.glb", "", &"none", Color.WHITE, &"sculpted"],
+		["aldwin_crowe", "Ser Aldwin Crowe", "Black Banner Officer", Vector3(4.5, 0.0, 4.8), -78.0, "res://assets/models/characters/char_aldwin_crowe.glb", "", &"none", Color.WHITE, &"sculpted"],
+		["lucien_veyne", "Lord Lucien Veyne", "Senior Officer", Vector3(-4.6, 0.0, -9.2), 26.0, "res://assets/models/characters/char_lucien_veyne.glb", "", &"none", Color.WHITE, &"sculpted"],
+		["harlan_wycliffe", "Harlan Wycliffe", "Black Banner Officer", Vector3(4.6, 0.0, -9.2), -26.0, "res://assets/models/characters/char_harlan_wycliffe.glb", "", &"none", Color.WHITE, &"sculpted"],
+		["edric_stoneward", "Master Edric Stoneward", "Engineering Chief", Vector3(-5.2, 0.0, -2.8), 72.0, "res://assets/models/characters/char_edric_stoneward.glb", "", &"none", Color.WHITE, &"sculpted"],
+		["tavian_rusk", "Tavian Rusk", "Sergeant Major", Vector3(5.0, 0.0, -2.8), -72.0, "res://assets/models/characters/char_tavian_rusk.glb", "", &"none", Color.WHITE, &"sculpted"]
 	]
 	_npc_head_bones.clear()
 	_npc_head_rests.clear()

@@ -194,8 +194,12 @@ func _build_duel_arena() -> void:
 		gate_inst.scale = Vector3(1.05, 0.82, 1.0)
 		add_child(gate_inst)
 
-	# Courtyard Training & Garrison Dressing (Well, Archery Target, Siege Ballista, Supply Cart & Barrels)
+	# Courtyard Training, Monumental Equestrian Statues & Garrison Dressing
 	for cprop: Array in [
+		["res://assets_3d/duel/equestrian_monument.glb", Vector3(-7.6, 0.0, -13.6), 24.0, 1.0],
+		["res://assets_3d/duel/equestrian_monument.glb", Vector3(7.6, 0.0, -13.6), -24.0, 1.0],
+		["res://assets/models/characters/char_strong_knight_guard.glb", Vector3(-4.2, 0.0, -13.2), 12.0, 1.0],
+		["res://assets/models/characters/char_champion_duelist.glb", Vector3(4.2, 0.0, -13.2), -12.0, 1.0],
 		["res://assets_3d/duel/courtyard_well.glb", Vector3(-11.8, 0.0, -7.2), 25.0, 1.0],
 		["res://assets_3d/duel/archery_target.glb", Vector3(11.6, 0.0, -6.4), -48.0, 1.0],
 		["res://assets_3d/duel/siege_ballista.glb", Vector3(-12.2, 0.0, 6.2), 55.0, 0.92],
