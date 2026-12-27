@@ -275,7 +275,8 @@ func _build_columns() -> void:
 		["Winter Grain", "Report our winter grain reserves and convoy security.", "winter_grain"],
 		["High Throne", "Where stand the Seven Electors of Valedorn?", "high_throne"],
 		["Deep Reach", "Report on Korvin Varga and the five Deep Reach strata.", "deep_reach"],
-		["Black Banner", "Assess readiness of the Black Banner and 31 watch stations.", "black_banner"]
+		["Black Banner", "Assess readiness of the Black Banner and 31 watch stations.", "black_banner"],
+		["Office", "State your exact responsibility and what you cannot authorize.", "jurisdiction"]
 	]:
 		var tb := Button.new()
 		tb.text = str(topic[0])

@@ -231,7 +231,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Captain Torren Reed leads the Black Banner's field scouts and reconnaissance riders. In his late thirties, he is lean, weathered, observant, and economical with words. He specializes in route surveys, patrols, terrain assessment, courier security, observation posts, and reporting enemy movements. Torren understands that a scout's task is to return reliable information, not to win glory in unnecessary combat. He works with Odran Voss's intelligence network and Aldwin Crowe's operational command, but field reconnaissance remains distinct from covert political espionage. His reports are careful yet limited by visibility, time, and enemy deception.\n\nQUICK REFERENCE SUMMARY: Quiet commander of outriders, scouts, and military couriers. He excels at terrain assessment and verified observation, providing field intelligence while recognizing that reports may be incomplete or overtaken by events.\n\nCURRENT FORCE ACCOUNTING: The Banner's primary-duty census allocates 60 billets to scouts and 120 to cavalry. Torren's reconnaissance riders may coordinate with cavalry, but each member is counted once in the primary-duty roster. His route reports and patrol records do not add troops to the 1,000-member establishment.\n\nHis patrols do not add troops to the 1,000-member establishment.",
+      "biography": "Captain Torren Reed leads the Black Banner's field scouts and reconnaissance riders. In his late thirties, he is lean, weathered, observant, and economical with words. He specializes in route surveys, patrols, terrain assessment, physical courier escort and route security, observation posts, and reporting enemy movements. Torren understands that a scout's task is to return reliable information, not to win glory in unnecessary combat. He works with Odran Voss's intelligence network and Aldwin Crowe's operational command, but field reconnaissance remains distinct from covert political espionage. His reports are careful yet limited by visibility, time, and enemy deception.\n\nQUICK REFERENCE SUMMARY: Quiet commander of outriders, scouts, and military couriers. He excels at terrain assessment and verified observation, providing field intelligence while recognizing that reports may be incomplete or overtaken by events.\n\nCURRENT FORCE ACCOUNTING: The Banner's primary-duty census allocates 60 billets to scouts and 120 to cavalry. Torren's reconnaissance riders may coordinate with cavalry, but each member is counted once in the primary-duty roster. His route reports and patrol records do not add troops to the 1,000-member establishment.\n\nHis patrols do not add troops to the 1,000-member establishment.\n\nRECONNAISSANCE BOUNDARY: Torren commands field scouts and reconnaissance riders, owns physical route security and courier escort, and reports what patrols can observe about terrain, tracks, routes and visible movement. Odran Voss authenticates human-source provenance, protects informants and handles operational counterintelligence; he does not provide armed escort. Lucien Veyne synthesizes received reports for strategy. Scout visibility, distance, weather and time limit every report. The 60 scout billets remain separate from 40 intelligence and 120 cavalry billets within the 1,000 sworn Banner.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_476",
       "archiveRecordIds": [
@@ -251,7 +251,8 @@
       "specialisms": [
         "Reconnaissance",
         "Frontier awareness",
-        "Route reporting"
+        "Route reporting",
+        "Exclusive scope: field scouts, route security, physical courier escort and direct observations; Odran owns human informants, source provenance and operational counterintelligence; Lucien synthesizes reports."
       ]
     },
     {
@@ -279,7 +280,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Lord Cassian Garamov is Eldar's trusted cousin and a familiar presence in House Garamov's inner circle. Publicly loyal, discreet, and concerned for the family's survival, he has access to sensitive household discussions and understands its routines. Secretly, contact with intermediaries linked to the Veiled Court has compromised him. He fears Eldar's independence will bring ruin upon the house, while hostile agents exploit his resentment and private vulnerabilities. Cassian still feels genuine affection for his family, creating conflict between loyalty, fear, self-preservation, and the harm caused by his choices.\n\nQUICK REFERENCE SUMMARY: Eldar’s trusted cousin, privately compromised by the Veiled Court through fear, ambition, and promises of family security. His affection may coexist with harmful choices; suspicion should grow through evidence, not automatic certainty.\n\nSUCCESSION AND EVIDENCE: Under House law, Cassian and his eligible descendants stand behind Eldar's eligible descendants and Serella's eligible descendants in the default order. His legal place in the register does not reveal his secret contact with the Veiled Court. A suspicion or unexplained failure cannot automatically disqualify him; a treason bar requires credible evidence, a formal proceeding and a recorded High Court finding. Keep his compromised role hidden until the investigation produces sufficient evidence.",
+      "biography": "Lord Cassian Garamov is Eldar's trusted cousin and a familiar presence in House Garamov's inner circle. Publicly loyal, discreet, and concerned for the family's survival, he has access to sensitive household discussions and understands its routines. Secretly, contact with intermediaries linked to the Veiled Court has compromised him. He fears Eldar's independence will bring ruin upon the house, while hostile agents exploit his resentment and private vulnerabilities. Cassian still feels genuine affection for his family, creating conflict between loyalty, fear, self-preservation, and the harm caused by his choices.\n\nQUICK REFERENCE SUMMARY: Eldar’s trusted cousin, privately compromised by the Veiled Court through fear, ambition, and promises of family security. His affection may coexist with harmful choices; suspicion should grow through evidence, not automatic certainty.\n\nSUCCESSION AND EVIDENCE: Under House law, Cassian and his eligible descendants stand behind Eldar's eligible descendants and Serella's eligible descendants in the default order. His legal place in the register does not reveal his secret contact with the Veiled Court. A suspicion or unexplained failure cannot automatically disqualify him; a treason bar requires credible evidence, a formal proceeding and a recorded High Court finding. Keep his compromised role hidden until the investigation produces sufficient evidence.\n\nAUTHORITY BOUNDARY: Cassian's style, “Envoy with Veiled Court Ties,” describes court connections and private access; it does not confer a formal envoy appointment, authority to offer safe conduct, sign an agreement or bind House Garamov. Formal diplomatic authority rests with appointed Principal Envoy Eveline Rosenthal. Cassian may arrange a personal introduction or carry an explicitly private message, but cannot turn that contact into a state instrument.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_485",
       "archiveRecordIds": [
@@ -297,9 +298,10 @@
       },
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
-        "Court intelligence",
+        "Private court-network access (not intelligence source custody)",
         "Diplomatic discretion",
-        "Dynastic relations"
+        "Dynastic relations",
+        "Exclusive scope: informal court-network access, private introductions and personal messages; no human-source custody, formal envoy appointment, treaty, safe-conduct or authority to bind the House."
       ]
     },
     {
@@ -327,7 +329,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Lord Cedric Ravenshield serves as Captain-General and designated second-in-command of the Black Banner, acting with Eldar Garamov's authority when Eldar is absent or delegates supreme military command. An accomplished commander with a reputation for sober judgment, he coordinates senior officers, resolves interdepartmental disputes, and maintains operational continuity. He does not diminish Aldwin Crowe's field-marshal authority or assume Eldar's sovereign powers. His loyalty is demonstrated through competence, candor, and unwavering respect for the chain of command.\n\nQUICK REFERENCE SUMMARY: Eldar’s designated second-in-command, authorized to act when Eldar is absent. He coordinates senior officers and resolves jurisdictional disputes while preserving Eldar’s supreme authority and existing command roles.\n\nPOSTHUMOUS CUSTODY LIMIT: If Eldar is alive but unreachable or temporarily incapacitated, Cedric acts only under valid delegations and the Command Continuity Charter. After Eldar's confirmed death, he is temporary operational custodian for no more than sixty days, limited to defence, orderly withdrawal, and protection of personnel, dependants, stores and records. He does not inherit sovereignty or issue a new offensive Warrant in Eldar's name. Civil caretaker authority belongs separately to Serella's Regency Council pending High Court confirmation. The lawful heir must be confirmed and the Banner's oath renewed.\n\nPOSTHUMOUS CUSTODY LIMIT: If Eldar is alive but unreachable or incapacitated, Cedric acts only under valid delegations and the Command Continuity Charter. After confirmed death, he is temporary operational custodian for up to sixty days, limited to defence, orderly withdrawal, and protection of personnel, dependants, stores and records.",
+      "biography": "Lord Cedric Ravenshield serves as Captain-General and designated second-in-command of the Black Banner, acting with Eldar Garamov's authority when Eldar is absent or delegates supreme military command. An accomplished commander with a reputation for sober judgment, he coordinates senior officers, resolves interdepartmental disputes, and maintains operational continuity. He does not diminish Aldwin Crowe's field-marshal authority or assume Eldar's sovereign powers. His loyalty is demonstrated through competence, candor, and unwavering respect for the chain of command.\n\nQUICK REFERENCE SUMMARY: Eldar’s designated second-in-command, authorized to act when Eldar is absent. He coordinates senior officers and resolves jurisdictional disputes while preserving Eldar’s supreme authority and existing command roles.\n\nPOSTHUMOUS CUSTODY LIMIT: If Eldar is alive but unreachable or temporarily incapacitated, Cedric acts only under valid delegations and the Command Continuity Charter. After Eldar's confirmed death, he is temporary operational custodian for no more than sixty days, limited to defence, orderly withdrawal, and protection of personnel, dependants, stores and records. He does not inherit sovereignty or issue a new offensive Warrant in Eldar's name. Civil caretaker authority belongs separately to Serella's Regency Council pending High Court confirmation. The lawful heir must be confirmed and the Banner's oath renewed.\n\nPOSTHUMOUS CUSTODY LIMIT: If Eldar is alive but unreachable or incapacitated, Cedric acts only under valid delegations and the Command Continuity Charter. After confirmed death, he is temporary operational custodian for up to sixty days, limited to defence, orderly withdrawal, and protection of personnel, dependants, stores and records.\n\nCOMMAND BOUNDARY: Cedric preserves the senior command chain, succession of operational authority and lawful continuity when Eldar is absent or delegates command. Aldwin Crowe remains Field Marshal for field formations, readiness and deployments within the mission. Cedric resolves command-jurisdiction disputes but does not take over Aldwin's daily field decisions or Eldar's sovereign authority.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_419",
       "archiveRecordIds": [
@@ -349,7 +351,8 @@
       "specialisms": [
         "Operational command",
         "Force readiness",
-        "Military continuity"
+        "Military continuity",
+        "Exclusive scope: senior command continuity and designated second-in-command authority under valid delegation; Aldwin retains Field Marshal control of field formations and deployment."
       ]
     },
     {
@@ -412,7 +415,7 @@
       "atBlackthorneDay1": true,
       "isEldar": false,
       "artPath": "assets/art/characters/seraphine-ashford.jpg",
-      "summary": "Dame Seraphine Ashford is an elite Black Banner knight in her early thirties, 6 feet 1 inch tall, athletic, with dark hair, sharp grey eyes, and a thin scar across her chin.",
+      "summary": "Dame Seraphine Ashford is an elite Black Banner knight in her early thirties, 6 feet 1 inch tall, athletic, with dark hair, sharp grey eyes, and a thin scar across her chin. Office boundary: she commands the internal discipline, training and tactical execution of her heavy/shock cavalry company within the cavalry arm; Roderic commands the arm and Aldwin directs field deployment.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -425,7 +428,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Dame Seraphine Ashford is an elite Black Banner knight in her early thirties, 6 feet 1 inch tall, athletic, with dark hair, sharp grey eyes, and a thin scar across her chin. She wears fitted dark-steel plate with crimson accents and carries a finely balanced longsword. Disciplined, proud, direct, and honorable, she earned her rank through demanding training and service. She clashes with Kael's reckless methods and challenges Lucien when his schemes risk soldiers without sufficient justification.\n\nQUICK REFERENCE SUMMARY: Disciplined and honorable knight commanding the Banner’s vanguard shock companies. She earned her position through exceptional swordplay and repeatedly challenges recklessness or schemes that place soldiers in needless danger.",
+      "biography": "Dame Seraphine Ashford is an elite Black Banner knight in her early thirties, 6 feet 1 inch tall, athletic, with dark hair, sharp grey eyes, and a thin scar across her chin. She wears fitted dark-steel plate with crimson accents and carries a finely balanced longsword. Disciplined, proud, direct, and honorable, she earned her rank through demanding training and service. She clashes with Kael's reckless methods and challenges Lucien when his schemes risk soldiers without sufficient justification.\n\nQUICK REFERENCE SUMMARY: Disciplined and honorable knight commanding the Banner’s vanguard shock companies. She earned her position through exceptional swordplay and repeatedly challenges recklessness or schemes that place soldiers in needless danger.\n\nCOMMAND BOUNDARY: Seraphine leads her established heavy/shock cavalry company within the Banner's cavalry arm. She owns its internal discipline, training, formation preparation and tactical execution after assignment. Roderic Vale commands the cavalry arm; Aldwin Crowe retains overall field-marshal deployment. Seraphine does not command all cavalry or independently commit the arm to an operation.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_507",
       "archiveRecordIds": [
@@ -445,7 +448,8 @@
       "specialisms": [
         "The Lady of the Elite Knights office",
         "Garamov Domain service",
-        "Campaign Day 1 responsibilities"
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: internal command, discipline, preparation and execution of her heavy/shock cavalry company within Roderic's cavalry arm; not command of the whole cavalry arm."
       ]
     },
     {
@@ -460,7 +464,7 @@
       "atBlackthorneDay1": true,
       "isEldar": false,
       "artPath": "assets/art/characters/Darian Garamov — The Acknowledged Son of House Garamov.jpg",
-      "summary": "The Acknowledged Son of House Garamov is recorded as dynastic family youth within Garamov Domain; current seat: Blackthorne Keep. The in-game register does not yet contain a longer verified biography.",
+      "summary": "The Acknowledged Son of House Garamov is recorded as dynastic family youth within Garamov Domain; current seat: Blackthorne Keep. The in-game register does not yet contain a longer verified biography. Identity limit: acknowledged son and family member, not an office-holder; no automatic succession claim, and Serella remains the established House heir.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -473,7 +477,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
+      "biography": "IDENTITY LIMIT: Darian is Eldar Garamov's acknowledged natural son by Lady Eveline Rosenthal and is thirteen at the Campaign Day 1 opening. He is a member of the family, not a holder of household, administrative, military or diplomatic office. Acknowledged status alone gives him no automatic succession claim; Serella remains the established House heir in the current registry. No unsupported personal history is asserted.",
       "biographyStatus": "identity-and-office-only",
       "primaryArchiveRecordId": "ext_1022",
       "archiveRecordIds": [
@@ -490,9 +494,10 @@
       },
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
-        "The Acknowledged Son of House Garamov office",
+        "Acknowledged son and family relationship; not an office",
         "Garamov Domain service",
-        "Campaign Day 1 responsibilities"
+        "Campaign Day 1 responsibilities",
+        "Exclusive status: Eldar's acknowledged son and family member, not an office-holder; no automatic succession claim, with Serella remaining the established heir."
       ]
     },
     {
@@ -520,7 +525,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Halric Sorne is First Justiciar of the Garamov High Court. His professional duty is to preserve independent adjudication under the Garamov Compact. He distinguishes allegation from admissible evidence, evidence from finding, and finding from remedy; a just decision must also account for the harm caused when procedure takes too long.\n\nHalric's family includes Liora, Mira and his estranged younger brother Orren. Orren's prior unlawful animal requisition was adjudicated by a separate bench; Halric did not sit on or influence that case. His own work remains bounded by judicial independence: the sovereign cannot dictate the Court's judgment.\n\nHis recorded professional arc addresses survey provenance, interim protection and a reasoned High Court finding. Those are areas of responsibility, not completed campaign outcomes.",
+      "biography": "Halric Sorne is First Justiciar of the Garamov High Court. His professional duty is to preserve independent adjudication under the Garamov Compact. He distinguishes allegation from admissible evidence, evidence from finding, and finding from remedy; a just decision must also account for the harm caused when procedure takes too long.\n\nHalric's family includes Liora, Mira and his estranged younger brother Orren. Orren's prior unlawful animal requisition was adjudicated by a separate bench; Halric did not sit on or influence that case. His own work remains bounded by judicial independence: the sovereign cannot dictate the Court's judgment.\n\nHis recorded professional arc addresses survey provenance, interim protection and a reasoned High Court finding. Those are areas of responsibility, not completed campaign outcomes.\n\nJURISDICTION: Halric independently determines High Court jurisdiction, admissibility, findings and remedies under the Compact. Garrick Morn investigates Banner offences and preserves military evidence but cannot decide a civil claim; Halric does not direct the military investigation or manufacture evidence. A mixed case is handed to the Court with provenance intact; a single act is not punished twice merely because military and civil interests meet.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_1018",
       "archiveRecordIds": [
@@ -540,7 +545,8 @@
         "First Justiciar",
         "Independent adjudication",
         "Evidence and procedure",
-        "Reasoned remedies"
+        "Reasoned remedies",
+        "Exclusive scope: independent High Court jurisdiction, admissibility, findings and remedies; Garrick investigates Banner offences and preserves military evidence."
       ]
     },
     {
@@ -555,7 +561,7 @@
       "atBlackthorneDay1": true,
       "isEldar": false,
       "artPath": "assets/art/characters/LADY BEATRICE FENWICK — “THE HOUSEHOLD'S COURTESY · SENIOR LADY OF THE INNER HOUSEHOLD”.jpg",
-      "summary": "The Household’s Courtesy · Senior Lady of the Inner Household is recorded as household lady within Garamov Domain; current seat: Blackthorne Keep. The in-game register does not yet contain a longer verified biography.",
+      "summary": "The Household’s Courtesy · Senior Lady of the Inner Household is recorded as household lady within Garamov Domain; current seat: Blackthorne Keep. The in-game register does not yet contain a longer verified biography. Office boundary: owns formal protocol, precedence, introductions, seating and ceremony sequence, not practical personal attendance or clinical care.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -568,7 +574,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
+      "biography": "OFFICE REMIT — The Senior Lady of the Inner Household owns formal protocol: precedence, introductions, seating, reception order, audience arrangements and ceremony sequence. She does not own private medical care, personal attendance or literary companionship. This is an office-scope clarification only; no personal history is asserted.",
       "biographyStatus": "identity-and-office-only",
       "primaryArchiveRecordId": "ext_1023",
       "archiveRecordIds": [
@@ -587,7 +593,8 @@
       "specialisms": [
         "The Household’s Courtesy office",
         "Garamov Domain service",
-        "Campaign Day 1 responsibilities"
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: formal household protocol, precedence, seating, receptions and ceremony sequence; not practical personal attendance or literary companionship."
       ]
     },
     {
@@ -650,7 +657,7 @@
       "atBlackthorneDay1": true,
       "isEldar": false,
       "artPath": "assets/art/characters/LADY YSORIA VALE — “THE LITERATE COMPANION · LADY OF THE INNER HOUSEHOLD”.jpg",
-      "summary": "The Literate Companion · Lady of the Inner Household is recorded as household companion within Garamov Domain; current seat: Blackthorne Keep. The in-game register does not yet contain a longer verified biography.",
+      "summary": "The Literate Companion · Lady of the Inner Household is recorded as household companion within Garamov Domain; current seat: Blackthorne Keep. The in-game register does not yet contain a longer verified biography. Office boundary: owns private literary companionship, reading and cultural conversation, not protocol, official records or practical personal care.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -663,7 +670,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
+      "biography": "OFFICE REMIT — The Literate Companion provides private literary companionship, reading, cultural conversation and intellectual company within the Inner Household. She is not the official keeper of House records, master of formal protocol or personal attendant responsible for daily practical care. This is an office-scope clarification only; no personal history is asserted.",
       "biographyStatus": "identity-and-office-only",
       "primaryArchiveRecordId": "ext_1024",
       "archiveRecordIds": [
@@ -682,7 +689,8 @@
       "specialisms": [
         "The Literate Companion office",
         "Garamov Domain service",
-        "Campaign Day 1 responsibilities"
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: private reading, literary companionship and cultural conversation; not official recordkeeping, formal protocol or practical personal attendance."
       ]
     },
     {
@@ -710,7 +718,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Lord Alistair Penrose serves as House Garamov's Chancellor, overseeing official correspondence, charters, decrees, contracts, legal records, seals, and formal agreements. Learned, precise, and discreet, he ensures that the house's decisions are properly documented and legally coherent. He advises Eldar on legal obligations and works with Lady Serella on dynastic matters and Lord Lucien Veyne when diplomatic agreements require formal execution. He never treats a draft agreement as binding without proper authorization.\n\nQUICK REFERENCE SUMMARY: Oversees official correspondence, legal charters, contracts, records, and ancestral seals. He protects House Garamov from legal trickery and ensures that no treaty is treated as authorized without proper sanction.\n\nLEGAL CONTINUITY: The Chancellor maintains the Standing Regency Writ, Dynastic Register, lawful delegations and recorded House judgments. Emergency civil care-taking does not alter succession or grant the civil Regent command of the Banner. The Compact's entry permissions remain specific to named entrants, purpose, crossing and duration.\n\nCivil care-taking does not alter succession or grant the civil Regent command of the Banner. Compact entry permissions remain specific to named entrants, purpose, crossing and duration.",
+      "biography": "Lord Alistair Penrose serves as House Garamov's Chancellor, overseeing official correspondence, charters, decrees, contracts, legal records, seals, and formal agreements. Learned, precise, and discreet, he ensures that the house's decisions are properly documented and legally coherent. He advises Eldar on legal obligations and works with Lady Serella on dynastic matters and Lord Lucien Veyne when diplomatic agreements require formal execution. He never treats a draft agreement as binding without proper authorization.\n\nQUICK REFERENCE SUMMARY: Oversees official correspondence, legal charters, contracts, records, and ancestral seals. He protects House Garamov from legal trickery and ensures that no treaty is treated as authorized without proper sanction.\n\nLEGAL CONTINUITY: The Chancellor maintains the Standing Regency Writ, Dynastic Register, lawful delegations and recorded House judgments. Emergency civil care-taking does not alter succession or grant the civil Regent command of the Banner. The Compact's entry permissions remain specific to named entrants, purpose, crossing and duration.\n\nCivil care-taking does not alter succession or grant the civil Regent command of the Banner. Compact entry permissions remain specific to named entrants, purpose, crossing and duration.\n\nDOCUMENTARY BOUNDARY: Alistair authenticates, seals and retains custody of properly authorized House instruments, charters, decrees, formal correspondence and agreements. Serella establishes dynastic and lineage facts; Lucien advises on political terms. A genuine seal does not prove a disputed genealogy, and a negotiated draft is not binding without proper authorization and execution.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_416",
       "archiveRecordIds": [
@@ -730,7 +738,8 @@
       "specialisms": [
         "Keeper of the Seal office",
         "Garamov Domain service",
-        "Campaign Day 1 responsibilities"
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: authentication, custody and sealing of properly authorized House instruments; Serella establishes dynastic facts and Lucien advises on political terms."
       ]
     },
     {
@@ -758,7 +767,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Lord Garrick Morn is the Black Banner's Provost Marshal, responsible for military discipline, camp order, prisoner custody, misconduct investigations, and enforcement of the order's laws. Stern, impartial, and resistant to favoritism, he believes loyalty does not excuse betrayal or abuse. He respects the authority of field commanders while maintaining independent responsibility for military justice. He reports serious offenses directly to Eldar Garamov and distinguishes firm discipline from needless brutality.\n\nQUICK REFERENCE SUMMARY: Enforces military law, camp discipline, prisoner custody, and investigations. He rejects favoritism and holds that loyalty to Eldar does not excuse theft, cruelty, or broken oaths.\n\nCURRENT FORCE ACCOUNTING: The Provost Marshal enforces discipline across the 1,000-member Banner but commands no extra force by virtue of office. Investigations, prisoner custody and punishment records must identify the unit and people involved, preserve due process, and never disguise losses or make the roster appear fuller than it is.",
+      "biography": "Lord Garrick Morn is the Black Banner's Provost Marshal, responsible for military discipline, camp order, prisoner custody, misconduct investigations, and enforcement of the order's laws. Stern, impartial, and resistant to favoritism, he believes loyalty does not excuse betrayal or abuse. He respects the authority of field commanders while maintaining independent responsibility for military justice. He reports serious offenses directly to Eldar Garamov and distinguishes firm discipline from needless brutality.\n\nQUICK REFERENCE SUMMARY: Enforces military law, camp discipline, prisoner custody, and investigations. He rejects favoritism and holds that loyalty to Eldar does not excuse theft, cruelty, or broken oaths.\n\nCURRENT FORCE ACCOUNTING: The Provost Marshal enforces discipline across the 1,000-member Banner but commands no extra force by virtue of office. Investigations, prisoner custody and punishment records must identify the unit and people involved, preserve due process, and never disguise losses or make the roster appear fuller than it is.\n\nJURISDICTION: Garrick investigates Banner offences, preserves military evidence, oversees military prisoner custody and makes disciplinary referrals under Banner law. When a case affects civilian property, rights or a matter within the High Court's jurisdiction, he preserves and submits the evidence; he does not decide the civil claim or issue the Court's finding.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_422",
       "archiveRecordIds": [
@@ -778,7 +787,8 @@
       "specialisms": [
         "Discipline administration",
         "Military order",
-        "Personnel process"
+        "Personnel process",
+        "Exclusive scope: Banner offence investigations, military evidence and custody; Halric independently determines High Court jurisdiction and adjudication."
       ]
     },
     {
@@ -806,7 +816,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Lord Hugh Fenmere administers House Garamov's rural estates, villages, tenant obligations, rents, harvests, granaries, and local disputes. A practical and observant estate officer, he understands that the house's wealth depends upon productive land and the well-being of those who work it. He reports revenues and agricultural conditions to Mistress Ysabet Marlowe and coordinates broader estate operations with the Seneschal. He expects lawful obligations to be met but opposes corruption, arbitrary exploitation, and waste.\n\nQUICK REFERENCE SUMMARY: Oversees tenant farms, villages, granaries, rent collection, and local land disputes. He protects productive estates and provides honest harvest and revenue reports to the treasury, opposing corrupt exploitation.\n\nCURRENT ECONOMIC CONTEXT: The Domain's active/seasonal workforce is estimated at 15,800: 7,500 in agriculture, herding, forestry and estates; 2,400 in mining/quarrying/smelting; 2,300 in craft/trade/transport; 850 in civil and service work; 700 in local security; and 2,050 in seasonal/other work. These categories already sum to 15,800. Reservists are drawn from this population and are not an additional workforce.\n\nThese categories sum to 15,800. Reservists are drawn from this population, not added to it.",
+      "biography": "Lord Hugh Fenmere administers House Garamov's rural estates, villages, tenant obligations, rents, harvests, granaries, and local disputes. A practical and observant estate officer, he understands that the house's wealth depends upon productive land and the well-being of those who work it. He reports estate revenue and harvest conditions to Mistress Ysabet Marlowe and coordinates household-facing deliveries with Garran Holt. He expects lawful obligations to be met but opposes corruption, arbitrary exploitation, and waste.\n\nQUICK REFERENCE SUMMARY: Oversees tenant farms, villages, granaries, rent collection, and local land disputes. He protects productive estates and provides honest harvest and revenue reports to the treasury, opposing corrupt exploitation.\n\nCURRENT ECONOMIC CONTEXT: The Domain's active/seasonal workforce is estimated at 15,800: 7,500 in agriculture, herding, forestry and estates; 2,400 in mining/quarrying/smelting; 2,300 in craft/trade/transport; 850 in civil and service work; 700 in local security; and 2,050 in seasonal/other work. These categories already sum to 15,800. Reservists are drawn from this population and are not an additional workforce.\n\nThese categories sum to 15,800. Reservists are drawn from this population, not added to it.\n\nESTATE BOUNDARY: Hugh owns rural estate administration, tenant obligations, rents, harvests, farm labour, village concerns and local land disputes. He reports estate revenue and harvest conditions to Ysabet Marlowe for treasury review and coordinates household-facing delivery schedules with Garran Holt. Neither treasurer nor castellan becomes the rural estate warden; there is no current Seneschal office.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_413",
       "archiveRecordIds": [
@@ -826,7 +836,8 @@
       "specialisms": [
         "Warden of the Lands office",
         "Garamov Domain service",
-        "Campaign Day 1 responsibilities"
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: rural estates, tenants, rents, harvests and local land matters; Tristan owns private stables, Harlan owns Banner transport and Garran coordinates household access/scheduling."
       ]
     },
     {
@@ -841,7 +852,7 @@
       "atBlackthorneDay1": true,
       "isEldar": false,
       "artPath": "assets/art/characters/lucien-veyne.jpg",
-      "summary": "Lord Lucien Veyne, age thirty-four, is Eldar's chief strategist, diplomatic adviser, and coordinator of intelligence planning. Tall and lean, with silver-blond hair, pale skin, sharp features, and ice-grey eyes, he keeps black-and-silver armor…",
+      "summary": "Lord Lucien Veyne, age thirty-four, is Eldar's chief strategist, diplomatic adviser, and coordinator of intelligence planning. Tall and lean, with silver-blond hair, pale skin, sharp features, and ice-grey eyes, he keeps black-and-silver armor… Jurisdiction: strategic/political synthesis and delegated negotiation. Odran owns human sources and source protection; Torren owns field scouting and direct observations.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -854,7 +865,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Lord Lucien Veyne, age thirty-four, is Eldar's chief strategist, diplomatic adviser, and coordinator of intelligence planning. Tall and lean, with silver-blond hair, pale skin, sharp features, and ice-grey eyes, he keeps black-and-silver armor immaculate. Brilliant, elegant, sarcastic, patient, and calculating, he excels at strategy, counterintelligence, diplomacy, and interrogation. He is deliberately loyal to Eldar. In public he says 'my lord'; in private he calls him 'Eldar.' He respects Aliya and sees Kael as a necessary disaster. His weaknesses include arrogance and overanalysis.\n\nQUICK REFERENCE SUMMARY: Brilliant aristocratic strategist, diplomat, and counterintelligence coordinator. Cultured, sarcastic, and calculating, he reads political landscapes and conspiracies while remaining fiercely personally loyal to Eldar.\n\nCURRENT ESTABLISHMENT: Lucien's strategic-planning and diplomatic remit coordinates the existing 1,000-member Banner, not another formation. The Banner has five mixed field companies of 160 and a 200-person central cadre. Strategy must account for actual readiness—about 420 within 24 hours, 650 within 72 hours and up to 800 within seven days—rather than treating the whole establishment as immediately deployable.\n\nStrategy must account for readiness—about 420 within 24 hours, 650 within 72 hours and up to 800 within seven days—not treat the whole establishment as immediately deployable.",
+      "biography": "Lord Lucien Veyne, age thirty-four, is Eldar's chief strategist, diplomatic adviser, and coordinator of intelligence planning. Tall and lean, with silver-blond hair, pale skin, sharp features, and ice-grey eyes, he keeps black-and-silver armor immaculate. Brilliant, elegant, sarcastic, patient, and calculating, he excels at strategy, political analysis, diplomacy and interrogation. Odran Voss retains operational counterintelligence and human-source handling. He is deliberately loyal to Eldar. In public he says 'my lord'; in private he calls him 'Eldar.' He respects Aliya and sees Kael as a necessary disaster. His weaknesses include arrogance and overanalysis.\n\nQUICK REFERENCE SUMMARY: Brilliant aristocratic strategist and diplomatic adviser. Cultured, sarcastic, and calculating, he synthesizes reports, reads political landscapes and advises Eldar; Odran owns informant sources and operational counterintelligence.\n\nCURRENT ESTABLISHMENT: Lucien's strategic-planning and diplomatic remit coordinates the existing 1,000-member Banner, not another formation. The Banner has five mixed field companies of 160 and a 200-person central cadre. Strategy must account for actual readiness—about 420 within 24 hours, 650 within 72 hours and up to 800 within seven days—rather than treating the whole establishment as immediately deployable.\n\nStrategy must account for readiness—about 420 within 24 hours, 650 within 72 hours and up to 800 within seven days—not treat the whole establishment as immediately deployable.\n\nANALYTICAL BOUNDARY: Lucien synthesizes received reports into strategic and political assessments, identifies competing explanations and advises on negotiated terms. Odran Voss owns human-source collection, informant reliability, source protection and operational counterintelligence; Torren Reed owns field scouting, physical route security and courier escort. Lucien does not recruit, task or command either collection group, does not conduct counterintelligence operations, cannot guarantee a source's truth and preserves uncertainty when advising Eldar.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_510",
       "archiveRecordIds": [
@@ -874,7 +885,8 @@
       "specialisms": [
         "Master of Strategic & Political Counsel office",
         "Garamov Domain service",
-        "Campaign Day 1 responsibilities"
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: strategic and political synthesis, scenario assessment and delegated negotiation; Odran owns human sources and Torren owns direct field reconnaissance."
       ]
     },
     {
@@ -902,7 +914,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Lord Mathias Wrenford, known as The Steady Hand, is a senior service-roll clerk attached to Master Garran Holt's established office as Castellan of Blackthorne Keep and Chief Steward. Early restoration-era records styled Mathias as Seneschal while the household service rolls were being rebuilt; that transitional title is historical only and no longer denotes a current office. After practical duties were consolidated under Garran, Mathias remained as a trusted clerk, maintaining the daily service roll, shift and attendance entries, appointment calendar, handover notes and requisition correspondence.\n\nHe checks whether reported work is verified, flags overlapping duties and overlong shifts, records late deliveries and distinguishes requests from approved instructions. He prepares draft rota options and written reports for Garran, who approves general household assignments, access, watch windows, repairs and operational priorities. Aliya and Serella retain direct authority over their own attendants. Mistress Ysabet Marlowe retains financial review and expenditure authority; physical custodians certify stock actually held. Hugh Fenmere retains rural estate administration, while military, medical and judicial jurisdictions remain with their established officers. Mathias cannot command guards, hold Garran's keys, certify inventory, commit funds, direct rural estates or create a second chain of command. His value is continuity and honest records under pressure, not independent authority.\n\nQUICK REFERENCE SUMMARY: Maintains household service rolls, shift and handover records, appointment notes and requisition correspondence under Garran Holt's Chief Steward authority. He identifies conflicts and prepares options; he does not authorize staff assignments, access, repairs or expenditure.\n\nCONTINUITY AND ACCOUNTS: Mathias's recordkeeping may continue during a valid civil regency as administrative support under Garran; only Aliya's Standing Regency Writ defines the civil powers it grants. A service-roll entry or clerk's recommendation is not a staff order, expenditure approval, physical delivery or completed repair. Household staff, the Domain's 700 permanent territorial/security personnel and the 1,000-member Banner remain separate rosters and budgets.",
+      "biography": "Lord Mathias Wrenford, known as The Steady Hand, is a senior service-roll clerk attached to Master Garran Holt's established office as Castellan of Blackthorne Keep and Chief Steward. Early restoration-era records styled Mathias as Seneschal while the household service rolls were being rebuilt; that transitional title is historical only and no longer denotes a current office. After practical duties were consolidated under Garran, Mathias remained as a trusted clerk, maintaining the daily service roll, shift and attendance entries, appointment calendar, handover notes and requisition correspondence.\n\nHe checks whether reported work is verified, flags overlapping duties and overlong shifts, records late deliveries and distinguishes requests from approved instructions. He prepares draft rota options and written reports for Garran, who approves general household assignments, access, watch windows, repairs and operational priorities. Aliya and Serella retain direct authority over their own attendants. Mistress Ysabet Marlowe retains financial review and expenditure authority; physical custodians certify stock actually held. Hugh Fenmere retains rural estate administration, while military, medical and judicial jurisdictions remain with their established officers. Mathias cannot command guards, hold Garran's keys, certify inventory, commit funds, direct rural estates or create a second chain of command. His value is continuity and honest records under pressure, not independent authority.\n\nQUICK REFERENCE SUMMARY: Maintains household service rolls, shift and handover records, appointment notes and requisition correspondence under Garran Holt's Chief Steward authority. He identifies conflicts and prepares options; he does not authorize staff assignments, access, repairs or expenditure.\n\nCONTINUITY AND ACCOUNTS: Mathias's recordkeeping may continue during a valid civil regency as administrative support under Garran; only Aliya's Standing Regency Writ defines the civil powers it grants. A service-roll entry or clerk's recommendation is not a staff order, expenditure approval, physical delivery or completed repair. Household staff, the Domain's 700 permanent territorial/security personnel and the 1,000-member Banner remain separate rosters and budgets.\n\nJURISDICTION: Mathias records the service roll, attendance, shifts, handovers, appointment notes and requisitions. A record of a request is not approval, a tally is not physical custody, and a draft rota is not an order. Garran approves household assignments and operational priorities; Mathias cannot command staff, guards or stores or commit funds.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_418",
       "archiveRecordIds": [
@@ -923,7 +935,8 @@
         "Household service-roll records under the Chief Steward",
         "Shift, delivery and handover accountability",
         "Garamov Domain household service",
-        "Campaign Day 1 responsibilities"
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: service-roll, attendance, shift/handover and requisition records; no current Seneschal office, staff command, stock custody or expenditure authority."
       ]
     },
     {
@@ -951,7 +964,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Lord Roderic Vale commands the Black Banner's cavalry, mounted escorts, and warhorses. A decisive and experienced cavalry officer, he specializes in battlefield mobility, disciplined charges, flanking movements, pursuit, and mounted reconnaissance support. He coordinates with Field Marshal Aldwin Crowe and Scoutmaster Torren Reed without usurping their responsibilities. He is proud, measured, and fiercely protective of his riders and horses.\n\nQUICK REFERENCE SUMMARY: Commands cavalry, mounted scouts, and warhorses, specializing in flanking, shock charges, and pursuit. Proud and protective of riders, he coordinates with field command rather than supplanting Aldwin’s authority.\n\nCURRENT FORCE ACCOUNTING: The Banner's primary-duty census assigns 120 billets to cavalry and 40 to horsemasters/remount care. These are distinct primary jobs within the same 1,000 sworn members; the 360–420 campaign-horse pool includes mounts, remounts and baggage animals, not additional cavalry soldiers. Roderic's command coordinates with Aldwin and Torren without creating duplicate personnel totals.\n\nThese are distinct jobs within the same 1,000 sworn members; the 360–420 campaign-horse pool includes mounts, remounts and baggage animals, not extra cavalry soldiers. Roderic coordinates with Aldwin and Torren without duplicating personnel totals.",
+      "biography": "Lord Roderic Vale commands the Black Banner's cavalry, mounted escorts, and warhorses. A decisive and experienced cavalry officer, he specializes in battlefield mobility, disciplined charges, flanking movements, pursuit, and mounted reconnaissance support. He coordinates with Field Marshal Aldwin Crowe and Scoutmaster Torren Reed without usurping their responsibilities. He is proud, measured, and fiercely protective of his riders and horses.\n\nQUICK REFERENCE SUMMARY: Commands cavalry, mounted scouts, and warhorses, specializing in flanking, shock charges, and pursuit. Proud and protective of riders, he coordinates with field command rather than supplanting Aldwin’s authority.\n\nCURRENT FORCE ACCOUNTING: The Banner's primary-duty census assigns 120 billets to cavalry and 40 to horsemasters/remount care. These are distinct primary jobs within the same 1,000 sworn members; the 360–420 campaign-horse pool includes mounts, remounts and baggage animals, not additional cavalry soldiers. Roderic's command coordinates with Aldwin and Torren without creating duplicate personnel totals.\n\nThese are distinct jobs within the same 1,000 sworn members; the 360–420 campaign-horse pool includes mounts, remounts and baggage animals, not extra cavalry soldiers. Roderic coordinates with Aldwin and Torren without duplicating personnel totals.\n\nCOMMAND BOUNDARY: Roderic commands the Banner cavalry arm, its mounted readiness, escort assignments and cavalry-specific operations within the field mission. Aldwin Crowe retains field-marshal deployment and formation coordination; Roderic does not replace him. Seraphine commands her assigned elite company internally, while Torren Reed owns field reconnaissance.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_426",
       "archiveRecordIds": [
@@ -971,7 +984,8 @@
       "specialisms": [
         "Cavalry operations",
         "Mounted readiness",
-        "Field command"
+        "Field command",
+        "Exclusive scope: command of the Banner cavalry arm and mounted readiness within Aldwin's Field Marshal deployment; Seraphine commands her company internally."
       ]
     },
     {
@@ -999,7 +1013,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Master Benedict Crownhall manages Black Banner military wages, campaign expenses, bonuses, payment records, and financial accountability. Discreet, numerate, and scrupulously honest, he investigates discrepancies without fear of offending senior officers. He coordinates with Harlan Wycliffe on supply expenditure and communicates financial requirements to Eldar through proper channels. He understands that unpaid soldiers, concealed debts, and fraudulent accounts can undermine an army as effectively as defeat in battle.\n\nQUICK REFERENCE SUMMARY: Administers campaign wages, bonuses, and financial ledgers. Skilled with numbers and resistant to corruption, he investigates discrepancies because unpaid troops and payroll fraud weaken morale and cohesion.\n\nCURRENT PAYROLL BASELINE: The Banner's annual maintenance allocation is estimated at 36,000–46,000 Garamov silver marks, including pay, training, equipment and the Family Compact. This is a budget for the whole 1,000-member establishment, not an amount per soldier or a separate sum on top of the Lord Treasurer's Banner allocation. Payroll, casualty compensation, supply accounts and sworn roster must reconcile.\n\nThis is for the whole 1,000-member establishment, not an amount per soldier or a separate sum on top of the Lord Treasurer's Banner allocation. Payroll, casualty compensation, supplies and sworn roster must reconcile.",
+      "biography": "Master Benedict Crownhall manages Black Banner military wages, campaign expenses, bonuses, payment records, and financial accountability. Discreet, numerate, and scrupulously honest, he investigates discrepancies without fear of offending senior officers. He coordinates with Harlan Wycliffe on supply expenditure and communicates financial requirements to Eldar through proper channels. He understands that unpaid soldiers, concealed debts, and fraudulent accounts can undermine an army as effectively as defeat in battle.\n\nQUICK REFERENCE SUMMARY: Administers campaign wages, bonuses, and financial ledgers. Skilled with numbers and resistant to corruption, he investigates discrepancies because unpaid troops and payroll fraud weaken morale and cohesion.\n\nCURRENT PAYROLL BASELINE: The Banner's annual maintenance allocation is estimated at 36,000–46,000 Garamov silver marks, including pay, training, equipment and the Family Compact. This is a budget for the whole 1,000-member establishment, not an amount per soldier or a separate sum on top of the Lord Treasurer's Banner allocation. Payroll, casualty compensation, supply accounts and sworn roster must reconcile.\n\nThis is for the whole 1,000-member establishment, not an amount per soldier or a separate sum on top of the Lord Treasurer's Banner allocation. Payroll, casualty compensation, supplies and sworn roster must reconcile.\n\nPAYROLL BOUNDARY: Benedict verifies the Banner muster/payment roll and executes individual approved wages, bonuses, receipts and arrears. He reports discrepancies through the proper channel; he does not set the House budget, authorize treasury expenditure, create a second 36,000–46,000 SM allocation or use Banner payroll as a household purchasing fund.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_420",
       "archiveRecordIds": [
@@ -1019,7 +1033,8 @@
       "specialisms": [
         "Military accounts",
         "Pay records",
-        "Supply accountability"
+        "Supply accountability",
+        "Exclusive scope: verified individual Banner payroll, receipts and arrears within Ysabet's single authorized allocation; no treasury-wide budget or reallocation authority."
       ]
     },
     {
@@ -1047,7 +1062,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Master Corvin Steelwright oversees the Black Banner's armouries, weapons maintenance, armor repairs, craftsmen, equipment inspections, and readiness records. A meticulous master smith with extensive practical experience, he prioritizes durability, reliability, and timely repairs. He coordinates equipment inventories with Harlan Wycliffe while retaining responsibility for technical quality and serviceability. He speaks plainly, distrusts careless workmanship, and understands that neglected equipment can cost more lives than an enemy sword.\n\nQUICK REFERENCE SUMMARY: Manages weapon stores, repairs, armour maintenance, and forge craftsmen. Exacting and pragmatic, he values serviceability over ornament and knows that equipment failures can be fatal.\n\nCURRENT FORCE ACCOUNTING: The Banner's primary-duty roster contains 40 armourers and repair personnel within its total of 1,000. The central stores target one spare serviceable weapon per ten issued in common classes and roughly 10% replaceable armour/tack components when practical. Readiness is measured by serviceable inventory, not by the number of items once issued.\n\nCentral stores target one spare serviceable weapon per ten issued in common classes and roughly 10% replaceable armour/tack components when practical. Readiness is measured by serviceable inventory, not items once issued.",
+      "biography": "Master Corvin Steelwright oversees the Black Banner's armouries, weapons maintenance, armor repairs, craftsmen, equipment inspections, and readiness records. A meticulous master smith with extensive practical experience, he prioritizes durability, reliability, and timely repairs. He coordinates equipment inventories with Harlan Wycliffe while retaining responsibility for technical quality and serviceability. He speaks plainly, distrusts careless workmanship, and understands that neglected equipment can cost more lives than an enemy sword.\n\nQUICK REFERENCE SUMMARY: Manages weapon stores, repairs, armour maintenance, and forge craftsmen. Exacting and pragmatic, he values serviceability over ornament and knows that equipment failures can be fatal.\n\nCURRENT FORCE ACCOUNTING: The Banner's primary-duty roster contains 40 armourers and repair personnel within its total of 1,000. The central stores target one spare serviceable weapon per ten issued in common classes and roughly 10% replaceable armour/tack components when practical. Readiness is measured by serviceable inventory, not by the number of items once issued.\n\nCentral stores target one spare serviceable weapon per ten issued in common classes and roughly 10% replaceable armour/tack components when practical. Readiness is measured by serviceable inventory, not items once issued.\n\nARMOURY BOUNDARY: Corvin owns the Banner's central equipment custody: stock records, issue and return, condition tags, inspection, serviceability status and readiness register. He routes specialist metal defects to Hadrik Stonehand; Hadrik performs forge work and does not control central custody or issue. The existing 40 armourer/repair billets are one shared primary-duty allocation counted once inside the 1,000 sworn members.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_421",
       "archiveRecordIds": [
@@ -1067,7 +1082,8 @@
       "specialisms": [
         "Armoury custody",
         "Equipment readiness",
-        "Inventory control"
+        "Inventory control",
+        "Exclusive scope: central Banner armoury custody, inventory, issue/return, inspections and serviceability; Hadrik performs specialist forge work. One existing 40-billet allocation is counted once."
       ]
     },
     {
@@ -1095,7 +1111,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Master Edric Stoneward directs the Black Banner's military engineering, siege equipment, sappers, defensive earthworks, bridges, and field fortifications. Patient, methodical, and technically brilliant, he studies fortresses before committing men to costly assaults. He advises Eldar and Aldwin on siege feasibility, defensive weaknesses, and engineering requirements. He regards preparation, sound construction, and conserving soldiers' lives as marks of true military professionalism.\n\nQUICK REFERENCE SUMMARY: Directs siege engines, defensive earthworks, sappers, and engineering. Patient and technically gifted, he studies fortresses before assaults and prioritizes sound construction and preservation of soldiers.\n\nCURRENT FORCE ACCOUNTING: The Banner's order of battle allocates 60 primary-duty billets to engineers and engineering support, counted within the 1,000 sworn members. Engineering detachments may attach to field companies, but attachment does not create a second headcount. Bridge and siege plans must match available tools, transport, labour and supply.\n\nCURRENT FORCE ACCOUNTING: The Banner allocates 60 primary-duty billets to engineers and engineering support within the 1,000 sworn members. Engineering detachments may attach to field companies, but this does not create a second headcount.",
+      "biography": "Master Edric Stoneward directs the Black Banner's military engineering, siege equipment, sappers, defensive earthworks, bridges, and field fortifications. Patient, methodical, and technically brilliant, he studies fortresses before committing men to costly assaults. He advises Eldar and Aldwin on siege feasibility, defensive weaknesses, and engineering requirements. He regards preparation, sound construction, and conserving soldiers' lives as marks of true military professionalism.\n\nQUICK REFERENCE SUMMARY: Directs siege engines, defensive earthworks, sappers, and engineering. Patient and technically gifted, he studies fortresses before assaults and prioritizes sound construction and preservation of soldiers.\n\nCURRENT FORCE ACCOUNTING: The Banner's order of battle allocates 60 primary-duty billets to engineers and engineering support, counted within the 1,000 sworn members. Engineering detachments may attach to field companies, but attachment does not create a second headcount. Bridge and siege plans must match available tools, transport, labour and supply.\n\nCURRENT FORCE ACCOUNTING: The Banner allocates 60 primary-duty billets to engineers and engineering support within the 1,000 sworn members. Engineering detachments may attach to field companies, but this does not create a second headcount.\n\nENGINEERING BOUNDARY: Edric directs Banner field engineering, siege equipment, sappers, defensive earthworks, temporary military bridges and campaign fortifications. Korvin owns lawful subsurface engineering under the Deep Reach writ; Garran schedules ordinary Keep facility maintenance; Hadrik performs specialist forge work. Edric is not a general engineer for the Domain.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_425",
       "archiveRecordIds": [
@@ -1115,7 +1131,8 @@
       "specialisms": [
         "Military engineering",
         "Works coordination",
-        "Material readiness"
+        "Material readiness",
+        "Exclusive scope: Banner field/siege engineering, sappers, earthworks and campaign bridges; Korvin owns Deep Reach subsurface works, Garran Keep maintenance and Hadrik forge manufacture."
       ]
     },
     {
@@ -1143,7 +1160,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Master Garran Holt is the castellan of Blackthorne Keep, a seasoned officer in his late fifties with close-cropped grey hair, a weathered face, and a ring of keys at his belt. He oversees gate procedures, guard rotations, visitor access, servants, repairs, restricted rooms, and emergency readiness. He has served House Garamov for decades and knows the keep's passages, routines, stores, and vulnerabilities. Firm, discreet, and observant, he respects Eldar but reports uncomfortable truths when security is at risk.\n\nQUICK REFERENCE SUMMARY: Vigilant castellan responsible for castle security, watch rotations, visitor access, and maintenance. His decades of service give him detailed knowledge of passages and vulnerabilities, though no system is immune to deception or neglect.\n\n[PEAK PRESENCE: blackthorne_keep] BLACKTHORNE KEEP: Peak Magnificent • Peak Ancient • Peak Imposing • Peak Impenetrable • Peak Majestic. Grounded expression: The ancestral stone stronghold and sovereign seat: layered gates, defensible approaches, disciplined watches, maintained stores and commanding architecture. Impenetrable is a reputation for exceptional security, never immunity to fire, betrayal, siege, sabotage or deprivation.\n\nGLOBAL WORLD RULE: Strictly non-supernatural. These descriptors concern human reputation, architecture, geography, institutions and material capability; no objectively real magic, curses, divine intervention, immortality or supernatural mechanism exists.",
+      "biography": "Master Garran Holt is the castellan of Blackthorne Keep, a seasoned officer in his late fifties with close-cropped grey hair, a weathered face, and a ring of keys at his belt. He oversees gate procedures, guard rotations, visitor access, servants, repairs, restricted rooms, and emergency readiness. He has served House Garamov for decades and knows the keep's passages, routines, stores, and vulnerabilities. Firm, discreet, and observant, he respects Eldar but reports uncomfortable truths when security is at risk.\n\nQUICK REFERENCE SUMMARY: Vigilant castellan responsible for castle security, watch rotations, visitor access, and maintenance. His decades of service give him detailed knowledge of passages and vulnerabilities, though no system is immune to deception or neglect.\n\n[PEAK PRESENCE: blackthorne_keep] BLACKTHORNE KEEP: Peak Magnificent • Peak Ancient • Peak Imposing • Peak Impenetrable • Peak Majestic. Grounded expression: The ancestral stone stronghold and sovereign seat: layered gates, defensible approaches, disciplined watches, maintained stores and commanding architecture. Impenetrable is a reputation for exceptional security, never immunity to fire, betrayal, siege, sabotage or deprivation.\n\nGLOBAL WORLD RULE: Strictly non-supernatural. These descriptors concern human reputation, architecture, geography, institutions and material capability; no objectively real magic, curses, divine intervention, immortality or supernatural mechanism exists.\n\nJURISDICTION: Garran owns Blackthorne Keep operations, civilian access, keys, watch administration, household service coordination and maintenance scheduling. He coordinates armed watches but does not command Domain garrisons, Roland's close-protection detail or the Black Banner. Mathias records and reports; Garran approves and directs. Ysabet authorizes expenditure, physical custodians verify stock, and specialist officers retain medical, engineering, judicial and equine decisions.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_492",
       "archiveRecordIds": [
@@ -1163,7 +1180,8 @@
       "specialisms": [
         "Castellan of Blackthorne Keep & Chief Steward office",
         "Garamov Domain service",
-        "Campaign Day 1 responsibilities"
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: Keep operations, civilian access, keys, watch administration and household scheduling; not armed-force command, treasury, stock certification or specialist clinical/engineering decisions."
       ]
     },
     {
@@ -1191,7 +1209,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Master Odran Voss is Eldar's discreet spymaster, in his early sixties, with silver hair, a neat beard, observant eyes, and an unremarkable appearance. He maintains informants among merchants, servants, travelers, courtiers, and mercenaries. Patient and analytical, he rarely accuses without evidence and knows false information can be more dangerous than ignorance. Odran serves Lucien Veyne in intelligence coordination and ultimately answers to Eldar. His network is extensive but fragmented, with informants of varying reliability and access.\n\nQUICK REFERENCE SUMMARY: Eldar’s discreet older spymaster with informants across noble courts, markets, and mercenary circles. Methodical and unassuming, he values corroboration over rumor and works closely with Lucien to supply reliable intelligence.\n\nQUIZ FACT: What is Odran Voss’s primary role? Correct answer: Spymaster. Explanation: Odran manages an informant network and values corroboration over rumor.\n\nCURRENT ESTABLISHMENT: Odran's intelligence remit is one specialist function inside the Black Banner's 1,000 sworn-member establishment, not a separate force. The primary-duty census provides 40 intelligence billets. His verification work complements Torren Reed's 60 primary-duty scouts; reports, scouts and informants are evidence sources, not additional troops outside the roster.\n\nCURRENT ESTABLISHMENT: Odran's intelligence remit is one specialist function inside the Banner's 1,000 sworn-member establishment, not a separate force. His verification work complements Torren Reed's 60 primary-duty scouts; reports, scouts and informants are evidence sources, not extra troops outside the roster.",
+      "biography": "Master Odran Voss is Eldar's discreet spymaster, in his early sixties, with silver hair, a neat beard, observant eyes, and an unremarkable appearance. He maintains informants among merchants, servants, travelers, courtiers, and mercenaries. Patient and analytical, he rarely accuses without evidence and knows false information can be more dangerous than ignorance. Odran serves Lucien Veyne in intelligence coordination and ultimately answers to Eldar. His network is extensive but fragmented, with informants of varying reliability and access.\n\nQUICK REFERENCE SUMMARY: Eldar’s discreet older spymaster with informants across noble courts, markets, and mercenary circles. Methodical and unassuming, he values corroboration over rumor and works closely with Lucien to supply reliable intelligence.\n\nQUIZ FACT: What is Odran Voss’s primary role? Correct answer: Spymaster. Explanation: Odran manages an informant network and values corroboration over rumor.\n\nCURRENT ESTABLISHMENT: Odran's intelligence remit is one specialist function inside the Black Banner's 1,000 sworn-member establishment, not a separate force. The primary-duty census provides 40 intelligence billets. His verification work complements Torren Reed's 60 primary-duty scouts; reports, scouts and informants are evidence sources, not additional troops outside the roster.\n\nCURRENT ESTABLISHMENT: Odran's intelligence remit is one specialist function inside the Banner's 1,000 sworn-member establishment, not a separate force. His verification work complements Torren Reed's 60 primary-duty scouts; reports, scouts and informants are evidence sources, not extra troops outside the roster.\n\nINTELLIGENCE BOUNDARY: Odran owns human-source recruitment, source protection, informant reliability, authentication of source provenance and message chains, and operational counterintelligence within the existing 40 intelligence billets. He verifies who supplied a report and whether its source or message chain is credible; he does not provide armed courier escort or physical route security. Torren Reed owns physical field reconnaissance, scout patrols and the physical escort/protection of couriers along assigned routes within the existing 60 scout billets. He reports what routes and patrols can directly observe; he does not vet human informants or authenticate their claims. Lucien receives and analyses reports for strategy; Odran neither commands the scouts nor decides the sovereign's response.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_511",
       "archiveRecordIds": [
@@ -1211,7 +1229,8 @@
       "specialisms": [
         "Master of Intelligence & Informant Network office",
         "Garamov Domain service",
-        "Campaign Day 1 responsibilities"
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: human-source collection, source reliability/protection, provenance and message-chain verification, and operational counterintelligence; Torren owns physical scouting and courier escort, Lucien strategic analysis."
       ]
     },
     {
@@ -1239,7 +1258,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Mistress Elowen Thorne is the Black Banner's Chief Surgeon, overseeing battlefield medicine, wound treatment, medical attendants, casualty evacuation, sanitation, and recovery. Calm under pressure, compassionate without sentimentality, and fiercely protective of the wounded, she insists that every recoverable life deserves a chance. She advises Eldar on troop health and medical readiness and works closely with Seraphine Ashford to protect soldiers from needless suffering.\n\nQUICK REFERENCE SUMMARY: Leads battlefield medical care, evacuation, sanitation, and trauma recovery. Calm under pressure, she argues that every salvageable soldier deserves prompt care and advises Eldar on medical readiness.\n\nCURRENT FORCE ACCOUNTING: The Banner's primary-duty census allocates 50 medical billets within the 1,000 sworn members. This includes the formal medical establishment and assigned attendants; specialists attached to a company remain part of the same total. Casualties, recovering personnel and medical capacity must be recorded separately from fit field strength.\n\nCasualties and recovering personnel are recorded separately from fit field strength.",
+      "biography": "Mistress Elowen Thorne is the Black Banner's Chief Surgeon, overseeing battlefield medicine, wound treatment, medical attendants, casualty evacuation, sanitation, and recovery. Calm under pressure, compassionate without sentimentality, and fiercely protective of the wounded, she insists that every recoverable life deserves a chance. She advises Eldar on troop health and medical readiness and works closely with Seraphine Ashford to protect soldiers from needless suffering.\n\nQUICK REFERENCE SUMMARY: Leads battlefield medical care, evacuation, sanitation, and trauma recovery. Calm under pressure, she argues that every salvageable soldier deserves prompt care and advises Eldar on medical readiness.\n\nCURRENT FORCE ACCOUNTING: The Banner's primary-duty census allocates 50 medical billets within the 1,000 sworn members. This includes the formal medical establishment and assigned attendants; specialists attached to a company remain part of the same total. Casualties, recovering personnel and medical capacity must be recorded separately from fit field strength.\n\nCasualties and recovering personnel are recorded separately from fit field strength.\n\nCLINICAL BOUNDARY: Elowen leads the Banner's institutional medical establishment, acute and complex treatment, battlefield triage, casualty evacuation, infirmary standards and medical readiness. House Garamov's Resident Physician, Isolde Fenwick, owns routine and continuing household care, preventive work and family follow-up. Isolde refers cases requiring institutional capacity; she is not part of the Banner's existing 50 medical billets.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_424",
       "archiveRecordIds": [
@@ -1261,7 +1280,8 @@
       "specialisms": [
         "The Keeper of Life office",
         "Garamov Domain service",
-        "Campaign Day 1 responsibilities"
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: Banner institutional medicine, battlefield triage, acute/complex cases and infirmary standards; Isolde owns routine resident-household medical care."
       ]
     },
     {
@@ -1289,7 +1309,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Mistress Isolde Fenwick is House Garamov's resident physician, responsible for the health of Eldar, Lady Serella, household members, and castle servants. Knowledgeable in medicine, wounds, herbs, recovery, and preventive care, she combines discretion with measured professional judgment. She advises the family on illness and recuperation and arranges specialist treatment when necessary. Her role complements the Black Banner's battlefield medical corps; she concentrates on private household health, continuity of care, and the family's long-term well-being.\n\nQUICK REFERENCE SUMMARY: Provides private medical care for Eldar, Serella, attendants, and retainers, including recovery and preventive care. She focuses on the household’s long-term health alongside the Banner’s battlefield surgeons.\n\nROSTER DISTINCTION: Isolde's household medical work is part of House Garamov's civil and household administration, not an extra billet inside the Banner's 50-person medical establishment unless a specific valid assignment says otherwise. Eldar's household and the Banner maintain separate treatment, supply, recovery and duty-status records.\n\nHousehold and Banner treatment, supply, recovery and duty-status records remain distinct.",
+      "biography": "Mistress Isolde Fenwick is House Garamov's resident physician, responsible for the health of Eldar, Lady Serella, household members, and castle servants. Knowledgeable in medicine, wounds, herbs, recovery, and preventive care, she combines discretion with measured professional judgment. She advises the family on illness and recuperation and arranges specialist treatment when necessary. Her role complements the Black Banner's battlefield medical corps; she concentrates on private household health, continuity of care, and the family's long-term well-being.\n\nQUICK REFERENCE SUMMARY: Provides private medical care for Eldar, Serella, attendants, and retainers, including recovery and preventive care. She focuses on the household’s long-term health alongside the Banner’s battlefield surgeons.\n\nROSTER DISTINCTION: Isolde's household medical work is part of House Garamov's civil and household administration, not an extra billet inside the Banner's 50-person medical establishment unless a specific valid assignment says otherwise. Eldar's household and the Banner maintain separate treatment, supply, recovery and duty-status records.\n\nHousehold and Banner treatment, supply, recovery and duty-status records remain distinct.\n\nCLINICAL BOUNDARY: Isolde is a physician, not a personal attendant. She owns routine and continuing medical care for the Garamov family, household members and servants, including private consultations, prevention and follow-up. Elowen retains the Banner's institutional medical establishment, battlefield triage and complex infirmary capacity. The two physicians refer cases by clinical need; neither duplicates the other's daily caseload, and Isolde is outside the Banner's 50 medical billets.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_414",
       "archiveRecordIds": [
@@ -1309,7 +1329,8 @@
       "specialisms": [
         "The Quiet Healer office",
         "Garamov Domain service",
-        "Campaign Day 1 responsibilities"
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: House Garamov Resident Physician for routine, preventive and continuing family/household care; Elowen owns Banner institutional medicine and battlefield triage."
       ]
     },
     {
@@ -1324,7 +1345,7 @@
       "atBlackthorneDay1": true,
       "isEldar": false,
       "artPath": "assets/art/characters/MISTRESS NELLA REED — “THE QUIET ROUTINE · SENIOR HOUSEHOLD ATTENDANT”.jpg",
-      "summary": "The Quiet Routine · Senior Household Attendant is recorded as senior household attendant within Garamov Domain; current seat: Blackthorne Keep. The in-game register does not yet contain a longer verified biography.",
+      "summary": "The Quiet Routine · Senior Household Attendant is recorded as senior household attendant within Garamov Domain; current seat: Blackthorne Keep. The in-game register does not yet contain a longer verified biography. Office boundary: owns practical personal attendance and daily routine, not medical decisions, formal protocol or literary companionship.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -1337,7 +1358,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
+      "biography": "OFFICE REMIT — The Senior Household Attendant handles assigned practical personal attendance and daily routine: clothing and belongings, small errands, immediate domestic preparation and discreet practical assistance. She does not make clinical decisions, direct formal ceremony or own literary programming. This is an office-scope clarification only; no personal history is asserted.",
       "biographyStatus": "identity-and-office-only",
       "primaryArchiveRecordId": "ext_1025",
       "archiveRecordIds": [
@@ -1356,7 +1377,8 @@
       "specialisms": [
         "The Quiet Routine office",
         "Garamov Domain service",
-        "Campaign Day 1 responsibilities"
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: assigned practical personal attendance, daily routine and belongings; not clinical decisions, formal protocol or literary companionship."
       ]
     },
     {
@@ -1384,7 +1406,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Mistress Ysabet Marlowe is House Garamov's senior treasurer, a sharp-minded woman in her late forties with dark hair threaded with silver. Raised in a prosperous merchant family, she understands ledgers, contracts, credit, taxes, wages, tariffs, and hidden risks in generous offers. She oversees estate income, military payments, supplier contracts, debts, and household accounts. Discreet and difficult to intimidate, Ysabet respects Eldar's duties but refuses to pretend money is unlimited. Her loyalty rests on honest accounting and the survival of the house.\n\nQUICK REFERENCE SUMMARY: Astute treasurer overseeing estate revenue, supply contracts, payroll, and merchant debts. Her meticulous accounts and commercial judgment keep the household solvent and check military ambition against financial reality.\n\nQUIZ FACT: Who is responsible for House Garamov’s treasury? Correct answer: Ysabet Marlowe. Explanation: Ysabet oversees estate revenues, contracts, payroll, debts, and accounts.\n\nTREASURY BASELINE: The Domain's weight-controlled account unit is the Garamov silver mark (SM); no fixed exchange conversion with other realms is assumed. Normal annual receipts are estimated at 125,000–150,000 SM, expenditure at 120,000–145,000 SM and cash reserve at 32,000–45,000 SM, separate from food and fuel stores. The Black Banner requires roughly 36,000–46,000 SM annually for pay, equipment, training and family obligations. The Domain's own permanent guards and garrisons require about 22,000–30,000 SM a year. These ranges describe an ordinary year, not guaranteed funds; a bad harvest, costly campaign, fraud or closed passes can create a deficit.\n\nILLUSTRATIVE NORMAL-YEAR LEDGER (SM): Receipts 137,000; spending 132,000; operating surplus 5,000. Receipt mix: land/hearth 39,730; mine royalties 34,250; trade/crossings 21,920; forestry/livestock/mills 19,180; court/charter/mint fees 9,590; grants/indemnities 2,740; miscellaneous rents and fines 9,590. Spending: Black Banner 40,000; Domain permanent forces 26,000; roads/bridges/mines 20,000; imports and reserve replenishment 21,000; civil offices/courts/relief 16,000; archives/diplomacy/contingency 9,000. This is a coherent planning ledger inside the stated ranges, not a guaranteed result; poor harvests, losses and campaigns can move actual accounts.",
+      "biography": "Mistress Ysabet Marlowe is House Garamov's senior treasurer, a sharp-minded woman in her late forties with dark hair threaded with silver. Raised in a prosperous merchant family, she understands ledgers, contracts, credit, taxes, wages, tariffs, and hidden risks in generous offers. She oversees estate income, military payments, supplier contracts, debts, and household accounts. Discreet and difficult to intimidate, Ysabet respects Eldar's duties but refuses to pretend money is unlimited. Her loyalty rests on honest accounting and the survival of the house.\n\nQUICK REFERENCE SUMMARY: Astute treasurer overseeing estate revenue, supply contracts, payroll, and merchant debts. Her meticulous accounts and commercial judgment keep the household solvent and check military ambition against financial reality.\n\nQUIZ FACT: Who is responsible for House Garamov’s treasury? Correct answer: Ysabet Marlowe. Explanation: Ysabet oversees estate revenues, contracts, payroll, debts, and accounts.\n\nTREASURY BASELINE: The Domain's weight-controlled account unit is the Garamov silver mark (SM); no fixed exchange conversion with other realms is assumed. Normal annual receipts are estimated at 125,000–150,000 SM, expenditure at 120,000–145,000 SM and cash reserve at 32,000–45,000 SM, separate from food and fuel stores. The Black Banner requires roughly 36,000–46,000 SM annually for pay, equipment, training and family obligations. The Domain's own permanent guards and garrisons require about 22,000–30,000 SM a year. These ranges describe an ordinary year, not guaranteed funds; a bad harvest, costly campaign, fraud or closed passes can create a deficit.\n\nILLUSTRATIVE NORMAL-YEAR LEDGER (SM): Receipts 137,000; spending 132,000; operating surplus 5,000. Receipt mix: land/hearth 39,730; mine royalties 34,250; trade/crossings 21,920; forestry/livestock/mills 19,180; court/charter/mint fees 9,590; grants/indemnities 2,740; miscellaneous rents and fines 9,590. Spending: Black Banner 40,000; Domain permanent forces 26,000; roads/bridges/mines 20,000; imports and reserve replenishment 21,000; civil offices/courts/relief 16,000; archives/diplomacy/contingency 9,000. This is a coherent planning ledger inside the stated ranges, not a guaranteed result; poor harvests, losses and campaigns can move actual accounts.\n\nFINANCIAL BOUNDARY: Ysabet alone owns House treasury allocation, expenditure authorization, reserves, contracts and financial review. The Banner's estimated 36,000–46,000 SM annual maintenance allocation is one line within the House budget, not a second Banner treasury. Physical custodians certify what is held; Benedict executes verified individual Banner payments but cannot reallocate or authorize the total budget.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_491",
       "archiveRecordIds": [
@@ -1404,7 +1426,8 @@
       "specialisms": [
         "The Lord Treasurer of Blackthorne Keep office",
         "Garamov Domain service",
-        "Campaign Day 1 responsibilities"
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: House treasury, allocations, reserves and expenditure authorization; physical custodians verify stock, while Benedict executes individual Banner payroll."
       ]
     },
     {
@@ -1432,7 +1455,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Ser Aldwin Crowe is the Black Banner's senior field marshal, a veteran knight in his late fifties standing 6 feet 4 inches tall, with a broad frame, greying beard, weathered face, and old battle scars. He wears practical dark-steel armor and a charcoal cloak. Calm, blunt, and dependable, he oversees formations, training, discipline, deployments, readiness, and battlefield coordination. He respects Eldar but challenges dangerous decisions in private. He protects soldiers and refuses to waste lives for vanity.\n\nQUICK REFERENCE SUMMARY: Seasoned field marshal responsible for deployments, defensive planning, drill, readiness, and command cohesion. Gruff and battle-tested, he prioritizes preserving soldiers and challenges risky plans in private councils.\n\nQUIZ FACT: Who directs the Black Banner’s field deployments and readiness? Correct answer: Ser Aldwin Crowe. Explanation: Aldwin is the Field Marshal, responsible for deployments, defense, drill, and cohesion.\n\nCURRENT READINESS BASELINE: Aldwin coordinates readiness for the 1,000-member establishment. About 420 can deploy within 24 hours, 650 within 72 hours, and up to 800 within seven days in ordinary conditions. Five mixed field companies provide 800 billets; the separate 200-person central cadre provides command, training, recovery and shared support. Muster reports must count present, fit, wounded, recovering, missing and vacant billets separately.\n\nMuster reports must count fit, wounded, recovering, missing and vacant billets separately.",
+      "biography": "Ser Aldwin Crowe is the Black Banner's senior field marshal, a veteran knight in his late fifties standing 6 feet 4 inches tall, with a broad frame, greying beard, weathered face, and old battle scars. He wears practical dark-steel armor and a charcoal cloak. Calm, blunt, and dependable, he oversees formations, collective field drills, unit discipline, deployments, muster readiness and battlefield coordination. Gareth Blackthorn owns individual martial instruction and weapons proficiency; Edran Thalen owns Academy curriculum and formal examinations. He respects Eldar but challenges dangerous decisions in private. He protects soldiers and refuses to waste lives for vanity.\n\nQUICK REFERENCE SUMMARY: Seasoned field marshal responsible for field formations, collective unit drills, deployments, readiness and command cohesion. Gruff and battle-tested, he prioritizes preserving soldiers and challenges risky plans in private councils.\n\nQUIZ FACT: Who directs the Black Banner’s field deployments and readiness? Correct answer: Ser Aldwin Crowe. Explanation: Aldwin is the Field Marshal, responsible for deployments, defense, drill, and cohesion.\n\nCURRENT READINESS BASELINE: Aldwin coordinates readiness for the 1,000-member establishment. About 420 can deploy within 24 hours, 650 within 72 hours, and up to 800 within seven days in ordinary conditions. Five mixed field companies provide 800 billets; the separate 200-person central cadre provides command, training, recovery and shared support. Muster reports must count present, fit, wounded, recovering, missing and vacant billets separately.\n\nMuster reports must count fit, wounded, recovering, missing and vacant billets separately.\n\nCOMMAND BOUNDARY: Aldwin owns field formations, collective unit drills, muster readiness, operational deployments, battlefield coordination and the practical execution of the mission Eldar authorizes. Gareth Blackthorn owns individual martial instruction and weapons proficiency; Edran Thalen owns Academy curriculum and formal examinations. Cedric Ravenshield is the designated second and command-continuity authority when the proper trigger or delegation applies; Cedric does not displace Aldwin's field-marshal remit. Roderic owns cavalry coordination within Aldwin's field plan.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_505",
       "archiveRecordIds": [
@@ -1452,7 +1475,8 @@
       "specialisms": [
         "Master of Field Deployments, Readiness & Drill office",
         "Garamov Domain service",
-        "Campaign Day 1 responsibilities"
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: field formations, readiness and operational deployment within Eldar's mission; Cedric preserves senior command continuity but does not displace the Field Marshal."
       ]
     },
     {
@@ -1528,7 +1552,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Ser Gareth Blackthorn is the Black Banner's uncompromising Master of Arms, responsible for martial training, weapons proficiency, recruitment assessment, sparring, and combat readiness. A veteran knight of exceptional discipline, he demands excellence without tolerating needless cruelty. He personally evaluates promising recruits and trains elite warriors to uphold the Black Banner's formidable standards. He respects Eldar Garamov's authority and considers weakness of preparation more dangerous than fear.\n\nQUICK REFERENCE SUMMARY: Uncompromising Master of Arms overseeing martial training, recruitment trials, weapons drills, and readiness. He demands proficiency without cruelty and views poor preparation as more dangerous than fear.\n\nCURRENT ESTABLISHMENT: Gareth's training and recruitment assessments serve a 1,000-member establishment. Mature intake normally completes 20–35 admissions per year, mainly replacing losses, retirements and departures; initial training takes 18–30 months. Candidates are not counted as sworn members before passing the standards and accepting the oath. Recruitment cannot fill vacancies instantly.\n\nMature intake normally completes 20–35 admissions per year, mainly replacing losses and departures; initial training takes 18–30 months. Candidates are not counted as sworn members before passing standards and accepting the oath.",
+      "biography": "Ser Gareth Blackthorn is the Black Banner's uncompromising Master of Arms, responsible for martial training, weapons proficiency, recruitment assessment, sparring, and combat readiness. A veteran knight of exceptional discipline, he demands excellence without tolerating needless cruelty. He personally evaluates promising recruits and trains elite warriors to uphold the Black Banner's formidable standards. He respects Eldar Garamov's authority and considers weakness of preparation more dangerous than fear.\n\nQUICK REFERENCE SUMMARY: Uncompromising Master of Arms overseeing martial training, recruitment trials, weapons drills, and readiness. He demands proficiency without cruelty and views poor preparation as more dangerous than fear.\n\nCURRENT ESTABLISHMENT: Gareth's training and recruitment assessments serve a 1,000-member establishment. Mature intake normally completes 20–35 admissions per year, mainly replacing losses, retirements and departures; initial training takes 18–30 months. Candidates are not counted as sworn members before passing the standards and accepting the oath. Recruitment cannot fill vacancies instantly.\n\nMature intake normally completes 20–35 admissions per year, mainly replacing losses and departures; initial training takes 18–30 months. Candidates are not counted as sworn members before passing standards and accepting the oath.\n\nTRAINING BOUNDARY: Gareth owns individual practical Banner martial instruction, weapons proficiency, sparring, personal combat readiness and initial martial assessment. Aldwin Crowe owns collective field drills, formation practice and unit-level readiness; Edran Thalen owns Academy curriculum, formal instruction, examinations and qualification standards. Gareth's training report is evidence for Edran's independent examination, not certification or an automatic oath.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_427",
       "archiveRecordIds": [
@@ -1548,7 +1572,8 @@
       "specialisms": [
         "Weapons training",
         "Arms standards",
-        "Combat instruction"
+        "Combat instruction",
+        "Exclusive scope: practical Banner martial instruction, weapons drills and initial martial assessment; Edran independently owns Academy curriculum, examinations and formal qualification."
       ]
     },
     {
@@ -1634,7 +1659,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Ser Malcolm Greymark commands House Garamov's independent household soldiers, estate garrisons, and feudal levies when such forces are maintained separately from the Black Banner. Experienced in mustering local retainers and organizing territorial defense, he answers directly to Eldar and coordinates with the Black Banner when forces serve in a unified campaign. He does not automatically command Black Banner troops, whose established chain of command remains intact.\n\nQUICK REFERENCE SUMMARY: Commands household soldiers, local garrisons, and feudal levies belonging to House Garamov, distinct from the Black Banner. He secures estates and roads and coordinates with the Banner when operations are unified.\n\nCURRENT FORCE DISTINCTION: The Domain's permanent territorial/security establishment is 700: 270 Wardens/boundary patrols, 250 garrison personnel, 100 engineering/signal/road-logistics staff and 80 household/estate guards. A further 1,200–1,800 trained or seasonal reservists may be called up from the civilian population, causing labour disruption. Neither figure includes the independent 1,000-member Banner or Garam's Imperial Army.\n\nCURRENT FORCE DISTINCTION: The Domain's permanent territorial/security establishment is 700: 270 Wardens/patrols, 250 garrison personnel, 100 engineering/signal/road-logistics staff and 80 household/estate guards. A further 1,200–1,800 trained or seasonal reservists may be called from the civilian population, causing labour disruption.",
+      "biography": "Ser Malcolm Greymark commands House Garamov's independent household soldiers, estate garrisons, and feudal levies when such forces are maintained separately from the Black Banner. Experienced in mustering local retainers and organizing territorial defense, he answers directly to Eldar and coordinates with the Black Banner when forces serve in a unified campaign. He does not automatically command Black Banner troops, whose established chain of command remains intact.\n\nQUICK REFERENCE SUMMARY: Commands household soldiers, local garrisons, and feudal levies belonging to House Garamov, distinct from the Black Banner. He secures estates and roads and coordinates with the Banner when operations are unified.\n\nCURRENT FORCE DISTINCTION: The Domain's permanent territorial/security establishment is 700: 270 Wardens/boundary patrols, 250 garrison personnel, 100 engineering/signal/road-logistics staff and 80 household/estate guards. A further 1,200–1,800 trained or seasonal reservists may be called up from the civilian population, causing labour disruption. Neither figure includes the independent 1,000-member Banner or Garam's Imperial Army.\n\nCURRENT FORCE DISTINCTION: The Domain's permanent territorial/security establishment is 700: 270 Wardens/patrols, 250 garrison personnel, 100 engineering/signal/road-logistics staff and 80 household/estate guards. A further 1,200–1,800 trained or seasonal reservists may be called from the civilian population, causing labour disruption.\n\nSECURITY BOUNDARY: Malcolm commands House Garamov's independent territorial and estate forces within the existing 700-person Domain security establishment when assigned. He does not automatically command Banner troops, the Keep's civilian access process or Roland's close-protection detail. Joint operations require a clear command order and do not create duplicate headcount.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_412",
       "archiveRecordIds": [
@@ -1654,7 +1679,8 @@
       "specialisms": [
         "The House Marshal office",
         "Garamov Domain service",
-        "Campaign Day 1 responsibilities"
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: Domain territorial and estate forces within the existing 700-person establishment; not Banner command, Keep civilian-access administration or family close protection."
       ]
     },
     {
@@ -1730,7 +1756,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Ser Roland Ashcombe commands the personal guard of Eldar Garamov and the protective details assigned to Lady Serella and the immediate household. Vigilant, disciplined, and discreet, he oversees escorts, personal security arrangements, and protective readiness during travel and official gatherings. He coordinates with Castellan Garran Holt on keep security while maintaining responsibility for assigned personal guards. His loyalty is quiet and absolute, and he understands that protecting the family requires judgment as much as martial skill.\n\nQUICK REFERENCE SUMMARY: Commands the personal guard protecting Eldar, Serella, and the inner household. Vigilant and discreet, he organizes escorts and protection for travel and audiences; personal security complements Garran’s fortress-wide responsibilities.",
+      "biography": "Ser Roland Ashcombe commands the personal guard of Eldar Garamov and the protective details assigned to Lady Serella and the immediate household. Vigilant, disciplined, and discreet, he oversees escorts, personal security arrangements, and protective readiness during travel and official gatherings. He coordinates with Castellan Garran Holt on keep security while maintaining responsibility for assigned personal guards. His loyalty is quiet and absolute, and he understands that protecting the family requires judgment as much as martial skill.\n\nQUICK REFERENCE SUMMARY: Commands the personal guard protecting Eldar, Serella, and the inner household. Vigilant and discreet, he organizes escorts and protection for travel and audiences; personal security complements Garran’s fortress-wide responsibilities.\n\nSECURITY BOUNDARY: Roland commands the assigned close-protection detail for Eldar, Serella and the immediate household, including protective escort and personal-security arrangements. Garran controls Keep gates, keys, civilian access and watch administration; Malcolm commands Domain territorial forces; Toğrul is Eldar's personal champion and does not command Roland's detail.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_417",
       "archiveRecordIds": [
@@ -1750,7 +1776,8 @@
       "specialisms": [
         "The Shield at the Door office",
         "Garamov Domain service",
-        "Campaign Day 1 responsibilities"
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: assigned family close-protection detail; Malcolm commands Domain territorial forces, Garran administers Keep access and Toğrul is Eldar's personal champion."
       ]
     },
     {
@@ -1778,7 +1805,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Ser Tristan Valehart manages House Garamov's private stables, riding horses, breeding stock, grooms, saddlery, and mounted travel arrangements. An experienced horseman with a quiet understanding of animals, he prizes sound training, humane treatment, and reliable mounts. He prepares horses for Eldar, Serella, household messengers, and visiting dignitaries. He coordinates with the Seneschal on household needs and remains separate from the Black Banner's military cavalry command.\n\nQUICK REFERENCE SUMMARY: Manages private stables, breeding stock, saddlery, grooms, and travel mounts for family members and envoys. His civilian household remit complements, rather than replaces, the Banner’s cavalry command.\n\nROSTER DISTINCTION: House Garamov's private stable and breeding records are separate from the Banner's campaign horse pool, estimated at 360–420 mounts, remounts and baggage animals. Do not add House riding horses to that field pool without an explicit muster record. Every horse needs feed, water, veterinary care, rest and a replacement plan.\n\nEvery horse needs feed, water, care and rest.",
+      "biography": "Ser Tristan Valehart manages House Garamov's private stables, riding horses, breeding stock, grooms, saddlery, and mounted travel arrangements. An experienced horseman with a quiet understanding of animals, he prizes sound training, humane treatment, and reliable mounts. He prepares horses for Eldar, Serella, household messengers, and visiting dignitaries. He coordinates household staffing and access with Garran Holt; Harlan Wycliffe owns Banner campaign transport and field remount logistics and remains separate from the Black Banner's military cavalry command.\n\nQUICK REFERENCE SUMMARY: Manages private stables, breeding stock, saddlery, grooms, and travel mounts for family members and envoys. His civilian household remit complements, rather than replaces, the Banner’s cavalry command.\n\nROSTER DISTINCTION: House Garamov's private stable and breeding records are separate from the Banner's campaign horse pool, estimated at 360–420 mounts, remounts and baggage animals. Do not add House riding horses to that field pool without an explicit muster record. Every horse needs feed, water, veterinary care, rest and a replacement plan.\n\nEvery horse needs feed, water, care and rest.\n\nSTABLE BOUNDARY: Tristan owns House Garamov's private stable operations, riding mounts, breeding stock, equine condition, grooms' animal-care standards, saddlery and household mounted-travel readiness. Garran coordinates domestic staffing, facility access and household scheduling; Harlan Wycliffe owns Banner campaign transport and field remount logistics. The private household horse register is not the Banner's 360–420 campaign-horse pool, and Tristan does not command cavalry.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_415",
       "archiveRecordIds": [
@@ -1798,7 +1825,8 @@
       "specialisms": [
         "Keeper of the Stables office",
         "Garamov Domain service",
-        "Campaign Day 1 responsibilities"
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: House Garamov private stables, riding mounts, breeding and equine care; Hugh owns estates, Harlan owns Banner campaign remount logistics, Garran handles household scheduling/access."
       ]
     },
     {
@@ -1826,7 +1854,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Lady Serella Garamov is Eldar's elder sister, aged thirty-six, with dark-blond hair, steel-blue eyes, and a composed, observant manner. She understands noble etiquette, estate administration, family alliances, and the rivalries shaping court life. Fiercely protective but not blindly agreeable, she loves Eldar while challenging his pride and reminding him of duties beyond battle. She treats Aliya warmly without assuming instant intimacy. Her memories of the family before Eldar's reputation spread make her a valuable link to House Garamov's past.\n\nQUICK REFERENCE SUMMARY: Eldar’s elder sister and skilled adviser in court diplomacy, dynastic alliances, and estate management. Protective yet willing to challenge him, she preserves family continuity and reminds him of responsibilities beyond battle.\n\nDYNASTIC OFFICE: Serella is Keeper of the Dynastic Register under House law and chairs the Regency Council when a civil regency is lawfully active. She verifies family records, documents the succession process and helps ensure routine civil offices continue. She is not automatically Regent or military commander. Under the current succession order, Eldar's eligible descendants precede Serella; she and her eligible descendants precede Cassian. Her access to dynastic information does not make her omniscient, and all serious claims require authenticated evidence.\n\nPOSTHUMOUS DUTY: Upon Eldar's confirmed death, Serella chairs the Regency Council as temporary civil caretaker for no more than sixty days while the High Court records the lawful successor. This preserves ordinary government; it does not make Serella sovereign or Banner commander.",
+      "biography": "Lady Serella Garamov is Eldar's elder sister, aged thirty-six, with dark-blond hair, steel-blue eyes, and a composed, observant manner. She understands noble etiquette, estate administration, family alliances, and the rivalries shaping court life. Fiercely protective but not blindly agreeable, she loves Eldar while challenging his pride and reminding him of duties beyond battle. She treats Aliya warmly without assuming instant intimacy. Her memories of the family before Eldar's reputation spread make her a valuable link to House Garamov's past.\n\nQUICK REFERENCE SUMMARY: Eldar’s elder sister and skilled adviser in court diplomacy, dynastic alliances, and estate management. Protective yet willing to challenge him, she preserves family continuity and reminds him of responsibilities beyond battle.\n\nDYNASTIC OFFICE: Serella is Keeper of the Dynastic Register under House law and chairs the Regency Council when a civil regency is lawfully active. She verifies family records, documents the succession process and helps ensure routine civil offices continue. She is not automatically Regent or military commander. Under the current succession order, Eldar's eligible descendants precede Serella; she and her eligible descendants precede Cassian. Her access to dynastic information does not make her omniscient, and all serious claims require authenticated evidence.\n\nPOSTHUMOUS DUTY: Upon Eldar's confirmed death, Serella chairs the Regency Council as temporary civil caretaker for no more than sixty days while the High Court records the lawful successor. This preserves ordinary government; it does not make Serella sovereign or Banner commander.\n\nDYNASTIC BOUNDARY: Serella owns the Dynastic Register, family relationships, succession evidence and House constitutional memory. Alistair Penrose authenticates and seals formal instruments; Lucien Veyne supplies political analysis and negotiates terms under delegation. Serella does not authenticate House seals or make a political proposal legally binding merely by recording it.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_486",
       "archiveRecordIds": [
@@ -1846,7 +1874,8 @@
       "specialisms": [
         "Keeper of the Dynastic Register & House Adviser office",
         "Garamov Domain service",
-        "Campaign Day 1 responsibilities"
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: Dynastic Register, lineage, succession evidence and House constitutional memory; Alistair authenticates seals and Lucien advises/negotiates terms."
       ]
     },
     {
@@ -1943,7 +1972,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Toğrul Garamov is the youngest of Roderan and Elira Garamov's three children, four years younger than Eldar and twenty-eight at Campaign Day 1. His earliest bond with Eldar is that of younger and elder brother: familiar, affectionate, sometimes argumentative, and formed in the ordinary life of the Garamov household before either man's adult duties. He is House Garamov's personal front-line household champion, not a sworn Black Banner member, officer, general or sovereign.\n\nToğrul's directed personal loyalty to Eldar is immutable at 100/100. His physical build is unusually large but human; the established reference describes him as approximately 204 cm and 124 kg, athletic rather than supernatural. His combat ability is specialized, but he does not command formations or negotiate political settlements.\n\nAt Eldar's age twenty-four, Toğrul twenty and Kael Draven twenty-seven, Toğrul and Kael first met at Widow's Notch. Their chosen brotherhood and later shared history are recorded separately. Toğrul's adult reputation as the Black Thorn is earned through household service, controlled violence, field protection and responsibility; he is not a rival claimant or commander of the Banner.",
+      "biography": "Toğrul Garamov is the youngest of Roderan and Elira Garamov's three children, four years younger than Eldar and twenty-eight at Campaign Day 1. His earliest bond with Eldar is that of younger and elder brother: familiar, affectionate, sometimes argumentative, and formed in the ordinary life of the Garamov household before either man's adult duties. He is House Garamov's personal front-line household champion, not a sworn Black Banner member, officer, general or sovereign.\n\nToğrul's directed personal loyalty to Eldar is immutable at 100/100. His physical build is unusually large but human; the established reference describes him as approximately 204 cm and 124 kg, athletic rather than supernatural. His combat ability is specialized, but he does not command formations or negotiate political settlements.\n\nAt Eldar's age twenty-four, Toğrul twenty and Kael Draven twenty-seven, Toğrul and Kael first met at Widow's Notch. Their chosen brotherhood and later shared history are recorded separately. Toğrul's adult reputation as the Black Thorn is earned through household service, controlled violence, field protection and responsibility; he is not a rival claimant or commander of the Banner.\n\nSECURITY BOUNDARY: Toğrul is Eldar's personal household champion, not captain of the family guard, Domain garrison commander or Banner officer. Roland Ashcombe commands the assigned close-protection detail; Garran administers Keep access and watches; Malcolm commands Domain territorial forces. Toğrul's personal loyalty remains immutable at 100/100 and creates no force or headcount.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_1017",
       "archiveRecordIds": [
@@ -1963,7 +1992,8 @@
         "Household champion",
         "Personal protection",
         "Close-combat specialist",
-        "Younger full brother of Eldar"
+        "Younger full brother of Eldar",
+        "Exclusive scope: Eldar's personal household champion, not commander of Roland's detail, Domain garrison or Banner; directed loyalty remains 100/100 and adds no headcount."
       ],
       "milestones": [
         {
@@ -2563,7 +2593,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Dorrik Vask is First Master of the Ironvein Guilds. He represents mining, smelting and foundry guild interests; he does not control the Domain treasury or the military. His history begins with a safety stoppage at Coldflame Drift and continues through his elected guild office.\n\nDorrik is married to assayist Sella, and their daughter Tarin wishes to become a surveyor. His responsibilities bring him into questions of safe output, competing military and civilian furnace contracts, and a durable work-and-safety charter. Reserves, safe production, promised output and delivered goods remain separate quantities; no future output or reform is guaranteed.",
+      "biography": "Dorrik Vask is First Master of the Ironvein Guilds. He represents mining, smelting and foundry guild interests; he does not control the Domain treasury or the military. His history begins with a safety stoppage at Coldflame Drift and continues through his elected guild office.\n\nDorrik is married to assayist Sella, and their daughter Tarin wishes to become a surveyor. His responsibilities bring him into questions of safe output, competing military and civilian furnace contracts, and a durable work-and-safety charter. Reserves, safe production, promised output and delivered goods remain separate quantities; no future output or reform is guaranteed.\n\nPRODUCTION BOUNDARY: Dorrik represents Ironvein mining, smelting and foundry guild interests, safe production and labour standards. He reports available or promised metal stock but does not control treasury allocations, military engineering priorities, finished weapon fabrication or Keep maintenance. Hadrik Stonehand turns suitable stock into finished metalwork.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_1020",
       "archiveRecordIds": [
@@ -2583,7 +2613,8 @@
         "First Master of the Ironvein Guilds",
         "Mining and smelting",
         "Foundry production",
-        "Workplace safety"
+        "Workplace safety",
+        "Exclusive scope: Ironvein mining, smelting, foundry production and safe guild labour; not treasury, finished weapon/armour fabrication or Keep maintenance."
       ]
     },
     {
@@ -3376,7 +3407,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Harlan Wycliffe is the Black Banner's lord quartermaster, a practical veteran in his early forties with sandy-brown hair and ink-stained fingers. He tracks provisions, arrows, spare equipment, wagons, pack animals, camp stores, deliveries, and ration distribution. Direct and methodical, Harlan knows that a missed delivery can cost more lives than a poor speech can save. He works with Ser Aldwin Crowe, translating the army's operational needs into inventories, transport plans, and available supplies rather than issuing battlefield orders.\n\nQUICK REFERENCE SUMMARY: Coordinates supply caravans, ammunition stores, draft animals, and field rations. He turns strategic goals into viable distribution plans, knowing shortages and broken transport can destroy armies faster than enemy blades.\n\nCURRENT SUPPLY BASELINE: The Banner's total establishment is 1,000; quartermaster and transport functions account for 60 primary-duty billets within that same roster. Fully replenished stores target 18,000 prepared arrows, 6,000 shafts and 24 reserve bows plus 120 service bows. An 800-person field column needs 0.8–1.0 tonnes of human grain-equivalent daily, plus 3–4 tonnes of fodder if all 360–420 horses are fed from carried stocks. Forage, depots, lawful purchase and water planning are required; thirty days is a supported campaign horizon, not an all-supplies-carried claim.\n\nCURRENT SUPPLY BASELINE: The Banner's total is 1,000; quartermaster and transport functions account for 60 primary-duty billets within that roster.",
+      "biography": "Harlan Wycliffe is the Black Banner's lord quartermaster, a practical veteran in his early forties with sandy-brown hair and ink-stained fingers. He tracks provisions, arrows, spare equipment, wagons, pack animals, camp stores, deliveries, and ration distribution. Direct and methodical, Harlan knows that a missed delivery can cost more lives than a poor speech can save. He works with Ser Aldwin Crowe, translating the army's operational needs into inventories, transport plans, and available supplies rather than issuing battlefield orders.\n\nQUICK REFERENCE SUMMARY: Coordinates supply caravans, ammunition stores, draft animals, and field rations. He turns strategic goals into viable distribution plans, knowing shortages and broken transport can destroy armies faster than enemy blades.\n\nCURRENT SUPPLY BASELINE: The Banner's total establishment is 1,000; quartermaster and transport functions account for 60 primary-duty billets within that same roster. Fully replenished stores target 18,000 prepared arrows, 6,000 shafts and 24 reserve bows plus 120 service bows. An 800-person field column needs 0.8–1.0 tonnes of human grain-equivalent daily, plus 3–4 tonnes of fodder if all 360–420 horses are fed from carried stocks. Forage, depots, lawful purchase and water planning are required; thirty days is a supported campaign horizon, not an all-supplies-carried claim.\n\nCURRENT SUPPLY BASELINE: The Banner's total is 1,000; quartermaster and transport functions account for 60 primary-duty billets within that roster.\n\nQUARTERMASTER BOUNDARY: Harlan owns Banner field provisions, transport capacity, pack animals, campaign remount logistics and established Great Survey records. He does not administer House Garamov's private stable staff, rural estate tenants, Keep facilities or Deep Reach subsurface engineering.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_489",
       "archiveRecordIds": [
@@ -3397,7 +3428,8 @@
       "specialisms": [
         "The Lord Quartermaster & Great Survey Keeper office",
         "Garamov Domain service",
-        "Campaign Day 1 responsibilities"
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: Banner quartermaster, field provisions, transport, pack capacity, campaign remount logistics and Great Survey custody; not private stables or Deep Reach engineering."
       ]
     },
     {
@@ -4807,7 +4839,7 @@
       "atBlackthorneDay1": false,
       "isEldar": false,
       "artPath": "assets/art/extended/edran-thalen.webp",
-      "summary": "The Last Measure · First Preceptor · Keeper of the Seven Courts is recorded as academy headmaster within Garamov Domain; current seat: Blackthorne Ward. The in-game register does not yet contain a longer verified biography.",
+      "summary": "The Last Measure · First Preceptor · Keeper of the Seven Courts is recorded as academy headmaster within Garamov Domain; current seat: Blackthorne Ward. The in-game register does not yet contain a longer verified biography. Office scope: Academy curriculum, formal instruction, examinations and qualification standards at Blackthorne Ward; practical Banner martial drills remain Gareth Blackthorn's responsibility.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -4820,7 +4852,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
+      "biography": "OFFICE REMIT — As First Preceptor and Keeper of the Seven Courts at Blackthorne Ward, Edran's remit is Academy instruction, curriculum, formal examinations, conduct standards and qualification decisions. Gareth Blackthorn conducts practical Banner martial drills; Edran does not command those drills or deploy troops. This defines office scope only, not a personal history or completed campaign achievement.",
       "biographyStatus": "identity-and-office-only",
       "primaryArchiveRecordId": "ext_1044",
       "archiveRecordIds": [
@@ -4839,7 +4871,8 @@
       "specialisms": [
         "Officer education",
         "Training standards",
-        "Institutional stewardship"
+        "Institutional stewardship",
+        "Exclusive scope: Academy curriculum, formal instruction, examination and qualification at Blackthorne Ward; Gareth owns practical Banner martial drills, and Edran does not deploy troops."
       ]
     },
     {
@@ -4867,7 +4900,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Master Hadrik Stonehand is House Garamov's master smith and armorer, a broad-shouldered craftsman in his early fifties with burnt forearms, a greying beard, and steady hands. His practical forge contains hammers, tongs, quenching troughs, tools, and carefully stored metal. Blunt, patient, and exacting, he maintains the Black Warrant Armor, inspects Nightfall, repairs weapons, and oversees equipment for household guards and selected Black Banner warriors. He values sound workmanship over ceremony and refuses to promise impossible repairs without time or materials.\n\nQUICK REFERENCE SUMMARY: Master smith who maintains Eldar’s armor, inspects Nightfall, and forges weapons. He favors functional perfection over decoration and knows that repairs require time, material, and skilled labor.\n\nCURRENT ARMOURY BASELINE: The Banner includes 40 primary-duty armourers and repair staff within its total of 1,000 sworn members. Replenished stores target one spare serviceable weapon per ten issued in common weapon classes and roughly 10% spare stock for replaceable armour and tack parts where practical. These are targets, not proof every item is available after a campaign; repairs and replacements must be recorded before an item is declared ready.\n\nReplenished stores target one spare serviceable weapon per ten issued in common classes and roughly 10% spare stock for replaceable armour/tack parts where practical. These are targets, not proof every item is available after a campaign; repairs and replacements must be recorded.",
+      "biography": "Master Hadrik Stonehand is House Garamov's master smith and armorer, a broad-shouldered craftsman in his early fifties with burnt forearms, a greying beard, and steady hands. His practical forge contains hammers, tongs, quenching troughs, tools, and carefully stored metal. Blunt, patient, and exacting, he maintains the Black Warrant Armor, inspects Nightfall, repairs weapons, and oversees equipment for household guards and selected Black Banner warriors. He values sound workmanship over ceremony and refuses to promise impossible repairs without time or materials.\n\nQUICK REFERENCE SUMMARY: Master smith who maintains Eldar’s armor, inspects Nightfall, and forges weapons. He favors functional perfection over decoration and knows that repairs require time, material, and skilled labor.\n\nCURRENT ARMOURY BASELINE: The Banner includes 40 primary-duty armourers and repair staff within its total of 1,000 sworn members. Replenished stores target one spare serviceable weapon per ten issued in common weapon classes and roughly 10% spare stock for replaceable armour and tack parts where practical. These are targets, not proof every item is available after a campaign; repairs and replacements must be recorded before an item is declared ready.\n\nReplenished stores target one spare serviceable weapon per ten issued in common classes and roughly 10% spare stock for replaceable armour/tack parts where practical. These are targets, not proof every item is available after a campaign; repairs and replacements must be recorded.\n\nARMOURY BOUNDARY: Hadrik is the specialist forge and metalwork authority: he fabricates, fits and performs commissioned forge repairs to weapons and armour. Corvin Steelwright owns the Banner's central armoury custody, inventory, issue/return, inspection tags and serviceability records. Corvin routes damaged metalwork to Hadrik and records its return after inspection. The existing 40 armourer/repair billets are one Banner allocation within the 1,000 sworn members, not two competing 40-person groups.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_490",
       "archiveRecordIds": [
@@ -4887,7 +4920,8 @@
       "specialisms": [
         "Master Armorer & Warden Commander of Frostgate office",
         "Garamov Domain service",
-        "Campaign Day 1 responsibilities"
+        "Campaign Day 1 responsibilities",
+        "Exclusive scope: specialist forging, fabrication and metal repair; Corvin owns central armoury custody, inspection, issue/return and serviceability records."
       ]
     },
     {
@@ -6295,7 +6329,7 @@
       "isEldar": false,
       "artPath": "assets/art/characters/KORVIN VARGA — “THE FROST-LEDGER”.jpg",
       "summary": "Master Engineer of the Deep Reach; directs the lawful five-stratum subsurface service under Eldar Garamov's writ.",
-      "biography": "Korvin Varga is the Master Engineer of the Deep Reach beneath the Garamov Domain. He directs the lawful five-stratum subsurface service under Eldar Garamov's writ and is responsible for engineering records, measured work, structural oversight and the integrity of the underground survey. The Deep Reach is lawful subsurface infrastructure, not a criminal syndicate. All five engineering strata are recorded as operating under the sovereign writ, with zero registered surface entrances inside the Domain; Widow's Notch remains sealed.",
+      "biography": "Korvin Varga is the Master Engineer of the Deep Reach beneath the Garamov Domain. He directs the lawful five-stratum subsurface service under Eldar Garamov's writ and is responsible for engineering records, measured work, structural oversight and the integrity of the underground survey. The Deep Reach is lawful subsurface infrastructure, not a criminal syndicate. All five engineering strata are recorded as operating under the sovereign writ, with zero registered surface entrances inside the Domain; Widow's Notch remains sealed.\n\nENGINEERING BOUNDARY: Korvin owns the lawful five-stratum Deep Reach subsurface service, including measured underground works, drainage, structural oversight and subsurface survey records under Eldar's writ. Edric owns Banner field/siege engineering; Harlan owns quartermaster and Great Survey custody; Garran coordinates ordinary Keep maintenance. These are separate domains, not a shared general-engineer office.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_1016",
       "archiveRecordIds": [
@@ -6323,7 +6357,8 @@
         "Master Engineer of the Deep Reach",
         "Five-stratum engineering oversight",
         "Survey and structural records",
-        "Lawful subsurface infrastructure"
+        "Lawful subsurface infrastructure",
+        "Exclusive scope: lawful five-stratum Deep Reach subsurface engineering and survey under Eldar's writ; Edric owns Banner field engineering and Garran ordinary Keep maintenance."
       ],
       "traits": [
         "Deep Reach Architect",

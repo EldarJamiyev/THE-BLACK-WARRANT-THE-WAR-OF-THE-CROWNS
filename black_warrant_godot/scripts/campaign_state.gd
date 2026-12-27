@@ -41,6 +41,8 @@ var elector_standings: Dictionary = {
 }
 
 var deep_reach_survey_pct: Array = [78, 62, 44, 26, 12]
+var winter_ledger_choice: String = "" # reweigh, reserve_order or hold; persisted Day 3 story branch.
+var winter_ledger_followup_resolved: bool = false # Day 7 report/receipt has been processed.
 var chronicle: Array = [
 	"Campaign Day 1 · Late Autumn · 06:00 (Dawn Watch) — King Aldric III is dead. The High Throne of Valedorn stands vacant.",
 	"Blackthorne Keep: 200 active central cadre of the 1,000 sworn Black Banner stand ready along the 565 km closed frontier.",
@@ -305,6 +307,20 @@ func _check_frontier_dispatches() -> void:
 					{ "label": "Inspect & Levy Fair Toll (+380 SM)", "grain": 0, "sm": 380, "elector": "", "note": "Customs writ enforced along the northern pass (+380 SM)." }
 				]
 			})
+		3:
+			if winter_ledger_choice.is_empty():
+				speed = 0
+				dispatch_offered.emit({
+					"id": "winter_ledger_variance",
+					"title": "WINTER LEDGER · THE ELEVEN-SACK VARIANCE",
+					"subtitle": "Campaign Day 3 · Blackthorne Keep · Provisional Store Account",
+					"body": "Mathias Wrenford's handover roll and the physical granary tally differ by eleven sacks. Garran Holt has restricted the store passage for a witnessed recount. The discrepancy is real; its cause is not established. Hugh Fenmere's estate-yield estimate is not stock physically held at Blackthorne. Ysabet Marlowe alone authorizes treasury expenditure; Benedict Crownhall's Banner pay register records individual disbursements and cannot fund or validate household procurement. An order, payment, delivery and received stock remain separate facts.",
+					"choices": [
+						{ "label": "Commission an Independent Reweigh (-12 SM)", "sm": -12, "winter_ledger_choice": "reweigh", "trust_character": "mathias_wrenford", "trust_delta": 2, "trust_reason": "Authorized an independent check rather than treating a discrepancy as guilt.", "note": "The Eleven-Sack Variance: an independent reweigh was commissioned (-12 SM). The count remains provisional until the result is received; no theft finding was made." },
+						{ "label": "Place a 2 t Reserve Order (-18 SM · Delivery Pending)", "sm": -18, "winter_ledger_choice": "reserve_order", "note": "The Eleven-Sack Variance: a 2 t reserve order was placed (-18 SM); delivery remains pending and no unreceived grain was added to stores." },
+						{ "label": "Hold the Provisional Account (No Immediate Cost)", "sm": 0, "winter_ledger_choice": "hold", "note": "The Eleven-Sack Variance: the provisional account remains open without immediate expenditure or an accusation." }
+					]
+			})
 		4:
 			speed = 0
 			dispatch_offered.emit({
@@ -330,6 +346,40 @@ func _check_frontier_dispatches() -> void:
 				]
 			})
 
+		7:
+			if not winter_ledger_choice.is_empty() and not winter_ledger_followup_resolved:
+				speed = 0
+				match winter_ledger_choice:
+					"reweigh":
+						dispatch_offered.emit({
+							"id": "winter_ledger_followup",
+							"title": "WINTER LEDGER · INDEPENDENT COUNT RETURNED",
+							"subtitle": "Campaign Day 7 · Blackthorne Keep · Witnessed Reweigh",
+							"body": "The independent reweigh confirms that the physical count is eleven sacks below the earlier handover entry. The report establishes a variance, not its cause. No evidence identifies theft, spoilage or a responsible person. The original handover entry remains preserved beside the new count.",
+							"choices": [
+								{ "label": "Enter the Verified Count; Leave Cause Unresolved", "winter_ledger_followup_resolved": true, "note": "The independent count was entered beside the original handover. The eleven-sack variance is confirmed; its cause remains undetermined and no one is accused." }
+							]
+						})
+					"reserve_order":
+						dispatch_offered.emit({
+							"id": "winter_ledger_followup",
+							"title": "WINTER LEDGER · RESERVE DELIVERY RECEIVED",
+							"subtitle": "Campaign Day 7 · Blackthorne Keep · Goods Received and Counted",
+							"body": "The two-tonne reserve order arrives. Existing store hands count and inspect the delivery under Garran Holt's access procedure; Mathias Wrenford records the signed receipt. The order is now a physical delivery, not merely an authorization. Its receipt does not explain the earlier eleven-sack variance.",
+							"choices": [
+								{ "label": "Accept the Inspected Delivery (+2 t Grain)", "grain": 2, "winter_ledger_followup_resolved": true, "note": "The inspected two-tonne reserve delivery was received and added to the grain stores. The earlier eleven-sack variance remains a separate unresolved matter." }
+							]
+						})
+					"hold":
+						dispatch_offered.emit({
+							"id": "winter_ledger_followup",
+							"title": "WINTER LEDGER · PROVISIONAL ACCOUNT STILL OPEN",
+							"subtitle": "Campaign Day 7 · Blackthorne Keep · No Independent Inspection",
+							"body": "No independent reweigh or reserve purchase was authorized. The old and new entries remain unreconciled. The account can be kept provisionally open, but neither Mathias Wrenford nor Garran Holt can honestly certify a cause that has not been established.",
+							"choices": [
+								{ "label": "Keep the Discrepancy Provisional; Make No Accusation", "winter_ledger_followup_resolved": true, "note": "The eleven-sack variance remains unresolved in the provisional account. No expenditure, inventory adjustment or accusation was made." }
+							]
+						})
 func resolve_dispatch_choice(choice: Dictionary) -> void:
 	treasury_sm = max(0, treasury_sm + int(choice.get("sm", 0)))
 	winter_grain_t = max(0, winter_grain_t + int(choice.get("grain", 0)))
@@ -344,6 +394,14 @@ func resolve_dispatch_choice(choice: Dictionary) -> void:
 		var sidx: int = int(choice["stratum"])
 		if sidx >= 0 and sidx < deep_reach_survey_pct.size():
 			deep_reach_survey_pct[sidx] = min(100, int(deep_reach_survey_pct[sidx]) + 12)
+	var ledger_choice: String = str(choice.get("winter_ledger_choice", ""))
+	if ledger_choice in ["reweigh", "reserve_order", "hold"]:
+		winter_ledger_choice = ledger_choice
+		winter_ledger_followup_resolved = false
+		if choice.has("trust_character") and int(choice.get("trust_delta", 0)) != 0:
+			adjust_character_trust(str(choice["trust_character"]), int(choice["trust_delta"]), str(choice.get("trust_reason", "Winter Ledger decision recorded.")))
+	if bool(choice.get("winter_ledger_followup_resolved", false)):
+		winter_ledger_followup_resolved = true
 	add_chronicle(str(choice.get("note", "Sovereign decree sealed.")))
 	AudioManager.play_sfx("wax-seal")
 	state_changed.emit()
@@ -821,10 +879,15 @@ func generate_offline_parley_reply(character: Dictionary, player_line: String, t
 		]
 
 	# Explicit topic-chip routing (guarantees zero duplicate replies across distinct chips)
+	if key == "jurisdiction":
+		var office_scope: String = get_character_jurisdiction(cid)
+		if office_scope.is_empty():
+			return "%s states that the current record grants no additional authority beyond the registered office." % cname
+		return "%s states the boundary plainly: %s" % [cname, office_scope]
 	if key == "winter_grain" or q.contains("grain") or q.contains("winter") or q.contains("supply") or q.contains("convoy"):
 		return "%s sets a hand on the granary tally %s: \"Blackthorne vaults currently hold %s tonnes of winter grain against %s, while Goldmere convoys remain guarded along the southern road.%s\"" % [
 			cname, tone_phrase, UITokens.format_int(winter_grain_t), season, treaty_summary
-		]
+		] + _winter_ledger_parley_note(cid)
 	if key == "high_throne" or q.contains("elector") or q.contains("throne") or q.contains("valedorn") or q.contains("crown"):
 		return "%s answers %s before Eldar's stature: \"Four of the Seven Electors are required by imperial law; House Garamov holds %d pledged seals today.%s Valedorn watches whether we bring lawful order rather than usurpation.\"" % [
 			cname, tone_phrase, electors_pledged, treaty_summary
@@ -864,6 +927,90 @@ func generate_offline_parley_reply(character: Dictionary, player_line: String, t
 		cname, tone_phrase, player_line.strip_edges().substr(0, 42)
 	]
 
+func get_character_jurisdiction(char_id: String) -> String:
+	match char_id:
+		"garran_holt": return "Keep operations, civilian access, keys, household schedules and maintenance. Mathias keeps the service roll; Garran approves. No Banner, treasury, court or medical command."
+		"mathias_wrenford": return "Service roll, attendance, shifts, handovers and requisitions. Records are not approvals; cannot command staff, certify stores or spend."
+		"mistress_elowen": return "Banner institutional medicine, battlefield triage, evacuation and complex infirmary care. Isolde is Resident Physician for routine household care."
+		"isolde_fenwick": return "House Garamov Resident Physician for routine, preventive and continuing household care. Elowen leads Banner institutional medicine and battlefield triage."
+		"seraphine_ashford": return "Internal command of the heavy/shock cavalry company: discipline, preparation and tactical execution. Roderic commands the cavalry arm; Aldwin directs field deployment."
+		"roderic_vale": return "Banner cavalry arm command and mounted readiness. Aldwin retains Field Marshal deployment; Seraphine commands her company internally."
+		"ysabet_marlowe": return "House treasury, expenditure approval, allocations and reserves. Benedict executes individual Banner payroll inside one approved allocation."
+		"benedict_crownhall": return "Verified Banner muster and individual payroll execution, receipts and arrears. Ysabet controls treasury allocation; no reallocation or household purchasing."
+		"gareth_blackthorn": return "Individual practical Banner martial instruction, weapons proficiency, sparring and initial martial assessment. Aldwin owns collective field drills and formation readiness; Edran owns Academy curriculum and formal examinations."
+		"edran_thalen": return "Academy curriculum, formal instruction, examinations and qualifications at Blackthorne Ward. Gareth runs practical Banner martial drills."
+		"hadrik_stonehand": return "Specialist forge fabrication, manufacture and metal repair. Corvin controls central armory custody, inspection, issue and serviceability records."
+		"corvin_steelwright": return "Banner armory inventory, custody, issue, return and serviceability. Hadrik does forge work; there is one 40-person armoury/repair allocation."
+		"cedric_ravenshield": return "Senior command continuity and lawful second-in-command delegation. Aldwin remains Field Marshal; Cedric does not displace him or Eldar."
+		"aldwin_crowe": return "Field Marshal responsible for Banner field formations, collective unit drills, muster readiness and deployment within Eldar's mission. Gareth owns individual martial instruction; Cedric preserves senior command continuity."
+		"alistair_penrose": return "Authentication, seals and authorized House instruments. Serella verifies dynastic facts; Lucien advises political terms."
+		"serella_garamov": return "Dynastic Register, lineage and succession evidence. Alistair authenticates formal seals; Lucien advises on political terms."
+		"lucien_veyne": return "Strategic synthesis, political assessment and negotiated terms. Odran owns human-source operations and counterintelligence; Torren owns field scouting and physical courier escort. Lucien does not run either collection group."
+		"odran_voss": return "Human-source collection, informant reliability, source protection, authentication of source provenance and message chains, and operational counterintelligence; not physical courier escort. Torren owns field scouts, physical route security and courier escort; Lucien analyses reports strategically."
+		"torren_reed": return "Field scouts, direct observation of terrain, routes, tracks and visible movement, plus physical route security and courier escort. Odran authenticates source provenance and handles informants; Lucien synthesizes reports."
+		"garrick_morn": return "Banner offence investigation, military evidence and custody. Halric independently adjudicates High Court matters."
+		"halric_sorne": return "Independent High Court jurisdiction, admissibility, findings and remedies. Garrick investigates Banner offences; Halric does not direct that investigation."
+		"hugh_fenmere": return "Rural estates, tenants, rents, crops and harvests. Ysabet reviews revenue; Garran coordinates household deliveries. Hugh does not run private stables."
+		"tristan_valehart": return "House Garamov private stables, riding mounts, breeding and equine care. Harlan handles Banner campaign transport; Tristan does not command cavalry."
+		"beatrice_fenwick": return "Formal household protocol: precedence, introductions, seating, receptions and ceremony sequence."
+		"ysoria_vale": return "Private literary companionship, reading, cultural conversation and intellectual company; not official records or protocol."
+		"nella_reed": return "Practical personal attendance and daily routine; not clinical decisions, formal protocol or literary programming."
+		"malcolm_greymark": return "Domain territorial and estate forces within the existing establishment; not Banner command or the family's close-protection detail."
+		"roland_ashcombe": return "Assigned family close-protection detail for Eldar, Serella and the immediate household; not territorial garrison command."
+		"togrul_garamov": return "Eldar's personal household champion, not a Banner officer or garrison commander. Directed personal loyalty remains 100/100."
+		"edric_stoneward": return "Banner field and siege engineering, sappers, earthworks and campaign bridges; not Deep Reach or Keep facilities maintenance."
+		"korvin_varga": return "Lawful five-stratum Deep Reach subsurface engineering and survey under Eldar's writ; not Banner field engineering."
+		"dorrik_vask": return "Ironvein mining, smelting and foundry guild production; not treasury, military works or finished weapon fabrication."
+		"harlan_wycliffe": return "Banner quartermaster stores, campaign transport, pack capacity and Great Survey custody; not private stables or Deep Reach engineering."
+		"cassian_garamov": return "Private court introductions and messages, not formal diplomacy. Eveline Rosenthal is Principal Envoy; Cassian cannot sign, offer safe conduct or bind the House."
+		"darian_garamov": return "Acknowledged son and family member, not an office-holder; no automatic succession claim. Serella remains established heir."
+		"eveline_rosenthal": return "Formal Principal Envoy authority. Cassian's private introduction is not an authorized negotiation or sealed agreement."
+		_:
+			return ""
+
+func _winter_ledger_parley_note(char_id: String) -> String:
+	if winter_ledger_choice.is_empty():
+		return ""
+	if winter_ledger_followup_resolved:
+		match winter_ledger_choice:
+			"reweigh":
+				match char_id:
+					"mathias_wrenford": return " The independent count is entered beside my original roll; the eleven-sack variance is confirmed, but its cause remains unknown."
+					"garran_holt": return " The witnessed count is entered; no finding identifies a culprit or authorizes an accusation."
+				"ysabet_marlowe": return " The 12 SM count fee is closed in the treasury record; no grain purchase or delivery was made."
+			"reserve_order":
+				match char_id:
+					"mathias_wrenford": return " I recorded the inspected two-tonne delivery only after the store hands signed its receipt."
+					"garran_holt": return " The inspected two-tonne delivery is now physically in store; its receipt does not resolve the earlier variance."
+					"ysabet_marlowe": return " The 18 SM reserve order is closed against a received two-tonne delivery; the original variance remains separate."
+			"hold":
+				match char_id:
+					"mathias_wrenford": return " The original and current entries remain side by side; the provisional account is still open and no cause is established."
+					"garran_holt": return " No independent inspection took place; the account remains provisional and the store was not adjusted."
+	match winter_ledger_choice:
+		"reweigh":
+			match char_id:
+				"mathias_wrenford": return " The independent reweigh was commissioned; until its result is received, the discrepancy is unproven and no culprit is named."
+				"garran_holt": return " The witnessed recount was authorized; access and physical count are my responsibility, not Mathias's ledger authority."
+				"ysabet_marlowe": return " The treasury authorized 12 SM for independent reweighing; no purchase or grain delivery is implied."
+				"benedict_crownhall": return " This household audit did not draw on Banner payroll; my muster and disbursement records remain separate."
+				"hugh_fenmere": return " The estate yield estimate remains separate from Blackthorne's physical stores."
+		"reserve_order":
+			match char_id:
+				"mathias_wrenford": return " The two-tonne reserve order is recorded as an order, not received stock."
+				"garran_holt": return " The order is not a delivery; the store is not replenished until cargo is received and checked."
+				"ysabet_marlowe": return " The treasury authorized 18 SM for the two-tonne reserve order; delivery remains pending."
+				"benedict_crownhall": return " The reserve order is outside the Banner payroll roll; no military wage allocation was redirected."
+				"hugh_fenmere": return " The estate yield estimate is not proof that the ordered cargo reached the Keep."
+		"hold":
+			match char_id:
+				"mathias_wrenford": return " The account remains provisional; I have not changed the discrepancy entry or assigned blame."
+				"garran_holt": return " The discrepancy remains open; the store record is not a completed recount."
+				"ysabet_marlowe": return " No immediate expenditure was authorized; the treasury has not booked a purchase."
+				"benedict_crownhall": return " No Banner payroll funds were touched by the provisional household account."
+				"hugh_fenmere": return " The estate harvest projection remains distinct from the unresolved Keep tally."
+	return ""
+
 func _sanitize_complete_sentence(raw: String) -> String:
 	var s: String = raw.strip_edges().replace("\n", " ").trim_prefix("\"").trim_suffix("\"").strip_edges()
 	if s.is_empty():
@@ -883,7 +1030,7 @@ func _sanitize_complete_sentence(raw: String) -> String:
 		s += "."
 	return s
 
-const SAVE_VERSION: int = 4
+const SAVE_VERSION: int = 5
 var equipped_right_weapon: String = "wpn_garamov_longsword"
 var equipped_left_weapon: String = "wpn_kite_shield"
 
@@ -892,7 +1039,9 @@ func serialize_state() -> Dictionary:
 		_init_strategy_state()
 	return {
 		"save_version": SAVE_VERSION,
-		"schema": "bw_godot_v4",
+		"schema": "bw_godot_v5",
+		"winter_ledger_choice": winter_ledger_choice,
+		"winter_ledger_followup_resolved": winter_ledger_followup_resolved,
 		"campaign_day": campaign_day,
 		"hour_of_day": hour_of_day,
 		"season": season,
@@ -932,6 +1081,9 @@ func deserialize_state(parsed: Dictionary) -> bool:
 		strategy_engine = GrandStrategyEngine.new()
 	# Backward-compatible migration from save_version 1 & 2 -> save_version 3
 	var ver: int = int(parsed.get("save_version", 1))
+	var saved_ledger_choice: String = str(parsed.get("winter_ledger_choice", ""))
+	winter_ledger_choice = saved_ledger_choice if saved_ledger_choice in ["", "reweigh", "reserve_order", "hold"] else ""
+	winter_ledger_followup_resolved = bool(parsed.get("winter_ledger_followup_resolved", false))
 	campaign_day = int(parsed.get("campaign_day", 1))
 	hour_of_day = int(parsed.get("hour_of_day", 6))
 	season = str(parsed.get("season", "Late Autumn"))
