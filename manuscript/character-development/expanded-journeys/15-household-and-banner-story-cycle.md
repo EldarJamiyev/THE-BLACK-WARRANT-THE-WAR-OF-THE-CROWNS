@@ -283,11 +283,17 @@ Edran's own first assessment remains visible. It is not used to excuse a missing
 **Character ID:** `mathias_wrenford`  
 **Scene:** The Work Between Doors
 
-The morning service roll is correct, but it is not yet a picture of the day. A linen delivery is late, one servant has been kept beyond a fair shift, and a repair request has reached the Seneschal without the Treasurer’s approval. Mathias does not turn the page into a list of failures. He asks who carried the load, who is still waiting, what can be reassigned without harming another duty, and which cost must be submitted rather than assumed.
+A damp service roll is already curling at its corners when Mathias finds the error: one household hand is entered for a second duty before the first can be relieved. The linen delivery is late, a servant has stayed beyond a fair shift, and a repair request has been copied into the pending column as though its entry were an approval. The day has not yet begun cleanly. Mathias refuses to make the page look cleaner than the Keep.
 
-Garran Holt objects when a proposed service route would pass through a controlled corridor during a watch change. Mathias accepts the security reason but asks for a workable window instead of an impossible instruction. Ysabet Marlowe, when consulted, distinguishes a necessary request from an authorized expense. Mathias records the difference and returns to the staff rota. The household is not made efficient by pretending that time, money and labour are unlimited.
+The papers reach him because he maintains the service roll, not because he commands the household. He checks who entered each note, when it arrived, what has physically been delivered and which authorization is missing. He marks the overlapping assignment as unresolved and drafts two possible rota windows, leaving the names uncommitted until Garran has checked the actual watch and staff list. A blank line is more honest than a worker silently counted twice.
 
-**Aftermath to remember:** Record the actual handover, the person who completed the task and the expenditure still awaiting approval. Mathias coordinates the household; he does not inherit Garran’s keys, Ysabet’s treasury authority or Aliya’s civil writ.
+Garran Holt studies the proposed route and refuses to send the linen cart through a controlled corridor during the watch change. The ring of keys stays in his hand. “The watch is not moved for linen. Bring me a window after relief, not a blank pass.” Mathias does not contest the access decision. He asks which hand can be spared without turning another person's rest into an invisible debt. Garran checks the rota before answering; the delay remains real.
+
+Ysabet Marlowe finds the repair request has a description but no verified scope or price. She will not let a pending note become a purchase commitment. Mathias records the distinction without making her the villain of the delay. He knows that a necessary repair can still be unaffordable today, and that a tidy ledger cannot supply missing linen, a free worker or a signed approval. An older copy still addresses him by the Seneschal style. He turns it face-down rather than embarrass the clerk who copied it; the old wording is not a warrant.
+
+The household moves only when each responsible person has done their part: Garran confirms the duty and safe route, Ysabet reviews the cost, and the physical custodian records what arrives. Mathias keeps the request open until the handover is evidenced. He is careful, but not infallible; under pressure he can over-document a small uncertainty and delay a simple answer. Garran sometimes has to tell him which fact matters before the next bell.
+
+**Aftermath to remember:** Keep request, authorization, staff assignment, delivery receipt and completed work as separate states. Record the actual handover, who performed the task and any expenditure still awaiting approval. Mathias maintains the record and proposes workable options; Garran retains the operational household authority, Ysabet the financial audit and approval remit, and Aliya her independent civil writ. Do not create extra staff, stores, money, guard billets or time, and do not let an entry in the service roll masquerade as an order.
 
 ### 12. Mistress Isolde Fenwick — The familiar pain
 
@@ -307,7 +313,7 @@ The case remains private while it is safe to do so. When the signs exceed the ca
 
 A household journey is planned before the upper road worsens, but the horse chosen for it shows a change in gait during the morning inspection. The animal is obedient and saddled; neither fact makes it fit to travel. Tristan checks the hoof, shoe, tack and recent exertion, then explains that the planned departure must be delayed or a different rested mount selected. He gives the rider a practical choice, not a comforting false assurance.
 
-The request reaches Mathias because the delay affects a household appointment. Mathias revises the service schedule and records the consequence without asking Tristan to certify an unsafe animal. Seraphine Ashford is informed only where the boundary with military horse readiness matters; Banner cavalry command and campaign horse accounting remain outside Tristan’s civilian stable office.
+The request reaches Mathias because the delay affects a household appointment. He records the consequence and submits a proposed schedule adjustment to Garran; only Garran may approve the household staff reassignment. Mathias never asks Tristan to certify an unsafe animal. Seraphine Ashford is informed only where the boundary with military horse readiness matters; Banner cavalry command and campaign horse accounting remain outside Tristan’s civilian stable office.
 
 **Aftermath to remember:** Record the horse’s condition, the changed journey plan and the actual rest or treatment provided. Private mounts are not silently added to the Black Banner horse pool, and animal welfare is not traded for ceremonial convenience.
 

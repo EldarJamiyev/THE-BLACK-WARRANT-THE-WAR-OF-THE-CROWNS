@@ -880,16 +880,16 @@
     {
       "id": "mathias_wrenford",
       "name": "Lord Mathias Wrenford",
-      "title": "The Steady Hand · Seneschal of House Garamov",
+      "title": "The Steady Hand · Clerk to the Chief Steward",
       "epithet": "",
       "polityId": "garamov_domain",
       "locationId": "blackthorne_keep",
-      "role": "household_seneschal",
+      "role": "household_clerk",
       "age": null,
       "atBlackthorneDay1": true,
       "isEldar": false,
       "artPath": "assets/art/characters/LORD MATHIAS WRENFORD — “THE STEADY HAND”.jpg",
-      "summary": "Lord Mathias Wrenford is House Garamov's Seneschal, coordinating household administration, servants, estate operations, maintenance schedules, supplies, and administrative reporting.",
+      "summary": "Senior service-roll and handover clerk attached to Garran Holt's Chief Steward office; not a current Seneschal or independent household authority.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -902,7 +902,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Lord Mathias Wrenford is House Garamov's Seneschal, coordinating household administration, servants, estate operations, maintenance schedules, supplies, and administrative reporting. Organized, diplomatic, and exceptionally dependable, he turns Eldar's decisions into clear responsibilities and accountable results. He coordinates with Castellan Garran Holt on the keep's daily operations and Mistress Ysabet Marlowe on financial planning, without replacing either one's authority. He protects the efficiency, dignity, and continuity of House Garamov.\n\nQUICK REFERENCE SUMMARY: Coordinates household operations, retainers, estate administration, and maintenance schedules. He translates Eldar’s directives into accountable daily work and cooperates with Garran and Ysabet without replacing them.\n\nCONTINUITY AND ACCOUNTS: The Seneschal's household and estate administration must continue routine work under a valid civil regency, while extraordinary acts remain subject to the Standing Regency Writ and House law. Household staff, the Domain's 700 permanent territorial/security personnel and the 1,000-member Banner are separate rosters and budgets.\n\nCONTINUITY AND ACCOUNTS: The Seneschal's household and estate administration continues routine work under a valid civil regency, while extraordinary acts remain subject to the Standing Regency Writ and House law.",
+      "biography": "Lord Mathias Wrenford, known as The Steady Hand, is a senior service-roll clerk attached to Master Garran Holt's established office as Castellan of Blackthorne Keep and Chief Steward. Early restoration-era records styled Mathias as Seneschal while the household service rolls were being rebuilt; that transitional title is historical only and no longer denotes a current office. After practical duties were consolidated under Garran, Mathias remained as a trusted clerk, maintaining the daily service roll, shift and attendance entries, appointment calendar, handover notes and requisition correspondence.\n\nHe checks whether reported work is verified, flags overlapping duties and overlong shifts, records late deliveries and distinguishes requests from approved instructions. He prepares draft rota options and written reports for Garran, who approves general household assignments, access, watch windows, repairs and operational priorities. Aliya and Serella retain direct authority over their own attendants. Mistress Ysabet Marlowe retains financial review and expenditure authority; physical custodians certify stock actually held. Hugh Fenmere retains rural estate administration, while military, medical and judicial jurisdictions remain with their established officers. Mathias cannot command guards, hold Garran's keys, certify inventory, commit funds, direct rural estates or create a second chain of command. His value is continuity and honest records under pressure, not independent authority.\n\nQUICK REFERENCE SUMMARY: Maintains household service rolls, shift and handover records, appointment notes and requisition correspondence under Garran Holt's Chief Steward authority. He identifies conflicts and prepares options; he does not authorize staff assignments, access, repairs or expenditure.\n\nCONTINUITY AND ACCOUNTS: Mathias's recordkeeping may continue during a valid civil regency as administrative support under Garran; only Aliya's Standing Regency Writ defines the civil powers it grants. A service-roll entry or clerk's recommendation is not a staff order, expenditure approval, physical delivery or completed repair. Household staff, the Domain's 700 permanent territorial/security personnel and the 1,000-member Banner remain separate rosters and budgets.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_418",
       "archiveRecordIds": [
@@ -920,8 +920,9 @@
       },
       "dossierStatsBasis": "provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation",
       "specialisms": [
-        "The Steady Hand office",
-        "Garamov Domain service",
+        "Household service-roll records under the Chief Steward",
+        "Shift, delivery and handover accountability",
+        "Garamov Domain household service",
         "Campaign Day 1 responsibilities"
       ]
     },
