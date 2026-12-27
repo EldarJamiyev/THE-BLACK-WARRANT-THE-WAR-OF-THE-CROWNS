@@ -129,7 +129,7 @@ Any later child, legitimization or change to succession must arise from a separa
 5. Toğrul remains Eldar’s household champion, outside the Black Banner and Domain-security totals.
 6. Domestic stores remain separate from the Black Banner’s field stores; Ysabet audits accounts while physical custodians record what actually exists.
 7. Household stables remain separate from the military horse pool.
-8. Elowen retains clinical authority; domestic staff do not make independent medical decisions.
+8. Elowen retains institutional/Banner clinical authority; Isolde retains household resident-physician authority. Non-clinical household staff do not make independent medical decisions.
 9. Existing guild, court, civic, military and external-polity jurisdictions remain intact.
 10. No new settlement, building, resource, population, force, institution or campaign outcome is implied by the duty map.
 
