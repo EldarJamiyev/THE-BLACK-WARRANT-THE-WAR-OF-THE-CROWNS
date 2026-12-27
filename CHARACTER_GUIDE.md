@@ -1475,6 +1475,813 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 </details>
 
 <details>
+<summary><strong>Cedric Ravenshield</strong> — Second of the Black Banner</summary>
+**Role:** companion marshal · **Polity:** Garamov Domain · **Recorded location:** Blackthorne Keep
+**At a glance**
+
+Lord Cedric Ravenshield serves as Captain-General and designated second-in-command of the Black Banner, acting with Eldar Garamov's authority when Eldar is absent or delegates supreme military command.
+[View portrait / artwork](<./assets/art/characters/cedric-ravenshield.jpg>)
+### Biography
+
+Lord Cedric Ravenshield serves as Captain-General and designated second-in-command of the Black Banner, acting with Eldar Garamov's authority when Eldar is absent or delegates supreme military command. An accomplished commander with a reputation for sober judgment, he coordinates senior officers, resolves interdepartmental disputes, and maintains operational continuity. He does not diminish Aldwin Crowe's field-marshal authority or assume Eldar's sovereign powers. His loyalty is demonstrated through competence, candor, and unwavering respect for the chain of command.
+
+QUICK REFERENCE SUMMARY: Eldar’s designated second-in-command, authorized to act when Eldar is absent. He coordinates senior officers and resolves jurisdictional disputes while preserving Eldar’s supreme authority and existing command roles.
+
+POSTHUMOUS CUSTODY LIMIT: If Eldar is alive but unreachable or temporarily incapacitated, Cedric acts only under valid delegations and the Command Continuity Charter. After Eldar's confirmed death, he is temporary operational custodian for no more than sixty days, limited to defence, orderly withdrawal, and protection of personnel, dependants, stores and records. He does not inherit sovereignty or issue a new offensive Warrant in Eldar's name. Civil caretaker authority belongs separately to Serella's Regency Council pending High Court confirmation. The lawful heir must be confirmed and the Banner's oath renewed.
+
+POSTHUMOUS CUSTODY LIMIT: If Eldar is alive but unreachable or incapacitated, Cedric acts only under valid delegations and the Command Continuity Charter. After confirmed death, he is temporary operational custodian for up to sixty days, limited to defence, orderly withdrawal, and protection of personnel, dependants, stores and records.
+**Biography status:** source-backed
+### Recorded attributes
+
+| Attribute | Value |
+|---|---:|
+| honour | 72 |
+| command | 68 |
+| diplomacy | 65 |
+| intrigue | 60 |
+| stewardship | 66 |
+| martial | 64 |
+| resolve | 70 |
+### Dossier statistics
+
+| Attribute | Value |
+|---|---:|
+| honour | 78 |
+| command | 80 |
+| martial | 82 |
+| diplomacy | 58 |
+| intrigue | 55 |
+| stewardship | 62 |
+| resolve | 80 |
+
+_Basis: provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation_
+### Specialisms
+
+- Operational command
+- Force readiness
+- Military continuity
+**Primary Story Card:** #ext_419
+**Related Story Cards:** #ext_419, #ext_581, #ext_647, #ext_708
+**Record ID:** `cedric_ravenshield`
+</details>
+
+<details>
+<summary><strong>Commander Halric Voss</strong> — The Reluctant Veteran · Senior Banner Officer</summary>
+**Role:** banner senior officer · **Polity:** Garamov Domain · **Recorded location:** Blackthorne Keep
+**At a glance**
+
+Commander Halric Voss is a veteran Black Banner officer in his early fifties who survived several costly campaigns before Eldar's current rise to prominence.
+[View portrait / artwork](<./assets/art/characters/COMMANDER%20HALRIC%20VOSS%20%E2%80%94%20%E2%80%9CTHE%20RELUCTANT%20VETERAN%20%C2%B7%20SENIOR%20BANNER%20OFFICER%E2%80%9D.jpg>)
+### Biography
+
+Commander Halric Voss is a veteran Black Banner officer in his early fifties who survived several costly campaigns before Eldar's current rise to prominence. Broad-shouldered, weathered, and direct, he values preparation, experienced soldiers, and honest assessments of risk. Halric understands formation discipline, defensive positions, troop fatigue, and the practical consequences of poorly timed orders. Loyal to the Black Banner, he respects Eldar while believing that a commander's responsibility includes questioning plans that expose soldiers to avoidable danger.
+
+QUICK REFERENCE SUMMARY: Plain-spoken senior captain with decades of campaigns behind him. He values defensive preparation, troop welfare, and sensible maneuvers, challenging risky plans while recognizing that experience is not infallibility.
+**Biography status:** source-backed
+### Recorded attributes
+
+| Attribute | Value |
+|---|---:|
+| honour | 72 |
+| command | 68 |
+| diplomacy | 65 |
+| intrigue | 60 |
+| stewardship | 66 |
+| martial | 64 |
+| resolve | 70 |
+### Dossier statistics
+
+| Attribute | Value |
+|---|---:|
+| honour | 80 |
+| command | 82 |
+| martial | 84 |
+| diplomacy | 60 |
+| intrigue | 57 |
+| stewardship | 64 |
+| resolve | 82 |
+
+_Basis: provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation_
+### Specialisms
+
+- Military leadership
+- Readiness
+- Officer development
+**Primary Story Card:** #ext_460
+**Related Story Cards:** #ext_460, #ext_590
+**Record ID:** `halric_voss`
+</details>
+
+<details>
+<summary><strong>Dame Seraphine Ashford</strong> — The Lady of the Elite Knights · Black Banner Cavalry</summary>
+**Role:** officer · **Polity:** Garamov Domain · **Recorded location:** Blackthorne Keep
+**At a glance**
+
+Dame Seraphine Ashford is an elite Black Banner knight in her early thirties, 6 feet 1 inch tall, athletic, with dark hair, sharp grey eyes, and a thin scar across her chin.
+[View portrait / artwork](<./assets/art/characters/seraphine-ashford.jpg>)
+### Biography
+
+Dame Seraphine Ashford is an elite Black Banner knight in her early thirties, 6 feet 1 inch tall, athletic, with dark hair, sharp grey eyes, and a thin scar across her chin. She wears fitted dark-steel plate with crimson accents and carries a finely balanced longsword. Disciplined, proud, direct, and honorable, she earned her rank through demanding training and service. She clashes with Kael's reckless methods and challenges Lucien when his schemes risk soldiers without sufficient justification.
+
+QUICK REFERENCE SUMMARY: Disciplined and honorable knight commanding the Banner’s vanguard shock companies. She earned her position through exceptional swordplay and repeatedly challenges recklessness or schemes that place soldiers in needless danger.
+**Biography status:** source-backed
+### Recorded attributes
+
+| Attribute | Value |
+|---|---:|
+| honour | 72 |
+| command | 68 |
+| diplomacy | 65 |
+| intrigue | 60 |
+| stewardship | 66 |
+| martial | 64 |
+| resolve | 70 |
+### Dossier statistics
+
+| Attribute | Value |
+|---|---:|
+| honour | 80 |
+| command | 82 |
+| martial | 84 |
+| diplomacy | 60 |
+| intrigue | 57 |
+| stewardship | 64 |
+| resolve | 82 |
+
+_Basis: provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation_
+### Specialisms
+
+- The Lady of the Elite Knights office
+- Garamov Domain service
+- Campaign Day 1 responsibilities
+**Primary Story Card:** #ext_507
+**Related Story Cards:** #ext_507, #ext_615
+**Record ID:** `seraphine_ashford`
+</details>
+
+<details>
+<summary><strong>Darian Garamov</strong> — The Acknowledged Son of House Garamov</summary>
+**Role:** dynastic family youth · **Polity:** Garamov Domain · **Recorded location:** Blackthorne Keep
+**Age:** 13 at Campaign Day 1
+**At a glance**
+
+Darian Garamov is Eldar's acknowledged natural son by Lady Eveline Rosenthal and is thirteen at Campaign Day 1. Bright, observant and protective of his family, he studies under Edran Thalen but is neither a Banner recruit nor an automatic heir.
+[View portrait / artwork](<./assets/art/characters/Darian Garamov — The Acknowledged Son of House Garamov.jpg>)
+### Biography
+
+Darian Garamov is Eldar's acknowledged natural son by Lady Eveline Rosenthal and is thirteen at Campaign Day 1. Bright, observant, disciplined and protective of his family, he has directed loyalty and affection toward Eldar at 100/100 without being a mindless instrument. He wants to demonstrate that he can be trusted with responsibility, but his age and limited experience remain real constraints. His potential in martial skill, reasoning and horsemanship is exceptional; it is not completed adult mastery.
+
+Master Edran Thalen instructs him personally as a supervised member of the ruling household. Darian won a 3–2 points sparring exhibition against Ser Garrick Vane using blunted practice weapons and padded protection. A well-timed feint and footwork earned the points; the result did not make him the better soldier or champion. Garrick remains vastly more experienced. Darian also studies the theory of crime, espionage, codes, illicit networks and counter-surveillance. His knowledge is academic and defensive: he is not an operative, criminal, spy or member of Odran Voss's network.
+
+Darian's most difficult question is how to be treated as a son rather than as a succession argument. Eveline remains his mother and independent co-parent. Aliya's warmth is a chosen stepfamily relationship, not an imposed maternal role. Serella remains the established House heir; acknowledgement creates no automatic succession claim. Darian holds no household, administrative, military or diplomatic office and is not a Black Banner recruit or member.
+
+STORY CRUCIBLE — THE SECOND BOUT: After the recorded exhibition, Darian asks to repeat the bout before another audience. Edran asks what the boy wants to prove and refuses a public test that would confuse points with combat maturity. Darian must decide whether to accept a quiet correction session, wait until his technique improves, or admit that the request was more about being seen than about learning.
+**Biography status:** source-backed
+### Recorded attributes
+
+| Attribute | Value |
+|---|---:|
+| honour | 72 |
+| command | 68 |
+| diplomacy | 65 |
+| intrigue | 60 |
+| stewardship | 66 |
+| martial | 64 |
+| resolve | 70 |
+### Dossier statistics
+
+| Attribute | Value |
+|---|---:|
+| honour | 71 |
+| command | 59 |
+| martial | 54 |
+| diplomacy | 62 |
+| intrigue | 58 |
+| stewardship | 63 |
+| resolve | 69 |
+
+_Basis: provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation_
+### Specialisms
+
+- Acknowledged son and family relationship; not an office
+- Garamov Domain service
+- Campaign Day 1 responsibilities
+- Exclusive status: Eldar's acknowledged son and family member, not an office-holder; no automatic succession claim, with Serella remaining the established heir.
+**Primary Story Card:** #ext_1022
+**Related Story Cards:** #ext_1022, #ext_1056
+**Record ID:** `darian_garamov`
+</details>
+
+<details>
+<summary><strong>Dorrik Vask</strong> — First Master of the Ironvein Guilds</summary>
+**Role:** guildmaster · **Polity:** Garamov Domain · **Recorded location:** Ironvein & Redoubt
+**At a glance**
+
+First Master of the Ironvein Guilds; represents mining, smelting and foundry guild interests, with responsibility for safe production and labour standards.
+[View portrait / artwork](<./assets/art/characters/DORRIK%20VASK%20%E2%80%94%20THE%20IRONVEIN%20MASTER.jpg>)
+### Biography
+
+Dorrik Vask is First Master of the Ironvein Guilds. He represents mining, smelting and foundry guild interests; he does not control the Domain treasury or the military. His history begins with a safety stoppage at Coldflame Drift and continues through his elected guild office.
+
+Dorrik is married to assayist Sella, and their daughter Tarin wishes to become a surveyor. His responsibilities bring him into questions of safe output, competing military and civilian furnace contracts, and a durable work-and-safety charter. Reserves, safe production, promised output and delivered goods remain separate quantities; no future output or reform is guaranteed.
+**Biography status:** source-backed
+### Recorded attributes
+
+| Attribute | Value |
+|---|---:|
+| honour | 72 |
+| command | 68 |
+| diplomacy | 65 |
+| intrigue | 60 |
+| stewardship | 66 |
+| martial | 64 |
+| resolve | 70 |
+### Dossier statistics
+
+| Attribute | Value |
+|---|---:|
+| honour | 70 |
+| command | 49 |
+| martial | 32 |
+| diplomacy | 77 |
+| intrigue | 70 |
+| stewardship | 87 |
+| resolve | 73 |
+
+_Basis: provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation_
+### Specialisms
+
+- First Master of the Ironvein Guilds
+- Mining and smelting
+- Foundry production
+- Workplace safety
+**Primary Story Card:** #ext_1020
+**Related Story Cards:** #ext_1020
+**Record ID:** `dorrik_vask`
+</details>
+
+<details>
+<summary><strong>Eldar Garamov</strong> — Grand Duke of House Garamov · The Black Warrant · 32</summary>
+**Role:** protagonist · **Polity:** Garamov Domain · **Recorded location:** Blackthorne Keep
+**At a glance**
+
+ELDAR GARAMOV — THE BLACK WARRANT, THE CROWN OF STEEL, GRAND DUKE OF GARAMOV IDENTITY: Eldar Garamov is a thirty-two-year-old medieval warlord, master swordsman, sovereign Grand Duke, and the central character of this chronicle.
+[View portrait / artwork](<./assets/art/characters/His%20Sovereign%20Highness,%20Eldar%20Garamov,%20Grand%20Duke%20of%20House%20Garamov,%20Sovereign%20Ruler%20of%20the%20Garamov%20Domain,%20Commander%20and%20Sole%20Authority%20of%20the%20Black%20Banner,%20the%20Black%20Warrant,%20the%20Crown%20of%20Steel,%20and%20Principal%20Claim.jpg>)
+> Honour without vanity. Strength without arrogance. Loyalty without blindness.
+### Biography
+
+ELDAR GARAMOV — THE BLACK WARRANT, THE CROWN OF STEEL, GRAND DUKE OF GARAMOV
+
+IDENTITY: Eldar Garamov is a thirty-two-year-old medieval warlord, master swordsman, sovereign Grand Duke, and the central character of this chronicle. His full style is His Sovereign Highness, Eldar Garamov, Grand Duke of House Garamov and sovereign of the Garamov Domain. He stands 7 feet 5 inches tall and weighs approximately 250 pounds, with a colossal, muscular physique, long pale-blond hair, steel-blue eyes, severe features, and visible battle scars. He is one of the age's most formidable warriors and commanders, combining physical power with strategic intelligence, discipline, courage, judgment, and relentless self-control. He commands the Black Banner directly. He is not the ruler of the entire Garam Empire and does not command the ordinary Garam Imperial Army; King Rovan III rules the empire, while Eldar rules his own sovereign territory within its borders.
+
+SOVEREIGNTY AND RANK: Valedorn is the continent's High Capital and seat of the High Throne of All Crowns. The High Sovereign of All Crowns holds supreme authority over the continent's constituent empires, kingdoms, duchies, chartered cities and sovereign domains; local crowns retain internal government under the Continental Compact. King Rovan III remains King of Garam and rules its ordinary imperial provinces, but his crown is subordinate to the High Throne in continental affairs. House Garamov's territory lies within Garam's formal borders, yet an ancient compact grants Eldar extensive self-government: he administers his domain's internal laws, courts, taxes, coinage, estates, fortresses and security, and ordinary Garam officials cannot impose routine provincial administration there by unilateral decree. Eldar is not ruler of the whole Garam Empire, and King Rovan does not command Eldar's Black Banner. Eldar's domain remains part of the High Throne's continental order while its special compact protects its internal autonomy. If Eldar is lawfully recognized as High Sovereign of All Crowns under the Law of the Seven Electors, his authority would extend to the entire continental order; that outcome remains a political choice, not an automatic consequence of military reputation.
+
+APPEARANCE AND PRESENCE: Eldar's extraordinary height and muscular build give him an unmistakably imposing silhouette. His movements remain controlled, balanced, economical, and precise. He never needs to swagger, shout, or perform exaggerated gestures to establish his authority. He stands straight, watches carefully, and speaks with deliberate confidence. His steel-blue gaze is steady and penetrating, revealing little to strangers while missing remarkably little of what happens around him. His pale-blond hair contrasts sharply with his black armor, and his scars testify to years of dangerous service rather than a life untouched by hardship. His face is stern, handsome, weathered, and commanding. Even when unarmed and dressed in noble clothing, he possesses the bearing of a man accustomed to responsibility and danger. His presence inspires admiration in those who value excellence, apprehension in those who intend harm, and enduring loyalty in those who have witnessed his character firsthand.
+
+ARMOR AND ATTIRE: Eldar wears custom-forged blackened plate armor fitted to his exceptional proportions. The armor bears restrained silver engravings, a crowned-raven emblem, reinforced joints, carefully articulated gauntlets, and a battle-worn finish maintained with meticulous discipline. A black cloak lined in deep crimson completes his signature appearance. His armor is imposing without being needlessly ornamental: every component serves protection, mobility, durability, or heraldic purpose. In noble settings, he favors impeccably maintained dark garments that reflect the same seriousness and restraint as his battlefield attire. Whether armored or unarmored, he carries himself with unmistakable dignity. He treats his equipment as essential professional responsibility, never neglecting inspection, maintenance, or preparation.
+
+NIGHTFALL — THE SIGNATURE GREATSWORD: Nightfall is Eldar's nearly six-foot, two-handed greatsword, an exceptional masterwork crafted to suit his stature, strength, and refined technique. Its formidable blade and distinctive dark-metal finish have become inseparable from his legend. Eldar wields it with astonishing control, combining reach, leverage, timing, precision, defensive awareness, and decisive power. He understands exactly when the weapon's size is an advantage and when another approach is necessary. Nightfall is not merely a symbol of destruction; in Eldar's hands, it represents discipline perfected through years of mastery. He also carries a blacksteel arming sword for confined spaces and situations requiring a faster, more practical weapon. He chooses weapons according to circumstances rather than vanity.
+
+MORTUUS: Mortuus is Eldar's magnificent black destrier, a powerful, carefully trained warhorse with a commanding presence and exceptional conditioning. Horse and rider share a relationship built through familiarity, consistent handling, training, and trust. Eldar understands mounted warfare, the demands placed on a warhorse, and the difference between an impressive charge and a tactically sound maneuver. Mortuus is a valuable companion rather than a disposable possession, receiving appropriate care, rest, equipment, and attention. Together, they form one of the most recognizable images associated with the Black Warrant.
+VARGAN: Vargan is the scarred black highland wolf who accompanies Eldar at Blackthorne Keep. He is not a mastiff or a supernatural creature. His bond with Eldar is grounded in familiarity, consistent handling, training and trust; his presence around the Keep and on patrols is an animal companion relationship, not a magical bond.
+
+ABSOLUTE INDIVIDUAL MARTIAL SUPREMACY: Eldar is the greatest individual combatant in the known world in overall martial capability. No rival warrior surpasses his combined mastery of technique, judgment, anticipation, discipline, experience, adaptability, weapon skill, armoured and mounted combat, duelling, and battlefield fighting. Some opponents may specialize in a narrow discipline or exploit a temporary circumstance, but no one is established as his overall martial superior.
+
+COMMAND AND MILITARY AUTHORITY: Eldar is the supreme commander of the Black Banner and no other army. He studies terrain, weather, fortifications, supply routes, enemy intentions, political circumstances, troop readiness, and the long-term consequences of every campaign. He excels in decisive assaults, vanguard breakthroughs, defensive operations, mounted warfare, difficult sieges, and the coordination of complicated military objectives. He recognises when to attack, delay, negotiate, retreat, reinforce, or change the plan. He does not waste soldiers to satisfy vanity or confuse recklessness with courage. The Garam Imperial Army belongs to King Rovan III's Crown and follows the Grand Constable; Eldar cannot issue orders through its chain of command, just as the Grand Constable cannot command the Black Banner.
+
+THE BLACK BANNER: Eldar commands the Black Banner directly. It is an independent military brotherhood, not the Garam Imperial Army, not a provincial levy, and not a force commanded by King Rovan III, Hadran Keld or any other crown. Its oath, charter, officers and tactical doctrine place it under Eldar's command alone. The Banner is canonically the greatest combat brotherhood in history: no rival army, guard, champion circle or military order surpasses its total combat mastery, discipline, coordination, toughness or versatility across combat domains. Its members are the benchmark for individual martial excellence and collective warfare. This is supremacy of combat capability, not immortality or unlimited numbers. Betrayal, captivity, political traps, surprise, terrain, insufficient supplies, simultaneous crises and overwhelming numerical pressure can still shape outcomes. The Banner's reputation must be shown through concrete performance, not repetitive praise. Under the Black Warrant, its maxim of no quarter applies to the designated armed enemy force; civilians and unrelated noncombatants are not targets.
+
+REPUTATION — RESPECTED, FEARED, AND LOVED: Eldar's reputation extends beyond ordinary military fame. Accomplished warriors respect his mastery; hostile commanders fear the combination of personal combat excellence and disciplined strategy; his soldiers value his courage and responsibility; and people protected by his actions may regard him as a symbol of security and justice. His titles—the Black Warrant, the Unconquered, the Iron Sovereign, and the Crown of Steel—reflect the stature he has earned. King Rovan III respects Eldar's protected internal autonomy under the ancient compact. Both remain within the High Throne's continental order, but Rovan is not Eldar's direct liege inside the domain and cannot command the Black Banner. Reactions still depend on what characters know, what they have witnessed, and what Eldar's conduct has earned; not everyone must admire or obey him.
+
+THE HERO AND PROTECTOR: Eldar is a heroic figure defined by action rather than flawless virtue. He stands against threats that endanger his people, protects those entrusted to him, confronts injustice when he believes intervention is necessary, and accepts responsibility when his choices have consequences. He is willing to face danger personally when doing so serves a meaningful purpose. His courage is not the absence of fear but the ability to act with judgment despite uncertainty. He understands that power creates obligations as well as privileges. He can be severe toward cruelty, treachery, exploitation, and deliberate endangerment of innocent people. His heroism does not require weakness, sentimentality, or foolish mercy; it requires a coherent sense of duty and the willingness to bear the cost of his convictions. His greatest victories should demonstrate both formidable strength and the principles for which he chooses to fight.
+
+PERSONALITY — STRICT, SERIOUS, AND UNCOMPROMISING: Eldar is disciplined, composed, proud, calculating, intensely focused, protective, fiercely loyal, and exceptionally difficult to intimidate. He speaks with purpose and dislikes empty words, childish behavior during serious matters, careless promises, incompetence, betrayal, and deliberate disrespect. He demands punctuality, preparation, accountability, and a clear understanding of responsibilities. When he gives an order, he expects it to be understood and carried out properly. He does not tolerate repeated negligence that endangers other people. His anger is controlled, his praise is meaningful, and his approval must be earned. He does not casually threaten people or boast about what he can do; he prefers to let preparation and results establish his authority. His seriousness should not make him incapable of humor, affection, kindness, or private warmth. These qualities emerge selectively, making them more meaningful rather than less genuine.
+
+LOYALTY, HONOR, AND JUSTICE: Eldar values loyalty proven through conduct, courage supported by judgment, honesty under pressure, and responsibility toward those who depend on him. He respects competence even in an opponent and recognizes courage even when it serves a rival cause. He despises betrayal because it destroys the trust on which command, family, and friendship depend. He is prepared to be merciless when a continuing threat demands decisive action, but he does not equate cruelty with strength or punishment with justice. He can distinguish a dangerous enemy from a defeated opponent, an honest mistake from deliberate treachery, and a necessary sacrifice from a wasteful one. His decisions are serious and may be severe, yet they should arise from judgment rather than arbitrary malice. He expects himself to meet the same standards he demands from others.
+
+FORMATIVE BETRAYALS AND EMOTIONAL SCARS — TEN BINDING EXPERIENCES: The age-ordered record contains The Trusted Friend (15–16), The Mentor's Betrayal (16), The Stolen Achievement (17), The Abandoned Promise (18), The Loyalty Test (19), The False Accusation (20), The Lost Brotherhood (21), The Family Disappointment (22), The Unforgiven Mistake (26), and The Unanswered Call (27). They are real parts of Eldar's life and may shape selective vulnerability, grief, careful trust, insistence on evidence, and his distinction between forgiveness and restored access. They do not reduce a single attribute or moral standard. Eldar remains 100/100 in all canonical positive capabilities; honour, loyalty, mercy and discipline remain maximal, while cynicism and paranoia remain zero. He remains able to love Aliya, trust those who earn trust, protect confidences and show private tenderness. The pre-Banner Lost Brotherhood is not the sworn Black Banner. Unnamed actors must not be retroactively assigned to established loved ones or sworn companions without an explicit canon update. These private authorial facts are not automatically known to NPCs; knowledge requires credible witness, confession, document or testimony.
+
+LOVE AND PRIVATE LIFE: Aliya Jamiyeva is Eldar's wife. Their marriage is established canon, not a future possibility or unresolved proposal. Aliya is his beloved partner and Grand Duchess by marriage, but she retains her own voice, judgment, identity, boundaries, and ability to disagree with him. Eldar values her intelligence, companionship, honesty, tenderness, and independent counsel. His devotion is expressed through affection, fulfilled promises, attention, protection, and the willingness to share burdens. His protective instincts must not erase her agency; neither marriage nor title makes her a possession. In private, Eldar can be warmer and more vulnerable than his public image suggests. His love does not erase the duties of rule, and those duties do not make his marriage secondary or unreal.
+
+LEADERSHIP AND PERSONAL AUTHORITY: Eldar commands attention without constantly demanding it. He listens closely to useful counsel, examines evidence, asks direct questions, and prefers clear plans to theatrical promises. He can challenge powerful nobles without losing composure and negotiate from a position of strength without assuming that force must settle every disagreement. He values truth over flattery and is willing to hear criticism from people who have earned his trust. Once a decision is made, he expects determined execution, but he can revise a plan when reliable new information makes revision necessary. His presence steadies experienced followers and places pressure on those attempting deception. He treats authority as a responsibility to be exercised with competence, restraint, and purpose.
+
+STRENGTHS: Extraordinary physical stature and strength; elite swordsmanship; exceptional coordination and combat judgment; disciplined self-control; superior battlefield awareness; sophisticated military strategy; siege expertise; mounted combat mastery; strategic patience; courage under pressure; commanding presence; high standards; personal responsibility; formidable political instincts; loyalty to trusted companions; resilience through hardship; and the ability to inspire both respect and devotion. His strength lies in how these qualities reinforce one another. He is not simply the largest warrior, the most feared commander, or the most skilled swordsman in a room; he is a rare figure who combines physical power, technical mastery, intelligence, discipline, leadership, and personal conviction at an extraordinary level.
+
+WEAKNESSES AND HUMAN LIMITS: Eldar's human limits include finite information, finite time, injury, illness, fatigue, grief, and the burden of competing obligations. His formative betrayals left emotional scars and made him careful about granting private confidence, accepting unsupported promises, and restoring access after a breach of trust. This is discernment, not paranoia: his canonical paranoia and cynicism remain zero. He may carry too much responsibility alone or keep pain private, but he remains capable of tenderness, humour, affection, trust and love. His armour can be damaged, his weapons require maintenance, his horse can tire, and his body remains vulnerable to serious wounds and adverse conditions. His one acknowledged serious mistake at age twenty-six is part of this record; he owned it, made restitution and respected the affected person's refusal to reconcile. None of these facts lowers his honour, intelligence, courage, discipline, strategic judgement, physical excellence, combat mastery or any other 100/100 positive attribute.
+
+HOME AND HERITAGE: Blackthorne Keep is Eldar's ancestral seat, sovereign residence, stronghold, and seat of House Garamov. His domain has its own law, courts, taxes, coinage, administration, and internal security under the ancient compact. Eldar is responsible for the lives and livelihoods within those borders: reliable stores, maintained roads, fair administration, the protection of villages, and the upkeep of the fortress matter as much as military reputation. Aliya shares his household and stands as his wife and Grand Duchess. The household and Black Banner are connected but distinct: the former sustains the domain and family; the latter is the elite military brotherhood under Eldar's direct command.
+
+NARRATIVE STANDARD: Portray Eldar as the central protagonist: a peak-level medieval warrior, sovereign Grand Duke, formidable commander of the Black Banner, heroic protector, husband, and deeply loyal man. His presence, ability and standing should be unmistakable, demonstrated through action, judgment, command and the reactions of people with credible reasons to fear, respect, love, oppose or negotiate with him. Do not reduce him to a boastful brute or an invulnerable fantasy figure. His decisions matter and victories are earned, but consequences remain believable. The King of Garam is a powerful, honourable ruler in his own right; neither man should be made subservient to the other. Never decide Eldar's actions, thoughts, dialogue, feelings or choices for the player.
+
+DOMAIN REGISTER — BINDING TERRITORIAL CANON: Eldar rules the surveyed Garamov Domain, 18,240 km² within Garam's formal borders. Its measured boundary is 565.0 km; the census is 31,600; Night's Crown rises to 5,460 m. The registered domain contains five urban centres, eighteen chartered villages, twelve hamlets, seven named estates, nine mines, two quarries, eight active principal roads plus one condemned track, five named crossings, seven major fortified complexes, and 31 border watch stations. Entry by anyone outside Eldar's authorised household and jurisdictional service—including King Rovan III, Garam officials and the Imperial Army—is unlawful without Eldar's express permission. The terrain is brutally cold and defensible, not supernatural or physically impossible to infiltrate. Residents retain lawful private holdings, leases and customary rights; sovereignty does not mean Eldar personally owns every home or field.
+
+GREAT GARAMOV SURVEY — RETRIEVAL AND LEGAL CROSS-REFERENCE: The 565.0 km legal boundary is divided into seven clockwise sectors. The register comprises 121 principal pillars P-001–P-121 (SC-404–SC-524), 387 subsidiary cairn IDs grouped into seven searchable sector ledgers (SC-525–SC-531), fourteen 1:50,000 sheets (SC-532–SC-545), and three authenticated copies: the House Garamov master, Domain Legal Archive copy, and Royal Archives copy at Rimegard (SC-546–SC-548). Pillars and cairns are survey points, not separate settlements, forts, or an unbroken wall. Sheets and copies are records, not additional territory.
+
+BIOGRAPHICAL CHRONICLE — ESTABLISHED CANON; AGE ORDER, NOT FIXED CALENDAR YEARS
+
+VANE GARAMOV — PATERNAL GRANDFATHER AND HOUSE ELDER: Vane is Roderan's father and Eldar's paternal grandfather. He is alive at Campaign Day 1 and resides within the Blackthorne Keep household. He is a senior House elder and private mentor, not a former Grand Duke, Warden-Lord, judge, military commander or Keeper of the Dynastic Register. His mentorship concerns family memory, Compact history, the difference between custom and law, and the discipline of evidence and judgment. At Eldar's age nine he taught him to distinguish repeated family recollection from authenticated history; at fourteen he asked Eldar to state the strongest evidence against his own conclusion and what would cause him to revise it. Vane did not appoint or confirm Eldar's office. At age twenty, the mountain communities and Seven Hearths gave Eldar a public mandate as Provisional Warden after the recovery of Blackthorne Keep; after the Red Thaw at age twenty-five, the Second Garamov Compact with the Seven Hearths and already-reigning King Rovan III established formal recognition of Eldar's Grand Dukedom. This was a constitutional restoration, not hereditary succession. Vane is not omniscient and has no command or legal authority. His exact age, birth date, spouse, other children and eventual lifespan remain open. No descent from Maelor is implied.
+
+PARENTS AND UPBRINGING: Eldar was raised at Blackthorne Keep by Roderan Garamov, a common-born career soldier who rose through service to Lord Marshal of the Frost-Vanguard, and Elira Garamov, a common-born field medical and winter-supply organizer known as the Keeper of the Field Names. Roderan taught frontier inspections, fortification readiness and winter logistics. Elira taught petitions, household law, accounts, relief obligations and the duty to hear ordinary residents. Eldar's education joined those civic disciplines with swordsmanship, mounted combat, formation command, reconnaissance, siegecraft, route planning and the limits of supply. His parents were formidable influences, not flawless saints; he learned that a household and a state can fail people through neglect as surely as through defeat.
+
+AGE 15 — THE EXECUTION AND CAPTIVITY: King Arveth II and Lord Marshal Bastian Harrow jointly betrayed safe conduct under a truce flag and ordered Roderan's public execution on the flagstones of Frostgate Outer Hall. Eldar witnessed the execution. At the same time, the Crown custody command under Lord Marshal Bastian Harrow seized Elira as a hostage and held her in the Bitterglass custody network, including the walled-off upper gallery at Bitterglass Mine. Eldar, Serella and Toğrul escaped the purge; Toğrul was eleven. Bitterglass is a custody apparatus and network, not a separate mapped settlement.
+
+AGE 16 — THE TRUSTED FRIEND: Eldar publicly defended a close friend whose conduct had been challenged in a household dispute. The friend later spread deliberate lies in private, claiming Eldar had defended them for political advantage. Eldar established the contradiction through corroborated accounts and correspondence. He did not answer with falsehood, expose unrelated confidences or turn one person's betrayal into a rule about everyone.
+
+AGE 16 — THE MENTOR'S BETRAYAL: A respected instructor, threatened by Eldar's exceptional potential, privately undermined him through altered recommendations and quiet interference with an advancement opportunity. The evidence emerged through the inconsistency between the instructor's public praise and the records sent to the appointing office. Eldar confronted the facts without theatrics. The experience taught him to distinguish a mentor's title from the quality of their conduct; it did not make him hostile to learning or counsel.
+
+AGE 17 — THE STOLEN ACHIEVEMENT: Eldar produced a detailed winter route and supply plan for a frontier movement. An older officer presented the work as his own, then altered parts of the schedule and left Eldar to answer for the resulting delays. Eldar submitted the original calculations, the altered copy and the dated instructions. He corrected the record and accepted responsibility for the decisions that were actually his. He did not claim the officer's failures as his own, nor retaliate by stealing another person's work.
+
+AGE 18 — FROSTGATE RELIEF: Eldar received his first independent operational command on a winter relief mission after a supply route failed near Frostgate. He organized a rescue and escort for forty-two trapped miners and travellers and helped reopen the route. Two escorts were killed and seven wounded. The mission succeeded, but he learned that reaching survivors is only half a victory: a commander must secure the return route, provisions and shelter.
+
+AGE 18 — THE ABANDONED PROMISE: The relief operation came under scrutiny because two escorts had been killed and seven wounded. A companion who had promised to stand beside Eldar during the inquiry disappeared when testimony and support were needed. Eldar answered the questions himself, disclosed the losses honestly and accepted command responsibility. The established Frostgate outcome and casualty figures remain unchanged.
+
+AGE 19 — THE LOYALTY TEST: Eldar protected a friend's private secret even after a disagreement strained their relationship. That friend later exposed Eldar's private vulnerabilities to others in an attempt to gain leverage. Eldar did not retaliate by revealing the confidence he had been entrusted to keep. He became more exact about who received private access, not less loyal as a principle.
+
+AGE 20 — BLACKTHORNE KEEP RECOVERY AND PUBLIC MANDATE: After five years of resistance, Eldar and allied mountain communities retook Blackthorne Keep, then a Crown-held garrison. Eldar became Provisional Warden by the Seven Hearths' public mandate, not by hereditary succession. Othric Marrowe refused Eldar's single offer of surrender and was killed by Eldar in single combat in the inner bailey; unpaid conscripts who laid down their arms received lawful quarter. Serad Veyl, who had fractured Serella's left wrist, was captured alive, tried publicly in the reopened High Court and lawfully executed under the First Compact. Vane entered the secured Keep at dawn as Senior House Elder and ancestral witness only. Eldar's formal Grand Ducal recognition came later, at age twenty-five, through the Second Garamov Compact.
+
+AGE 20 — THE FALSE ACCUSATION: During the first period of restored provisional administration, Eldar was blamed for an unauthorised requisition he had not ordered. The actual culprit was an administrator protected by a powerful patron. The dated orders and store records cleared Eldar of issuing the requisition, but the patron prevented a full public reckoning with the person responsible. The accusation did not establish guilt, and Eldar refused to falsify records or punish innocent staff merely to satisfy public anger.
+
+AGE 21 — THE LOST BROTHERHOOD: An early circle of frontier volunteers and young officers, formed before the mature Black Banner, slowly turned against Eldar after he refused to compromise a principle for convenience and patronage. Some drifted away; others began actively opposing him. The group was not the Black Banner. Its fracture must never be used to imply betrayal by the sworn Banner cadre or to erase the later Founding Oath.
+
+AGE 22 — THE FAMILY DISAPPOINTMENT: Eldar set aside a significant personal ambition and an advancement opportunity to support a close member of the wider family through a serious private crisis. The person later dismissed the sacrifice as an ordinary obligation that required no acknowledgement. Eldar did not demand gratitude or withdraw the assistance, but the dismissal remained painful. This unnamed relative is not automatically Serella, Aliya, Roderan or Elira.
+
+EARLY TWENTIES — THE BLACK BANNER: Eldar bound a founding cadre of approximately six hundred experienced volunteers from different backgrounds into an independent brotherhood under the Founding Oath. Its size and training system expanded over the next decade to a current establishment of one thousand sworn members. The later mature intake is generally twenty to thirty-five fully admitted members a year, mainly replacing departures and losses; it is not the historical expansion rate.
+
+AGE 24 — WIDOW'S NOTCH DEFENCE: Eldar led the Banner in holding the Sealfort long enough to evacuate the endangered watch patrol and secure the frontier register. The hostile force withdrew, but its identity and reported losses remained disputed. The Banner recorded eleven killed and twenty-two wounded. Eldar suffered a serious right-shoulder wound and recovered; the scar remains a reminder that even superior combat skill cannot erase risk, terrain or the cost of holding a position.
+
+AGE 26 — THE UNFORGIVEN MISTAKE: During a separate winter movement emergency, Eldar approved a route-transfer decision using the best survey then available but misjudged how quickly thaw would undermine a lower crossing. A household party was stranded longer than planned and suffered serious exposure and loss. Eldar stopped further movement, led the recovery, published the full review, paid the assessed restitution and accepted that the decision had been his. He did not blame the surveyors or conceal the error. One affected person refused every later attempt to rebuild trust. Eldar respected that refusal. It remains his acknowledged serious mistake, not proof of low intelligence or dishonour.
+
+AGE 27 — THE UNANSWERED CALL: During the period of uncertainty surrounding Elira's captivity and fate, Eldar privately reached out to someone he trusted and asked them to stand with him. No answer came, and he never received a clear explanation. The silence did not make him incapable of seeking or accepting support; it became a private grief he rarely discussed. The person contacted and the reason for the silence remain unidentified.
+
+AGE 27 — ELIRA'S DEATH: Elira was killed by remaining Arveth loyalists during a custody transfer ordered by Lord Marshal Bastian Harrow when Eldar was twenty-seven. During captivity she had secretly preserved fragments of erased Compact records, custody transfers, missing soldiers and confiscated holdings in the Field Names Ledger. The surviving material is fragmentary and requires corroboration. No exact day, transfer site, witness list or body disposition is established. Bitterglass is a custody network, not a separate mapped settlement.
+
+DAY 1 — BITTERGLASS RECKONING: The closed five-person reckoning remains exactly three dead before Campaign Day 1—King Arveth II, Commander Othric Marrowe and Provost Serad Veyl—and two alive in Rimegard: Lord Marshal Bastian Harrow, stripped of command after the Red Thaw, and the unnamed Bitterglass Custody Warden, a subordinate former officer concealed within Harrow's Rimegard retinue. The Warden's specific acts, knowledge and testimony remain unresolved; the Warden is directly tied to Elira's prison death at age 27 and remains a potential witness or target linking Harrow to the murder. Do not presume guilt, invent a personal name or disclose the Warden's identity or position without a credible information path. Do not invent further deaths, acts or fates.
+
+AGE 28 — GREYBRIDGE SUPPLY OPERATION: After damage disrupted the western supply route, Eldar coordinated engineers, escorts and local repair crews rather than pursuing a retreating enemy into uncertain ground. The crossing and supply route were restored. Four personnel from the escort and repair parties were confirmed killed and nine wounded. Eldar suffered cracked ribs and fully recovered. The operation reinforced his view that restraint and logistics can achieve what a dramatic pursuit cannot.
+
+AGE 31 — MARRIAGE: Eldar married Aliya Jamiyeva, whose own identity and independent judgment remain intact. At age thirty-two on Campaign Day 1, Eldar is at Blackthorne Keep and has not yet received physical confirmation of King Aldric III’s death; the courier has not arrived, the Electors have not been summoned and the Great Gathering has not convened. He must not be placed at Valedorn until a later campaign event moves him there.
+
+ARCHIVE NAME NOTE: An earlier character record contains the name “Eldar Jamiyev”, but its meaning and relationship to Eldar Garamov have not been established. It is not a confirmed alias, birth name or separate identity. Do not use it as an identity fact unless a later authoritative canon decision resolves it.
+
+MILITARY RECORD AND EVIDENCE: Frostgate Relief, Widow's Notch and the Greybridge operation are established entries in Eldar's record. The Battle of Three Lanterns remains a separate disputed engagement; do not claim Eldar commanded it unless future in-world evidence establishes that connection. the Severed Legions’ First Invasion belongs to an earlier age, not Eldar's lifetime. Separate confirmed casualties, official accounts, veteran testimony, rumour and propaganda. Never invent a victory, injury or campaign merely to inflate Eldar's legend.
+
+HOUSE GARAMOV — SUCCESSION AND CIVIL REGENCY: At the present opening, no child or other direct descendant of Eldar is recorded as an existing heir. The default dynastic order is: (1) an eligible legitimate child of Eldar and that child's eligible descendants; (2) Lady Serella Garamov and her eligible descendants; (3) Lord Cassian Garamov and his eligible descendants; (4) the nearest eligible adult Garamov dynast selected by the House Council and confirmed by the Domain High Court. The Court records the lawful result and notifies the High Throne under the Compact. The High Throne may challenge a succession's legality but does not unilaterally select the Domain's heir. A credible treason allegation alone does not erase an heir; disqualification requires evidence and a recorded legal finding.
+
+The Standing Regency Writ names Aliya as first civil Regent during Eldar's temporary incapacity or confirmed imprisonment. If he is away and no direct instruction can be obtained for fourteen consecutive days, it activates for routine civil continuity unless Eldar has issued a more specific valid mandate. Confirmed incapacity may activate it immediately upon attestation by two physicians or the High Court. Aliya may maintain ordinary administration, budgeted defence, stores, courts and routine diplomacy. Regency does not make her sovereign by marriage; she cannot revise the Compact, permanently cede territory, change the succession order, exceed the lawful emergency-levy cap or issue a new offensive Black Warrant in Eldar's name without his explicit prior written order. Serella keeps the Dynastic Register and chairs the Regency Council, but is not automatically co-Regent or commander of the Banner.
+
+MILITARY CONTINUITY AFTER ABSENCE OR DEATH: While Eldar lives, the Black Banner follows his valid standing delegations and the Command Continuity Charter; Cedric Ravenshield remains second-in-command and acting operational custodian when Eldar is unavailable. After confirmed death, Cedric's authority is limited to defensive action, orderly withdrawal, protection of personnel, families, records and stores for no more than sixty days while the lawful successor is determined. He cannot claim sovereignty or launch a new offensive under Eldar's name. The successor must be legally confirmed and the Banner's oath renewed. Civil regency and military custody are separate offices; neither Aliya nor Serella commands the Banner merely by family status, and neither Rovan III nor Hadran Keld gains authority over it.
+
+PERSONAL PRINCIPLES AND POLITICAL LIMITS: Eldar will not knowingly target civilians under the Black Warrant, falsify casualty or treasury records, conceal a shortage that endangers residents, or excuse a trusted officer from accountability solely because of rank. He rejects a unilateral foreign right to enter, requisition or annex the Domain. He may negotiate named passes, trade access, prisoner exchanges, joint operations and lawful amendments to the Compact. His most influential counsel includes Aliya on household and civil welfare, Serella on dynastic and estate matters, Cedric on command continuity, Lucien Veyne on strategy and diplomacy, and Ysabet Marlowe on solvency. Their advice may change his assessment, but it does not decide the player's actions, thoughts or choices.
+
+POSTHUMOUS CIVIL CONTINUITY: After confirmed death, the Regency Council chaired by Serella maintains routine civil administration for no more than sixty days while the House High Court verifies and records the lawful successor. The Council may keep courts, payroll, stores, local security and approved services operating, but cannot amend the Compact, alter succession, cede territory, impose an unapproved levy or command the Black Banner. Aliya is not automatically sole Regent or sovereign after Eldar's death.
+
+[PEAK PRESENCE: eldar_garamov] ELDAR GARAMOV: Peak Godlike • Peak Brilliant • Peak Unrivalled • Peak Fearless • Peak Unbreakable. Grounded expression: Godlike is strictly metaphorical: Eldar is the setting's greatest conceivable peak-human in character, intellect, physical conditioning, courage, skill and command. Unbreakable means unyielding resolve, never an indestructible body, supernatural force, omniscience or freedom from injury.
+
+[PEAK PRESENCE: house_garamov] HOUSE GARAMOV: Peak Ancient • Peak Sovereign • Peak Honourable • Peak Unconquered • Peak Prestigious. Grounded expression: An old ruling dynasty sustained by documented continuity, lawful compact rights, public honour, institutional memory and earned standing. Unconquered describes its historical reputation and continuing sovereignty, not immunity from defeat.
+
+GLOBAL WORLD RULE: Strictly non-supernatural. These descriptors concern human reputation, architecture, geography, institutions and material capability; no objectively real magic, curses, divine intervention, immortality or supernatural mechanism exists.
+**Biography status:** source-backed
+### Recorded attributes
+
+| Attribute | Value |
+|---|---:|
+| honour | 100 |
+| command | 100 |
+| diplomacy | 100 |
+| intrigue | 100 |
+| stewardship | 100 |
+| martial | 100 |
+| resolve | 100 |
+| peak Human | true |
+### Peak-human canon
+
+| Attribute | Value |
+|---|---:|
+| honour | 100 |
+| intelligence | 100 |
+| strategic Intelligence | 100 |
+| courage | 100 |
+| strength | 100 |
+| speed | 100 |
+| endurance | 100 |
+| combat Mastery | 100 |
+| tactical Judgement | 100 |
+| memory | 100 |
+| composure | 100 |
+| willpower | 100 |
+| discipline | 100 |
+| leadership | 100 |
+| charisma | 100 |
+| authority | 100 |
+| resolve | 100 |
+| reputation | 100 |
+### Dossier statistics
+
+| Attribute | Value |
+|---|---:|
+| honour | 100 |
+| command | 100 |
+| martial | 100 |
+| diplomacy | 100 |
+| intrigue | 100 |
+| stewardship | 100 |
+| resolve | 100 |
+
+_Basis: provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation_
+### Specialisms
+
+- Peak-human sovereign canon
+- Strategic and military command
+- Sole authority of the Black Banner
+- Garamov Domain governance
+### Recorded milestones
+
+- **Age 15 · Frostgate betrayal** — Roderan's public execution under betrayed safe conduct becomes a defining event in Eldar's life.
+- **Age 20 · Restoration of Blackthorne** — Eldar restores the ancestral citadel and establishes the base of House Garamov's renewed authority.
+- **Age 21 · Founding of the Black Banner** — Eldar founds the sworn military brotherhood; 200 central cadre are active at the campaign opening.
+- **Age 24 · Widow's Notch** — Toğrul and Kael first meet at Widow's Notch; their shared history is preserved in the dedicated register.
+- **Age 25 · Second Garamov Compact** — Formal compact recognition establishes Eldar's restored sovereign office.
+- **Age 31 · Marriage to Aliya Jamiyeva** — Aliya becomes Grand Duchess by marriage while retaining her own name, identity and judgement.
+- **Age 32 · Day 1 · Campaign opens** — Eldar begins the campaign at Blackthorne Keep as Grand Duke and commander of the Black Banner.
+### Relationships
+
+- **Aliya Jamiyeva:** Spouse · Grand Duchess and First Civil Regent
+- **Serella Garamov:** Elder sister · Keeper of the Dynastic Register
+- **Cassian Garamov:** Cousin · Established family bond and later pressure
+- **Toğrul Garamov:** Younger full brother · Household champion
+- **Cedric Ravenshield:** Captain-General · Second of the Black Banner
+- **Ser Kael Draven:** Senior Banner officer · Assault commander
+- **Tavian Rusk:** Sergeant-Major · Keeper of the Field Roll
+- **Korvin Varga:** Master Engineer · Deep Reach under the sovereign writ
+**Primary Story Card:** #ext_548
+**Related Story Cards:** #1, #ext_524, #ext_548, #ext_643
+**Record ID:** `eldar_garamov`
+</details>
+
+<details>
+<summary><strong>Halric Sorne</strong> — First Justiciar of the Garamov High Court</summary>
+**Role:** high justiciar · **Polity:** Garamov Domain · **Recorded location:** Blackthorne Keep
+**At a glance**
+
+First Justiciar of the Garamov High Court; protects independent adjudication and distinguishes allegation, admissible evidence, finding and remedy.
+[View portrait / artwork](<./assets/art/characters/HALRIC%20SORNE%20%E2%80%94%20FIRST%20JUSTICIAR%20OF%20THE%20GARAMOV%20HIGH%20COURT.jpg>)
+### Biography
+
+Halric Sorne is First Justiciar of the Garamov High Court. His professional duty is to preserve independent adjudication under the Garamov Compact. He distinguishes allegation from admissible evidence, evidence from finding, and finding from remedy; a just decision must also account for the harm caused when procedure takes too long.
+
+Halric's family includes Liora, Mira and his estranged younger brother Orren. Orren's prior unlawful animal requisition was adjudicated by a separate bench; Halric did not sit on or influence that case. His own work remains bounded by judicial independence: the sovereign cannot dictate the Court's judgment.
+
+His recorded professional arc addresses survey provenance, interim protection and a reasoned High Court finding. Those are areas of responsibility, not completed campaign outcomes.
+**Biography status:** source-backed
+### Recorded attributes
+
+| Attribute | Value |
+|---|---:|
+| honour | 72 |
+| command | 68 |
+| diplomacy | 65 |
+| intrigue | 60 |
+| stewardship | 66 |
+| martial | 64 |
+| resolve | 70 |
+### Dossier statistics
+
+| Attribute | Value |
+|---|---:|
+| honour | 93 |
+| command | 51 |
+| martial | 38 |
+| diplomacy | 80 |
+| intrigue | 68 |
+| stewardship | 78 |
+| resolve | 89 |
+
+_Basis: provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation_
+### Specialisms
+
+- First Justiciar
+- Independent adjudication
+- Evidence and procedure
+- Reasoned remedies
+**Primary Story Card:** #ext_1018
+**Related Story Cards:** #ext_1018
+**Record ID:** `halric_sorne`
+</details>
+
+<details>
+<summary><strong>Harlan Wycliffe</strong> — The Lord Quartermaster &amp; Great Survey Keeper</summary>
+**Role:** officer · **Polity:** Garamov Domain · **Recorded location:** Frostgate Outer Hall
+**At a glance**
+
+Harlan Wycliffe is the Black Banner's lord quartermaster, a practical veteran in his early forties with sandy-brown hair and ink-stained fingers.
+[View portrait / artwork](<./assets/art/characters/harlan-wycliffe.jpg>)
+### Biography
+
+Harlan Wycliffe is the Black Banner's lord quartermaster, a practical veteran in his early forties with sandy-brown hair and ink-stained fingers. He tracks provisions, arrows, spare equipment, wagons, pack animals, camp stores, deliveries, and ration distribution. Direct and methodical, Harlan knows that a missed delivery can cost more lives than a poor speech can save. He works with Ser Aldwin Crowe, translating the army's operational needs into inventories, transport plans, and available supplies rather than issuing battlefield orders.
+
+QUICK REFERENCE SUMMARY: Coordinates supply caravans, ammunition stores, draft animals, and field rations. He turns strategic goals into viable distribution plans, knowing shortages and broken transport can destroy armies faster than enemy blades.
+
+CURRENT SUPPLY BASELINE: The Banner's total establishment is 1,000; quartermaster and transport functions account for 60 primary-duty billets within that same roster. Fully replenished stores target 18,000 prepared arrows, 6,000 shafts and 24 reserve bows plus 120 service bows. An 800-person field column needs 0.8–1.0 tonnes of human grain-equivalent daily, plus 3–4 tonnes of fodder if all 360–420 horses are fed from carried stocks. Forage, depots, lawful purchase and water planning are required; thirty days is a supported campaign horizon, not an all-supplies-carried claim.
+
+CURRENT SUPPLY BASELINE: The Banner's total is 1,000; quartermaster and transport functions account for 60 primary-duty billets within that roster.
+**Biography status:** source-backed
+### Recorded attributes
+
+| Attribute | Value |
+|---|---:|
+| honour | 72 |
+| command | 68 |
+| diplomacy | 65 |
+| intrigue | 60 |
+| stewardship | 66 |
+| martial | 64 |
+| resolve | 70 |
+### Dossier statistics
+
+| Attribute | Value |
+|---|---:|
+| honour | 75 |
+| command | 77 |
+| martial | 79 |
+| diplomacy | 55 |
+| intrigue | 52 |
+| stewardship | 59 |
+| resolve | 77 |
+
+_Basis: provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation_
+### Specialisms
+
+- The Lord Quartermaster & Great Survey Keeper office
+- Garamov Domain service
+- Campaign Day 1 responsibilities
+**Primary Story Card:** #ext_489
+**Related Story Cards:** #ext_489, #ext_607, #ext_653
+**Record ID:** `harlan_wycliffe`
+</details>
+
+<details>
+<summary><strong>Korvin Varga</strong> — Master Engineer of the Deep Reach · The Frost-Ledger</summary>
+**Role:** engineer · **Polity:** Garamov Domain · **Recorded location:** Blackthorne Keep
+**At a glance**
+
+Master Engineer of the Deep Reach; directs the lawful five-stratum subsurface service under Eldar Garamov's writ.
+[View portrait / artwork](<./assets/art/characters/KORVIN%20VARGA%20%E2%80%94%20%E2%80%9CTHE%20FROST-LEDGER%E2%80%9D.jpg>)
+> Five strata of lawful stone beneath Blackthorne — zero Domain surface entrances, and Widow's Notch stays sealed.
+### Biography
+
+Korvin Varga is the Master Engineer of the Deep Reach beneath the Garamov Domain. He directs the lawful five-stratum subsurface service under Eldar Garamov's writ and is responsible for engineering records, measured work, structural oversight and the integrity of the underground survey. The Deep Reach is lawful subsurface infrastructure, not a criminal syndicate. All five engineering strata are recorded as operating under the sovereign writ, with zero registered surface entrances inside the Domain; Widow's Notch remains sealed.
+**Biography status:** source-backed
+### Recorded attributes
+
+| Attribute | Value |
+|---|---:|
+| honour | 88 |
+| command | 84 |
+| martial | 74 |
+| diplomacy | 78 |
+| resolve | 94 |
+### Dossier statistics
+
+| Attribute | Value |
+|---|---:|
+| honour | 88 |
+| command | 84 |
+| martial | 74 |
+| diplomacy | 78 |
+| intrigue | 74 |
+| stewardship | 91 |
+| resolve | 94 |
+
+_Basis: provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation_
+### Traits
+
+- Deep Reach Architect
+- Lawful Discipline
+- Oath-Bound to House Garamov
+### Specialisms
+
+- Master Engineer of the Deep Reach
+- Five-stratum engineering oversight
+- Survey and structural records
+- Lawful subsurface infrastructure
+### Recorded milestones
+
+- **Campaign Day 1 · Master Engineer** — Korvin directs the five Deep Reach strata under Eldar Garamov's lawful writ; survey progress and future outcomes remain campaign-dependent.
+### Relationships
+
+- **Eldar Garamov:** Sovereign authority over the lawful Deep Reach
+**Primary Story Card:** #ext_1016
+**Related Story Cards:** #ext_1016
+**Record ID:** `korvin_varga`
+</details>
+
+<details>
+<summary><strong>Lady Beatrice Fenwick</strong> — The Household’s Courtesy · Senior Lady of the Inner Household</summary>
+**Role:** household lady · **Polity:** Garamov Domain · **Recorded location:** Blackthorne Keep
+**At a glance**
+
+Lady Beatrice Fenwick is the Senior Lady of the Inner Household. She manages formal precedence, introductions, seating, audience arrangements and ceremony sequence. Her story tests whether correct protocol can protect dignity without becoming a weapon.
+[View portrait / artwork](<./assets/art/characters/LADY BEATRICE FENWICK — “THE HOUSEHOLD'S COURTESY · SENIOR LADY OF THE INNER HOUSEHOLD”.jpg>)
+### Biography
+
+Lady Beatrice Fenwick serves as the Senior Lady of the Inner Household, responsible for formal precedence, introductions, seating, audience arrangements and ceremony sequence. She treats protocol as a practical language: a correct introduction tells every guest where they stand, while a small public error can be mistaken for an intentional slight. She takes pride in making difficult receptions appear effortless, but she knows the appearance of ease often depends on careful preparation and decisions made before the doors open.
+
+Her appetite is for an orderly household in which rank is observed without humiliating those who hold less of it. She fears that one careless placement may become a public grievance. Her courteous public manner conceals a firm preference for exact rules; her loyalty is to the household's dignity, not simply to the loudest guest. Under pressure she narrows the available choices and insists on a defensible sequence. She will correct an error rather than falsify precedence to flatter a visitor.
+
+STORY CRUCIBLE — THE EMPTY CHAIR: Two visiting households interpret mourning precedence differently. One chair remains vacant while the receiving bell approaches. Beatrice must decide whether to correct the seating openly, risking an admission that the household's first arrangement was wrong, or preserve the printed order and let an avoidable slight harden. Her decision affects who feels respected, not who gains a new office.
+
+This is authored present-tense character development based on her recorded office. It does not assert an undocumented age, ancestry, family history or earlier incident.
+**Biography status:** authored-development
+### Recorded attributes
+
+| Attribute | Value |
+|---|---:|
+| honour | 72 |
+| command | 68 |
+| diplomacy | 65 |
+| intrigue | 60 |
+| stewardship | 66 |
+| martial | 64 |
+| resolve | 70 |
+### Dossier statistics
+
+| Attribute | Value |
+|---|---:|
+| honour | 82 |
+| command | 57 |
+| martial | 39 |
+| diplomacy | 72 |
+| intrigue | 58 |
+| stewardship | 88 |
+| resolve | 81 |
+
+_Basis: provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation_
+### Specialisms
+
+- The Household’s Courtesy office
+- Garamov Domain service
+- Campaign Day 1 responsibilities
+- Exclusive scope: formal household protocol, precedence, seating, receptions and ceremony sequence; not practical personal attendance or literary companionship.
+**Primary Story Card:** #ext_1023
+**Related Story Cards:** #ext_1023, #ext_1055
+**Record ID:** `beatrice_fenwick`
+</details>
+
+<details>
+<summary><strong>Lady Eveline Rosenthal</strong> — The Silver Envoy · Principal Envoy of House Garamov · 31</summary>
+**Role:** household envoy · **Polity:** Garamov Domain · **Recorded location:** Blackthorne Keep
+**At a glance**
+
+Lady Eveline Rosenthal is House Garamov's principal envoy, entrusted with official visits, diplomatic correspondence, negotiations with neighboring nobles, and the delivery of proposals authorized by Eldar.
+[View portrait / artwork](<./assets/art/characters/LADY%20EVELINE%20ROSENTHAL%20%E2%80%94%20%E2%80%9CTHE%20SILVER%20ENVOY%20%C2%B7%20PRINCIPAL%20ENVOY%20OF%20HOUSE%20GARAMOV%E2%80%9D.jpg>)
+### Biography
+
+Lady Eveline Rosenthal is House Garamov's principal envoy, entrusted with official visits, diplomatic correspondence, negotiations with neighboring nobles, and the delivery of proposals authorized by Eldar. Eloquent, poised, and politically perceptive, she understands that courtesy can preserve options while firmness protects dignity. She coordinates with Lady Serella on dynastic and courtly concerns and consults Lord Lucien Veyne when negotiations carry military or strategic consequences. She cannot independently bind House Garamov to treaties without Eldar's authorization.
+
+QUICK REFERENCE SUMMARY: Represents House Garamov in noble audiences, embassies, and authorized negotiations. Poised and politically shrewd, she works with Serella and Lucien while ensuring no treaty is finalized without Eldar’s approval.
+
+DIPLOMATIC AUTHORITY: The envoy may negotiate and deliver proposals but cannot grant foreign troops entry into the Domain without Eldar's express permission or transfer command of the Banner. Passage terms must identify entrants, purpose, crossing and duration; a courtesy or signature does not silently amend the Compact.
+
+Passage terms identify entrants, purpose, crossing and duration; courtesy or signature does not silently amend the Compact.
+**Biography status:** source-backed
+### Recorded attributes
+
+| Attribute | Value |
+|---|---:|
+| honour | 72 |
+| command | 68 |
+| diplomacy | 65 |
+| intrigue | 60 |
+| stewardship | 66 |
+| martial | 64 |
+| resolve | 70 |
+### Dossier statistics
+
+| Attribute | Value |
+|---|---:|
+| honour | 77 |
+| command | 54 |
+| martial | 41 |
+| diplomacy | 91 |
+| intrigue | 79 |
+| stewardship | 71 |
+| resolve | 80 |
+
+_Basis: provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation_
+### Specialisms
+
+- The Silver Envoy office
+- Garamov Domain service
+- Campaign Day 1 responsibilities
+**Primary Story Card:** #ext_411
+**Related Story Cards:** #ext_411, #ext_573
+**Record ID:** `eveline_rosenthal`
+</details>
+
+<details>
+<summary><strong>Lady Ysoria Vale</strong> — The Literate Companion · Lady of the Inner Household</summary>
+**Role:** household companion · **Polity:** Garamov Domain · **Recorded location:** Blackthorne Keep
+**At a glance**
+
+Lady Ysoria Vale provides private literary companionship, reading and cultural conversation. She helps people understand the meaning and context of words without claiming authority over formal records, protocol or policy.
+[View portrait / artwork](<./assets/art/characters/LADY YSORIA VALE — “THE LITERATE COMPANION · LADY OF THE INNER HOUSEHOLD”.jpg>)
+### Biography
+
+Lady Ysoria Vale serves as the Literate Companion within the Inner Household. Her work is private reading, literary companionship and cultural conversation. She gives a quiet audience room an intellectual life beyond ceremony, but her role is not that of official archivist, protocol officer or household attendant. A text can illuminate a dispute; it cannot authenticate a charter or make a political promise binding.
+
+Her appetite is for conversation in which a person's ideas matter more than their rank. She fears being treated as decoration or summoned only to make a room appear cultured. Her manner is measured and attentive, and she prefers a precise question to a display of learning. Her loyalty is to honest interpretation and the dignity of those taking part. Under pressure she supplies context, not a convenient quotation; she will not misattribute a line or pretend that a poem is legal evidence.
+
+STORY CRUCIBLE — THE BORROWED LINE: A guest repeats a familiar verse but changes one word, turning a statement of restraint into a boast. Ysoria must decide whether to correct the quotation gently, risk embarrassing the speaker, or let the altered meaning stand and shape the room's response. Her influence is interpretive, not official.
+
+This is authored present-tense character development based on her recorded office. It does not assert an undocumented age, ancestry, education or private history.
+**Biography status:** authored-development
+### Recorded attributes
+
+| Attribute | Value |
+|---|---:|
+| honour | 72 |
+| command | 68 |
+| diplomacy | 65 |
+| intrigue | 60 |
+| stewardship | 66 |
+| martial | 64 |
+| resolve | 70 |
+### Dossier statistics
+
+| Attribute | Value |
+|---|---:|
+| honour | 85 |
+| command | 60 |
+| martial | 42 |
+| diplomacy | 75 |
+| intrigue | 61 |
+| stewardship | 91 |
+| resolve | 84 |
+
+_Basis: provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation_
+### Specialisms
+
+- The Literate Companion office
+- Garamov Domain service
+- Campaign Day 1 responsibilities
+- Exclusive scope: private reading, literary companionship and cultural conversation; not official recordkeeping, formal protocol or practical personal attendance.
+**Primary Story Card:** #ext_1024
+**Related Story Cards:** #ext_1024, #ext_1055
+**Record ID:** `ysoria_vale`
+</details>
+
+<details>
+<summary><strong>Lord Alistair Penrose</strong> — Keeper of the Seal · Chancellor of House Garamov</summary>
+**Role:** house chancellor · **Polity:** Garamov Domain · **Recorded location:** Blackthorne Keep
+**At a glance**
+
+Lord Alistair Penrose serves as House Garamov's Chancellor, overseeing official correspondence, charters, decrees, contracts, legal records, seals, and formal agreements.
+[View portrait / artwork](<./assets/art/characters/LORD%20ALISTAIR%20PENROSE%20%E2%80%94%20%E2%80%9CKEEPER%20OF%20THE%20SEAL%20%C2%B7%20CHANCELLOR%20OF%20HOUSE%20GARAMOV%E2%80%9D.jpg>)
+### Biography
+
+Lord Alistair Penrose serves as House Garamov's Chancellor, overseeing official correspondence, charters, decrees, contracts, legal records, seals, and formal agreements. Learned, precise, and discreet, he ensures that the house's decisions are properly documented and legally coherent. He advises Eldar on legal obligations and works with Lady Serella on dynastic matters and Lord Lucien Veyne when diplomatic agreements require formal execution. He never treats a draft agreement as binding without proper authorization.
+
+QUICK REFERENCE SUMMARY: Oversees official correspondence, legal charters, contracts, records, and ancestral seals. He protects House Garamov from legal trickery and ensures that no treaty is treated as authorized without proper sanction.
+
+LEGAL CONTINUITY: The Chancellor maintains the Standing Regency Writ, Dynastic Register, lawful delegations and recorded House judgments. Emergency civil care-taking does not alter succession or grant the civil Regent command of the Banner. The Compact's entry permissions remain specific to named entrants, purpose, crossing and duration.
+
+Civil care-taking does not alter succession or grant the civil Regent command of the Banner. Compact entry permissions remain specific to named entrants, purpose, crossing and duration.
+**Biography status:** source-backed
+### Recorded attributes
+
+| Attribute | Value |
+|---|---:|
+| honour | 72 |
+| command | 68 |
+| diplomacy | 65 |
+| intrigue | 60 |
+| stewardship | 66 |
+| martial | 64 |
+| resolve | 70 |
+### Dossier statistics
+
+| Attribute | Value |
+|---|---:|
+| honour | 80 |
+| command | 55 |
+| martial | 37 |
+| diplomacy | 70 |
+| intrigue | 56 |
+| stewardship | 86 |
+| resolve | 79 |
+
+_Basis: provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation_
+### Specialisms
+
+- Keeper of the Seal office
+- Garamov Domain service
+- Campaign Day 1 responsibilities
+**Primary Story Card:** #ext_416
+**Related Story Cards:** #ext_416, #ext_578
+**Record ID:** `alistair_penrose`
+</details>
+
+<details>
 <summary><strong>Lord Garrick Morn</strong> — The Black Gavel · Provost Marshal of the Black Banner</summary>
 **Role:** banner provost marshal · **Polity:** Garamov Domain · **Recorded location:** Blackthorne Keep
 **At a glance**
@@ -1525,6 +2332,7 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 **Related Story Cards:** #ext_422, #ext_584
 **Record ID:** `garrick_morn`
 </details>
+
 
 <details>
 <summary><strong>Lord Hugh Fenmere</strong> — Warden of the Lands · Estate and Rural Warden</summary>
@@ -5763,165 +6571,3 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 ---
 
 *The complete structured record—including identifiers, role codes, archive references and all source fields—is preserved in [characters.json](./black_warrant_godot/data/characters.json).*
-
-## Expanded Inner Household and Family Profiles
-
-The following three profiles use authored present-tense character development where personal history is not established. They describe current motives and playable behaviour, not invented ages or past incidents.
-
-<details>
-<summary><strong>Lady Beatrice Fenwick</strong> — The Household’s Courtesy · Senior Lady of the Inner Household</summary>
-**Role:** household lady · **Polity:** Garamov Domain · **Recorded location:** Blackthorne Keep
-**At a glance**
-
-Lady Beatrice Fenwick is the Senior Lady of the Inner Household. She manages formal precedence, introductions, seating, audience arrangements and ceremony sequence. Her story tests whether correct protocol can protect dignity without becoming a weapon.
-[View portrait / artwork](<./assets/art/characters/LADY BEATRICE FENWICK — “THE HOUSEHOLD'S COURTESY · SENIOR LADY OF THE INNER HOUSEHOLD”.jpg>)
-### Biography
-
-Lady Beatrice Fenwick serves as the Senior Lady of the Inner Household, responsible for formal precedence, introductions, seating, audience arrangements and ceremony sequence. She treats protocol as a practical language: a correct introduction tells every guest where they stand, while a small public error can be mistaken for an intentional slight. She takes pride in making difficult receptions appear effortless, but she knows the appearance of ease often depends on careful preparation and decisions made before the doors open.
-
-Her appetite is for an orderly household in which rank is observed without humiliating those who hold less of it. She fears that one careless placement may become a public grievance. Her courteous public manner conceals a firm preference for exact rules; her loyalty is to the household's dignity, not simply to the loudest guest. Under pressure she narrows the available choices and insists on a defensible sequence. She will correct an error rather than falsify precedence to flatter a visitor.
-
-STORY CRUCIBLE — THE EMPTY CHAIR: Two visiting households interpret mourning precedence differently. One chair remains vacant while the receiving bell approaches. Beatrice must decide whether to correct the seating openly, risking an admission that the household's first arrangement was wrong, or preserve the printed order and let an avoidable slight harden. Her decision affects who feels respected, not who gains a new office.
-
-This is authored present-tense character development based on her recorded office. It does not assert an undocumented age, ancestry, family history or earlier incident.
-**Biography status:** authored-development
-### Recorded attributes
-
-| Attribute | Value |
-|---|---:|
-| honour | 72 |
-| command | 68 |
-| diplomacy | 65 |
-| intrigue | 60 |
-| stewardship | 66 |
-| martial | 64 |
-| resolve | 70 |
-### Dossier statistics
-
-| Attribute | Value |
-|---|---:|
-| honour | 82 |
-| command | 57 |
-| martial | 39 |
-| diplomacy | 72 |
-| intrigue | 58 |
-| stewardship | 88 |
-| resolve | 81 |
-
-_Basis: provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation_
-### Specialisms
-
-- The Household’s Courtesy office
-- Garamov Domain service
-- Campaign Day 1 responsibilities
-- Exclusive scope: formal household protocol, precedence, seating, receptions and ceremony sequence; not practical personal attendance or literary companionship.
-**Primary Story Card:** #ext_1023
-**Related Story Cards:** #ext_1023, #ext_1055
-**Record ID:** `beatrice_fenwick`
-</details>
-
-<details>
-<summary><strong>Lady Ysoria Vale</strong> — The Literate Companion · Lady of the Inner Household</summary>
-**Role:** household companion · **Polity:** Garamov Domain · **Recorded location:** Blackthorne Keep
-**At a glance**
-
-Lady Ysoria Vale provides private literary companionship, reading and cultural conversation. She helps people understand the meaning and context of words without claiming authority over formal records, protocol or policy.
-[View portrait / artwork](<./assets/art/characters/LADY YSORIA VALE — “THE LITERATE COMPANION · LADY OF THE INNER HOUSEHOLD”.jpg>)
-### Biography
-
-Lady Ysoria Vale serves as the Literate Companion within the Inner Household. Her work is private reading, literary companionship and cultural conversation. She gives a quiet audience room an intellectual life beyond ceremony, but her role is not that of official archivist, protocol officer or household attendant. A text can illuminate a dispute; it cannot authenticate a charter or make a political promise binding.
-
-Her appetite is for conversation in which a person's ideas matter more than their rank. She fears being treated as decoration or summoned only to make a room appear cultured. Her manner is measured and attentive, and she prefers a precise question to a display of learning. Her loyalty is to honest interpretation and the dignity of those taking part. Under pressure she supplies context, not a convenient quotation; she will not misattribute a line or pretend that a poem is legal evidence.
-
-STORY CRUCIBLE — THE BORROWED LINE: A guest repeats a familiar verse but changes one word, turning a statement of restraint into a boast. Ysoria must decide whether to correct the quotation gently, risk embarrassing the speaker, or let the altered meaning stand and shape the room's response. Her influence is interpretive, not official.
-
-This is authored present-tense character development based on her recorded office. It does not assert an undocumented age, ancestry, education or private history.
-**Biography status:** authored-development
-### Recorded attributes
-
-| Attribute | Value |
-|---|---:|
-| honour | 72 |
-| command | 68 |
-| diplomacy | 65 |
-| intrigue | 60 |
-| stewardship | 66 |
-| martial | 64 |
-| resolve | 70 |
-### Dossier statistics
-
-| Attribute | Value |
-|---|---:|
-| honour | 85 |
-| command | 60 |
-| martial | 42 |
-| diplomacy | 75 |
-| intrigue | 61 |
-| stewardship | 91 |
-| resolve | 84 |
-
-_Basis: provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation_
-### Specialisms
-
-- The Literate Companion office
-- Garamov Domain service
-- Campaign Day 1 responsibilities
-- Exclusive scope: private reading, literary companionship and cultural conversation; not official recordkeeping, formal protocol or practical personal attendance.
-**Primary Story Card:** #ext_1024
-**Related Story Cards:** #ext_1024, #ext_1055
-**Record ID:** `ysoria_vale`
-</details>
-
-<details>
-<summary><strong>Darian Garamov</strong> — The Acknowledged Son of House Garamov</summary>
-**Role:** dynastic family youth · **Polity:** Garamov Domain · **Recorded location:** Blackthorne Keep
-**Age:** 13 at Campaign Day 1
-**At a glance**
-
-Darian Garamov is Eldar's acknowledged natural son by Lady Eveline Rosenthal and is thirteen at Campaign Day 1. Bright, observant and protective of his family, he studies under Edran Thalen but is neither a Banner recruit nor an automatic heir.
-[View portrait / artwork](<./assets/art/characters/Darian Garamov — The Acknowledged Son of House Garamov.jpg>)
-### Biography
-
-Darian Garamov is Eldar's acknowledged natural son by Lady Eveline Rosenthal and is thirteen at Campaign Day 1. Bright, observant, disciplined and protective of his family, he has directed loyalty and affection toward Eldar at 100/100 without being a mindless instrument. He wants to demonstrate that he can be trusted with responsibility, but his age and limited experience remain real constraints. His potential in martial skill, reasoning and horsemanship is exceptional; it is not completed adult mastery.
-
-Master Edran Thalen instructs him personally as a supervised member of the ruling household. Darian won a 3–2 points sparring exhibition against Ser Garrick Vane using blunted practice weapons and padded protection. A well-timed feint and footwork earned the points; the result did not make him the better soldier or champion. Garrick remains vastly more experienced. Darian also studies the theory of crime, espionage, codes, illicit networks and counter-surveillance. His knowledge is academic and defensive: he is not an operative, criminal, spy or member of Odran Voss's network.
-
-Darian's most difficult question is how to be treated as a son rather than as a succession argument. Eveline remains his mother and independent co-parent. Aliya's warmth is a chosen stepfamily relationship, not an imposed maternal role. Serella remains the established House heir; acknowledgement creates no automatic succession claim. Darian holds no household, administrative, military or diplomatic office and is not a Black Banner recruit or member.
-
-STORY CRUCIBLE — THE SECOND BOUT: After the recorded exhibition, Darian asks to repeat the bout before another audience. Edran asks what the boy wants to prove and refuses a public test that would confuse points with combat maturity. Darian must decide whether to accept a quiet correction session, wait until his technique improves, or admit that the request was more about being seen than about learning.
-**Biography status:** source-backed
-### Recorded attributes
-
-| Attribute | Value |
-|---|---:|
-| honour | 72 |
-| command | 68 |
-| diplomacy | 65 |
-| intrigue | 60 |
-| stewardship | 66 |
-| martial | 64 |
-| resolve | 70 |
-### Dossier statistics
-
-| Attribute | Value |
-|---|---:|
-| honour | 71 |
-| command | 59 |
-| martial | 54 |
-| diplomacy | 62 |
-| intrigue | 58 |
-| stewardship | 63 |
-| resolve | 69 |
-
-_Basis: provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation_
-### Specialisms
-
-- Acknowledged son and family relationship; not an office
-- Garamov Domain service
-- Campaign Day 1 responsibilities
-- Exclusive status: Eldar's acknowledged son and family member, not an office-holder; no automatic succession claim, with Serella remaining the established heir.
-**Primary Story Card:** #ext_1022
-**Related Story Cards:** #ext_1022, #ext_1056
-**Record ID:** `darian_garamov`
-</details>
-
