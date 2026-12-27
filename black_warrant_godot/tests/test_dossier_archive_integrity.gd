@@ -3,7 +3,7 @@ extends GutTest
 
 func test_roster_has_minimum_player_facing_identity() -> void:
 	assert_eq(Vault.characters.size(), 128)
-	assert_eq(Vault.story_cards.size(), 1063)
+	assert_eq(Vault.story_cards.size(), 1064)
 	var seen: Dictionary = {}
 	for ch_v: Variant in Vault.characters:
 		var ch: Dictionary = ch_v as Dictionary
@@ -107,3 +107,104 @@ func test_dossier_back_navigation_preserves_origin_context() -> void:
 	assert_true(main_source.contains('"kind": "domain"'), "Elector-opened dossiers must return to Foreign Crowns")
 	assert_true(main_source.contains('"kind": "dossier"'), "Related-character dossiers must retain the parent dossier")
 	assert_true(book_source.contains("signal back_requested()"), "Dossier must expose a generic back action")
+
+
+func test_character_jurisdiction_topic_keeps_each_office_in_its_lane() -> void:
+	var checks: Dictionary = {
+		"garran_holt": "Keep operations",
+		"mathias_wrenford": "service roll",
+		"mistress_elowen": "institutional medicine",
+		"isolde_fenwick": "Resident Physician",
+		"seraphine_ashford": "elite knight company",
+		"roderic_vale": "cavalry arm",
+		"ysabet_marlowe": "treasury",
+		"benedict_crownhall": "payroll",
+		"gareth_blackthorn": "martial",
+		"edran_thalen": "Academy",
+		"hadrik_stonehand": "forge",
+		"corvin_steelwright": "armory",
+		"cedric_ravenshield": "command continuity",
+		"aldwin_crowe": "Field Marshal",
+		"alistair_penrose": "Authentication",
+		"serella_garamov": "Dynastic Register",
+		"lucien_veyne": "Strategic synthesis",
+		"odran_voss": "human intelligence",
+		"torren_reed": "field scouts",
+		"garrick_morn": "investigation",
+		"halric_sorne": "High Court",
+		"hugh_fenmere": "Rural estates",
+		"tristan_valehart": "private stables",
+		"beatrice_fenwick": "Formal household protocol",
+		"ysoria_vale": "literary companionship",
+		"nella_reed": "personal attendance",
+		"malcolm_greymark": "Domain territorial",
+		"roland_ashcombe": "close-protection",
+		"togrul_garamov": "personal household champion",
+		"edric_stoneward": "Banner field",
+		"korvin_varga": "Deep Reach",
+		"dorrik_vask": "Ironvein",
+		"harlan_wycliffe": "quartermaster",
+		"cassian_garamov": "Private court",
+		"darian_garamov": "Acknowledged son",
+		"eveline_rosenthal": "Principal Envoy"
+	}
+	for cid_v: Variant in checks.keys():
+		var cid: String = str(cid_v)
+		var scope: String = CampaignState.get_character_jurisdiction(cid)
+		assert_false(scope.is_empty(), "Every registered office must have a player-readable boundary: %s" % cid)
+		assert_true(scope.to_lower().contains(str(checks[cid]).to_lower()), "Unexpected jurisdiction for %s: %s" % [cid, scope])
+	assert_true(CampaignState.get_character_jurisdiction("togrul_garamov").contains("100/100"), "Toğrul's personal loyalty must remain protected.")
+	assert_true(CampaignState.get_character_jurisdiction("cassian_garamov").contains("Eveline Rosenthal"), "Cassian's court epithet must not become a formal envoy appointment.")
+	assert_true(CampaignState.get_character_jurisdiction("darian_garamov").contains("no automatic succession"), "Acknowledged status must not invent a succession claim.")
+	assert_false(Vault.characters_by_id.has("evelyne_marcell"), "Story-card-only Evelyne Marcell must not receive autonomous parley.")
+	assert_false(Vault.characters_by_id.has("vane_garamov"), "Vane must not enter the runtime roster before his persistent-NPC feature is implemented.")
+
+func test_winter_ledger_dispatch_choice_is_persisted_and_v4_saves_migrate() -> void:
+	var backup: Dictionary = CampaignState.serialize_state()
+	var backup_speed: int = CampaignState.speed
+	CampaignState.campaign_day = 3
+	CampaignState.speed = 1
+	CampaignState.winter_ledger_choice = ""
+	var captured: Dictionary = {}
+	var callback := func(dispatch: Dictionary) -> void:
+		captured["dispatch"] = dispatch.duplicate(true)
+	CampaignState.dispatch_offered.connect(callback)
+	CampaignState._check_frontier_dispatches()
+	CampaignState.dispatch_offered.disconnect(callback)
+	var dispatch: Dictionary = captured.get("dispatch", {}) as Dictionary
+	assert_eq(str(dispatch.get("id", "")), "winter_ledger_variance")
+	var choices: Array = dispatch.get("choices", []) as Array
+	assert_eq(choices.size(), 3)
+	var first: Dictionary = choices[0] as Dictionary
+	assert_eq(int(first.get("sm", 0)), -120)
+	assert_eq(str(first.get("winter_ledger_choice", "")), "reweigh")
+	assert_true(str(first.get("note", "")).contains("no theft finding"), "Do not turn an unexplained variance into an accusation.")
+	var treasury_before: int = CampaignState.treasury_sm
+	var trust_before: int = CampaignState.get_character_trust("mathias_wrenford")
+	CampaignState.resolve_dispatch_choice(first)
+	assert_eq(CampaignState.treasury_sm, treasury_before - 120)
+	assert_eq(CampaignState.winter_ledger_choice, "reweigh")
+	assert_true(CampaignState.get_character_trust("mathias_wrenford") >= trust_before)
+	var snapshot: Dictionary = CampaignState.serialize_state()
+	assert_eq(str(snapshot.get("winter_ledger_choice", "")), "reweigh")
+	assert_true(CampaignState.deserialize_state(snapshot))
+	assert_eq(CampaignState.winter_ledger_choice, "reweigh", "Selected branch must survive save/load.")
+	var legacy: Dictionary = snapshot.duplicate(true)
+	legacy["save_version"] = 4
+	legacy.erase("winter_ledger_choice")
+	assert_true(CampaignState.deserialize_state(legacy), "Existing v4 saves must remain loadable.")
+	assert_eq(CampaignState.winter_ledger_choice, "", "Pre-feature saves must not inherit an invented choice.")
+	CampaignState.deserialize_state(backup)
+	CampaignState.speed = backup_speed
+
+func test_archive_has_the_cross_cast_jurisdiction_story_record() -> void:
+	var found: bool = false
+	for card_v: Variant in Vault.story_cards:
+		var card: Dictionary = card_v as Dictionary
+		if str(card.get("id", "")) == "ext_1054":
+			found = str(card.get("entry", "")).contains("The Winter Ledger")
+			assert_true((card.get("entityIds", []) as Array).has("mathias_wrenford"))
+			assert_true((card.get("entityIds", []) as Array).has("halric_sorne"))
+			assert_true((card.get("locationIds", []) as Array).has("blackthorne_keep"))
+			break
+	assert_true(found, "The shared story record must be accessible in the Sovereign Archive.")
