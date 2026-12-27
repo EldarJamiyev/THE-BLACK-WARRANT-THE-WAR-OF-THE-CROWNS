@@ -42,6 +42,7 @@ var elector_standings: Dictionary = {
 
 var deep_reach_survey_pct: Array = [78, 62, 44, 26, 12]
 var winter_ledger_choice: String = "" # reweigh, reserve_order or hold; persisted Day 3 story branch.
+var winter_ledger_followup_resolved: bool = false # Day 7 report/receipt has been processed.
 var chronicle: Array = [
 	"Campaign Day 1 · Late Autumn · 06:00 (Dawn Watch) — King Aldric III is dead. The High Throne of Valedorn stands vacant.",
 	"Blackthorne Keep: 200 active central cadre of the 1,000 sworn Black Banner stand ready along the 565 km closed frontier.",
@@ -315,8 +316,8 @@ func _check_frontier_dispatches() -> void:
 					"subtitle": "Campaign Day 3 · Blackthorne Keep · Provisional Store Account",
 					"body": "Mathias Wrenford's handover roll and the physical granary tally differ by eleven sacks. Garran Holt has restricted the store passage for a witnessed recount. The discrepancy is real; its cause is not established. Hugh Fenmere's estate-yield estimate is not stock physically held at Blackthorne. Ysabet Marlowe alone authorizes treasury expenditure; Benedict Crownhall's Banner pay register records individual disbursements and cannot fund or validate household procurement. An order, payment, delivery and received stock remain separate facts.",
 					"choices": [
-						{ "label": "Commission an Independent Reweigh (-120 SM)", "sm": -120, "winter_ledger_choice": "reweigh", "trust_character": "mathias_wrenford", "trust_delta": 2, "trust_reason": "Authorized an independent check rather than treating a discrepancy as guilt.", "note": "The Eleven-Sack Variance: an independent reweigh was commissioned (-120 SM). The count remains provisional until the result is received; no theft finding was made." },
-						{ "label": "Place a 120 t Reserve Order (-450 SM · Delivery Pending)", "sm": -450, "winter_ledger_choice": "reserve_order", "note": "The Eleven-Sack Variance: a 120 t reserve order was placed (-450 SM); delivery remains pending and no unreceived grain was added to stores." },
+						{ "label": "Commission an Independent Reweigh (-12 SM)", "sm": -12, "winter_ledger_choice": "reweigh", "trust_character": "mathias_wrenford", "trust_delta": 2, "trust_reason": "Authorized an independent check rather than treating a discrepancy as guilt.", "note": "The Eleven-Sack Variance: an independent reweigh was commissioned (-120 SM). The count remains provisional until the result is received; no theft finding was made." },
+						{ "label": "Place a 2 t Reserve Order (-18 SM · Delivery Pending)", "sm": -18, "winter_ledger_choice": "reserve_order", "note": "The Eleven-Sack Variance: a 2 t reserve order was placed (-18 SM); delivery remains pending and no unreceived grain was added to stores." },
 						{ "label": "Hold the Provisional Account (No Immediate Cost)", "sm": 0, "winter_ledger_choice": "hold", "note": "The Eleven-Sack Variance: the provisional account remains open without immediate expenditure or an accusation." }
 					]
 			})
@@ -345,6 +346,40 @@ func _check_frontier_dispatches() -> void:
 				]
 			})
 
+		7:
+			if not winter_ledger_choice.is_empty() and not winter_ledger_followup_resolved:
+				speed = 0
+				match winter_ledger_choice:
+					"reweigh":
+						dispatch_offered.emit({
+							"id": "winter_ledger_followup",
+							"title": "WINTER LEDGER · INDEPENDENT COUNT RETURNED",
+							"subtitle": "Campaign Day 7 · Blackthorne Keep · Witnessed Reweigh",
+							"body": "The independent reweigh confirms that the physical count is eleven sacks below the earlier handover entry. The report establishes a variance, not its cause. No evidence identifies theft, spoilage or a responsible person. The original handover entry remains preserved beside the new count.",
+							"choices": [
+								{ "label": "Enter the Verified Count; Leave Cause Unresolved", "winter_ledger_followup_resolved": true, "note": "The independent count was entered beside the original handover. The eleven-sack variance is confirmed; its cause remains undetermined and no one is accused." }
+							]
+						})
+					"reserve_order":
+						dispatch_offered.emit({
+							"id": "winter_ledger_followup",
+							"title": "WINTER LEDGER · RESERVE DELIVERY RECEIVED",
+							"subtitle": "Campaign Day 7 · Blackthorne Keep · Goods Received and Counted",
+							"body": "The two-tonne reserve order arrives. Existing store hands count and inspect the delivery under Garran Holt's access procedure; Mathias Wrenford records the signed receipt. The order is now a physical delivery, not merely an authorization. Its receipt does not explain the earlier eleven-sack variance.",
+							"choices": [
+								{ "label": "Accept the Inspected Delivery (+2 t Grain)", "grain": 2, "winter_ledger_followup_resolved": true, "note": "The inspected two-tonne reserve delivery was received and added to the grain stores. The earlier eleven-sack variance remains a separate unresolved matter." }
+							]
+						})
+					"hold":
+						dispatch_offered.emit({
+							"id": "winter_ledger_followup",
+							"title": "WINTER LEDGER · PROVISIONAL ACCOUNT STILL OPEN",
+							"subtitle": "Campaign Day 7 · Blackthorne Keep · No Independent Inspection",
+							"body": "No independent reweigh or reserve purchase was authorized. The old and new entries remain unreconciled. The account can be kept provisionally open, but neither Mathias Wrenford nor Garran Holt can honestly certify a cause that has not been established.",
+							"choices": [
+								{ "label": "Keep the Discrepancy Provisional; Make No Accusation", "winter_ledger_followup_resolved": true, "note": "The eleven-sack variance remains unresolved in the provisional account. No expenditure, inventory adjustment or accusation was made." }
+							]
+						})
 func resolve_dispatch_choice(choice: Dictionary) -> void:
 	treasury_sm = max(0, treasury_sm + int(choice.get("sm", 0)))
 	winter_grain_t = max(0, winter_grain_t + int(choice.get("grain", 0)))
@@ -362,8 +397,11 @@ func resolve_dispatch_choice(choice: Dictionary) -> void:
 	var ledger_choice: String = str(choice.get("winter_ledger_choice", ""))
 	if ledger_choice in ["reweigh", "reserve_order", "hold"]:
 		winter_ledger_choice = ledger_choice
+		winter_ledger_followup_resolved = false
 		if choice.has("trust_character") and int(choice.get("trust_delta", 0)) != 0:
 			adjust_character_trust(str(choice["trust_character"]), int(choice["trust_delta"]), str(choice.get("trust_reason", "Winter Ledger decision recorded.")))
+	if bool(choice.get("winter_ledger_followup_resolved", false)):
+		winter_ledger_followup_resolved = true
 	add_chronicle(str(choice.get("note", "Sovereign decree sealed.")))
 	AudioManager.play_sfx("wax-seal")
 	state_changed.emit()
@@ -987,6 +1025,7 @@ func serialize_state() -> Dictionary:
 		"save_version": SAVE_VERSION,
 		"schema": "bw_godot_v5",
 		"winter_ledger_choice": winter_ledger_choice,
+		"winter_ledger_followup_resolved": winter_ledger_followup_resolved,
 		"campaign_day": campaign_day,
 		"hour_of_day": hour_of_day,
 		"season": season,
@@ -1028,6 +1067,7 @@ func deserialize_state(parsed: Dictionary) -> bool:
 	var ver: int = int(parsed.get("save_version", 1))
 	var saved_ledger_choice: String = str(parsed.get("winter_ledger_choice", ""))
 	winter_ledger_choice = saved_ledger_choice if saved_ledger_choice in ["", "reweigh", "reserve_order", "hold"] else ""
+	winter_ledger_followup_resolved = bool(parsed.get("winter_ledger_followup_resolved", false))
 	campaign_day = int(parsed.get("campaign_day", 1))
 	hour_of_day = int(parsed.get("hour_of_day", 6))
 	season = str(parsed.get("season", "Late Autumn"))
