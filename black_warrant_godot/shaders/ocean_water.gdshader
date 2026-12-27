@@ -3,7 +3,10 @@ render_mode blend_mix, depth_draw_opaque, cull_back, specular_schlick_ggx;
 
 uniform sampler2D river_tex : filter_linear, repeat_disable;
 uniform sampler2D heightmap_tex : filter_linear, repeat_disable;
+uniform sampler2D depth_tex : hint_depth_texture, filter_linear_mipmap;
 uniform float parchment_blend : hint_range(0.0, 1.0) = 0.0;
+
+varying vec3 v_world_pos;
 
 float hash21(vec2 p) {
 	p = fract(p * vec2(127.1, 311.7));
@@ -26,13 +29,24 @@ float fbm2(vec2 p) {
 	return vnoise(p) * 0.67 + vnoise(p * 2.08) * 0.33;
 }
 
+void vertex() {
+	v_world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+}
+
 void fragment() {
 	vec4 hm = texture(heightmap_tex, UV);
 	vec4 rv = texture(river_tex, UV);
 	float depth_raw = clamp((0.25 - (hm.r * 255.0 * 256.0 + hm.g * 255.0) / 65535.0) * 5.2, 0.0, 1.0);
+	// DEPTH_TEXTURE shallow-water absorption blended with baked coastal mask
+	float scene_depth_raw = texture(depth_tex, SCREEN_UV).r;
+	vec3 ndc = vec3(SCREEN_UV * 2.0 - 1.0, scene_depth_raw);
+	vec4 view_pos = INV_PROJECTION_MATRIX * vec4(ndc, 1.0);
+	view_pos.xyz /= max(view_pos.w, 0.0001);
+	float water_depth_m = max(0.0, -view_pos.z - (-VERTEX.z));
+	float beer_absorb = 1.0 - exp(-water_depth_m * 0.42);
 	// Clamp non-island open-sea depth strictly deep (>= 0.30) so seabed noise NEVER produces white circular donut rings in open sea!
 	float shore_mask = smoothstep(0.28, 0.76, rv.b);
-	depth_raw = mix(max(depth_raw, 0.32), depth_raw, shore_mask);
+	depth_raw = mix(max(depth_raw, 0.32), min(depth_raw, beer_absorb), shore_mask);
 
 	vec2 uv1 = UV * vec2(130.0, 65.0) + vec2(TIME * 0.052, TIME * 0.026);
 	vec2 uv2 = UV * vec2(220.0, 110.0) - vec2(TIME * 0.038, -TIME * 0.044);
@@ -69,8 +83,14 @@ void fragment() {
 		sea_col = mix(sea_col, chart_sea, parchment_blend);
 	}
 
+	float cam_dist = length(CAMERA_POSITION_WORLD - v_world_pos);
+	float dist_fade = smoothstep(32.0, 150.0, cam_dist);
+	float fog_f = smoothstep(95.0, 260.0, cam_dist) * 0.52 * (1.0 - parchment_blend);
+	sea_col = mix(sea_col, vec3(0.46, 0.54, 0.62), fog_f);
+
 	ALBEDO = sea_col;
-	ROUGHNESS = mix(clamp(0.24 + foam * 0.28 + waves * 0.06, 0.22, 0.68), 0.76, parchment_blend);
+	float water_rough = mix(0.14, 0.36, dist_fade);
+	ROUGHNESS = mix(clamp(water_rough + foam * 0.28 + waves * 0.05, 0.14, 0.68), 0.76, parchment_blend);
 	METALLIC = mix(0.05 * (1.0 - foam), 0.0, parchment_blend);
-	SPECULAR = mix(0.34, 0.12, parchment_blend);
+	SPECULAR = mix(0.34 * (1.0 - dist_fade * 0.35), 0.12, parchment_blend);
 }

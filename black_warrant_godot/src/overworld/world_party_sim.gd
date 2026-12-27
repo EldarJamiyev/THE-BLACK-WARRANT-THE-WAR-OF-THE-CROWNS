@@ -1,0 +1,374 @@
+class_name WorldPartySim
+extends Node3D
+## WorldPartySim — 56+ deterministic, SAVE_VERSION=6 persisted autonomous AI world parties
+## across all 13 polities with Patrol/TradeRoute/PursueWeaker/FleeStronger/InterceptPlayer/ResupplyAtTown FSM,
+## rendered via batched MultiMeshInstance3D (minimal draw calls for >= 60 FPS).
+
+signal encounter_prompt_requested(party_info: Dictionary)
+
+const FSM_PATROL: String = "Patrol"
+const FSM_TRADE: String = "TradeRoute"
+const FSM_PURSUE: String = "PursueWeaker"
+const FSM_FLEE: String = "FleeStronger"
+const FSM_INTERCEPT: String = "InterceptPlayer"
+const FSM_RESUPPLY: String = "ResupplyAtTown"
+
+const WORLD_W: float = 320.0
+const WORLD_H: float = 160.0
+const TARGET_PARTY_COUNT: int = 58
+const ENCOUNTER_RADIUS: float = 2.6
+
+var parties: Array = []
+var _settlement_positions: Dictionary = {}
+var _height_sampler: Callable
+var _warband_mmi: MultiMeshInstance3D = null
+var _caravan_mmi: MultiMeshInstance3D = null
+var _warband_indices: Array[int] = []
+var _caravan_indices: Array[int] = []
+var _settlement_ids: Array[String] = []
+var _dirty_batches: bool = true
+
+func setup(settlement_positions: Dictionary, height_sampler: Callable) -> void:
+	_settlement_positions = settlement_positions
+	_height_sampler = height_sampler
+	_settlement_ids.clear()
+	for sid_v: Variant in _settlement_positions.keys():
+		_settlement_ids.append(str(sid_v))
+	_settlement_ids.sort()
+	_build_multimesh_renderers()
+	if not CampaignState.world_parties_state.is_empty():
+		deserialize_parties(CampaignState.world_parties_state)
+	else:
+		_spawn_deterministic_parties()
+	_sync_multimesh_transforms()
+
+func _build_multimesh_renderers() -> void:
+	var wb_mm := MultiMesh.new()
+	wb_mm.transform_format = MultiMesh.TRANSFORM_3D
+	wb_mm.use_colors = true
+	var wb_mesh := CapsuleMesh.new()
+	wb_mesh.radius = 0.22
+	wb_mesh.height = 0.72
+	wb_mm.mesh = wb_mesh
+	_warband_mmi = MultiMeshInstance3D.new()
+	_warband_mmi.name = "WorldPartiesWarbandMMI"
+	_warband_mmi.multimesh = wb_mm
+	_warband_mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var wb_mat := StandardMaterial3D.new()
+	wb_mat.vertex_color_use_as_albedo = true
+	wb_mat.roughness = 0.78
+	wb_mat.metallic = 0.18
+	_warband_mmi.material_override = wb_mat
+	add_child(_warband_mmi)
+
+	var cv_mm := MultiMesh.new()
+	cv_mm.transform_format = MultiMesh.TRANSFORM_3D
+	cv_mm.use_colors = true
+	var cv_mesh := BoxMesh.new()
+	cv_mesh.size = Vector3(0.42, 0.34, 0.62)
+	cv_mm.mesh = cv_mesh
+	_caravan_mmi = MultiMeshInstance3D.new()
+	_caravan_mmi.name = "WorldPartiesCaravanMMI"
+	_caravan_mmi.multimesh = cv_mm
+	_caravan_mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var cv_mat := StandardMaterial3D.new()
+	cv_mat.vertex_color_use_as_albedo = true
+	cv_mat.roughness = 0.88
+	_caravan_mmi.material_override = cv_mat
+	add_child(_caravan_mmi)
+
+func _pick_settlement(seed_idx: int) -> String:
+	if _settlement_ids.is_empty():
+		return "blackthorne_keep"
+	return _settlement_ids[absi(seed_idx) % _settlement_ids.size()]
+
+func _biome_for_pos(wp: Vector3) -> String:
+	if wp.z < -26.0:
+		return "steppe"
+	if wp.y > 3.6:
+		return "forest"
+	return "greybridge"
+
+func _spawn_deterministic_parties() -> void:
+	parties.clear()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 20261227
+
+	var polity_rosters: Array[Dictionary] = [
+		{"faction": "garamov_domain", "label": "Garam Border Patrol", "hostile": false, "role": FSM_PATROL, "base_str": 55},
+		{"faction": "ashen", "label": "Ashen Legion Vanguard", "hostile": true, "role": FSM_PATROL, "base_str": 95},
+		{"faction": "eastern_steppe", "label": "Steppe Rider Host", "hostile": true, "role": FSM_PURSUE, "base_str": 80},
+		{"faction": "avarra", "label": "Avarra Free Company", "hostile": false, "role": FSM_PATROL, "base_str": 65},
+		{"faction": "ordel", "label": "Ordel Marcher Guard", "hostile": false, "role": FSM_PATROL, "base_str": 60},
+		{"faction": "skeld", "label": "Skeld Coastal Levy", "hostile": false, "role": FSM_PATROL, "base_str": 58},
+		{"faction": "thornwald", "label": "Thornwald Foresters", "hostile": false, "role": FSM_PATROL, "base_str": 52},
+		{"faction": "goldmere", "label": "Goldmere Grain Convoy", "hostile": false, "role": FSM_TRADE, "base_str": 28},
+		{"faction": "valedorn", "label": "Crownlands Supply Train", "hostile": false, "role": FSM_TRADE, "base_str": 36}
+	]
+
+	# Named raider lords strictly outside Garamov Domain borders
+	var outside_a: String = _pick_settlement(rng.randi_range(12, 55))
+	var outside_b: String = _pick_settlement(rng.randi_range(56, 110))
+	if outside_a == "blackthorne_keep":
+		outside_a = "aurevannis"
+	if outside_b == "blackthorne_keep":
+		outside_b = "greybridge"
+
+	var named_raiders: Array[Dictionary] = [
+		{
+			"id": "raider_halvar_garamov",
+			"name": "Halvar Garamov's Outriders",
+			"faction": "unpardoned",
+			"strength": 118,
+			"disposition": "hostile",
+			"is_hostile": true,
+			"fsm": FSM_INTERCEPT,
+			"from_id": outside_a,
+			"to_id": outside_b,
+			"progress": 0.35,
+			"speed": 0.042,
+			"kind": "warband"
+		},
+		{
+			"id": "raider_the_unpardoned",
+			"name": "The Unpardoned Warband",
+			"faction": "unpardoned",
+			"strength": 92,
+			"disposition": "hostile",
+			"is_hostile": true,
+			"fsm": FSM_PURSUE,
+			"from_id": outside_b,
+			"to_id": outside_a,
+			"progress": 0.62,
+			"speed": 0.038,
+			"kind": "warband"
+		}
+	]
+
+	for nr: Dictionary in named_raiders:
+		var fp: Vector3 = _settlement_positions.get(str(nr["from_id"]), Vector3.ZERO) as Vector3
+		var tp: Vector3 = _settlement_positions.get(str(nr["to_id"]), Vector3.ZERO) as Vector3
+		var wp: Vector3 = fp.lerp(tp, float(nr["progress"]))
+		nr["world_pos"] = wp
+		nr["biome_id"] = _biome_for_pos(wp)
+		nr["cooldown"] = 0.0
+		parties.append(nr)
+
+	var idx: int = 0
+	while parties.size() < TARGET_PARTY_COUNT:
+		var tpl: Dictionary = polity_rosters[idx % polity_rosters.size()]
+		var from_id: String = _pick_settlement(idx * 3 + 1)
+		var to_id: String = _pick_settlement(idx * 7 + 5)
+		if from_id == to_id:
+			to_id = _pick_settlement(idx * 11 + 9)
+		var prog: float = rng.randf_range(0.05, 0.95)
+		var fp: Vector3 = _settlement_positions.get(from_id, Vector3.ZERO) as Vector3
+		var tp: Vector3 = _settlement_positions.get(to_id, Vector3.ZERO) as Vector3
+		var wp: Vector3 = fp.lerp(tp, prog)
+		var is_trade: bool = (str(tpl["role"]) == FSM_TRADE)
+		var is_hostile: bool = bool(tpl["hostile"])
+		var rec: Dictionary = {
+			"id": "wp_%02d_%s" % [idx, str(tpl["faction"])],
+			"name": "%s #%d" % [str(tpl["label"]), idx + 1],
+			"faction": str(tpl["faction"]),
+			"strength": maxi(18, int(tpl["base_str"]) + rng.randi_range(-12, 24)),
+			"disposition": "hostile" if is_hostile else ("neutral" if is_trade else "friendly"),
+			"is_hostile": is_hostile,
+			"fsm": str(tpl["role"]),
+			"from_id": from_id,
+			"to_id": to_id,
+			"progress": prog,
+			"speed": rng.randf_range(0.022, 0.048),
+			"kind": "caravan" if is_trade else "warband",
+			"world_pos": wp,
+			"biome_id": _biome_for_pos(wp),
+			"cooldown": 0.0
+		}
+		parties.append(rec)
+		idx += 1
+	_rebuild_batch_indices()
+
+func _rebuild_batch_indices() -> void:
+	_warband_indices.clear()
+	_caravan_indices.clear()
+	for i: int in range(parties.size()):
+		var p: Dictionary = parties[i] as Dictionary
+		if str(p.get("kind", "warband")) == "caravan":
+			_caravan_indices.append(i)
+		else:
+			_warband_indices.append(i)
+	if _warband_mmi != null and _warband_mmi.multimesh != null:
+		_warband_mmi.multimesh.instance_count = _warband_indices.size()
+	if _caravan_mmi != null and _caravan_mmi.multimesh != null:
+		_caravan_mmi.multimesh.instance_count = _caravan_indices.size()
+	_dirty_batches = true
+
+func _sample_y(wx: float, wz: float) -> float:
+	if _height_sampler.is_valid():
+		var u: float = clampf(wx / WORLD_W + 0.5, 0.0, 1.0)
+		var v: float = clampf(wz / WORLD_H + 0.5, 0.0, 1.0)
+		return maxf(0.24, float(_height_sampler.call(u, v)))
+	return 0.24
+
+func step_simulation(delta: float, player_pos: Vector3 = Vector3.ZERO, player_active: bool = false) -> void:
+	if parties.is_empty():
+		return
+	var step_dt: float = maxf(0.0, delta)
+	var player_str: int = maxi(1, CampaignState.black_banner_active)
+	for i: int in range(parties.size()):
+		var p: Dictionary = parties[i] as Dictionary
+		var cd: float = maxf(0.0, float(p.get("cooldown", 0.0)) - step_dt)
+		p["cooldown"] = cd
+		var from_id: String = str(p.get("from_id", ""))
+		var to_id: String = str(p.get("to_id", ""))
+		if not _settlement_positions.has(from_id) or not _settlement_positions.has(to_id):
+			continue
+		var fp: Vector3 = _settlement_positions[from_id] as Vector3
+		var tp: Vector3 = _settlement_positions[to_id] as Vector3
+		var dist: float = maxf(1.0, fp.distance_to(tp))
+		var spd: float = float(p.get("speed", 0.032))
+		var prog: float = float(p.get("progress", 0.0))
+		var p_str: int = int(p.get("strength", 40))
+		var hostile: bool = bool(p.get("is_hostile", false))
+		var kind: String = str(p.get("kind", "warband"))
+
+		# Lightweight FSM transitions
+		var cur_pos: Vector3 = fp.lerp(tp, prog)
+		cur_pos.y = _sample_y(cur_pos.x, cur_pos.z)
+		if player_active and hostile:
+			var d_player: float = cur_pos.distance_to(player_pos)
+			if d_player < 10.0 and p_str >= int(player_str * 0.65):
+				p["fsm"] = FSM_INTERCEPT
+			elif d_player < 9.0 and p_str < int(player_str * 0.5):
+				p["fsm"] = FSM_FLEE
+			else:
+				p["fsm"] = FSM_PATROL if str(p.get("fsm", "")) != FSM_PURSUE else FSM_PURSUE
+		elif kind == "caravan":
+			p["fsm"] = FSM_TRADE
+
+		var adv: float = (spd * 12.0 * step_dt) / dist
+		prog += adv
+		if prog >= 1.0:
+			prog = 0.0
+			# Swap endpoints cleanly so zero parties ever stall or get stuck
+			var old_to: String = to_id
+			p["from_id"] = old_to
+			p["to_id"] = from_id
+			if p_str < 22:
+				p["fsm"] = FSM_RESUPPLY
+				p["strength"] = p_str + 8
+		p["progress"] = prog
+		var wp: Vector3 = fp.lerp(tp, prog)
+		wp.y = _sample_y(wp.x, wp.z)
+		p["world_pos"] = wp
+		p["biome_id"] = _biome_for_pos(wp)
+
+		if player_active and hostile and cd <= 0.0 and wp.distance_to(player_pos) <= ENCOUNTER_RADIUS:
+			p["cooldown"] = 14.0
+			encounter_prompt_requested.emit({
+				"id": str(p.get("id", "")),
+				"name": str(p.get("name", "Unknown Warband")),
+				"faction": str(p.get("faction", "unpardoned")),
+				"strength": p_str,
+				"disposition": str(p.get("disposition", "hostile")),
+				"biome_id": str(p.get("biome_id", "greybridge")),
+				"is_hostile": true
+			})
+		parties[i] = p
+	_dirty_batches = true
+	_sync_multimesh_transforms()
+
+func _sync_multimesh_transforms() -> void:
+	if not _dirty_batches:
+		return
+	_dirty_batches = false
+	if _warband_mmi != null and _warband_mmi.multimesh != null:
+		var mm: MultiMesh = _warband_mmi.multimesh
+		for bi: int in range(_warband_indices.size()):
+			var p: Dictionary = parties[_warband_indices[bi]] as Dictionary
+			var wp: Vector3 = p.get("world_pos", Vector3.ZERO) as Vector3
+			mm.set_instance_transform(bi, Transform3D(Basis.IDENTITY, wp + Vector3(0.0, 0.36, 0.0)))
+			var col: Color = Color(0.68, 0.16, 0.14) if bool(p.get("is_hostile", false)) else Vault.get_polity_color(str(p.get("faction", "garamov_domain")))
+			mm.set_instance_color(bi, col)
+	if _caravan_mmi != null and _caravan_mmi.multimesh != null:
+		var cmm: MultiMesh = _caravan_mmi.multimesh
+		for ci: int in range(_caravan_indices.size()):
+			var p: Dictionary = parties[_caravan_indices[ci]] as Dictionary
+			var wp: Vector3 = p.get("world_pos", Vector3.ZERO) as Vector3
+			cmm.set_instance_transform(ci, Transform3D(Basis.IDENTITY, wp + Vector3(0.0, 0.20, 0.0)))
+			cmm.set_instance_color(ci, Color(0.76, 0.62, 0.30))
+
+func remove_party_by_id(pid: String) -> bool:
+	for i: int in range(parties.size()):
+		var p: Dictionary = parties[i] as Dictionary
+		if str(p.get("id", "")) == pid:
+			parties.remove_at(i)
+			_rebuild_batch_indices()
+			_sync_multimesh_transforms()
+			return true
+	return false
+
+func pick_nearest_party(camera: Camera3D, screen_pos: Vector2) -> Dictionary:
+	if camera == null:
+		return {}
+	for p_var: Variant in parties:
+		if typeof(p_var) != TYPE_DICTIONARY:
+			continue
+		var p: Dictionary = p_var as Dictionary
+		var wp: Vector3 = p.get("world_pos", Vector3.ZERO) as Vector3
+		if camera.is_position_behind(wp):
+			continue
+		var sp: Vector2 = camera.unproject_position(wp + Vector3(0.0, 0.75, 0.0))
+		if sp.distance_to(screen_pos) < 32.0:
+			return {
+				"id": str(p.get("id", "")),
+				"name": str(p.get("name", "")),
+				"faction": str(p.get("faction", "")),
+				"strength": int(p.get("strength", 30)),
+				"disposition": str(p.get("disposition", "neutral")),
+				"biome_id": str(p.get("biome_id", "greybridge")),
+				"is_hostile": bool(p.get("is_hostile", false))
+			}
+	return {}
+
+func serialize_parties() -> Array:
+	var out: Array = []
+	for p_var: Variant in parties:
+		if typeof(p_var) != TYPE_DICTIONARY:
+			continue
+		var p: Dictionary = p_var as Dictionary
+		var wp: Vector3 = p.get("world_pos", Vector3.ZERO) as Vector3
+		out.append({
+			"id": str(p.get("id", "")),
+			"name": str(p.get("name", "")),
+			"faction": str(p.get("faction", "")),
+			"strength": int(p.get("strength", 30)),
+			"disposition": str(p.get("disposition", "neutral")),
+			"is_hostile": bool(p.get("is_hostile", false)),
+			"fsm": str(p.get("fsm", FSM_PATROL)),
+			"from_id": str(p.get("from_id", "")),
+			"to_id": str(p.get("to_id", "")),
+			"progress": float(p.get("progress", 0.0)),
+			"speed": float(p.get("speed", 0.032)),
+			"kind": str(p.get("kind", "warband")),
+			"biome_id": str(p.get("biome_id", "greybridge")),
+			"wx": wp.x,
+			"wy": wp.y,
+			"wz": wp.z
+		})
+	return out
+
+func deserialize_parties(arr: Array) -> void:
+	parties.clear()
+	for v: Variant in arr:
+		if typeof(v) != TYPE_DICTIONARY:
+			continue
+		var d: Dictionary = v as Dictionary
+		var rec: Dictionary = d.duplicate(true)
+		rec["world_pos"] = Vector3(float(d.get("wx", 0.0)), float(d.get("wy", 0.24)), float(d.get("wz", 0.0)))
+		rec["cooldown"] = 0.0
+		parties.append(rec)
+	if parties.is_empty():
+		_spawn_deterministic_parties()
+	_rebuild_batch_indices()
+	_sync_multimesh_transforms()

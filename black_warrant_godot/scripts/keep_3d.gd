@@ -262,9 +262,11 @@ func _build_great_hall() -> void:
 		[Vector3(6.2, 5.2, -9.8), Color(0.98, 0.76, 0.48), 1.10, 18.0],
 		[Vector3(-9.4, 2.8, 5.8), Color(0.74, 0.82, 0.95), 0.78, 12.0],
 		[Vector3(9.4, 2.8, 5.8), Color(0.96, 0.78, 0.54), 0.78, 12.0],
-		[Vector3(-4.2, 2.2, -4.6), Color(1.0, 0.74, 0.42), 0.72, 7.5]
+		[Vector3(-4.2, 2.2, -4.6), Color(1.0, 0.74, 0.42), 0.72, 7.5],
+		[Vector3(8.2, 3.4, -2.2), Color(0.84, 0.80, 0.72), 0.85, 18.0]
 	]:
 		var cool_fill := OmniLight3D.new()
+		cool_fill.shadow_enabled = false
 		cool_fill.light_color = cf_spec[1] as Color
 		cool_fill.light_energy = float(cf_spec[2])
 		cool_fill.omni_range = float(cf_spec[3])

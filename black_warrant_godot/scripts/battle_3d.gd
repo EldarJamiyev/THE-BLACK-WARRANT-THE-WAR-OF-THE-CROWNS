@@ -828,14 +828,21 @@ func _build_arena() -> void:
 	add_child(sun)
 	_battle_sun = sun
 
-	# Cool river-bounce fill light illuminating the bridge arch & shaded parapet sides (zero crushed-black walls!)
+	# Cool river-bounce fill lights illuminating the bridge under-arch & shadow bank (zero crushed-black walls!)
 	var arch_bounce := OmniLight3D.new()
-	arch_bounce.light_color = Color(0.72, 0.82, 0.92)
-	arch_bounce.light_energy = 0.95
-	arch_bounce.omni_range = 24.0
-	arch_bounce.omni_attenuation = 0.55
+	arch_bounce.light_color = Color(0.74, 0.84, 0.94)
+	arch_bounce.light_energy = 1.48
+	arch_bounce.omni_range = 32.0
+	arch_bounce.omni_attenuation = 0.42
 	arch_bounce.position = Vector3(0.0, 3.2, 0.0)
 	add_child(arch_bounce)
+	var under_arch_fill := OmniLight3D.new()
+	under_arch_fill.light_color = Color(0.68, 0.78, 0.88)
+	under_arch_fill.light_energy = 0.85
+	under_arch_fill.omni_range = 28.0
+	under_arch_fill.omni_attenuation = 0.48
+	under_arch_fill.position = Vector3(4.5, 1.8, -6.0)
+	add_child(under_arch_fill)
 
 	# Impassable riverbank water exclusion walls flanking east/west of the widened 9.2m stone bridge
 	var ground_body := StaticBody3D.new()

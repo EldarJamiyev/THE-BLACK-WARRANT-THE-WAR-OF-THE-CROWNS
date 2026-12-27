@@ -13,4 +13,3 @@ description: Zero-dependency ES6 Canvas2D/Node.js architecture, modularity, and 
 5. **Security & Offline Safety:**
    - Local server (`server.mjs`) stays bound to `127.0.0.1` with origin/traversal guards.
    - Zero unsafe HTML sinks (`innerHTML` with untrusted input; `scripts/lint-game.mjs` enforces clean sinks).
-   - Keep `sw.js` precache manifest synchronized when adding core CSS/JS assets.

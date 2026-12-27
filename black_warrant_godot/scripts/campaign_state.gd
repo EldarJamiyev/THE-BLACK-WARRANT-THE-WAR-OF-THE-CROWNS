@@ -1222,6 +1222,8 @@ func _sanitize_complete_sentence(raw: String) -> String:
 	return s
 
 const SAVE_VERSION: int = 6
+var campaign_mode: String = "war_of_crowns_day1"
+var world_parties_state: Array = []
 var equipped_right_weapon: String = "wpn_garamov_longsword"
 var equipped_left_weapon: String = "wpn_kite_shield"
 
@@ -1263,6 +1265,8 @@ func serialize_state() -> Dictionary:
 		"party_morale": party_morale,
 		"party_troops": party_troops.duplicate(true),
 		"party_prisoners": party_prisoners.duplicate(true),
+		"campaign_mode": campaign_mode,
+		"world_parties_state": world_parties_state.duplicate(true),
 		"world_parties": party_manager.serialize() if party_manager != null else {}
 	}
 
@@ -1366,6 +1370,11 @@ func deserialize_state(parsed: Dictionary) -> bool:
 		party_prisoners = [{ "id": "ashen_conscript", "name": "Ashen Border Raider", "count": 3, "ransom_sm": 75 }]
 	if party_manager == null:
 		party_manager = CampaignPartyManager.new()
+	campaign_mode = str(parsed.get("campaign_mode", "war_of_crowns_day1"))
+	if typeof(parsed.get("world_parties_state")) == TYPE_ARRAY:
+		world_parties_state = (parsed["world_parties_state"] as Array).duplicate(true)
+	else:
+		world_parties_state = []
 	var wp_dict: Dictionary = parsed.get("world_parties", {}) as Dictionary if typeof(parsed.get("world_parties")) == TYPE_DICTIONARY else {}
 	party_manager.deserialize(wp_dict, Vault.settlements_by_id, Vault.routes)
 	state_changed.emit()

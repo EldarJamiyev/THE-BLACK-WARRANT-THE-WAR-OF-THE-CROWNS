@@ -77,6 +77,9 @@ func _ready() -> void:
 	elif OS.get_cmdline_user_args().has("--capture-qa"):
 		_automated_run = true
 		_run_automated_qa_captures()
+	elif OS.get_cmdline_user_args().has("--benchmark-vulkan"):
+		_automated_run = true
+		_run_vulkan_benchmark()
 
 func _instantiate_modular_ui() -> void:
 	title_screen = TITLE_SCN.instantiate() as TitleScreen
@@ -242,6 +245,10 @@ func _connect_signals() -> void:
 		settlement_inspector.visible = false
 	)
 	world_3d.party_encounter_clicked.connect(_open_party_encounter_modal)
+	if world_3d.has_signal("travel_status_changed"):
+		world_3d.travel_status_changed.connect(campaign_hud.update_travel_status)
+	if world_3d.has_signal("encounter_prompt_requested"):
+		world_3d.encounter_prompt_requested.connect(_open_party_encounter_modal)
 	battle_3d.battle_finished.connect(_on_battle_finished)
 	battle_3d.combat_callout.connect(func(msg: String, col: Color) -> void:
 		if combat_hud != null: combat_hud.show_callout(msg, col)
@@ -273,7 +280,10 @@ func _open_party_encounter_modal(party: Dictionary, force_open: bool = false) ->
 	var pid: String = str(party.get("id", ""))
 	var pname: String = str(party.get("name", "Traveling Party"))
 	var kind: String = str(party.get("kind", "patrol"))
-	var hostile: bool = bool(party.get("hostile", false))
+	var faction: String = str(party.get("faction", kind))
+	var disposition: String = str(party.get("disposition", "neutral"))
+	var enc_biome_override: String = str(party.get("biome_id", ""))
+	var hostile: bool = bool(party.get("is_hostile", party.get("hostile", false)))
 	var strength: int = int(party.get("strength", 40))
 
 	var sheet := PanelContainer.new()
@@ -298,7 +308,7 @@ func _open_party_encounter_modal(party: Dictionary, force_open: bool = false) ->
 	desc.text = (
 		"Eldar Garamov reins Mortuus to a halt as %s (%d armed men) blocks the surveyed road ahead. The Black Banner awaits your order." % [pname, strength]
 		if hostile else
-		"Eldar Garamov's outriders hail %s (%d men · %s) along the northern highway. Choose how the Black Banner responds." % [pname, strength, kind.capitalize()]
+		"Eldar Garamov's outriders hail %s (%d men · %s · %s) along the northern highway. Choose how the Black Banner responds." % [pname, strength, faction.capitalize(), disposition.capitalize()]
 	)
 	UITokens.style_serif_label(desc, 15, UITokens.INK_DARK)
 	vb.add_child(desc)
@@ -327,7 +337,7 @@ func _open_party_encounter_modal(party: Dictionary, force_open: bool = false) ->
 			_active_battle_party_id = pid
 			_active_encounter_fight_btn = null
 			_close_modal()
-			var enc_biome: String = battle_3d.resolve_biome_for_encounter(pname, CampaignState.player_location_id, true)
+			var enc_biome: String = enc_biome_override if not enc_biome_override.is_empty() else battle_3d.resolve_biome_for_encounter(pname, CampaignState.player_location_id, true)
 			_launch_battle(pname, enc_biome)
 		)
 		btn_hb.add_child(b_fight)
@@ -884,6 +894,18 @@ func _on_battle_finished(victory: bool, enemy_name: String, f_loss: int, e_loss:
 	if victory and not _active_battle_party_id.is_empty():
 		if CampaignState.party_manager != null:
 			CampaignState.party_manager.remove_party(_active_battle_party_id)
+		if world_3d != null and world_3d.has_method("get_world_party_sim"):
+			var wsim: Node = world_3d.get_world_party_sim()
+			if wsim != null and wsim.has_method("remove_party_by_id"):
+				wsim.remove_party_by_id(_active_battle_party_id)
+			elif wsim != null and wsim.has_method("remove_party"):
+				wsim.remove_party(_active_battle_party_id)
+			elif wsim != null and "parties" in wsim:
+				var plist: Array = wsim.get("parties") as Array
+				for idx: int in range(plist.size() - 1, -1, -1):
+					var pd: Dictionary = plist[idx] as Dictionary
+					if str(pd.get("id", "")) == _active_battle_party_id:
+						plist.remove_at(idx)
 		_active_battle_party_id = ""
 	elif not victory:
 		_active_battle_party_id = ""
@@ -1392,8 +1414,9 @@ func _run_automated_smoke_test() -> void:
 	_exit_battle()
 	await get_tree().create_timer(0.25).timeout
 	var orphans: int = int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
-	print("[SMOKE] Orphan Nodes: %d | Eldar Canon: %d/100" % [orphans, int(Vault.characters[0].get("stats", {}).get("honour", 0))])
-	if orphans > 0:
+	var eldar_honour: int = int(Vault.characters[0].get("stats", {}).get("honour", 0))
+	print("[SMOKE] Orphan Nodes: %d | Eldar Canon: %d/100" % [orphans, eldar_honour])
+	if orphans > 0 or eldar_honour != 99:
 		failed = true
 	print("[SMOKE] RESULT: %s" % ("PASS" if not failed else "FAIL"))
 	get_tree().quit(1 if failed else 0)
@@ -1413,6 +1436,16 @@ func _run_automated_qa_captures() -> void:
 	await get_tree().create_timer(0.7).timeout
 	get_viewport().get_texture().get_image().save_png(out_dir.path_join("02_campaign_map_3d.png"))
 	print("[QA] Saved 02_campaign_map_3d.png")
+
+	if world_3d.has_method("capture_travel_motion_frame"):
+		for m_idx: int in range(1, 6):
+			var frac: float = float(m_idx - 1) / 4.0
+			world_3d.capture_travel_motion_frame(frac)
+			await get_tree().process_frame
+			await get_tree().process_frame
+			var m_name: String = "motion_%02d.png" % m_idx
+			get_viewport().get_texture().get_image().save_png(out_dir.path_join(m_name))
+			print("[QA] Saved %s (frac=%.2f)" % [m_name, frac])
 
 	settlement_inspector.inspect_settlement("blackthorne_keep")
 	world_3d.set_lens("parchment")
@@ -1579,3 +1612,82 @@ func _run_automated_qa_captures() -> void:
 	_close_modal()
 
 	get_tree().quit()
+
+func _sample_scene_benchmark(label: String, sample_frames: int = 60) -> Dictionary:
+	var frame_times: Array[float] = []
+	var dc_max: int = 0
+	for _i: int in range(20):
+		await get_tree().process_frame
+	for _i: int in range(sample_frames):
+		var t0: int = Time.get_ticks_usec()
+		await get_tree().process_frame
+		var dt_ms: float = float(Time.get_ticks_usec() - t0) / 1000.0
+		frame_times.append(dt_ms)
+		dc_max = maxi(dc_max, int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)))
+	frame_times.sort()
+	var sum_ms: float = 0.0
+	for ft: float in frame_times:
+		sum_ms += ft
+	var avg_ms: float = sum_ms / float(maxi(1, frame_times.size()))
+	var p95_idx: int = clampi(int(ceil(float(frame_times.size()) * 0.95)) - 1, 0, frame_times.size() - 1)
+	var p95_ms: float = frame_times[p95_idx]
+	var avg_fps: float = 1000.0 / maxf(avg_ms, 0.01)
+	var vram_mb: float = Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / (1024.0 * 1024.0)
+	return {
+		"scene": label,
+		"avg_fps": snappedf(avg_fps, 0.1),
+		"p95_ms": snappedf(p95_ms, 0.02),
+		"draw_calls": dc_max,
+		"vram_mb": snappedf(vram_mb, 0.1)
+	}
+
+func _run_vulkan_benchmark() -> void:
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	if adaptive_graphics != null:
+		adaptive_graphics.apply_active_profile()
+	var vp: Viewport = get_viewport()
+	if vp != null:
+		vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR
+		vp.scaling_3d_scale = minf(vp.scaling_3d_scale, 0.67)
+	var results: Array[Dictionary] = []
+	results.append(await _sample_scene_benchmark("Title"))
+
+	_enter_campaign()
+	world_3d.focus_settlement("blackthorne_keep", true)
+	results.append(await _sample_scene_benchmark("World3D"))
+
+	_set_keep_mode(true)
+	results.append(await _sample_scene_benchmark("Keep3D"))
+	_set_keep_mode(false)
+
+	_launch_duel({
+		"opponent_name": "Marshal Cedric Ravenshield",
+		"is_spar": true,
+		"party_id": "",
+		"opponent_hp": 140.0
+	})
+	results.append(await _sample_scene_benchmark("Duel3D"))
+	_exit_duel()
+
+	_launch_battle("Hostile Pass Vanguard", "greybridge_arch")
+	results.append(await _sample_scene_benchmark("Battle3D Greybridge"))
+	_exit_battle()
+	await get_tree().process_frame
+
+	_launch_battle("Northern Border Raiders", "alpine_forest_road")
+	results.append(await _sample_scene_benchmark("Battle3D Forest"))
+	_exit_battle()
+	await get_tree().process_frame
+
+	_launch_battle("Ordo-Tengir Steppe Outriders", "eastern_steppe_plain")
+	results.append(await _sample_scene_benchmark("Battle3D Steppe"))
+	_exit_battle()
+
+	var payload: Dictionary = {
+		"scenes": results,
+		"orphans": int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
+	}
+	print("BENCHMARK_JSON_BEGIN")
+	print(JSON.stringify(payload))
+	print("BENCHMARK_JSON_END")
+	get_tree().quit(0)

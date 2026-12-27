@@ -96,7 +96,7 @@ func _build_duel_arena() -> void:
 	rfm.height = 0.08
 	rfm.radial_segments = 32
 	ring_floor.mesh = rfm
-	var dirt_mat: StandardMaterial3D = Vault.make_pbr_material("slate_floor", Color(0.76, 0.67, 0.54), Vector3(0.42, 0.42, 0.42), true, 0.95, 0.0, 1.05)
+	var dirt_mat: StandardMaterial3D = Vault.make_pbr_material("granite_cliff", Color(0.86, 0.75, 0.58), Vector3(0.58, 0.58, 0.58), true, 0.92, 0.0, 0.55)
 	dirt_mat.metallic_specular = 0.04
 	ring_floor.material_override = dirt_mat
 	ring_floor.position.y = -0.01
@@ -275,7 +275,7 @@ func _build_duel_arena() -> void:
 
 	var court_bounce := OmniLight3D.new()
 	court_bounce.light_color = Color(1.0, 0.88, 0.72)
-	court_bounce.light_energy = 1.65
+	court_bounce.light_energy = 2.05
 	court_bounce.omni_range = 38.0
 	court_bounce.shadow_enabled = false
 	court_bounce.position = Vector3(0.0, 8.5, 0.0)
@@ -289,8 +289,8 @@ func _build_duel_arena() -> void:
 	duel_probe.position = Vector3(0.0, 5.5, 0.0)
 	duel_probe.ambient_mode = ReflectionProbe.AMBIENT_COLOR
 	duel_probe.ambient_color = Color(0.38, 0.40, 0.44)
-	duel_probe.ambient_color_energy = 1.15
-	duel_probe.intensity = 1.05
+	duel_probe.ambient_color_energy = 1.30
+	duel_probe.intensity = 1.10
 	add_child(duel_probe)
 
 	# Varied Courtyard Tourney Dressing (heraldic pavilions, well, targets, ballista, cart, supply barrels — removed cramped horsemen!)

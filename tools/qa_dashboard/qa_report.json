@@ -1,60 +1,68 @@
 {
   "tool": "build_qa_dashboard.py",
   "contact_sheet": "contact_sheet_1280x720.jpg",
+  "motion_strip": "motion_strip_travel.jpg",
+  "all_luma_pass": true,
   "tiles": [
     {
       "width": 2880,
       "height": 1659,
-      "mean_luma": 0.3191,
+      "mean_luma": 0.3249,
       "crushed_black_pct": 0.0,
       "clipped_white_pct": 0.0,
       "file": "02_campaign_map_3d.png",
-      "title": "World3D Campaign Map"
+      "title": "World3D Campaign Map",
+      "luma_pass": true
     },
     {
       "width": 2880,
       "height": 1659,
-      "mean_luma": 0.1461,
-      "crushed_black_pct": 3.0,
+      "mean_luma": 0.1516,
+      "crushed_black_pct": 2.56,
       "clipped_white_pct": 0.01,
       "file": "07_walkable_keep_3d.png",
-      "title": "Keep3D Great Hall"
+      "title": "Keep3D Great Hall",
+      "luma_pass": true
     },
     {
       "width": 2880,
       "height": 1659,
-      "mean_luma": 0.1165,
-      "crushed_black_pct": 4.09,
+      "mean_luma": 0.1236,
+      "crushed_black_pct": 3.64,
       "clipped_white_pct": 0.0,
       "file": "07b_keep_side_profile.png",
-      "title": "Keep3D Side Profile"
+      "title": "Keep3D Side Profile",
+      "luma_pass": true
     },
     {
       "width": 1600,
       "height": 900,
-      "mean_luma": 0.2695,
-      "crushed_black_pct": 0.33,
+      "mean_luma": 0.1523,
+      "crushed_black_pct": 0.31,
       "clipped_white_pct": 0.0,
       "file": "12_duel_1v1_tps.png",
-      "title": "Duel3D Courtyard TPS"
+      "title": "Duel3D Courtyard TPS",
+      "luma_pass": true
     },
     {
       "width": 2880,
       "height": 1659,
-      "mean_luma": 0.2206,
-      "crushed_black_pct": 4.92,
-      "clipped_white_pct": 0.0,
+      "mean_luma": 0.2384,
+      "crushed_black_pct": 3.92,
+      "clipped_white_pct": 0.01,
       "file": "05b_battle_mid_combat.png",
-      "title": "Battle3D Greybridge"
+      "title": "Battle3D Greybridge",
+      "luma_pass": true
     },
     {
       "width": 1600,
       "height": 900,
-      "mean_luma": 0.236,
+      "mean_luma": 0.2398,
       "crushed_black_pct": 0.0,
       "clipped_white_pct": 0.0,
       "file": "18_battle_aftermath_modal.png",
-      "title": "Battle Aftermath Modal"
+      "title": "Battle Aftermath Modal",
+      "luma_pass": true
     }
   ]
 }

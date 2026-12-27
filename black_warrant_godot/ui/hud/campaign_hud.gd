@@ -15,6 +15,8 @@ var chip_banner: ResourceChip
 var chip_electors: ResourceChip
 var lbl_date: Label
 var lbl_track: Label
+var lbl_travel_status: Label
+var _travel_badge: PanelContainer
 var btn_mute: Button
 var speed_buttons: Array[Button] = []
 var nav_buttons: Dictionary = {}
@@ -28,6 +30,7 @@ func _ready() -> void:
 	_build_left_rail()
 	_build_bookmark_strip()
 	_build_lens_dock()
+	_build_travel_badge()
 	set_active_nav("war_table")
 	set_active_lens("terrain")
 
@@ -390,6 +393,35 @@ func refresh_state() -> void:
 			sb.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
 		else:
 			sb.add_theme_stylebox_override("normal", UITokens.make_button_style(UITokens.IRON_OAK_DARK, UITokens.BRASS_MUTED, 1))
+
+func _build_travel_badge() -> void:
+	_travel_badge = PanelContainer.new()
+	_travel_badge.anchor_left = 1.0
+	_travel_badge.anchor_right = 1.0
+	_travel_badge.offset_left = -396
+	_travel_badge.offset_top = 76
+	_travel_badge.offset_right = -16
+	_travel_badge.offset_bottom = 110
+	_travel_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_travel_badge.add_theme_stylebox_override("panel", UITokens.make_oak_bar_style(false))
+	add_child(_travel_badge)
+
+	lbl_travel_status = Label.new()
+	lbl_travel_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl_travel_status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	lbl_travel_status.text = "PAUSED · Camped at Blackthorne Keep · 0.0 km/h"
+	UITokens.style_mono_label(lbl_travel_status, 12, Color("#F5EBD6"))
+	_travel_badge.add_child(lbl_travel_status)
+
+func update_travel_status(speed_kmh: float, target_name: String, paused: bool, terrain_tag: String) -> void:
+	if lbl_travel_status == null:
+		return
+	var state_str: String = "PAUSED" if paused else "MARCHING"
+	var route_str: String = target_name if not target_name.is_empty() else "Holding Position"
+	var tag_str: String = " (%s)" % terrain_tag if not terrain_tag.is_empty() else ""
+	lbl_travel_status.text = "%s · %s%s · %.1f km/h" % [state_str, route_str, tag_str, speed_kmh]
+	var col: Color = UITokens.BRASS_BRIGHT if not paused else Color("#F5EBD6")
+	lbl_travel_status.add_theme_color_override("font_color", col)
 
 func set_track_title(title_text: String) -> void:
 	if lbl_track != null:

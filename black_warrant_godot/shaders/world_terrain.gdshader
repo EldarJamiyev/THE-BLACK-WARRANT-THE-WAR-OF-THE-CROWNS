@@ -6,6 +6,8 @@ uniform sampler2D polity_tex : filter_linear, repeat_disable;
 uniform sampler2D river_tex : filter_linear, repeat_disable;
 uniform sampler2D splatmap_tex : filter_linear, repeat_disable;
 uniform bool use_splatmap = false;
+uniform sampler2D spline_sdf_tex : filter_linear, repeat_disable;
+uniform bool use_spline_sdf = false;
 
 uniform sampler2D tex_rock : source_color, filter_linear_mipmap, repeat_enable;
 uniform sampler2D tex_rock_nrm : hint_normal, filter_linear_mipmap, repeat_enable;
@@ -94,10 +96,13 @@ void vertex() {
 	float rv_smooth = sample_smooth_river(UV);
 	float elev_land_v = clamp((h - 0.25) / 0.75, 0.0, 1.0);
 	float ridge_mask = smoothstep(0.18, 0.52, elev_land_v) * hm.a;
-	// Sculpted thermally eroded alpine ridges + gentle glacial crag micro-detail (fast 2-octave vertex relief)
+	float coast_ridge_mask = smoothstep(0.01, 0.22, elev_land_v) * (1.0 - smoothstep(0.24, 0.48, elev_land_v)) * hm.a;
+	// Sculpted thermally eroded alpine ridges + ridged multifractal coastal/island detail (ending smooth cone domes)
 	float ridge_crag = (ridged_fbm2(UV * vec2(140.0, 70.0)) - 0.44) * 0.020 * ridge_mask;
+	float coast_crag = (ridged_fbm2(UV * vec2(185.0, 92.5)) - 0.42) * 0.015 * coast_ridge_mask;
 	float river_carve = smoothstep(0.12, 0.72, rv_smooth) * 0.014;
-	float disp = (h - 0.25 + ridge_crag - river_carve) * height_scale;
+	float road_flatten = use_spline_sdf ? texture(spline_sdf_tex, UV).g * 0.004 : 0.0;
+	float disp = (h - 0.25 + ridge_crag + coast_crag - river_carve - road_flatten) * height_scale;
 	VERTEX.y += disp;
 
 	vec2 texel = vec2(1.0 / 1024.0, 1.0 / 512.0);
@@ -154,10 +159,21 @@ void fragment() {
 	terrain_col = mix(terrain_col, forest_albedo, clamp(forest_w, 0.0, 1.0));
 	terrain_col = mix(terrain_col, rock_albedo, use_splatmap ? clamp(splat.g * 0.72 + smoothstep(0.24, 0.46, elev_land) * 0.45, 0.0, 1.0) : smoothstep(0.24, 0.46, elev_land));
 
-	// Steep northern granite cliffs & dark strata crevices
+	// Steep northern granite cliffs & triplanar coastal cliff rock (normal.y < 0.72 -> slope > 0.28)
 	float cliff_mask = use_splatmap ? clamp(max(smoothstep(0.07, 0.24, slope), splat.g * 0.85), 0.0, 1.0) : smoothstep(0.07, 0.24, slope);
+	float tri_cliff = smoothstep(0.24, 0.34, slope);
+	vec3 tri_blend = abs(NORMAL);
+	tri_blend = pow(tri_blend, vec3(4.0));
+	tri_blend /= max(tri_blend.x + tri_blend.y + tri_blend.z, 0.001);
+	vec3 tri_x = texture(tex_rock, v_world_pos.zy * 0.22).rgb;
+	vec3 tri_y = texture(tex_rock, v_world_pos.xz * 0.22).rgb;
+	vec3 tri_z = texture(tex_rock, v_world_pos.xy * 0.22).rgb;
+	vec3 tri_rock = (tri_x * tri_blend.x + tri_y * tri_blend.y + tri_z * tri_blend.z);
+	float tri_luma = dot(tri_rock, vec3(0.299, 0.587, 0.114));
+	vec3 tri_cliff_col = mix(tri_rock, vec3(tri_luma), 0.68) * vec3(0.30, 0.33, 0.38);
 	float strata = 0.84 + 0.28 * sin(v_world_pos.y * 2.6 + n_crag * 4.0);
-	terrain_col = mix(terrain_col, dark_basalt * strata, cliff_mask * 0.90);
+	terrain_col = mix(terrain_col, dark_basalt * strata, cliff_mask * 0.82);
+	terrain_col = mix(terrain_col, tri_cliff_col * strata, tri_cliff * 0.88);
 
 	// Crisp Glacier-White Alpine Snowline with eroded splatmap snowpack + windswept ridge dusting
 	float snow_thresh = mix(0.46, 0.22, winter_amount) - lat_north * 0.14 + (n_fine - 0.5) * 0.13;
@@ -172,8 +188,14 @@ void fragment() {
 	float cloud_shadow = smoothstep(0.36, 0.76, fbm3(world_uv * vec2(16.0, 8.0) + vec2(TIME * 0.014, TIME * 0.007)));
 	terrain_col *= (0.82 + n_fine * 0.30) * mix(1.0, 0.76, cloud_shadow * (1.0 - parchment_blend));
 
-	// Disciplined CK3 Political Overlay & Subtle Realm Borders
+	// Disciplined Sovereign Political Overlay & Subtle Realm Borders
 	if (v_land > 0.5) {
+		if (use_spline_sdf) {
+			vec3 sdf_sample = texture(spline_sdf_tex, world_uv).rgb;
+			float road_crown = sdf_sample.g * (1.0 - smoothstep(0.20, 0.38, slope));
+			vec3 road_earth = mix(vec3(0.24, 0.20, 0.16), vec3(0.32, 0.28, 0.22), n_fine);
+			terrain_col = mix(terrain_col, road_earth, road_crown * 0.42 * (1.0 - snow_mask * 0.6));
+		}
 		terrain_col = mix(terrain_col, mix(terrain_col, pol.rgb * 0.74, 0.54), political_blend);
 		float border = smoothstep(0.36, 0.88, rv.g);
 		vec3 border_col = (pol.a > 0.9) ? vec3(0.76, 0.62, 0.34) : vec3(0.46, 0.38, 0.24);
@@ -236,9 +258,16 @@ void fragment() {
 		NORMAL_MAP_DEPTH = mix(1.05, 0.35, max(parchment_blend, river_m * (1.0 - waterfall_m * 0.5) * 0.75));
 	}
 
+	float cam_dist = length(CAMERA_POSITION_WORLD - v_world_pos);
+	float dist_fade = smoothstep(32.0, 145.0, cam_dist);
+	float fog_f = smoothstep(95.0, 260.0, cam_dist) * 0.52 * (1.0 - parchment_blend);
+	vec3 horizon_fog = vec3(0.46, 0.54, 0.62);
+	terrain_col = mix(terrain_col, horizon_fog, fog_f);
+
 	ALBEDO = terrain_col;
 	float base_rough = mix(0.90, 0.65, snow_mask);
-	ROUGHNESS = mix(base_rough, mix(0.12, 0.24, waterfall_m), river_m);
-	METALLIC = mix(0.02, 0.24 * (1.0 - waterfall_m), river_m);
-	SPECULAR = mix(0.45, 0.82, max(river_m, snow_mask * 0.45));
+	float river_rough = mix(0.14, 0.36, dist_fade) + waterfall_m * 0.10;
+	ROUGHNESS = mix(base_rough, river_rough, river_m);
+	METALLIC = mix(0.02, 0.20 * (1.0 - waterfall_m), river_m);
+	SPECULAR = mix(0.45, 0.72 * (1.0 - dist_fade * 0.45), max(river_m, snow_mask * 0.45));
 }

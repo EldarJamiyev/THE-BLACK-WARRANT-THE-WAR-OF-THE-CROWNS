@@ -146,6 +146,27 @@ func _test_world3d_foliage_and_ui_contrast() -> void:
 	if not pine_foliage_safe:
 		_violations.append("WORLD3D_FOLIAGE_MIPMAP_EROSION: pine MultiMesh lacks distance-compensated foliage shader / alpha-to-coverage anti-erosion")
 
+	var m2_party_count: int = 0
+	var m2_stuck_count: int = 0
+	if world.has_method("get_world_party_sim"):
+		var wsim: Node = world.call("get_world_party_sim") as Node
+		if wsim != null:
+			var wparties: Array = wsim.get("parties") as Array
+			m2_party_count = wparties.size()
+			if m2_party_count < 50:
+				_violations.append("WORLD3D_M2_PARTIES_LOW: expected >=50 parties, got %d" % m2_party_count)
+			var p0_list: Array[Vector3] = []
+			for pv: Variant in wparties:
+				p0_list.append((pv as Dictionary).get("world_pos", Vector3.ZERO) as Vector3)
+			for _si: int in range(6):
+				wsim.call("step_simulation", 0.5, Vector3.ZERO, false)
+			var wafter: Array = wsim.get("parties") as Array
+			for idx: int in range(mini(p0_list.size(), wafter.size())):
+				if ((wafter[idx] as Dictionary).get("world_pos", Vector3.ZERO) as Vector3).distance_to(p0_list[idx]) < 0.001:
+					m2_stuck_count += 1
+			if m2_stuck_count > 0:
+				_violations.append("WORLD3D_M2_STUCK_PARTIES: %d parties did not advance" % m2_stuck_count)
+
 	world.free()
 	await process_frame
 
@@ -171,6 +192,8 @@ func _test_world3d_foliage_and_ui_contrast() -> void:
 
 	_metrics["world3d_ui"] = {
 		"pine_foliage_safe": pine_foliage_safe,
+		"m2_party_count": m2_party_count,
+		"m2_stuck_count": m2_stuck_count,
 		"wcag_muted_on_dark": snapped(r_muted, 0.01),
 		"wcag_brass_on_dark": snapped(r_brass, 0.01),
 		"wcag_ivory_on_dark": snapped(r_ivory, 0.01),

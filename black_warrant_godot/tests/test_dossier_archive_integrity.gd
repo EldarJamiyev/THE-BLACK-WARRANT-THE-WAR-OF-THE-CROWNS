@@ -135,7 +135,7 @@ func test_character_jurisdiction_topic_keeps_each_office_in_its_lane() -> void:
 		"alistair_penrose": "Authentication",
 		"serella_garamov": "Dynastic Register",
 		"lucien_veyne": "Strategic synthesis",
-		"odran_voss": "human intelligence",
+		"odran_voss": "Human-source collection",
 		"torren_reed": "field scouts",
 		"garrick_morn": "investigation",
 		"halric_sorne": "High Court",
@@ -236,7 +236,7 @@ func test_archive_has_the_cross_cast_jurisdiction_story_record() -> void:
 	for card_v: Variant in Vault.story_cards:
 		var card: Dictionary = card_v as Dictionary
 		if str(card.get("id", "")) == "ext_1054":
-			found = str(card.get("entry", "")).contains("The Winter Ledger")
+			found = str(card.get("entry", "")).to_lower().contains("the winter ledger")
 			assert_true((card.get("entityIds", []) as Array).has("mathias_wrenford"))
 			assert_true((card.get("entityIds", []) as Array).has("halric_sorne"))
 			assert_true((card.get("locationIds", []) as Array).has("blackthorne_keep"))
@@ -291,7 +291,7 @@ func test_remaining_role_wording_and_authored_biographies_are_distinct() -> void
 	var corvin: Dictionary = Vault.characters_by_id["corvin_steelwright"] as Dictionary
 	var garran: Dictionary = Vault.characters_by_id["garran_holt"] as Dictionary
 	assert_false(str(odran.get("biography", "")).contains("serves Lucien Veyne in intelligence coordination"))
-	assert_true(str(odran.get("biography", "")).contains("supplies graded reporting to Lucien"))
+	assert_true(str(odran.get("biography", "")).contains("supplies assessed reporting to Lucien"))
 	assert_false(str(lucien.get("summary", "")).contains("coordinator of intelligence planning"))
 	assert_true(str(lucien.get("biography", "")).contains("does not recruit, task or command either collection group"))
 	assert_true(str(corvin.get("biography", "")).contains("central armory custodian"))
@@ -511,5 +511,5 @@ func test_confidential_archive_and_character_topics_are_gated_and_connected() ->
 	assert_true(court_source.contains("academy_lesson"))
 	var household_reply: String = CampaignState.generate_offline_parley_reply(Vault.characters_by_id["beatrice_fenwick"], "Discuss a reception", "household_story")
 	var academy_reply: String = CampaignState.generate_offline_parley_reply(Vault.characters_by_id["edran_thalen"], "Discuss lessons", "academy_lesson")
-	assert_true(household_reply.contains("precedence"))
+	assert_true(household_reply.to_lower().contains("precedence"))
 	assert_true(academy_reply.contains("Eleven strong marks"))

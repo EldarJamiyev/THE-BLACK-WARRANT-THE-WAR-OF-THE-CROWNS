@@ -63,6 +63,7 @@ def main():
             st = sample_png_luma(fp)
             st["file"] = fname
             st["title"] = title
+            st["luma_pass"] = st["crushed_black_pct"] <= 4.0
             tile_stats.append(st)
             inputs.append(fp)
 
@@ -80,9 +81,24 @@ def main():
         cmd.extend(["-filter_complex", filt, "-map", "[out]", "-q:v", "3", sheet_path])
         subprocess.run(cmd, check=False)
 
+    motion_inputs = [os.path.join(QA_DIR, f"motion_{i:02d}.png") for i in range(1, 6)]
+    motion_strip_name = ""
+    if all(os.path.isfile(p) for p in motion_inputs):
+        motion_strip_path = os.path.join(OUT_DIR, "motion_strip_travel.jpg")
+        m_cmd = ["ffmpeg", "-y", "-loglevel", "error"]
+        for p in motion_inputs:
+            m_cmd.extend(["-i", p])
+        m_filt = "[0:v]scale=256:256[m0];[1:v]scale=256:256[m1];[2:v]scale=256:256[m2];[3:v]scale=256:256[m3];[4:v]scale=256:256[m4];[m0][m1][m2][m3][m4]hstack=inputs=5[out]"
+        m_cmd.extend(["-filter_complex", m_filt, "-map", "[out]", "-q:v", "3", motion_strip_path])
+        subprocess.run(m_cmd, check=False)
+        if os.path.isfile(motion_strip_path):
+            motion_strip_name = "motion_strip_travel.jpg"
+
     report = {
         "tool": "build_qa_dashboard.py",
         "contact_sheet": "contact_sheet_1280x720.jpg",
+        "motion_strip": motion_strip_name,
+        "all_luma_pass": all(t.get("luma_pass", False) for t in tile_stats) if tile_stats else False,
         "tiles": tile_stats,
     }
     report_path = os.path.join(OUT_DIR, "qa_report.json")
@@ -107,6 +123,8 @@ def main():
 <body>
   <h1>The Black Warrant — Visual QA &amp; Luma Telemetry Workbench</h1>
   <img src="contact_sheet_1280x720.jpg" alt="1280x720 3x2 QA Contact Sheet" />
+  <h2>Overworld Travel Motion Strip (1280x256)</h2>
+  <img src="motion_strip_travel.jpg" alt="Overworld Travel 5-Frame Motion Strip" onerror="this.style.display='none'" />
   <div id="cards" class="grid"></div>
   <pre id="raw"></pre>
   <script>
