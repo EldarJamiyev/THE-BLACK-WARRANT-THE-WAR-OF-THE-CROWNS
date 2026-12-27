@@ -8,7 +8,7 @@
 
 ## 1. Strategic Objective
 
-Evaluate whether a native-engine frontend (**Godot 4.x** primary candidate; **Unity** and **Unreal Engine 5** secondary comparisons) improves long-term strategic map presentation, real-time 3D tactical battles, or desktop performance **without rewriting or drifting the authoritative canon simulation kernel** (`1,025` Story Cards, `139` cognitive NPCs, `120` canonical settlements, `24,000` world cells, physical courier horizon, and Eldar Garamov's `100/100` peak-human grounded canon).
+Evaluate whether a native-engine frontend (**Godot 4.x** primary candidate; **Unity** and **Unreal Engine 5** secondary comparisons) improves long-term strategic map presentation, real-time 3D tactical battles, or desktop performance **without rewriting or drifting the authoritative canon simulation kernel** (`1,025` Story Cards, `139` cognitive NPCs, `120` canonical settlements, `24,000` world cells, physical courier horizon, and Eldar Garamov's `99/100` peak-human grounded canon).
 
 **Non-Negotiable Rule:** Never perform an unverified in-place engine rewrite of `main`. Any native engine prototype MUST live in an isolated external spike directory or separate R&D branch and prove strict parity against the live `game/sim-protocol.js` JSON-RPC 2.0 contract first.
 

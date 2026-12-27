@@ -246,7 +246,7 @@ The campaign-level field army numbers are not falsely displayed as one fully ren
 
 ## 9. Continuity and balance locks
 
-- Eldar remains the setting's singular 100/100 peak-human standard. The wars challenge the Domain through force concentration, logistics, terrain, political law, supply and simultaneous theatres — not by making Eldar incompetent or dishonourable.
+- Eldar remains the setting's singular 99/100 peak-human standard. The wars challenge the Domain through force concentration, logistics, terrain, political law, supply and simultaneous theatres — not by making Eldar incompetent or dishonourable.
 - Eldar remains fully human. There are no supernatural powers, magic, immortality or impossible omniscience.
 - The Black Banner remains 1,000 sworn: 800 field billets and a 200-person central cadre. Mobilization readiness, wounded, permanent deaths, replacements, fatigue, supplies, arrows and medicine remain governed by the existing systems.
 - The Domain's 700 permanent security personnel and 1,200–1,800 reservists remain finite. Extended mobilization continues to strain mining, farming and winter supply.

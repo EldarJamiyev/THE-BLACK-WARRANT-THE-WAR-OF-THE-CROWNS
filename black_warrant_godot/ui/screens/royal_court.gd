@@ -440,7 +440,7 @@ func select_character(ch: Dictionary) -> void:
 
 	# Populate Lower-Right Traits & Loyalty/Hooks Grid (Zero Dead Whitespace!)
 	if cid == "eldar_garamov":
-		_lbl_traits.text = "Peak-Human Sovereign (100/100) · Oath-Keeper · Master of the 565 km Frontier · Restorer of Blackthorne Keep"
+		_lbl_traits.text = "Peak-Human Sovereign (99/100) · Oath-Keeper · Master of the 565 km Frontier · Restorer of Blackthorne Keep"
 		_lbl_loyalty.text = "Sworn Loyalty: 100/100 · Companions: Mortuus (Destrier) & Vargan (Wolf) · Active Mandate: %d/7 Electors" % CampaignState.electors_pledged
 	else:
 		var specialisms: Array = ch.get("specialisms", []) as Array
