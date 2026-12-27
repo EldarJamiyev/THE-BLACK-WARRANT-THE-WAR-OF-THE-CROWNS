@@ -2403,7 +2403,7 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 **Role:** senior household clerk attached to the Chief Steward · **Polity:** Garamov Domain · **Recorded location:** Blackthorne Keep
 **At a glance**
 
-Lord Mathias Wrenford, known as The Steady Hand, is a senior service-roll clerk attached to Master Garran Holt's established office as Castellan of Blackthorne Keep and Chief Steward. Early restoration-era records styled Mathias as Seneschal while household administration was being rebuilt; that transitional title is historical only and no longer denotes a current office. Mathias maintains the daily service roll, shift and attendance entries, appointment calendar, handover notes and requisition correspondence.
+Senior service-roll clerk attached to Master Garran Holt's office as Castellan and Chief Steward; maintains household rosters and handover records without independent command or spending authority.
 [View portrait / artwork](<./assets/art/characters/LORD%20MATHIAS%20WRENFORD%20%E2%80%94%20%E2%80%9CTHE%20STEADY%20HAND%E2%80%9D.jpg>)
 ### Biography
 
