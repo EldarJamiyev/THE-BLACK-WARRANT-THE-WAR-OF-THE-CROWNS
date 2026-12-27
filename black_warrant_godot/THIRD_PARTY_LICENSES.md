@@ -51,3 +51,35 @@ All external code and 3D/texture/audio assets integrated into `black_warrant_god
 ## Game-Icons.net Medieval SVG Pack (Added 2026-12-25)
 - **Source:** https://github.com/game-icons/icons (Lorc & Delapouite) — **License: CC BY 3.0**
   - Recolored tactical & map-lens SVG icons in `res://assets/icons/sovereign/tac_*.svg` and `lens_*.svg`.
+
+## Full-Game Medieval 3D Sculpted Overhaul (Added 2026-12-27 — All CC-BY-4.0 from Curated Sketchfab Collections)
+- **Throne Chair** (`7c37befafbed42058935870e71018232`, by `ronchoqa` → `assets_3d/keep/throne_chair.glb`) — **CC-BY-4.0**
+- **Medieval Table** (`0a930c3f26944b99b078f05bc5b19ef3`, by `matthewbenjamin` → `assets_3d/keep/war_table.glb`) — **CC-BY-4.0**
+- **Ancient Scroll Map** (`1fb49d10ada34e889704348b77e350b5`, by `Evan16` → `assets_3d/keep/scroll_map.glb`) — **CC-BY-4.0**
+- **Medieval Guilded Goblet** (`23f916cc790a4dcb9db1a1b959e3485b`, by `lamandajane` → `assets_3d/keep/goblet.glb`) — **CC-BY-4.0**
+- **Book stand with book** (`a62f4e2ffde948fda73ed5ac6dee1661`, by `Kristiyan Marinov` → `assets_3d/keep/lectern_book.glb`) — **CC-BY-4.0**
+- **bookshelf** (`3c782b0787cc41f1b5974dbd7a1f8f53`, by `filthycent` → `assets_3d/keep/bookshelf.glb`) — **CC-BY-4.0**
+- **Set of 7 swords on a deerhead sword stand** (`7036932a40bf4d8ea6f02ac07f0a7730`, by `Peter Nox` → `assets_3d/keep/sword_stand.glb`) — **CC-BY-4.0**
+- **Talos - full plate armor** (`8a2db56028c14401ad36906b95abec2d`, by `tobiaszz` → `assets_3d/keep/armor_trophy.glb`) — **CC-BY-4.0**
+- **Old Anvil** (`05e276b01c2e4a6d89382570e8df2afd`, by `aiden.dawes` → `assets_3d/keep/anvil_prop.glb`) — **CC-BY-4.0**
+- **Medieval Chandelier** (`dd8b8bd637b5420badb323d5ec82a948`, by `Kevin.Popescu` → `assets_3d/keep/iron_chandelier.glb`) — **CC-BY-4.0**
+- **Wall Torch** (`68f61f1132ba46999709c26e79400961`, by `Sean Thomas` → `assets_3d/keep/wall_torch.glb`) — **CC-BY-4.0**
+- **Stone Arch** (`a54dc19752cf4908aaa32ebf46cee13d`, by `KAI_DSGN` → `assets_3d/keep/stone_arch.glb`) — **CC-BY-4.0**
+- **Rustic Fireplace** (`555ad0c9171e4e4191ad7aea96ab44dd`, by `Loïc Norgeot` → `assets_3d/keep/hearth_fireplace.glb`) — **CC-BY-4.0**
+- **Church bench** (`bec41018cdae4280994ce6eed629a312`, by `Sololopenko` → `assets_3d/keep/hall_bench.glb`) — **CC-BY-4.0**
+- **Medevial Chest** (`4fc697a6dc25426ea920cf89f737a764`, by `Sousinho` → `assets_3d/keep/hall_chest.glb`) — **CC-BY-4.0**
+- **Medieval Chair** (`a57c2dfda7bd468aa9dcba7c195a50e9`, by `Dmitriy Korotkov` → `assets_3d/keep/hall_chair.glb`) — **CC-BY-4.0**
+- **Medieval brazier** (`22357284793a44e7848c241f5e5816f3`, by `dzubei777` → `assets_3d/watch-brazier-heather.glb`) — **CC-BY-4.0**
+- **Ancient Castle Wall 2** (`3c2821c8848f43b8806f9baf9291b308`, by `AO-INTERACTIVE` → `assets_3d/duel/castle_wall_seg.glb`) — **CC-BY-4.0**
+- **Witch Castle Gate Entrence** (`25c8b328f6254cbdb2341b9d98c5b73e`, by `AO-INTERACTIVE` → `assets_3d/duel/castle_gatehouse.glb`) — **CC-BY-4.0**
+- **Fence Low** (`12b5e7216c28431da88b63502faa7c6b`, by `kir.9I` → `assets_3d/duel/courtyard_fence.glb`) — **CC-BY-4.0**
+- **Long bow, quiver and target** (`de07921a88cb445b8459645b031cc29d`, by `Gnossiennes` → `assets_3d/duel/archery_target.glb`) — **CC-BY-4.0**
+- **Well** (`1a769a9b3c084dd680da406ff2eabd40`, by `AyoTorix` → `assets_3d/duel/courtyard_well.glb`) — **CC-BY-4.0**
+- **Ballista** (`9f3c81860edb4bd595f613ccd6e01e8e`, by `Denis Moeller` → `assets_3d/duel/siege_ballista.glb`) — **CC-BY-4.0**
+- **Medieval Cart** (`5388ccf5011646d8ba0ae9e58e7ba777`, by `sch0i` → `assets_3d/props/medieval_cart.glb` & `assets_3d/parties/party_caravan.glb`) — **CC-BY-4.0**
+- **Medieval house | Generic Textures | Game ready** (`3eb9e3b600264e2f99100fc43619497e`, by `by__Rx` → `assets_3d/props/house_timber.glb` & `assets_3d/settlements/village_hamlet.glb`) — **CC-BY-4.0**
+- **Stone House** (`547af8e4c5924503b0d2c71d7228d412`, by `Lofvu` → `assets_3d/props/house_stone.glb` & `assets_3d/settlements/village_hamlet.glb`) — **CC-BY-4.0**
+- **Medieval mill** (`080f516a0b6b402092c1314913341db8`, by `eexaw` → `assets_3d/props/medieval_mill.glb` & `assets_3d/settlements/village_hamlet.glb`) — **CC-BY-4.0**
+- **Tent** (`fa46028e8d3849399ba5271df07ed99c`, by `Musaev H.N.` → `assets_3d/props/medieval_tent.glb`, `assets_3d/settlements/steppe_citadel.glb`, `assets_3d/parties/party_warband.glb`) — **CC-BY-4.0**
+- **Camp Fire** (`ebb469d5ea764316b3f443e22efa94c0`, by `madking` → `assets_3d/props/camp_fire.glb`, `assets_3d/settlements/steppe_citadel.glb`, `assets_3d/parties/party_warband.glb`) — **CC-BY-4.0**
+- **Desert Fortress Dome Rings** (`23cdc662122c434d9d6bf2045ed9342e`, by `Nicolai Kilstrup` → `assets_3d/props/steppe_dome_fort.glb` & `assets_3d/settlements/steppe_citadel.glb`) — **CC-BY-4.0**

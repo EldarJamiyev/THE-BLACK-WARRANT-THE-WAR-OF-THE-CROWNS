@@ -357,129 +357,17 @@ func _make_crag_foundation(top_rad: float, bot_rad: float, depth: float, overlap
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return mi
 
-func _make_stylized_keep(pol_color: Color, is_capital: bool, slope_drop: float = 0.0) -> Node3D:
+func _make_stylized_keep(_pol_color: Color, is_capital: bool, slope_drop: float = 0.0) -> Node3D:
+	# Always use artist-sculpted CC-BY-4.0 Sketchfab architecture (Zero coded BoxMesh/CylinderMesh fallback forts!)
 	var root := Node3D.new()
-	var stone_mat := StandardMaterial3D.new()
-	stone_mat.albedo_texture = Vault.load_art_texture("assets/textures/micro/alpine-rock.webp")
-	stone_mat.albedo_color = Color(0.36, 0.36, 0.38).lerp(pol_color, 0.10)
-	stone_mat.uv1_triplanar = true
-	stone_mat.uv1_scale = Vector3(0.9, 0.9, 0.9)
-	stone_mat.roughness = 0.90
-
-	var roof_mat := StandardMaterial3D.new()
-	roof_mat.albedo_color = Color(0.14, 0.18, 0.24)
-	roof_mat.roughness = 0.68
-
-	var window_mat := StandardMaterial3D.new()
-	window_mat.albedo_color = Color(1.0, 0.72, 0.34)
-	window_mat.emission_enabled = true
-	window_mat.emission = Color(1.0, 0.62, 0.22) * 1.45
-
-	var h_main: float = 1.48 if is_capital else 0.76
-	var w_main: float = 1.15 if is_capital else 0.58
-
-	# Upright dressed-stone retaining plinth + deep vertical-tapered basalt pier plunging cleanly into steep cliffs
-	var skirt_depth: float = maxf(4.6 if is_capital else 4.4, slope_drop + 3.6)
-	var plinth_h: float = clampf(slope_drop * 0.60 + 0.65, 0.65, 1.65)
-	var plinth := MeshInstance3D.new()
-	var plm := CylinderMesh.new()
-	plm.top_radius = w_main * 1.12
-	plm.bottom_radius = w_main * 1.18
-	plm.height = plinth_h + 0.18
-	plm.radial_segments = 8
-	plinth.mesh = plm
-	plinth.material_override = stone_mat
-	plinth.position.y = 0.18 - (plinth_h + 0.18) * 0.5
-	root.add_child(plinth)
-
+	var w_main: float = 1.15 if is_capital else 0.72
+	var skirt_depth: float = maxf(4.6 if is_capital else 4.2, slope_drop + 3.4)
 	root.add_child(_make_crag_foundation(w_main * 1.16, w_main * 1.24, skirt_depth, 0.14))
-
-	# Stone curtain pedestal + central donjon + pitched slate roof
-	var base := MeshInstance3D.new()
-	var bm := BoxMesh.new()
-	bm.size = Vector3(w_main * 1.60, h_main * 0.46, w_main * 1.60)
-	base.mesh = bm
-	base.material_override = stone_mat
-	base.position.y = h_main * 0.23
-	root.add_child(base)
-
-	var keep := MeshInstance3D.new()
-	var km := BoxMesh.new()
-	km.size = Vector3(w_main, h_main, w_main)
-	keep.mesh = km
-	keep.material_override = stone_mat
-	keep.position.y = h_main * 0.5
-	root.add_child(keep)
-
-	# Warm glowing arrow-slit windows on donjon
-	for side_z: float in [-1.0, 1.0]:
-		var win := MeshInstance3D.new()
-		var wm := BoxMesh.new()
-		wm.size = Vector3(w_main * 0.16, h_main * 0.18, 0.05)
-		win.mesh = wm
-		win.material_override = window_mat
-		win.position = Vector3(0.0, h_main * 0.66, side_z * (w_main * 0.5 + 0.02))
-		root.add_child(win)
-
-	var roof := MeshInstance3D.new()
-	var rm := CylinderMesh.new()
-	rm.top_radius = 0.03
-	rm.bottom_radius = w_main * 0.80
-	rm.height = h_main * 0.56
-	rm.radial_segments = 4
-	roof.mesh = rm
-	roof.material_override = roof_mat
-	roof.rotation_degrees.y = 45.0
-	roof.position.y = h_main + h_main * 0.27
-	root.add_child(roof)
-
-	var tower_offsets := [Vector3(-0.74, 0.58, -0.74), Vector3(0.74, 0.58, -0.74), Vector3(-0.74, 0.58, 0.74), Vector3(0.74, 0.58, 0.74)] if is_capital else [Vector3(-0.44, 0.38, -0.44), Vector3(0.44, 0.38, 0.44)]
-	for offset in tower_offsets:
-		var tower := MeshInstance3D.new()
-		var tm := CylinderMesh.new()
-		tm.top_radius = 0.22 if is_capital else 0.14
-		tm.bottom_radius = 0.26 if is_capital else 0.17
-		tm.height = 1.20 if is_capital else 0.76
-		tm.radial_segments = 8
-		tower.mesh = tm
-		tower.material_override = stone_mat
-		tower.position = offset
-		root.add_child(tower)
-
-		var spire := MeshInstance3D.new()
-		var sm := CylinderMesh.new()
-		sm.top_radius = 0.02
-		sm.bottom_radius = 0.29 if is_capital else 0.19
-		sm.height = 0.54 if is_capital else 0.34
-		sm.radial_segments = 8
-		spire.mesh = sm
-		spire.material_override = roof_mat
-		spire.position = offset + Vector3(0.0, 0.84 if is_capital else 0.52, 0.0)
-		root.add_child(spire)
-
-	# Heraldic Banner Pole + Flag
-	var pole := MeshInstance3D.new()
-	var pm2 := CylinderMesh.new()
-	pm2.top_radius = 0.02
-	pm2.bottom_radius = 0.025
-	pm2.height = 0.95 if is_capital else 0.62
-	pole.mesh = pm2
-	pole.material_override = roof_mat
-	pole.position = Vector3(0.0, h_main + (0.72 if is_capital else 0.48), 0.0)
-	root.add_child(pole)
-
-	var flag := MeshInstance3D.new()
-	var fm := BoxMesh.new()
-	fm.size = Vector3(0.58 if is_capital else 0.34, 0.30 if is_capital else 0.18, 0.03)
-	flag.mesh = fm
-	var fmat := StandardMaterial3D.new()
-	fmat.albedo_color = pol_color
-	fmat.emission_enabled = true
-	fmat.emission = pol_color * 0.28
-	flag.material_override = fmat
-	flag.position = Vector3(0.30 if is_capital else 0.18, h_main + (0.94 if is_capital else 0.62), 0.0)
-	root.add_child(flag)
-
+	var glb_path: String = "res://assets_3d/settlements/alpine_keep.glb" if is_capital else "res://assets_3d/settlements/village_hamlet.glb"
+	var inst: Node3D = WeaponSocketRig.load_glb_instance(glb_path)
+	if inst != null:
+		inst.scale = Vector3.ONE * (0.45 if is_capital else 0.36)
+		root.add_child(inst)
 	return root
 
 func _build_selection_ring() -> void:

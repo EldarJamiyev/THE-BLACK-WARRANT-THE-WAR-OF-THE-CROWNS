@@ -119,22 +119,20 @@ func _build_duel_arena() -> void:
 	var fence_body := StaticBody3D.new()
 	fence_body.name = "DuelRingBoundary"
 	fence_body.collision_layer = 1
-	var post_st := SurfaceTool.new()
-	post_st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var post_mesh := CylinderMesh.new()
-	post_mesh.top_radius = 0.11
-	post_mesh.bottom_radius = 0.13
-	post_mesh.height = 1.45
-	post_mesh.radial_segments = 7
 
 	var segs: int = 16
 	for i: int in range(segs):
 		var a0: float = float(i) * TAU / float(segs)
 		var a1: float = float(i + 1) * TAU / float(segs)
-		var p0 := Vector3(cos(a0) * (RING_RADIUS + 0.2), 0.72, sin(a0) * (RING_RADIUS + 0.2))
-		post_st.append_from(post_mesh, 0, Transform3D(Basis.IDENTITY, p0))
-		# Boundary box segment
 		var mid_a: float = (a0 + a1) * 0.5
+		# Artist-sculpted Medieval Timber Ring Fence (Zero CylinderMesh fence posts!)
+		var f_inst: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/duel/courtyard_fence.glb")
+		if f_inst != null:
+			f_inst.position = Vector3(cos(mid_a) * (RING_RADIUS + 0.32), 0.0, sin(mid_a) * (RING_RADIUS + 0.32))
+			f_inst.rotation.y = -mid_a + PI * 0.5
+			f_inst.scale = Vector3(1.25, 1.05, 1.0)
+			add_child(f_inst)
+		# Boundary box segment
 		var wcol := CollisionShape3D.new()
 		var wbox := BoxShape3D.new()
 		wbox.size = Vector3(4.5, 2.4, 0.45)
@@ -142,34 +140,19 @@ func _build_duel_arena() -> void:
 		wcol.position = Vector3(cos(mid_a) * (RING_RADIUS + 0.15), 1.2, sin(mid_a) * (RING_RADIUS + 0.15))
 		wcol.rotation.y = -mid_a + PI * 0.5
 		fence_body.add_child(wcol)
-	var posts_mi := MeshInstance3D.new()
-	posts_mi.mesh = post_st.commit()
-	posts_mi.material_override = oak_mat
-	add_child(posts_mi)
 	add_child(fence_body)
 	_arena_bodies.append(fence_body)
 
-	var rope_mi := MeshInstance3D.new()
-	var rm := TorusMesh.new()
-	rm.inner_radius = RING_RADIUS + 0.14
-	rm.outer_radius = RING_RADIUS + 0.23
-	rm.rings = 32
-	rm.ring_segments = 6
-	rope_mi.mesh = rm
-	rope_mi.material_override = rope_mat
-	rope_mi.position.y = 1.05
-	add_child(rope_mi)
-
-	# 4 Flickering Courtyard Watch Braziers around the Duel Ring with crisp vertical fire + rising embers seated in bowl!
+	# 4 Flickering Artist-Sculpted Courtyard Watch Braziers around the Duel Ring with crisp vertical fire seated in bowl!
 	for b_ang_deg: float in [45.0, 135.0, 225.0, 315.0]:
 		var rad: float = deg_to_rad(b_ang_deg)
 		var bp := Vector3(cos(rad) * (RING_RADIUS + 1.4), 0.0, sin(rad) * (RING_RADIUS + 1.4))
 		var bz: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/watch-brazier-heather.glb")
 		if bz != null:
 			bz.position = bp
-			bz.scale = Vector3.ONE * 0.65
+			bz.scale = Vector3.ONE * 0.85
 			add_child(bz)
-		var fl: GPUParticles3D = _make_courtyard_brazier_flame(bp + Vector3(0.0, 0.86, 0.0))
+		var fl: GPUParticles3D = _make_courtyard_brazier_flame(bp + Vector3(0.0, 1.08, 0.0))
 		add_child(fl)
 		_brazier_flames.append(fl)
 		var bl := OmniLight3D.new()
@@ -177,40 +160,47 @@ func _build_duel_arena() -> void:
 		bl.light_energy = 1.25
 		bl.omni_range = 13.0
 		bl.shadow_enabled = false
-		bl.position = bp + Vector3(0.0, 1.55, 0.0)
+		bl.position = bp + Vector3(0.0, 1.65, 0.0)
 		add_child(bl)
 		_brazier_lights.append(bl)
 
-	# Blackthorne Castle Courtyard Battlement Stone Wall Ring + Crenellations + North Arched Gatehouse (1 batched draw call!)
-	var wall_st := SurfaceTool.new()
-	wall_st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var wall_r: float = RING_RADIUS + 4.4
-	var wall_segs: int = 20
-	var wall_seg_box := BoxMesh.new()
-	wall_seg_box.size = Vector3(4.95, 5.2, 1.35)
-	var merlon_box := BoxMesh.new()
-	merlon_box.size = Vector3(1.15, 1.05, 1.42)
+	# Artist-Sculpted Blackthorne Castle Courtyard Battlement Wall Ring + North Arched Gatehouse (Zero BoxMesh brick drum!)
+	var wall_r: float = RING_RADIUS + 4.8
+	var wall_segs: int = 16
 	for wi: int in range(wall_segs):
 		var wa: float = float(wi) * TAU / float(wall_segs)
-		var wp := Vector3(cos(wa) * wall_r, 2.6, sin(wa) * wall_r)
-		var wb := Basis(Vector3.UP, -wa + PI * 0.5)
-		wall_st.append_from(wall_seg_box, 0, Transform3D(wb, wp))
-		for mi_k: int in [-1.5, 0.0, 1.5]:
-			var mp: Vector3 = wp + wb.x * mi_k + Vector3(0.0, 3.05, 0.0)
-			wall_st.append_from(merlon_box, 0, Transform3D(wb, mp))
-	# Twin flanking stone gatehouse towers on the north courtyard horizon
-	var tower_box := BoxMesh.new()
-	tower_box.size = Vector3(3.4, 9.2, 3.4)
-	wall_st.append_from(tower_box, 0, Transform3D(Basis.IDENTITY, Vector3(-3.8, 4.6, -wall_r)))
-	wall_st.append_from(tower_box, 0, Transform3D(Basis.IDENTITY, Vector3(3.8, 4.6, -wall_r)))
-	var lintel_box := BoxMesh.new()
-	lintel_box.size = Vector3(5.2, 2.2, 2.6)
-	wall_st.append_from(lintel_box, 0, Transform3D(Basis.IDENTITY, Vector3(0.0, 6.4, -wall_r)))
-	var courtyard_walls := MeshInstance3D.new()
-	courtyard_walls.name = "BlackthorneCourtyardWalls3D"
-	courtyard_walls.mesh = wall_st.commit()
-	courtyard_walls.material_override = stone_mat
-	add_child(courtyard_walls)
+		# Leave north gatehouse opening clear at wa ~ 3*PI/2 (-Z)
+		if absf(sin(wa) + 1.0) < 0.08 and absf(cos(wa)) < 0.42:
+			continue
+		var wseg: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/duel/castle_wall_seg.glb")
+		if wseg != null:
+			wseg.position = Vector3(cos(wa) * wall_r, 0.0, sin(wa) * wall_r)
+			wseg.rotation.y = -wa + PI * 0.5
+			wseg.scale = Vector3(1.18, 1.15, 1.15)
+			add_child(wseg)
+
+	var gate_inst: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/duel/castle_gatehouse.glb")
+	if gate_inst != null:
+		gate_inst.name = "BlackthorneGatehouse3D"
+		gate_inst.position = Vector3(0.0, 0.0, -(wall_r + 0.35))
+		gate_inst.scale = Vector3(1.05, 0.82, 1.0)
+		add_child(gate_inst)
+
+	# Courtyard Training & Garrison Dressing (Well, Archery Target, Siege Ballista, Supply Cart & Barrels)
+	for cprop: Array in [
+		["res://assets_3d/duel/courtyard_well.glb", Vector3(-11.8, 0.0, -7.2), 25.0, 1.0],
+		["res://assets_3d/duel/archery_target.glb", Vector3(11.6, 0.0, -6.4), -48.0, 1.0],
+		["res://assets_3d/duel/siege_ballista.glb", Vector3(-12.2, 0.0, 6.2), 55.0, 0.92],
+		["res://assets_3d/props/medieval_cart.glb", Vector3(11.8, 0.0, 7.0), -125.0, 0.95],
+		["res://assets/models/props/prop_barrel/prop_barrel.gltf", Vector3(-9.5, 0.0, -9.8), 18.0, 1.20],
+		["res://assets/models/props/prop_crate/prop_crate.gltf", Vector3(9.4, 0.0, -9.6), -32.0, 1.25]
+	]:
+		var cp: Node3D = WeaponSocketRig.load_glb_instance(str(cprop[0]))
+		if cp != null:
+			cp.position = cprop[1] as Vector3
+			cp.rotation_degrees.y = float(cprop[2])
+			cp.scale = Vector3.ONE * float(cprop[3])
+			add_child(cp)
 
 	# Single-draw-call real alpha-card Nordic Spruce backdrop ring BEHIND courtyard walls (loaded directly via GLTFDocument — ZERO stacked cones!)
 	var lod_abs: String = ProjectSettings.globalize_path("res://assets_3d/black-pine-lod.glb")

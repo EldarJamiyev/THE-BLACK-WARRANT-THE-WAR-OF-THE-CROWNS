@@ -403,12 +403,24 @@ func _build_battle_forest_and_boulders() -> void:
 		mmi.material_override = pmat
 	add_child(mmi)
 
-	# MultiMesh of 48 mossy granite riverbank boulders (1 draw call!)
-	var rock_mesh := SphereMesh.new()
-	rock_mesh.radius = 0.72
-	rock_mesh.height = 0.95
-	rock_mesh.radial_segments = 7
-	rock_mesh.rings = 4
+	# MultiMesh of 48 real sculpted CC0 Poly Haven mossy granite riverbank boulders (1 draw call, zero SphereMesh rocks!)
+	var rock_mesh: Mesh = null
+	var boulder_tmp: Node3D = WeaponSocketRig.load_glb_instance("res://assets/models/props/prop_boulder/prop_boulder.gltf")
+	if boulder_tmp != null:
+		var rstack: Array[Node] = [boulder_tmp]
+		while not rstack.is_empty():
+			var cur: Node = rstack.pop_back() as Node
+			if cur is MeshInstance3D and (cur as MeshInstance3D).mesh != null:
+				rock_mesh = (cur as MeshInstance3D).mesh.duplicate() as Mesh
+				break
+			for c: Node in cur.get_children():
+				rstack.append(c)
+		boulder_tmp.free()
+	if rock_mesh == null:
+		var fallback_r := SphereMesh.new()
+		fallback_r.radius = 0.72
+		fallback_r.height = 0.95
+		rock_mesh = fallback_r
 	var rmat: StandardMaterial3D = Vault.make_pbr_material("granite_cliff", Color(0.54, 0.56, 0.58), Vector3(1.5, 1.5, 1.5), true, 0.90, 0.02, 1.1)
 	var b_xfs: Array[Transform3D] = []
 	for _k: int in range(180):
@@ -561,36 +573,35 @@ func _build_field_banners_and_barricades() -> void:
 	var iron_mat: StandardMaterial3D = Vault.make_pbr_material("forged_steel", Color(0.24, 0.26, 0.30), Vector3(1.5, 1.5, 1.5), true, 0.42, 0.75)
 	var cape_sh: Shader = load("res://shaders/cape_cloth.gdshader") as Shader
 
-	# Grounded defensive timber stakes set well back on solid dry banks (ZERO floating poles over curving river water!)
-	var s_rng := RandomNumberGenerator.new()
-	s_rng.seed = 33192
-	for sz: float in [11.6, -11.6]:
-		for sx: float in [-7.6, -6.0, 6.0, 7.6]:
-			for k: int in range(3):
-				var px_s: float = sx + float(k - 1) * 0.42
-				var pz_s: float = sz + s_rng.randf_range(-0.16, 0.16)
-				if absf(pz_s - _river_center_z(px_s)) < 10.6:
-					continue
-				var py_s: float = _gorge_height(px_s, pz_s)
-				var stake := MeshInstance3D.new()
-				var sm := CylinderMesh.new()
-				sm.top_radius = 0.02
-				sm.bottom_radius = 0.085
-				sm.height = s_rng.randf_range(1.35, 1.65)
-				stake.mesh = sm
-				stake.material_override = oak_mat
-				stake.position = Vector3(px_s, py_s + 0.45, pz_s)
-				stake.rotation_degrees = Vector3((-30.0 if sz > 0.0 else 30.0) + s_rng.randf_range(-8.0, 8.0), s_rng.randf_range(-10.0, 10.0), float(k - 1) * 12.0)
-				add_child(stake)
+	# Artist-Sculpted Timber Fence Barricades set cleanly on dry banks (ZERO CylinderMesh stakes or floating river poles!)
+	for fspec: Array in [
+		[Vector3(-7.4, 0.0, 12.2), 14.0],
+		[Vector3(7.4, 0.0, 12.2), -14.0],
+		[Vector3(-7.4, 0.0, -12.2), 166.0],
+		[Vector3(7.4, 0.0, -12.2), -166.0]
+	]:
+		var fp: Vector3 = fspec[0] as Vector3
+		if absf(fp.z - _river_center_z(fp.x)) < 10.6:
+			continue
+		var fn: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/duel/courtyard_fence.glb")
+		if fn != null:
+			fn.position = Vector3(fp.x, _gorge_height(fp.x, fp.z) - 0.04, fp.z)
+			fn.rotation_degrees.y = float(fspec[1])
+			add_child(fn)
 
-	# Genuine CC0 Poly Haven Battlefield Supply Crates, Barrels & River Boulders (Fixes #27, #70)
+	# Genuine Artist-Sculpted Battlefield Tents, Supply Wagons, Siege Ballistae, Campfires, Barrels & Crates!
 	for prop_spec: Array in [
-		["res://assets/models/props/prop_barrel/prop_barrel.gltf", Vector3(-9.6, 0.0, 10.4), 1.15, 18.0],
-		["res://assets/models/props/prop_barrel/prop_barrel.gltf", Vector3(-10.5, 0.0, 10.9), 1.05, 64.0],
-		["res://assets/models/props/prop_crate/prop_crate.gltf", Vector3(9.4, 0.0, 10.6), 1.25, -22.0],
-		["res://assets/models/props/prop_crate/prop_crate.gltf", Vector3(-9.2, 0.0, -10.5), 1.20, 35.0],
+		["res://assets/models/props/prop_barrel/prop_barrel.gltf", Vector3(-9.6, 0.0, 10.8), 1.15, 18.0],
+		["res://assets/models/props/prop_barrel/prop_barrel.gltf", Vector3(-10.5, 0.0, 11.4), 1.05, 64.0],
+		["res://assets/models/props/prop_crate/prop_crate.gltf", Vector3(9.4, 0.0, 11.0), 1.25, -22.0],
+		["res://assets/models/props/prop_crate/prop_crate.gltf", Vector3(-9.2, 0.0, -11.0), 1.20, 35.0],
 		["res://assets/models/props/prop_boulder/prop_boulder.gltf", Vector3(-8.4, -0.22, 6.4), 1.45, 42.0],
-		["res://assets/models/props/prop_boulder/prop_boulder.gltf", Vector3(8.8, -0.24, -6.6), 1.60, 118.0]
+		["res://assets/models/props/prop_boulder/prop_boulder.gltf", Vector3(8.8, -0.24, -6.6), 1.60, 118.0],
+		["res://assets_3d/props/medieval_tent.glb", Vector3(-15.5, -0.05, 19.5), 0.95, 32.0],
+		["res://assets_3d/props/medieval_tent.glb", Vector3(16.0, -0.05, -20.5), 0.95, -145.0],
+		["res://assets_3d/props/camp_fire.glb", Vector3(-12.2, -0.02, 18.0), 0.85, 0.0],
+		["res://assets_3d/props/medieval_cart.glb", Vector3(12.8, -0.04, 16.5), 0.92, -38.0],
+		["res://assets_3d/duel/siege_ballista.glb", Vector3(-11.2, -0.04, 14.5), 0.88, 12.0]
 	]:
 		var pnode: Node3D = WeaponSocketRig.load_glb_instance(str(prop_spec[0]))
 		if pnode != null:
