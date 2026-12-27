@@ -976,14 +976,14 @@ func _winter_ledger_parley_note(char_id: String) -> String:
 			match char_id:
 				"mathias_wrenford": return " The independent reweigh was commissioned; until its result is received, the discrepancy is unproven and no culprit is named."
 				"garran_holt": return " The witnessed recount was authorized; access and physical count are my responsibility, not Mathias's ledger authority."
-				"ysabet_marlowe": return " The treasury authorized 120 SM for independent reweighing; no purchase or grain delivery is implied."
+				"ysabet_marlowe": return " The treasury authorized 12 SM for independent reweighing; no purchase or grain delivery is implied."
 				"benedict_crownhall": return " This household audit did not draw on Banner payroll; my muster and disbursement records remain separate."
 				"hugh_fenmere": return " The estate yield estimate remains separate from Blackthorne's physical stores."
 		"reserve_order":
 			match char_id:
-				"mathias_wrenford": return " The 120-tonne reserve order is recorded as an order, not received stock."
+				"mathias_wrenford": return " The two-tonne reserve order is recorded as an order, not received stock."
 				"garran_holt": return " The order is not a delivery; the store is not replenished until cargo is received and checked."
-				"ysabet_marlowe": return " The treasury authorized 450 SM for the reserve order; delivery remains pending."
+				"ysabet_marlowe": return " The treasury authorized 18 SM for the two-tonne reserve order; delivery remains pending."
 				"benedict_crownhall": return " The reserve order is outside the Banner payroll roll; no military wage allocation was redirected."
 				"hugh_fenmere": return " The estate yield estimate is not proof that the ordered cargo reached the Keep."
 		"hold":
