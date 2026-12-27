@@ -394,14 +394,15 @@ func _open_party_encounter_modal(party: Dictionary, force_open: bool = false) ->
 	b_ride.text = "Break Contact & Ride On" if hostile else "Bid Safe Passage"
 	b_ride.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
 	b_ride.focus_mode = Control.FOCUS_NONE
-	b_ride.custom_minimum_size = Vector2(196, 42)
-	b_ride.add_theme_stylebox_override("normal", UITokens.make_vellum_well_style())
-	b_ride.add_theme_stylebox_override("hover", UITokens.make_button_style(Color(0.80, 0.74, 0.62, 1.0), UITokens.BRASS_BRIGHT, 1))
-	b_ride.add_theme_stylebox_override("pressed", UITokens.make_button_style(Color(0.72, 0.66, 0.54, 1.0), UITokens.BRASS, 1))
-	b_ride.add_theme_color_override("font_color", Color("#1E1915"))
-	b_ride.add_theme_color_override("font_hover_color", Color("#14100C"))
-	b_ride.add_theme_color_override("font_pressed_color", Color("#14100C"))
-	b_ride.add_theme_color_override("font_focus_color", Color("#1E1915"))
+	b_ride.custom_minimum_size = Vector2(204, 42)
+	b_ride.add_theme_stylebox_override("normal", UITokens.make_button_style(UITokens.IRON_OAK_DARK, UITokens.BRASS, 1))
+	b_ride.add_theme_stylebox_override("hover", UITokens.make_button_style(Color(0.22, 0.175, 0.135, 0.98), UITokens.BRASS_BRIGHT, 1))
+	b_ride.add_theme_stylebox_override("pressed", UITokens.make_button_style(Color(0.15, 0.12, 0.09, 1.0), UITokens.BRASS, 1))
+	b_ride.add_theme_color_override("font_color", Color("#FFF8EA"))
+	b_ride.add_theme_color_override("font_hover_color", Color("#FFFFFF"))
+	b_ride.add_theme_color_override("font_pressed_color", Color("#FFF8EA"))
+	b_ride.add_theme_color_override("font_focus_color", Color("#FFF8EA"))
+	b_ride.add_theme_color_override("font_hover_pressed_color", Color("#FFFFFF"))
 	b_ride.pressed.connect(func() -> void:
 		CampaignState.resolve_world_encounter(pid, "evade")
 		_close_modal()
@@ -519,6 +520,7 @@ func _open_modal(title_text: String, sub_text: String, content: Control, compact
 			_modal_frame.offset_bottom = 0
 	modal_title.text = title_text
 	modal_sub.text = sub_text
+	modal_sub.add_theme_color_override("font_color", Color("#DDD0B6"))
 	content.set_anchors_preset(Control.PRESET_FULL_RECT)
 	modal_body.add_child(content)
 	modal_backdrop.visible = true
@@ -858,12 +860,16 @@ func _on_duel_finished(victory: bool, stats: Dictionary) -> void:
 
 	var b_ret := Button.new()
 	b_ret.text = "Return to Great Hall" if _duel_return_to_keep else "Return to Campaign Map"
-	b_ret.custom_minimum_size = Vector2(224, 42)
-	b_ret.add_theme_stylebox_override("normal", UITokens.make_brass_primary_style())
-	b_ret.add_theme_stylebox_override("hover", UITokens.make_button_style(Color(0.68, 0.53, 0.27, 1.0), UITokens.BRASS_BRIGHT, 2))
-	b_ret.add_theme_color_override("font_color", Color("#1E1915"))
-	b_ret.add_theme_color_override("font_hover_color", Color("#120C07"))
-	b_ret.add_theme_color_override("font_pressed_color", Color("#1E1915"))
+	b_ret.focus_mode = Control.FOCUS_NONE
+	b_ret.custom_minimum_size = Vector2(228, 42)
+	b_ret.add_theme_stylebox_override("normal", UITokens.make_button_style(Color(0.76, 0.60, 0.28, 1.0), UITokens.BRASS_BRIGHT, 2))
+	b_ret.add_theme_stylebox_override("hover", UITokens.make_button_style(Color(0.84, 0.68, 0.34, 1.0), Color("#FFF0C0"), 2))
+	b_ret.add_theme_stylebox_override("pressed", UITokens.make_button_style(Color(0.66, 0.52, 0.24, 1.0), UITokens.BRASS_BRIGHT, 2))
+	b_ret.add_theme_color_override("font_color", Color("#140E08"))
+	b_ret.add_theme_color_override("font_hover_color", Color("#0B0704"))
+	b_ret.add_theme_color_override("font_pressed_color", Color("#140E08"))
+	b_ret.add_theme_color_override("font_focus_color", Color("#140E08"))
+	b_ret.add_theme_color_override("font_hover_pressed_color", Color("#0B0704"))
 	b_ret.pressed.connect(func() -> void:
 		_close_modal()
 		_exit_duel()
@@ -949,13 +955,17 @@ func _on_battle_finished(victory: bool, enemy_name: String, f_loss: int, e_loss:
 
 	var btn_return := Button.new()
 	btn_return.text = "Return to Campaign Map"
+	btn_return.focus_mode = Control.FOCUS_NONE
 	btn_return.custom_minimum_size = Vector2(320, 46)
 	btn_return.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	btn_return.add_theme_stylebox_override("normal", UITokens.make_brass_primary_style())
-	btn_return.add_theme_stylebox_override("hover", UITokens.make_button_style(Color(0.68, 0.53, 0.27, 1.0), UITokens.BRASS_BRIGHT, 2))
-	btn_return.add_theme_color_override("font_color", Color("#1A120C"))
-	btn_return.add_theme_color_override("font_hover_color", Color("#120C07"))
-	btn_return.add_theme_color_override("font_pressed_color", Color("#1A120C"))
+	btn_return.add_theme_stylebox_override("normal", UITokens.make_button_style(Color(0.76, 0.60, 0.28, 1.0), UITokens.BRASS_BRIGHT, 2))
+	btn_return.add_theme_stylebox_override("hover", UITokens.make_button_style(Color(0.84, 0.68, 0.34, 1.0), Color("#FFF0C0"), 2))
+	btn_return.add_theme_stylebox_override("pressed", UITokens.make_button_style(Color(0.66, 0.52, 0.24, 1.0), UITokens.BRASS_BRIGHT, 2))
+	btn_return.add_theme_color_override("font_color", Color("#140E08"))
+	btn_return.add_theme_color_override("font_hover_color", Color("#0B0704"))
+	btn_return.add_theme_color_override("font_pressed_color", Color("#140E08"))
+	btn_return.add_theme_color_override("font_focus_color", Color("#140E08"))
+	btn_return.add_theme_color_override("font_hover_pressed_color", Color("#0B0704"))
 	btn_return.add_theme_font_override("font", UITokens.font_display())
 	btn_return.add_theme_font_size_override("font_size", 15)
 	btn_return.pressed.connect(func() -> void:
@@ -1250,6 +1260,9 @@ func _run_automated_smoke_test() -> void:
 	var eldar_walk_arm_deg: float = keep_3d.eldar.rig.get_upper_arm_angle_from_vertical_deg()
 	var throne_clip: bool = keep_3d.does_eldar_intersect_throne_chair()
 	var furn_blocks: bool = keep_3d.verify_furniture_blocks_eldar()
+	var aliya_e_res: Dictionary = keep_3d.verify_keep_locked_e_target_aliya()
+	var aliya_e_ok: bool = bool(aliya_e_res.get("ok", false))
+	var max_harbor_y_err: float = world_3d.get_max_coastal_harbor_y_error()
 	keep_3d.eldar.rig.update_locomotion_blend(0.0)
 	var keep_dc: int = int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
 	var vargan_vol: float = keep_3d.get_vargan_aabb_volume()
@@ -1258,12 +1271,12 @@ func _run_automated_smoke_test() -> void:
 	var eldar_interact: bool = keep_3d.has_eldar_in_interactables()
 	var keep_grip: float = keep_3d.eldar.rig.measure_hand_to_weapon_distance("right")
 	var keep_grip_l: float = keep_3d.eldar.rig.measure_hand_to_weapon_distance("left")
-	print("[SMOKE] Keep3D DC: %d | WalkLegRad: %.3f | WalkArmDeg: %.1f | ThroneClip: %s | FurnBlocks: %s | Vargan vol: %.4f m3 | CourtArmDeg: %.1f | Stands: %s | EldarInteract: %s | Grip R: %.5f L: %.5f" % [keep_dc, walk_leg_rad, eldar_walk_arm_deg, str(throne_clip), str(furn_blocks), vargan_vol, max_arm_deg, str(has_stands), str(eldar_interact), keep_grip, keep_grip_l])
-	if keep_dc >= 320 or walk_leg_rad <= 0.01 or eldar_walk_arm_deg >= 25.0 or throne_clip or not furn_blocks or vargan_vol <= 0.05 or max_arm_deg >= 35.0 or has_stands or eldar_interact or keep_grip >= 0.05 or keep_grip_l >= 0.05:
-		push_error("[SMOKE] FAIL: Keep3D DC/WalkLeg/WalkArm/ThroneClip/FurnBlocks/rig/vargan/stand/interact check failed!")
+	print("[SMOKE] Keep3D DC: %d | WalkLegRad: %.3f | WalkArmDeg: %.1f | ThroneClip: %s | FurnBlocks: %s | Aliya[E]OK: %s ('%s') | HarborYErr: %.2fm | Vargan vol: %.4f m3 | CourtArmDeg: %.1f | Stands: %s | EldarInteract: %s | Grip R: %.5f L: %.5f" % [keep_dc, walk_leg_rad, eldar_walk_arm_deg, str(throne_clip), str(furn_blocks), str(aliya_e_ok), str(aliya_e_res.get("opened_id", "")), max_harbor_y_err, vargan_vol, max_arm_deg, str(has_stands), str(eldar_interact), keep_grip, keep_grip_l])
+	if keep_dc >= 320 or walk_leg_rad <= 0.01 or eldar_walk_arm_deg >= 25.0 or throne_clip or not furn_blocks or not aliya_e_ok or max_harbor_y_err >= 0.60 or vargan_vol <= 0.05 or max_arm_deg >= 35.0 or has_stands or eldar_interact or keep_grip >= 0.05 or keep_grip_l >= 0.05:
+		push_error("[SMOKE] FAIL: Keep3D DC/WalkLeg/WalkArm/ThroneClip/FurnBlocks/Aliya[E]/HarborY/rig/vargan/stand/interact check failed!")
 		failed = true
 
-	# 4b. Milestone 2A.5 Duel3D Check: 1v1 Honor Duel launch, shield forward dot < -0.75, 0 cone pines, Rematch 0 duplicate gold, strike/parry/FPS viewmodel, DC < 500!
+	# 4b. Milestone 2A.6 Duel3D Check: weapon-in-hand, blade up-forward, vertical shields on BOTH duelists, cape <0.35m, 0 cone pines, Rematch 0 duplicate gold, strike/parry/FPS viewmodel, DC < 500!
 	_launch_duel({
 		"opponent_name": "Marshal Cedric Ravenshield",
 		"is_spar": true,
@@ -1271,6 +1284,8 @@ func _run_automated_smoke_test() -> void:
 		"opponent_hp": 140.0
 	})
 	await get_tree().create_timer(0.35).timeout
+	var duel_rig_chk: Dictionary = duel_3d.verify_combat_weapon_and_cape_integrity()
+	var duel_rig_ok: bool = bool(duel_rig_chk.get("ok", false))
 	var duel_shield_dot: float = duel_3d.verify_blocking_shield_forward_dot()
 	var duel_cone_pines: int = duel_3d.count_cone_pine_meshes()
 	duel_3d.eldar.combat_state.end_block()
@@ -1286,17 +1301,19 @@ func _run_automated_smoke_test() -> void:
 	_on_duel_finished(true, { "opponent_name": "Test Warlord", "is_spar": false, "is_rematch": true, "party_id": "smoke_raider", "hits_landed": 5, "perfect_parries": 1, "guard_breaks": 0, "damage_dealt": 160 })
 	var rematch_gold_delta: int = CampaignState.treasury_sm - gold_pre
 	_close_modal()
-	print("[SMOKE] Duel3D DC: %d | ShieldDot: %.2f | ConePines: %d | RematchGoldDelta: %d | StrikeOK: %s | ParryOutcome: '%s' | FPSViewmodelVis: %s | HeadCulled: %s" % [duel_dc, duel_shield_dot, duel_cone_pines, rematch_gold_delta, str(duel_strike_ok), duel_parry_out, str(duel_fps_vm_ok), str(duel_head_culled)])
-	if duel_dc >= 500 or duel_shield_dot > -0.75 or duel_cone_pines > 0 or rematch_gold_delta != 0 or not duel_strike_ok or duel_parry_out != "perfect_parry" or not duel_fps_vm_ok or not duel_head_culled:
-		push_error("[SMOKE] FAIL: Milestone 2A.5 Duel3D shield/pines/rematch/strike/parry/FPS viewmodel/DC check failed!")
+	print("[SMOKE] Duel3D DC: %d | RigOK: %s (R=%.3fm,L=%.3fm,Blade=%.2f,ShV=%.2f,OppShV=%.2f,Cape=%.2fm) | ShieldDot: %.2f | ConePines: %d | RematchGoldDelta: %d | StrikeOK: %s | ParryOutcome: '%s' | FPSViewmodelVis: %s | HeadCulled: %s" % [duel_dc, str(duel_rig_ok), float(duel_rig_chk.get("hand_r_dist", 9.0)), float(duel_rig_chk.get("hand_l_dist", 9.0)), float(duel_rig_chk.get("blade_dot", 0.0)), float(duel_rig_chk.get("eldar_sh_vert", 0.0)), float(duel_rig_chk.get("opp_sh_vert", 0.0)), float(duel_rig_chk.get("cape_ext", 9.0)), duel_shield_dot, duel_cone_pines, rematch_gold_delta, str(duel_strike_ok), duel_parry_out, str(duel_fps_vm_ok), str(duel_head_culled)])
+	if duel_dc >= 500 or not duel_rig_ok or duel_shield_dot > -0.75 or duel_cone_pines > 0 or rematch_gold_delta != 0 or not duel_strike_ok or duel_parry_out != "perfect_parry" or not duel_fps_vm_ok or not duel_head_culled:
+		push_error("[SMOKE] FAIL: Milestone 2A.6 Duel3D rig/shield/pines/rematch/strike/parry/FPS viewmodel/DC check failed!")
 		failed = true
 	_exit_duel()
 	await get_tree().process_frame
 
-	# 5. Battle3D active combat + hillside trimesh grounding (<0.08m) + F3 Charge stair unjam (t=4.0s -> 0 stranded z>4.5) + Playable Hero swing + DC < 720
+	# 5. Battle3D active combat + hillside trimesh grounding (<0.08m) + Crossbow non-T-pose (<40 deg) + Textured Ridge + Hero Pass-Through + F3 Charge stair unjam + DC < 720
 	_set_keep_mode(false)
 	_launch_battle("Smoke Test Vanguard")
 	var hill_err: float = battle_3d.verify_hillside_terrain_grounding()
+	var xbow_arm_deg: float = battle_3d.get_max_crossbow_arm_angle_deg()
+	var ridge_pbr_ok: bool = battle_3d.is_horizon_ridge_textured_pbr()
 	battle_3d.issue_order("charge")
 	battle_hud.set_active_order("charge")
 	await get_tree().create_timer(4.0).timeout
@@ -1308,12 +1325,13 @@ func _run_automated_smoke_test() -> void:
 	var underwater: int = battle_3d.count_underwater_soldiers()
 	var battle_grip: float = battle_3d.get_max_socket_grip_error()
 	var corpse_float: float = battle_3d.get_max_corpse_float_error()
+	var hero_pass_ok: bool = battle_3d.verify_hero_passthrough_to_bridge_crest()
 	var hero_swing_ok: bool = battle_3d.trigger_qa_hero_swing_on_bridge()
 	battle_3d.set_hero_direct_mode(false)
 	await get_tree().process_frame
 	var draw_calls: int = int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
-	print("[SMOKE] Battle t=4.0s HillErr: %.4fm | Charge strandedSouth(z>4.5): %d | underwater: %d | HeroSwingOK: %s | max grip: %.5f m | corpse float: %.4f m | Draw Calls: %d | TelDispatchOverlap: %s | FontFile OK: %s" % [hill_err, stranded_south, underwater, str(hero_swing_ok), battle_grip, corpse_float, draw_calls, str(tel_overlaps_dispatch), str(UITokens.font_display() is FontFile)])
-	if hill_err >= 0.08 or stranded_south > 0 or underwater > 0 or not hero_swing_ok or battle_grip >= 0.05 or corpse_float > 0.15 or draw_calls >= 720 or tel_overlaps_dispatch:
+	print("[SMOKE] Battle t=4.0s HillErr: %.4fm | XbowArmDeg: %.1f | RidgePBR: %s | HeroPassOK: %s | Charge strandedSouth(z>4.5): %d | underwater: %d | HeroSwingOK: %s | max grip: %.5f m | corpse float: %.4f m | Draw Calls: %d | TelDispatchOverlap: %s | FontFile OK: %s" % [hill_err, xbow_arm_deg, str(ridge_pbr_ok), str(hero_pass_ok), stranded_south, underwater, str(hero_swing_ok), battle_grip, corpse_float, draw_calls, str(tel_overlaps_dispatch), str(UITokens.font_display() is FontFile)])
+	if hill_err >= 0.08 or xbow_arm_deg >= 40.0 or not ridge_pbr_ok or not hero_pass_ok or stranded_south > 0 or underwater > 0 or not hero_swing_ok or battle_grip >= 0.05 or corpse_float > 0.15 or draw_calls >= 720 or tel_overlaps_dispatch:
 		failed = true
 
 	# Trigger order change + synthetic dispatch event in Battle #1, exit, launch Battle #2 and assert ZERO state leak!

@@ -41,6 +41,8 @@ var _cam_dip: float = 0.0
 var _yaw: float = 0.0
 var _pitch: float = -0.22
 var _current_interactable: Node = null
+var _locked_prompt_target: Node = null
+var _locked_prompt_label: String = ""
 var _armory_preview_timer: float = 0.0
 var _lmb_held: bool = false
 var _rmb_held: bool = false
@@ -189,13 +191,22 @@ func cycle_armory_weapon() -> String:
 	return WeaponData.make_preset(next_id).display_name
 
 func get_focused_interactable_id() -> String:
-	if _current_interactable == null or not is_instance_valid(_current_interactable):
+	var target_n: Node = _locked_prompt_target if (_locked_prompt_target != null and is_instance_valid(_locked_prompt_target)) else _current_interactable
+	if target_n == null or not is_instance_valid(target_n):
 		return ""
-	if _current_interactable is CourtNPC:
-		return (_current_interactable as CourtNPC).character_id
-	if _current_interactable.name == "VarganInteract":
+	if target_n is CourtNPC:
+		return (target_n as CourtNPC).character_id
+	if target_n.name == "VarganInteract":
 		return "vargan"
-	return ""
+	return target_n.name
+
+func trigger_focused_interact() -> bool:
+	## Executes strictly the exact cached _locked_prompt_target displayed on the HUD prompt (zero Aliya->Korvin mismatch!).
+	var target_n: Node = _locked_prompt_target if (_locked_prompt_target != null and is_instance_valid(_locked_prompt_target)) else _current_interactable
+	if target_n != null and is_instance_valid(target_n) and target_n.has_method("on_interact"):
+		target_n.call("on_interact", self)
+		return true
+	return false
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not active_control:
@@ -256,9 +267,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			if combat_state.trigger_shield_bash():
 				AudioManager.play_sfx("sword-draw")
 				combat_bash_triggered.emit(global_position + Vector3(0.0, 1.15, 0.0), -Basis(Vector3.UP, _yaw).z)
-		elif _current_interactable != null and is_instance_valid(_current_interactable):
-			if _current_interactable.has_method("on_interact"):
-				_current_interactable.call("on_interact", self)
+		else:
+			trigger_focused_interact()
 
 func _try_set_crouch(want: bool) -> void:
 	if not want and stand_check != null and stand_check.is_colliding():
@@ -417,22 +427,32 @@ func _update_interaction_ray() -> void:
 		var los_hit: Dictionary = space.intersect_ray(los_q)
 		if not los_hit.is_empty():
 			var hit_col: Object = los_hit.get("collider")
+			var hit_name: String = (hit_col as Node).name if (hit_col is Node) else ""
+			var is_own_prop_body: bool = (
+				(n3.name == "ArmoryInteract" and hit_name == "ArmoryRackSolidBody")
+				or (n3.name == "ArchiveLecternInteract" and hit_name == "ArchiveLecternSolidBody")
+				or (n3.name == "VarganInteract" and hit_name == "VarganSolidBody")
+			)
 			var hit_pos: Vector3 = los_hit.get("position", target_pt) as Vector3
-			if hit_col != n3 and hit_pos.distance_to(target_pt) > 0.72:
+			if not is_own_prop_body and hit_col != n3 and hit_pos.distance_to(target_pt) > 0.72:
 				continue
-		var npc_bonus: float = -0.35 if (n3 is CourtNPC) else 0.0
-		var score: float = dist - (facing_dot * 3.2) + npc_bonus
+		var stickiness: float = -0.22 if (n3 == _locked_prompt_target) else 0.0
+		var score: float = dist - (facing_dot * 3.4) + stickiness
 		if score < best_score:
 			best_score = score
 			best_node = n3
 
 	if best_node != null:
 		_current_interactable = best_node
-		var lbl: String = str(_current_interactable.call("get_interact_label"))
+		_locked_prompt_target = best_node
+		var lbl: String = str(_locked_prompt_target.call("get_interact_label"))
+		_locked_prompt_label = lbl
 		var key_hint: String = "[X]" if Events.using_gamepad else "[E]"
 		Events.interact_prompt_changed.emit("%s %s" % [key_hint, lbl], true)
 		return
 
-	if _current_interactable != null:
+	if _current_interactable != null or _locked_prompt_target != null:
 		_current_interactable = null
+		_locked_prompt_target = null
+		_locked_prompt_label = ""
 		Events.interact_prompt_changed.emit("", false)

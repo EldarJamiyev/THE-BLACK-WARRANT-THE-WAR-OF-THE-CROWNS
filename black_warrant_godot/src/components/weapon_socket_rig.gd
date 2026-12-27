@@ -226,29 +226,34 @@ func apply_character_regalia(archetype: StringName) -> void:
 			# Civilian/noble courtiers (Aliya, Korvin, Alistair) wear their authentic sculpted medieval garments cleanly
 			pass
 
-func _add_flowing_cape(chest_att: BoneAttachment3D, outer_col: Color, inner_col: Color, length: float, width: float) -> void:
-	# Tapered trapezoidal medieval cloak (narrow at shoulder clasps, gracefully flared at hem!)
+func _add_flowing_cape(_chest_att: BoneAttachment3D, outer_col: Color, inner_col: Color, length: float, width: float) -> void:
+	# Sleek shoulder-draped medieval wool cloak with natural vertical pleats (clamped close to back — NEVER a 5m floor ramp!)
+	var cloak_len: float = minf(length, 0.98)
+	var cloak_w: float = minf(width, 0.48)
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var cols: int = 6
+	var cols: int = 8
 	var rows: int = 10
 	for r: int in range(rows):
 		var v0: float = float(r) / float(rows)
 		var v1: float = float(r + 1) / float(rows)
-		var w0: float = lerpf(width * 0.56, width * 1.05, v0)
-		var w1: float = lerpf(width * 0.56, width * 1.05, v1)
-		var y0: float = -v0 * length
-		var y1: float = -v1 * length
-		# Offset cleanly behind torso & calves so walking legs NEVER clip black holes through the cape!
-		var z0: float = -0.22 - v0 * 0.17
-		var z1: float = -0.22 - v1 * 0.17
+		var w0: float = lerpf(cloak_w * 0.64, cloak_w * 1.04, v0)
+		var w1: float = lerpf(cloak_w * 0.64, cloak_w * 1.04, v1)
+		var y0: float = -v0 * cloak_len
+		var y1: float = -v1 * cloak_len
+		var z0_base: float = -0.15 - v0 * 0.08
+		var z1_base: float = -0.15 - v1 * 0.08
 		for c: int in range(cols):
 			var u0: float = float(c) / float(cols)
 			var u1: float = float(c + 1) / float(cols)
-			var p00 := Vector3((u0 - 0.5) * w0, y0, z0)
-			var p10 := Vector3((u1 - 0.5) * w0, y0, z0)
-			var p01 := Vector3((u0 - 0.5) * w1, y1, z1)
-			var p11 := Vector3((u1 - 0.5) * w1, y1, z1)
+			var pl00: float = sin(u0 * PI * 5.0) * 0.020 * v0
+			var pl10: float = sin(u1 * PI * 5.0) * 0.020 * v0
+			var pl01: float = sin(u0 * PI * 5.0) * 0.020 * v1
+			var pl11: float = sin(u1 * PI * 5.0) * 0.020 * v1
+			var p00 := Vector3((u0 - 0.5) * w0, y0, z0_base + pl00)
+			var p10 := Vector3((u1 - 0.5) * w0, y0, z0_base + pl10)
+			var p01 := Vector3((u0 - 0.5) * w1, y1, z1_base + pl01)
+			var p11 := Vector3((u1 - 0.5) * w1, y1, z1_base + pl11)
 			st.set_uv(Vector2(u0, v0)); st.set_normal(Vector3(0, 0, -1)); st.add_vertex(p00)
 			st.set_uv(Vector2(u1, v0)); st.set_normal(Vector3(0, 0, -1)); st.add_vertex(p10)
 			st.set_uv(Vector2(u1, v1)); st.set_normal(Vector3(0, 0, -1)); st.add_vertex(p11)
@@ -264,8 +269,8 @@ func _add_flowing_cape(chest_att: BoneAttachment3D, outer_col: Color, inner_col:
 		sm.shader = _cape_shader
 		sm.set_shader_parameter("cloth_color", outer_col)
 		sm.set_shader_parameter("trim_color", inner_col)
-		sm.set_shader_parameter("wind_strength", 0.065)
-		sm.set_shader_parameter("wind_speed", 2.0)
+		sm.set_shader_parameter("wind_strength", 0.036)
+		sm.set_shader_parameter("wind_speed", 1.8)
 		var wnrm: Texture2D = Vault.load_pbr_tex("wool_fabric", "normal")
 		var wrgh: Texture2D = Vault.load_pbr_tex("wool_fabric", "roughness")
 		if wnrm != null and wrgh != null:
@@ -273,9 +278,17 @@ func _add_flowing_cape(chest_att: BoneAttachment3D, outer_col: Color, inner_col:
 			sm.set_shader_parameter("fabric_rough", wrgh)
 			sm.set_shader_parameter("use_fabric_maps", true)
 		cape.material_override = sm
-	cape.position = Vector3(0.0, 0.14, -0.04)
-	chest_att.add_child(cape)
+	# Attach directly to rig root (upright world-Y shoulders at y=1.38m) so spine/chest bone pitch NEVER tilts cape into a horizontal ramp!
+	cape.position = Vector3(0.0, 1.38, -0.02)
+	add_child(cape)
 	_cape_mesh_node = cape
+
+func get_cape_max_back_extent() -> float:
+	## QA Helper: returns maximum horizontal extent (m) of cape behind character torso (must be < 0.35m, zero 5m floor stretch!).
+	if _cape_mesh_node == null or not is_instance_valid(_cape_mesh_node) or _cape_mesh_node.mesh == null:
+		return 0.0
+	var aabb: AABB = _cape_mesh_node.mesh.get_aabb()
+	return absf(aabb.position.z) + absf(_cape_mesh_node.position.z)
 
 func set_cape_motion(speed_ratio: float) -> void:
 	if _cape_mesh_node != null and is_instance_valid(_cape_mesh_node) and _cape_mesh_node.material_override is ShaderMaterial:
@@ -301,6 +314,10 @@ func set_first_person_culled(culled: bool) -> void:
 			mi.cast_shadow = shadow_mode
 	if _cape_mesh_node != null and is_instance_valid(_cape_mesh_node):
 		_cape_mesh_node.visible = not culled
+	if right_weapon_mount != null and is_instance_valid(right_weapon_mount):
+		right_weapon_mount.visible = (not culled) and (not is_keep_sheathed)
+	if left_weapon_mount != null and is_instance_valid(left_weapon_mount):
+		left_weapon_mount.visible = (not culled) and (not is_keep_sheathed)
 
 func setup_locomotion_blend_tree() -> void:
 	## Clones AnimationLibrary per-rig and disables upper-arm/forearm/hand tracks on Walk/Run so AnimationPlayer NEVER
@@ -448,40 +465,61 @@ func _apply_natural_stance(t: float) -> void:
 			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.03, -0.975, -0.06 - swing))
 			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(0.02, -0.94, -0.20 - swing * 0.80))
 		&"sovereign_ready":
-			# Dignified regal standing stance: sword held low-ready outward, shield braced vertically along outer left forearm
-			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.22, -0.94, -0.22))
-			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(-0.16, -0.84, -0.50))
-			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.20, -0.95, -0.18))
-			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(0.06, -0.92, -0.36))
+			# Dignified regal standing stance (+Z forward in skeleton space): sword poised forward-up, shield braced vertically on outer left forearm
+			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.20, -0.88, 0.42))
+			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(-0.14, -0.42, 0.89))
+			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.22, -0.88, 0.42))
+			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(0.08, -0.52, 0.85))
 		&"shieldwall_brace":
-			# Battle-ready medieval shieldwall guard: left shield held vertically upright forward, polearm poised upward-forward
-			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.22, -0.84, -0.48))
-			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(-0.08, 0.22, -0.96))
-			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.20, -0.92, -0.34))
-			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(0.02, -0.86, -0.50))
+			# Battle-ready medieval shieldwall guard (+Z forward): left shield vertical & forward, right weapon held ready-upward
+			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.22, -0.84, 0.49))
+			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(-0.12, -0.28, 0.95))
+			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.18, -0.78, 0.59))
+			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(-0.16, -0.22, 0.96))
+		&"crossbow_aim":
+			# Grounded two-handed arbalest aim stance (+Z forward, upper arms < 35 deg from torso — ZERO 90-deg T-pose!)
+			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.14, -0.86, 0.49))
+			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(0.10, -0.14, 0.98))
+			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.16, -0.84, 0.52))
+			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(-0.28, -0.08, 0.95))
 		&"councilor_formal":
-			# Dignified aristocratic standing stance: arms naturally down at sides, forearms gently folded forward
-			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.14, -0.98, -0.12))
-			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(0.32, -0.72, -0.62))
-			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.14, -0.98, -0.12))
-			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(-0.32, -0.72, -0.62))
+			# Dignified aristocratic standing stance: arms naturally down at sides, forearms gently folded forward (+Z)
+			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.12, -0.98, 0.14))
+			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(0.28, -0.74, 0.60))
+			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.12, -0.98, 0.14))
+			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(-0.28, -0.74, 0.60))
 		&"aliya_regal":
 			# Graceful poised noblewoman stance: eliminates outward chicken-wing elbow flare completely!
-			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.08, -0.99, -0.06))
-			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(0.22, -0.84, -0.48))
-			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.08, -0.99, -0.06))
-			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(-0.22, -0.84, -0.48))
+			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.08, -0.99, 0.08))
+			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(0.22, -0.84, 0.48))
+			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.08, -0.99, 0.08))
+			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(-0.22, -0.84, 0.48))
 		&"halberd_guard":
-			# Marshal standing at attention holding halberd upright in right hand, left arm relaxed at side
-			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.22, -0.88, -0.42))
-			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(-0.08, -0.18, -0.98))
-			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.14, -0.98, -0.10))
-			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(-0.20, -0.80, -0.56))
+			# Marshal standing at attention holding halberd upright in right hand (+Z forward), left arm relaxed at side
+			_aim_bone_direction("upper_arm.R", "lower_arm.R", Vector3(-0.18, -0.88, 0.44))
+			_aim_bone_direction("lower_arm.R", "hand.R", Vector3(-0.06, -0.22, 0.97))
+			_aim_bone_direction("upper_arm.L", "lower_arm.L", Vector3(0.12, -0.98, 0.12))
+			_aim_bone_direction("lower_arm.L", "hand.L", Vector3(-0.16, -0.82, 0.54))
 	skeleton.force_update_all_bone_transforms()
 	if right_socket != null:
 		right_socket.on_skeleton_update()
+		if equipped_right != null and not is_keep_sheathed:
+			if stance_mode == &"crossbow_aim":
+				_align_right_weapon_in_rig_space(Vector3(0.0, 0.06, 0.998), Vector3.UP)
+			elif stance_mode == &"halberd_guard":
+				_align_right_weapon_in_rig_space(Vector3(-0.04, 0.99, 0.14), Vector3(0.0, 0.0, 1.0))
+			elif stance_mode == &"shieldwall_brace" or stance_mode == &"sovereign_ready":
+				if equipped_right.weapon_type == WeaponData.WeaponType.MELEE_POLEARM:
+					_align_right_weapon_in_rig_space(Vector3(-0.08, 0.88, 0.47), Vector3(0.0, 0.0, 1.0))
+				else:
+					_align_right_weapon_in_rig_space(Vector3(-0.16, 0.74, 0.65), Vector3(0.0, 0.0, 1.0))
 	if left_socket != null:
 		left_socket.on_skeleton_update()
+		if equipped_left != null and not is_keep_sheathed and equipped_left.weapon_type == WeaponData.WeaponType.SHIELD:
+			if stance_mode == &"shieldwall_brace":
+				_align_left_shield_in_rig_space(Vector3(0.18, 0.0, 0.98))
+			else:
+				_align_left_shield_in_rig_space(Vector3(0.52, 0.0, 0.85))
 
 func _collect_rig_nodes(node: Node) -> void:
 	if node is Skeleton3D and skeleton == null:
@@ -626,70 +664,117 @@ func trigger_hit_flash() -> void:
 		if is_instance_valid(mi):
 			mi.set_instance_shader_parameter(&"flash_amount", 1.0)
 
+func _align_right_weapon_in_rig_space(blade_dir_rig: Vector3, edge_hint_rig: Vector3 = Vector3(0.0, 0.0, 1.0)) -> void:
+	## All weapon GLBs (longsword, halberd, crossbow) run along local +Y!
+	## Aligns right_grip_offset strictly in world space so blade/barrel NEVER skewers horizontally across waist!
+	if right_socket == null or right_grip_offset == null:
+		return
+	var rig_b: Basis = global_transform.basis.orthonormalized()
+	var y_axis: Vector3 = (rig_b * blade_dir_rig.normalized()).normalized()
+	var z_hint: Vector3 = (rig_b * edge_hint_rig.normalized()).normalized()
+	if absf(y_axis.dot(z_hint)) > 0.96:
+		z_hint = rig_b * Vector3.RIGHT
+	var x_axis: Vector3 = y_axis.cross(z_hint).normalized()
+	var z_axis: Vector3 = x_axis.cross(y_axis).normalized()
+	var desired_world_b := Basis(x_axis, y_axis, z_axis).orthonormalized()
+	var sock_b: Basis = right_socket.global_transform.basis.orthonormalized()
+	right_grip_offset.basis = (sock_b.inverse() * desired_world_b).orthonormalized()
+	right_grip_offset.position = _recoil_offset
+
+func _align_left_shield_in_rig_space(face_dir_rig: Vector3) -> void:
+	## Keeps wpn_kite_shield strictly VERTICAL (+Y = world UP) with armored iron face OUTWARD (wooden grip straps against forearm)!
+	## Note: wpn_kite_shield.glb armored face points along local -Z, wooden straps along local +Z!
+	if left_socket == null or left_grip_offset == null:
+		return
+	var rig_b: Basis = global_transform.basis.orthonormalized()
+	var outer_w: Vector3 = rig_b * face_dir_rig.normalized()
+	outer_w.y = 0.0
+	outer_w = outer_w.normalized() if outer_w.length_squared() > 0.001 else rig_b.z.normalized()
+	var z_axis: Vector3 = -outer_w
+	var up_w: Vector3 = Vector3.UP
+	var right_w: Vector3 = up_w.cross(z_axis).normalized()
+	var desired_world_b := Basis(right_w, up_w, z_axis).orthonormalized()
+	var sock_b: Basis = left_socket.global_transform.basis.orthonormalized()
+	left_grip_offset.basis = (sock_b.inverse() * desired_world_b).orthonormalized()
+	left_grip_offset.position = Vector3.ZERO
+
 func _apply_combat_upper_body_pose() -> void:
 	if skeleton == null:
 		return
-	# NOTE: char_eldar_garamov.glb is +Z FORWARD in skeleton local space (-Z is backward toward cape!).
-	# All combat arm targets aim cleanly FORWARD (+Z) with tight shoulder discipline (zero T-pose flare or cape pass-through!).
+	# char_eldar_garamov.glb is +Z FORWARD in skeleton local space (-X = right side, +X = left side).
 	# Phase: 0=IDLE, 1=CHAMBER, 2=ACTIVE, 3=RECOVERY, 4=BLOCKING, 5=BASHING, 6=STAGGERED
 	# Dir: 0=LEFT, 1=RIGHT, 2=OVERHEAD, 3=THRUST
-	var r_up := Vector3(-0.16, -0.88, 0.44)
-	var r_lo := Vector3(-0.10, -0.58, 0.80)
-	var l_up := Vector3(0.18, -0.86, 0.46)
-	var l_lo := Vector3(-0.08, -0.62, 0.78)
-	var blocking_shield: bool = false
+	var r_up := Vector3(-0.24, -0.84, 0.48)
+	var r_lo := Vector3(-0.18, -0.34, 0.92)
+	var l_up := Vector3(0.26, -0.82, 0.50)
+	var l_lo := Vector3(0.12, -0.38, 0.91)
+	var blade_dir := Vector3(-0.22, 0.72, 0.66)
+	var shield_face := Vector3(0.55, 0.0, 0.83)
 	match _combat_pose_phase:
-		1: # CHAMBER — tight articulated 4-directional windups in front/beside torso (zero T-pose!)
+		1: # CHAMBER — clear Bannerlord 4-directional windups
 			match _combat_pose_dir:
-				0: # LEFT slash windup (coil right arm neatly at right shoulder)
-					r_up = Vector3(-0.46, -0.58, 0.66)
-					r_lo = Vector3(-0.36, 0.28, 0.88)
-				1: # RIGHT slash windup (bring sword across front-left chest)
-					r_up = Vector3(0.24, -0.64, 0.72)
-					r_lo = Vector3(0.56, 0.16, 0.81)
+				0: # LEFT slash windup (coil right hand at right flank)
+					r_up = Vector3(-0.52, -0.54, 0.66)
+					r_lo = Vector3(-0.44, 0.24, 0.86)
+					blade_dir = Vector3(-0.76, 0.56, 0.33)
+				1: # RIGHT slash windup (draw hilt across front-left chest)
+					r_up = Vector3(0.18, -0.62, 0.76)
+					r_lo = Vector3(0.52, 0.14, 0.84)
+					blade_dir = Vector3(0.68, 0.54, 0.49)
 				2: # OVERHEAD chop windup (raise hilt cleanly above right brow)
-					r_up = Vector3(-0.22, 0.72, 0.66)
-					r_lo = Vector3(-0.14, 0.82, 0.55)
-				3: # THRUST windup (draw hilt back close to right rib)
-					r_up = Vector3(-0.26, -0.78, -0.55)
-					r_lo = Vector3(-0.12, -0.22, 0.96)
+					r_up = Vector3(-0.22, 0.70, 0.68)
+					r_lo = Vector3(-0.12, 0.84, 0.53)
+					blade_dir = Vector3(-0.14, 0.92, -0.36)
+				3: # THRUST windup (draw hilt back beside right hip, blade aimed dead forward!)
+					r_up = Vector3(-0.28, -0.78, -0.55)
+					r_lo = Vector3(-0.12, -0.16, 0.98)
+					blade_dir = Vector3(-0.08, 0.10, 0.99)
 		2: # ACTIVE — crisp forward strike arcs across front!
 			var s: float = clampf(_combat_pose_t, 0.0, 1.0)
 			match _combat_pose_dir:
 				0: # LEFT -> sweep right-to-left in front
-					r_up = Vector3(-0.46, -0.58, 0.66).lerp(Vector3(0.32, -0.56, 0.76), s)
-					r_lo = Vector3(-0.36, 0.28, 0.88).lerp(Vector3(0.58, -0.18, 0.79), s)
+					r_up = Vector3(-0.52, -0.54, 0.66).lerp(Vector3(0.32, -0.56, 0.76), s)
+					r_lo = Vector3(-0.44, 0.24, 0.86).lerp(Vector3(0.56, -0.14, 0.81), s)
+					blade_dir = Vector3(-0.76, 0.56, 0.33).lerp(Vector3(0.70, -0.06, 0.71), s)
 				1: # RIGHT -> sweep left-to-right in front
-					r_up = Vector3(0.24, -0.64, 0.72).lerp(Vector3(-0.48, -0.56, 0.68), s)
-					r_lo = Vector3(0.56, 0.16, 0.81).lerp(Vector3(-0.56, -0.18, 0.80), s)
+					r_up = Vector3(0.18, -0.62, 0.76).lerp(Vector3(-0.50, -0.54, 0.68), s)
+					r_lo = Vector3(0.52, 0.14, 0.84).lerp(Vector3(-0.58, -0.14, 0.80), s)
+					blade_dir = Vector3(0.68, 0.54, 0.49).lerp(Vector3(-0.74, -0.06, 0.67), s)
 				2: # OVERHEAD -> chop downward cleanly in front
-					r_up = Vector3(-0.22, 0.72, 0.66).lerp(Vector3(-0.16, -0.76, 0.62), s)
-					r_lo = Vector3(-0.14, 0.82, 0.55).lerp(Vector3(-0.08, -0.58, 0.80), s)
+					r_up = Vector3(-0.22, 0.70, 0.68).lerp(Vector3(-0.16, -0.74, 0.65), s)
+					r_lo = Vector3(-0.12, 0.84, 0.53).lerp(Vector3(-0.08, -0.52, 0.85), s)
+					blade_dir = Vector3(-0.14, 0.92, -0.36).lerp(Vector3(-0.10, -0.22, 0.97), s)
 				3: # THRUST -> lunge blade straight forward (+Z)!
-					r_up = Vector3(-0.26, -0.78, -0.55).lerp(Vector3(-0.12, -0.22, 0.96), s)
-					r_lo = Vector3(-0.12, -0.22, 0.96).lerp(Vector3(-0.04, 0.04, 0.99), s)
+					r_up = Vector3(-0.28, -0.78, -0.55).lerp(Vector3(-0.10, -0.18, 0.98), s)
+					r_lo = Vector3(-0.12, -0.16, 0.98).lerp(Vector3(-0.04, 0.04, 0.99), s)
+					blade_dir = Vector3(-0.04, 0.06, 0.997)
 		3: # RECOVERY — tight guard return
-			r_up = Vector3(-0.20, -0.84, 0.50)
-			r_lo = Vector3(-0.12, -0.54, 0.83)
+			r_up = Vector3(-0.22, -0.82, 0.53)
+			r_lo = Vector3(-0.16, -0.36, 0.92)
+			blade_dir = Vector3(-0.20, 0.68, 0.70)
 		4: # BLOCKING — kite shield held VERTICALLY straight in front of chest (zero cape pass-through!)
 			if _combat_has_shield:
-				blocking_shield = true
-				l_up = Vector3(0.14, -0.56, 0.81)
-				l_lo = Vector3(-0.44, 0.10, 0.89)
-				r_up = Vector3(-0.24, -0.82, 0.52)
-				r_lo = Vector3(-0.16, -0.52, 0.84)
+				l_up = Vector3(0.14, -0.54, 0.83)
+				l_lo = Vector3(-0.34, 0.08, 0.93)
+				r_up = Vector3(-0.26, -0.82, 0.51)
+				r_lo = Vector3(-0.18, -0.38, 0.91)
+				blade_dir = Vector3(-0.26, 0.78, 0.56)
+				shield_face = Vector3(0.0, 0.0, 1.0)
 			else:
-				r_up = Vector3(0.12, 0.28, 0.95)
-				r_lo = Vector3(-0.34, 0.36, 0.87)
-		5: # BASHING — shove kite shield straight forward (+Z)!
-			blocking_shield = _combat_has_shield
+				r_up = Vector3(0.12, 0.24, 0.96)
+				r_lo = Vector3(-0.34, 0.34, 0.87)
+				blade_dir = Vector3(0.45, 0.82, 0.35)
+		5: # BASHING — shove vertical kite shield straight forward (+Z)!
 			l_up = Vector3(0.08, -0.22, 0.97)
-			l_lo = Vector3(-0.24, 0.06, 0.97)
+			l_lo = Vector3(-0.22, 0.06, 0.97)
+			shield_face = Vector3(0.0, 0.0, 1.0)
 		6: # STAGGERED — compact recoiled guard (zero wide T-pose flare!)
-			r_up = Vector3(-0.34, -0.80, 0.48)
-			r_lo = Vector3(-0.38, -0.44, 0.81)
-			l_up = Vector3(0.34, -0.80, 0.48)
-			l_lo = Vector3(0.38, -0.44, 0.81)
+			r_up = Vector3(-0.34, -0.78, 0.52)
+			r_lo = Vector3(-0.36, -0.40, 0.84)
+			l_up = Vector3(0.34, -0.78, 0.52)
+			l_lo = Vector3(0.36, -0.40, 0.84)
+			blade_dir = Vector3(-0.38, 0.64, 0.66)
+			shield_face = Vector3(0.65, 0.0, 0.76)
 	_aim_bone_direction("upper_arm.R", "lower_arm.R", r_up)
 	_aim_bone_direction("lower_arm.R", "hand.R", r_lo)
 	_aim_bone_direction("upper_arm.L", "lower_arm.L", l_up)
@@ -697,29 +782,59 @@ func _apply_combat_upper_body_pose() -> void:
 	skeleton.force_update_all_bone_transforms()
 	if right_socket != null:
 		right_socket.on_skeleton_update()
+		if equipped_right != null and not is_keep_sheathed:
+			_align_right_weapon_in_rig_space(blade_dir, Vector3(0.0, 0.0, 1.0))
 	if left_socket != null:
 		left_socket.on_skeleton_update()
-		# Align kite shield vertically perpendicular to character forward (+Z) during BLOCKING so it never flips sideways!
-		if left_grip_offset != null and equipped_left != null:
-			if blocking_shield:
-				var char_fwd_w: Vector3 = global_transform.basis.z.normalized()
-				var char_up_w: Vector3 = Vector3.UP
-				var char_right_w: Vector3 = char_up_w.cross(char_fwd_w).normalized()
-				# Shield local +Y = up, local +Z = outer face pointing toward opponent (+char_fwd_w)
-				var desired_world_b := Basis(char_right_w, char_up_w, char_fwd_w).orthonormalized()
-				var sock_b: Basis = left_socket.global_transform.basis.orthonormalized()
-				left_grip_offset.basis = (sock_b.inverse() * desired_world_b).orthonormalized()
-				left_grip_offset.position = Vector3(0.0, 0.0, 0.04)
-			else:
-				left_grip_offset.position = equipped_left.grip_offset_pos
-				left_grip_offset.rotation_degrees = equipped_left.grip_offset_rot_deg
+		if equipped_left != null and not is_keep_sheathed and equipped_left.weapon_type == WeaponData.WeaponType.SHIELD:
+			_align_left_shield_in_rig_space(shield_face)
 
-func get_shield_block_alignment_dot(cam_fwd: Vector3) -> float:
-	## QA Helper: returns dot(shield_outer_normal, cam_fwd). When blocking forward toward opponent, dot should be > 0.75 (or < -0.75 against -cam_fwd).
+func get_right_hand_to_weapon_world_dist() -> float:
+	## QA Helper: exact world distance (m) from hand.R bone to right_weapon_mount origin (must be <= 0.12m, never at waist!).
+	if skeleton == null or right_weapon_mount == null:
+		return 999.0
+	var h_idx: int = skeleton.find_bone("hand.R")
+	if h_idx < 0:
+		return 999.0
+	skeleton.force_update_all_bone_transforms()
+	if right_socket != null:
+		right_socket.on_skeleton_update()
+	var hand_w: Vector3 = skeleton.global_transform * skeleton.get_bone_global_pose(h_idx).origin
+	return hand_w.distance_to(right_weapon_mount.global_position)
+
+func get_left_hand_to_shield_world_dist() -> float:
+	## QA Helper: exact world distance (m) from hand.L bone to left_weapon_mount origin (must be <= 0.15m!).
+	if skeleton == null or left_weapon_mount == null:
+		return 999.0
+	var h_idx: int = skeleton.find_bone("hand.L")
+	if h_idx < 0:
+		return 999.0
+	skeleton.force_update_all_bone_transforms()
+	if left_socket != null:
+		left_socket.on_skeleton_update()
+	var hand_w: Vector3 = skeleton.global_transform * skeleton.get_bone_global_pose(h_idx).origin
+	return hand_w.distance_to(left_weapon_mount.global_position)
+
+func get_shield_verticality_dot() -> float:
+	## QA Helper: abs(dot(shield_up, Vector3.UP)) — must be > 0.85 (strictly vertical, NEVER flat dinner-tray!).
 	if left_weapon_mount == null:
 		return 0.0
-	var shield_out: Vector3 = left_weapon_mount.global_transform.basis.z.normalized()
-	return (-shield_out).dot(cam_fwd.normalized())
+	return absf(left_weapon_mount.global_transform.basis.y.normalized().dot(Vector3.UP))
+
+func get_blade_combat_idle_up_forward_dot() -> float:
+	## QA Helper: verifies sword blade (+Y axis of right_weapon_mount) points UP-FORWARD, never sideways across waist!
+	if right_weapon_mount == null:
+		return 0.0
+	var blade_w: Vector3 = right_weapon_mount.global_transform.basis.y.normalized()
+	var want_w: Vector3 = (global_transform.basis.orthonormalized() * Vector3(-0.22, 0.72, 0.66).normalized()).normalized()
+	return blade_w.dot(want_w)
+
+func get_shield_block_alignment_dot(cam_fwd: Vector3) -> float:
+	## QA Helper: returns dot(-shield_armored_normal, cam_fwd). Armored outer face is local -Z, so -(-Z) = +Z -> dot < -0.75 when facing opponent!
+	if left_weapon_mount == null:
+		return 0.0
+	var armored_out: Vector3 = -left_weapon_mount.global_transform.basis.z.normalized()
+	return (-armored_out).dot(cam_fwd.normalized())
 
 func _process(delta: float) -> void:
 	if _combat_pose_active:

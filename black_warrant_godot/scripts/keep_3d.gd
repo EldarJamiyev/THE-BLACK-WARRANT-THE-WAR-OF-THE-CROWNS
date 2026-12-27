@@ -511,14 +511,14 @@ func _build_roaring_hearth(stone_mat: Material, pillar_mat: Material, brass_mat:
 	add_child(_hearth_light)
 
 func _build_armory_rack(_oak_mat: Material, _brass_mat: Material, _dark_iron_mat: Material) -> void:
-	# Solid collider matching Blender-sculpted Oak & Iron Armory Rack + wide outer clearance (zero rack/plinth/shield clipping!)
+	# Solid collider tightly enveloping visual ArmoryPlinth & posts (x = 5.325..7.175, z = -1.825..1.825) so Eldar NEVER clips rack bars!
 	var ar_body := StaticBody3D.new()
 	ar_body.name = "ArmoryRackSolidBody"
 	ar_body.collision_layer = 1
-	ar_body.position = Vector3(6.10, 1.25, 0.0)
+	ar_body.position = Vector3(6.25, 1.25, 0.0)
 	var ar_col := CollisionShape3D.new()
 	var ar_box := BoxShape3D.new()
-	ar_box.size = Vector3(2.05, 2.50, 3.85)
+	ar_box.size = Vector3(1.85, 2.50, 3.65)
 	ar_col.shape = ar_box
 	ar_body.add_child(ar_col)
 	add_child(ar_body)
@@ -540,7 +540,8 @@ func _build_armory_rack(_oak_mat: Material, _brass_mat: Material, _dark_iron_mat
 			_set_shadows_recursive(w_inst, false)
 			add_child(w_inst)
 
-	var armory_interact := _make_interact_prop("ArmoryInteract", Vector3(6.0, 1.0, 0.0), Vector3(1.8, 2.2, 3.2), "Swap Weapon at Blackthorne Armory", func(p: Node) -> void:
+	# Interact volume placed cleanly in front of ArmoryRackSolidBody so LOS never occludes Armory swap onto Alistair!
+	var armory_interact := _make_interact_prop("ArmoryInteract", Vector3(5.25, 1.0, 0.0), Vector3(1.5, 2.2, 3.3), "Swap Weapon at Blackthorne Armory", func(p: Node) -> void:
 		if p is EldarController:
 			var wname: String = (p as EldarController).cycle_armory_weapon()
 			CampaignState.add_chronicle("Eldar Garamov equipped %s from the Blackthorne Armory." % wname)
@@ -1114,6 +1115,38 @@ func verify_furniture_blocks_eldar() -> bool:
 		if col_n == null or col_n.name != str(t_spec[2]):
 			return false
 	return true
+
+func verify_keep_locked_e_target_aliya() -> Dictionary:
+	## QA Assertion: standing near Aliya facing her locks prompt to Aliya Jamiyeva, and pressing [E] emits 'aliya_jamiyeva' (NEVER 'korvin_varga'!).
+	if eldar == null or not is_instance_valid(eldar):
+		return { "ok": false, "prompt": "", "opened_id": "" }
+	var saved_pos: Vector3 = eldar.position
+	var saved_yaw: float = eldar._yaw
+	var saved_pitch: float = eldar._pitch
+	# Position Eldar south of Aliya (-3.0, 0, -3.5) facing due North (-Z, yaw=0) right at Aliya!
+	eldar.position = Vector3(-3.0, 0.028, -2.05)
+	eldar._yaw = 0.0
+	eldar._pitch = -0.05
+	eldar.yaw_pivot.rotation.y = 0.0
+	eldar.pitch_pivot.rotation.x = -0.05
+	eldar._update_interaction_ray()
+	var focused_id: String = eldar.get_focused_interactable_id()
+	var prompt_lbl: String = eldar._locked_prompt_label
+	var captured: Array[String] = [""]
+	var cb := func(cid: String) -> void: captured[0] = cid
+	Events.parley_requested.connect(cb)
+	eldar.trigger_focused_interact()
+	Events.parley_requested.disconnect(cb)
+	eldar.position = saved_pos
+	eldar._yaw = saved_yaw
+	eldar._pitch = saved_pitch
+	eldar.yaw_pivot.rotation.y = saved_yaw
+	eldar.pitch_pivot.rotation.x = saved_pitch
+	return {
+		"ok": (focused_id == "aliya_jamiyeva" and captured[0] == "aliya_jamiyeva"),
+		"prompt": prompt_lbl,
+		"opened_id": captured[0]
+	}
 
 func exit_keep() -> void:
 	active = false

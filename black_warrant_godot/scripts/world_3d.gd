@@ -680,8 +680,28 @@ func _get_biome_settlement_prefab(prefab_name: String, target_span: float, sink_
 		var sc: float = target_span / max_h
 		inst.scale = Vector3.ONE * sc
 		var c: Vector3 = aabb.get_center()
-		inst.position = Vector3(-c.x * sc, -aabb.position.y * sc - sink_y, -c.z * sc)
+		# Harbors & village hamlets have underground pilings/foundation skirts extending below local y=0 — NEVER lift by -aabb.position.y!
+		var local_y: float = 0.0 if prefab_name == "naval_harbor_with_docks" else (-0.12 if prefab_name == "village_hamlet" else (-aabb.position.y * sc - sink_y))
+		inst.position = Vector3(-c.x * sc, local_y, -c.z * sc)
 	return wrapper
+
+func get_max_coastal_harbor_y_error() -> float:
+	## QA Assertion: verifies ALL coastal naval harbors sit flush at ocean waterline y = 0.12 (zero 15m floating stilts!).
+	var holder: Node = get_node_or_null("Settlements3D")
+	if holder == null:
+		return 999.0
+	var worst: float = 0.0
+	for s: Variant in Vault.settlements:
+		var sd: Dictionary = s as Dictionary
+		var sid: String = str(sd.get("id", ""))
+		var u: float = float(sd.get("nx", 0.5))
+		var v: float = float(sd.get("ny", 0.5))
+		var spec: Dictionary = _classify_settlement_biome_prefab(sd, u, v, uv_to_world(u, v))
+		if bool(spec["coastal"]):
+			var seat: Node3D = holder.get_node_or_null("Seat_" + sid) as Node3D
+			if seat != null:
+				worst = maxf(worst, absf(seat.global_position.y - 0.12))
+	return worst
 
 func _classify_settlement_biome_prefab(s: Dictionary, u: float, v: float, pos: Vector3) -> Dictionary:
 	var sid: String = str(s.get("id", "")).to_lower()
@@ -734,13 +754,13 @@ func _build_settlements_3d() -> void:
 		var is_cap: bool = bool(s.get("isCapital", false))
 		var pol_col: Color = Vault.get_polity_color(str(s.get("polityId", "")))
 		var spec: Dictionary = _classify_settlement_biome_prefab(s, u, v, pos)
-		# Snap coastal harbors cleanly to the visible shoreline ABOVE land & water (never buried inside island hills!)
+		# Snap ALL coastal harbors strictly to ocean waterline y = 0.12 (pilings plunge below sea level — zero 15m stilts!)
 		if bool(spec["coastal"]):
 			var shore_uv: Vector2 = _snap_to_coastal_shoreline(u, v)
 			u = shore_uv.x
 			v = shore_uv.y
 			pos = uv_to_world(u, v)
-			pos.y = 0.34 if sid == "krakens_reach" else maxf(0.36, sample_height_at_uv(u, v))
+			pos.y = 0.12
 		if bool(spec["steppe"]):
 			_steppe_zones.append(pos)
 		_settlement_positions[sid] = pos
@@ -793,9 +813,13 @@ func _build_settlements_3d() -> void:
 			# Compact sunken abutment foundation (eliminates grey circular crater disc below Greybridge Bastion!)
 			node.add_child(_make_crag_foundation(0.50, 0.62, maxf(3.6, slope_drop + 2.8), -0.18))
 			custom_glb = _instantiate_glb_normalized("greybridge-crossing", 2.3, 0.34)
+			if custom_glb != null:
+				_enforce_opaque_settlement_materials(custom_glb)
 		elif sid == "widows_notch":
 			node.add_child(_make_crag_foundation(1.05, 1.22, maxf(4.8, slope_drop + 3.4), 0.06))
 			custom_glb = _instantiate_glb_normalized("widows-notch", 2.5, 0.44)
+			if custom_glb != null:
+				_enforce_opaque_settlement_materials(custom_glb)
 		else:
 			var is_coastal_seat: bool = bool(spec["coastal"])
 			if not is_coastal_seat:

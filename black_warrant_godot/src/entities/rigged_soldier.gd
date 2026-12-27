@@ -81,14 +81,17 @@ func configure(data: UnitData, idx: int, ground_y_cb: Callable = Callable()) -> 
 		rig.scale = Vector3(rng.randf_range(0.95, 1.05), rng.randf_range(0.96, 1.04), rng.randf_range(0.96, 1.04))
 	add_child(rig)
 	rig.setup_character(data.character_glb)
+	rig.setup_locomotion_blend_tree()
 
 	if not data.primary_weapon_id.is_empty():
 		rig.equip_weapon(WeaponData.make_preset(data.primary_weapon_id))
 	if not data.offhand_weapon_id.is_empty():
 		rig.equip_weapon(WeaponData.make_preset(data.offhand_weapon_id))
-	# Eliminate A/T-pose stiffness in formation: shieldwall brace or sovereign guard stance (Fixes #1 & #9)
+	# Eliminate A/T-pose stiffness in formation: crossbow aim, shieldwall brace, or sovereign guard stance!
 	if data.unit_id == "eldar_garamov":
 		rig.set_stance_mode(&"sovereign_ready")
+	elif data.primary_weapon_id == "wpn_heavy_crossbow":
+		rig.set_stance_mode(&"crossbow_aim")
 	elif not data.offhand_weapon_id.is_empty():
 		rig.set_stance_mode(&"shieldwall_brace")
 	else:
@@ -368,7 +371,10 @@ func step_ai(delta: float, all_units: Array[RiggedSoldier], order: String, token
 		snap_to_walkable_surface()
 
 		if rig != null:
-			if order == "shieldwall" and unit_data.friendly:
+			if is_ranged:
+				rig.stance_mode = &"crossbow_aim"
+				rig.play_anim(WeaponSocketRig.ANIM_WALK)
+			elif order == "shieldwall" and unit_data.friendly:
 				rig.play_anim(WeaponSocketRig.ANIM_BLOCK)
 			elif move_mult > 1.1:
 				rig.play_anim(WeaponSocketRig.ANIM_RUN)
@@ -394,8 +400,12 @@ func step_ai(delta: float, all_units: Array[RiggedSoldier], order: String, token
 				var dmg_type: WeaponData.DamageType = w.damage_type if w != null else WeaponData.DamageType.PHYSICAL
 				_attack_cd = (w.attack_cooldown if w != null else 1.0) * (1.15 if unit_data.friendly else 1.16)
 				if rig != null:
-					rig.play_anim(WeaponSocketRig.ANIM_ATTACK, true)
-					rig.apply_spring_recoil(Vector3(0.0, 0.0, 0.08))
+					if is_ranged:
+						rig.stance_mode = &"crossbow_aim"
+						rig.apply_spring_recoil(Vector3(0.0, 0.0, -0.07))
+					else:
+						rig.play_anim(WeaponSocketRig.ANIM_ATTACK, true)
+						rig.apply_spring_recoil(Vector3(0.0, 0.0, 0.08))
 				if is_ranged and vfx_pool != null:
 					var target_ref: RiggedSoldier = _target_unit
 					var origin_p: Vector3 = global_position

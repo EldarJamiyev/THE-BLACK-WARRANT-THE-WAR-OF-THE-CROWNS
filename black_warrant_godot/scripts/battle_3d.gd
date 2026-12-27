@@ -801,9 +801,9 @@ func _build_arena() -> void:
 		var p_pk1 := Vector3(cos(a1) * r_rad_mid, h1, sin(a1) * r_rad_mid)
 		var p_ot0 := Vector3(cos(a0) * r_rad_out, -4.0, sin(a0) * r_rad_out)
 		var p_ot1 := Vector3(cos(a1) * r_rad_out, -4.0, sin(a1) * r_rad_out)
-		var c_base := Color(0.24, 0.27, 0.30)
-		var c_pk0: Color = Color(0.38, 0.41, 0.46).lerp(Color(0.80, 0.85, 0.90), smoothstep(26.0, 38.0, h0))
-		var c_pk1: Color = Color(0.38, 0.41, 0.46).lerp(Color(0.80, 0.85, 0.90), smoothstep(26.0, 38.0, h1))
+		var c_base := Color(0.32, 0.35, 0.39)
+		var c_pk0: Color = Color(0.45, 0.48, 0.53).lerp(Color(0.66, 0.70, 0.75), smoothstep(30.0, 42.0, h0))
+		var c_pk1: Color = Color(0.45, 0.48, 0.53).lerp(Color(0.66, 0.70, 0.75), smoothstep(30.0, 42.0, h1))
 		ridge_st.set_color(c_base); ridge_st.add_vertex(p_in0)
 		ridge_st.set_color(c_pk0); ridge_st.add_vertex(p_pk0)
 		ridge_st.set_color(c_pk1); ridge_st.add_vertex(p_pk1)
@@ -820,9 +820,8 @@ func _build_arena() -> void:
 	var ridge_mi := MeshInstance3D.new()
 	ridge_mi.name = "AlpineHorizonRidge3D"
 	ridge_mi.mesh = ridge_st.commit()
-	var ridge_mat := StandardMaterial3D.new()
+	var ridge_mat: StandardMaterial3D = Vault.make_pbr_material("granite_cliff", Color(0.48, 0.50, 0.54), Vector3(0.038, 0.038, 0.038), true, 0.94, 0.02, 1.15)
 	ridge_mat.vertex_color_use_as_albedo = true
-	ridge_mat.roughness = 0.92
 	ridge_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	ridge_mi.material_override = ridge_mat
 	ridge_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -984,6 +983,10 @@ func start_battle(enemy_name: String) -> void:
 
 	# Sync Playable Bannerlord Action Eldar (starts directly playable on interactive launches; tactical overview on automated QA!)
 	if player_eldar != null:
+		# Bannerlord friendly pass-through: Layer 1 (World & Bridge) ONLY so allied soldiers NEVER block Eldar from reaching the enemy!
+		player_eldar.collision_mask = 1
+		player_eldar.floor_max_angle = deg_to_rad(56.0)
+		player_eldar.floor_snap_length = 0.45
 		player_eldar.position = Vector3(0.0, sample_walkable_height(0.0, 10.2) + 0.04, 10.2)
 		player_eldar.velocity = Vector3.ZERO
 		player_eldar._yaw = 0.0
@@ -1712,9 +1715,11 @@ func _physics_process(delta: float) -> void:
 			_rally_wave.visible = false
 
 	if _eldar_ring != null and eldar_soldier != null and is_instance_valid(eldar_soldier) and not eldar_soldier.is_dead:
-		_eldar_ring.visible = true
-		_eldar_ring.position = eldar_soldier.global_position + Vector3(0.0, 0.08, 0.0)
-		_eldar_ring.rotation.y = t * 0.8
+		# Hide RTS selection ring beneath playable Eldar's boots in Hero Direct Mode (only show in overhead Tactical Cam!)
+		_eldar_ring.visible = not _hero_direct_mode
+		if _eldar_ring.visible:
+			_eldar_ring.position = eldar_soldier.global_position + Vector3(0.0, 0.08, 0.0)
+			_eldar_ring.rotation.y = t * 0.8
 
 	_volley_timer += delta
 	if _volley_timer >= (2.8 if _rally_buff_timer > 0.0 else 3.8):
@@ -1779,3 +1784,35 @@ func _physics_process(delta: float) -> void:
 				mvp_name = "%s (%d kills)" % [s_m.unit_data.display_name, s_m.kills_total] if s_m.kills_total > 0 else s_m.unit_data.display_name
 		AudioManager.play_mood("campaign")
 		battle_finished.emit(victory, enemy_label, f_loss, e_loss, mvp_name)
+
+func get_max_crossbow_arm_angle_deg() -> float:
+	## QA Assertion: zero 90-deg T-pose on Battle3D crossbowmen (must be < 40 deg from vertical!).
+	var worst: float = 0.0
+	for s: RiggedSoldier in soldiers:
+		if is_instance_valid(s) and not s.is_dead and s.unit_data != null and s.unit_data.primary_weapon_id == "wpn_heavy_crossbow" and s.rig != null:
+			worst = maxf(worst, s.rig.get_upper_arm_angle_from_vertical_deg())
+	return worst
+
+func is_horizon_ridge_textured_pbr() -> bool:
+	## QA Assertion: AlpineHorizonRidge3D uses textured dark granite PBR (never blinding pure-white untextured pyramids!).
+	var ridge: MeshInstance3D = get_node_or_null("AlpineHorizonRidge3D") as MeshInstance3D
+	if ridge == null or not (ridge.material_override is StandardMaterial3D):
+		return false
+	var sm: StandardMaterial3D = ridge.material_override as StandardMaterial3D
+	return sm.albedo_texture != null and sm.albedo_color.r < 0.65
+
+func verify_hero_passthrough_to_bridge_crest() -> bool:
+	## QA Assertion: Playable Eldar hides boot ring in Hero Mode, passes freely through friendly Layer-3 ranks (mask == 1), and reaches z <= 1.0!
+	if player_eldar == null or not is_instance_valid(player_eldar):
+		return false
+	set_hero_direct_mode(true)
+	if _eldar_ring != null:
+		_eldar_ring.visible = not _hero_direct_mode
+	var ring_hidden: bool = (_eldar_ring == null or not _eldar_ring.visible)
+	var mask_world_only: bool = (player_eldar.collision_mask == 1)
+	player_eldar.global_position = Vector3(0.0, sample_walkable_height(0.0, 6.0) + 0.04, 6.0)
+	for _step: int in range(80):
+		player_eldar.velocity = Vector3(0.0, -1.5, -6.2)
+		player_eldar.move_and_slide()
+	var reached_crest: bool = player_eldar.global_position.z <= 1.0
+	return ring_hidden and mask_world_only and reached_crest

@@ -418,6 +418,32 @@ func trigger_qa_ai_strike_into_player_block() -> String:
 			eldar.fps_viewmodel.trigger_parry_punch()
 	return outcome
 
+func verify_combat_weapon_and_cape_integrity() -> Dictionary:
+	## QA Assertion: verifies Eldar's sword is in right hand pointing up-forward (NOT waist skewer), shields are strictly vertical on BOTH duelists, and cape never stretches!
+	if eldar == null or eldar.rig == null or opp_rig == null:
+		return { "ok": false }
+	eldar.combat_state.end_block()
+	eldar.rig.set_combat_upper_body_pose(true, int(BannerlordCombatState.CombatPhase.IDLE), 0, 0.0, true)
+	eldar.rig._apply_combat_upper_body_pose()
+	opp_rig.set_combat_upper_body_pose(true, int(BannerlordCombatState.CombatPhase.IDLE), 0, 0.0, true)
+	opp_rig._apply_combat_upper_body_pose()
+	var hand_r_dist: float = eldar.rig.get_right_hand_to_weapon_world_dist()
+	var hand_l_dist: float = eldar.rig.get_left_hand_to_shield_world_dist()
+	var blade_dot: float = eldar.rig.get_blade_combat_idle_up_forward_dot()
+	var eldar_sh_vert: float = eldar.rig.get_shield_verticality_dot()
+	var opp_sh_vert: float = opp_rig.get_shield_verticality_dot()
+	var cape_ext: float = eldar.rig.get_cape_max_back_extent()
+	var ok: bool = hand_r_dist <= 0.12 and hand_l_dist <= 0.15 and blade_dot > 0.85 and eldar_sh_vert > 0.85 and opp_sh_vert > 0.85 and cape_ext < 0.35
+	return {
+		"ok": ok,
+		"hand_r_dist": hand_r_dist,
+		"hand_l_dist": hand_l_dist,
+		"blade_dot": blade_dot,
+		"eldar_sh_vert": eldar_sh_vert,
+		"opp_sh_vert": opp_sh_vert,
+		"cape_ext": cape_ext
+	}
+
 func _on_eldar_swing_tick(blade_base: Vector3, blade_tip: Vector3, attack_dir: int, dmg: float) -> void:
 	if not active or _duel_ended or opp_root == null:
 		return
