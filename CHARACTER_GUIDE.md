@@ -1907,7 +1907,7 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 
 - **Aliya Jamiyeva:** Spouse · Grand Duchess and First Civil Regent
 - **Serella Garamov:** Elder sister · Keeper of the Dynastic Register
-- **Cassian Garamov:** Cousin · Established family bond and later pressure
+- **Cassian Garamov:** Cousin · Established family bond
 - **Toğrul Garamov:** Younger full brother · Household champion
 - **Cedric Ravenshield:** Captain-General · Second of the Black Banner
 - **Ser Kael Draven:** Senior Banner officer · Assault commander
