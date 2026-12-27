@@ -385,8 +385,47 @@ func _check_frontier_dispatches() -> void:
 						})
 		8:
 			_offer_cassian_inquiry_dispatch()
+		9:
+			speed = 0
+			dispatch_offered.emit({
+				"id": "household_empty_chair",
+				"title": "THE EMPTY CHAIR · A QUESTION OF PRECEDENCE",
+				"subtitle": "Campaign Day 9 · Blackthorne Keep · Receiving Room",
+				"body": "A visiting household's mourning custom places its senior witness in the chair left empty beside the receiving table. Beatrice's printed precedence plan assigns that place to a younger representative. Ysoria notices that a verse copied onto the invitation has lost one word and now sounds like a boast rather than a statement of restraint. Nella has moved a damp cloak away from the vacant chair but has no authority to change the seating. The guest's intention is not yet known; neither a misquotation nor an empty place proves an insult.",
+				"choices": [
+					{ "label": "Ask Ysoria to Clarify the Custom Privately", "trust_character": "ysoria_vale", "trust_delta": 2, "trust_reason": "Sought cultural context before treating an uncertain sign as a deliberate slight.", "note": "Ysoria was asked to clarify the borrowed line privately. Its context was recorded as interpretation, not legal proof; Beatrice retains the formal seating decision and the guest's intention remains unconfirmed." },
+					{ "label": "Have Beatrice Correct the Seating Openly", "trust_character": "beatrice_fenwick", "trust_delta": 2, "trust_reason": "Allowed the protocol officer to own and correct the public order rather than disguise an error.", "note": "Beatrice corrected the precedence order openly and accepted responsibility for the adjustment. The visitor remains free to accept or reject the explanation." },
+					{ "label": "Leave the Chair Unassigned Until the Guest Confirms", "note": "The chair remained empty pending the guest's own explanation. The delay preserved uncertainty rather than turning a contested sign into an accusation." }
+				]
+			})
+		10:
+			speed = 0
+			dispatch_offered.emit({
+				"id": "household_missing_glove",
+				"title": "THE MISSING GLOVE · MINUTES BEFORE THE BELL",
+				"subtitle": "Campaign Day 10 · Blackthorne Keep · Inner Household",
+				"body": "A visitor's glove seam splits before the receiving bell. No matching thread is available. Nella has ordinary linen thread and a needle; she can make a sound repair, but it will be visible. Beatrice controls the introduction sequence and can reorder the first greetings so the repair is not made a public spectacle. Nella cannot change the ceremony or disclose why the guest needs assistance. No spare clothing or perfect materials appear by decree.",
+				"choices": [
+					{ "label": "Let Nella Make the Visible, Serviceable Repair", "trust_character": "nella_reed", "trust_delta": 2, "trust_reason": "Trusted the attendant's practical judgment and accepted a visible repair over a false appearance of perfection.", "note": "Nella used the available linen thread and made a visible but secure repair. The glove was serviceable; its appearance was not made perfect, and the guest's response remains their own." },
+					{ "label": "Let Beatrice Reorder the First Introductions", "trust_character": "beatrice_fenwick", "trust_delta": 2, "trust_reason": "Used formal protocol to protect a guest's dignity without claiming control over personal care.", "note": "Beatrice adjusted the order of the first introductions so Nella could finish the practical repair without displaying the guest's difficulty. The receiving ceremony continued under its existing authority." },
+					{ "label": "Ask the Guest Which Option They Prefer", "note": "The guest was asked privately whether they preferred a visible repair or an adjusted introduction. Their choice, not the household's embarrassment, determined the next step." }
+				]
+			})
 		11:
 			_offer_cassian_inquiry_dispatch()
+		12:
+			speed = 0
+			dispatch_offered.emit({
+				"id": "academy_mark_will_not_move",
+				"title": "THE MARK THAT WILL NOT MOVE · THE SECOND BOUT",
+				"subtitle": "Campaign Day 12 · Blackthorne Ward · Academy Assessment",
+				"body": "An Academy cadet has strong marks in eleven combat disciplines but remains below the required 91/100 threshold in the twelfth. Edran refuses to average away a failed standard or certify an oath that has not been earned. Darian asks for another public points bout after his recorded 3–2 exhibition against Ser Garrick Vane. Edran distinguishes a supervised family lesson from a cadet's formal qualification: Darian is thirteen, is not an Academy recruit and gains no Banner place from the earlier score. No examination result, recruit slot or sworn strength changes until the proper gate is passed.",
+				"choices": [
+					{ "label": "Keep the Standard; Retest the Cadet After Rest", "trust_character": "edran_thalen", "trust_delta": 2, "trust_reason": "Kept the independent qualification threshold intact rather than averaging away a failed discipline.", "note": "The cadet's failed discipline remains below 91/100 and the examination was deferred until rest and required equipment are available. No qualification or oath was granted." },
+					{ "label": "Give Darian a Private Supervised Correction Session", "trust_character": "darian_garamov", "trust_delta": 2, "trust_reason": "Chose instruction over a public display and kept Darian's family lessons distinct from Banner recruitment.", "note": "Darian received a supervised private correction session with blunted practice equipment. It did not create an Academy recruit slot, qualify a Bannerman or alter the sworn roster." },
+					{ "label": "Keep the 3–2 Result as a Points Exhibition Only", "note": "The recorded 3–2 bout remains a points exhibition under padded protection. It is not a combat-readiness verdict, Academy qualification or proof of adult mastery." }
+				]
+			})
 
 func _offer_cassian_inquiry_dispatch() -> void:
 	if has_cassian_inquiry_access():
