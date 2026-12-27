@@ -342,7 +342,7 @@ func test_cassian_public_identity_has_no_confidential_leak() -> void:
 			assert_false(entry.to_lower().contains("veiled court"))
 			assert_false(entry.to_lower().contains("severic"))
 			assert_false(entry.to_lower().contains("4,200"))
-		if str(card.get("id", "")) in ["ext_479", "ext_600", "ext_646", "ext_683", "ext_706", "ext_720", "ext_758", "ext_759", "ext_1057"]:
+		if str(card.get("id", "")) in ["ext_479", "ext_600", "ext_646", "ext_683", "ext_706", "ext_710", "ext_720", "ext_758", "ext_759", "ext_1057"]:
 			assert_eq(str(card.get("visibility", "")), "confidential", "Cassian-linked investigation record must be hidden from ordinary Archive access.")
 
 func test_household_and_academy_story_dispatches_are_playable_without_state_inflation() -> void:
