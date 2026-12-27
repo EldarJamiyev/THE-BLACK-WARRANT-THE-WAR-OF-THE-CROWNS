@@ -156,8 +156,12 @@ func test_character_jurisdiction_topic_keeps_each_office_in_its_lane() -> void:
 	assert_true(CampaignState.get_character_jurisdiction("togrul_garamov").contains("100/100"), "Toğrul's personal loyalty must remain protected.")
 	assert_true(CampaignState.get_character_jurisdiction("cassian_garamov").contains("Eveline Rosenthal"), "Cassian's court epithet must not become a formal envoy appointment.")
 	assert_true(CampaignState.get_character_jurisdiction("darian_garamov").contains("no automatic succession"), "Acknowledged status must not invent a succession claim.")
-	assert_false(Vault.characters_by_id.has("evelyne_marcell"), "Story-card-only Evelyne Marcell must not receive autonomous parley.")
-	assert_false(Vault.characters_by_id.has("vane_garamov"), "Vane must not enter the runtime roster before his persistent-NPC feature is implemented.")
+	var runtime_character_ids: Array[String] = []
+	for character_v: Variant in Vault.characters:
+		var character_record: Dictionary = character_v as Dictionary
+		runtime_character_ids.append(str(character_record.get("id", "")))
+	assert_false(runtime_character_ids.has("evelyne_marcell"), "Story-card-only Evelyne Marcell must not receive autonomous parley.")
+	assert_false(runtime_character_ids.has("vane_garamov"), "Vane must not enter the runtime roster before his persistent-NPC feature is implemented.")
 
 func test_winter_ledger_dispatch_choice_is_persisted_and_v4_saves_migrate() -> void:
 	var backup: Dictionary = CampaignState.serialize_state()
