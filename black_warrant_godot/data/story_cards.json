@@ -7815,7 +7815,8 @@
       "entry": "RELATIONSHIP — ELDAR AND CASSIAN — KINSHIP UNDER COMPROMISE.\n\nESTABLISHED CANON: Cassian is Eldar's cousin and has shared selected information with Severic Nhal. His rationalisation that the information was harmless is known to the authorial canon; the full consequences remain unexposed to the household.\n\nSTORY USE: Make trust a question of evidence, motive and accountability. Do not expose Cassian automatically at the opening, and do not erase the compromise merely because he is family.\n\nCONTINUITY RULE: Do not manufacture intimacy, hostility, kinship, a meeting or a promise. Where the connection is only a plausible future dynamic, let the campaign establish it through dialogue, conduct and evidence. Preserve each person's independent agency.",
       "entityIds": [],
       "locationIds": [],
-      "recordKind": "editorial-reference"
+      "recordKind": "editorial-reference",
+      "visibility": "confidential"
     },
     {
       "id": "ext_647",
@@ -9070,7 +9071,8 @@
       "entry": "STORY THREAD — CASSIAN'S INFORMATION-SHARING.\n\nESTABLISHED CANON: Cassian gave selected information to Severic Nhal and believes he was protecting his family by treating it as harmless.\n\nSTORY USE: Keep the full scope hidden until evidence or confession reveals it. The household should not automatically know what the authorial record knows.\n\nCONTINUITY RULE: This is an open thread, not a predetermined outcome. Keep uncertainty intact until the player obtains evidence or takes an action that changes the situation. Do not narrate Eldar's thoughts, speech or decisions.",
       "entityIds": [],
       "locationIds": [],
-      "recordKind": "editorial-reference"
+      "recordKind": "editorial-reference",
+      "visibility": "confidential"
     },
     {
       "id": "ext_759",
@@ -12683,7 +12685,7 @@
       "title": "Confidential Inquiry — Cassian Garamov and the Surety Records",
       "type": "Confidential Campaign Inquiry",
       "keys": "cassian_garamov, severic_nhal, surety, merchant-factor account, correspondence, two-source evidence",
-      "entry": "CONFIDENTIAL SOVEREIGN INQUIRY — ACCESS REQUIRES TWO VERIFIED, DISTINCT EVIDENCE KINDS.\n\nThe evidence register establishes that Cassian entered a joint-and-several surety arrangement connected to a Valedorn autumn wool-and-grain syndicate. After an early Blackfen freeze and a partner default, four promissory notes placed 4,200 SM against his name. Master Severic Nhal acquired the notes at face value and offered interest-free silence in return for selected household schedules, moods and grain-import timings.\n\nThis establishes financial pressure and a compromised information channel. It does not prove that Cassian intended the destruction of House Garamov, that he controlled the Veiled Court, that Nhal commands its whole network, or that every later security failure came from this channel. Cassian's affection for his family and the harm caused by his choices can coexist. A verified file is not a confession, a treason bar or a High Court judgment.\n\nRELEASE RULE: This entry is visible only after two independent evidence kinds have been physically acquired, authenticated and recorded as verified at confidence 0.72 or higher, or after a separately recorded voluntary confession or formal public High Court exposure. Rumour, character-ID shortcuts, a single source or ordinary parley do not grant access. Keep the original records, provenance and uncertainty visible; formal confrontation and judgment remain separate player decisions.",
+      "entry": "CONFIDENTIAL SOVEREIGN INQUIRY — ACCESS REQUIRES TWO VERIFIED, DISTINCT EVIDENCE KINDS.\n\nThe evidence register establishes that Cassian entered a joint-and-several surety arrangement connected to a Valedorn autumn wool-and-grain syndicate. After an early Blackfen freeze and a partner default, four promissory notes placed 4,200 SM against his name. Master Severic Nhal acquired the notes at face value and offered interest-free silence in return for selected household schedules, moods and grain-import timings.\n\nThis establishes financial pressure and a compromised information channel. It does not prove that Cassian intended the destruction of House Garamov, that he controlled the Veiled Court, that Nhal commands its whole network, or that every later security failure came from this channel. Cassian's affection for his family and the harm caused by his choices can coexist. A verified file is not a confession, a treason bar or a High Court judgment.\n\nRELEASE RULE — IMPLEMENTED CAMPAIGN GATE: This entry is visible only after two independent evidence kinds have been physically acquired, authenticated and recorded as verified at confidence 0.72 or higher. Rumour, character-ID shortcuts, a single source or ordinary parley do not grant access. Voluntary confession or formal public High Court exposure would require a distinct, separately recorded campaign action; neither is inferred or implemented by this inquiry.",
       "entityIds": [
         "cassian_garamov",
         "severic_nhal"
