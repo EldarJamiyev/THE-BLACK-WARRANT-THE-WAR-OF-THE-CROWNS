@@ -30,6 +30,8 @@ var initial_focus_id: String = ""
 var _style_row_normal: StyleBoxFlat = null
 var _style_row_selected: StyleBoxFlat = null
 var _highlighted_cid: String = ""
+var _btn_dossier: Button = null
+var _btn_spar: Button = null
 var _topic_buttons: Array[Button] = []
 var _topic_bar: HFlowContainer = null
 var _input_bar: HBoxContainer = null
@@ -125,16 +127,43 @@ func _build_columns() -> void:
 	UITokens.style_mono_label(_lbl_status, 12, UITokens.STATUS_READY)
 	col_c.add_child(_lbl_status)
 
-	var btn_dossier := Button.new()
-	btn_dossier.text = "Open Illuminated 2-Page Dossier"
-	btn_dossier.custom_minimum_size = Vector2(0, 42)
-	UITokens.apply_gold_cta_style(btn_dossier)
-	btn_dossier.add_theme_font_size_override("font_size", 14)
-	btn_dossier.pressed.connect(func() -> void:
+	_btn_dossier = Button.new()
+	_btn_dossier.text = "Open Illuminated 2-Page Dossier"
+	_btn_dossier.custom_minimum_size = Vector2(0, 40)
+	UITokens.apply_gold_cta_style(_btn_dossier)
+	_btn_dossier.add_theme_font_size_override("font_size", 14)
+	_btn_dossier.pressed.connect(func() -> void:
 		if not _active_char.is_empty():
 			dossier_book_requested.emit(_active_char)
 	)
-	col_c.add_child(btn_dossier)
+	col_c.add_child(_btn_dossier)
+
+	_btn_spar = Button.new()
+	_btn_spar.text = "Challenge to 1v1 Honor Spar"
+	_btn_spar.custom_minimum_size = Vector2(0, 38)
+	_btn_spar.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
+	_btn_spar.add_theme_stylebox_override("hover", UITokens.make_crimson_button_style())
+	_btn_spar.add_theme_color_override("font_color", Color("#FFF8EA"))
+	_btn_spar.add_theme_color_override("font_hover_color", Color("#FFFDF5"))
+	_btn_spar.add_theme_font_size_override("font_size", 13)
+	_btn_spar.visible = false
+	_btn_spar.pressed.connect(func() -> void:
+		if _active_char.is_empty():
+			return
+		var scid: String = str(_active_char.get("id", ""))
+		var scname: String = str(_active_char.get("name", "Challenger"))
+		var sglb: String = Vault.get_character_glb(scid)
+		if not sglb.is_empty():
+			Events.duel_requested.emit({
+				"opponent_id": scid,
+				"opponent_name": scname,
+				"opponent_glb": sglb,
+				"is_spar": true,
+				"party_id": "",
+				"opponent_hp": 150.0
+			})
+	)
+	col_c.add_child(_btn_spar)
 
 	var crest_wm := TextureRect.new()
 	crest_wm.texture = UITokens.icon("eagle_watermark")
@@ -416,6 +445,8 @@ func select_character(ch: Dictionary) -> void:
 		_lbl_loyalty.text = "Campaign trust: %d/100 · Current seat: %s · Office: %s" % [trust_val, loc_name, str(ch.get("title", "Recorded office"))]
 
 	var is_self: bool = (cid == "eldar_garamov")
+	if _btn_spar != null:
+		_btn_spar.visible = Vault.is_duelable_character(cid)
 	if _topic_bar != null:
 		_topic_bar.visible = not is_self
 	if _input_bar != null:

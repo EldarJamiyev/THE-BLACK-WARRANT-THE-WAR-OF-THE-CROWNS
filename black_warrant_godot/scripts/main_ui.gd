@@ -719,7 +719,9 @@ func _open_cedric_choice_modal() -> void:
 	b_spar.pressed.connect(func() -> void:
 		_close_modal()
 		_launch_duel({
+			"opponent_id": "cedric_ravenshield",
 			"opponent_name": "Marshal Cedric Ravenshield",
+			"opponent_glb": Vault.get_character_glb("cedric_ravenshield"),
 			"is_spar": true,
 			"party_id": "",
 			"opponent_hp": 140.0

@@ -35,15 +35,18 @@ func setup_npc(cid: String, dname: String, rtitle: String, glb: String, wid: Str
 	add_child(rig)
 	rig.setup_character(char_glb, false)
 	if archetype == &"sculpted":
-		# Preserve full artist-painted PBR textures on custom sculpted canonical cast models!
-		pass
+		# Preserve full artist-painted PBR textures & clean artist-sculpted rest pose in Keep3D (zero per-frame AnimationTree cost!)
+		if rig.skeleton != null:
+			rig.skeleton.reset_bone_poses()
+		rig.set_anim_paused(true)
 	elif archetype == &"cedric":
 		rig.apply_armor_palette(armor_tint, 0.62, 0.40)
 		rig.apply_character_regalia(archetype)
 	else:
 		_apply_courtier_garb_palette(rig, archetype)
 		rig.apply_character_regalia(archetype)
-	rig.set_stance_mode(stance)
+	if archetype != &"sculpted":
+		rig.set_stance_mode(stance)
 	if not weapon_id.is_empty():
 		rig.equip_weapon(WeaponData.make_preset(weapon_id))
 	# Flat radial contact shadow decal flush on flagstones (zero raised plastic action-figure cylinder stand!)

@@ -1262,44 +1262,72 @@ func start_battle(enemy_name: String, biome_id: String = BIOME_GREYBRIDGE) -> vo
 		player_eldar.set_first_person_mode(false)
 		set_hero_direct_mode(not GameSettings._is_automated_cli())
 
-	# 2. Black Banner Vanguard Halberdiers & Shieldwall aligned cleanly with the widened south stair corridor (zero stair-cheek wedging!)
+	# 2. Named Black Banner & House Garamov Vanguard Officers fighting alongside Eldar in their authentic custom GLB models!
 	var banner_positions: Array[Vector3] = [
 		Vector3(-1.5, 0, 9.4), Vector3(1.5, 0, 9.4), Vector3(-1.0, 0, 10.6), Vector3(1.0, 0, 10.6),
 		Vector3(-1.7, 0, 11.8), Vector3(0.0, 0, 11.6), Vector3(1.7, 0, 11.8)
 	]
+	var vanguard_roster: Array = [
+		["cedric_ravenshield", "Marshal Cedric Ravenshield", "wpn_garamov_longsword", "wpn_kite_shield"],
+		["togrul_garamov",     "Toğrul Garamov",             "wpn_black_banner_halberd", "wpn_war_standard"],
+		["roderic_vale",       "Lord Roderic Vale",          "wpn_garamov_longsword", "wpn_kite_shield"],
+		["garrick_morn",       "Lord Garrick Morn",          "wpn_black_banner_halberd", "wpn_kite_shield"],
+		["seraphine_ashford",  "Dame Seraphine Ashford",     "wpn_garamov_longsword", "wpn_kite_shield"],
+		["kael_draven",        "Ser Kael Draven",            "wpn_black_banner_halberd", "wpn_kite_shield"],
+		["aldwin_crowe",       "Ser Aldwin Crowe",           "wpn_garamov_longsword", "wpn_kite_shield"]
+	]
+	if biome_id == BIOME_FOREST_ROAD:
+		vanguard_roster[2] = ["lucien_veyne",     "Lord Lucien Veyne",      "wpn_garamov_longsword", "wpn_kite_shield"]
+		vanguard_roster[3] = ["hadrik_stonehand", "Master Hadrik Stonehand","wpn_black_banner_halberd", "wpn_kite_shield"]
+		vanguard_roster[5] = ["edran_thalen",     "Master Edran Thalen",    "wpn_garamov_longsword", "wpn_kite_shield"]
+	elif biome_id == BIOME_STEPPE:
+		vanguard_roster[3] = ["edric_stoneward",  "Master Edric Stoneward", "wpn_black_banner_halberd", "wpn_kite_shield"]
+		vanguard_roster[5] = ["odran_voss",       "Master Odran Voss",      "wpn_garamov_longsword", "wpn_kite_shield"]
+		vanguard_roster[6] = ["lucien_veyne",     "Lord Lucien Veyne",      "wpn_garamov_longsword", "wpn_kite_shield"]
 	for i: int in range(banner_positions.size()):
+		var spec_v: Array = vanguard_roster[i] as Array
+		var cid_v: String = str(spec_v[0])
+		var custom_glb_v: String = Vault.get_character_glb(cid_v)
 		var d := UnitData.new()
-		d.unit_id = "black_banner_infantry"
-		d.display_name = "Black Banner Man-at-Arms"
+		d.unit_id = cid_v
+		d.display_name = str(spec_v[1])
 		d.friendly = true
-		d.character_glb = "res://assets/models/characters/char_black_banner_infantry.glb"
-		d.primary_weapon_id = "wpn_black_banner_halberd" if (i % 2 == 0) else "wpn_garamov_longsword"
-		d.offhand_weapon_id = "wpn_war_standard" if (i == 0) else "wpn_kite_shield"
+		d.character_glb = custom_glb_v if not custom_glb_v.is_empty() else "res://assets/models/characters/char_black_banner_infantry.glb"
+		d.primary_weapon_id = str(spec_v[2])
+		d.offhand_weapon_id = str(spec_v[3])
 		d.armor_class = UnitData.ArmorClass.SHIELDWALL
-		d.max_hp = 96.0
+		d.max_hp = 112.0
 		var u: RiggedSoldier = _spawn_soldier(d, banner_positions[i] + (Vector3(0, 0, 4.0) if open_field else Vector3.ZERO), idx)
 		u.group_id = 3 if (i >= 5 and open_field) else 1
 		u.is_open_field = open_field
-		if u.rig != null:
+		if u.rig != null and not Vault.is_custom_sculpted_glb(d.character_glb):
 			u.rig.apply_armor_palette(Color(0.21, 0.23, 0.27), 0.74, 0.36)
 			u.rig.apply_character_regalia(&"black_banner")
 		idx += 1
 
-	# 3. Blackthorne Siege Crossbowmen aligned near south bridge approach so F3 Charge funnels them smoothly onto the arch
-	for pos_x: Vector3 in [Vector3(-2.6, 0, 12.6), Vector3(0.0, 0, 13.0), Vector3(2.6, 0, 12.6)]:
+	# 3. Blackthorne Scoutmaster & Named Marksman Officers aligned near south bridge approach
+	var ranged_roster: Array = [
+		["torren_reed",     "Captain Torren Reed", Vector3(-2.6, 0, 12.6)],
+		["harlan_wycliffe", "Harlan Wycliffe",     Vector3(0.0, 0, 13.0)],
+		["tavian_rusk",     "Tavian Rusk",         Vector3(2.6, 0, 12.6)]
+	]
+	for rr: Variant in ranged_roster:
+		var rarr: Array = rr as Array
+		var rcid: String = str(rarr[0])
+		var rglb: String = Vault.get_character_glb(rcid)
 		var cx := UnitData.new()
-		cx.unit_id = "blackthorne_crossbow"
-		cx.display_name = "Blackthorne Crossbowman"
+		cx.unit_id = rcid
+		cx.display_name = str(rarr[1])
 		cx.friendly = true
-		cx.character_glb = "res://assets/models/characters/char_blackthorne_crossbow.glb"
+		cx.character_glb = rglb if not rglb.is_empty() else "res://assets/models/characters/char_blackthorne_crossbow.glb"
 		cx.primary_weapon_id = "wpn_heavy_crossbow"
 		cx.offhand_weapon_id = ""
 		cx.armor_class = UnitData.ArmorClass.MAIL
-		cx.max_hp = 85.0
-		var xu: RiggedSoldier = _spawn_soldier(cx, pos_x + (Vector3(0, 0, 4.0) if open_field else Vector3.ZERO), idx)
+		cx.max_hp = 96.0
+		var xu: RiggedSoldier = _spawn_soldier(cx, (rarr[2] as Vector3) + (Vector3(0, 0, 4.0) if open_field else Vector3.ZERO), idx)
 		xu.group_id = 2
 		xu.is_open_field = open_field
-		if xu.rig != null:
+		if xu.rig != null and not Vault.is_custom_sculpted_glb(cx.character_glb):
 			xu.rig.apply_armor_palette(Color(0.25, 0.24, 0.22), 0.48, 0.54)
 			xu.rig.apply_character_regalia(&"black_banner")
 		idx += 1

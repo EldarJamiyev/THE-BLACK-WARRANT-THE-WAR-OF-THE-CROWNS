@@ -185,3 +185,71 @@ func search_story_cards(query: String, limit: int = 40) -> Array:
 		if out.size() >= limit:
 			break
 	return out
+
+## Unified Canonical Character -> 3D GLB Registry (shared across Keep3D, Royal Court, Duel3D 1v1 Arena, and Battle3D!)
+const CHARACTER_GLB_MAP: Dictionary = {
+	"eldar_garamov":      "res://assets/models/characters/char_eldar_garamov.glb",
+	"aliya_jamiyeva":     "res://assets/models/characters/char_aliya_noble.glb",
+	"cedric_ravenshield": "res://assets/models/characters/char_cedric_ravenshield.glb",
+	"korvin_varga":       "res://assets/models/characters/char_korvin_engineer.glb",
+	"alistair_penrose":   "res://assets/models/characters/char_alistair_chancellor.glb",
+	"serella_garamov":    "res://assets/models/characters/char_serella_garamov.glb",
+	"togrul_garamov":     "res://assets/models/characters/char_togrul_garamov.glb",
+	"roderic_vale":       "res://assets/models/characters/char_roderic_vale.glb",
+	"garrick_morn":       "res://assets/models/characters/char_garrick_morn.glb",
+	"edran_thalen":       "res://assets/models/characters/char_edran_thalen.glb",
+	"hadrik_stonehand":   "res://assets/models/characters/char_hadrik_stonehand.glb",
+	"odran_voss":         "res://assets/models/characters/char_odran_voss.glb",
+	"edric_stoneward":    "res://assets/models/characters/char_edric_stoneward.glb",
+	"seraphine_ashford":  "res://assets/models/characters/char_seraphine_ashford.glb",
+	"torren_reed":        "res://assets/models/characters/char_torren_reed.glb",
+	"kael_draven":        "res://assets/models/characters/char_kael_draven.glb",
+	"aldwin_crowe":       "res://assets/models/characters/char_aldwin_crowe.glb",
+	"lucien_veyne":       "res://assets/models/characters/char_lucien_veyne.glb",
+	"harlan_wycliffe":    "res://assets/models/characters/char_harlan_wycliffe.glb",
+	"tavian_rusk":        "res://assets/models/characters/char_tavian_rusk.glb",
+	"eveline_rosenthal":  "res://assets/models/characters/char_eveline_rosenthal.glb",
+	"mistress_elowen":    "res://assets/models/characters/char_elowen.glb",
+	"ysabet_marlowe":     "res://assets/models/characters/char_ysabet_marlowe.glb",
+	"aveline_dorr":       "res://assets/models/characters/char_aveline_dorr.glb",
+	"vargan":             "res://assets/models/characters/char_vargan_wolf.glb"
+}
+
+const GENERIC_TROOP_GLBS: Array[String] = [
+	"res://assets/models/characters/char_black_banner_infantry.glb",
+	"res://assets/models/characters/char_blackthorne_crossbow.glb",
+	"res://assets/models/characters/char_hostile_vanguard.glb"
+]
+
+func get_character_glb(char_id: String) -> String:
+	var cid: String = char_id.strip_edges().to_lower()
+	if CHARACTER_GLB_MAP.has(cid):
+		var path: String = str(CHARACTER_GLB_MAP[cid])
+		if ResourceLoader.exists(path) or FileAccess.file_exists(ProjectSettings.globalize_path(path)):
+			return path
+	return ""
+
+func get_character_glb_by_name(display_name: String) -> String:
+	var low: String = display_name.strip_edges().to_lower()
+	if low.is_empty():
+		return ""
+	for cid: String in CHARACTER_GLB_MAP.keys():
+		var rec: Dictionary = characters_by_id.get(cid, {}) as Dictionary
+		var nm: String = str(rec.get("name", "")).to_lower()
+		var clean_id: String = cid.replace("_", " ")
+		if (not nm.is_empty() and (low.contains(nm) or nm.contains(low))) or low.contains(clean_id):
+			var p: String = get_character_glb(cid)
+			if not p.is_empty():
+				return p
+	return ""
+
+func is_custom_sculpted_glb(glb_path: String) -> bool:
+	if glb_path.is_empty():
+		return false
+	return not (glb_path in GENERIC_TROOP_GLBS)
+
+func is_duelable_character(char_id: String) -> bool:
+	var cid: String = char_id.strip_edges().to_lower()
+	if cid == "eldar_garamov" or cid == "vargan":
+		return false
+	return not get_character_glb(cid).is_empty()

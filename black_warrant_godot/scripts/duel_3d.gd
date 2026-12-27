@@ -290,19 +290,23 @@ func _build_duel_arena() -> void:
 			mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			add_child(mmi)
 
-	# 6 Watching Black Banner Soldiers standing outside the rope ring reacting to hits & parries!
-	for s_ang_deg: float in [20.0, 72.0, 160.0, 200.0, 288.0, 340.0]:
-		var srad: float = deg_to_rad(s_ang_deg)
+	# 6 Named Black Banner Officers watching outside the rope ring reacting to hits & parries (paused rigs = 0 CPU anim cost!)
+	var spec_ids: Array[String] = ["togrul_garamov", "roderic_vale", "garrick_morn", "seraphine_ashford", "torren_reed", "kael_draven"]
+	var spec_angs: Array[float] = [20.0, 72.0, 160.0, 200.0, 288.0, 340.0]
+	for si: int in range(spec_angs.size()):
+		var srad: float = deg_to_rad(spec_angs[si])
 		var sp := Vector3(cos(srad) * (RING_RADIUS + 1.55), 0.0, sin(srad) * (RING_RADIUS + 1.55))
 		var spec_rig := WeaponSocketRig.new()
 		spec_rig.position = sp
 		spec_rig.rotation.y = atan2(-sp.x, -sp.z)
 		add_child(spec_rig)
-		spec_rig.setup_character("res://assets/models/characters/char_black_banner_infantry.glb")
-		spec_rig.apply_armor_palette(Color(0.20, 0.22, 0.26), 0.72, 0.40)
-		spec_rig.set_stance_mode(&"halberd_guard")
-		spec_rig.equip_weapon(WeaponData.make_preset("wpn_black_banner_halberd"))
-		# Freeze spectator skeletal evaluation after stance pose settles (zero per-frame skinning cost!)
+		var sglb: String = Vault.get_character_glb(spec_ids[si])
+		if sglb.is_empty():
+			sglb = "res://assets/models/characters/char_black_banner_infantry.glb"
+		spec_rig.setup_character(sglb, false)
+		if spec_rig.skeleton != null:
+			spec_rig.skeleton.reset_bone_poses()
+		# Freeze spectator skeletal evaluation cleanly (zero per-frame skinning cost!)
 		spec_rig.set_anim_paused(true)
 		_spectators.append(spec_rig)
 
@@ -336,7 +340,16 @@ func start_duel(spec: Dictionary) -> void:
 	_duel_spec = spec.duplicate(true)
 	var is_spar: bool = bool(spec.get("is_spar", false))
 	var opp_hp: float = float(spec.get("opponent_hp", 140.0 if is_spar else 160.0))
-	var opp_glb: String = str(spec.get("opponent_glb", "res://assets/models/characters/char_black_banner_infantry.glb" if is_spar else "res://assets/models/characters/char_hostile_vanguard.glb"))
+	var opp_id: String = str(spec.get("opponent_id", ""))
+	var opp_name: String = str(spec.get("opponent_name", ""))
+	var opp_glb: String = str(spec.get("opponent_glb", ""))
+	if opp_glb.is_empty() and not opp_id.is_empty():
+		opp_glb = Vault.get_character_glb(opp_id)
+	if opp_glb.is_empty() and not opp_name.is_empty():
+		opp_glb = Vault.get_character_glb_by_name(opp_name)
+	if opp_glb.is_empty():
+		opp_glb = "res://assets/models/characters/char_cedric_ravenshield.glb" if is_spar else "res://assets/models/characters/char_hostile_vanguard.glb"
+	var is_custom_glb: bool = Vault.is_custom_sculpted_glb(opp_glb)
 	var opp_tint: Color = Color(0.20, 0.22, 0.27) if is_spar else Color(0.42, 0.14, 0.14)
 	var opp_arch: StringName = &"cedric" if is_spar else &"hostile"
 
@@ -370,13 +383,14 @@ func start_duel(spec: Dictionary) -> void:
 	eldar.set_keep_mouse_captured(true)
 	eldar.camera.make_current()
 
-	# Configure Opponent Rig & Duelist Combat State
+	# Configure Opponent Rig & Duelist Combat State (preserving full custom sculpted GLB textures!)
 	opp_root.position = Vector3(0.0, 0.0, -4.4)
 	opp_root.rotation = Vector3.ZERO
 	opp_rig.setup_character(opp_glb)
 	opp_rig.setup_locomotion_blend_tree()
-	opp_rig.apply_armor_palette(opp_tint, 0.72, 0.38)
-	opp_rig.apply_character_regalia(opp_arch)
+	if not is_custom_glb:
+		opp_rig.apply_armor_palette(opp_tint, 0.72, 0.38)
+		opp_rig.apply_character_regalia(opp_arch)
 	opp_rig.equip_weapon(WeaponData.make_preset("wpn_garamov_longsword"))
 	opp_rig.equip_weapon(WeaponData.make_preset("wpn_kite_shield"))
 	opp_combat.reset(opp_hp, true)
