@@ -415,7 +415,7 @@
       "atBlackthorneDay1": true,
       "isEldar": false,
       "artPath": "assets/art/characters/seraphine-ashford.jpg",
-      "summary": "Dame Seraphine Ashford is an elite Black Banner knight in her early thirties, 6 feet 1 inch tall, athletic, with dark hair, sharp grey eyes, and a thin scar across her chin. Office boundary: she commands the internal discipline, training and tactical execution of her elite company within the cavalry arm; Roderic commands the arm and Aldwin directs field deployment.",
+      "summary": "Dame Seraphine Ashford is an elite Black Banner knight in her early thirties, 6 feet 1 inch tall, athletic, with dark hair, sharp grey eyes, and a thin scar across her chin. Office boundary: she commands the internal discipline, training and tactical execution of her heavy/shock cavalry company within the cavalry arm; Roderic commands the arm and Aldwin directs field deployment.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -428,7 +428,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Dame Seraphine Ashford is an elite Black Banner knight in her early thirties, 6 feet 1 inch tall, athletic, with dark hair, sharp grey eyes, and a thin scar across her chin. She wears fitted dark-steel plate with crimson accents and carries a finely balanced longsword. Disciplined, proud, direct, and honorable, she earned her rank through demanding training and service. She clashes with Kael's reckless methods and challenges Lucien when his schemes risk soldiers without sufficient justification.\n\nQUICK REFERENCE SUMMARY: Disciplined and honorable knight commanding the Banner’s vanguard shock companies. She earned her position through exceptional swordplay and repeatedly challenges recklessness or schemes that place soldiers in needless danger.\n\nCOMMAND BOUNDARY: Seraphine leads her established elite knight/vanguard company within the Banner's cavalry arm. She owns its internal discipline, training, formation preparation and tactical execution after assignment. Roderic Vale commands the cavalry arm; Aldwin Crowe retains overall field-marshal deployment. Seraphine does not command all cavalry or independently commit the arm to an operation.",
+      "biography": "Dame Seraphine Ashford is an elite Black Banner knight in her early thirties, 6 feet 1 inch tall, athletic, with dark hair, sharp grey eyes, and a thin scar across her chin. She wears fitted dark-steel plate with crimson accents and carries a finely balanced longsword. Disciplined, proud, direct, and honorable, she earned her rank through demanding training and service. She clashes with Kael's reckless methods and challenges Lucien when his schemes risk soldiers without sufficient justification.\n\nQUICK REFERENCE SUMMARY: Disciplined and honorable knight commanding the Banner’s vanguard shock companies. She earned her position through exceptional swordplay and repeatedly challenges recklessness or schemes that place soldiers in needless danger.\n\nCOMMAND BOUNDARY: Seraphine leads her established heavy/shock cavalry company within the Banner's cavalry arm. She owns its internal discipline, training, formation preparation and tactical execution after assignment. Roderic Vale commands the cavalry arm; Aldwin Crowe retains overall field-marshal deployment. Seraphine does not command all cavalry or independently commit the arm to an operation.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_507",
       "archiveRecordIds": [
@@ -449,7 +449,7 @@
         "The Lady of the Elite Knights office",
         "Garamov Domain service",
         "Campaign Day 1 responsibilities",
-        "Exclusive scope: internal command, discipline, preparation and execution of her elite knight/vanguard company within Roderic's cavalry arm; not command of the whole cavalry arm."
+        "Exclusive scope: internal command, discipline, preparation and execution of her heavy/shock cavalry company within Roderic's cavalry arm; not command of the whole cavalry arm."
       ]
     },
     {
