@@ -127,8 +127,9 @@ func _build_columns() -> void:
 
 	var btn_dossier := Button.new()
 	btn_dossier.text = "Open Illuminated 2-Page Dossier"
-	btn_dossier.custom_minimum_size = Vector2(0, 40)
+	btn_dossier.custom_minimum_size = Vector2(0, 42)
 	UITokens.apply_gold_cta_style(btn_dossier)
+	btn_dossier.add_theme_font_size_override("font_size", 14)
 	btn_dossier.pressed.connect(func() -> void:
 		if not _active_char.is_empty():
 			dossier_book_requested.emit(_active_char)

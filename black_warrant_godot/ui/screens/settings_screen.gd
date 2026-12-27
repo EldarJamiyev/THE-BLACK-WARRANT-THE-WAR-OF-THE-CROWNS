@@ -187,8 +187,7 @@ func _ready() -> void:
 	b_save.icon = UITokens.icon("war_table")
 	b_save.expand_icon = false
 	b_save.custom_minimum_size = Vector2(275, 44)
-	UITokens.apply_gold_cta_style(b_save)
-	b_save.add_theme_font_override("font", UITokens.font_display())
+	UITokens.apply_gold_cta_style(b_save, true)
 	b_save.add_theme_font_size_override("font_size", 14)
 	b_save.pressed.connect(func() -> void:
 		GameSettings.save_settings()

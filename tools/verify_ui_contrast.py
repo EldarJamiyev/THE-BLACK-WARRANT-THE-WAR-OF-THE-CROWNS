@@ -140,8 +140,8 @@ def detect_gold_button_boxes(w: int, h: int, bpp: int, pix: bytearray) -> list:
         bw = (max_x - min_x + 1) * step
         bh = (max_y - min_y + 1) * step
         fill_ratio = count / max(1, (max_x - min_x + 1) * (max_y - min_y + 1))
-        # Filter to actual rectangular UI buttons (width >= 72px, height 22..72px, solid fill >= 0.55)
-        if bw >= 72 and 22 <= bh <= 72 and fill_ratio >= 0.55:
+        # Filter to actual rectangular UI buttons (width >= 72px, height 22..96px for 1x..2x HiDPI, solid fill >= 0.55)
+        if bw >= 72 and 22 <= bh <= 96 and fill_ratio >= 0.55:
             boxes.append((min_x * step, min_y * step, bw, bh))
     boxes.sort(key=lambda b: (b[1], b[0]))
     return boxes
@@ -218,31 +218,17 @@ def measure_box_contrast(w: int, h: int, bpp: int, pix: bytearray, box: tuple) -
     }
 
 
-def main():
-    args = sys.argv[1:]
-    if not args:
-        print(json.dumps({"error": "Usage: python tools/verify_ui_contrast.py <png_path> [--region x,y,w,h] [--min-ratio 4.5]"}))
-        sys.exit(2)
+DEFAULT_QA_SCREENS = [
+    "04_court_parley.png",
+    "09_settings_sovereign.png",
+    "16_party_troop_tree.png",
+    "17_road_encounter_modal.png",
+    "18_battle_aftermath_modal.png",
+    "19_duel_aftermath_modal.png",
+]
 
-    png_path = args[0]
-    min_ratio = 4.5
-    explicit_regions = []
-    i = 1
-    while i < len(args):
-        if args[i] == "--min-ratio" and i + 1 < len(args):
-            min_ratio = float(args[i + 1])
-            i += 2
-        elif args[i] == "--region" and i + 1 < len(args):
-            parts = [int(v) for v in args[i + 1].split(",")]
-            explicit_regions.append(tuple(parts))
-            i += 2
-        else:
-            i += 1
 
-    if not os.path.exists(png_path):
-        print(json.dumps({"error": f"PNG not found: {png_path}"}))
-        sys.exit(2)
-
+def audit_single_png(png_path: str, min_ratio: float, explicit_regions: list) -> dict:
     w, h, bpp, pix = decode_png(png_path)
     boxes = explicit_regions if explicit_regions else detect_gold_button_boxes(w, h, bpp, pix)
     measured = []
@@ -254,7 +240,7 @@ def main():
 
     failed = [m for m in measured if not m["pass"]]
     worst = min((m["contrast_ratio"] for m in measured), default=0.0)
-    summary = {
+    return {
         "tool": "verify_ui_contrast.py",
         "png": png_path,
         "resolution": [w, h],
@@ -266,8 +252,73 @@ def main():
         "all_pass": len(measured) > 0 and len(failed) == 0,
         "buttons": measured,
     }
-    print(json.dumps(summary, indent=2))
-    sys.exit(0 if summary["all_pass"] else 1)
+
+
+def main():
+    args = sys.argv[1:]
+    if not args:
+        print(json.dumps({"error": "Usage: python tools/verify_ui_contrast.py <png_path...> [--dir <qa_dir>] [--region x,y,w,h] [--min-ratio 4.5]"}))
+        sys.exit(2)
+
+    min_ratio = 4.5
+    explicit_regions = []
+    png_paths = []
+    qa_dir = None
+    i = 0
+    while i < len(args):
+        if args[i] == "--min-ratio" and i + 1 < len(args):
+            min_ratio = float(args[i + 1])
+            i += 2
+        elif args[i] == "--region" and i + 1 < len(args):
+            parts = [int(v) for v in args[i + 1].split(",")]
+            explicit_regions.append(tuple(parts))
+            i += 2
+        elif args[i] == "--dir" and i + 1 < len(args):
+            qa_dir = args[i + 1]
+            i += 2
+        else:
+            png_paths.append(args[i])
+            i += 1
+
+    if qa_dir is not None:
+        for fname in DEFAULT_QA_SCREENS:
+            p = os.path.join(qa_dir, fname)
+            if os.path.exists(p):
+                png_paths.append(p)
+
+    if not png_paths:
+        print(json.dumps({"error": "No target PNG files found."}))
+        sys.exit(2)
+
+    for p in png_paths:
+        if not os.path.exists(p):
+            print(json.dumps({"error": f"PNG not found: {p}"}))
+            sys.exit(2)
+
+    if len(png_paths) == 1:
+        summary = audit_single_png(png_paths[0], min_ratio, explicit_regions)
+        print(json.dumps(summary, indent=2))
+        sys.exit(0 if summary["all_pass"] else 1)
+
+    reports = [audit_single_png(p, min_ratio, explicit_regions) for p in png_paths]
+    total_detected = sum(r["buttons_detected"] for r in reports)
+    total_passed = sum(r["buttons_passed"] for r in reports)
+    total_failed = sum(r["buttons_failed"] for r in reports)
+    worst_all = min((r["worst_contrast_ratio"] for r in reports if r["buttons_detected"] > 0), default=0.0)
+    all_ok = all(r["all_pass"] for r in reports)
+    batch = {
+        "tool": "verify_ui_contrast.py",
+        "min_required_wcag_ratio": min_ratio,
+        "screens_audited": len(reports),
+        "total_buttons_detected": total_detected,
+        "total_buttons_passed": total_passed,
+        "total_buttons_failed": total_failed,
+        "worst_contrast_ratio": worst_all,
+        "all_pass": all_ok,
+        "screens": reports,
+    }
+    print(json.dumps(batch, indent=2))
+    sys.exit(0 if all_ok else 1)
 
 
 if __name__ == "__main__":

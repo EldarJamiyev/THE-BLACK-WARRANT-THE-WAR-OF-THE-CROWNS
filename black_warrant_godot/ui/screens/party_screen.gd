@@ -127,9 +127,9 @@ func refresh() -> void:
 				var up_def: Dictionary = TroopTreeData.get_def(up_id)
 				var b_up := Button.new()
 				b_up.text = "Promote → %s" % str(up_def.get("name", up_id)).split(" ")[-1]
-				b_up.custom_minimum_size = Vector2(148, 34)
+				b_up.custom_minimum_size = Vector2(166, 36)
 				UITokens.apply_gold_cta_style(b_up)
-				b_up.add_theme_font_size_override("font_size", 12)
+				b_up.add_theme_font_size_override("font_size", 14)
 				var from_cap: String = tid
 				var to_cap: String = up_id
 				b_up.pressed.connect(func() -> void:
@@ -198,8 +198,10 @@ func refresh() -> void:
 
 			var b_ran := Button.new()
 			b_ran.text = "Ransom All (+%d SM)" % (pcnt * int(pr.get("ransom_sm", 65)))
+			b_ran.custom_minimum_size = Vector2(0, 38)
 			b_ran.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			UITokens.apply_gold_cta_style(b_ran)
+			b_ran.add_theme_font_size_override("font_size", 15)
 			b_ran.pressed.connect(func() -> void:
 				CampaignState.ransom_prisoner(cap_pid)
 				refresh()

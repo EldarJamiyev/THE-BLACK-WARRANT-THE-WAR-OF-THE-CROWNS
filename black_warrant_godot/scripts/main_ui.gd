@@ -494,16 +494,16 @@ func _open_modal(title_text: String, sub_text: String, content: Control, compact
 		c.queue_free()
 	if _modal_frame != null:
 		if compact:
-			# Crisp centered 680px dialog card over subtle dimmed live 3D scene (zero black void!)
+			# Crisp centered 880x480 dialog card over subtle dimmed live 3D scene (fits 4-button encounters & battle aftermath cleanly inside frame!)
 			modal_backdrop.color = Color(0.03, 0.025, 0.02, 0.46)
 			_modal_frame.anchor_left = 0.5
 			_modal_frame.anchor_right = 0.5
 			_modal_frame.anchor_top = 0.5
 			_modal_frame.anchor_bottom = 0.5
-			_modal_frame.offset_left = -360
-			_modal_frame.offset_right = 360
-			_modal_frame.offset_top = -200
-			_modal_frame.offset_bottom = 200
+			_modal_frame.offset_left = -440
+			_modal_frame.offset_right = 440
+			_modal_frame.offset_top = -240
+			_modal_frame.offset_bottom = 240
 		else:
 			modal_backdrop.color = Color(0.03, 0.025, 0.02, 0.72)
 			_modal_frame.anchor_left = 0.08
@@ -861,16 +861,9 @@ func _on_duel_finished(victory: bool, stats: Dictionary) -> void:
 
 	var b_ret := Button.new()
 	b_ret.text = "Return to Great Hall" if _duel_return_to_keep else "Return to Campaign Map"
-	b_ret.focus_mode = Control.FOCUS_NONE
-	b_ret.custom_minimum_size = Vector2(228, 42)
-	b_ret.add_theme_stylebox_override("normal", UITokens.make_button_style(Color(0.76, 0.60, 0.28, 1.0), UITokens.BRASS_BRIGHT, 2))
-	b_ret.add_theme_stylebox_override("hover", UITokens.make_button_style(Color(0.84, 0.68, 0.34, 1.0), Color("#FFF0C0"), 2))
-	b_ret.add_theme_stylebox_override("pressed", UITokens.make_button_style(Color(0.66, 0.52, 0.24, 1.0), UITokens.BRASS_BRIGHT, 2))
-	b_ret.add_theme_color_override("font_color", Color("#140E08"))
-	b_ret.add_theme_color_override("font_hover_color", Color("#0B0704"))
-	b_ret.add_theme_color_override("font_pressed_color", Color("#140E08"))
-	b_ret.add_theme_color_override("font_focus_color", Color("#140E08"))
-	b_ret.add_theme_color_override("font_hover_pressed_color", Color("#0B0704"))
+	b_ret.custom_minimum_size = Vector2(256, 44)
+	UITokens.apply_gold_cta_style(b_ret, true)
+	b_ret.add_theme_font_size_override("font_size", 15)
 	b_ret.pressed.connect(func() -> void:
 		_close_modal()
 		_exit_duel()
@@ -951,24 +944,16 @@ func _on_battle_finished(victory: bool, enemy_name: String, f_loss: int, e_loss:
 	var sp_d: Dictionary = CampaignState.last_battle_spoils
 	var slbl := Label.new()
 	slbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	slbl.autowrap_mode = TextServer.AUTOWRAP_WORD
 	slbl.text = ("Spoils: +%d SM  ·  +%d Troop XP (%d Ready in [P] Party)  ·  %d Prisoners Captured  ·  MVP: %s" % [int(sp_d.get("loot_sm", 1500)), int(sp_d.get("xp_gained", 240)), int(sp_d.get("ready_upgrade", 2)), int(sp_d.get("prisoners", 2)), mvp_name] if victory else "Vanguard Regroups at Blackthorne Keep  ·  0 SM Spoils  ·  Chronicle Updated (%s)" % CampaignState.get_date_label())
 	UITokens.style_serif_label(slbl, 14, UITokens.INK_DARK)
 	spoils_card.add_child(slbl)
 
 	var btn_return := Button.new()
 	btn_return.text = "Return to Campaign Map"
-	btn_return.focus_mode = Control.FOCUS_NONE
 	btn_return.custom_minimum_size = Vector2(320, 46)
 	btn_return.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	btn_return.add_theme_stylebox_override("normal", UITokens.make_button_style(Color(0.76, 0.60, 0.28, 1.0), UITokens.BRASS_BRIGHT, 2))
-	btn_return.add_theme_stylebox_override("hover", UITokens.make_button_style(Color(0.84, 0.68, 0.34, 1.0), Color("#FFF0C0"), 2))
-	btn_return.add_theme_stylebox_override("pressed", UITokens.make_button_style(Color(0.66, 0.52, 0.24, 1.0), UITokens.BRASS_BRIGHT, 2))
-	btn_return.add_theme_color_override("font_color", Color("#140E08"))
-	btn_return.add_theme_color_override("font_hover_color", Color("#0B0704"))
-	btn_return.add_theme_color_override("font_pressed_color", Color("#140E08"))
-	btn_return.add_theme_color_override("font_focus_color", Color("#140E08"))
-	btn_return.add_theme_color_override("font_hover_pressed_color", Color("#0B0704"))
-	btn_return.add_theme_font_override("font", UITokens.font_display())
+	UITokens.apply_gold_cta_style(btn_return, true)
 	btn_return.add_theme_font_size_override("font_size", 15)
 	btn_return.pressed.connect(func() -> void:
 		_close_modal()
@@ -1533,6 +1518,40 @@ func _run_automated_qa_captures() -> void:
 	await get_tree().create_timer(0.40).timeout
 	get_viewport().get_texture().get_image().save_png(out_dir.path_join("16_party_troop_tree.png"))
 	print("[QA] Saved 16_party_troop_tree.png")
+	_close_modal()
+
+	# Slice 2.1 WCAG Pixel-Contrast QA Captures: Road Encounter (17), Battle Aftermath (18), Duel Aftermath (19)
+	_open_party_encounter_modal({
+		"id": "qa_raiders",
+		"name": "Northern Border Raiders",
+		"kind": "raider",
+		"hostile": true,
+		"strength": 18
+	}, true)
+	await get_tree().create_timer(0.30).timeout
+	get_viewport().get_texture().get_image().save_png(out_dir.path_join("17_road_encounter_modal.png"))
+	print("[QA] Saved 17_road_encounter_modal.png")
+	_close_modal()
+
+	_on_battle_finished(true, "Northern Border Raiders", 2, 10, "Grand Duke Eldar Garamov")
+	await get_tree().create_timer(0.30).timeout
+	get_viewport().get_texture().get_image().save_png(out_dir.path_join("18_battle_aftermath_modal.png"))
+	print("[QA] Saved 18_battle_aftermath_modal.png")
+	_close_modal()
+
+	_on_duel_finished(true, {
+		"opponent_name": "Marshal Cedric Ravenshield",
+		"is_spar": true,
+		"is_rematch": false,
+		"party_id": "",
+		"hits_landed": 5,
+		"perfect_parries": 2,
+		"guard_breaks": 1,
+		"damage_dealt": 140
+	})
+	await get_tree().create_timer(0.30).timeout
+	get_viewport().get_texture().get_image().save_png(out_dir.path_join("19_duel_aftermath_modal.png"))
+	print("[QA] Saved 19_duel_aftermath_modal.png")
 	_close_modal()
 
 	get_tree().quit()
