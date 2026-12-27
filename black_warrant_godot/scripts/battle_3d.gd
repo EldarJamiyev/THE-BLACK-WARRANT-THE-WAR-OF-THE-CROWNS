@@ -122,10 +122,10 @@ func apply_graphics_profile(prof: Dictionary) -> void:
 	var p_ratio: float = clampf(float(prof.get("particle_ratio", 1.0)), 0.30, 1.0)
 	if _battle_sun != null:
 		_battle_sun.directional_shadow_mode = (
-			DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if shadow_tier <= 1
+			DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if shadow_tier <= 2
 			else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 		)
-		var dists: Array[float] = [85.0, 120.0, 165.0, 200.0]
+		var dists: Array[float] = [56.0, 74.0, 125.0, 185.0]
 		_battle_sun.directional_shadow_max_distance = dists[clampi(shadow_tier, 0, 3)]
 	if _grass_mmi != null:
 		var grass_ranges: Array[float] = [46.0, 66.0, 84.0, 110.0]
@@ -294,14 +294,8 @@ func _build_sculpted_gorge_terrain() -> void:
 	t_body.collision_layer = 0
 
 func _load_organic_pine_lod_mesh() -> Mesh:
-	var lod_abs: String = ProjectSettings.globalize_path("res://assets_3d/black-pine-lod.glb")
-	if not FileAccess.file_exists(lod_abs):
-		return null
-	var doc := GLTFDocument.new()
-	var state := GLTFState.new()
-	if doc.append_from_file(lod_abs, state) != OK:
-		return null
-	var inst: Node = doc.generate_scene(state)
+	# Load via ResourceLoader so Godot uses BC7 VRAM-compressed imported scene textures
+	var inst: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/black-pine-lod.glb")
 	if inst == null:
 		return null
 	var found_mesh: Mesh = null
@@ -401,11 +395,12 @@ func _build_battle_forest_and_boulders() -> void:
 	mmi.multimesh = mm
 	if pmat != null:
 		mmi.material_override = pmat
+	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(mmi)
 
-	# MultiMesh of 48 real sculpted CC0 Poly Haven mossy granite riverbank boulders (1 draw call, zero SphereMesh rocks!)
+	# MultiMesh of 48 real sculpted CC0 Poly Haven mossy granite riverbank boulders (780-tri normal-mapped LOD -> 1 draw call, 0 GPU stall!)
 	var rock_mesh: Mesh = null
-	var boulder_tmp: Node3D = WeaponSocketRig.load_glb_instance("res://assets/models/props/prop_boulder/prop_boulder.gltf")
+	var boulder_tmp: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/props/river_boulder_lod.glb")
 	if boulder_tmp != null:
 		var rstack: Array[Node] = [boulder_tmp]
 		while not rstack.is_empty():
@@ -446,6 +441,7 @@ func _build_battle_forest_and_boulders() -> void:
 	bmmi.name = "RiverBoulders3D"
 	bmmi.multimesh = bmm
 	bmmi.material_override = rmat
+	bmmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(bmmi)
 
 	# MultiMesh of 1,400 alpha-tested crossed sedge grass tuft cards (zero solid jagged triangles!)
@@ -595,8 +591,8 @@ func _build_field_banners_and_barricades() -> void:
 		["res://assets/models/props/prop_barrel/prop_barrel.gltf", Vector3(-10.5, 0.0, 11.4), 1.05, 64.0],
 		["res://assets/models/props/prop_crate/prop_crate.gltf", Vector3(9.4, 0.0, 11.0), 1.25, -22.0],
 		["res://assets/models/props/prop_crate/prop_crate.gltf", Vector3(-9.2, 0.0, -11.0), 1.20, 35.0],
-		["res://assets/models/props/prop_boulder/prop_boulder.gltf", Vector3(-8.4, -0.22, 6.4), 1.45, 42.0],
-		["res://assets/models/props/prop_boulder/prop_boulder.gltf", Vector3(8.8, -0.24, -6.6), 1.60, 118.0],
+		["res://assets_3d/props/river_boulder_lod.glb", Vector3(-8.4, -0.22, 6.4), 1.45, 42.0],
+		["res://assets_3d/props/river_boulder_lod.glb", Vector3(8.8, -0.24, -6.6), 1.60, 118.0],
 		["res://assets_3d/props/medieval_tent.glb", Vector3(-15.5, -0.05, 19.5), 0.95, 32.0],
 		["res://assets_3d/props/medieval_tent.glb", Vector3(16.0, -0.05, -20.5), 0.95, -145.0],
 		["res://assets_3d/props/camp_fire.glb", Vector3(-12.2, -0.02, 18.0), 0.85, 0.0],
@@ -790,7 +786,8 @@ func _build_arena() -> void:
 	sun.shadow_bias = 0.03
 	sun.shadow_normal_bias = 1.5
 	sun.shadow_blur = 2.0
-	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	sun.directional_shadow_max_distance = 74.0
 	sun.rotation_degrees = Vector3(-20.0, -48.0, 0.0)
 	add_child(sun)
 	_battle_sun = sun
@@ -1070,6 +1067,7 @@ func _build_extra_biomes_and_flag() -> void:
 	var f_rocks := MeshInstance3D.new()
 	f_rocks.mesh = rock_st.commit()
 	f_rocks.material_override = rock_mat
+	f_rocks.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_forest_biome_root.add_child(f_rocks)
 
 	_forest_collider = StaticBody3D.new()

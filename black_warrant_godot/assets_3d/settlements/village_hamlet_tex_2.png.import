@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bece5kqgq7vhd"
-path="res://.godot/imported/village_hamlet_tex_2.png-0f55d418bdff4f988f2761d0e4cc6244.ctex"
+path.s3tc="res://.godot/imported/village_hamlet_tex_2.png-0f55d418bdff4f988f2761d0e4cc6244.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "930d2c923e9cc6a02a103ba34991a9f8"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets_3d/settlements/village_hamlet_tex_2.png"
-dest_files=["res://.godot/imported/village_hamlet_tex_2.png-0f55d418bdff4f988f2761d0e4cc6244.ctex"]
+dest_files=["res://.godot/imported/village_hamlet_tex_2.png-0f55d418bdff4f988f2761d0e4cc6244.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +43,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=2048
 detect_3d/compress_to=1

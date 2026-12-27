@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://lf3wt5pdq6sy"
-path="res://.godot/imported/char_champion_duelist_t_3.png-2c089374a7ba7384d6931219d2c4dab1.ctex"
+path.s3tc="res://.godot/imported/char_champion_duelist_t_3.png-2c089374a7ba7384d6931219d2c4dab1.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "0f13178bf512fe1b16aac907bd96a95b"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/char_champion_duelist_t_3.png"
-dest_files=["res://.godot/imported/char_champion_duelist_t_3.png-2c089374a7ba7384d6931219d2c4dab1.ctex"]
+dest_files=["res://.godot/imported/char_champion_duelist_t_3.png-2c089374a7ba7384d6931219d2c4dab1.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +43,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=2048
 detect_3d/compress_to=1

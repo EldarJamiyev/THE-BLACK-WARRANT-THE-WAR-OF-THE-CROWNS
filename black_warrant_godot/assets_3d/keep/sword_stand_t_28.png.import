@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://14c6ah4pn5oi"
-path="res://.godot/imported/sword_stand_t_28.png-6c3ef046d7b46d8ca4c84a357d0f280d.ctex"
+path.s3tc="res://.godot/imported/sword_stand_t_28.png-6c3ef046d7b46d8ca4c84a357d0f280d.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e24ed8007c718d3d280af011205971da"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets_3d/keep/sword_stand_t_28.png"
-dest_files=["res://.godot/imported/sword_stand_t_28.png-6c3ef046d7b46d8ca4c84a357d0f280d.ctex"]
+dest_files=["res://.godot/imported/sword_stand_t_28.png-6c3ef046d7b46d8ca4c84a357d0f280d.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +43,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=2048
 detect_3d/compress_to=1

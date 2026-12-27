@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bhw6dchtmlykh"
-path="res://.godot/imported/char_seraphine_ashford_tex_17.png-9491bba404e1c8afad8e4978ad841e15.ctex"
+path.s3tc="res://.godot/imported/char_seraphine_ashford_tex_17.png-9491bba404e1c8afad8e4978ad841e15.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5d175f1b050b0e3284ef73df1a4fe868"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/char_seraphine_ashford_tex_17.png"
-dest_files=["res://.godot/imported/char_seraphine_ashford_tex_17.png-9491bba404e1c8afad8e4978ad841e15.ctex"]
+dest_files=["res://.godot/imported/char_seraphine_ashford_tex_17.png-9491bba404e1c8afad8e4978ad841e15.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +43,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=2048
 detect_3d/compress_to=1

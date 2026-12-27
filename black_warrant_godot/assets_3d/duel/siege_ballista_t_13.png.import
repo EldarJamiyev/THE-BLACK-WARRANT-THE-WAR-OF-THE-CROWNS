@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b3cumg4p0f3ei"
-path="res://.godot/imported/siege_ballista_t_13.png-0e2758b820bff26d8592775da2b2b7e8.ctex"
+path.s3tc="res://.godot/imported/siege_ballista_t_13.png-0e2758b820bff26d8592775da2b2b7e8.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "a5a247e08a139a3e292ce54bdb15371a"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets_3d/duel/siege_ballista_t_13.png"
-dest_files=["res://.godot/imported/siege_ballista_t_13.png-0e2758b820bff26d8592775da2b2b7e8.ctex"]
+dest_files=["res://.godot/imported/siege_ballista_t_13.png-0e2758b820bff26d8592775da2b2b7e8.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +43,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=2048
 detect_3d/compress_to=1

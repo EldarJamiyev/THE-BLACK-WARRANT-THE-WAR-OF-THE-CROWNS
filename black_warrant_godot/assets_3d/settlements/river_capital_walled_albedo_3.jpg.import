@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cw85pytcms2q8"
-path="res://.godot/imported/river_capital_walled_albedo_3.jpg-50a8d97312479116dd15b3726e96d548.ctex"
+path.s3tc="res://.godot/imported/river_capital_walled_albedo_3.jpg-50a8d97312479116dd15b3726e96d548.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "56d770e8a8033fa04096033b63d79772"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets_3d/settlements/river_capital_walled_albedo_3.jpg"
-dest_files=["res://.godot/imported/river_capital_walled_albedo_3.jpg-50a8d97312479116dd15b3726e96d548.ctex"]
+dest_files=["res://.godot/imported/river_capital_walled_albedo_3.jpg-50a8d97312479116dd15b3726e96d548.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +43,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=2048
 detect_3d/compress_to=1

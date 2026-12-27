@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cllf5o6mn22of"
-path="res://.godot/imported/mounted_eldar_mortuus_tex_8.png-5a9de2c7f44b668a2d1b44c49b80f7eb.ctex"
+path.s3tc="res://.godot/imported/mounted_eldar_mortuus_tex_8.png-5a9de2c7f44b668a2d1b44c49b80f7eb.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7854adeda4eda0c7403a48c4f1bf095b"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets_3d/parties/mounted_eldar_mortuus_tex_8.png"
-dest_files=["res://.godot/imported/mounted_eldar_mortuus_tex_8.png-5a9de2c7f44b668a2d1b44c49b80f7eb.ctex"]
+dest_files=["res://.godot/imported/mounted_eldar_mortuus_tex_8.png-5a9de2c7f44b668a2d1b44c49b80f7eb.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +43,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=2048
 detect_3d/compress_to=1

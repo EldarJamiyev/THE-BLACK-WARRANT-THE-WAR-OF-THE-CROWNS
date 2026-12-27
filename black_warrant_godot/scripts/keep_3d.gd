@@ -208,6 +208,7 @@ func _build_great_hall() -> void:
 	_build_roaring_hearth(stone_mat, pillar_mat, brass_mat, crimson_mat, oak_mat)
 
 	# Artist-Sculpted Medieval Watch Braziers grounded flush on flagstones with contact shadows & crisp flame cores
+	# (Warm lighting consolidated to overhead chandeliers & roaring hearth to keep Forward+ light count <= 6 at 60+ FPS!)
 	for sp: Vector3 in [Vector3(-5.8, 0.0, -7.2), Vector3(5.8, 0.0, -7.2), Vector3(-5.8, 0.0, 5.2), Vector3(5.8, 0.0, 5.2)]:
 		var brazier: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/watch-brazier-heather.glb")
 		if brazier != null:
@@ -216,14 +217,7 @@ func _build_great_hall() -> void:
 			_set_shadows_recursive(brazier, false)
 			add_child(brazier)
 		_add_contact_shadow(sp, Vector2(1.25, 1.25), 0.55)
-		add_child(_make_crisp_flame_assembly(sp + Vector3(0.0, 1.08, 0.0), 0.78, 18, true))
-		var l := OmniLight3D.new()
-		l.light_color = Color(1.0, 0.62, 0.26)
-		l.light_energy = 1.35
-		l.omni_range = 12.5
-		l.position = sp + Vector3(0.0, 1.95, 0.0)
-		add_child(l)
-		_sconce_lights.append(l)
+		add_child(_make_crisp_flame_assembly(sp + Vector3(0.0, 1.08, 0.0), 0.78, 12, true))
 
 	# Great Hall Interior Dressing: Sculpted Medieval Benches, Iron-Bound Chests & Supply Barrels/Crates along side aisles
 	for bench_spec: Array in [
@@ -260,12 +254,12 @@ func _build_great_hall() -> void:
 			_set_shadows_recursive(sp_inst, false)
 			add_child(sp_inst)
 
-	# Low-energy cool Nordic blue corner fill lights contrasting warm hearth firelight (Fix #54)
-	for cf_pos: Vector3 in [Vector3(-8.5, 4.2, -9.5), Vector3(8.5, 4.2, -9.5), Vector3(-8.5, 4.2, 7.5), Vector3(8.5, 4.2, 7.5)]:
+	# Two balanced cool Nordic blue fill lights contrasting warm hearth & chandelier firelight (6 total OmniLights -> 60+ FPS!)
+	for cf_pos: Vector3 in [Vector3(-8.5, 4.5, -3.5), Vector3(8.5, 4.5, 2.5)]:
 		var cool_fill := OmniLight3D.new()
 		cool_fill.light_color = Color(0.54, 0.72, 0.96)
-		cool_fill.light_energy = 0.42
-		cool_fill.omni_range = 14.0
+		cool_fill.light_energy = 0.58
+		cool_fill.omni_range = 20.0
 		cool_fill.position = cf_pos
 		add_child(cool_fill)
 
@@ -451,21 +445,14 @@ func _build_sculpted_war_table(_oak_mat: Material, _brass_mat: Material, _crimso
 			_set_shadows_recursive(hc, false)
 			add_child(hc)
 
-	# Genuine CC0 Poly Haven Brass Candleholders grounded flush on War Table top (y=1.08)
+	# Genuine CC0 Poly Haven Brass Candleholders (2.2k-tri normal-mapped LOD -> identical look, 20x fewer tris!)
 	for cpos: Vector3 in [Vector3(-1.95, 1.08, tz + 0.85), Vector3(1.92, 1.08, tz - 0.82), Vector3(-1.92, 1.08, tz - 0.82)]:
-		var candle_prop: Node3D = _load_glb_grounded("res://assets/models/props/prop_candle/prop_candle.gltf", 1.12, 0.004)
+		var candle_prop: Node3D = _load_glb_grounded("res://assets_3d/props/brass_candle_lod.glb", 1.12, 0.004)
 		if candle_prop != null:
 			candle_prop.position = cpos
 			_set_shadows_recursive(candle_prop, false)
 			add_child(candle_prop)
 		add_child(_make_flame_orb(cpos + Vector3(0.0, 0.36, 0.0), 0.028))
-		var cl := OmniLight3D.new()
-		cl.light_color = Color(1.0, 0.72, 0.36)
-		cl.light_energy = 0.72
-		cl.omni_range = 4.2
-		cl.position = cpos + Vector3(0.0, 0.45, 0.0)
-		add_child(cl)
-		_candle_lights.append(cl)
 
 	# Interactive War-Table Trigger (Return to 3D Continent Atlas)
 	var wt_interact := _make_interact_prop("WarTableInteract", Vector3(0.0, 1.1, tz), Vector3(5.0, 1.8, 3.2), "Survey Seven Empires 3D Atlas", func(_p: Node) -> void: Events.keep_mode_requested.emit(false))

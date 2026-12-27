@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://by62h1x1eia0e"
-path="res://.godot/imported/archery_target_t_8.png-0dc8132e118be0e1c277a1b0f0590310.ctex"
+path.s3tc="res://.godot/imported/archery_target_t_8.png-0dc8132e118be0e1c277a1b0f0590310.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d12b9ea70410b784328f3a56eb8bd37c"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets_3d/duel/archery_target_t_8.png"
-dest_files=["res://.godot/imported/archery_target_t_8.png-0dc8132e118be0e1c277a1b0f0590310.ctex"]
+dest_files=["res://.godot/imported/archery_target_t_8.png-0dc8132e118be0e1c277a1b0f0590310.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +43,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=2048
 detect_3d/compress_to=1

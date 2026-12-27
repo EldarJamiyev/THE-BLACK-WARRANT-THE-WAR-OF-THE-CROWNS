@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dy41jjn8r1xp4"
-path="res://.godot/imported/char_black_banner_infantry_Main_Project_baseColor.png-ef2b01951ffb383f55c16ec72cf372c0.ctex"
+path.s3tc="res://.godot/imported/char_black_banner_infantry_Main_Project_baseColor.png-ef2b01951ffb383f55c16ec72cf372c0.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "9ebcfab8c747040a6ba18f1224762db0"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/char_black_banner_infantry_Main_Project_baseColor.png"
-dest_files=["res://.godot/imported/char_black_banner_infantry_Main_Project_baseColor.png-ef2b01951ffb383f55c16ec72cf372c0.ctex"]
+dest_files=["res://.godot/imported/char_black_banner_infantry_Main_Project_baseColor.png-ef2b01951ffb383f55c16ec72cf372c0.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +43,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=2048
 detect_3d/compress_to=1

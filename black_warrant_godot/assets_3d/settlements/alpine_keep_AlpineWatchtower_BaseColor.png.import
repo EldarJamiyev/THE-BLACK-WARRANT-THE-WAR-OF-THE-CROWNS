@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://e2omk3n5wyrk"
-path="res://.godot/imported/alpine_keep_AlpineWatchtower_BaseColor.png-eeeff1b45ecdeccf16ace2b2b0641d42.ctex"
+path.s3tc="res://.godot/imported/alpine_keep_AlpineWatchtower_BaseColor.png-eeeff1b45ecdeccf16ace2b2b0641d42.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "cba9ed26b54624ba57c84412d6fe9c17"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets_3d/settlements/alpine_keep_AlpineWatchtower_BaseColor.png"
-dest_files=["res://.godot/imported/alpine_keep_AlpineWatchtower_BaseColor.png-eeeff1b45ecdeccf16ace2b2b0641d42.ctex"]
+dest_files=["res://.godot/imported/alpine_keep_AlpineWatchtower_BaseColor.png-eeeff1b45ecdeccf16ace2b2b0641d42.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +43,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=2048
 detect_3d/compress_to=1

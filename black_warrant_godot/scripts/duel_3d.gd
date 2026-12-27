@@ -58,13 +58,6 @@ func _build_duel_arena() -> void:
 	sun.rotation_degrees = Vector3(-22.0, -42.0, 0.0)
 	add_child(sun)
 
-	var cool_fill := DirectionalLight3D.new()
-	cool_fill.light_color = Color(0.56, 0.72, 0.94)
-	cool_fill.light_energy = 0.36
-	cool_fill.shadow_enabled = false
-	cool_fill.rotation_degrees = Vector3(-35.0, 138.0, 0.0)
-	add_child(cool_fill)
-
 	# Ground collider + packed courtyard earth/slate floor
 	var gbody := StaticBody3D.new()
 	gbody.name = "DuelFloorCollider"
@@ -120,18 +113,29 @@ func _build_duel_arena() -> void:
 	fence_body.name = "DuelRingBoundary"
 	fence_body.collision_layer = 1
 
+	# Single-draw-call MultiMesh for all 16 sculpted Medieval Timber Ring Fences!
+	var fence_mesh: Mesh = null
+	var fence_mat: Material = null
+	var f_tmp: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/duel/courtyard_fence.glb")
+	if f_tmp != null:
+		var fstack: Array[Node] = [f_tmp]
+		while not fstack.is_empty():
+			var cur: Node = fstack.pop_back() as Node
+			if cur is MeshInstance3D and (cur as MeshInstance3D).mesh != null:
+				fence_mesh = (cur as MeshInstance3D).mesh.duplicate() as Mesh
+				fence_mat = (cur as MeshInstance3D).get_active_material(0)
+				break
+			for ch: Node in cur.get_children():
+				fstack.append(ch)
+		f_tmp.free()
+
 	var segs: int = 16
+	var f_xfs: Array[Transform3D] = []
 	for i: int in range(segs):
 		var a0: float = float(i) * TAU / float(segs)
 		var a1: float = float(i + 1) * TAU / float(segs)
 		var mid_a: float = (a0 + a1) * 0.5
-		# Artist-sculpted Medieval Timber Ring Fence (Zero CylinderMesh fence posts!)
-		var f_inst: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/duel/courtyard_fence.glb")
-		if f_inst != null:
-			f_inst.position = Vector3(cos(mid_a) * (RING_RADIUS + 0.32), 0.0, sin(mid_a) * (RING_RADIUS + 0.32))
-			f_inst.rotation.y = -mid_a + PI * 0.5
-			f_inst.scale = Vector3(1.25, 1.05, 1.0)
-			add_child(f_inst)
+		f_xfs.append(Transform3D(Basis(Vector3.UP, -mid_a + PI * 0.5).scaled(Vector3(1.25, 1.05, 1.0)), Vector3(cos(mid_a) * (RING_RADIUS + 0.32), 0.0, sin(mid_a) * (RING_RADIUS + 0.32))))
 		# Boundary box segment
 		var wcol := CollisionShape3D.new()
 		var wbox := BoxShape3D.new()
@@ -140,10 +144,24 @@ func _build_duel_arena() -> void:
 		wcol.position = Vector3(cos(mid_a) * (RING_RADIUS + 0.15), 1.2, sin(mid_a) * (RING_RADIUS + 0.15))
 		wcol.rotation.y = -mid_a + PI * 0.5
 		fence_body.add_child(wcol)
+	if fence_mesh != null:
+		var fmm := MultiMesh.new()
+		fmm.transform_format = MultiMesh.TRANSFORM_3D
+		fmm.mesh = fence_mesh
+		fmm.instance_count = f_xfs.size()
+		for fi: int in range(f_xfs.size()):
+			fmm.set_instance_transform(fi, f_xfs[fi])
+		var fmmi := MultiMeshInstance3D.new()
+		fmmi.name = "DuelRingFencesMMI"
+		fmmi.multimesh = fmm
+		if fence_mat != null:
+			fmmi.material_override = fence_mat
+		fmmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(fmmi)
 	add_child(fence_body)
 	_arena_bodies.append(fence_body)
 
-	# 4 Flickering Artist-Sculpted Courtyard Watch Braziers around the Duel Ring with crisp vertical fire seated in bowl!
+	# 4 Flickering Artist-Sculpted Courtyard Watch Braziers around the Duel Ring (2 alternating OmniLights for optimal Forward+ perf)
 	for b_ang_deg: float in [45.0, 135.0, 225.0, 315.0]:
 		var rad: float = deg_to_rad(b_ang_deg)
 		var bp := Vector3(cos(rad) * (RING_RADIUS + 1.4), 0.0, sin(rad) * (RING_RADIUS + 1.4))
@@ -155,37 +173,51 @@ func _build_duel_arena() -> void:
 		var fl: GPUParticles3D = _make_courtyard_brazier_flame(bp + Vector3(0.0, 1.08, 0.0))
 		add_child(fl)
 		_brazier_flames.append(fl)
-		var bl := OmniLight3D.new()
-		bl.light_color = Color(1.0, 0.60, 0.24)
-		bl.light_energy = 1.25
-		bl.omni_range = 13.0
-		bl.shadow_enabled = false
-		bl.position = bp + Vector3(0.0, 1.65, 0.0)
-		add_child(bl)
-		_brazier_lights.append(bl)
+		if b_ang_deg == 45.0 or b_ang_deg == 225.0:
+			var bl := OmniLight3D.new()
+			bl.light_color = Color(1.0, 0.60, 0.24)
+			bl.light_energy = 1.45
+			bl.omni_range = 18.0
+			bl.shadow_enabled = false
+			bl.position = bp + Vector3(0.0, 1.65, 0.0)
+			add_child(bl)
+			_brazier_lights.append(bl)
 
-	# Artist-Sculpted Blackthorne Castle Courtyard Stone Wall Ring (weathered northern castle masonry) + North Arched Gatehouse!
+	# Single-draw-call MultiMesh for all 15 Sculpted Castle Courtyard Stone Walls + North Arched Gatehouse!
 	var wall_r: float = RING_RADIUS + 4.8
 	var wall_segs: int = 16
 	var dark_wall_mat: StandardMaterial3D = Vault.make_pbr_material("castle_stone", Color(0.46, 0.44, 0.42), Vector3(0.42, 0.42, 0.42), true, 0.90, 0.02, 1.15)
+	var wall_mesh: Mesh = null
+	var w_tmp: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/duel/castle_wall_seg.glb")
+	if w_tmp != null:
+		var wstack: Array[Node] = [w_tmp]
+		while not wstack.is_empty():
+			var cur: Node = wstack.pop_back() as Node
+			if cur is MeshInstance3D and (cur as MeshInstance3D).mesh != null:
+				wall_mesh = (cur as MeshInstance3D).mesh.duplicate() as Mesh
+				break
+			for ch: Node in cur.get_children():
+				wstack.append(ch)
+		w_tmp.free()
+	var w_xfs: Array[Transform3D] = []
 	for wi: int in range(wall_segs):
 		var wa: float = float(wi) * TAU / float(wall_segs)
-		# Leave north gatehouse opening clear at wa ~ 3*PI/2 (-Z)
 		if absf(sin(wa) + 1.0) < 0.08 and absf(cos(wa)) < 0.42:
 			continue
-		var wseg: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/duel/castle_wall_seg.glb")
-		if wseg != null:
-			wseg.position = Vector3(cos(wa) * wall_r, 0.0, sin(wa) * wall_r)
-			wseg.rotation.y = -wa + PI * 0.5
-			wseg.scale = Vector3(1.18, 1.15, 1.15)
-			var wstack: Array[Node] = [wseg]
-			while not wstack.is_empty():
-				var cur: Node = wstack.pop_back() as Node
-				if cur is MeshInstance3D:
-					(cur as MeshInstance3D).material_override = dark_wall_mat
-				for ch: Node in cur.get_children():
-					wstack.append(ch)
-			add_child(wseg)
+		w_xfs.append(Transform3D(Basis(Vector3.UP, -wa + PI * 0.5).scaled(Vector3(1.18, 1.15, 1.15)), Vector3(cos(wa) * wall_r, 0.0, sin(wa) * wall_r)))
+	if wall_mesh != null:
+		var wmm := MultiMesh.new()
+		wmm.transform_format = MultiMesh.TRANSFORM_3D
+		wmm.mesh = wall_mesh
+		wmm.instance_count = w_xfs.size()
+		for wi2: int in range(w_xfs.size()):
+			wmm.set_instance_transform(wi2, w_xfs[wi2])
+		var wmmi := MultiMeshInstance3D.new()
+		wmmi.name = "DuelCourtyardWallsMMI"
+		wmmi.multimesh = wmm
+		wmmi.material_override = dark_wall_mat
+		wmmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(wmmi)
 
 	var gate_inst: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/duel/castle_gatehouse.glb")
 	if gate_inst != null:
@@ -214,53 +246,49 @@ func _build_duel_arena() -> void:
 			cp.scale = Vector3.ONE * float(cprop[3])
 			add_child(cp)
 
-	# Single-draw-call real alpha-card Nordic Spruce backdrop ring BEHIND courtyard walls (loaded directly via GLTFDocument — ZERO stacked cones!)
-	var lod_abs: String = ProjectSettings.globalize_path("res://assets_3d/black-pine-lod.glb")
-	if FileAccess.file_exists(lod_abs):
-		var doc := GLTFDocument.new()
-		var state := GLTFState.new()
-		if doc.append_from_file(lod_abs, state) == OK:
-			var pine_inst: Node = doc.generate_scene(state)
-			if pine_inst != null:
-				var pine_mesh: Mesh = null
-				var stack: Array[Node] = [pine_inst]
-				while not stack.is_empty():
-					var cur: Node = stack.pop_back() as Node
-					if cur is MeshInstance3D and (cur as MeshInstance3D).mesh != null:
-						pine_mesh = (cur as MeshInstance3D).mesh.duplicate() as Mesh
-						break
-					for c: Node in cur.get_children():
-						stack.append(c)
-				pine_inst.free()
-				if pine_mesh != null:
-					for s_i: int in range(pine_mesh.get_surface_count()):
-						var smat: Material = pine_mesh.surface_get_material(s_i)
-						if smat is BaseMaterial3D:
-							var bm: BaseMaterial3D = smat.duplicate() as BaseMaterial3D
-							bm.cull_mode = BaseMaterial3D.CULL_DISABLED
-							bm.roughness = maxf(0.84, bm.roughness)
-							bm.backlight_enabled = true
-							bm.backlight = Color(0.20, 0.28, 0.15)
-							if bm.albedo_texture != null:
-								bm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
-								bm.alpha_scissor_threshold = 0.36
-							pine_mesh.surface_set_material(s_i, bm)
-					var rng := RandomNumberGenerator.new()
-					rng.seed = 202624
-					var mm := MultiMesh.new()
-					mm.transform_format = MultiMesh.TRANSFORM_3D
-					mm.mesh = pine_mesh
-					mm.instance_count = 30
-					for i: int in range(30):
-						var ang: float = float(i) * TAU / 30.0 + rng.randf_range(-0.08, 0.08)
-						var dist_t: float = rng.randf_range(21.5, 31.0)
-						var sc: float = rng.randf_range(8.4, 12.2)
-						var xf := Transform3D(Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(Vector3(sc * 1.38, sc * 0.94, sc * 1.38)), Vector3(cos(ang) * dist_t, -0.2, sin(ang) * dist_t))
-						mm.set_instance_transform(i, xf)
-					var mmi := MultiMeshInstance3D.new()
-					mmi.name = "DuelForestRing3D"
-					mmi.multimesh = mm
-					add_child(mmi)
+	# Single-draw-call real alpha-card Nordic Spruce backdrop ring BEHIND courtyard walls (BC7 VRAM-compressed!)
+	var pine_inst: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/black-pine-lod.glb")
+	if pine_inst != null:
+		var pine_mesh: Mesh = null
+		var stack: Array[Node] = [pine_inst]
+		while not stack.is_empty():
+			var cur: Node = stack.pop_back() as Node
+			if cur is MeshInstance3D and (cur as MeshInstance3D).mesh != null:
+				pine_mesh = (cur as MeshInstance3D).mesh.duplicate() as Mesh
+				break
+			for c: Node in cur.get_children():
+				stack.append(c)
+		pine_inst.free()
+		if pine_mesh != null:
+			for s_i: int in range(pine_mesh.get_surface_count()):
+				var smat: Material = pine_mesh.surface_get_material(s_i)
+				if smat is BaseMaterial3D:
+					var bm: BaseMaterial3D = smat.duplicate() as BaseMaterial3D
+					bm.cull_mode = BaseMaterial3D.CULL_DISABLED
+					bm.roughness = maxf(0.84, bm.roughness)
+					bm.backlight_enabled = true
+					bm.backlight = Color(0.20, 0.28, 0.15)
+					if bm.albedo_texture != null:
+						bm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+						bm.alpha_scissor_threshold = 0.36
+					pine_mesh.surface_set_material(s_i, bm)
+			var rng := RandomNumberGenerator.new()
+			rng.seed = 202624
+			var mm := MultiMesh.new()
+			mm.transform_format = MultiMesh.TRANSFORM_3D
+			mm.mesh = pine_mesh
+			mm.instance_count = 30
+			for i: int in range(30):
+				var ang: float = float(i) * TAU / 30.0 + rng.randf_range(-0.08, 0.08)
+				var dist_t: float = rng.randf_range(21.5, 31.0)
+				var sc: float = rng.randf_range(8.4, 12.2)
+				var xf := Transform3D(Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(Vector3(sc * 1.38, sc * 0.94, sc * 1.38)), Vector3(cos(ang) * dist_t, -0.2, sin(ang) * dist_t))
+				mm.set_instance_transform(i, xf)
+			var mmi := MultiMeshInstance3D.new()
+			mmi.name = "DuelForestRing3D"
+			mmi.multimesh = mm
+			mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			add_child(mmi)
 
 	# 6 Watching Black Banner Soldiers standing outside the rope ring reacting to hits & parries!
 	for s_ang_deg: float in [20.0, 72.0, 160.0, 200.0, 288.0, 340.0]:
@@ -274,6 +302,10 @@ func _build_duel_arena() -> void:
 		spec_rig.apply_armor_palette(Color(0.20, 0.22, 0.26), 0.72, 0.40)
 		spec_rig.set_stance_mode(&"halberd_guard")
 		spec_rig.equip_weapon(WeaponData.make_preset("wpn_black_banner_halberd"))
+		# Freeze spectator skeletal evaluation after stance pose settles (zero per-frame skinning cost!)
+		spec_rig.set_process(false)
+		if spec_rig.anim_player != null:
+			spec_rig.anim_player.active = false
 		_spectators.append(spec_rig)
 
 func _spawn_duelists() -> void:

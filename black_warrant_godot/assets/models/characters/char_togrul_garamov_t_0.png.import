@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://mgs5185q2wlp"
-path="res://.godot/imported/char_togrul_garamov_t_0.png-eef4509c87320d410cc8d1c6d0fb9cbe.ctex"
+path.s3tc="res://.godot/imported/char_togrul_garamov_t_0.png-eef4509c87320d410cc8d1c6d0fb9cbe.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d68e16662a628f16b19bbe5e381e7c82"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/char_togrul_garamov_t_0.png"
-dest_files=["res://.godot/imported/char_togrul_garamov_t_0.png-eef4509c87320d410cc8d1c6d0fb9cbe.ctex"]
+dest_files=["res://.godot/imported/char_togrul_garamov_t_0.png-eef4509c87320d410cc8d1c6d0fb9cbe.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +43,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=2048
 detect_3d/compress_to=1

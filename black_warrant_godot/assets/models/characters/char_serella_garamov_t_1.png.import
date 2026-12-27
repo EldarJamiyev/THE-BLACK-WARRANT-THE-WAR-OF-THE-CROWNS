@@ -2,13 +2,10 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b3epb6exesgfe"
+uid="uid://bdhch141vuaho"
 path="res://.godot/imported/char_serella_garamov_t_1.png-b1899a5c5be3f878130cb3de6dc932dc.ctex"
 metadata={
 "vram_texture": false
-}
-generator_parameters={
-"md5": "79b779cabb7550a88a21dc90fad4f4af"
 }
 
 [deps]
@@ -27,7 +24,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5

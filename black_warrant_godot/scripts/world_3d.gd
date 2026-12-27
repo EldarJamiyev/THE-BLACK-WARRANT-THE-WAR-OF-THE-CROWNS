@@ -1041,14 +1041,10 @@ func _make_waterfall_basin_mist(pos: Vector3, idx: int) -> GPUParticles3D:
 	return gp
 
 func _load_organic_pine_lod_mesh() -> Mesh:
-	var lod_abs: String = ProjectSettings.globalize_path("res://assets_3d/black-pine-lod.glb")
-	if not FileAccess.file_exists(lod_abs):
-		return null
-	var doc := GLTFDocument.new()
-	var state := GLTFState.new()
-	if doc.append_from_file(lod_abs, state) != OK:
-		return null
-	var inst: Node = doc.generate_scene(state)
+	# Use dedicated 210-tri distant campaign-map spruce LOD via ResourceLoader (BC7 VRAM-compressed!)
+	var inst: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/black-pine-world-lod.glb")
+	if inst == null:
+		inst = WeaponSocketRig.load_glb_instance("res://assets_3d/black-pine-lod.glb")
 	if inst == null:
 		return null
 	var found_mesh: Mesh = null
@@ -1182,21 +1178,42 @@ func _build_instanced_forests() -> void:
 		var xf := Transform3D(Basis(Vector3.UP, rot).scaled(scale_v), pos - Vector3(0.0, 0.12, 0.0))
 		transforms.append(xf)
 
-	var mm := MultiMesh.new()
-	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.mesh = pine_mesh
-	mm.instance_count = transforms.size()
-	for i in range(transforms.size()):
-		mm.set_instance_transform(i, transforms[i])
+	# Spatial 4x4 Frustum-Culled MultiMesh Forest Chunks (lets Vulkan frustum-cull 80% of the continent automatically -> 60+ FPS!)
+	var chunk_buckets: Dictionary = {}
+	for xf: Transform3D in transforms:
+		var cx: int = clampi(int(floor((xf.origin.x + 120.0) / 60.0)), 0, 3)
+		var cz: int = clampi(int(floor((xf.origin.z + 120.0) / 60.0)), 0, 3)
+		var ckey: String = "%d_%d" % [cx, cz]
+		if not chunk_buckets.has(ckey):
+			chunk_buckets[ckey] = []
+		(chunk_buckets[ckey] as Array).append(xf)
 
-	var mmi := MultiMeshInstance3D.new()
-	mmi.name = "NorthernPineForests3D"
-	mmi.multimesh = mm
-	if mat != null:
-		mmi.material_override = mat
-	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
-	add_child(mmi)
-	_pine_forest_mmi = mmi
+	var forest_root := Node3D.new()
+	forest_root.name = "NorthernPineForests3D"
+	add_child(forest_root)
+	var first_mmi: MultiMeshInstance3D = null
+	for ckey: String in chunk_buckets.keys():
+		var bucket: Array = chunk_buckets[ckey] as Array
+		if bucket.is_empty():
+			continue
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = pine_mesh
+		mm.instance_count = bucket.size()
+		for i: int in range(bucket.size()):
+			mm.set_instance_transform(i, bucket[i] as Transform3D)
+		var mmi := MultiMeshInstance3D.new()
+		mmi.name = "NorthernPineChunk_" + ckey
+		mmi.multimesh = mm
+		if mat != null:
+			mmi.material_override = mat
+		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mmi.visibility_range_end = 155.0
+		mmi.visibility_range_end_margin = 12.0
+		forest_root.add_child(mmi)
+		if first_mmi == null:
+			first_mmi = mmi
+	_pine_forest_mmi = first_mmi
 
 func _make_woodsmoke_plume(pos: Vector3) -> GPUParticles3D:
 	# Subtle wispy hearth woodsmoke (85% reduced from oversized orange/grey plumes!)

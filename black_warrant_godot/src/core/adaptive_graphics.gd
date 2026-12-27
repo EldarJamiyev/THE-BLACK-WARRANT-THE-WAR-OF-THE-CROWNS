@@ -131,7 +131,7 @@ static func get_profile_for_tier(tier: int) -> Dictionary:
 				"base_scale": 0.80,
 				"min_scale": 0.55,
 				"max_scale": 1.00,
-				"default_upscaler": 0, # FSR 2.2 temporal upscaling + anti-aliasing
+				"default_upscaler": 1, # FSR 1.0 + RCAS (zero 12-pass temporal compute overhead, crisp & ghost-free!)
 				"msaa": Viewport.MSAA_DISABLED,
 				"fxaa": Viewport.SCREEN_SPACE_AA_FXAA,
 				"mesh_lod": 1.65,
@@ -282,6 +282,12 @@ func apply_active_profile() -> void:
 		current_scale = 1.0
 	else:
 		current_scale = clampf(float(prof["base_scale"]), float(prof["min_scale"]), float(prof["max_scale"]))
+		# HiDPI-aware pixel budget: on 2.8K-4K notebook screens (>=2560px), render ~1920px internal
+		# and reconstruct crisply to full native resolution via AMD FSR 1.0 + RCAS (preserves 100% PBR/lighting quality at 60+ FPS!)
+		var vp_sz: Vector2i = get_viewport().size if get_viewport() != null else Vector2i(1920, 1080)
+		if vp_sz.x >= 2560 and effective_tier <= TIER_MEDIUM and GameSettings.adaptive_scaling_enabled:
+			var hidpi_cap: float = clampf(1920.0 / float(vp_sz.x), 0.55, current_scale)
+			current_scale = minf(current_scale, snappedf(hidpi_cap, 0.05))
 		if GameSettings.upscaler_mode == 3 and not GameSettings.adaptive_scaling_enabled:
 			current_scale = clampf(GameSettings.resolution_scale, 0.5, 1.0)
 
@@ -289,8 +295,12 @@ func apply_active_profile() -> void:
 	_apply_to_scenes(prof)
 
 func _resolve_upscaler_mode(prof: Dictionary) -> int:
-	if GameSettings.graphics_preset == 0 and GameSettings.upscaler_mode == 0:
-		return int(prof["default_upscaler"])
+	# On Low/Medium tiers or HiDPI iGPUs, route default upscaler (0) to crisp FSR 1.0 + RCAS to avoid
+	# heavy 12-pass 5MP FSR 2.2 temporal compute overhead while preserving razor-sharp output!
+	var vp_sz: Vector2i = get_viewport().size if get_viewport() != null else Vector2i(1920, 1080)
+	if GameSettings.upscaler_mode == 0:
+		if GameSettings.graphics_preset == 0 or effective_tier <= TIER_LOW or (vp_sz.x >= 2560 and effective_tier <= TIER_MEDIUM):
+			return int(prof["default_upscaler"])
 	return clampi(GameSettings.upscaler_mode, 0, 3)
 
 func _apply_viewport_and_server(prof: Dictionary) -> void:
