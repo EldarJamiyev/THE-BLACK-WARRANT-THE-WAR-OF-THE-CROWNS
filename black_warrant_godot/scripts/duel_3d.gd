@@ -628,17 +628,21 @@ func verify_combat_weapon_and_cape_integrity() -> Dictionary:
 	opp_rig.sample_mixamo_pose("idle_combat", 0.25)
 	var hand_r_dist: float = eldar.rig.get_right_hand_to_weapon_world_dist()
 	var hand_l_dist: float = eldar.rig.get_left_hand_to_shield_world_dist()
+	var opp_hand_r_dist: float = opp_rig.get_right_hand_to_weapon_world_dist()
+	var opp_hand_l_dist: float = opp_rig.get_left_hand_to_shield_world_dist()
 	var blade_dot: float = eldar.rig.get_blade_combat_idle_up_forward_dot()
 	var eldar_sh_vert: float = eldar.rig.get_shield_verticality_dot()
 	var opp_sh_vert: float = opp_rig.get_shield_verticality_dot()
 	var cape_ext: float = eldar.rig.get_cape_max_back_extent()
 	eldar.rig.resume_mixamo_tree()
 	opp_rig.resume_mixamo_tree()
-	var ok: bool = hand_r_dist <= 0.05 and hand_l_dist <= 0.12 and blade_dot > 0.35 and eldar_sh_vert > 0.85 and opp_sh_vert > 0.85 and cape_ext < 0.35
+	var ok: bool = hand_r_dist <= 0.05 and hand_l_dist <= 0.12 and opp_hand_r_dist <= 0.05 and opp_hand_l_dist <= 0.12 and blade_dot > 0.35 and eldar_sh_vert > 0.85 and opp_sh_vert > 0.85 and cape_ext < 0.35
 	return {
 		"ok": ok,
 		"hand_r_dist": hand_r_dist,
 		"hand_l_dist": hand_l_dist,
+		"opp_hand_r_dist": opp_hand_r_dist,
+		"opp_hand_l_dist": opp_hand_l_dist,
 		"blade_dot": blade_dot,
 		"eldar_sh_vert": eldar_sh_vert,
 		"opp_sh_vert": opp_sh_vert,

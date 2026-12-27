@@ -11,10 +11,18 @@ artifacts/verify-*.png
 __pycache__/
 *.pyc
 *.blend1
+*.TMP
+*.tmp
 .blender-8k.lock
 assets/studio_8k_master/
 scratch/
 black_warrant_godot/.godot/
+black_warrant_godot/addons/ziva_agent/bin/windows_x86_64/~*
+black_warrant_godot/addons/ziva_agent/versions/*/bin/windows_x86_64/ziva_core.dll
+black_warrant_godot/addons/ziva_agent/versions/*/booting
+black_warrant_godot/addons/ziva_agent/versions/*/dock_ready
+black_warrant_godot/addons/ziva_agent/versions/*/ready
+black_warrant_godot/addons/ziva_agent/versions/*/started
 
 # Google Drive for Desktop temp and metadata files
 .tmp.driveupload/
