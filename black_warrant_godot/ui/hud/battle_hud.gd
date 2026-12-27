@@ -16,6 +16,7 @@ var _lbl_order_badge: Label
 var _lbl_vanguard_info: Label
 var _lbl_events: RichTextLabel
 var _dispatch_panel: PanelContainer = null
+var _squad_drawer: PanelContainer = null
 var _minimap_canvas: Control
 var _minimap_units: Array[Dictionary] = []
 var _slowmo_vignette: ColorRect
@@ -220,42 +221,48 @@ func _build_right_event_feed() -> void:
 	_lbl_events.add_theme_color_override("default_color", UITokens.IVORY)
 	_lbl_events.text = ""
 	vb.add_child(_lbl_events)
+	# Auto-hide empty FIELD DISPATCH panel until real combat events occur!
+	_dispatch_panel.visible = false
 
 func _build_bottom_orders() -> void:
-	# 42px+ Ergonomic Bottom Tactical Command Bar with Crisp Hammered-Brass SVG Icons (Fix #84)
+	# Single-Row Ergonomic High-Contrast Command Bar + Collapsible Squads/Formations Drawer (replaces 21-button clutter!)
 	var bar := PanelContainer.new()
 	bar.anchor_left = 0.5
 	bar.anchor_top = 1.0
 	bar.anchor_right = 0.5
 	bar.anchor_bottom = 1.0
-	bar.offset_left = -635
-	bar.offset_right = 635
-	bar.offset_top = -74
+	bar.offset_left = -620
+	bar.offset_right = 620
+	bar.offset_top = -70
 	bar.offset_bottom = -14
 	bar.add_theme_stylebox_override("panel", UITokens.make_oak_bar_style(false))
 	add_child(bar)
 
-	# Compact tactical Group (0-4) & Formation (Line/Shieldwall/Loose/Circle/Wedge) Command Strip above bottom bar
-	var grp_bar := PanelContainer.new()
-	grp_bar.anchor_left = 0.5
-	grp_bar.anchor_top = 1.0
-	grp_bar.anchor_right = 0.5
-	grp_bar.anchor_bottom = 1.0
-	grp_bar.offset_left = -480
-	grp_bar.offset_right = 480
-	grp_bar.offset_top = -114
-	grp_bar.offset_bottom = -78
-	grp_bar.add_theme_stylebox_override("panel", UITokens.make_oak_bar_style(false))
-	add_child(grp_bar)
+	# Collapsible Squad & Formation Drawer (hidden by default; hotkeys 0-4 & F1-F6 always active!)
+	_squad_drawer = PanelContainer.new()
+	_squad_drawer.anchor_left = 0.5
+	_squad_drawer.anchor_top = 1.0
+	_squad_drawer.anchor_right = 0.5
+	_squad_drawer.anchor_bottom = 1.0
+	_squad_drawer.offset_left = -460
+	_squad_drawer.offset_right = 460
+	_squad_drawer.offset_top = -112
+	_squad_drawer.offset_bottom = -74
+	_squad_drawer.add_theme_stylebox_override("panel", UITokens.make_oak_bar_style(false))
+	_squad_drawer.visible = false
+	add_child(_squad_drawer)
 	var ghb := HBoxContainer.new()
 	ghb.alignment = BoxContainer.ALIGNMENT_CENTER
 	ghb.add_theme_constant_override("separation", 5)
-	grp_bar.add_child(ghb)
+	_squad_drawer.add_child(ghb)
 	for g_spec: Array in [["[0] All", "group_0"], ["[1] Inf", "group_1"], ["[2] Xbow", "group_2"], ["[3] Cav", "group_3"], ["[4] Guard", "group_4"], ["Flag", "move_flag"], ["Follow", "follow"], ["Line", "fmt_line"], ["Loose", "fmt_loose"], ["Circle", "fmt_circle"], ["Wedge", "fmt_wedge"]]:
 		var gb := Button.new()
 		gb.text = str(g_spec[0])
-		gb.custom_minimum_size = Vector2(74, 28)
+		gb.custom_minimum_size = Vector2(72, 28)
 		gb.add_theme_font_size_override("font_size", 11)
+		gb.add_theme_stylebox_override("normal", UITokens.make_button_style(UITokens.IRON_OAK_DARK, UITokens.BRASS_MUTED, 1))
+		gb.add_theme_color_override("font_color", Color("#F4E9D2"))
+		gb.add_theme_color_override("font_hover_color", Color("#FFFFFF"))
 		var goid: String = str(g_spec[1])
 		gb.pressed.connect(func() -> void: order_issued.emit(goid))
 		ghb.add_child(gb)
@@ -264,6 +271,19 @@ func _build_bottom_orders() -> void:
 	hb.alignment = BoxContainer.ALIGNMENT_CENTER
 	hb.add_theme_constant_override("separation", 6)
 	bar.add_child(hb)
+
+	var b_sq := Button.new()
+	b_sq.text = "Squads"
+	b_sq.custom_minimum_size = Vector2(78, 40)
+	b_sq.add_theme_font_size_override("font_size", 13)
+	b_sq.add_theme_stylebox_override("normal", UITokens.make_button_style(UITokens.IRON_OAK_DARK, UITokens.BRASS_MUTED, 1))
+	b_sq.add_theme_color_override("font_color", Color("#F4E9D2"))
+	b_sq.add_theme_color_override("font_hover_color", Color("#FFFFFF"))
+	b_sq.pressed.connect(func() -> void:
+		if _squad_drawer != null:
+			_squad_drawer.visible = not _squad_drawer.visible
+	)
+	hb.add_child(b_sq)
 
 	for ord: Array in [
 		["F1 Hold", "hold", "tac_hold"],
@@ -274,8 +294,10 @@ func _build_bottom_orders() -> void:
 		var b := Button.new()
 		b.text = str(ord[0])
 		b.icon = UITokens.icon(str(ord[2]))
-		b.custom_minimum_size = Vector2(124, 42)
-		b.add_theme_font_size_override("font_size", 14)
+		b.custom_minimum_size = Vector2(118, 40)
+		b.add_theme_font_size_override("font_size", 13)
+		b.add_theme_color_override("font_color", Color("#F4E9D2"))
+		b.add_theme_color_override("font_hover_color", Color("#FFFFFF"))
 		var oid: String = str(ord[1])
 		b.pressed.connect(func() -> void:
 			set_active_order(oid)
@@ -288,31 +310,38 @@ func _build_bottom_orders() -> void:
 		["[Q] Rally", "rally", "tac_rally"],
 		["[T] Brace", "brace", "tac_brace"],
 		["[G] Fire", "fire_volley", "tac_fire"],
+		["[H] Horse", "summon_mount", "tac_lead"],
 		["[Tab] Cam", "hero_mode", "tac_lead"]
 	]:
 		var ab := Button.new()
 		ab.text = str(spec[0])
 		ab.icon = UITokens.icon(str(spec[2]))
-		ab.custom_minimum_size = Vector2(114, 42)
+		ab.custom_minimum_size = Vector2(104, 40)
 		UITokens.apply_gold_cta_style(ab)
 		ab.add_theme_font_override("font", UITokens.font_display())
-		ab.add_theme_font_size_override("font_size", 13)
+		ab.add_theme_font_size_override("font_size", 12)
 		var aid: String = str(spec[1])
 		ab.pressed.connect(func() -> void: order_issued.emit(aid))
 		hb.add_child(ab)
 
 	var b_slow := Button.new()
-	b_slow.text = "Slow-Mo"
+	b_slow.text = "Slow"
 	b_slow.icon = UITokens.icon("tac_slowmo")
-	b_slow.custom_minimum_size = Vector2(112, 42)
-	b_slow.add_theme_font_size_override("font_size", 14)
+	b_slow.custom_minimum_size = Vector2(82, 40)
+	b_slow.add_theme_font_size_override("font_size", 13)
+	b_slow.add_theme_stylebox_override("normal", UITokens.make_button_style(UITokens.IRON_OAK_DARK, UITokens.BRASS_MUTED, 1))
+	b_slow.add_theme_color_override("font_color", Color("#F4E9D2"))
+	b_slow.add_theme_color_override("font_hover_color", Color("#FFFFFF"))
 	b_slow.pressed.connect(func() -> void: order_issued.emit("slow_mo"))
 	hb.add_child(b_slow)
 
 	var b_ret := Button.new()
 	b_ret.text = "Return"
-	b_ret.custom_minimum_size = Vector2(88, 42)
-	b_ret.add_theme_font_size_override("font_size", 14)
+	b_ret.custom_minimum_size = Vector2(78, 40)
+	b_ret.add_theme_font_size_override("font_size", 13)
+	b_ret.add_theme_stylebox_override("normal", UITokens.make_button_style(UITokens.IRON_OAK_DARK, UITokens.BRASS_MUTED, 1))
+	b_ret.add_theme_color_override("font_color", Color("#F4E9D2"))
+	b_ret.add_theme_color_override("font_hover_color", Color("#FFFFFF"))
 	b_ret.pressed.connect(func() -> void: exit_requested.emit())
 	hb.add_child(b_ret)
 
@@ -349,6 +378,10 @@ func reset_hud_state() -> void:
 	_event_lines.clear()
 	if _lbl_events != null:
 		_lbl_events.text = ""
+	if _dispatch_panel != null:
+		_dispatch_panel.visible = false
+	if _squad_drawer != null:
+		_squad_drawer.visible = false
 	set_active_order("shieldwall")
 
 func get_dispatch_event_count() -> int:
@@ -372,3 +405,5 @@ func _on_unit_killed(uname: String, friendly: bool, _pos: Vector3) -> void:
 		_event_lines.resize(4)
 	if _lbl_events != null:
 		_lbl_events.text = "\n".join(_event_lines)
+	if _dispatch_panel != null:
+		_dispatch_panel.visible = not _event_lines.is_empty()

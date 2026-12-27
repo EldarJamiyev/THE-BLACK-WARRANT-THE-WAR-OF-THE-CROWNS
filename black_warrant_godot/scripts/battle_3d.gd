@@ -58,9 +58,9 @@ var _rally_wave_t: float = 0.0
 var _qa_closeup_active: bool = false
 var _nav_region: NavigationRegion3D = null
 var _bridge_deck_profile: PackedFloat32Array = PackedFloat32Array()
-var _bridge_z_min: float = -8.6
-var _bridge_z_max: float = 8.6
-var _bridge_half_width: float = 3.10
+var _bridge_z_min: float = -9.6
+var _bridge_z_max: float = 9.6
+var _bridge_half_width: float = 4.60
 var _bridge_deck_min_y: float = 0.05
 var last_battle_deployed_f: int = 11
 var last_battle_remaining_f: int = 11
@@ -231,16 +231,18 @@ func _build_sculpted_gorge_terrain() -> void:
 
 			var river_c: float = _river_center_z(wx)
 			var dr: float = absf(wz - river_c)
-			var road_mask: float = (1.0 - smoothstep(1.8, 3.8, absf(wx))) * smoothstep(5.5, 8.5, dr)
-			var c_grass := Color(0.24, 0.30, 0.21)
-			var c_moss := Color(0.19, 0.24, 0.17)
-			var c_rock := Color(0.32, 0.33, 0.35)
-			var c_road := Color(0.36, 0.32, 0.26)
+			var road_mask: float = (1.0 - smoothstep(3.6, 6.2, absf(wx))) * smoothstep(7.2, 10.6, dr)
+			var c_grass := Color(0.22, 0.28, 0.19)
+			var c_moss := Color(0.17, 0.22, 0.15)
+			var c_wet_bank := Color(0.16, 0.15, 0.14)
+			var c_rock := Color(0.28, 0.30, 0.32)
+			var c_road := Color(0.32, 0.30, 0.27)
 			var c_snow := Color(0.76, 0.81, 0.87)
 
 			var col: Color = c_grass.lerp(c_moss, 0.5 + 0.5 * sin(wx * 0.19 + wz * 0.15))
-			# Rocky riverbanks & gorge floor
-			col = col.lerp(c_rock * 0.82, 1.0 - smoothstep(4.5, 9.8, dr))
+			# Wet dark riverbanks & rocky gorge floor transition (eliminates stark dry polygon edge along water!)
+			col = col.lerp(c_rock * 0.84, 1.0 - smoothstep(5.5, 10.6, dr))
+			col = col.lerp(c_wet_bank, (1.0 - smoothstep(4.2, 8.2, dr)) * 0.72)
 			# Cobble highway leading onto Greybridge Crossing
 			col = col.lerp(c_road, road_mask * 0.85)
 			# Snow-dusted upper slopes
@@ -522,6 +524,35 @@ func _build_battle_forest_and_boulders() -> void:
 	add_child(gmmi)
 	_grass_mmi = gmmi
 
+	# 1-Draw-Call Instanced Riverbank Reeds & Wet Sedge softening the water-to-shore transition!
+	var reed_xfs: Array[Transform3D] = []
+	for _rd: int in range(620):
+		if reed_xfs.size() >= 220:
+			break
+		var rx_r: float = rng.randf_range(-48.0, 48.0)
+		if absf(rx_r) < 5.9:
+			continue
+		var side_r: float = -1.0 if (rng.randf() < 0.5) else 1.0
+		var rz_r: float = _river_center_z(rx_r) + side_r * rng.randf_range(6.4, 8.9)
+		var ry_r: float = _gorge_height(rx_r, rz_r)
+		var rsc := Vector3(rng.randf_range(1.1, 1.8), rng.randf_range(1.6, 2.7), rng.randf_range(1.1, 1.8))
+		reed_xfs.append(Transform3D(Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(rsc), Vector3(rx_r, ry_r - 0.08, rz_r)))
+	var rmm := MultiMesh.new()
+	rmm.transform_format = MultiMesh.TRANSFORM_3D
+	rmm.mesh = grass_mesh
+	rmm.instance_count = reed_xfs.size()
+	for ri: int in range(reed_xfs.size()):
+		rmm.set_instance_transform(ri, reed_xfs[ri])
+	var rmmi := MultiMeshInstance3D.new()
+	rmmi.name = "RiverbankReeds3D"
+	rmmi.multimesh = rmm
+	rmmi.material_override = gmat
+	rmmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	rmmi.visibility_range_end = 82.0
+	rmmi.visibility_range_end_margin = 8.0
+	rmmi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+	add_child(rmmi)
+
 	# Delicate alpine snow flurries kept small & subtle (eliminates stray floating blurry white orbs over the river!)
 	var snow := GPUParticles3D.new()
 	snow.name = "BattleSnow3D"
@@ -604,12 +635,14 @@ func _build_field_banners_and_barricades() -> void:
 			pnode.rotation_degrees.y = float(prop_spec[3])
 			add_child(pnode)
 
-	# Tall Wind-Rippled Heraldic War Standards grounded firmly on dry bridgehead soil (zero floating pale squares!)
+	# Tall Wind-Rippled Heraldic War Standards grounded firmly on dry bridgehead soil (subdivided >= 100 verts!)
+	var wool_nrm: Texture2D = Vault.load_pbr_tex("wool_fabric", "normal")
+	var wool_rgh: Texture2D = Vault.load_pbr_tex("wool_fabric", "roughness")
 	for spec: Array in [
-		[Vector3(-4.8, 0.0, 10.4), Color(0.09, 0.09, 0.11), Color(0.46, 0.11, 0.12), 4.6],
-		[Vector3(4.8, 0.0, 10.4), Color(0.44, 0.10, 0.11), Color(0.12, 0.10, 0.10), 4.4],
-		[Vector3(-4.8, 0.0, -10.4), Color(0.48, 0.10, 0.10), Color(0.20, 0.06, 0.06), 4.6],
-		[Vector3(4.8, 0.0, -10.4), Color(0.48, 0.10, 0.10), Color(0.20, 0.06, 0.06), 4.3]
+		[Vector3(-5.9, 0.0, 11.2), Color(0.09, 0.09, 0.11), Color(0.46, 0.11, 0.12), 4.8],
+		[Vector3(5.9, 0.0, 11.2), Color(0.44, 0.10, 0.11), Color(0.12, 0.10, 0.10), 4.6],
+		[Vector3(-5.9, 0.0, -11.2), Color(0.48, 0.10, 0.10), Color(0.20, 0.06, 0.06), 4.8],
+		[Vector3(5.9, 0.0, -11.2), Color(0.48, 0.10, 0.10), Color(0.20, 0.06, 0.06), 4.5]
 	]:
 		var bp_raw: Vector3 = spec[0] as Vector3
 		var bp := Vector3(bp_raw.x, _gorge_height(bp_raw.x, bp_raw.z), bp_raw.z)
@@ -625,21 +658,27 @@ func _build_field_banners_and_barricades() -> void:
 		add_child(pole)
 
 		var cloth := MeshInstance3D.new()
+		cloth.name = "FieldWarBannerCloth"
 		var cm := PlaneMesh.new()
-		cm.size = Vector2(0.86, 1.80)
-		cm.subdivide_width = 6
-		cm.subdivide_depth = 10
+		cm.size = Vector2(0.92, 1.92)
+		cm.subdivide_width = 8
+		cm.subdivide_depth = 12
 		cloth.mesh = cm
 		if cape_sh != null:
 			var cmat := ShaderMaterial.new()
 			cmat.shader = cape_sh
 			cmat.set_shader_parameter("cloth_color", spec[1] as Color)
 			cmat.set_shader_parameter("trim_color", spec[2] as Color)
-			cmat.set_shader_parameter("wind_strength", 0.09)
-			cmat.set_shader_parameter("wind_speed", 2.6)
+			cmat.set_shader_parameter("wind_strength", 0.11)
+			cmat.set_shader_parameter("wind_speed", 3.0)
+			cmat.set_shader_parameter("move_sway", 0.42)
+			if wool_nrm != null and wool_rgh != null:
+				cmat.set_shader_parameter("fabric_normal", wool_nrm)
+				cmat.set_shader_parameter("fabric_rough", wool_rgh)
+				cmat.set_shader_parameter("use_fabric_maps", true)
 			cloth.material_override = cmat
 		cloth.rotation_degrees = Vector3(90.0, 90.0, 0.0)
-		cloth.position = bp + Vector3(0.0, ph - 1.05, 0.44 if bp.z > 0.0 else -0.44)
+		cloth.position = bp + Vector3(0.0, ph - 1.05, 0.46 if bp.z > 0.0 else -0.46)
 		add_child(cloth)
 
 func _make_flame_tongue_texture() -> ImageTexture:
@@ -797,14 +836,14 @@ func _build_arena() -> void:
 	arch_bounce.position = Vector3(0.0, 0.45, 0.0)
 	add_child(arch_bounce)
 
-	# Impassable riverbank water exclusion walls flanking east/west of the stone bridge (terrain collision now uses exact GorgeTerrainCollider3D trimesh!)
+	# Impassable riverbank water exclusion walls flanking east/west of the widened 9.2m stone bridge
 	var ground_body := StaticBody3D.new()
 	ground_body.name = "RiverExclusionWalls"
 	ground_body.collision_layer = 1
-	for side_x: float in [-28.5, 28.5]:
+	for side_x: float in [-30.6, 30.6]:
 		var rwall := CollisionShape3D.new()
 		var rbox := BoxShape3D.new()
-		rbox.size = Vector3(51.8, 5.0, 16.8)
+		rbox.size = Vector3(51.4, 5.0, 17.6)
 		rwall.shape = rbox
 		rwall.position = Vector3(side_x, 1.5, 0.0)
 		ground_body.add_child(rwall)
@@ -898,29 +937,25 @@ func _build_arena() -> void:
 	river.material_override = rshader
 	add_child(river)
 
-	# Real 8K Blender Greybridge Crossing arch — widened roadway & softened gentle ramp slope (<=16 deg) to eliminate stair clumping!
-	var bridge: Node3D = _load_glb_normalized("greybridge-crossing", 17.6, 0.50)
-	if bridge != null:
-		bridge.name = "GreybridgeCrossingGLB"
-		bridge.rotation_degrees = Vector3(0.0, 90.0, 0.0)
-		bridge.scale = Vector3(1.0, 0.68, 1.52)
-		add_child(bridge)
-		_build_bridge_collision_and_navmesh(bridge)
-	else:
-		_build_bridge_collision_and_navmesh(null)
+	# Wide (>=9.2m) Smooth Cobbled Granite Arch Bridge (<=11 deg slope) replacing steep bright-yellow stepped deck!
+	var bridge_arch_root := _build_wide_cobbled_arch_bridge()
+	add_child(bridge_arch_root)
+	_build_bridge_collision_and_navmesh(bridge_arch_root)
 
-	# Real 8K Blender Watch Braziers with crisp flame cores, rising embers & bounded 0.85-1.15 warm flicker seated cleanly inside rebuilt bowl (y=1.88)!
-	for bp: Vector3 in [Vector3(-4.4, 0.0, 7.2), Vector3(4.4, 0.0, 7.2), Vector3(-4.4, 0.0, -7.2), Vector3(4.4, 0.0, -7.2)]:
+	# Real 8K Blender Watch Braziers framing the widened bridgeheads cleanly outside the 9.2m deck
+	for bp: Vector3 in [Vector3(-5.35, 0.0, 9.2), Vector3(5.35, 0.0, 9.2), Vector3(-5.35, 0.0, -9.2), Vector3(5.35, 0.0, -9.2)]:
+		var by_b: float = _gorge_height(bp.x, bp.z)
+		var bp_g := Vector3(bp.x, by_b, bp.z)
 		var bz: Node3D = _load_glb_normalized("watch-brazier-heather", 1.18, 0.05)
 		if bz != null:
-			bz.position = bp
+			bz.position = bp_g
 			add_child(bz)
-		add_child(_make_brazier_flame(bp + Vector3(0.0, 1.88, 0.0)))
+		add_child(_make_brazier_flame(bp_g + Vector3(0.0, 1.88, 0.0)))
 		var bl := OmniLight3D.new()
 		bl.light_color = Color(1.0, 0.58, 0.22)
 		bl.light_energy = 1.0
 		bl.omni_range = 10.5
-		bl.position = bp + Vector3(0.0, 2.25, 0.0)
+		bl.position = bp_g + Vector3(0.0, 2.25, 0.0)
 		add_child(bl)
 		_brazier_lights.append(bl)
 
@@ -1225,7 +1260,7 @@ func start_battle(enemy_name: String, biome_id: String = BIOME_GREYBRIDGE) -> vo
 
 	var idx: int = 0
 	var open_field: bool = (biome_id != BIOME_GREYBRIDGE)
-	var eldar_z: float = 15.0 if open_field else 10.2
+	var eldar_z: float = 15.2 if open_field else 13.8
 	# 1. Grand Duke Eldar Garamov leading the Black Banner Vanguard (loaded strictly via Vault.get_character_glb!)
 	var eldar_data := UnitData.new()
 	eldar_data.unit_id = "eldar_garamov"
@@ -1246,19 +1281,21 @@ func start_battle(enemy_name: String, biome_id: String = BIOME_GREYBRIDGE) -> vo
 	eldar_soldier.damage_interceptor = Callable(self, "_intercept_eldar_damage")
 	idx += 1
 
-	# Spawn Eldar's Rideable Warhorse Mortuus right beside him (ready to mount with [F]!)
+	# Spawn Eldar's Rideable Warhorse Mortuus on the open east flank (|x| >= 5.2m, NEVER blocking bridge ramp! Press [H] to summon)
 	if mortuus != null:
-		var m_pos := Vector3(2.4, sample_walkable_height(2.4, eldar_z + 0.5) + 0.05, eldar_z + 0.5)
+		var mx: float = 5.4
+		var mz: float = eldar_z + 0.8
+		var m_pos := Vector3(mx, sample_walkable_height(mx, mz) + 0.05, mz)
 		mortuus.reset_mount(m_pos, 0.0)
 		mortuus.visible = true
 
-	# Sync Playable tactical Action Eldar (starts directly playable on interactive launches; tactical overview on automated QA!)
+	# Sync Playable Action Eldar (starts directly playable on interactive launches; tactical overview on automated QA!)
 	if player_eldar != null:
-		# tactical friendly pass-through: Layer 1 (World & Bridge) ONLY so allied soldiers NEVER block Eldar from reaching the enemy!
+		# Friendly pass-through: Layer 1 (World & Bridge) ONLY so allied soldiers NEVER block Eldar from reaching the enemy!
 		player_eldar.collision_mask = 1
 		player_eldar.floor_max_angle = deg_to_rad(56.0)
 		player_eldar.floor_snap_length = 0.45
-		player_eldar.position = Vector3(0.0, sample_walkable_height(0.0, 10.2) + 0.04, 10.2)
+		player_eldar.position = Vector3(0.0, sample_walkable_height(0.0, eldar_z) + 0.04, eldar_z)
 		player_eldar.velocity = Vector3.ZERO
 		player_eldar._yaw = 0.0
 		player_eldar._pitch = -0.14
@@ -1268,10 +1305,10 @@ func start_battle(enemy_name: String, biome_id: String = BIOME_GREYBRIDGE) -> vo
 		player_eldar.set_first_person_mode(false)
 		set_hero_direct_mode(not GameSettings._is_automated_cli())
 
-	# 2. Named Black Banner & House Garamov Vanguard Officers fighting alongside Eldar in their authentic custom GLB models!
+	# 2. Named Black Banner & House Garamov Vanguard Officers staged cleanly in 2 ranked open-bank lines (zero staircase clumping!)
 	var banner_positions: Array[Vector3] = [
-		Vector3(-1.5, 0, 9.4), Vector3(1.5, 0, 9.4), Vector3(-1.0, 0, 10.6), Vector3(1.0, 0, 10.6),
-		Vector3(-1.7, 0, 11.8), Vector3(0.0, 0, 11.6), Vector3(1.7, 0, 11.8)
+		Vector3(-3.3, 0, 12.2), Vector3(-1.1, 0, 12.2), Vector3(1.1, 0, 12.2), Vector3(3.3, 0, 12.2),
+		Vector3(-2.4, 0, 14.2), Vector3(0.0, 0, 15.0), Vector3(2.4, 0, 14.2)
 	]
 	var vanguard_roster: Array = [
 		["cedric_ravenshield", "Marshal Cedric Ravenshield", "wpn_garamov_longsword", "wpn_kite_shield"],
@@ -1311,11 +1348,11 @@ func start_battle(enemy_name: String, biome_id: String = BIOME_GREYBRIDGE) -> vo
 			u.rig.apply_character_regalia(&"black_banner")
 		idx += 1
 
-	# 3. Blackthorne Scoutmaster & Named Marksman Officers aligned near south bridge approach
+	# 3. Blackthorne Scoutmaster & Named Marksman Officers aligned on open south bank behind the shieldwall
 	var ranged_roster: Array = [
-		["torren_reed",     "Captain Torren Reed", Vector3(-2.6, 0, 12.6)],
-		["harlan_wycliffe", "Harlan Wycliffe",     Vector3(0.0, 0, 13.0)],
-		["tavian_rusk",     "Tavian Rusk",         Vector3(2.6, 0, 12.6)]
+		["torren_reed",     "Captain Torren Reed", Vector3(-3.2, 0, 15.8)],
+		["harlan_wycliffe", "Harlan Wycliffe",     Vector3(0.0, 0, 16.4)],
+		["tavian_rusk",     "Tavian Rusk",         Vector3(3.2, 0, 15.8)]
 	]
 	for rr: Variant in ranged_roster:
 		var rarr: Array = rr as Array
@@ -1338,12 +1375,11 @@ func start_battle(enemy_name: String, biome_id: String = BIOME_GREYBRIDGE) -> vo
 			xu.rig.apply_character_regalia(&"black_banner")
 		idx += 1
 
-	# 4. Hostile Crimson-Iron Vanguard & Raiders (North Bank — grounded weathered crimson-steel + spangenhelms + cloaks)
+	# 4. Hostile Crimson-Iron Vanguard & Raiders (North Bank — clear open staging aligned with 9.2m bridge deck, zero brazier snag!)
 	var enemy_positions: Array[Vector3] = [
-		Vector3(0.0, 0, -10.2), Vector3(-2.3, 0, -11.0), Vector3(2.3, 0, -11.0),
-		Vector3(-1.4, 0, -12.8), Vector3(1.4, 0, -12.8),
-		Vector3(-7.4, 0, -11.5), Vector3(-5.4, 0, -12.0),
-		Vector3(6.4, 0, -11.8), Vector3(8.4, 0, -12.2), Vector3(10.2, 0, -12.8)
+		Vector3(-3.3, 0, -12.2), Vector3(-1.1, 0, -12.0), Vector3(1.1, 0, -12.0), Vector3(3.3, 0, -12.2),
+		Vector3(-2.6, 0, -14.0), Vector3(0.0, 0, -13.8), Vector3(2.6, 0, -14.0),
+		Vector3(-4.2, 0, -15.4), Vector3(-1.4, 0, -15.8), Vector3(2.2, 0, -15.6)
 	]
 	for j: int in range(enemy_positions.size()):
 		var ed := UnitData.new()
@@ -1387,59 +1423,103 @@ func _sample_bridge_deck_y(wz: float) -> float:
 	var i1: int = clampi(i0 + 1, 0, n - 1)
 	return lerpf(_bridge_deck_profile[i0], _bridge_deck_profile[i1], u - float(i0))
 
-func _collect_bridge_roadway_profile(bridge_node: Node3D) -> void:
+func _compute_smooth_arch_y(wz: float) -> float:
+	## Deterministic gentle cobbled granite arch (<= 11 deg max slope across z in [-9.6, +9.6], 1:1 visual & collider parity!).
+	var u: float = clampf(absf(wz) / maxf(1.0, _bridge_z_max), 0.0, 1.0)
+	var bank_y: float = maxf(0.04, _gorge_height(0.0, signf(wz) * _bridge_z_max))
+	var crown_y: float = 1.08
+	var arch_factor: float = pow(cos(u * PI * 0.5), 1.35)
+	return lerpf(bank_y, crown_y, arch_factor)
+
+func _build_wide_cobbled_arch_bridge() -> Node3D:
+	## Continuous 9.2m-wide cobbled granite arch deck + solid stone parapets + deep spandrel arch piers (zero yellow stairs!).
+	var root_b := Node3D.new()
+	root_b.name = "GreybridgeCrossingGLB"
+	var cobble_mat: StandardMaterial3D = Vault.make_pbr_material("slate_floor", Color(0.46, 0.45, 0.43), Vector3(0.32, 0.32, 0.32), true, 0.88, 0.04, 1.15)
+	var wall_mat: StandardMaterial3D = Vault.make_pbr_material("castle_stone", Color(0.44, 0.43, 0.41), Vector3(0.28, 0.28, 0.28), true, 0.91, 0.03, 1.2)
+	var coping_mat: StandardMaterial3D = Vault.make_pbr_material("granite_cliff", Color(0.52, 0.51, 0.49), Vector3(0.35, 0.35, 0.35), true, 0.86, 0.05, 1.1)
+
+	var segs: int = 24
+	var half_w: float = _bridge_half_width
+	var deck_st := SurfaceTool.new()
+	deck_st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var stone_st := SurfaceTool.new()
+	stone_st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var cope_st := SurfaceTool.new()
+	cope_st.begin(Mesh.PRIMITIVE_TRIANGLES)
+
+	var add_quad_st := func(st_t: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, nrm: Vector3) -> void:
+		st_t.set_normal(nrm); st_t.set_uv(Vector2(a.x * 0.25, a.z * 0.25)); st_t.add_vertex(a)
+		st_t.set_normal(nrm); st_t.set_uv(Vector2(b.x * 0.25, b.z * 0.25)); st_t.add_vertex(b)
+		st_t.set_normal(nrm); st_t.set_uv(Vector2(c.x * 0.25, c.z * 0.25)); st_t.add_vertex(c)
+		st_t.set_normal(nrm); st_t.set_uv(Vector2(a.x * 0.25, a.z * 0.25)); st_t.add_vertex(a)
+		st_t.set_normal(nrm); st_t.set_uv(Vector2(c.x * 0.25, c.z * 0.25)); st_t.add_vertex(c)
+		st_t.set_normal(nrm); st_t.set_uv(Vector2(d.x * 0.25, d.z * 0.25)); st_t.add_vertex(d)
+
+	for i: int in range(segs):
+		var z0: float = lerpf(_bridge_z_min - 1.2, _bridge_z_max + 1.2, float(i) / float(segs))
+		var z1: float = lerpf(_bridge_z_min - 1.2, _bridge_z_max + 1.2, float(i + 1) / float(segs))
+		var y0: float = _compute_smooth_arch_y(z0)
+		var y1: float = _compute_smooth_arch_y(z1)
+		var n_deck: Vector3 = Vector3(0.0, z1 - z0, -(y1 - y0)).normalized()
+		add_quad_st.call(deck_st, Vector3(-half_w, y0, z0), Vector3(half_w, y0, z0), Vector3(half_w, y1, z1), Vector3(-half_w, y1, z1), n_deck)
+
+		var u0_a: float = clampf(absf(z0) / 5.4, 0.0, 1.0)
+		var u1_a: float = clampf(absf(z1) / 5.4, 0.0, 1.0)
+		var bot0: float = lerpf(0.28, -2.4, smoothstep(0.0, 1.0, u0_a))
+		var bot1: float = lerpf(0.28, -2.4, smoothstep(0.0, 1.0, u1_a))
+		for sgn: float in [-1.0, 1.0]:
+			var x_in: float = sgn * half_w
+			var x_out: float = sgn * (half_w + 0.56)
+			var para_h: float = 1.12
+			if sgn > 0.0:
+				add_quad_st.call(stone_st, Vector3(x_in, y0, z0), Vector3(x_in, y0 + para_h, z0), Vector3(x_in, y1 + para_h, z1), Vector3(x_in, y1, z1), Vector3(-1, 0, 0))
+				add_quad_st.call(stone_st, Vector3(x_out, bot0, z0), Vector3(x_out, bot1, z1), Vector3(x_out, y1 + para_h, z1), Vector3(x_out, y0 + para_h, z0), Vector3(1, 0, 0))
+				add_quad_st.call(cope_st, Vector3(x_in, y0 + para_h, z0), Vector3(x_out, y0 + para_h, z0), Vector3(x_out, y1 + para_h, z1), Vector3(x_in, y1 + para_h, z1), Vector3.UP)
+			else:
+				add_quad_st.call(stone_st, Vector3(x_in, y0, z0), Vector3(x_in, y1, z1), Vector3(x_in, y1 + para_h, z1), Vector3(x_in, y0 + para_h, z0), Vector3(1, 0, 0))
+				add_quad_st.call(stone_st, Vector3(x_out, bot0, z0), Vector3(x_out, y0 + para_h, z0), Vector3(x_out, y1 + para_h, z1), Vector3(x_out, bot1, z1), Vector3(-1, 0, 0))
+				add_quad_st.call(cope_st, Vector3(x_out, y0 + para_h, z0), Vector3(x_in, y0 + para_h, z0), Vector3(x_in, y1 + para_h, z1), Vector3(x_out, y1 + para_h, z1), Vector3.UP)
+
+	var deck_mi := MeshInstance3D.new()
+	deck_mi.name = "GreybridgeCobbleDeck3D"
+	deck_mi.mesh = deck_st.commit()
+	deck_mi.material_override = cobble_mat
+	root_b.add_child(deck_mi)
+
+	var stone_mi := MeshInstance3D.new()
+	stone_mi.name = "GreybridgeParapets3D"
+	stone_mi.mesh = stone_st.commit()
+	stone_mi.material_override = wall_mat
+	root_b.add_child(stone_mi)
+
+	var cope_mi := MeshInstance3D.new()
+	cope_mi.name = "GreybridgeCoping3D"
+	cope_mi.mesh = cope_st.commit()
+	cope_mi.material_override = coping_mat
+	root_b.add_child(cope_mi)
+
+	for bp_z: float in [_bridge_z_min - 1.0, _bridge_z_max + 1.0]:
+		var by_c: float = _compute_smooth_arch_y(bp_z)
+		for sgn_b: float in [-1.0, 1.0]:
+			var post := MeshInstance3D.new()
+			var pbm := BoxMesh.new()
+			pbm.size = Vector3(0.88, 1.55, 0.88)
+			post.mesh = pbm
+			post.material_override = coping_mat
+			post.position = Vector3(sgn_b * (half_w + 0.30), by_c + 0.72, bp_z)
+			root_b.add_child(post)
+	return root_b
+
+func _collect_bridge_roadway_profile(_bridge_node: Node3D) -> void:
 	const BINS: int = 17
 	_bridge_deck_profile.resize(BINS)
-	var bin_samples: Array[Array] = []
-	for _i: int in range(BINS):
-		bin_samples.append([])
-
-	if bridge_node != null:
-		var stack: Array[Array] = [[bridge_node, bridge_node.transform]]
-		while not stack.is_empty():
-			var item: Array = stack.pop_back() as Array
-			var cur: Node = item[0] as Node
-			var xf: Transform3D = item[1] as Transform3D
-			if cur.name.begins_with("FoundationSkirt"):
-				continue
-			if cur is MeshInstance3D:
-				var mi: MeshInstance3D = cur as MeshInstance3D
-				if mi.mesh != null:
-					for surf: int in range(mi.mesh.get_surface_count()):
-						var arrays: Array = mi.mesh.surface_get_arrays(surf)
-						if arrays.size() > Mesh.ARRAY_VERTEX and arrays[Mesh.ARRAY_VERTEX] is PackedVector3Array:
-							var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array
-							for v: Vector3 in verts:
-								var wv: Vector3 = xf * v
-								# Sample strictly center roadway (between stone parapets) using median height (NOT parapet max!)
-								if absf(wv.x) <= 1.25 and wv.z >= _bridge_z_min and wv.z <= _bridge_z_max and wv.y > -0.15 and wv.y < 2.4:
-									var b_idx: int = clampi(int(roundf(((wv.z - _bridge_z_min) / (_bridge_z_max - _bridge_z_min)) * float(BINS - 1))), 0, BINS - 1)
-									(bin_samples[b_idx] as Array).append(wv.y)
-			for c: Node in cur.get_children():
-				if c is Node3D:
-					stack.append([c, xf * (c as Node3D).transform])
-
 	_bridge_deck_min_y = 999.0
 	for i: int in range(BINS):
 		var z_val: float = lerpf(_bridge_z_min, _bridge_z_max, float(i) / float(BINS - 1))
-		var arch_fallback: float = 0.06 + pow(clampf(1.0 - absf(z_val) / _bridge_z_max, 0.0, 1.0), 0.9) * 0.96
-		var samples: Array = bin_samples[i] as Array
-		var y_val: float = arch_fallback
-		if not samples.is_empty():
-			samples.sort()
-			y_val = clampf(float(samples[int(samples.size() * 0.55)]), 0.04, 1.85)
-		var end_blend: float = smoothstep(0.65, 1.0, absf(z_val) / _bridge_z_max)
-		y_val = lerpf(y_val, maxf(0.02, _gorge_height(0.0, z_val)), end_blend * 0.90)
+		var y_val: float = _compute_smooth_arch_y(z_val)
 		_bridge_deck_profile[i] = y_val
-	# 2-pass 3-tap smoothing so bridge roadway profile is a smooth C1 stone arch (zero step bumps or 0.22m slab mismatch!)
-	for _pass: int in range(2):
-		var sm: PackedFloat32Array = _bridge_deck_profile.duplicate()
-		for i: int in range(1, BINS - 1):
-			sm[i] = _bridge_deck_profile[i - 1] * 0.25 + _bridge_deck_profile[i] * 0.50 + _bridge_deck_profile[i + 1] * 0.25
-		_bridge_deck_profile = sm
-	_bridge_deck_min_y = 999.0
-	for i: int in range(BINS):
-		_bridge_deck_min_y = minf(_bridge_deck_min_y, _bridge_deck_profile[i])
+		_bridge_deck_min_y = minf(_bridge_deck_min_y, y_val)
 
 func _build_bridge_collision_and_navmesh(bridge_node: Node3D) -> void:
 	_collect_bridge_roadway_profile(bridge_node)
@@ -1883,6 +1963,9 @@ func issue_order(order_id: String) -> void:
 	if order_id == "hero_mode":
 		toggle_hero_direct_mode()
 		return
+	if order_id == "summon_mount":
+		summon_mortuus_to_flank()
+		return
 	if order_id.begins_with("group_"):
 		selected_group = clampi(int(order_id.trim_prefix("group_")), 0, 4)
 		combat_callout.emit("GROUP [%d] SELECTED" % selected_group, UITokens.BRASS_BRIGHT)
@@ -1951,6 +2034,24 @@ func set_group_formation(fmt: String, grp: int = 0) -> void:
 	else:
 		var anchor: Vector3 = player_eldar.global_position if (player_eldar != null and _hero_direct_mode) else Vector3(0.0, 0.0, 6.0)
 		issue_move_to_flag(anchor, grp)
+
+func summon_mortuus_to_flank() -> bool:
+	## [H] Whistle Summon: calls Mortuus smoothly onto Eldar's clear lateral flank (never obstructing the bridge centerline).
+	if mortuus == null or not is_instance_valid(mortuus) or mortuus.is_dead or player_eldar == null:
+		return false
+	if mortuus.is_mounted():
+		return true
+	var base_p: Vector3 = player_eldar.global_position if _hero_direct_mode else (eldar_soldier.global_position if eldar_soldier != null else Vector3(0.0, 0.0, 13.8))
+	var flank_sign: float = 1.0 if base_p.x >= 0.0 else -1.0
+	var tx: float = clampf(base_p.x + flank_sign * 2.2, -24.0, 24.0)
+	if active_biome == BIOME_GREYBRIDGE and absf(base_p.z) < _bridge_z_max + 0.5:
+		tx = clampf(base_p.x + flank_sign * 1.8, -_bridge_half_width + 0.85, _bridge_half_width - 0.85)
+	var tz: float = clampf(base_p.z + 0.8, -22.0, 22.0)
+	mortuus.reset_mount(Vector3(tx, sample_walkable_height(tx, tz) + 0.05, tz), player_eldar._yaw if _hero_direct_mode else 0.0)
+	mortuus.visible = true
+	AudioManager.play_sfx("war-horn")
+	combat_callout.emit("MORTUUS SUMMONED TO FLANK · PRESS [F] TO MOUNT", UITokens.BRASS_BRIGHT)
+	return true
 
 func toggle_mount_mortuus() -> bool:
 	if mortuus == null or not is_instance_valid(mortuus) or mortuus.is_dead or player_eldar == null or not _hero_direct_mode:
@@ -2153,6 +2254,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			trigger_shieldwall_brace()
 		elif kc == KEY_G:
 			trigger_fire_volley()
+		elif kc == KEY_H:
+			summon_mortuus_to_flank()
 		elif kc == KEY_SPACE and not _hero_direct_mode:
 			toggle_tactical_slow_mo()
 		elif kc == KEY_V or kc == KEY_TAB:

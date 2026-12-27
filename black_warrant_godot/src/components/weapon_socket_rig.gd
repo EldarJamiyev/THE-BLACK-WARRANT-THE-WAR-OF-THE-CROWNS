@@ -780,26 +780,26 @@ func set_stance_mode(mode: StringName) -> void:
 
 func apply_court_arm_adduction(stance_idx: int) -> void:
 	## Pulls wide sculpted bind-pose arms naturally down/inward into 4 grounded medieval court stances
-	## without altering any character .glb skin or mesh (keeps wrist_span_x / shoulder_width <= 1.25!).
+	## without altering any character .glb skin or mesh (keeps wrist_span_x / shoulder_width <= 1.20!).
 	if skeleton == null:
 		return
-	var ua_l: Vector3 = Vector3(0.06, -0.99, 0.08)
-	var la_l: Vector3 = Vector3(-0.18, -0.86, 0.46)
-	var ua_r: Vector3 = Vector3(-0.06, -0.99, 0.08)
-	var la_r: Vector3 = Vector3(0.18, -0.86, 0.46)
+	var ua_l: Vector3 = Vector3(-0.06, -0.99, 0.08)
+	var la_l: Vector3 = Vector3(-0.28, -0.84, 0.46)
+	var ua_r: Vector3 = Vector3(0.06, -0.99, 0.08)
+	var la_r: Vector3 = Vector3(0.28, -0.84, 0.46)
 	match stance_idx % 4:
-		0: # At ease — relaxed noble stance, hands gently near thighs
-			ua_l = Vector3(0.05, -0.99, 0.06); la_l = Vector3(-0.12, -0.94, 0.32)
-			ua_r = Vector3(-0.05, -0.99, 0.06); la_r = Vector3(0.12, -0.94, 0.32)
+		0: # At ease — relaxed noble stance, hands gently near thighs/hips
+			ua_l = Vector3(-0.08, -0.99, 0.08); la_l = Vector3(-0.26, -0.88, 0.38)
+			ua_r = Vector3(0.08, -0.99, 0.08);  la_r = Vector3(0.26, -0.88, 0.38)
 		1: # Hand on belt / sword pommel — asymmetric martial poise
-			ua_l = Vector3(0.08, -0.98, 0.12); la_l = Vector3(-0.34, -0.78, 0.52)
-			ua_r = Vector3(-0.05, -0.99, 0.08); la_r = Vector3(0.16, -0.92, 0.34)
+			ua_l = Vector3(-0.06, -0.98, 0.14); la_l = Vector3(-0.42, -0.74, 0.52)
+			ua_r = Vector3(0.08, -0.99, 0.08);  la_r = Vector3(0.28, -0.88, 0.36)
 		2: # Hands clasped in front — formal councilor posture
-			ua_l = Vector3(0.04, -0.98, 0.18); la_l = Vector3(-0.44, -0.68, 0.58)
-			ua_r = Vector3(-0.04, -0.98, 0.18); la_r = Vector3(0.44, -0.68, 0.58)
+			ua_l = Vector3(-0.08, -0.98, 0.18); la_l = Vector3(-0.50, -0.64, 0.58)
+			ua_r = Vector3(0.08, -0.98, 0.18);  la_r = Vector3(0.50, -0.64, 0.58)
 		3: # Warden poise — composed straight arms, subtle forward readiness
-			ua_l = Vector3(0.06, -0.99, 0.10); la_l = Vector3(-0.20, -0.88, 0.42)
-			ua_r = Vector3(-0.08, -0.98, 0.14); la_r = Vector3(0.32, -0.78, 0.54)
+			ua_l = Vector3(-0.07, -0.99, 0.12); la_l = Vector3(-0.30, -0.85, 0.42)
+			ua_r = Vector3(0.06, -0.98, 0.16);  la_r = Vector3(0.40, -0.76, 0.52)
 	_aim_bone_direction("upper_arm.L", "lower_arm.L", ua_l)
 	_aim_bone_direction("lower_arm.L", "hand.L", la_l)
 	_aim_bone_direction("upper_arm.R", "lower_arm.R", ua_r)
