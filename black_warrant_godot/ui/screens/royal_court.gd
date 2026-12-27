@@ -276,7 +276,9 @@ func _build_columns() -> void:
 		["High Throne", "Where stand the Seven Electors of Valedorn?", "high_throne"],
 		["Deep Reach", "Report on Korvin Varga and the five Deep Reach strata.", "deep_reach"],
 		["Black Banner", "Assess readiness of the Black Banner and 31 watch stations.", "black_banner"],
-		["Office", "State your exact responsibility and what you cannot authorize.", "jurisdiction"]
+		["Office", "State your exact responsibility and what you cannot authorize.", "jurisdiction"],
+		["Household", "Discuss protocol, literary companionship and the practical work behind a reception.", "household_story"],
+		["Academy", "Discuss instruction, examination and Darian's supervised lessons.", "academy_lesson"]
 	]:
 		var tb := Button.new()
 		tb.text = str(topic[0])
