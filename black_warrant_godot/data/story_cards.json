@@ -8536,7 +8536,8 @@
       "entry": "RELATIONSHIP — SERELLA AND CASSIAN — FAMILY RECORD AND COMPROMISE.\n\nESTABLISHED CANON: Serella safeguards House memory while Cassian's information-sharing creates a private vulnerability.\n\nSTORY USE: A family confrontation should rely on evidence and timing. Serella is not automatically aware of the compromise merely because she keeps the dynastic register.\n\nCONTINUITY RULE: Do not manufacture intimacy, hostility, kinship, a meeting or a promise. Where the connection is only a plausible future dynamic, let the campaign establish it through dialogue, conduct and evidence. Preserve each person's independent agency.",
       "entityIds": [],
       "locationIds": [],
-      "recordKind": "editorial-reference"
+      "recordKind": "editorial-reference",
+      "visibility": "confidential"
     },
     {
       "id": "ext_711",
