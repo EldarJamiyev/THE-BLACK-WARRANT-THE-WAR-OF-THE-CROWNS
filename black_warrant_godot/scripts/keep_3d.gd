@@ -217,7 +217,7 @@ func _build_great_hall() -> void:
 			_set_shadows_recursive(brazier, false)
 			add_child(brazier)
 		_add_contact_shadow(sp, Vector2(1.25, 1.25), 0.55)
-		add_child(_make_crisp_flame_assembly(sp + Vector3(0.0, 1.08, 0.0), 0.78, 12, true))
+		add_child(_make_crisp_flame_assembly(sp + Vector3(0.0, 1.08, 0.0), 0.78, 12, false))
 
 	# Great Hall Interior Dressing: Sculpted Medieval Benches, Iron-Bound Chests & Supply Barrels/Crates along side aisles
 	for bench_spec: Array in [
@@ -289,13 +289,6 @@ func _build_great_hall() -> void:
 	add_child(dawn_fill)
 	_dawn_fill = dawn_fill
 	_flush_decor_batches()
-
-	var table_fill := OmniLight3D.new()
-	table_fill.light_color = Color(1.0, 0.82, 0.60)
-	table_fill.light_energy = 1.35
-	table_fill.omni_range = 14.0
-	table_fill.position = Vector3(0.0, 4.6, 1.5)
-	add_child(table_fill)
 
 	# Box-Projected ReflectionProbe for realistic dark steel & hammered brass sheen (Rule #182)
 	var probe := ReflectionProbe.new()
@@ -385,9 +378,9 @@ func _build_iron_chandelier(pos: Vector3, _iron_mat: Material, _brass_mat: Mater
 		_set_shadows_recursive(ch, false)
 		add_child(ch)
 	var cl := OmniLight3D.new()
-	cl.light_color = Color(1.0, 0.72, 0.34)
-	cl.light_energy = 1.45
-	cl.omni_range = 16.0
+	cl.light_color = Color(1.0, 0.74, 0.38)
+	cl.light_energy = 1.85
+	cl.omni_range = 19.0
 	cl.shadow_enabled = false
 	cl.position = pos + Vector3(0.0, -3.05, 0.0)
 	add_child(cl)
@@ -924,14 +917,6 @@ func _build_vargan_companion() -> void:
 		wolf_glb.position = Vector3.ZERO
 		_tint_node_materials(wolf_glb, Color(0.14, 0.14, 0.16), 0.90)
 		root.add_child(wolf_glb)
-
-	# Subtle warm hearth rim fill light illuminating Vargan's highland pelt silhouette
-	var v_rim := OmniLight3D.new()
-	v_rim.light_color = Color(1.0, 0.72, 0.42)
-	v_rim.light_energy = 1.15
-	v_rim.omni_range = 3.8
-	v_rim.position = Vector3(0.65, 1.35, 0.75)
-	root.add_child(v_rim)
 
 	var v_col := StaticBody3D.new()
 	v_col.name = "VarganSolidBody"

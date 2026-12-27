@@ -303,9 +303,7 @@ func _build_duel_arena() -> void:
 		spec_rig.set_stance_mode(&"halberd_guard")
 		spec_rig.equip_weapon(WeaponData.make_preset("wpn_black_banner_halberd"))
 		# Freeze spectator skeletal evaluation after stance pose settles (zero per-frame skinning cost!)
-		spec_rig.set_process(false)
-		if spec_rig.anim_player != null:
-			spec_rig.anim_player.active = false
+		spec_rig.set_anim_paused(true)
 		_spectators.append(spec_rig)
 
 func _spawn_duelists() -> void:

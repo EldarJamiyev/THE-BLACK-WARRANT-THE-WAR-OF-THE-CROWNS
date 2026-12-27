@@ -157,6 +157,13 @@ static func _find_anim_player_recursive(n: Node) -> AnimationPlayer:
 func has_mixamo_library() -> bool:
 	return _has_mixamo
 
+func set_anim_paused(paused: bool) -> void:
+	set_process(not paused)
+	if anim_player != null:
+		anim_player.active = not paused
+	if _anim_tree != null:
+		_anim_tree.active = not paused
+
 func setup_character(glb_path: String, require_skeleton: bool = true) -> bool:
 	character_glb_path = glb_path
 	for child: Node in get_children():

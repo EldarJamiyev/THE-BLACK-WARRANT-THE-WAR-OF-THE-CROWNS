@@ -22,15 +22,8 @@ float vnoise(vec2 p) {
 	);
 }
 
-float fbm(vec2 p) {
-	float v = 0.0;
-	float a = 0.5;
-	for (int i = 0; i < 4; i++) {
-		v += a * vnoise(p);
-		p *= 2.08;
-		a *= 0.5;
-	}
-	return v;
+float fbm2(vec2 p) {
+	return vnoise(p) * 0.67 + vnoise(p * 2.08) * 0.33;
 }
 
 void fragment() {
@@ -43,8 +36,8 @@ void fragment() {
 
 	vec2 uv1 = UV * vec2(130.0, 65.0) + vec2(TIME * 0.052, TIME * 0.026);
 	vec2 uv2 = UV * vec2(220.0, 110.0) - vec2(TIME * 0.038, -TIME * 0.044);
-	float w1 = fbm(uv1);
-	float w2 = fbm(uv2);
+	float w1 = fbm2(uv1);
+	float w2 = fbm2(uv2);
 	float waves = (w1 + w2) * 0.5;
 
 	// Deep Nordic fjord slate-indigo transitioning to glacial teal shallows
@@ -65,9 +58,9 @@ void fragment() {
 	float foam = clamp(coast * (0.36 + 0.58 * foam_wave) * smoothstep(0.34, 0.70, w2), 0.0, 0.72);
 	sea_col = mix(sea_col, vec3(0.72, 0.80, 0.85), foam * 0.50);
 
-	// Subtle animated wave normal ripples without razor-sharp specular white clipping
-	float nx = (vnoise(uv1 + vec2(0.08, 0.0)) - vnoise(uv1 - vec2(0.08, 0.0))) * 0.26;
-	float nz = (vnoise(uv2 + vec2(0.0, 0.08)) - vnoise(uv2 - vec2(0.0, 0.08))) * 0.26;
+	// Hardware screen-space derivative ripples (zero extra noise fetches!)
+	float nx = clamp(dFdx(waves) * 14.0, -0.24, 0.24);
+	float nz = clamp(dFdy(waves) * 14.0, -0.24, 0.24);
 	NORMAL = normalize(NORMAL + vec3(nx, 0.0, nz) * (1.0 - parchment_blend));
 
 	if (parchment_blend > 0.01) {
@@ -80,5 +73,4 @@ void fragment() {
 	ROUGHNESS = mix(clamp(0.24 + foam * 0.28 + waves * 0.06, 0.22, 0.68), 0.76, parchment_blend);
 	METALLIC = mix(0.05 * (1.0 - foam), 0.0, parchment_blend);
 	SPECULAR = mix(0.34, 0.12, parchment_blend);
-	ALPHA = 0.96;
 }

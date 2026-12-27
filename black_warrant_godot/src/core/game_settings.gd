@@ -109,7 +109,8 @@ static func apply_settings() -> void:
 				DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 			2:
 				DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
-	Engine.max_fps = target_fps if target_fps > 0 else 0
+	# Respect user's fps_cap (120 default); target_fps guides AdaptiveGraphics DRS minimum floor without artificial 60 Hz stutter
+	Engine.max_fps = fps_cap if fps_cap > 0 else 0
 	_set_bus_linear("Master", master_vol)
 	_set_bus_linear("Music", music_vol)
 	_set_bus_linear("SFX", sfx_vol)

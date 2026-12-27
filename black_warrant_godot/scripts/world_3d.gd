@@ -689,6 +689,9 @@ func _build_settlements_3d() -> void:
 			fire.light_color = Color(1.0, 0.64, 0.28)
 			fire.light_energy = 2.6
 			fire.omni_range = 9.0
+			fire.distance_fade_enabled = true
+			fire.distance_fade_begin = 34.0
+			fire.distance_fade_length = 14.0
 			fire.position = Vector3(0.4, 2.2, 0.9)
 			node.add_child(fire)
 			_beacon_lights.append(fire)
@@ -704,6 +707,9 @@ func _build_settlements_3d() -> void:
 			fire2.light_color = Color(1.0, 0.62, 0.28)
 			fire2.light_energy = 0.65
 			fire2.omni_range = 3.4
+			fire2.distance_fade_enabled = true
+			fire2.distance_fade_begin = 28.0
+			fire2.distance_fade_length = 12.0
 			fire2.position = Vector3(0.0, 1.3, 0.4)
 			node.add_child(fire2)
 			_beacon_lights.append(fire2)
@@ -733,6 +739,9 @@ func _build_settlements_3d() -> void:
 				glow.light_color = Color(1.0, 0.78, 0.46)
 				glow.light_energy = 1.15
 				glow.omni_range = 5.5
+				glow.distance_fade_enabled = true
+				glow.distance_fade_begin = 28.0
+				glow.distance_fade_length = 12.0
 				glow.position = Vector3(0.0, 1.6, 0.0)
 				node.add_child(glow)
 			# Surround Valedorn & Aurevannis cathedrals with an outer ring of medieval cottages (zero isolated stump-tower!)
@@ -1560,7 +1569,7 @@ func apply_graphics_profile(prof: Dictionary) -> void:
 	if sun_light != null:
 		sun_light.directional_shadow_mode = (
 			DirectionalLight3D.SHADOW_ORTHOGONAL if tier <= 2
-			else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+			else (DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if tier == 3 else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS)
 		)
 		var shadow_dists: Array[float] = [44.0, 62.0, 185.0, 240.0]
 		sun_light.directional_shadow_max_distance = shadow_dists[clampi(shadow_tier, 0, 3)]

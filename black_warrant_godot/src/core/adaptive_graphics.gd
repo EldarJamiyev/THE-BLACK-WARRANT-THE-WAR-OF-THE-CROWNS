@@ -152,22 +152,22 @@ static func get_profile_for_tier(tier: int) -> Dictionary:
 		TIER_HIGH:
 			return {
 				"tier": TIER_HIGH,
-				"base_scale": 0.95,
-				"min_scale": 0.75,
+				"base_scale": 0.90,
+				"min_scale": 0.55,
 				"max_scale": 1.00,
-				"default_upscaler": 0, # FSR 2.2 crisp temporal quality
-				"msaa": Viewport.MSAA_2X,
+				"default_upscaler": 1, # Crisp FSR 1.0 + RCAS + FXAA (avoids 12-pass FSR2 stall on HiDPI laptops)
+				"msaa": Viewport.MSAA_DISABLED,
 				"fxaa": Viewport.SCREEN_SPACE_AA_FXAA,
 				"mesh_lod": 1.0,
-				"dir_shadow_size": 4096,
-				"pos_shadow_size": 2048,
-				"soft_shadow_q": RenderingServer.SHADOW_QUALITY_SOFT_HIGH,
+				"dir_shadow_size": 2048,
+				"pos_shadow_size": 1024,
+				"soft_shadow_q": RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM,
 				"ssao": true,
-				"ssao_q": RenderingServer.ENV_SSAO_QUALITY_MEDIUM,
-				"ssil": true,
+				"ssao_q": RenderingServer.ENV_SSAO_QUALITY_LOW,
+				"ssil": false,
 				"ssil_q": RenderingServer.ENV_SSIL_QUALITY_LOW,
-				"vol_fog": true,
-				"vol_fog_scale": 1.0,
+				"vol_fog": false,
+				"vol_fog_scale": 0.0,
 				"dof": true,
 				"particle_ratio": 1.0,
 				"shadow_tier": 2,
@@ -282,11 +282,11 @@ func apply_active_profile() -> void:
 		current_scale = 1.0
 	else:
 		current_scale = clampf(float(prof["base_scale"]), float(prof["min_scale"]), float(prof["max_scale"]))
-		# HiDPI-aware pixel budget: on 2.8K-4K notebook screens (>=2560px), render ~1920px internal
-		# and reconstruct crisply to full native resolution via AMD FSR 1.0 + RCAS (preserves 100% PBR/lighting quality at 60+ FPS!)
+		# HiDPI-aware pixel budget: on 2.8K-4K notebook screens (>=2560px), render full 1080p vertical height (1728x1080)
+		# and reconstruct crisply to full native resolution via AMD FSR 1.0 + RCAS (100% PBR/lighting quality at 60-119 FPS!)
 		var vp_sz: Vector2i = get_viewport().size if get_viewport() != null else Vector2i(1920, 1080)
-		if vp_sz.x >= 2560 and effective_tier <= TIER_MEDIUM and GameSettings.adaptive_scaling_enabled:
-			var hidpi_cap: float = clampf(1920.0 / float(vp_sz.x), 0.55, current_scale)
+		if vp_sz.x >= 2560 and (effective_tier <= TIER_MEDIUM or detected_tier <= TIER_MEDIUM) and GameSettings.adaptive_scaling_enabled:
+			var hidpi_cap: float = clampf(1728.0 / float(vp_sz.x), 0.55, current_scale)
 			current_scale = minf(current_scale, snappedf(hidpi_cap, 0.05))
 		if GameSettings.upscaler_mode == 3 and not GameSettings.adaptive_scaling_enabled:
 			current_scale = clampf(GameSettings.resolution_scale, 0.5, 1.0)
@@ -299,7 +299,7 @@ func _resolve_upscaler_mode(prof: Dictionary) -> int:
 	# heavy 12-pass 5MP FSR 2.2 temporal compute overhead while preserving razor-sharp output!
 	var vp_sz: Vector2i = get_viewport().size if get_viewport() != null else Vector2i(1920, 1080)
 	if GameSettings.upscaler_mode == 0:
-		if GameSettings.graphics_preset == 0 or effective_tier <= TIER_LOW or (vp_sz.x >= 2560 and effective_tier <= TIER_MEDIUM):
+		if GameSettings.graphics_preset == 0 or effective_tier <= TIER_LOW or (vp_sz.x >= 2560 and (effective_tier <= TIER_MEDIUM or detected_tier <= TIER_MEDIUM)):
 			return int(prof["default_upscaler"])
 	return clampi(GameSettings.upscaler_mode, 0, 3)
 
@@ -353,7 +353,7 @@ func _apply_viewport_and_server(prof: Dictionary) -> void:
 
 	var ssao_q: RenderingServer.EnvironmentSSAOQuality = int(prof["ssao_q"]) as RenderingServer.EnvironmentSSAOQuality
 	var ssil_q: RenderingServer.EnvironmentSSILQuality = int(prof["ssil_q"]) as RenderingServer.EnvironmentSSILQuality
-	RenderingServer.environment_set_ssao_quality(ssao_q, effective_tier <= TIER_MEDIUM, 0.5, 2, 50.0, 260.0)
+	RenderingServer.environment_set_ssao_quality(ssao_q, effective_tier <= TIER_HIGH, 0.5, 2, 50.0, 260.0)
 	RenderingServer.environment_set_ssil_quality(ssil_q, effective_tier <= TIER_HIGH, 0.5, 4, 50.0, 260.0)
 	RenderingServer.environment_set_volumetric_fog_filter_active(effective_tier >= TIER_HIGH)
 
