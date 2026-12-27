@@ -285,7 +285,8 @@
       "primaryArchiveRecordId": "ext_485",
       "archiveRecordIds": [
         "ext_485",
-        "ext_603"
+        "ext_603",
+        "ext_1057"
       ],
       "dossierStats": {
         "honour": 67,
@@ -481,7 +482,8 @@
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_1022",
       "archiveRecordIds": [
-        "ext_1022"
+        "ext_1022",
+        "ext_1056"
       ],
       "dossierStats": {
         "honour": 71,
@@ -578,7 +580,8 @@
       "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1023",
       "archiveRecordIds": [
-        "ext_1023"
+        "ext_1023",
+        "ext_1055"
       ],
       "dossierStats": {
         "honour": 82,
@@ -674,7 +677,8 @@
       "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1024",
       "archiveRecordIds": [
-        "ext_1024"
+        "ext_1024",
+        "ext_1055"
       ],
       "dossierStats": {
         "honour": 85,
@@ -1362,7 +1366,8 @@
       "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1025",
       "archiveRecordIds": [
-        "ext_1025"
+        "ext_1025",
+        "ext_1055"
       ],
       "dossierStats": {
         "honour": 85,
@@ -4856,7 +4861,8 @@
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_1044",
       "archiveRecordIds": [
-        "ext_1044"
+        "ext_1044",
+        "ext_1056"
       ],
       "dossierStats": {
         "honour": 67,
