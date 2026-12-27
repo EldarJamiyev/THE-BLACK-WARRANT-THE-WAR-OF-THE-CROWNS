@@ -4,7 +4,7 @@
 
 ## Blender 5.3 & glTF 2.0 Asset Pipeline
 1. **Godot 4.8 Rejects Draco-Compressed GLBs (`KHR_draco_mesh_compression is not supported`):** Always export Godot runtime `.glb` files with `export_draco_mesh_compression_enable=False` (uncompressed `+Y Up`) via `scripts/prepare-godot-3d-assets.mjs` or `scripts/blender_rig_auto.py`.
-2. **Headless `--import` Sidecar Flakiness:** Use `GLTFDocument.new().append_from_file()` + `generate_scene()` for dynamic runtime `.glb` loading or ensure non-Draco `.glb`s sit cleanly under `res://assets/models/` before headless `--import`.
+2. **Ban Runtime `GLTFDocument.new()` on Large Assets:** Never load large runtime `.glb` files via `GLTFDocument.new().append_from_file()` (causes multi-GB uncompressed VRAM thrashing). Import uncompressed `+Y Up` `.glb`s under `res://assets/models/` and load them as native VRAM-compressed `PackedScene`s via `ResourceLoader.load()`.
 3. **Non-Deforming Socket Bones Disappearing on glTF Export:** Set `export_def_bones=False` in `bpy.ops.export_scene.gltf()` so `weapon_socket_r`, `weapon_socket_l`, `back_socket`, and `hip_socket` (`use_deform = False`) are preserved inside Godot's `Skeleton3D`.
 4. **Blender 5.3 Removed `bpy.ops.armature.calculate_rolls`:** Use `edit_bone.align_roll(Vector((0.0, 0.0, 1.0)))` directly in Edit Mode for deterministic `GLOBAL_POS_Z` rolls without operator context failures.
 5. **Blender `img.scale()` + glTF `AUTO` Image Format Causes Godot `ERR_PARSE_ERROR`:** Pass explicit `export_image_format="JPEG"` (or `"PNG"`) in `bpy.ops.export_scene.gltf()` and load imported GLBs as native `PackedScene`s via `ResourceLoader.load()` to avoid decode errors and detached template leaks.

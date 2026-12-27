@@ -107,7 +107,7 @@ func _build_vitals_card() -> void:
 
 	_lbl_stance = Label.new()
 	_lbl_stance.text = "LMB Slash · RMB Block · [E] Bash · [R] FPS"
-	UITokens.style_ui_label(_lbl_stance, 10, Color("#DCD0BA"))
+	UITokens.style_ui_label(_lbl_stance, 12, Color("#F2E6D0"))
 	vb.add_child(_lbl_stance)
 
 	_lbl_ammo = Label.new()
@@ -238,10 +238,10 @@ func show_callout(text_msg: String, col: Color = UITokens.BRASS_BRIGHT) -> void:
 	if text_msg.contains("PARRY") or text_msg.contains("GUARD"):
 		_parry_flash = 1.0
 
-func sync_combat_state(cs: BannerlordCombatState, fps_mode: bool, opp_hp_ratio: float = -1.0) -> void:
+func sync_combat_state(cs: DirectionalCombatState, fps_mode: bool, opp_hp_ratio: float = -1.0) -> void:
 	if cs == null:
 		return
-	_active_dir = int(cs.selected_dir if cs.phase == BannerlordCombatState.CombatPhase.IDLE else (cs.block_dir if cs.phase == BannerlordCombatState.CombatPhase.BLOCKING else cs.active_dir))
+	_active_dir = int(cs.selected_dir if cs.phase == DirectionalCombatState.CombatPhase.IDLE else (cs.block_dir if cs.phase == DirectionalCombatState.CombatPhase.BLOCKING else cs.active_dir))
 	_phase = int(cs.phase)
 	if _bar_hp != null:
 		_bar_hp.max_value = cs.max_hp
@@ -256,7 +256,7 @@ func sync_combat_state(cs: BannerlordCombatState, fps_mode: bool, opp_hp_ratio: 
 		_lbl_hp.text = "%d / %d" % [int(ceilf(cs.hp)), int(cs.max_hp)]
 	if _lbl_stance != null:
 		var cam_tag: String = "FPS" if fps_mode else "TPS"
-		_lbl_stance.text = "[%s] %s · LMB Slash · RMB Block · [E] Bash" % [cam_tag, BannerlordCombatState.dir_label(cs.selected_dir)]
+		_lbl_stance.text = "[%s] %s · LMB Slash · RMB Block · [E] Bash" % [cam_tag, DirectionalCombatState.dir_label(cs.selected_dir)]
 	if _duel_bar_eldar != null and _duel_top_bar.visible:
 		_duel_bar_eldar.value = clampf((cs.hp / maxf(1.0, cs.max_hp)) * 100.0, 0.0, 100.0)
 		if opp_hp_ratio >= 0.0:
@@ -307,7 +307,7 @@ func _draw_reticle() -> void:
 		return
 
 	if _ranged_mode:
-		# Bannerlord closing dynamic crossbow/archery reticle (tightens with steadiness, blooms on movement!)
+		# tactical closing dynamic crossbow/archery reticle (tightens with steadiness, blooms on movement!)
 		var gap: float = lerpf(38.0, 8.0, _ranged_tightness)
 		var tick: float = 11.0
 		var rcol: Color = Color(0.75, 0.50, 0.28, 0.72) if _ranged_reloading else Color(0.96, 0.82, 0.44, 0.94)
@@ -317,21 +317,25 @@ func _draw_reticle() -> void:
 		_reticle_canvas.draw_line(c + Vector2(0, gap), c + Vector2(0, gap + tick), rcol, 2.0)
 		return
 
-	# 4-Direction Antique-Gold Combat Chevrons (Left=0, Right=1, Overhead=2, Thrust=3)
-	var dim_col := Color(0.74, 0.62, 0.36, 0.28)
-	var lit_col: Color = Color(0.96, 0.97, 1.0, 0.98) if _parry_flash > 0.1 else (
-		Color(0.95, 0.42, 0.32, 0.95) if _phase == int(BannerlordCombatState.CombatPhase.ACTIVE)
-		else (Color(0.68, 0.84, 0.98, 0.95) if _phase == int(BannerlordCombatState.CombatPhase.BLOCKING)
-		else Color(0.96, 0.80, 0.42, 0.96))
+	# High-Visibility 4-Direction Amber-Gold / Steel Radial Combat Reticle (Left=0, Right=1, Overhead=2, Thrust=3)
+	var shadow_col := Color(0.04, 0.03, 0.02, 0.72)
+	var dim_col := Color(0.84, 0.72, 0.44, 0.42)
+	var lit_col: Color = Color(0.98, 0.99, 1.0, 1.0) if _parry_flash > 0.1 else (
+		Color(1.0, 0.44, 0.30, 0.98) if _phase == int(DirectionalCombatState.CombatPhase.ACTIVE)
+		else (Color(0.68, 0.88, 1.0, 0.98) if _phase == int(DirectionalCombatState.CombatPhase.BLOCKING)
+		else Color(1.0, 0.84, 0.36, 0.98))
 	)
-	var r: float = 22.0 if _phase == int(BannerlordCombatState.CombatPhase.CHAMBER) else 18.0
-	var s: float = 7.0
+	var r: float = 34.0 if _phase == int(DirectionalCombatState.CombatPhase.CHAMBER) else 28.0
+	var s: float = 11.0
 	var chevrons: Array = [
 		[0, PackedVector2Array([c + Vector2(-r + s, -s), c + Vector2(-r, 0.0), c + Vector2(-r + s, s)])],
 		[1, PackedVector2Array([c + Vector2(r - s, -s), c + Vector2(r, 0.0), c + Vector2(r - s, s)])],
 		[2, PackedVector2Array([c + Vector2(-s, -r + s), c + Vector2(0.0, -r), c + Vector2(s, -r + s)])],
 		[3, PackedVector2Array([c + Vector2(-s, r - s), c + Vector2(0.0, r), c + Vector2(s, r - s)])]
 	]
+	_reticle_canvas.draw_arc(c, r - 6.0, 0.0, TAU, 32, Color(0.84, 0.72, 0.44, 0.24), 1.4, true)
 	for ch: Array in chevrons:
 		var is_lit: bool = (int(ch[0]) == _active_dir)
-		_reticle_canvas.draw_polyline(ch[1] as PackedVector2Array, lit_col if is_lit else dim_col, 2.6 if is_lit else 1.5, true)
+		var pts: PackedVector2Array = ch[1] as PackedVector2Array
+		_reticle_canvas.draw_polyline(pts, shadow_col, 6.2 if is_lit else 3.2, true)
+		_reticle_canvas.draw_polyline(pts, lit_col if is_lit else dim_col, 3.8 if is_lit else 1.8, true)

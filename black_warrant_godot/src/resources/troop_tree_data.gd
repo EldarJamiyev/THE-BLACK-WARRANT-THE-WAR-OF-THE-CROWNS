@@ -1,6 +1,6 @@
 class_name TroopTreeData
 extends RefCounted
-## TroopTreeData — 8-Culture Branching Medieval Troop Trees, Wages, Tiers & XP Upgrades (Bannerlord Party Loop).
+## TroopTreeData — 8-Culture Branching Medieval Troop Trees, Wages, Tiers & XP Upgrades (tactical Party Loop).
 
 const TROOP_DEFS: Dictionary = {
 	# 1. House Garamov / Black Banner (Northern Sovereign)

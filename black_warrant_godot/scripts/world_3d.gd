@@ -1,6 +1,6 @@
 extends Node3D
 ## World3D — True Vulkan Forward+ 3D Grand Strategy Continent, Instanced Pine Forests,
-## Blender 5.3 8K Fortresses, Dynamic Snow & CK3/Manor-Lords Tilted Orbit Camera.
+## Blender 5.3 8K Fortresses, Dynamic Snow & sovereign Tilted Orbit Camera.
 
 signal settlement_clicked(settlement_id: String)
 signal settlement_right_clicked(settlement_id: String)
@@ -1060,18 +1060,27 @@ func _load_organic_pine_lod_mesh() -> Mesh:
 			stack.append(c)
 	inst.free()
 	if found_mesh != null:
+		var foliage_sh: Shader = load("res://shaders/northern_foliage.gdshader") as Shader
 		for s_i: int in range(found_mesh.get_surface_count()):
 			var smat: Material = found_mesh.surface_get_material(s_i)
 			if smat is BaseMaterial3D:
 				var bm: BaseMaterial3D = smat.duplicate() as BaseMaterial3D
-				bm.cull_mode = BaseMaterial3D.CULL_DISABLED
-				bm.roughness = maxf(0.84, bm.roughness)
-				bm.backlight_enabled = true
-				bm.backlight = Color(0.18, 0.26, 0.14)
-				if bm.albedo_texture != null:
-					bm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
-					bm.alpha_scissor_threshold = 0.38
-				found_mesh.surface_set_material(s_i, bm)
+				var mname: String = bm.resource_name.to_lower()
+				var is_bark: bool = mname.contains("bark") or mname.contains("trunk") or mname.contains("wood")
+				if not is_bark and bm.albedo_texture != null and foliage_sh != null:
+					var fsm := ShaderMaterial.new()
+					fsm.shader = foliage_sh
+					fsm.set_shader_parameter("albedo_tex", bm.albedo_texture)
+					fsm.set_shader_parameter("tint_color", Color(0.68, 0.80, 0.64, 1.0))
+					fsm.set_shader_parameter("near_scissor", 0.40)
+					fsm.set_shader_parameter("far_scissor", 0.08)
+					fsm.set_shader_parameter("fade_distance", 135.0)
+					found_mesh.surface_set_material(s_i, fsm)
+				else:
+					bm.cull_mode = BaseMaterial3D.CULL_DISABLED
+					bm.roughness = maxf(0.86, bm.roughness)
+					bm.albedo_color = Color(0.32, 0.25, 0.19) if is_bark else bm.albedo_color
+					found_mesh.surface_set_material(s_i, bm)
 	return found_mesh
 
 func _build_instanced_forests() -> void:
@@ -1687,7 +1696,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			target_cam_yaw -= event.relative.x * 0.005
 
 func _command_click_to_ride_terrain(screen_pos: Vector2) -> void:
-	## Bannerlord Smart-Pause Click-to-Ride: clicking open road/terrain rides Eldar & Mortuus toward the clicked region!
+	## tactical Smart-Pause Click-to-Ride: clicking open road/terrain rides Eldar & Mortuus toward the clicked region!
 	if camera == null:
 		return
 	var ray_o: Vector3 = camera.project_ray_origin(screen_pos)

@@ -72,7 +72,7 @@ func _ready() -> void:
 
 	var t_hint := Label.new()
 	t_hint.text = "· WASD Move · [E] Interact · [R] FPS/TPS · [Alt] Cursor"
-	UITokens.style_ui_label(t_hint, 11, Color("#E4D8C0"))
+	UITokens.style_ui_label(t_hint, 12, Color("#EFE4CE"))
 	title_row.add_child(t_hint)
 
 	_lbl_weapons = Label.new()
@@ -90,7 +90,7 @@ func _ready() -> void:
 
 	_lbl_resources = Label.new()
 	_lbl_resources.name = "KeepResourceStrip"
-	UITokens.style_mono_label(_lbl_resources, 11, UITokens.BRASS)
+	UITokens.style_mono_label(_lbl_resources, 12, Color("#F2D492"))
 	vb.add_child(_lbl_resources)
 	_refresh_resources()
 

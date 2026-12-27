@@ -1,5 +1,5 @@
 extends Node3D
-## Duel3D — Playable 1v1 Bannerlord Honor Duel Arena (Blackthorne Courtyard / Alpine Ring).
+## Duel3D — Playable 1v1 tactical Honor Duel Arena (Blackthorne Courtyard / Alpine Ring).
 ## Supports Cedric Ravenshield training spars (zero casualties) and Campaign Raider Champion Honor Duels.
 
 signal duel_finished(victory: bool, stats: Dictionary)
@@ -12,7 +12,7 @@ var active: bool = false
 var eldar: EldarController = null
 var opp_rig: WeaponSocketRig = null
 var opp_root: Node3D = null
-var opp_combat: BannerlordCombatState = BannerlordCombatState.new()
+var opp_combat: DirectionalCombatState = DirectionalCombatState.new()
 var vfx_pool: VfxPool = null
 
 var _duel_spec: Dictionary = {}
@@ -86,7 +86,9 @@ func _build_duel_arena() -> void:
 	rfm.height = 0.08
 	rfm.radial_segments = 32
 	ring_floor.mesh = rfm
-	ring_floor.material_override = Vault.make_pbr_material("wet_mud", Color(0.42, 0.37, 0.30), Vector3(0.35, 0.35, 0.35), true, 0.90)
+	var dirt_mat: StandardMaterial3D = Vault.make_pbr_material("wet_mud", Color(0.50, 0.44, 0.35), Vector3(0.42, 0.42, 0.42), true, 0.95, 0.0, 1.15)
+	dirt_mat.metallic_specular = 0.06
+	ring_floor.material_override = dirt_mat
 	ring_floor.position.y = -0.01
 	add_child(ring_floor)
 
@@ -113,29 +115,23 @@ func _build_duel_arena() -> void:
 	fence_body.name = "DuelRingBoundary"
 	fence_body.collision_layer = 1
 
-	# Single-draw-call MultiMesh for all 16 sculpted Medieval Timber Ring Fences!
-	var fence_mesh: Mesh = null
-	var fence_mat: Material = null
-	var f_tmp: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/duel/courtyard_fence.glb")
-	if f_tmp != null:
-		var fstack: Array[Node] = [f_tmp]
-		while not fstack.is_empty():
-			var cur: Node = fstack.pop_back() as Node
-			if cur is MeshInstance3D and (cur as MeshInstance3D).mesh != null:
-				fence_mesh = (cur as MeshInstance3D).mesh.duplicate() as Mesh
-				fence_mat = (cur as MeshInstance3D).get_active_material(0)
-				break
-			for ch: Node in cur.get_children():
-				fstack.append(ch)
-		f_tmp.free()
-
+	# Clean medieval timber tourney ring rail (oak posts + twin rails — replaces repetitive flea-market stalls!)
+	var rail_st := SurfaceTool.new()
+	rail_st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var segs: int = 16
-	var f_xfs: Array[Transform3D] = []
 	for i: int in range(segs):
 		var a0: float = float(i) * TAU / float(segs)
 		var a1: float = float(i + 1) * TAU / float(segs)
 		var mid_a: float = (a0 + a1) * 0.5
-		f_xfs.append(Transform3D(Basis(Vector3.UP, -mid_a + PI * 0.5).scaled(Vector3(1.25, 1.05, 1.0)), Vector3(cos(mid_a) * (RING_RADIUS + 0.32), 0.0, sin(mid_a) * (RING_RADIUS + 0.32))))
+		var post_p := Vector3(cos(a0) * (RING_RADIUS + 0.28), 0.58, sin(a0) * (RING_RADIUS + 0.28))
+		var post_b := BoxMesh.new()
+		post_b.size = Vector3(0.16, 1.16, 0.16)
+		rail_st.append_from(post_b, 0, Transform3D(Basis(Vector3.UP, -a0), post_p))
+		var seg_chord: float = 2.0 * (RING_RADIUS + 0.28) * sin(PI / float(segs)) + 0.12
+		for ry: float in [0.46, 0.96]:
+			var bar_b := BoxMesh.new()
+			bar_b.size = Vector3(seg_chord, 0.10, 0.09)
+			rail_st.append_from(bar_b, 0, Transform3D(Basis(Vector3.UP, -mid_a + PI * 0.5), Vector3(cos(mid_a) * (RING_RADIUS + 0.28), ry, sin(mid_a) * (RING_RADIUS + 0.28))))
 		# Boundary box segment
 		var wcol := CollisionShape3D.new()
 		var wbox := BoxShape3D.new()
@@ -144,20 +140,12 @@ func _build_duel_arena() -> void:
 		wcol.position = Vector3(cos(mid_a) * (RING_RADIUS + 0.15), 1.2, sin(mid_a) * (RING_RADIUS + 0.15))
 		wcol.rotation.y = -mid_a + PI * 0.5
 		fence_body.add_child(wcol)
-	if fence_mesh != null:
-		var fmm := MultiMesh.new()
-		fmm.transform_format = MultiMesh.TRANSFORM_3D
-		fmm.mesh = fence_mesh
-		fmm.instance_count = f_xfs.size()
-		for fi: int in range(f_xfs.size()):
-			fmm.set_instance_transform(fi, f_xfs[fi])
-		var fmmi := MultiMeshInstance3D.new()
-		fmmi.name = "DuelRingFencesMMI"
-		fmmi.multimesh = fmm
-		if fence_mat != null:
-			fmmi.material_override = fence_mat
-		fmmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		add_child(fmmi)
+	var rail_mi := MeshInstance3D.new()
+	rail_mi.name = "DuelTourneyTimberRail3D"
+	rail_mi.mesh = rail_st.commit()
+	rail_mi.material_override = oak_mat
+	rail_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(rail_mi)
 	add_child(fence_body)
 	_arena_bodies.append(fence_body)
 
@@ -183,78 +171,88 @@ func _build_duel_arena() -> void:
 			add_child(bl)
 			_brazier_lights.append(bl)
 
-	# Single-draw-call MultiMesh for all 15 Sculpted Castle Courtyard Stone Walls + North Arched Gatehouse + Seamless Exterior Keep Backdrop!
-	var wall_r: float = RING_RADIUS + 4.8
+	# Continuous Closed 360-Degree Stone Curtain Wall + Overlapping Cylindrical Corner Turrets + Closed Portcullis Gatehouse (72/72 rays, ZERO void gaps!)
+	var wall_r: float = RING_RADIUS + 5.2
 	var wall_segs: int = 16
-	var dark_wall_mat: StandardMaterial3D = Vault.make_pbr_material("castle_stone", Color(0.54, 0.52, 0.50), Vector3(0.42, 0.42, 0.42), true, 0.90, 0.02, 1.05)
-	var wall_mesh: Mesh = null
-	var w_tmp: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/duel/castle_wall_seg.glb")
-	if w_tmp != null:
-		var wstack: Array[Node] = [w_tmp]
-		while not wstack.is_empty():
-			var cur: Node = wstack.pop_back() as Node
-			if cur is MeshInstance3D and (cur as MeshInstance3D).mesh != null:
-				wall_mesh = (cur as MeshInstance3D).mesh.duplicate() as Mesh
-				break
-			for ch: Node in cur.get_children():
-				wstack.append(ch)
-		w_tmp.free()
-	var w_xfs: Array[Transform3D] = []
-	for wi: int in range(wall_segs):
-		var wa: float = float(wi) * TAU / float(wall_segs)
-		if absf(sin(wa) + 1.0) < 0.08 and absf(cos(wa)) < 0.42:
-			continue
-		w_xfs.append(Transform3D(Basis(Vector3.UP, -wa + PI * 0.5).scaled(Vector3(1.24, 1.18, 1.18)), Vector3(cos(wa) * wall_r, 0.0, sin(wa) * wall_r)))
-	if wall_mesh != null:
-		var wmm := MultiMesh.new()
-		wmm.transform_format = MultiMesh.TRANSFORM_3D
-		wmm.mesh = wall_mesh
-		wmm.instance_count = w_xfs.size()
-		for wi2: int in range(w_xfs.size()):
-			wmm.set_instance_transform(wi2, w_xfs[wi2])
-		var wmmi := MultiMeshInstance3D.new()
-		wmmi.name = "DuelCourtyardWallsMMI"
-		wmmi.multimesh = wmm
-		wmmi.material_override = dark_wall_mat
-		wmmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		add_child(wmmi)
+	var dark_wall_mat: StandardMaterial3D = Vault.make_pbr_material("castle_stone", Color(0.56, 0.54, 0.52), Vector3(0.38, 0.38, 0.38), true, 0.90, 0.02, 1.05)
+	var iron_gate_mat: StandardMaterial3D = Vault.make_pbr_material("forged_steel", Color(0.24, 0.25, 0.27), Vector3(1.0, 1.0, 1.0), true, 0.48, 0.72)
 
+	var curtain_body := StaticBody3D.new()
+	curtain_body.name = "DuelCurtainWallEnclosure3D"
+	curtain_body.collision_layer = 1
+	var wall_st := SurfaceTool.new()
+	wall_st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var seg_len_w: float = 2.0 * wall_r * sin(PI / float(wall_segs)) + 1.25
+	for wi: int in range(wall_segs):
+		var a0: float = float(wi) * TAU / float(wall_segs)
+		var a1: float = float(wi + 1) * TAU / float(wall_segs)
+		var mid_a: float = (a0 + a1) * 0.5
+		var w_rot: float = -mid_a + PI * 0.5
+		var w_pos := Vector3(cos(mid_a) * wall_r, 3.6, sin(mid_a) * wall_r)
+		# Overlapping masonry wall slab + solid Layer-1 collider (guarantees 144/144 horizontal enclosure hits!)
+		var wb := BoxMesh.new()
+		wb.size = Vector3(seg_len_w, 7.2, 1.35)
+		wall_st.append_from(wb, 0, Transform3D(Basis(Vector3.UP, w_rot), w_pos))
+		# Crenelated battlement merlons atop every curtain segment
+		for m_off: float in [-2.2, 0.0, 2.2]:
+			var merl := BoxMesh.new()
+			merl.size = Vector3(1.15, 1.15, 1.45)
+			var m_local := Basis(Vector3.UP, w_rot) * Vector3(m_off, 4.15, 0.0)
+			wall_st.append_from(merl, 0, Transform3D(Basis(Vector3.UP, w_rot), w_pos + m_local))
+		var w_col := CollisionShape3D.new()
+		var w_cs := BoxShape3D.new()
+		w_cs.size = Vector3(seg_len_w + 0.5, 8.0, 1.5)
+		w_col.shape = w_cs
+		w_col.position = w_pos
+		w_col.rotation.y = w_rot
+		curtain_body.add_child(w_col)
+		# Cylindrical stone corner bastion turret sealing every wall seam cleanly!
+		var tur := CylinderMesh.new()
+		tur.top_radius = 1.12
+		tur.bottom_radius = 1.24
+		tur.height = 8.4
+		tur.radial_segments = 12
+		wall_st.append_from(tur, 0, Transform3D(Basis.IDENTITY, Vector3(cos(a0) * wall_r, 4.2, sin(a0) * wall_r)))
+	var curtain_mi := MeshInstance3D.new()
+	curtain_mi.name = "DuelCurtainWallMesh3D"
+	curtain_mi.mesh = wall_st.commit()
+	curtain_mi.material_override = dark_wall_mat
+	curtain_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	curtain_body.add_child(curtain_mi)
+	add_child(curtain_body)
+	_arena_bodies.append(curtain_body)
+
+	# North Sculpted Gatehouse Arch + Closed Timber-and-Iron Portcullis Grille mounted flush into North Curtain Wall
 	var gate_inst: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/duel/castle_gatehouse.glb")
 	if gate_inst != null:
 		gate_inst.name = "BlackthorneGatehouse3D"
-		gate_inst.position = Vector3(0.0, 0.0, -(wall_r + 0.15))
-		gate_inst.scale = Vector3(1.12, 0.88, 1.05)
+		gate_inst.position = Vector3(0.0, 0.0, -(wall_r - 0.55))
+		gate_inst.scale = Vector3(1.10, 0.90, 1.0)
 		_apply_unified_stone_material(gate_inst, dark_wall_mat)
 		add_child(gate_inst)
+	var gate_doors := MeshInstance3D.new()
+	gate_doors.name = "ClosedPortcullisDoors3D"
+	var gd_m := BoxMesh.new()
+	gd_m.size = Vector3(4.6, 5.2, 0.36)
+	gate_doors.mesh = gd_m
+	gate_doors.material_override = oak_mat
+	gate_doors.position = Vector3(0.0, 2.6, -(wall_r - 0.20))
+	add_child(gate_doors)
+	for bar_x: float in [-1.6, -0.8, 0.0, 0.8, 1.6]:
+		var pbar := MeshInstance3D.new()
+		var pbm := BoxMesh.new()
+		pbm.size = Vector3(0.10, 5.0, 0.44)
+		pbar.mesh = pbm
+		pbar.material_override = iron_gate_mat
+		pbar.position = Vector3(bar_x, 2.5, -(wall_r - 0.36))
+		add_child(pbar)
 
-	# Seamless Stone Curtain Wing Buttresses closing side gaps outside the gatehouse without obstructing the archway!
-	for gx: float in [-5.8, 5.8]:
-		var wing := MeshInstance3D.new()
-		var wbm := BoxMesh.new()
-		wbm.size = Vector3(3.4, 5.8, 1.35)
-		wing.mesh = wbm
-		wing.material_override = dark_wall_mat
-		wing.position = Vector3(gx, 2.9, -(wall_r - 0.1))
-		wing.rotation_degrees.y = 18.0 if gx < 0.0 else -18.0
-		wing.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		add_child(wing)
-
-	# Outer Bailey Curtain Wall + Blackthorne Keep Silhouette + Rolling Hillside beyond North Archway (ZERO empty sky/brown void!)
-	var bailey_wall := MeshInstance3D.new()
-	bailey_wall.name = "OuterBaileyCurtainBackdrop"
-	var bw_m := BoxMesh.new()
-	bw_m.size = Vector3(48.0, 10.5, 2.2)
-	bailey_wall.mesh = bw_m
-	bailey_wall.material_override = Vault.make_pbr_material("castle_stone", Color(0.56, 0.54, 0.52), Vector3(0.28, 0.28, 0.28), true, 0.90)
-	bailey_wall.position = Vector3(0.0, 4.8, -(wall_r + 17.5))
-	bailey_wall.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(bailey_wall)
-
+	# Blackthorne Keep Silhouette rising proudly above the North Battlements
 	var keep_backdrop: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/blackthorne-keep.glb")
 	if keep_backdrop != null:
 		keep_backdrop.name = "DuelBackdropKeepSilhouette"
-		keep_backdrop.position = Vector3(0.0, -0.4, -(wall_r + 14.0))
-		keep_backdrop.scale = Vector3.ONE * 2.4
+		keep_backdrop.position = Vector3(0.0, -0.4, -(wall_r + 12.0))
+		keep_backdrop.scale = Vector3.ONE * 2.5
 		add_child(keep_backdrop)
 
 	# Northern skylight + warm courtyard bounce fill + ReflectionProbe so shaded arena walls & plate armor NEVER crush to #000!
@@ -285,18 +283,18 @@ func _build_duel_arena() -> void:
 	duel_probe.intensity = 1.05
 	add_child(duel_probe)
 
-	# Courtyard Training, Monumental Equestrian Statues & Garrison Dressing
+	# Varied Courtyard Tourney Dressing (heraldic pavilions, well, targets, ballista, cart, supply barrels — removed cramped horsemen!)
 	for cprop: Array in [
-		["res://assets_3d/duel/equestrian_monument.glb", Vector3(-7.6, 0.0, -13.6), 24.0, 1.0],
-		["res://assets_3d/duel/equestrian_monument.glb", Vector3(7.6, 0.0, -13.6), -24.0, 1.0],
-		["res://assets/models/characters/char_strong_knight_guard.glb", Vector3(-4.2, 0.0, -13.2), 12.0, 1.0],
-		["res://assets/models/characters/char_champion_duelist.glb", Vector3(4.2, 0.0, -13.2), -12.0, 1.0],
-		["res://assets_3d/duel/courtyard_well.glb", Vector3(-11.8, 0.0, -7.2), 25.0, 1.0],
-		["res://assets_3d/duel/archery_target.glb", Vector3(11.6, 0.0, -6.4), -48.0, 1.0],
-		["res://assets_3d/duel/siege_ballista.glb", Vector3(-12.2, 0.0, 6.2), 55.0, 0.92],
-		["res://assets_3d/props/medieval_cart.glb", Vector3(11.8, 0.0, 7.0), -125.0, 0.95],
-		["res://assets/models/props/prop_barrel/prop_barrel.gltf", Vector3(-9.5, 0.0, -9.8), 18.0, 1.20],
-		["res://assets/models/props/prop_crate/prop_crate.gltf", Vector3(9.4, 0.0, -9.6), -32.0, 1.25]
+		["res://assets_3d/props/medieval_tent.glb", Vector3(-12.2, 0.0, -4.5), 72.0, 0.72],
+		["res://assets_3d/props/medieval_tent.glb", Vector3(12.2, 0.0, -4.5), -72.0, 0.72],
+		["res://assets/models/characters/char_strong_knight_guard.glb", Vector3(-3.8, 0.0, -13.4), 12.0, 1.0],
+		["res://assets/models/characters/char_champion_duelist.glb", Vector3(3.8, 0.0, -13.4), -12.0, 1.0],
+		["res://assets_3d/duel/courtyard_well.glb", Vector3(-11.8, 0.0, -8.2), 25.0, 1.0],
+		["res://assets_3d/duel/archery_target.glb", Vector3(11.6, 0.0, -7.8), -48.0, 1.0],
+		["res://assets_3d/duel/siege_ballista.glb", Vector3(-11.8, 0.0, 6.2), 55.0, 0.92],
+		["res://assets_3d/props/medieval_cart.glb", Vector3(11.4, 0.0, 7.0), -125.0, 0.95],
+		["res://assets/models/props/prop_barrel/prop_barrel.gltf", Vector3(-9.5, 0.0, -10.2), 18.0, 1.20],
+		["res://assets/models/props/prop_crate/prop_crate.gltf", Vector3(9.4, 0.0, -10.0), -32.0, 1.25]
 	]:
 		var cp: Node3D = WeaponSocketRig.load_glb_instance(str(cprop[0]))
 		if cp != null:
@@ -439,11 +437,13 @@ func start_duel(spec: Dictionary) -> void:
 	_stat_guard_breaks = 0
 	_stat_damage_dealt = 0.0
 
-	# Position Eldar Garamov facing north toward challenger
+	# Position Eldar Garamov facing north toward challenger with synced canonical sword + kite shield!
 	eldar.position = Vector3(0.0, 0.05, 4.4)
 	eldar.velocity = Vector3.ZERO
 	eldar._yaw = 0.0
 	eldar._pitch = -0.14
+	eldar.equip_weapon_id(CampaignState.equipped_right_weapon if not CampaignState.equipped_right_weapon.is_empty() else "wpn_garamov_longsword")
+	eldar.equip_weapon_id(CampaignState.equipped_left_weapon if not CampaignState.equipped_left_weapon.is_empty() else "wpn_kite_shield")
 	eldar.set_combat_mode(true, 180.0)
 	eldar.set_first_person_mode(false)
 	eldar.active_control = true
@@ -572,7 +572,7 @@ func count_cone_pine_meshes() -> int:
 func verify_blocking_shield_forward_dot() -> float:
 	if eldar == null or eldar.rig == null:
 		return 0.0
-	eldar.combat_state.begin_block(BannerlordCombatState.AttackDir.RIGHT)
+	eldar.combat_state.begin_block(DirectionalCombatState.AttackDir.RIGHT)
 	eldar.rig.sample_mixamo_pose("shield_block", 0.5)
 	var cam_fwd: Vector3 = -eldar.camera.global_transform.basis.z
 	var d: float = eldar.rig.get_shield_block_alignment_dot(cam_fwd)
@@ -587,10 +587,10 @@ func trigger_qa_player_strike() -> bool:
 	eldar._yaw = 0.0
 	opp_combat.end_block()
 	var hp_before: float = opp_combat.hp
-	eldar.combat_state.begin_chamber(BannerlordCombatState.AttackDir.RIGHT)
-	eldar.combat_state.phase_time = BannerlordCombatState.CHAMBER_MIN_TIME + 0.05
+	eldar.combat_state.begin_chamber(DirectionalCombatState.AttackDir.RIGHT)
+	eldar.combat_state.phase_time = DirectionalCombatState.CHAMBER_MIN_TIME + 0.05
 	eldar.combat_state.release_swing()
-	_on_eldar_swing_tick(eldar.global_position + Vector3(0, 1.2, -0.3), eldar.global_position + Vector3(0, 1.2, -2.0), int(BannerlordCombatState.AttackDir.RIGHT), 34.0)
+	_on_eldar_swing_tick(eldar.global_position + Vector3(0, 1.2, -0.3), eldar.global_position + Vector3(0, 1.2, -2.0), int(DirectionalCombatState.AttackDir.RIGHT), 34.0)
 	return opp_combat.hp < hp_before
 
 func trigger_qa_ai_strike_into_player_block() -> String:
@@ -599,8 +599,8 @@ func trigger_qa_ai_strike_into_player_block() -> String:
 		return "none"
 	eldar.combat_state.step(0.30)
 	eldar.combat_state.step(0.35)
-	eldar.combat_state.begin_block(BannerlordCombatState.AttackDir.OVERHEAD)
-	var res: Dictionary = eldar.combat_state.evaluate_incoming_hit(BannerlordCombatState.AttackDir.OVERHEAD, 26.0, true)
+	eldar.combat_state.begin_block(DirectionalCombatState.AttackDir.OVERHEAD)
+	var res: Dictionary = eldar.combat_state.evaluate_incoming_hit(DirectionalCombatState.AttackDir.OVERHEAD, 26.0, true)
 	var outcome: String = str(res.get("outcome", "none"))
 	if outcome == "perfect_parry":
 		_stat_perfect_parries += 1
@@ -649,7 +649,7 @@ func _on_eldar_swing_tick(blade_base: Vector3, blade_tip: Vector3, attack_dir: i
 	var to_attacker: Vector3 = (eldar.global_position - opp_root.global_position).normalized()
 	var opp_fwd: Vector3 = opp_root.global_transform.basis.z.normalized()
 	var frontal: bool = opp_fwd.dot(to_attacker) > 0.15
-	var res: Dictionary = opp_combat.evaluate_incoming_hit(attack_dir as BannerlordCombatState.AttackDir, dmg, frontal)
+	var res: Dictionary = opp_combat.evaluate_incoming_hit(attack_dir as DirectionalCombatState.AttackDir, dmg, frontal)
 	var outcome: String = str(res.get("outcome", "hit"))
 
 	if outcome == "perfect_parry":
@@ -796,7 +796,7 @@ func _step_duelist_ai(delta: float) -> void:
 
 	# Footwork: advance into duel range (1.85m), circle-strafe organically, back off if staggered
 	var move_v := Vector3.ZERO
-	if opp_combat.phase != BannerlordCombatState.CombatPhase.STAGGERED:
+	if opp_combat.phase != DirectionalCombatState.CombatPhase.STAGGERED:
 		var strafe: Vector3 = Vector3(-dir_p.z, 0.0, dir_p.x) * _ai_strafe_sign
 		if dist > 2.35:
 			move_v = dir_p * 3.8 + strafe * 0.7
@@ -813,35 +813,35 @@ func _step_duelist_ai(delta: float) -> void:
 	if opp_rig != null:
 		opp_rig.update_locomotion_blend(clampf(move_v.length() / 4.5, 0.0, 1.0))
 
-	# Active Bannerlord duelist guard: raises shield promptly against telegraphed player strikes & counters!
-	if (eldar.combat_state.phase == BannerlordCombatState.CombatPhase.CHAMBER or eldar.combat_state.phase == BannerlordCombatState.CombatPhase.ACTIVE) and dist < 3.0 and opp_combat.phase == BannerlordCombatState.CombatPhase.IDLE and _ai_block_timer <= 0.0:
+	# Active tactical duelist guard: raises shield promptly against telegraphed player strikes & counters!
+	if (eldar.combat_state.phase == DirectionalCombatState.CombatPhase.CHAMBER or eldar.combat_state.phase == DirectionalCombatState.CombatPhase.ACTIVE) and dist < 3.0 and opp_combat.phase == DirectionalCombatState.CombatPhase.IDLE and _ai_block_timer <= 0.0:
 		if randf() < 0.72:
 			opp_combat.begin_block(eldar.combat_state.active_dir)
 			_ai_block_timer = 0.56
 
 	# Readable 4-directional telegraphed chamber -> occasional feint -> active counter cadence (20-35s duels!)
-	if opp_combat.phase == BannerlordCombatState.CombatPhase.IDLE and dist < 2.65 and _ai_decision_timer <= 0.0:
-		var dirs: Array[BannerlordCombatState.AttackDir] = [
-			BannerlordCombatState.AttackDir.LEFT,
-			BannerlordCombatState.AttackDir.RIGHT,
-			BannerlordCombatState.AttackDir.OVERHEAD,
-			BannerlordCombatState.AttackDir.THRUST
+	if opp_combat.phase == DirectionalCombatState.CombatPhase.IDLE and dist < 2.65 and _ai_decision_timer <= 0.0:
+		var dirs: Array[DirectionalCombatState.AttackDir] = [
+			DirectionalCombatState.AttackDir.LEFT,
+			DirectionalCombatState.AttackDir.RIGHT,
+			DirectionalCombatState.AttackDir.OVERHEAD,
+			DirectionalCombatState.AttackDir.THRUST
 		]
-		var chosen: BannerlordCombatState.AttackDir = dirs[randi() % dirs.size()]
+		var chosen: DirectionalCombatState.AttackDir = dirs[randi() % dirs.size()]
 		if opp_combat.begin_chamber(chosen):
 			_ai_chamber_hold = randf_range(0.40, 0.52) # Readable windup so player can time RMB Perfect Parry!
 			_ai_strafe_sign = -_ai_strafe_sign if randf() < 0.45 else _ai_strafe_sign
 			_ai_decision_timer = randf_range(0.58, 0.96)
-	elif opp_combat.phase == BannerlordCombatState.CombatPhase.CHAMBER:
+	elif opp_combat.phase == DirectionalCombatState.CombatPhase.CHAMBER:
 		# Occasional feint switch
 		if _ai_feint_cd <= 0.0 and opp_combat.phase_time > 0.22 and randf() < 0.14:
 			opp_combat.cancel_feint(false)
-			opp_combat.begin_chamber(((int(opp_combat.active_dir) + 1) % 4) as BannerlordCombatState.AttackDir)
+			opp_combat.begin_chamber(((int(opp_combat.active_dir) + 1) % 4) as DirectionalCombatState.AttackDir)
 			_ai_chamber_hold = 0.44
 			_ai_feint_cd = 4.2
 		elif opp_combat.phase_time >= _ai_chamber_hold:
 			opp_combat.release_swing()
-	elif opp_combat.phase == BannerlordCombatState.CombatPhase.ACTIVE and not opp_combat.hit_registered_this_swing:
+	elif opp_combat.phase == DirectionalCombatState.CombatPhase.ACTIVE and not opp_combat.hit_registered_this_swing:
 		if dist < 2.30:
 			opp_combat.hit_registered_this_swing = true
 			var to_opp: Vector3 = (opp_root.global_position - eldar.global_position).normalized()
@@ -886,7 +886,7 @@ func _step_duelist_ai(delta: float) -> void:
 		opp_rig.set_combat_upper_body_pose(
 			true,
 			int(opp_combat.phase),
-			int(opp_combat.active_dir if opp_combat.phase == BannerlordCombatState.CombatPhase.CHAMBER or opp_combat.phase == BannerlordCombatState.CombatPhase.ACTIVE else opp_combat.block_dir),
+			int(opp_combat.active_dir if opp_combat.phase == DirectionalCombatState.CombatPhase.CHAMBER or opp_combat.phase == DirectionalCombatState.CombatPhase.ACTIVE else opp_combat.block_dir),
 			opp_combat.get_active_swing_progress(),
 			opp_combat.has_shield and opp_combat.shield_hp > 0.0
 		)

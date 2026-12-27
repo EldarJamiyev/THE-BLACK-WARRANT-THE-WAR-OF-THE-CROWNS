@@ -1,37 +1,22 @@
-# GEMINI.md — Antigravity Project Guide (Godot 4.8-Only Edition)
+# GEMINI.md — *The Black Warrant: The War of the Crowns* Engineering Contract
 
-Read and obey [AGENTS.md](./AGENTS.md) and [ELDAR_GARAMOV_CANON.md](./ELDAR_GARAMOV_CANON.md) on every task. Do **not** create a competing `.antigravityrules` file; `AGENTS.md` + `GEMINI.md` + `.agents/` + `black_warrant_godot/docs/MEGA_RULES_500.md` are the single authoritative governance stack.
+Obey [AGENTS.md](./AGENTS.md) and [ELDAR_GARAMOV_CANON.md](./ELDAR_GARAMOV_CANON.md). Single governance stack: `AGENTS.md` + `GEMINI.md` + `.agents/` (never create `.antigravityrules`).
 
-## Token-Efficient Context Loading
-Read [AI_CONTEXT_INDEX.md](./AI_CONTEXT_INDEX.md) and `black_warrant_godot/ARCHITECTURE.md` + `KNOWLEDGE_BASE.md` first. Respect `.antigravityignore` (never bulk-read `assets/art/`, `assets/audio/`, `assets/songs/`, `assets/studio_8k_master/`, `.docx`, `.blend`, `.glb`, or full `adventure-USN2mtkSgpdm-story-cards-548.json` dumps).
+## 1. Character GLB Preservation & Original Design Laws
+- **Character GLB Preservation Lock:** ALL existing character `.glb` skins, mesh identities, and textures are canonical and CORRECT. Never replace, swap, regenerate, or alter any character `.glb` skin unless explicitly instructed by the user. Fix characters exclusively via rigging, skinning, procedural animation/pose calibration, pedestal-island stripping, runtime shader/lighting calibration, and consistent cross-scene loading via `Vault.get_character_glb(char_id)`.
+- **Original Design Only:** Never reference, cite, or imitate external commercial game titles in code, comments, UI, or docs.
+- **Canon Vault (`SAVE_VERSION = 4`):** `128` characters (Eldar `100/100`), `120` settlements, `13` polities (`Aurevannis` capital of Ashen Empire), `190` corridors, `1,063` Story Cards, `40` MP3 songs.
 
-## Two-Stage Engineering Governance (Astra Plan → Opus Execute → Zero-Trust Verify)
-- **Phase 1 (`ASTRA-MODE`):** Trace exact node trees, `%UniqueNames`, `@export` contracts, physics layers, signals, save schema (`save_version`), and failure modes before writing code.
-- **Phase 2 (`OPUS-MODE`):** Read target lines first; apply minimal, strictly typed GDScript 2.0 / Blender `bpy` diffs with zero `# TODO` stubs, zero Godot 3 syntax, zero `_process()` weapon hacks, and zero unverified third-party dumps inside `res://`.
-- **Phase 3 (`ZERO-TRUST VERIFY`):**
-  1. `godot --headless --check-only` & `godot_project_diagnose` → `0` errors, `0` warnings.
-  2. GUT unit tests (`res://tests/`) & live `--smoke-test` → `< 0.05m` hand-to-weapon grip distance, `0` orphan nodes, `< 1500` draw calls, Eldar `100/100` canon verified.
-  3. Live `--capture-qa` screenshots visually inspected via `read_file` side-by-side with Nano Banana 3 design plates.
-  4. `npm run lint`, `npm run verify:3d`, `npm run verify:canon`, and `npm run release:check` exit `0`.
+## 2. Coordinate, Rigging & Performance Laws (Zero Guessing)
+- Godot 4 is Right-Handed Y-Up (`-Z` forward, `+Y` up, `+X` right); Blender is Z-Up (`-Y` forward). Use `TransformOracle` (`res://src/math/transform_oracle.gd`) for orthonormal Basis/Quaternion math (`absf(basis.determinant() - 1.0) < 0.002`).
+- **No Fake FPS Skinning Detach:** Never set `.skin = null` or pause `AnimationTree` on visible characters. Use distance-based animation tick throttling (`60 Hz <= 8m`, `16 Hz > 8m`).
+- **Ban Runtime `GLTFDocument.new()` on Large Models:** Always load imported `.glb` assets via `ResourceLoader.load()` so VRAM compression stays intact (`>= 60 FPS` avg, `p95 <= 16.67 ms` on Intel Arc iGPU @ `2880x1800`).
 
-## Coordinate, Rigging & Character Identity Laws (Zero Guessing)
-- **Character GLB Preservation Lock:** Do NOT replace, swap, regenerate, or alter any existing character `.glb` skin, mesh identity, or texture design unless explicitly instructed by the user. Fix character issues exclusively via rigging, skinning, animation, pedestal-island stripping, shader/lighting calibration, and consistent cross-scene loading via `Vault.get_character_glb(char_id)`.
-- **Coordinate Frames:** Godot 4 is Right-Handed Y-Up (`-Z` forward, `+Y` up, `+X` right). Blender is Z-Up (`-Y` forward). Derive Basis transforms explicitly via orthonormal unit vectors and assert `absf(basis.determinant() - 1.0) < 0.002`.
-- **No Fake FPS Skinning Detach:** NEVER detach GPU skinning (`.skin = null`) or freeze `AnimationTree` on visible characters to cheat FPS. Use distance-based animation tick throttling (`60 Hz < 8m`, `15–20 Hz >= 8m`) while keeping live idle/breathing animations active.
-- **Single-Source-of-Truth State:** `CampaignState` is the sole owner of treasury, food, party troops, garrison troops, and active encounters. UI panels are read-only observers. Every battle aftermath MUST satisfy `killed == deployed - remaining` and `killed <= deployed`, deducting only real killed casualties from `CampaignState` and despawning completed world encounters.
-- **Hard Circuit Breaker:** If the same bug fails 2 consecutive edit attempts, stop editing, isolate the failure in a minimal headless test, and verify exact telemetry before retrying.
+## 3. Single-Source-of-Truth State & Engineering Discipline
+- `CampaignState` is the sole owner of treasury, food, party troops, garrison troops, and active encounters. UI panels are read-only observers. Every `BattleResult` MUST satisfy `killed == deployed - remaining` and `killed <= deployed`.
+- **Optional Design Plates:** Generate `assets/design-refs/` plates only for brand-new visual domains — never block code, shader, rigging, or bugfix tasks.
+- **2-Attempt Hard Circuit Breaker:** If a bug fails 2 consecutive edit attempts, STOP editing, isolate it in a minimal headless test, inspect raw telemetry, and fix the root cause before retrying.
+- **Token Hygiene:** Read [AI_CONTEXT_INDEX.md](./AI_CONTEXT_INDEX.md) and `black_warrant_godot/ARCHITECTURE.md` + `KNOWLEDGE_BASE.md` first; never bulk-read `assets/art/`, `assets/songs/`, `story_cards.json`, or `manuscript/`.
 
-## Blender 5.3, OSS Mining & Nano Banana 3 Pre-Gates
-- **Stage-0 Nano Banana 3 Gate:** Generate and inspect `assets/design-refs/<domain>/<slug>.png` (registered in `assets/design-refs/manifest.json`) BEFORE touching Blender rigs/bakes or Godot UI/interiors.
-- **Blender 5.3 Automation:** Use `scripts/blender_rig_auto.py` (characters/weapons) and `scripts/universal_8k_pipeline.py` (architecture/props) strictly ONE sequential Blender process at a time, automatically falling back to headless CLI if MCP times out. Never sculpt organic meshes from scratch.
-- **OSS Sandbox:** Clone external GitHub/CC0 repos strictly with `--depth 1` into `../_ref/` outside `res://`, enforce MIT/Apache-2.0/BSD/CC0 (zero GPL), log `THIRD_PARTY_LICENSES.md` + `ADDONS.md`, and purge `../_ref/` immediately after extraction.
-
-## Authoritative Commands
-- Launch Game (Windows): `PLAY_BLACK_WARRANT_3D.bat`
-- Lint Tooling: `npm run lint`
-- Verify 3D Assets: `npm run verify:3d`
-- Verify Standalone Canon Vault: `npm run verify:canon`
-- Release Preflight Gate: `npm run release:check`
-- Prepare Vulkan GLBs: `npm run prepare:godot`
-- Headless Release Export: `npm run export:godot`
-- Skill Router: `npm run route:skills -- --task "..."`
+## 4. Zero-Trust Verification Gates (`.agents/hooks.json`)
+- `python tools/verify_mesh_and_rig_audit.py` (30/30 GLBs), `python tools/lint_hotpaths.py` (0 violations), `python tools/verify_ui_contrast.py` (`>= 4.5:1`), `kinematic_and_state_suite.gd` (0 violations), `tools/verify_kinematics.gd` (0 violations), GUT (`res://tests/`), `npm run build`, live Vulkan `--smoke-test` (`0` orphans, `< 1500` DC), and visual QA inspection via `tools/qa_dashboard/index.html` (`1280x720` contact sheet).

@@ -34,7 +34,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot_antigravity_mcp/plugin.cfg", "res://addons/gut/plugin.cfg", "res://addons/phantom_camera/plugin.cfg")
+enabled=PackedStringArray("res://addons/gemini_godot/plugin.cfg", "res://addons/godot_antigravity_mcp/plugin.cfg", "res://addons/gut/plugin.cfg", "res://addons/phantom_camera/plugin.cfg", "res://addons/proton_scatter/plugin.cfg")
 
 [layer_names]
 
@@ -54,6 +54,5 @@ common/physics_interpolation=true
 
 [rendering]
 
-anti_aliasing/quality/msaa_3d=0
 environment/defaults/default_clear_color=Color(0.05, 0.06, 0.08, 1)
 anti_aliasing/quality/screen_space_aa=1

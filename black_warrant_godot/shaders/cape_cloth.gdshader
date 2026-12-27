@@ -15,15 +15,17 @@ varying vec2 v_uv;
 
 void vertex() {
 	v_uv = UV;
-	// Bounded wool drape sway — strictly clamped (<= 0.14m) so cape NEVER stretches into a floor ramp on spawn!
+	// Bounded wool drape sway + speed-gated idle gravity sag (pulls lower hem cleanly down toward heels when standing still!)
 	float pin = pow(smoothstep(0.06, 0.96, UV.y), 1.55);
+	float idle_grav = (1.0 - smoothstep(0.02, 0.28, move_sway)) * pin;
 	float walk_trail = clamp(pin * move_sway * 0.11, 0.0, 0.12);
 	float ph1 = TIME * (wind_speed + move_sway * 2.0) + UV.x * 3.2 + UV.y * 3.4;
 	float ph2 = TIME * (wind_speed * 1.28) - UV.x * 2.1 + UV.y * 4.2;
 	float amp = min(wind_strength * (1.0 + move_sway * 1.15), 0.065);
-	float disp_z = clamp((sin(ph1) * 0.65 + cos(ph2) * 0.35) * amp * pin - walk_trail, -0.14, 0.06);
+	float disp_z = clamp((sin(ph1) * 0.65 + cos(ph2) * 0.35) * amp * pin - walk_trail + idle_grav * 0.06, -0.14, 0.08);
 	float disp_x = clamp(sin(TIME * (wind_speed * 0.85 + move_sway * 1.5) + UV.y * 3.0) * amp * 0.30 * pin, -0.05, 0.05);
 	VERTEX.z += disp_z;
+	VERTEX.y -= idle_grav * 0.03;
 	VERTEX.x += disp_x;
 
 	float pleat_dx = cos(UV.x * 15.7079) * 0.22 * pin;

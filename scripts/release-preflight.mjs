@@ -4,7 +4,7 @@
  * Verifies:
  *  1. Zero runtime npm dependencies
  *  2. Single-game hygiene (zero legacy browser game files)
- *  3. Standalone Godot Vault canon (127 chars, Eldar 100/100, 120 locations, 1025 Story Cards, 40 MP3s)
+ *  3. Standalone Godot Vault canon (128 chars, Eldar 100/100, 120 locations, 1,063 Story Cards, 40 MP3s)
  *  4. 240+ canonical JPG artworks protected in assets/art/
  *  5. 8/8 8K Blender models verified & Nano Banana 3 design-ref manifest intact
  *  6. Zero tracked .env secrets or leaked API key patterns
@@ -107,6 +107,21 @@ if (leaked.length > 0) {
   fail(`Potential API key / secret pattern found in: ${leaked.join(', ')}`);
 } else {
   ok('Secrets scanner: zero credential patterns found across all tracked source files.');
+}
+
+// 8. Deterministic Character GLB & Hotpath Gates
+const pyExe = process.platform === 'win32' ? 'python' : 'python3';
+try {
+  execFileSync(pyExe, [path.join(ROOT, 'tools', 'verify_mesh_and_rig_audit.py')], { stdio: 'pipe' });
+  ok('Character GLB pedestal, bone, weight & ground-pivot audit passed (30/30).');
+} catch {
+  fail('tools/verify_mesh_and_rig_audit.py failed.');
+}
+try {
+  execFileSync(pyExe, [path.join(ROOT, 'tools', 'lint_hotpaths.py')], { stdio: 'pipe' });
+  ok('GDScript hot-path allocation & orthonormal basis lint passed (0 violations).');
+} catch {
+  fail('tools/lint_hotpaths.py failed.');
 }
 
 if (failures.length > 0) {

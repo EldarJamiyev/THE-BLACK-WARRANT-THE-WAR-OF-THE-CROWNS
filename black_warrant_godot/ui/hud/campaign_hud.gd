@@ -255,7 +255,10 @@ func _build_bookmark_strip() -> void:
 		_bind_non_sticky_tooltip(b, "Center camera on %s (%s)" % [str(bm[0]), str(bm[2])])
 		b.custom_minimum_size = Vector2(106, 36)
 		b.add_theme_font_size_override("font_size", 14)
-		b.add_theme_stylebox_override("normal", UITokens.make_button_style(UITokens.IRON_OAK_DARK, UITokens.BRASS_MUTED, 1))
+		b.add_theme_stylebox_override("normal", UITokens.make_button_style(UITokens.IRON_OAK_DARK, UITokens.BRASS, 1))
+		b.add_theme_stylebox_override("hover", UITokens.make_button_style(Color(0.22, 0.175, 0.135, 0.98), UITokens.BRASS_BRIGHT, 1))
+		b.add_theme_color_override("font_color", Color("#F0E4CC"))
+		b.add_theme_color_override("font_hover_color", Color("#FFF9EC"))
 		var sid: String = str(bm[1])
 		b.pressed.connect(func() -> void:
 			clear_all_rail_tooltips()
@@ -310,6 +313,8 @@ func _build_lens_dock() -> void:
 		_bind_non_sticky_tooltip(b, str(lens[3]))
 		b.custom_minimum_size = Vector2(112, 36)
 		b.add_theme_font_size_override("font_size", 14)
+		b.add_theme_color_override("font_color", Color("#F0E4CC"))
+		b.add_theme_color_override("font_hover_color", Color("#FFF9EC"))
 		var lid: String = str(lens[1])
 		b.pressed.connect(func() -> void:
 			clear_all_rail_tooltips()

@@ -962,7 +962,7 @@ func _build_arena() -> void:
 	add_child(_rally_wave)
 
 static func resolve_biome_for_encounter(scenario_id: String, settlement_id: String = "", is_road_ambush: bool = false) -> String:
-	## Deterministic Bannerlord encounter-to-biome router (never sends open road ambushes to Greybridge Crossing!).
+	## Deterministic tactical encounter-to-biome router (never sends open road ambushes to Greybridge Crossing!).
 	var s_low: String = (scenario_id + " " + settlement_id).to_lower()
 	if s_low.contains("steppe") or s_low.contains("altai") or s_low.contains("ordo") or s_low.contains("kara") or s_low.contains("khagan") or s_low.contains("plain") or s_low.contains("eastern"):
 		return BIOME_STEPPE
@@ -979,7 +979,7 @@ static func get_biome_title(biome_id: String) -> String:
 		_: return "GREYBRIDGE CROSSING — HOLD THE STONE ARCH"
 
 static func compute_formation_slot(formation: String, idx: int, count: int, anchor: Vector3, facing_dir: Vector3 = Vector3.FORWARD) -> Vector3:
-	## Deterministic Bannerlord unit-group slot math for Line, Shieldwall, Loose, Circle & Wedge!
+	## Deterministic tactical unit-group slot math for Line, Shieldwall, Loose, Circle & Wedge!
 	var n: int = maxi(1, count)
 	var i: int = clampi(idx, 0, n - 1)
 	var fwd: Vector3 = Vector3(facing_dir.x, 0.0, facing_dir.z)
@@ -1252,9 +1252,9 @@ func start_battle(enemy_name: String, biome_id: String = BIOME_GREYBRIDGE) -> vo
 		mortuus.reset_mount(m_pos, 0.0)
 		mortuus.visible = true
 
-	# Sync Playable Bannerlord Action Eldar (starts directly playable on interactive launches; tactical overview on automated QA!)
+	# Sync Playable tactical Action Eldar (starts directly playable on interactive launches; tactical overview on automated QA!)
 	if player_eldar != null:
-		# Bannerlord friendly pass-through: Layer 1 (World & Bridge) ONLY so allied soldiers NEVER block Eldar from reaching the enemy!
+		# tactical friendly pass-through: Layer 1 (World & Bridge) ONLY so allied soldiers NEVER block Eldar from reaching the enemy!
 		player_eldar.collision_mask = 1
 		player_eldar.floor_max_angle = deg_to_rad(56.0)
 		player_eldar.floor_snap_length = 0.45
@@ -1642,7 +1642,7 @@ func _intercept_eldar_damage(amount: float, attacker_pos: Vector3) -> Dictionary
 		to_att.y = 0.0
 		if to_att.length_squared() > 0.01:
 			frontal = fwd.dot(to_att.normalized()) > 0.05
-	var res: Dictionary = player_eldar.combat_state.evaluate_incoming_hit(BannerlordCombatState.AttackDir.RIGHT, amount, frontal)
+	var res: Dictionary = player_eldar.combat_state.evaluate_incoming_hit(DirectionalCombatState.AttackDir.RIGHT, amount, frontal)
 	var outcome: String = str(res.get("outcome", "hit"))
 	var spark_p: Vector3 = player_eldar.global_position + Vector3(0.0, 1.25, 0.0) + fwd * 0.55
 	if outcome == "perfect_parry":
@@ -1731,10 +1731,10 @@ func trigger_qa_hero_swing_on_bridge() -> bool:
 	if player_eldar == null:
 		return false
 	set_hero_direct_mode(true)
-	player_eldar.combat_state.begin_chamber(BannerlordCombatState.AttackDir.OVERHEAD)
-	player_eldar.combat_state.phase_time = BannerlordCombatState.CHAMBER_MIN_TIME + 0.05
+	player_eldar.combat_state.begin_chamber(DirectionalCombatState.AttackDir.OVERHEAD)
+	player_eldar.combat_state.phase_time = DirectionalCombatState.CHAMBER_MIN_TIME + 0.05
 	player_eldar.combat_state.release_swing()
-	return player_eldar.combat_state.phase == BannerlordCombatState.CombatPhase.ACTIVE
+	return player_eldar.combat_state.phase == DirectionalCombatState.CombatPhase.ACTIVE
 
 func focus_socket_qa_camera() -> void:
 	if eldar_soldier == null or not is_instance_valid(eldar_soldier):

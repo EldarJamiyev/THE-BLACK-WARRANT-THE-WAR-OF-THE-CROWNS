@@ -197,7 +197,7 @@ func _complete_current_march_hop() -> void:
 		add_chronicle("Eldar Garamov and the Black Banner arrived at %s (-%d t grain)." % [dest_name, hop_grain])
 		march_target_id = ""
 		march_progress = 0.0
-		speed = 0 # Bannerlord Smart Pause on destination arrival!
+		speed = 0 # tactical Smart Pause on destination arrival!
 		AudioManager.play_sfx("wax-seal")
 	state_changed.emit()
 
@@ -634,7 +634,7 @@ func command_march_to(settlement_id: String) -> void:
 		march_target_id = settlement_id
 	march_progress = 0.02
 	if speed <= 0:
-		speed = 1 # Bannerlord Smart Pause: automatically unpause to 1x when march orders are issued!
+		speed = 1 # tactical Smart Pause: automatically unpause to 1x when march orders are issued!
 	var dest: Dictionary = Vault.settlements_by_id[settlement_id] as Dictionary
 	var hops: int = int(preview.get("hops", 1))
 	var dist_km: int = int(preview.get("distance_km", 40))
@@ -1168,7 +1168,7 @@ func _winter_ledger_parley_note(char_id: String) -> String:
 				match char_id:
 					"mathias_wrenford": return " The independent count is entered beside my original roll; the eleven-sack variance is confirmed, but its cause remains unknown."
 					"garran_holt": return " The witnessed count is entered; no finding identifies a culprit or authorizes an accusation."
-				"ysabet_marlowe": return " The 12 SM count fee is closed in the treasury record; no grain purchase or delivery was made."
+					"ysabet_marlowe": return " The 12 SM count fee is closed in the treasury record; no grain purchase or delivery was made."
 			"reserve_order":
 				match char_id:
 					"mathias_wrenford": return " I recorded the inspected two-tonne delivery only after the store hands signed its receipt."

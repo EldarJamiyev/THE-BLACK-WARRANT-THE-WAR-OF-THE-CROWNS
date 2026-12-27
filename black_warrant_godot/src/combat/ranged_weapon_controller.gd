@@ -1,6 +1,6 @@
 class_name RangedWeaponController
 extends RefCounted
-## RangedWeaponController — Bannerlord Manual Siege Crossbow & Warbow Ballistics.
+## RangedWeaponController — tactical Manual Siege Crossbow & Warbow Ballistics.
 ## Features closing dynamic aim reticle, movement/mounted bloom, parabolic gravity drop,
 ## 1.8x Headshot multiplier, quiver counter, and reload state machine.
 

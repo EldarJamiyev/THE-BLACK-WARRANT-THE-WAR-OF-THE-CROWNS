@@ -202,14 +202,22 @@ func calibrate_medieval_materials(hide_baked_weapon_mats: bool = false) -> void:
 				if bm is StandardMaterial3D:
 					(bm as StandardMaterial3D).emission_texture = null
 				if bm.metallic > 0.55:
-					bm.metallic = minf(bm.metallic, 0.76)
-					bm.roughness = maxf(bm.roughness, 0.36)
-					bm.metallic_specular = minf(bm.metallic_specular, 0.48)
+					bm.metallic = minf(bm.metallic, 0.74)
+					bm.roughness = maxf(bm.roughness, 0.42)
+					bm.metallic_specular = minf(bm.metallic_specular, 0.44)
 					var max_c: float = maxf(bm.albedo_color.r, maxf(bm.albedo_color.g, bm.albedo_color.b))
-					if max_c < 0.16:
-						bm.albedo_color = Color(maxf(bm.albedo_color.r, 0.16), maxf(bm.albedo_color.g, 0.165), maxf(bm.albedo_color.b, 0.18), bm.albedo_color.a)
+					if max_c < 0.20:
+						bm.albedo_color = Color(maxf(bm.albedo_color.r, 0.20), maxf(bm.albedo_color.g, 0.205), maxf(bm.albedo_color.b, 0.22), bm.albedo_color.a)
+					if bm is StandardMaterial3D:
+						var sm3: StandardMaterial3D = bm as StandardMaterial3D
+						sm3.rim_enabled = true
+						sm3.rim = 0.22
+						sm3.rim_tint = 0.35
 				else:
-					bm.roughness = maxf(bm.roughness, 0.32)
+					bm.roughness = maxf(bm.roughness, 0.38)
+					if mname.contains("cloak") or mname.contains("cape"):
+						bm.metallic = 0.0
+						bm.roughness = 0.88
 				mi.set_surface_override_material(s_i, bm)
 
 func get_dropped_left_weapon() -> Node3D:
@@ -666,7 +674,7 @@ func set_combat_upper_body_pose(active_combat: bool, phase: int = 0, attack_dir:
 	var upper_target: StringName = ANIM_IDLE_COMBAT
 	var restart: bool = false
 	match phase:
-		1, 2: # CHAMBER / ACTIVE — map 4-directional Bannerlord strikes to real Mixamo slash/chop/thrust clips!
+		1, 2: # CHAMBER / ACTIVE — map 4-directional tactical strikes to real Mixamo slash/chop/thrust clips!
 			match attack_dir:
 				0: upper_target = ANIM_SLASH_LEFT
 				1: upper_target = ANIM_SLASH_RIGHT
@@ -769,6 +777,34 @@ func set_stance_mode(mode: StringName) -> void:
 	if mode != &"none" and anim_player != null:
 		anim_player.stop()
 		_apply_courtier_stance(0.0)
+
+func apply_court_arm_adduction(stance_idx: int) -> void:
+	## Pulls wide sculpted bind-pose arms naturally down/inward into 4 grounded medieval court stances
+	## without altering any character .glb skin or mesh (keeps wrist_span_x / shoulder_width <= 1.25!).
+	if skeleton == null:
+		return
+	var ua_l: Vector3 = Vector3(0.06, -0.99, 0.08)
+	var la_l: Vector3 = Vector3(-0.18, -0.86, 0.46)
+	var ua_r: Vector3 = Vector3(-0.06, -0.99, 0.08)
+	var la_r: Vector3 = Vector3(0.18, -0.86, 0.46)
+	match stance_idx % 4:
+		0: # At ease — relaxed noble stance, hands gently near thighs
+			ua_l = Vector3(0.05, -0.99, 0.06); la_l = Vector3(-0.12, -0.94, 0.32)
+			ua_r = Vector3(-0.05, -0.99, 0.06); la_r = Vector3(0.12, -0.94, 0.32)
+		1: # Hand on belt / sword pommel — asymmetric martial poise
+			ua_l = Vector3(0.08, -0.98, 0.12); la_l = Vector3(-0.34, -0.78, 0.52)
+			ua_r = Vector3(-0.05, -0.99, 0.08); la_r = Vector3(0.16, -0.92, 0.34)
+		2: # Hands clasped in front — formal councilor posture
+			ua_l = Vector3(0.04, -0.98, 0.18); la_l = Vector3(-0.44, -0.68, 0.58)
+			ua_r = Vector3(-0.04, -0.98, 0.18); la_r = Vector3(0.44, -0.68, 0.58)
+		3: # Warden poise — composed straight arms, subtle forward readiness
+			ua_l = Vector3(0.06, -0.99, 0.10); la_l = Vector3(-0.20, -0.88, 0.42)
+			ua_r = Vector3(-0.08, -0.98, 0.14); la_r = Vector3(0.32, -0.78, 0.54)
+	_aim_bone_direction("upper_arm.L", "lower_arm.L", ua_l)
+	_aim_bone_direction("lower_arm.L", "hand.L", la_l)
+	_aim_bone_direction("upper_arm.R", "lower_arm.R", ua_r)
+	_aim_bone_direction("lower_arm.R", "hand.R", la_r)
+	skeleton.force_update_all_bone_transforms()
 
 func _aim_bone_direction(bname: String, child_name: String, desired_dir: Vector3) -> void:
 	# Used ONLY for 20-bone non-combat Keep courtiers without Mixamo skeleton
@@ -966,15 +1002,10 @@ static func apply_matte_weapon_materials(node: Node) -> void:
 						bm.metallic = 0.24
 						bm.roughness = 0.72
 					else:
-						bm.albedo_color = Color(
-							clampf(bm.albedo_color.r, 0.34, 0.56),
-							clampf(bm.albedo_color.g, 0.35, 0.56),
-							clampf(bm.albedo_color.b, 0.38, 0.58),
-							1.0
-						)
-						bm.metallic = clampf(bm.metallic, 0.52, 0.72)
-						bm.roughness = clampf(bm.roughness, 0.36, 0.48)
-					bm.metallic_specular = 0.32
+						bm.albedo_color = Color(0.74, 0.77, 0.81, 1.0)
+						bm.metallic = 0.80
+						bm.roughness = 0.28
+						bm.metallic_specular = 0.65
 					bm.emission_enabled = false
 					mi.set_surface_override_material(s_i, bm)
 	for c: Node in node.get_children():

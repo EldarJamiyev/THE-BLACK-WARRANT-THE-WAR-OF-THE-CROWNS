@@ -254,12 +254,15 @@ func _build_great_hall() -> void:
 			_set_shadows_recursive(sp_inst, false)
 			add_child(sp_inst)
 
-	# Balanced cool Nordic blue + warm hearth-bounce corner fill lights so walls, benches & dark plate armor read clearly!
+	# Balanced cool Nordic blue + warm hearth-bounce corner & outer-colonnade rim fills so perimeter knights NEVER crush to #000000!
 	for cf_spec: Array in [
-		[Vector3(-8.5, 4.8, -3.5), Color(0.62, 0.78, 0.98), 1.05, 22.0],
-		[Vector3(8.5, 4.8, 2.5), Color(0.95, 0.78, 0.56), 0.95, 22.0],
-		[Vector3(-6.2, 5.2, 10.2), Color(0.88, 0.74, 0.58), 0.90, 18.0],
-		[Vector3(6.2, 5.2, -9.8), Color(0.98, 0.72, 0.44), 1.05, 18.0]
+		[Vector3(-8.5, 4.8, -3.5), Color(0.66, 0.80, 0.98), 1.15, 22.0],
+		[Vector3(8.5, 4.8, 2.5), Color(0.96, 0.80, 0.58), 1.10, 22.0],
+		[Vector3(-6.2, 5.2, 10.2), Color(0.90, 0.78, 0.62), 1.00, 18.0],
+		[Vector3(6.2, 5.2, -9.8), Color(0.98, 0.76, 0.48), 1.10, 18.0],
+		[Vector3(-9.4, 2.8, 5.8), Color(0.74, 0.82, 0.95), 0.78, 12.0],
+		[Vector3(9.4, 2.8, 5.8), Color(0.96, 0.78, 0.54), 0.78, 12.0],
+		[Vector3(-4.2, 2.2, -4.6), Color(1.0, 0.74, 0.42), 0.72, 7.5]
 	]:
 		var cool_fill := OmniLight3D.new()
 		cool_fill.light_color = cf_spec[1] as Color
@@ -434,13 +437,25 @@ func _build_sculpted_war_table(_oak_mat: Material, _brass_mat: Material, _crimso
 	for lx: float in [-1.75, 1.75]:
 		_add_contact_shadow(Vector3(lx, 0.022, tz), Vector2(1.25, 2.65), 0.52)
 
-	# Artist-sculpted Ancient Scroll Map & Medieval Gilded Goblets resting atop the War Table (y = 1.08m)
-	var scroll_m: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/keep/scroll_map.glb")
-	if scroll_m != null:
-		scroll_m.position = Vector3(0.0, 1.08, tz)
-		scroll_m.scale = Vector3(1.25, 0.55, 0.95)
-		_set_shadows_recursive(scroll_m, false)
-		add_child(scroll_m)
+	# Crisp Illuminated Parchment Realm Map + Antique Brass Tactical Pins atop the War Table (y = 1.09m)
+	var map_slab := MeshInstance3D.new()
+	map_slab.name = "WarTableParchmentMap3D"
+	var mbox := BoxMesh.new()
+	mbox.size = Vector3(3.15, 0.025, 1.72)
+	map_slab.mesh = mbox
+	var map_mat := StandardMaterial3D.new()
+	map_mat.albedo_color = Color(0.86, 0.78, 0.62)
+	var p_tex: Texture2D = Vault.load_art_texture("assets/maps/world_parchment.png")
+	if p_tex != null:
+		map_mat.albedo_texture = p_tex
+	map_mat.roughness = 0.88
+	map_mat.metallic = 0.02
+	map_slab.material_override = map_mat
+	map_slab.position = Vector3(0.0, 1.095, tz)
+	map_slab.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(map_slab)
+	for pin_pt: Vector3 in [Vector3(-0.75, 1.14, tz - 0.28), Vector3(0.05, 1.14, tz + 0.12), Vector3(0.82, 1.14, tz - 0.15), Vector3(-0.22, 1.14, tz + 0.42)]:
+		_add_decor_box(pin_pt, Vector3(0.06, 0.11, 0.06), _brass_mat)
 	for gpos: Vector3 in [Vector3(-1.45, 1.08, tz + 0.65), Vector3(1.48, 1.08, tz - 0.55), Vector3(1.32, 1.08, tz + 0.72)]:
 		var gob: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/keep/goblet.glb")
 		if gob != null:
@@ -536,16 +551,12 @@ func _build_armory_rack(_oak_mat: Material, _brass_mat: Material, _dark_iron_mat
 	add_child(ar_body)
 	_add_contact_shadow(Vector3(6.2, 0.008, 0.0), Vector2(1.45, 3.45), 0.52)
 
-	# Artist-sculpted Sword Stand (hide oversized Skyrim deer-pelt floor mat surface cleanly!) + Flanking Plate Armor Trophies + Forge Anvil
-	var rack_glb: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/keep/sword_stand.glb")
-	if rack_glb != null:
-		rack_glb.name = "MedievalSwordStand3D"
-		rack_glb.position = Vector3(6.45, 0.0, 0.0)
-		rack_glb.rotation_degrees.y = -90.0
-		rack_glb.scale = Vector3.ONE * 0.52
-		_hide_surface_by_keyword(rack_glb, "deer")
-		_set_shadows_recursive(rack_glb, false)
-		add_child(rack_glb)
+	# Grounded Dark-Oak Blackthorne Armory Weapon Rack (replaces cluttered skull/crossed-swords floor diorama completely!)
+	_add_decor_box(Vector3(6.35, 0.08, 0.0), Vector3(0.75, 0.16, 2.65), _oak_mat)
+	_add_decor_box(Vector3(6.48, 1.02, -1.18), Vector3(0.14, 1.95, 0.14), _oak_mat)
+	_add_decor_box(Vector3(6.48, 1.02, 1.18), Vector3(0.14, 1.95, 0.14), _oak_mat)
+	_add_decor_box(Vector3(6.42, 0.88, 0.0), Vector3(0.10, 0.10, 2.48), _dark_iron_mat)
+	_add_decor_box(Vector3(6.42, 1.62, 0.0), Vector3(0.12, 0.12, 2.48), _brass_mat)
 	for at_z: float in [-2.6, 2.6]:
 		var armor_glb: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/keep/armor_trophy.glb")
 		if armor_glb != null:

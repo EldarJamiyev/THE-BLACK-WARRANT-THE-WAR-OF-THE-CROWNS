@@ -5,9 +5,9 @@
    - **One Game Only:** `black_warrant_godot/` (Godot 4.8 Vulkan Forward+, GDScript 2.0) is the sole game in this repository, launched via `PLAY_BLACK_WARRANT_3D.bat`. Do NOT reintroduce a browser/HTML/Canvas2D game.
    - **Strict GDScript 2.0 Typing & Hygiene:** Static types on vars/params/returns, `%UniqueNames` or `@export` references, `_physics_process(delta)` purity, `Quaternion`/`Basis.slerp()`, zero Godot 3 APIs (`export var`, `onready var`, `instance()`, `KinematicBody3D`), zero warnings, max 4 autoloads (`Vault`, `AudioManager`, `CampaignState`, `Events`), named 3D physics layers (`1:World..8:Trigger`), programmatic `InputMap`, `AudioServer` buses with soft limiter, `.tres` `Resource` data classes, `OBJECT_ORPHAN_NODE_COUNT == 0`, and `VIEWPORT_DRAW_CALLS_IN_FRAME < 1500`.
    - **Never Overwrite `project.godot` Blindly:** Always inspect and surgically merge existing layers, input actions, and autoloads.
-2. **Mandatory Nano Banana 3 Design-First Gate ("Nano Banana 3 Era")**:
-   - **Hard Gate:** Do NOT touch Blender (`bpy`, `.blend`, `.glb`, rigs, 8K bakes), 3D/2D art assets, or UI/HUD/interior layout without FIRST generating and visually inspecting a **Nano Banana 3** design reference plate (primary: `image-generator` subagent; secondary: quota-aware `.env` Gemini API) saved under `assets/design-refs/<domain>/<slug>.png` and registered in `assets/design-refs/manifest.json`.
-   - Enforce grounded northern medieval realism (dark oak, hammered brass, iron, slate, wool, vellum, firelight, snow; zero supernatural glow, zero sci-fi firearms).
+2. **Design-First Reference Plates (Optional for Bugfixes/Code):**
+   - Generate and inspect design plates under `assets/design-refs/<domain>/<slug>.png` (registered in `assets/design-refs/manifest.json`) only when authoring brand-new architectural or UI visual domains — NEVER block code, rigging, shader, or bugfix iterations on generating new plates.
+   - Enforce grounded northern medieval realism (dark oak, hammered brass, iron, slate, wool, vellum, firelight, snow; zero supernatural glow, zero sci-fi firearms) designed natively for *The Black Warrant: The War of the Crowns* with zero references to external commercial titles.
 3. **Blender 5.3 Auto-Rigging, Metric Sockets & Sequential 8K Studio Rule**:
    - Respect `ALLOW_LAN=0` and `ALLOW_LOCAL_LLM=0` strictly. Run strictly **ONE sequential Blender 5.3 process at a time** (32 GB RAM ceiling). Fall back automatically to headless `blender.exe --background --python` if Blender MCP times out. Never ask the user for manual Blender/import steps.
    - **NEVER** sculpt organic character/weapon/fauna/foliage meshes or weights from scratch. Source permissive CC0/MIT/CC-BY geometry first.
@@ -22,7 +22,7 @@
    - Never commit `.env`, `.env.*`, `.env.local`, or hardcoded API keys. Only `.env.example` with blank values may be committed.
 6. **Canon Truth & Crown Jewels Protection**:
    - **Protected Assets:** Never overwrite or delete any of the `240` canonical JPG artworks in `assets/art/`, `40` MP3 tracks in `assets/songs/`, SFX/voices in `assets/audio/`, portraits in `assets/character-portraits/`, `manuscript/`, or `adventure-USN2mtkSgpdm-story-cards-548.json`.
-   - **Standalone Godot Vault (`black_warrant_godot/data/`):** `1,025` Story Cards (`10` Core + `1,015` Extended), `127` Canonical Characters, `120` Settlements, `13` Polities, `40` MP3 Songs.
+   - **Standalone Godot Vault (`black_warrant_godot/data/`):** `1,063` Story Cards, `128` Canonical Characters, `120` Settlements, `13` Polities, `190` Corridors, `40` MP3 Songs, `SAVE_VERSION = 4`.
    - Aurevannis is the Ashen Empire capital (never `Ashenspire`). Campaign opens on `Campaign Day 1 · Late Autumn · 06:00 (Dawn Watch)` at `blackthorne_keep` (`200` active Black Banner central cadre, `1,000` sworn total; Garamov Domain `18,240 km²`, `565 km` frontier, `31,600` residents, `121` pillars, `387` cairns, `31` watch stations; `4` of `7` Electors for High Throne; lawful 5-stratum Deep Reach under Eldar & Korvin Varga with `0` Domain entrances; Blackthorne Academy under Master Edran Thalen).
 
 # Eldar Garamov — Absolute Peak-Human Canon

@@ -235,7 +235,7 @@ func _build_bottom_orders() -> void:
 	bar.add_theme_stylebox_override("panel", UITokens.make_oak_bar_style(false))
 	add_child(bar)
 
-	# Compact Bannerlord Group (0-4) & Formation (Line/Shieldwall/Loose/Circle/Wedge) Command Strip above bottom bar
+	# Compact tactical Group (0-4) & Formation (Line/Shieldwall/Loose/Circle/Wedge) Command Strip above bottom bar
 	var grp_bar := PanelContainer.new()
 	grp_bar.anchor_left = 0.5
 	grp_bar.anchor_top = 1.0

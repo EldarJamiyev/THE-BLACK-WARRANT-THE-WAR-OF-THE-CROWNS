@@ -3,15 +3,17 @@
 Authoritative technical art contract governing all 3D scenes, shaders, materials, lighting, and UI under `black_warrant_godot/`.
 
 ## 1. Grounded Northern Medieval Realism — Cohesive Mid-Poly PBR Lock
-- **Locked Visual Direction:** Cohesive dark-medieval mid-poly PBR (*Mount & Blade II: Bannerlord* / *Wartales* visual tier) — matched texel density (`<= 2048px`), authentic weathered materials, zero clashing hyper-real scans next to low-poly primitives.
+- **Locked Visual Direction:** Cohesive dark-medieval mid-poly PBR native to *The Black Warrant: The War of the Crowns* — matched texel density (`<= 2048px`), authentic weathered northern materials, zero clashing scans next to untextured primitives.
 - **Palette Balance:** 65% Dark Oak (`#211A15`), Black Iron (`#171819`), Northern Slate (`#34383A`); 20% Aged Vellum (`#E8DEC8`) + Sepia Ink (`#231A12`); 10% Hammered Brass (`#B49354` / `#C59B48`); 5% Wax Crimson (`#792F32`).
-- **HARD RULE — Zero Coded 3D Geometry:** Never build characters, armor regalia, trees, grass shards, castles, watchtowers, or furniture out of procedural GDScript `BoxMesh`, `CylinderMesh`, `SphereMesh`, `TorusMesh`, or raw `SurfaceTool` cones/triangles. Every hero, troop, conifer, alpha-tested grass tuft, fortress, and hall prop MUST be a real sculpted CC0/MIT/CC-BY-4.0 `.glb` asset with matched PBR materials and baked AO.
+- **Character GLB Preservation Lock:** All existing character `.glb` skins, mesh identities, and textures are canonical and preserved unchanged. Improvements are delivered strictly via rigging, skinning, procedural animation/pose calibration, pedestal/prop cleanup, runtime shader/lighting calibration, and performance optimization.
 
-## 2. WorldEnvironment & Post-Processing Standard
+## 2. WorldEnvironment, Tiered GPU Presets & Post-Processing
 - **Tonemapping:** `TONE_MAPPER_ACES`, `tonemap_white = 6.0`, `tonemap_exposure = 1.0`.
-- **Contact Grounding:** `ssao_enabled = true`, `ssil_enabled = true` (subtle `0.45–0.65`), `glow_enabled = true` with `glow_hdr_threshold = 1.15` (no clipped white bloom).
-- **Shadows:** `DirectionalLight3D` 4-split PSSM (`SHADOW_PARALLEL_4_SPLITS`), `shadow_blur = 2.0`, `shadow_bias = 0.03`, `shadow_normal_bias = 1.5`.
-- **Atmosphere:** Poly Haven CC0 Nordic HDRI sky dome + subtle distance fog / volumetric haze matching sky horizon tint.
+- **Tiered GPU Scaling (Intel Arc iGPU >= 60 FPS @ 2880x1800):**
+  - `Low / Integrated`: `FSR 1.0` + `FXAA`, 2-split shadows, reduced particle ratio, active GPU skinning (`16–20 Hz` distant throttling).
+  - `Auto / Medium (Arc iGPU Default)`: `FSR 2.2` / `FSR 1.0` + dynamic resolution scaling (`DRS`), 2-split PSSM shadows, `LightmapGI` + `ReflectionProbe` interior bounce.
+  - `High / Sovereign (Discrete GPU)`: `MSAA 2x`, 4-split 4096px PSSM shadows, `SSAO + SSIL`, `glow_hdr_threshold = 1.15`.
+- **Atmosphere:** Poly Haven CC0 Nordic HDRI sky dome + horizon-matched distance fog.
 
 ## 3. PBR Roughness & Metallic Budgets
 - **Forged Steel / Darkened Plate:** `metallic = 0.75`, `roughness = 0.36–0.44` + real micro-roughness/normal variation (never plastic mirror-black).

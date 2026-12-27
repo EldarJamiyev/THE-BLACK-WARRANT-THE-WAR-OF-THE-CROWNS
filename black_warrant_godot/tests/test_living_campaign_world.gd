@@ -31,7 +31,7 @@ func test_continuous_mounted_travel_and_smart_pause_arrival() -> void:
 		safety += 1
 
 	assert_eq(CampaignState.player_location_id, "greybridge", "Eldar & Mortuus must arrive cleanly at Greybridge")
-	assert_eq(CampaignState.speed, 0, "Bannerlord Smart Pause must pause clock on destination arrival")
+	assert_eq(CampaignState.speed, 0, "tactical Smart Pause must pause clock on destination arrival")
 	assert_lt(CampaignState.winter_grain_t, grain_start, "Marching along corridors must consume real winter grain")
 	assert_gt(CampaignState.party_fatigue, 0.0, "Continuous riding must accumulate travel fatigue")
 

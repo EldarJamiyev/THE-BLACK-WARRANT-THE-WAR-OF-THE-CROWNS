@@ -76,6 +76,10 @@ func _apply_visual() -> void:
 	if _is_active:
 		add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
 		add_theme_stylebox_override("hover", UITokens.make_button_style(UITokens.WAX_CRIMSON_HOV, UITokens.BRASS_BRIGHT, 1))
+		if _lbl != null:
+			_lbl.add_theme_color_override("font_color", Color("#FFF8EB"))
 	else:
-		add_theme_stylebox_override("normal", UITokens.make_button_style(UITokens.IRON_OAK_DARK, Color(0.36, 0.29, 0.18, 0.45), 1))
-		add_theme_stylebox_override("hover", UITokens.make_button_style(Color(0.18, 0.145, 0.115, 0.98), UITokens.BRASS, 1))
+		add_theme_stylebox_override("normal", UITokens.make_button_style(UITokens.IRON_OAK_DARK, Color(0.56, 0.45, 0.28, 0.72), 1))
+		add_theme_stylebox_override("hover", UITokens.make_button_style(Color(0.20, 0.16, 0.125, 0.98), UITokens.BRASS_BRIGHT, 1))
+		if _lbl != null:
+			_lbl.add_theme_color_override("font_color", Color("#EDE2CD"))

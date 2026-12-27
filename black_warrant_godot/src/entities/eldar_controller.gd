@@ -1,6 +1,6 @@
 class_name EldarController
 extends CharacterBody3D
-## EldarController — Shared Bannerlord Action Controller for Keep3D, Duel3D & Battle3D (Rules #126-#150).
+## EldarController — Shared tactical Action Controller for Keep3D, Duel3D & Battle3D (Rules #126-#150).
 ## Supports [R] FPS/TPS toggle with visible First-Person gauntlets+weapon viewmodel, 4-directional mouse-vector
 ## melee attacks, RMB directional shield block + 0.22s Perfect Parry, feint-cancel, [E] Shield Bash & Keep interaction.
 
@@ -30,7 +30,7 @@ var fps_viewmodel: FpsViewmodelRig
 var col_shape: CollisionShape3D
 var stand_check: ShapeCast3D
 var inventory: InventoryResource
-var combat_state: BannerlordCombatState = BannerlordCombatState.new()
+var combat_state: DirectionalCombatState = DirectionalCombatState.new()
 var ranged_ctrl: RangedWeaponController = RangedWeaponController.new()
 var active_loadout_idx: int = 0 # 0=Sword&Shield, 1=Halberd/Lance, 2=Siege Crossbow
 var mounted_on: MountController3D = null
@@ -322,9 +322,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		var mm: InputEventMouseMotion = event as InputEventMouseMotion
 		_yaw -= mm.relative.x * 0.0045 * GameSettings.camera_sensitivity
 		_pitch = clampf(_pitch - mm.relative.y * 0.0035 * GameSettings.camera_sensitivity, -0.85, 0.45)
-		if combat_enabled and (combat_state.phase == BannerlordCombatState.CombatPhase.IDLE or combat_state.phase == BannerlordCombatState.CombatPhase.BLOCKING):
-			combat_state.selected_dir = BannerlordCombatState.select_direction_from_mouse(mm.relative, combat_state.selected_dir)
-			if combat_state.phase == BannerlordCombatState.CombatPhase.BLOCKING:
+		if combat_enabled and (combat_state.phase == DirectionalCombatState.CombatPhase.IDLE or combat_state.phase == DirectionalCombatState.CombatPhase.BLOCKING):
+			combat_state.selected_dir = DirectionalCombatState.select_direction_from_mouse(mm.relative, combat_state.selected_dir)
+			if combat_state.phase == DirectionalCombatState.CombatPhase.BLOCKING:
 				combat_state.block_dir = combat_state.selected_dir
 	elif event.is_action_pressed(&"crouch"):
 		if GameSettings.toggle_crouch:
@@ -397,8 +397,9 @@ func _physics_process(delta: float) -> void:
 		_jump_buffer = 0.0
 		_coyote_timer = 0.0
 
-	# Smooth camera clearance & zero-clipping guard (culls body & shows FPS viewmodel whenever arm < 0.92m or FPS mode active!)
-	var hit_len: float = 0.0 if first_person_mode else spring_arm.get_hit_length()
+	# Smooth camera clearance & zero-clipping guard (guard against uninitialized 0.0 spring length on frame 0!)
+	var raw_hit: float = spring_arm.get_hit_length()
+	var hit_len: float = 0.0 if first_person_mode else (raw_hit if raw_hit > 0.01 else spring_arm.spring_length)
 	var shoulder_shift: float = 0.0 if first_person_mode else (0.42 if combat_enabled else lerpf(0.32, 0.0, clampf((hit_len - 0.65) / 0.70, 0.0, 1.0)))
 	pitch_pivot.position.x = lerpf(pitch_pivot.position.x, shoulder_shift, 1.0 - exp(-12.0 * delta)) + shake_off.x
 	pitch_pivot.position.y = shake_off.y
@@ -411,8 +412,8 @@ func _physics_process(delta: float) -> void:
 	# Directional input relative to YawPivot (full 8-way locomotion)
 	var inp: Vector2 = Input.get_vector(&"move_left", &"move_right", &"move_forward", &"move_back")
 	var wish_dir: Vector3 = (Basis(Vector3.UP, _yaw) * Vector3(inp.x, 0.0, inp.y)).normalized()
-	var sprinting: bool = Input.is_action_pressed(&"sprint") and not is_crouching and wish_dir.length() > 0.1 and (not combat_enabled or combat_state.phase == BannerlordCombatState.CombatPhase.IDLE)
-	var block_slow: float = 0.68 if (combat_enabled and combat_state.phase == BannerlordCombatState.CombatPhase.BLOCKING) else 1.0
+	var sprinting: bool = Input.is_action_pressed(&"sprint") and not is_crouching and wish_dir.length() > 0.1 and (not combat_enabled or combat_state.phase == DirectionalCombatState.CombatPhase.IDLE)
+	var block_slow: float = 0.68 if (combat_enabled and combat_state.phase == DirectionalCombatState.CombatPhase.BLOCKING) else 1.0
 	var max_spd: float = (CROUCH_SPEED if is_crouching else (SPRINT_SPEED if sprinting else MOVE_SPEED)) * block_slow
 
 	var horiz := Vector3(velocity.x, 0.0, velocity.z)
@@ -434,7 +435,7 @@ func _physics_process(delta: float) -> void:
 		var cur_q2: Quaternion = rig.basis.orthonormalized().get_rotation_quaternion()
 		rig.basis = Basis(cur_q2.slerp(aim_b.get_rotation_quaternion(), 1.0 - exp(-16.0 * delta))).orthonormalized()
 
-	# Step Bannerlord 4-directional combat & manual Crossbow state
+	# Step tactical 4-directional combat & manual Crossbow state
 	var is_mounted: bool = mounted_on != null and is_instance_valid(mounted_on)
 	var eff_speed: float = absf(mounted_on.current_speed) if is_mounted else horiz.length()
 	if combat_enabled:
@@ -444,12 +445,12 @@ func _physics_process(delta: float) -> void:
 				rig.set_combat_upper_body_pose(false)
 				rig.set_stance_mode(&"crossbow_aim")
 		else:
-			if _rmb_held and combat_state.phase == BannerlordCombatState.CombatPhase.IDLE:
+			if _rmb_held and combat_state.phase == DirectionalCombatState.CombatPhase.IDLE:
 				combat_state.begin_block(combat_state.selected_dir)
 			combat_state.step(delta)
 			if rig != null:
-				rig.set_combat_upper_body_pose(true, int(combat_state.phase), int(combat_state.active_dir if combat_state.phase == BannerlordCombatState.CombatPhase.CHAMBER or combat_state.phase == BannerlordCombatState.CombatPhase.ACTIVE else combat_state.selected_dir), combat_state.get_active_swing_progress(), combat_state.has_shield and combat_state.shield_hp > 0.0)
-			if combat_state.phase == BannerlordCombatState.CombatPhase.ACTIVE and not combat_state.hit_registered_this_swing:
+				rig.set_combat_upper_body_pose(true, int(combat_state.phase), int(combat_state.active_dir if combat_state.phase == DirectionalCombatState.CombatPhase.CHAMBER or combat_state.phase == DirectionalCombatState.CombatPhase.ACTIVE else combat_state.selected_dir), combat_state.get_active_swing_progress(), combat_state.has_shield and combat_state.shield_hp > 0.0)
+			if combat_state.phase == DirectionalCombatState.CombatPhase.ACTIVE and not combat_state.hit_registered_this_swing:
 				var wd: WeaponData = rig.equipped_right if (rig != null and rig.equipped_right != null) else WeaponData.make_preset("wpn_garamov_longsword")
 				var aim_f: Vector3 = -Basis(Vector3.UP, _yaw).z
 				var blade_base: Vector3 = global_position + Vector3(0.0, 1.25, 0.0) + aim_f * 0.35

@@ -169,7 +169,7 @@ func has_visible_viewmodel_meshes() -> bool:
 			return true
 	return false
 
-func update_viewmodel(delta: float, speed_ratio: float, combat: BannerlordCombatState, show_weapons: bool) -> void:
+func update_viewmodel(delta: float, speed_ratio: float, combat: DirectionalCombatState, show_weapons: bool) -> void:
 	if not visible or _right_arm_pivot == null or _left_arm_pivot == null:
 		return
 	if _right_weapon_mount != null:
@@ -196,38 +196,38 @@ func update_viewmodel(delta: float, speed_ratio: float, combat: BannerlordCombat
 		l_rot = Vector3(-42.0, 10.0, -6.0)
 	elif combat != null:
 		match combat.phase:
-			BannerlordCombatState.CombatPhase.CHAMBER:
+			DirectionalCombatState.CombatPhase.CHAMBER:
 				match combat.active_dir:
-					BannerlordCombatState.AttackDir.LEFT:
+					DirectionalCombatState.AttackDir.LEFT:
 						r_pos = Vector3(0.48, -0.26, -0.58)
 						r_rot = Vector3(-16.0, -42.0, -54.0)
-					BannerlordCombatState.AttackDir.RIGHT:
+					DirectionalCombatState.AttackDir.RIGHT:
 						r_pos = Vector3(0.14, -0.26, -0.58)
 						r_rot = Vector3(-16.0, 38.0, 52.0)
-					BannerlordCombatState.AttackDir.OVERHEAD:
+					DirectionalCombatState.AttackDir.OVERHEAD:
 						r_pos = Vector3(0.32, -0.08, -0.60)
 						r_rot = Vector3(18.0, -14.0, 14.0)
-					BannerlordCombatState.AttackDir.THRUST:
+					DirectionalCombatState.AttackDir.THRUST:
 						r_pos = Vector3(0.34, -0.28, -0.44)
 						r_rot = Vector3(-68.0, -4.0, 12.0)
-			BannerlordCombatState.CombatPhase.ACTIVE:
+			DirectionalCombatState.CombatPhase.ACTIVE:
 				var s: float = combat.get_active_swing_progress()
 				var ease_s: float = 1.0 - pow(1.0 - s, 2.2)
 				match combat.active_dir:
-					BannerlordCombatState.AttackDir.LEFT:
+					DirectionalCombatState.AttackDir.LEFT:
 						r_pos = Vector3(0.52, -0.26, -0.44).lerp(Vector3(-0.28, -0.28, -0.56), ease_s)
 						r_rot = Vector3(-16.0, -52.0, -64.0).lerp(Vector3(-12.0, 68.0, 56.0), ease_s)
-					BannerlordCombatState.AttackDir.RIGHT:
+					DirectionalCombatState.AttackDir.RIGHT:
 						r_pos = Vector3(0.04, -0.26, -0.42).lerp(Vector3(0.58, -0.28, -0.56), ease_s)
 						r_rot = Vector3(-14.0, 48.0, 66.0).lerp(Vector3(-12.0, -64.0, -52.0), ease_s)
-					BannerlordCombatState.AttackDir.OVERHEAD:
+					DirectionalCombatState.AttackDir.OVERHEAD:
 						r_pos = Vector3(0.24, 0.14, -0.38).lerp(Vector3(0.18, -0.44, -0.62), ease_s)
 						r_rot = Vector3(46.0, -8.0, 8.0).lerp(Vector3(-82.0, -4.0, 6.0), ease_s)
-					BannerlordCombatState.AttackDir.THRUST:
+					DirectionalCombatState.AttackDir.THRUST:
 						var lunge: float = sin(s * PI)
 						r_pos = Vector3(0.30, -0.28, -0.26 - lunge * 0.44)
 						r_rot = Vector3(-84.0, -2.0, 8.0)
-			BannerlordCombatState.CombatPhase.BLOCKING:
+			DirectionalCombatState.CombatPhase.BLOCKING:
 				if combat.has_shield and combat.shield_hp > 0.0:
 					l_pos = Vector3(-0.14, -0.18, -0.42 - _parry_punch * 0.10)
 					l_rot = Vector3(4.0, 46.0, -10.0)
@@ -236,11 +236,11 @@ func update_viewmodel(delta: float, speed_ratio: float, combat: BannerlordCombat
 				else:
 					r_pos = Vector3(0.08, -0.16, -0.44 - _parry_punch * 0.08)
 					r_rot = Vector3(-8.0, 42.0, 62.0)
-			BannerlordCombatState.CombatPhase.BASHING:
-				var bp: float = sin(clampf(combat.phase_time / BannerlordCombatState.BASH_DURATION, 0.0, 1.0) * PI)
+			DirectionalCombatState.CombatPhase.BASHING:
+				var bp: float = sin(clampf(combat.phase_time / DirectionalCombatState.BASH_DURATION, 0.0, 1.0) * PI)
 				l_pos = Vector3(-0.14, -0.20, -0.42 - bp * 0.28)
 				l_rot = Vector3(-10.0, 52.0, -4.0)
-			BannerlordCombatState.CombatPhase.STAGGERED:
+			DirectionalCombatState.CombatPhase.STAGGERED:
 				r_pos = Vector3(0.46, -0.48, -0.40)
 				r_rot = Vector3(-40.0, -26.0, 28.0)
 				l_pos = Vector3(-0.46, -0.48, -0.40)

@@ -1,6 +1,6 @@
 class_name PartyScreen
 extends VBoxContainer
-## PartyScreen — Bannerlord [P] Party & Garrison Screen:
+## PartyScreen — tactical [P] Party & Garrison Screen:
 ## Structured 8-Culture Branching Troop Roster with XP Upgrades, Daily Wages, Party Speed Breakdown,
 ## Morale, and Captured Prisoners Tab (Recruit or Ransom for Treasury SM).
 

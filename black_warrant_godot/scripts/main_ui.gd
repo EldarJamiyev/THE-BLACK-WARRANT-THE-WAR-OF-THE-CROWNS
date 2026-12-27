@@ -1499,13 +1499,13 @@ func _run_automated_qa_captures() -> void:
 	})
 	duel_3d.eldar.position = Vector3(0.0, 0.05, 2.8)
 	duel_3d.opp_root.position = Vector3(0.0, 0.0, -2.0)
-	duel_3d.eldar.combat_state.selected_dir = BannerlordCombatState.AttackDir.RIGHT
+	duel_3d.eldar.combat_state.selected_dir = DirectionalCombatState.AttackDir.RIGHT
 	await get_tree().create_timer(0.55).timeout
 	get_viewport().get_texture().get_image().save_png(out_dir.path_join("12_duel_1v1_tps.png"))
 	print("[QA] Saved 12_duel_1v1_tps.png")
 
 	duel_3d.eldar.set_first_person_mode(true)
-	duel_3d.eldar.combat_state.selected_dir = BannerlordCombatState.AttackDir.RIGHT
+	duel_3d.eldar.combat_state.selected_dir = DirectionalCombatState.AttackDir.RIGHT
 	await get_tree().create_timer(0.35).timeout
 	get_viewport().get_texture().get_image().save_png(out_dir.path_join("13_duel_1v1_fps.png"))
 	print("[QA] Saved 13_duel_1v1_fps.png")

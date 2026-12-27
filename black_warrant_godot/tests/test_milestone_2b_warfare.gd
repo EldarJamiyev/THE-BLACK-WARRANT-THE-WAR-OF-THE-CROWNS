@@ -1,5 +1,5 @@
 extends GutTest
-## GUT Suite — Milestone 2B Bannerlord Warfare:
+## GUT Suite — Milestone 2B tactical Warfare:
 ## Rideable Warhorse Mortuus throttle gears & couched lance multiplier, parabolic crossbow ballistics
 ## & 1.8x headshot multiplier, 3 encounter-matched battle biomes, formation slot geometry,
 ## and 8-culture Party troop promotion + prisoner ransom + SAVE_VERSION = 4 persistence.
@@ -37,7 +37,7 @@ func test_three_encounter_matched_battle_biomes() -> void:
 	assert_eq(b_steppe, "eastern_steppe_plain", "Steppe engagements must launch Eastern Steppe Plain")
 	assert_eq(b_bridge, "greybridge_arch", "Bridge/gorge battles must launch Greybridge Crossing")
 
-func test_bannerlord_formation_slot_geometry() -> void:
+func test_tactical_formation_slot_geometry() -> void:
 	var anchor := Vector3(0.0, 0.0, 10.0)
 	var battle_cls: GDScript = preload("res://scripts/battle_3d.gd")
 	var w0: Vector3 = battle_cls.compute_formation_slot("wedge", 0, 6, anchor, Vector3.FORWARD)

@@ -182,7 +182,7 @@ static func build_global_theme() -> Theme:
 	th.set_stylebox("grabber_highlight", "VScrollBar", sb_grab_hov)
 	th.set_stylebox("grabber_pressed", "VScrollBar", sb_grab_hov)
 
-	# Rich TooltipPanel styling (CK3-style dark oak & hammered brass tooltips)
+	# Rich TooltipPanel styling (sovereign dark oak & hammered brass tooltips)
 	var tt_sb := make_oak_bar_style(false)
 	tt_sb.bg_color = Color(0.08, 0.068, 0.055, 0.96)
 	th.set_stylebox("panel", "TooltipPanel", tt_sb)

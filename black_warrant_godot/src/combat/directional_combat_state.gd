@@ -1,6 +1,6 @@
-class_name BannerlordCombatState
+class_name DirectionalCombatState
 extends RefCounted
-## BannerlordCombatState — Shared Mount & Blade II: Bannerlord 4-Directional Melee, Shield Block,
+## DirectionalCombatState — Shared Black Warrant 4-Directional Melee, Shield Block,
 ## 0.22s Perfect Parry, Feint-Cancel & Shield Bash state machine used by Eldar, 1v1 Duelists & Battle3D.
 
 enum AttackDir { LEFT = 0, RIGHT = 1, OVERHEAD = 2, THRUST = 3 }
@@ -187,7 +187,7 @@ func step(delta: float) -> void:
 				phase_time = 0.0
 
 func compute_strike_damage(base_weapon_dmg: float, relative_speed: float, dir: AttackDir) -> float:
-	# Authentic Bannerlord footwork speed bonus (+0%..+40% for stepping into blows)
+	# Authentic tactical footwork speed bonus (+0%..+40% for stepping into blows)
 	var speed_mult: float = clampf(0.88 + relative_speed * 0.075, 0.85, 1.42)
 	var dir_mult: float = 1.12 if dir == AttackDir.OVERHEAD else (1.06 if dir == AttackDir.THRUST else 1.0)
 	return roundf(base_weapon_dmg * speed_mult * dir_mult)

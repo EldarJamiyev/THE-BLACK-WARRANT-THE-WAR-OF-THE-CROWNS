@@ -15,6 +15,7 @@ var _head_bone_idx: int = -1
 var _head_bone_rest: Quaternion = Quaternion.IDENTITY
 var _mesh_nodes: Array[GeometryInstance3D] = []
 var _is_far_throttled: bool = false
+var _court_stance_idx: int = 0
 
 func setup_npc(cid: String, dname: String, rtitle: String, glb: String, wid: String = "", stance: StringName = &"councilor_formal", armor_tint: Color = Color(0.28, 0.27, 0.29), archetype: StringName = &"cedric") -> void:
 	character_id = cid
@@ -41,12 +42,14 @@ func setup_npc(cid: String, dname: String, rtitle: String, glb: String, wid: Str
 	if archetype == &"sculpted":
 		# Keep full GPU skinning + relaxed medieval court idle active on all 28-bone rigs (ZERO detached-skin A-pose freezing!)
 		rig.calibrate_medieval_materials(false)
+		_court_stance_idx = abs(cid.hash()) % 4
 		if rig.has_mixamo_library():
 			rig.set_stance_mode(&"keep_relaxed")
 			rig.set_anim_tick_hz(18.0)
 			_is_far_throttled = true
 			if rig.anim_player != null:
 				rig.anim_player.advance(randf_range(0.0, 2.2))
+			rig.apply_court_arm_adduction(_court_stance_idx)
 	elif archetype == &"cedric":
 		rig.apply_armor_palette(armor_tint, 0.62, 0.40)
 		rig.apply_character_regalia(archetype)
@@ -100,6 +103,9 @@ func _process(delta: float) -> void:
 	if rig == null or not is_visible_in_tree():
 		return
 	_sway_phase += delta
+	# Maintain natural adducted court arm stance atop live Mixamo torso/breathing evaluation (zero flared A-pose arms!)
+	if rig.has_mixamo_library():
+		rig.apply_court_arm_adduction(_court_stance_idx)
 	# Quiet deference: orient toward Eldar Garamov (+Z character forward), throttle distant animation ticks (18 Hz > 8m, 60 Hz <= 8m),
 	# apply smooth head LookAt within 4.8m, and hardware dither-fade if camera gets within 0.85m (zero camera-inside-head clipping!)
 	if _track_target != null and is_instance_valid(_track_target):

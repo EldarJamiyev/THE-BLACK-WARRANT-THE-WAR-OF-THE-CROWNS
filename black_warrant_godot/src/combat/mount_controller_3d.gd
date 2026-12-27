@@ -1,6 +1,6 @@
 class_name MountController3D
 extends CharacterBody3D
-## MountController3D — Rideable Bannerlord Warhorse (Mortuus) for Battle3D.
+## MountController3D — Rideable tactical Warhorse (Mortuus) for Battle3D.
 ## Supports 5 throttle gears (Reverse/Halt/Walk/Trot/Canter/Gallop), turn radius inertia,
 ## Gallop trample knockdown, mounted 4-directional melee speed bonus, and [X] Couched Lance!
 
@@ -94,7 +94,7 @@ static func compute_gear_target_speed(gait: int) -> float:
 	return float(GEAR_SPEEDS.get(clampi(gait, Gait.REVERSE, Gait.GALLOP), 0.0))
 
 static func compute_couched_lance_damage(base_damage: float, speed_mps: float) -> float:
-	## Bannerlord couched lance kinetic multiplier: devastating at Gallop (>= 10.2 m/s)!
+	## tactical couched lance kinetic multiplier: devastating at Gallop (>= 10.2 m/s)!
 	var spd_mult: float = 1.0 + maxf(0.0, speed_mps) * 0.145
 	return base_damage * spd_mult
 
