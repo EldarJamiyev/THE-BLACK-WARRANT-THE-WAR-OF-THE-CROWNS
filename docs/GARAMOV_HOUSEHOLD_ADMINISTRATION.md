@@ -1,8 +1,10 @@
 # House Garamov Household, Court and Citadel Administration
 
 **Status:** Canon-preserving institutional integration  
-**Runtime authority:** \`game/household-office-registry.js\`  
-**Related canon:** \`ELDAR_GARAMOV_CANON.md\`, \`game/canon-data.js\`, \`game/political-registry.js\`, \`game/dynasty-romance.js\`
+**Institutional authority:** This document  
+**Godot character source:** `black_warrant_godot/data/characters.json`  
+**In-game Archive source:** `black_warrant_godot/data/story_cards.json`  
+**Related canon:** `ELDAR_GARAMOV_CANON.md`, `CHARACTER_GUIDE.md`, `black_warrant_godot/data/characters.json`, `black_warrant_godot/data/story_cards.json`
 
 ## Governing principle
 
@@ -27,6 +29,12 @@ This household-office consolidation creates no new named staff office, military 
 | Lord Lucien Veyne | Master of Strategic and Political Counsel | Continental diplomacy, treaty strategy and political counsel; not a judicial officer or intelligence-source custodian. |
 
 The office map does not create replacement titles for these characters. Garran’s existing Chief Steward work carries the practical chamberlain and domestic scheduling functions. Aliya and Serella retain personal authority over their own attendants. Ysabet retains financial audit. Harlan retains military quartermaster scope. Elowen remains the established chief physician.
+
+### Service-roll records support (not a separate office)
+
+Lord Mathias Wrenford, known as **The Steady Hand**, is a senior service-roll clerk attached to Master Garran Holt's existing Castellan and Chief Steward office. Early restoration-era material styles Mathias as Seneschal while the Keep's service rolls were being rebuilt; that designation is historical only. It is not a current office, does not create a second chain of command and grants no independent household authority.
+
+Mathias maintains the daily service roll, shift and attendance entries, appointment and handover records, and written requisitions. He flags overlapping duties, overlong shifts, late deliveries and missing approvals, and may prepare draft rota options for Garran's decision. Garran remains accountable for domestic staff coordination, duty assignments, access, watch windows, stable-service scheduling, maintenance sequencing and Keep operations. Aliya and Serella continue to direct their own attendants. Ysabet retains financial review and expenditure authority; physical custodians record stock actually held. Mathias cannot issue independent staff orders, hold Garran's keys, command guards, certify inventory, commit funds, direct rural estates or alter civil, military or judicial jurisdictions. A clerk's entry is a record of a request or fact—not, by itself, an authorization, assignment, purchase, delivery or completed task.
 
 ## Consolidated service groups
 
@@ -64,6 +72,7 @@ Aliya and Garran coordinate hospitality, feasts, seasonal observances and visiti
 
 ## Existing characters whose jurisdictions must not be reassigned
 
+- **Mathias Wrenford** remains a senior service-roll clerk attached to Garran Holt’s Chief Steward staff; his former Seneschal style creates no current office or authority.
 - **Mara Venn** remains the Grain Measure and market weights authority.
 - **Aldric Bell** remains the Charter-Bailiff.
 - **Maren Coldwell** remains the Outer-Hall Clerk at the Frostgate exterior threshold.
@@ -88,7 +97,7 @@ Any later child, legitimization or change to succession must arise from a separa
 
 1. Aliya’s Standing Regency Writ remains civil and retains its existing trigger and limits; it does not transfer military command.
 2. Serella remains the established heir; no succession order is changed.
-3. Garran’s existing Castellan and Chief Steward roles are extended across related Keep and domestic administration; no second seneschal or chamberlain is created.
+3. Garran’s existing Castellan and Chief Steward roles are extended across related Keep and domestic administration. Mathias Wrenford remains a senior service-roll clerk within Garran’s staff; any early Seneschal style is historical only, and no second seneschal or chamberlain is created.
 4. Household watch posts draw only from existing Domain security personnel when assigned. No additional guard total is created.
 5. Toğrul remains Eldar’s household champion, outside the Black Banner and Domain-security totals.
 6. Domestic stores remain separate from the Black Banner’s field stores; Ysabet audits accounts while physical custodians record what actually exists.
@@ -97,11 +106,12 @@ Any later child, legitimization or change to succession must arise from a separa
 9. Existing guild, court, civic, military and external-polity jurisdictions remain intact.
 10. No new settlement, building, resource, population, force, institution or campaign outcome is implied by the duty map.
 
-## Runtime and save integration
+## Runtime and in-game presentation
 
-- \`game/household-office-registry.js\` is the canonical existing-office and unnamed-service-group map.
-- \`game/dynasty-romance.js\` stores the household administration state on dynasty state and safely initializes it for older saves.
-- \`game/ui/household-administration-panel.js\` and the Royal Court Council view display the consolidated assignments.
-- \`tests/garamov-household-integration.test.mjs\` protects office identity, service-group staffing, command boundaries, dynastic guardrails, save persistence and UI rendering.
+- `black_warrant_godot/data/characters.json` is the Godot runtime source for Mathias's current title, role, biography, specialisms and Archive links.
+- `black_warrant_godot/data/story_cards.json` supplies his linked Archive and roleplay records (`ext_418` and `ext_580`); both record IDs and their character relationship remain stable.
+- `black_warrant_godot/scripts/vault.gd` loads the character and Story Card registries. `black_warrant_godot/ui/screens/character_dossier_book.gd` and `black_warrant_godot/ui/screens/sovereign_archive.gd` present the dossier and Archive records.
+- This document defines institutional jurisdiction. The current Godot presentation is not a dedicated live staff-rota or procurement simulator; narrated household decisions must use actual campaign values and preserve the distinction between request, approval, assignment, delivery, physical stock and completion.
+- No legacy browser-era JavaScript household registry or dynasty-romance save adapter is claimed as active Godot runtime authority.
 
 Future additions must first extend an existing role or use an unnamed service group. A new named character requires a separate narrative need, explicit canon approval, and integration into the Story Card, archive, relationship, runtime and save systems.

@@ -2305,7 +2305,7 @@ Lord Hugh Fenmere administers House Garamov's rural estates, villages, tenant ob
 [View portrait / artwork](<./assets/art/characters/LORD%20HUGH%20FENMERE%20%E2%80%94%20%E2%80%9CWARDEN%20OF%20THE%20LANDS%20%C2%B7%20ESTATE%20AND%20RURAL%20WARDEN%E2%80%9D.jpg>)
 ### Biography
 
-Lord Hugh Fenmere administers House Garamov's rural estates, villages, tenant obligations, rents, harvests, granaries, and local disputes. A practical and observant estate officer, he understands that the house's wealth depends upon productive land and the well-being of those who work it. He reports revenues and agricultural conditions to Mistress Ysabet Marlowe and coordinates broader estate operations with the Seneschal. He expects lawful obligations to be met but opposes corruption, arbitrary exploitation, and waste.
+Lord Hugh Fenmere administers House Garamov's rural estates, villages, tenant obligations, rents, harvests, granaries, and local disputes. A practical and observant estate officer, he understands that the house's wealth depends upon productive land and the well-being of those who work it. He reports revenues and agricultural conditions to Mistress Ysabet Marlowe and coordinates any household-facing estate requirements through Garran Holt's Chief Steward office; Mathias Wrenford may record incoming requests but has no authority over rural estate administration. He expects lawful obligations to be met but opposes corruption, arbitrary exploitation, and waste.
 
 QUICK REFERENCE SUMMARY: Oversees tenant farms, villages, granaries, rent collection, and local land disputes. He protects productive estates and provides honest harvest and revenue reports to the treasury, opposing corrupt exploitation.
 
@@ -2399,21 +2399,21 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 </details>
 
 <details>
-<summary><strong>Lord Mathias Wrenford</strong> — The Steady Hand · Seneschal of House Garamov</summary>
-**Role:** household seneschal · **Polity:** Garamov Domain · **Recorded location:** Blackthorne Keep
+<summary><strong>Lord Mathias Wrenford</strong> — The Steady Hand · Clerk to the Chief Steward</summary>
+**Role:** senior household clerk attached to the Chief Steward · **Polity:** Garamov Domain · **Recorded location:** Blackthorne Keep
 **At a glance**
 
-Lord Mathias Wrenford is House Garamov's Seneschal, coordinating household administration, servants, estate operations, maintenance schedules, supplies, and administrative reporting.
+Senior service-roll clerk attached to Master Garran Holt's office as Castellan and Chief Steward; maintains household rosters and handover records without independent command or spending authority.
 [View portrait / artwork](<./assets/art/characters/LORD%20MATHIAS%20WRENFORD%20%E2%80%94%20%E2%80%9CTHE%20STEADY%20HAND%E2%80%9D.jpg>)
 ### Biography
 
-Lord Mathias Wrenford is House Garamov's Seneschal, coordinating household administration, servants, estate operations, maintenance schedules, supplies, and administrative reporting. Organized, diplomatic, and exceptionally dependable, he turns Eldar's decisions into clear responsibilities and accountable results. He coordinates with Castellan Garran Holt on the keep's daily operations and Mistress Ysabet Marlowe on financial planning, without replacing either one's authority. He protects the efficiency, dignity, and continuity of House Garamov.
+Lord Mathias Wrenford, known as The Steady Hand, is a senior service-roll clerk attached to Master Garran Holt's established office as Castellan of Blackthorne Keep and Chief Steward. Early restoration-era records styled Mathias as Seneschal while household administration was being rebuilt; that transitional title is historical only and no longer denotes a current office. Organized, diplomatic and exceptionally dependable, Mathias checks whether reported work is verified, flags overlapping duties and overlong shifts, records late deliveries and distinguishes a request from an approved instruction. He prepares draft rota options and concise written reports for Garran, who remains accountable for general household assignments, access, watch windows, repairs and operational priorities. Aliya and Serella retain direct authority over their own attendants; Mistress Ysabet Marlowe retains financial review and expenditure authority; physical custodians certify the stock actually held. Estate, medical, military and judicial jurisdictions remain with their established officers. Mathias cannot command guards, hold Garran's keys, certify inventory, commit funds, direct rural estates or create a second chain of command. His value is continuity and honest records under pressure, not independent authority.
 
-QUICK REFERENCE SUMMARY: Coordinates household operations, retainers, estate administration, and maintenance schedules. He translates Eldar’s directives into accountable daily work and cooperates with Garran and Ysabet without replacing them.
+QUICK REFERENCE SUMMARY: Maintains household service rolls, shift and handover records, appointment notes and requisition correspondence under Garran Holt’s Chief Steward authority. He identifies conflicts and prepares options; he does not authorize staff assignments, access, repairs or expenditure.
 
-CONTINUITY AND ACCOUNTS: The Seneschal's household and estate administration must continue routine work under a valid civil regency, while extraordinary acts remain subject to the Standing Regency Writ and House law. Household staff, the Domain's 700 permanent territorial/security personnel and the 1,000-member Banner are separate rosters and budgets.
 
-CONTINUITY AND ACCOUNTS: The Seneschal's household and estate administration continues routine work under a valid civil regency, while extraordinary acts remain subject to the Standing Regency Writ and House law.
+
+CONTINUITY AND ACCOUNTS: Mathias's recordkeeping may continue during a valid civil regency as administrative support under Garran; only Aliya's Standing Regency Writ defines the civil powers it grants. A service-roll entry or clerk's recommendation is not a staff order, expenditure approval, physical delivery or completed repair. Household staff, the Domain's 700 permanent territorial/security personnel and the 1,000-member Banner remain separate rosters and budgets.
 **Biography status:** source-backed
 ### Recorded attributes
 
@@ -2441,7 +2441,7 @@ CONTINUITY AND ACCOUNTS: The Seneschal's household and estate administration con
 _Basis: provisional role-based editorial estimate; not canon-established personal ability and not used by the campaign simulation_
 ### Specialisms
 
-- The Steady Hand office
+- Household service-roll and handover records under the Chief Steward
 - Garamov Domain service
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_418
@@ -3411,7 +3411,7 @@ Ser Tristan Valehart manages House Garamov's private stables, riding horses, bre
 [View portrait / artwork](<./assets/art/characters/SER%20TRISTAN%20VALEHART%20%E2%80%94%20%E2%80%9CKEEPER%20OF%20THE%20STABLES%E2%80%9D.jpg>)
 ### Biography
 
-Ser Tristan Valehart manages House Garamov's private stables, riding horses, breeding stock, grooms, saddlery, and mounted travel arrangements. An experienced horseman with a quiet understanding of animals, he prizes sound training, humane treatment, and reliable mounts. He prepares horses for Eldar, Serella, household messengers, and visiting dignitaries. He coordinates with the Seneschal on household needs and remains separate from the Black Banner's military cavalry command.
+Ser Tristan Valehart manages House Garamov's private stables, riding horses, breeding stock, grooms, saddlery, and mounted travel arrangements. An experienced horseman with a quiet understanding of animals, he prizes sound training, humane treatment, and reliable mounts. He prepares horses for Eldar, Serella, household messengers, and visiting dignitaries. He coordinates household stable-service scheduling with Garran Holt as Chief Steward while retaining practical horse-care, breeding, tack and mount-readiness decisions. Harlan Wycliffe retains military transport and campaign remount responsibilities; Tristan remains separate from the Black Banner's military cavalry command.
 
 QUICK REFERENCE SUMMARY: Manages private stables, breeding stock, saddlery, grooms, and travel mounts for family members and envoys. His civilian household remit complements, rather than replaces, the Banner’s cavalry command.
 
