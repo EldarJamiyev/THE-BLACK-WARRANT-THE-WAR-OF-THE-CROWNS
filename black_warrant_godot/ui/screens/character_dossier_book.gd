@@ -158,6 +158,12 @@ func populate(ch: Dictionary) -> void:
 		note.autowrap_mode = TextServer.AUTOWRAP_WORD
 		UITokens.style_serif_label(note, 12, UITokens.INK_MUTED, true)
 		lv.add_child(note)
+	elif str(ch.get("biographyStatus", "")) == "authored-development":
+		var note := Label.new()
+		note.text = "AUTHORED CHARACTER DEVELOPMENT · This profile develops present motives, voice and playable behaviour from the recorded office. It does not claim an undocumented past."
+		note.autowrap_mode = TextServer.AUTOWRAP_WORD
+		UITokens.style_serif_label(note, 12, UITokens.INK_MUTED, true)
+		lv.add_child(note)
 
 	# Canonical Quote Plaque (when present on character record)
 	var quote_txt: String = str(ch.get("quote", "")).strip_edges()
@@ -511,6 +517,8 @@ func _find_character_archive_cards(ch: Dictionary) -> Array:
 		var card: Dictionary = card_v as Dictionary
 		var card_id_str: String = str(card.get("id", ""))
 		if (not primary_str.is_empty() and card_id_str == primary_str) or id_strs.has(card_id_str):
+			if str(card.get("visibility", "public")) == "confidential" and not CampaignState.has_cassian_inquiry_access():
+				continue
 			found.append(card)
 	return found
 
