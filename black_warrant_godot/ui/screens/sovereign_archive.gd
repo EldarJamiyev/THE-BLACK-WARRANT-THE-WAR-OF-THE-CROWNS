@@ -240,6 +240,8 @@ func _refresh_list() -> void:
 	_filtered_cards.clear()
 	for card_v: Variant in Vault.story_cards:
 		var card: Dictionary = card_v as Dictionary
+		if str(card.get("visibility", "public")) == "confidential" and not CampaignState.has_cassian_inquiry_access():
+			continue
 		var ctype: String = str(card.get("type", "lore")).to_lower()
 		if _active_cat != "all" and not _matches_category(card, _active_cat):
 			continue
@@ -298,6 +300,12 @@ func _show_polity(pol: Dictionary) -> void:
 	_lbl_folio_body.text = "%s\n\nMajor Holdings:\n%s" % [desc, ", ".join(seats.slice(0, 18))]
 
 func _show_card(card: Dictionary) -> void:
+	if str(card.get("visibility", "public")) == "confidential" and not CampaignState.has_cassian_inquiry_access():
+		_art_frame.visible = false
+		_lbl_folio_title.text = "RECORD UNDER SOVEREIGN SEAL"
+		_lbl_folio_meta.text = "CONFIDENTIAL INQUIRY · ACCESS NOT ESTABLISHED"
+		_lbl_folio_body.text = "This record is not available through ordinary Archive access. Rumour or a single unverified source does not open a confidential inquiry."
+		return
 	var title_s: String = str(card.get("title", ""))
 	var ctype: String = str(card.get("type", "Lore"))
 	var ckeys: String = str(card.get("keys", "")).strip_edges()
