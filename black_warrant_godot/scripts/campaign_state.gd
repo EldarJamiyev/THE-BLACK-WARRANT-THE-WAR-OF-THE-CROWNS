@@ -44,6 +44,14 @@ var deep_reach_survey_pct: Array = [78, 62, 44, 26, 12]
 var winter_ledger_choice: String = "" # reweigh, reserve_order or hold; persisted Day 3 story branch.
 var winter_ledger_followup_resolved: bool = false # Day 7 report/receipt has been processed.
 var cassian_inquiry: Dictionary = { "evidence": [], "offered_days": [] } # Private, player-saved two-source inquiry; no default knowledge.
+const CASSIAN_EVIDENCE_PROVENANCE: Dictionary = {
+	"factor_account_ledger": "Merchant-factor original account ledger cross-checked against a separately retained notarial duplicate; four promissory notes and their 4,200 SM total match.",
+	"carrier_correspondence_copy": "A carrier's separately retained dispatch copy was matched to the independent gate-stamp register and the dated receipt sequence."
+}
+const CASSIAN_EVIDENCE_CONFIDENCE: Dictionary = {
+	"factor_account_ledger": 0.80,
+	"carrier_correspondence_copy": 0.78
+}
 var chronicle: Array = [
 	"Campaign Day 1 · Late Autumn · 06:00 (Dawn Watch) — King Aldric III is dead. The High Throne of Valedorn stands vacant.",
 	"Blackthorne Keep: 200 active central cadre of the 1,000 sworn Black Banner stand ready along the 565 km closed frontier.",
@@ -456,8 +464,8 @@ func _build_cassian_inquiry_choices() -> Array:
 			"sm": -12,
 			"cassian_evidence": {
 				"kind": "factor_account_ledger",
-				"provenance": "Merchant-factor original account ledger cross-checked against a separately retained notarial duplicate; four promissory notes and their 4,200 SM total match.",
-				"confidence": 0.80,
+				"provenance": str(CASSIAN_EVIDENCE_PROVENANCE["factor_account_ledger"]),
+				"confidence": float(CASSIAN_EVIDENCE_CONFIDENCE["factor_account_ledger"]),
 				"verified": true
 			},
 			"note": "An independently held merchant-factor record was authenticated and placed under sovereign seal. No public finding or accusation was issued."
@@ -468,8 +476,8 @@ func _build_cassian_inquiry_choices() -> Array:
 			"sm": -16,
 			"cassian_evidence": {
 				"kind": "carrier_correspondence_copy",
-				"provenance": "A carrier's separately retained dispatch copy was matched to the independent gate-stamp register and the dated receipt sequence.",
-				"confidence": 0.78,
+				"provenance": str(CASSIAN_EVIDENCE_PROVENANCE["carrier_correspondence_copy"]),
+				"confidence": float(CASSIAN_EVIDENCE_CONFIDENCE["carrier_correspondence_copy"]),
 				"verified": true
 			},
 			"note": "A separately preserved carrier record was authenticated and placed under sovereign seal. Its meaning remains private and no public finding was issued."
@@ -491,9 +499,12 @@ func _get_verified_cassian_evidence() -> Array:
 		var record: Dictionary = record_v as Dictionary
 		var kind: String = str(record.get("kind", "")).strip_edges()
 		var provenance: String = str(record.get("provenance", "")).strip_edges()
-		if kind not in ["factor_account_ledger", "carrier_correspondence_copy"] or provenance.is_empty():
+		if not CASSIAN_EVIDENCE_PROVENANCE.has(kind) or provenance != str(CASSIAN_EVIDENCE_PROVENANCE.get(kind, "")):
 			continue
-		if not bool(record.get("verified", false)) or float(record.get("confidence", 0.0)) < 0.72:
+		if not bool(record.get("verified", false)) or not is_equal_approx(float(record.get("confidence", 0.0)), float(CASSIAN_EVIDENCE_CONFIDENCE.get(kind, 0.0))):
+			continue
+		var recorded_day: int = int(record.get("recorded_day", 0))
+		if recorded_day < 1 or recorded_day > campaign_day:
 			continue
 		if seen_kinds.has(kind) or seen_provenance.has(provenance):
 			continue
@@ -511,7 +522,9 @@ func has_cassian_inquiry_access() -> bool:
 func record_cassian_evidence(kind: String, provenance: String, confidence: float, verified: bool) -> bool:
 	var clean_kind: String = kind.strip_edges()
 	var clean_provenance: String = provenance.strip_edges()
-	if clean_kind not in ["factor_account_ledger", "carrier_correspondence_copy"] or clean_provenance.is_empty() or not verified or confidence < 0.72:
+	if not CASSIAN_EVIDENCE_PROVENANCE.has(clean_kind) or clean_provenance != str(CASSIAN_EVIDENCE_PROVENANCE.get(clean_kind, "")):
+		return false
+	if not verified or not is_equal_approx(confidence, float(CASSIAN_EVIDENCE_CONFIDENCE.get(clean_kind, 0.0))):
 		return false
 	for record_v: Variant in _get_verified_cassian_evidence():
 		var record: Dictionary = record_v as Dictionary
@@ -553,8 +566,8 @@ func resolve_dispatch_choice(choice: Dictionary) -> void:
 	if ledger_choice in ["reweigh", "reserve_order", "hold"]:
 		winter_ledger_choice = ledger_choice
 		winter_ledger_followup_resolved = false
-		if choice.has("trust_character") and int(choice.get("trust_delta", 0)) != 0:
-			adjust_character_trust(str(choice["trust_character"]), int(choice["trust_delta"]), str(choice.get("trust_reason", "Winter Ledger decision recorded.")))
+	if choice.has("trust_character") and int(choice.get("trust_delta", 0)) != 0:
+		adjust_character_trust(str(choice["trust_character"]), int(choice["trust_delta"]), str(choice.get("trust_reason", "Story decision recorded.")))
 	if bool(choice.get("winter_ledger_followup_resolved", false)):
 		winter_ledger_followup_resolved = true
 	var evidence_v: Variant = choice.get("cassian_evidence", {})
