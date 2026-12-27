@@ -17,7 +17,7 @@ Phase 2.3D resolves documentary source framing for all eight proposed historical
 2. **All 8 Phase 2.3C quotation rejections are preserved independently** (`quotationDecision: "rejected"` for all 8).
 3. **Zero subjects are promoted to runtime canon, Story Card export, or manuscript prose** (`runtimePromotionAuthorizedCount: 0`; extended Story Card export remains capped at `1,000` entries + `10` core cards; all `98` manuscript files remain untouched).
 4. **Zero auto-assigned `E3` or `E4` grades**: Every newly structured candidate documentary artifact in this phase is explicitly tagged `artifactOrigin: "project_authored_candidate_fiction"` and `isAuthenticatedPrimarySource: false`. Authorship, integrity, and narrative applicability are kept visibly distinct so project-authored candidate drafts can never masquerade as corroborated in-world primary history.
-5. **Eldar Garamov Peak-Human Canon & Non-Supernatural Boundary Preserved**: Eldar remains `100/100` peak-human, strictly non-supernatural, with no ghostly dialogue or retroactive chronology alterations past **Campaign Day 1 · Late Autumn · 06:00 (Dawn Watch)**.
+5. **Eldar Garamov Peak-Human Canon & Non-Supernatural Boundary Preserved**: Eldar remains `99/100` peak-human, strictly non-supernatural, with no ghostly dialogue or retroactive chronology alterations past **Campaign Day 1 · Late Autumn · 06:00 (Dawn Watch)**.
 
 ---
 
@@ -62,4 +62,4 @@ Every subject dossier in `docs/historical-testimony-sources/` and every record i
 1. Validates JSON schema, all 8 dossier Markdown files, and cross-references.
 2. Asserts all 8 Phase 2.3C character and quotation decisions remain `"rejected"`, all 8 `canonPromotionAuthorized === false`, all candidate artifacts carry `artifactOrigin === "project_authored_candidate_fiction"` and `isAuthenticatedPrimarySource === false`, and zero claims are graded `E3` or `E4`.
 3. Asserts **hard runtime/canon isolation**: none of the 8 unapproved speaker names appear in `game/canon-data.js`, `game/political-registry.js`, or `adventure-USN2mtkSgpdm-story-cards-548.json` (which remains `1,000` extended cards + `10` core cards).
-4. Asserts **Master Odran Voss** remains a distinct living spymaster and **Eldar Garamov** retains `100/100` peak-human honour and non-supernatural canon.
+4. Asserts **Master Odran Voss** remains a distinct living spymaster and **Eldar Garamov** retains `99/100` peak-human honour and non-supernatural canon.

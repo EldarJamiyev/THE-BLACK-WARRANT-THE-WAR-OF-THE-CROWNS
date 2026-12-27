@@ -88,7 +88,7 @@ All 13 polities, 120 settlement records, 190 mapped route connections and the fi
 
 Grand Duke of the Garamov Domain. Restorer of Blackthorne Keep. Sole authority of the Black Banner.
 
-Eldar is the setting's 100/100 peak-human standard: extraordinary in martial ability, intelligence, honour, command and resolve. He is not supernatural, immortal or omniscient. His hardest tests are law, incomplete information, finite resources, divided loyalties and the consequences of choices made for an entire people.
+Eldar is the setting's 99/100 peak-human standard: extraordinary in martial ability, intelligence, honour, command and resolve. He is not supernatural, immortal or omniscient. His hardest tests are law, incomplete information, finite resources, divided loyalties and the consequences of choices made for an entire people.
 
 **His story is not a rise to power alone. It is the burden of what power must protect.**
 

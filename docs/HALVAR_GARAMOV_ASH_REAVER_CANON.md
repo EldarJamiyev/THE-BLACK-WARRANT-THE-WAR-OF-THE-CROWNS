@@ -50,7 +50,7 @@ His practical winter clothing remains the black wolf-pelt mantle, blackened iron
 
 Halvar is sober and disciplined on Campaign Day 1. No alcohol dependency is established. He is quiet, watchful, dry-voiced, patient and highly alert to wind, tracks, exits and sightlines. He does not fight blindly or lose his reasoning in rage.
 
-His specialties are fieldcraft, tracking, winter movement, reconnaissance and asymmetric ambush. He chooses terrain and timing, uses decoys and withdrawals, and avoids meeting regular cavalry or fortified formations on their preferred terms. His tactical skill is formidable but bounded; he is not a general, continental strategist or rival to Eldar’s singular 100/100 peak-human standard. Toğrul remains the 204 cm household champion and is not displaced by Halvar.
+His specialties are fieldcraft, tracking, winter movement, reconnaissance and asymmetric ambush. He chooses terrain and timing, uses decoys and withdrawals, and avoids meeting regular cavalry or fortified formations on their preferred terms. His tactical skill is formidable but bounded; he is not a general, continental strategist or rival to Eldar’s singular 99/100 peak-human standard. Toğrul remains the 204 cm household champion and is not displaced by Halvar.
 
 Normalized character values: combat mastery 84; fieldcraft and tracking 94; tactical ambush 90; endurance 78; honour 18; mercy 5; cruelty 88; cynicism 95; greed 10; ambition 0. His greatest defect is obsessive vengeance and strategic tunnel vision, not stupidity, intoxication or supernatural rage.
 

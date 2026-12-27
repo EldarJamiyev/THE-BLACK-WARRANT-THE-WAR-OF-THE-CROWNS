@@ -237,7 +237,7 @@ Chapter 04 establishes Cassian's lived interiority across five interlocking anch
 
 ### 7.2 Eldar Garamov's Emotional & Institutional Synchronization
 
-The expanded emotional chronicle (`the-making-of-the-unconquered.md`, Part II) and the four companion scenes establish concrete domestic touchstones that balance Eldar's immutable `100/100` peak-human canon (`ELDAR_GARAMOV_CANON.md`) with mortal, grounded weight:
+The expanded emotional chronicle (`the-making-of-the-unconquered.md`, Part II) and the four companion scenes establish concrete domestic touchstones that balance Eldar's immutable `99/100` peak-human canon (`ELDAR_GARAMOV_CANON.md`) with mortal, grounded weight:
 - Ordinary domestic evenings with **Roderan**, **Elira**, **Serella** (elder sister, four years senior), **Eldar**, **Toğrul** (younger full brother, four years junior), **Cassian** (cousin), and **Grandfather Vane** (strictly two lessons at ages 9 and 14; zero constitutional office).
 - Personal losses that never sour into cynicism: **Tavian Merrow's** goat-hide saddlebag (age 18), **Ilyan Sorell's** kept confidence (age 19), the departure of the boyhood **Lost Brotherhood** (**Merek Thorn, Dain Corven, Orric Fen**, age 21—strictly separate from the Black Banner), **Lord Corvin Garamov's** private dismissal (age 22), **Widow's Notch** recovery (age 24), the published age-26 winter-crossing review and unaccepted reconciliation, **Elira Garamov — The Keeper of the Field Names's** captivity and killing during a Bitterglass transfer and the **Unanswered Call** (age 27), **Greybridge** (declining **Ser Kael Draven's** wooded-gorge pursuit to hold the span against **Teren Vask** and **Miraq Dorr**, age 28), and equal domestic partnership with **Aliya Jamiyeva** (ages 31–32).
 

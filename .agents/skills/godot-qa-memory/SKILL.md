@@ -12,7 +12,7 @@ description: Astra PLAN/ARCHITECTURE/KNOWLEDGE_BASE docs, GUT automated tests, -
 1. **Static Pre-Flight:** Run `godot --headless --check-only` (and `godot_project_diagnose` when Editor MCP is connected) → require **0 errors, 0 warnings**.
 2. **GUT Unit Suite (`res://tests/`):** Verify:
    - `hand_palm_pos.distance_to(weapon_grip_pos) < 0.05` meters on every rigged character + weapon.
-   - Eldar Garamov `100/100` peak-human canon, `127` characters, `120` settlements, `1,025` Story Cards, `40` songs.
+   - Eldar Garamov `99/100` peak-human canon, `127` characters, `120` settlements, `1,025` Story Cards, `40` songs.
    - Save/Load `save_version: 2` round-trip & v1 migration compatibility.
 3. **Automated Live Playtest (`-- --smoke-test` & `-- --capture-qa`):**
    - Boot Main Menu → Campaign 3D → Walkable Blackthorne Keep → Rigged Tactical Bridge Battle → assert `OBJECT_ORPHAN_NODE_COUNT == 0`, `VIEWPORT_DRAW_CALLS_IN_FRAME < 1500`, and `< 0.05m` live grip distance → exit `0`.

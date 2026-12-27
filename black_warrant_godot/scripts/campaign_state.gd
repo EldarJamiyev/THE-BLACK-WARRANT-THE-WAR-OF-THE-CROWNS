@@ -1,5 +1,5 @@
 extends Node
-## CampaignState — Grounded Day-1 Grand Strategy Simulation Core (Eldar Garamov 100/100 Canon).
+## CampaignState — Grounded Day-1 Grand Strategy Simulation Core (Eldar Garamov 99/100 Canon).
 
 signal state_changed
 signal chronicle_logged(entry: String)
