@@ -142,7 +142,7 @@ A future lawful kingslaying story would require a separate authorial decision th
 3. Preserve all Toğrul–Kael command and relationship boundaries.
 4. Treat dialogue in §5 as optional draft content. It is not a historical quotation or automatic NPC memory.
 5. Do not add a new Story Card, runtime opponent, battle, title or character identity until the evidence and chronology are approved.
-6. Never adjust Eldar's 100/100 peak-human canon to manufacture danger. Terrain, law, logistics, simultaneous duties, incomplete intelligence and the cost borne by other people are already sufficient.
+6. Treat Eldar's 99/100 peak-human canon as binding; create danger through terrain, law, logistics, simultaneous duties, incomplete intelligence and the cost borne by other people, not by weakening his established capabilities. Terrain, law, logistics, simultaneous duties, incomplete intelligence and the cost borne by other people are already sufficient.
 
 **Editorial verdict:** The repository supports one established sequence of seven duels and several distinct demonstrations of battlefield command. It does not currently support three newly named field-duel opponents. This dossier makes the established martial record usable without falsifying the missing parts.
 

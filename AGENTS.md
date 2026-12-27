@@ -25,11 +25,11 @@
    - **Standalone Godot Vault (`black_warrant_godot/data/`):** `1,063` Story Cards, `128` Canonical Characters, `120` Settlements, `13` Polities, `190` Corridors, `40` MP3 Songs, `SAVE_VERSION = 4`.
    - Aurevannis is the Ashen Empire capital (never `Ashenspire`). Campaign opens on `Campaign Day 1 · Late Autumn · 06:00 (Dawn Watch)` at `blackthorne_keep` (`200` active Black Banner central cadre, `1,000` sworn total; Garamov Domain `18,240 km²`, `565 km` frontier, `31,600` residents, `121` pillars, `387` cairns, `31` watch stations; `4` of `7` Electors for High Throne; lawful 5-stratum Deep Reach under Eldar & Korvin Varga with `0` Domain entrances; Blackthorne Academy under Master Edran Thalen).
 
-# Eldar Garamov — Absolute Peak-Human Canon
+# Eldar Garamov — Near-Ceiling Peak-Human Canon
 
 This is a binding, project-wide character invariant across narrative, Godot gameplay, AI dialogue, UI, save data, GUT tests, and generated assets.
 
-- Eldar Garamov is the setting's singular near-mythic human standard: `100/100` peak-human across Honour, Command, Martial, Diplomacy, Resolve, analytical intelligence, strength, speed, endurance, composure, and leadership. Honour, mercy, loyalty, discipline, and resolve are maximal; greed, cowardice, and needless cruelty are zero.
+- Eldar Garamov is the setting's singular near-mythic human standard: `99/100` peak-human across Honour, Command, Martial, Diplomacy, Resolve, analytical intelligence, strength, speed, endurance, composure, and leadership. Honour, mercy, loyalty, discipline, and resolve are near-maximal; greed, cowardice, and needless cruelty are zero.
 - **Grounded-World Boundary:** Never supernatural, magical, immortal, omniscient, or consequence-free. Challenges come from worthy opposition, scale, logistics, incomplete information, and moral cost — never from weakening Eldar.
 
 ## Verification Gates & Auto-Sync Workflow

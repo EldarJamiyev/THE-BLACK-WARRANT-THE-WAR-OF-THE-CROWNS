@@ -11,7 +11,7 @@ Governs all 2D portraits, sprites, settlement miniatures, battlefields, banners,
 **NEVER create, edit, or bake 2D/3D art assets without FIRST generating a Nano Banana 3 design reference plate:**
 1. Generate a cohesive design/turnaround/style plate with Nano Banana 3 (built-in `image-generator` subagent primary; quota-aware Gemini image API optional) and save it under `assets/design-refs/<domain>/<slug>.png`.
 2. Record provenance (model, prompt summary, target asset IDs, date) in `assets/design-refs/manifest.json`.
-3. Inspect the generated plate via `read_file` for grounded northern medieval realism (wool, dark steel, slate, oak, hammered brass, mud, frost, firelight—zero fantasy glow or supernatural motifs) and Eldar Garamov's canonical 100/100 peak-human presence before authoring final sprites or 3D meshes.
+3. Inspect the generated plate via `read_file` for grounded northern medieval realism (wool, dark steel, slate, oak, hammered brass, mud, frost, firelight—zero fantasy glow or supernatural motifs) and Eldar Garamov's canonical 99/100 peak-human presence before authoring final sprites or 3D meshes.
 
 ## Non-Negotiable Canonical Artwork Protection
 - **NEVER overwrite, move, or delete** any of the **240 canonical original JPG/JPEG artworks** tracked in `assets/art/manifest.json` (`characters`, `locations`, `factions`, including 52 primary `ART_ASSETS` plates and 77 derived WebP variants).

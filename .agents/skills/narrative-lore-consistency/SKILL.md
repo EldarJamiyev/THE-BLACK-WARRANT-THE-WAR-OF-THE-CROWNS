@@ -1,6 +1,6 @@
 ---
 name: narrative-lore-consistency
-description: Eldar Garamov 100/100 peak-human canon, 1,025 Story Cards, literary voice, and manuscript continuity.
+description: Eldar Garamov 99/100 peak-human canon, 1,025 Story Cards, literary voice, and manuscript continuity.
 ---
 
 # Narrative, Lore & Canon Consistency
@@ -8,7 +8,7 @@ description: Eldar Garamov 100/100 peak-human canon, 1,025 Story Cards, literary
 Adapted from `jwynia/agent-skills` (systemic worldbuilding, character arcs) and `danjdewhurst/story-skills` (continuity-checked drafting).
 
 ## Binding Canon Anchors
-1. **Eldar Garamov (`ELDAR_GARAMOV_CANON.md`):** Peak-human (100/100) across honour, intelligence, courage, discipline, resolve, and combat mastery; zero greed/cowardice/cruelty. Grounded and non-supernatural—subject to finite time, information, terrain, logistics, and moral cost.
+1. **Eldar Garamov (`ELDAR_GARAMOV_CANON.md`):** Peak-human (99/100) across honour, intelligence, courage, discipline, resolve, and combat mastery; zero greed/cowardice/cruelty. Grounded and non-supernatural—subject to finite time, information, terrain, logistics, and moral cost.
 2. **Setting Hard-Locks (`AGENTS.md`):**
    - Ashen Empire capital is **Aurevannis** (never `Ashenspire`).
    - Campaign opens **Campaign Day 1 · Late Autumn · 06:00 (Dawn Watch)** at `blackthorne_keep` with `200` active Black Banner central cadre (`1,000` sworn total).

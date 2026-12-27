@@ -1,7 +1,7 @@
 extends GutTest
-## Verifies Eldar Garamov 100/100 Peak-Human Canon & Standalone Vault Integrity.
+## Verifies Eldar Garamov 99/100 Peak-Human Canon & Standalone Vault Integrity.
 
-func test_eldar_garamov_100_peak_human_canon() -> void:
+func test_eldar_garamov_99_peak_human_canon() -> void:
 	assert_eq(Vault.characters.size(), 128, "Exactly 128 registered characters required, including Korvin Varga")
 	assert_eq(Vault.settlements.size(), 120, "Exactly 120 canonical settlements required")
 	assert_eq(Vault.polities.size(), 13, "Exactly 13 canonical polities required")
@@ -15,10 +15,20 @@ func test_eldar_garamov_100_peak_human_canon() -> void:
 			eldar = d
 			break
 	assert_false(eldar.is_empty(), "Eldar Garamov must exist in Vault.characters")
+	var stat_keys: Array[String] = ["honour", "command", "diplomacy", "intrigue", "stewardship", "martial", "resolve"]
 	var stats: Dictionary = eldar.get("stats", {}) as Dictionary
-	for k: String in ["honour", "command", "martial", "diplomacy", "resolve"]:
-		assert_eq(int(stats.get(k, 0)), 100, "Eldar Garamov stats.%s must be 100/100" % k)
+	for k: String in stat_keys:
+		assert_eq(int(stats.get(k, -1)), 99, "Eldar Garamov stats.%s must be 99/100" % k)
 	assert_true(bool(stats.get("peakHuman", false)), "Eldar Garamov stats.peakHuman must be true")
+
+	var peak_canon: Dictionary = eldar.get("peakCanon", {}) as Dictionary
+	var peak_keys: Array[String] = ["honour", "intelligence", "strategicIntelligence", "courage", "strength", "speed", "endurance", "combatMastery", "tacticalJudgement", "memory", "composure", "willpower", "discipline", "leadership", "charisma", "authority", "resolve", "reputation"]
+	for k: String in peak_keys:
+		assert_eq(int(peak_canon.get(k, -1)), 99, "Eldar Garamov peakCanon.%s must be 99/100" % k)
+
+	var dossier_stats: Dictionary = eldar.get("dossierStats", {}) as Dictionary
+	for k: String in stat_keys:
+		assert_eq(int(dossier_stats.get(k, -1)), 99, "Eldar Garamov dossierStats.%s must be 99/100" % k)
 
 func test_aurevannis_canon_and_zero_ashenspire_references() -> void:
 	assert_true(Vault.polities_by_id.has("ashen"), "Ashen Empire polity must exist in Vault.polities_by_id")

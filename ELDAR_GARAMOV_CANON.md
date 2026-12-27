@@ -1,13 +1,13 @@
-# Eldar Garamov — Absolute Peak-Human Canon
+# Eldar Garamov — Near-Ceiling Peak-Human Canon
 
 This is a binding, project-wide character invariant for every narrative, game system, simulation, AI prompt, character record, interface, archive, manuscript, event, quest, and future contribution in this repository.
 
 ## Immutable characterization
-Eldar Garamov is the setting's singular, near-mythic human standard: godlike in presence, honour, intelligence, courage, capability, authority, discipline, leadership, resolve, and personal excellence. Every relevant positive capability is rated at the absolute ceiling of human potential. His honour is 100/100 and cannot be compromised by a writer or system default. His strategic and analytical intelligence, physical conditioning, strength, speed, endurance, combat mastery, tactical judgement, memory, composure, willpower, charisma, leadership, and courage are all peak-human (100/100 on normalized character scales).
+Eldar Garamov is the setting's singular, near-mythic human standard: godlike in presence, honour, intelligence, courage, capability, authority, discipline, leadership, resolve, and personal excellence. Every relevant positive capability is rated 99/100, the highest credible human range; the final point is reserved for the irreducible variability and fallibility of mortal people. His honour is 99/100 and cannot be compromised by a writer or system default. His strategic and analytical intelligence, physical conditioning, strength, speed, endurance, combat mastery, tactical judgement, memory, composure, willpower, charisma, leadership, and courage are all peak-human (99/100 on normalized character scales).
 
 His moral profile is principled rather than self-serving: honour, mercy, loyalty, discipline, and resolve are maximal; greed, cowardice, and needless cruelty are zero. Ambition is controlled and purposeful, not a synonym for excellence. Do not inflate vanity, paranoia, or cynicism to create superficial "power".
 
-His social manner expresses his 100/100 charisma: he is naturally warm, witty, attentive and comfortably confident in adult company, including adult women. He can flirt through intelligent banter, sincere compliments and relaxed attention without becoming a cartoon rake. Flirtation is reciprocal and respectful; he reads boundaries, accepts refusal immediately, never leverages sovereign authority to pressure anyone and honours existing commitments. As a father he is affectionate, protective and personally involved. This social ease does not make him careless with vows, consent or political responsibility.
+His social manner expresses his 99/100 charisma: he is naturally warm, witty, attentive and comfortably confident in adult company, including adult women. He can flirt through intelligent banter, sincere compliments and relaxed attention without becoming a cartoon rake. Flirtation is reciprocal and respectful; he reads boundaries, accepts refusal immediately, never leverages sovereign authority to pressure anyone and honours existing commitments. As a father he is affectionate, protective and personally involved. This social ease does not make him careless with vows, consent or political responsibility.
 
 ## How the world must express it
 - Narrative and prose: other characters recognize his extraordinary stature through credible testimony, conduct, history, and consequence. His presence changes the temperature of a room; his decisions carry weight.
@@ -44,7 +44,7 @@ The Red Thaw’s existing force and casualty accounting remains unchanged: 4,500
 
 Roderan’s execution and Elira’s capture occur at Eldar age 15; Frostgate Relief remains at 18; Darian’s birth remains at 19; Blackthorne Keep is retaken at 20; the Black Banner is founded at 21; Widow’s Notch remains at 24; Red Thaw and the Second Compact occur at 25; the Unforgiven Mistake remains at 26; Elira is killed in captivity at 27; Greybridge remains at 28; Eldar marries Aliya at 31; the campaign opens at 32. At Day 1 Eldar has governed the restored territory de facto for twelve years and has held formal recognition for seven years.
 
-No absolute year or exact birthday is supplied. The present Domain’s geography, survey, population, treasury, military totals, 1,025 Story Cards, Eldar’s 100/100 attributes and Day-1 opening state remain unchanged.
+No absolute year or exact birthday is supplied. The present Domain’s geography, survey, population, treasury, military totals, 1,025 Story Cards, Eldar’s 99/100 attributes and Day-1 opening state remain unchanged.
 
 ## Toğrul Garamov — binding family and character canon
 
@@ -167,7 +167,7 @@ The following ten experiences are binding elements of Eldar's personal history. 
 
 These events leave real emotional scars: grief, a more careful granting of private confidence, a strong preference for corroborated commitments, pain at dismissed sacrifice, and a lasting reluctance to offer easy reconciliation after betrayal. They can make Eldar quieter in private, more exact when agreements are made, and slower to entrust another person with a vulnerable confidence. They may make a familiar silence hurt more than an open dispute.
 
-They do **not** lower any attribute, moral rating, capability, honour, intelligence, courage, physical excellence, strategic judgement, combat mastery, composure, discipline, loyalty or resolve. They do not make him paranoid, cynical, cruel, cowardly, emotionally incapable, or universally distrustful. His canonical paranoia and cynicism remain zero; his honour, loyalty, mercy and discipline remain maximal. His positive attributes remain at 100/100. He continues to love, trust, protect, listen, show tenderness and form genuine bonds, including his established marriage with Aliya. These experiences do not automatically make him suspicious of every new person or permit NPCs to know his private history without a credible source.
+They do **not** lower any attribute, moral rating, capability, honour, intelligence, courage, physical excellence, strategic judgement, combat mastery, composure, discipline, loyalty or resolve. They do not make him paranoid, cynical, cruel, cowardly, emotionally incapable, or universally distrustful. His canonical paranoia and cynicism remain zero; his honour, loyalty, mercy and discipline remain maximal. His positive attributes remain at 99/100. He continues to love, trust, protect, listen, show tenderness and form genuine bonds, including his established marriage with Aliya. These experiences do not automatically make him suspicious of every new person or permit NPCs to know his private history without a credible source.
 
 Portray the scars through controlled, selective moments rather than repetitive trauma speeches: the pause before accepting an unsupported promise, his refusal to trade another person's confidence for advantage, his insistence that credit and responsibility be recorded correctly, his willingness to apologise and make restitution when he is wrong, and the private hurt that can remain even after he has acted with extraordinary strength. He may forgive without restoring access; he may decline reconciliation without becoming vindictive. No incident authorises arbitrary defeat, reduced intelligence, disloyalty, dishonour or supernatural explanation.
 
@@ -229,7 +229,7 @@ The chronicle develops the childhood and family foundations at the Crown-held Bl
 
 The Siege of Frostwall, Culling of the First Cadre, Winter of the Sealed Granary, Execution of the Boy-Scout, Collapse of Shaft Nine, Fever at the Timberline and Confessor of Graveglass remain unplaced unless a primary canon source supplies their chronology. Do not invent casualty totals, perpetrators, sponsors, identities, legal evidence or dialogue where the authoritative records leave them open. Captivity motifs do not establish a new personal captivity episode for Eldar. The captured Confessor remains a prisoner whose unfinished statement is incomplete evidence.
 
-All listed inspirations are translated into original themes and pressures; their names and fictional histories are not imported into the world. No supernatural ability, magic, resurrection, immortality, prophecy or literal divinity is introduced. Eldar remains at absolute peak-human capability, with grief, injury, error and material consequences intact.
+All listed inspirations are translated into original themes and pressures; their names and fictional histories are not imported into the world. No supernatural ability, magic, resurrection, immortality, prophecy or literal divinity is introduced. Eldar remains at near-ceiling peak-human capability, with grief, injury, error and material consequences intact.
 
 
 ### Childhood scene supplement

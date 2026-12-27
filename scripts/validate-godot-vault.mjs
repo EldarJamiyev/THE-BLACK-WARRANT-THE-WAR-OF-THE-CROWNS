@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Standalone Canonical Vault & Eldar Garamov 100/100 Peak-Human Validator
+ * Standalone Canonical Vault & Eldar Garamov 99/100 Peak-Human Validator
  * Validates black_warrant_godot/data/*.json, world/*.png, and every referenced asset path.
  */
 import fs from 'node:fs';
@@ -39,14 +39,33 @@ if (polities.length < 13) fail(`Expected >= 13 polities, found ${polities.length
 if (cards.length < 1063) fail(`Expected >= 1063 Story Cards, found ${cards.length}`);
 if (tracks.length < 40) fail(`Expected >= 40 MP3 tracks, found ${tracks.length}`);
 
-// Verify Eldar Garamov 100/100 Peak-Human Canon
+// Verify every Eldar-facing stat uses the 99/100 human ceiling
 const eldar = chars.find((c) => c.id === 'eldar_garamov' || /eldar garamov/i.test(c.name || ''));
 if (!eldar) fail('Eldar Garamov missing from characters.json');
-const stats = eldar.stats || {};
-for (const key of ['honour', 'command', 'martial', 'diplomacy', 'resolve']) {
-  if (Number(stats[key]) !== 100) {
-    fail(`Eldar Garamov canon violation: stats.${key} = ${stats[key]} (must be 100)`);
+const expectedStatKeys = ['honour', 'command', 'diplomacy', 'intrigue', 'stewardship', 'martial', 'resolve'];
+const expectedPeakCanonKeys = [
+  'honour', 'intelligence', 'strategicIntelligence', 'courage', 'strength', 'speed',
+  'endurance', 'combatMastery', 'tacticalJudgement', 'memory', 'composure', 'willpower',
+  'discipline', 'leadership', 'charisma', 'authority', 'resolve', 'reputation'
+];
+
+if (eldar.stats?.peakHuman !== true) fail('Eldar Garamov stats.peakHuman must remain true.');
+
+function assertEldarNinetyNine(groupName, keys) {
+  const values = eldar[groupName] || {};
+  for (const key of keys) {
+    if (Number(values[key]) !== 99) {
+      fail(`Eldar Garamov canon violation: ${groupName}.${key} = ${values[key]} (must be 99)`);
+    }
   }
+}
+
+assertEldarNinetyNine('stats', expectedStatKeys);
+assertEldarNinetyNine('peakCanon', expectedPeakCanonKeys);
+assertEldarNinetyNine('dossierStats', expectedStatKeys);
+
+if (!String(charsDoc.eldarCanon || '').includes('99/100')) {
+  fail('characters.json eldarCanon must describe Eldar at 99/100.');
 }
 
 // Verify world raster maps exist
@@ -97,5 +116,5 @@ if (jpgCount < 240) {
 }
 
 console.log(
-  `✓ Godot Vault verified: ${chars.length} chars (Eldar 100/100), ${settlements.length} settlements, ${polities.length} polities, ${cards.length} Story Cards, ${tracks.length} MP3s, ${jpgCount} canonical JPGs.`
+  `✓ Godot Vault verified: ${chars.length} chars (Eldar 99/100), ${settlements.length} settlements, ${polities.length} polities, ${cards.length} Story Cards, ${tracks.length} MP3s, ${jpgCount} canonical JPGs.`
 );

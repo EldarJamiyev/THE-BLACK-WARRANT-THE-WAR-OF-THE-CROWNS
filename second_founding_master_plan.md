@@ -110,7 +110,7 @@ Blackthorne Keep is a stone mountain fortress (*Peak Imposing · Peak Impenetrab
 ## 4. Diplomacy, Revenge Framework & The "Kingslayer" Rule
 
 ### 4.1 Cold, Absolute Dominance (Zero Bragging)
-Eldar **never** gloats, tortures captives, or violates surrender terms (preserving his 100/100 honour and Roderan's final charge: *"Never let them make you the same"*). His revenge is executed through **public legal reckoning followed by effortless martial dismantling**:
+Eldar **never** gloats, tortures captives, or violates surrender terms (preserving his 99/100 honour and Roderan's final charge: *"Never let them make you the same"*). His revenge is executed through **public legal reckoning followed by effortless martial dismantling**:
 - Read the logged receipts (stolen pay, forged warrants, prison records) aloud before the culprit's own troops so their authority collapses before steel is drawn.
 - Offer lawful surrender **once**.
 - If refused, dismantle the culprit in single combat in seconds without raising a voice, strip confiscated decorations, and walk away in silence.
