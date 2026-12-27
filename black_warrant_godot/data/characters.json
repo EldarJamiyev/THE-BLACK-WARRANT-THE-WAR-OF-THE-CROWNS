@@ -4942,7 +4942,7 @@
       "atBlackthorneDay1": false,
       "isEldar": false,
       "artPath": "assets/art/characters/Master Severic Nhal — The Veiled Court's Hand · Discreet Intermediary.jpg",
-      "summary": "Master Severic Nhal is a discreet intermediary who operates between selected Veiled Court agents and people vulnerable to pressure, resentment, or fear.",
+      "summary": "Master Severic Nhal is a discreet intermediary associated with the Veiled Court. His reach, loyalties and access to its upper hierarchy are deliberately uncertain.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -4955,7 +4955,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Master Severic Nhal is a discreet intermediary who operates between selected Veiled Court agents and people vulnerable to pressure, resentment, or fear. His background, true loyalties, and access to the Court's leadership are deliberately obscure. Evidence suggests that he exploited Lord Cassian Garamov's anxiety about Eldar's independence and persuaded him that secret cooperation could protect House Garamov from future ruin. Severic avoids direct exposure, relies on messengers and intermediaries, and rarely reveals his complete objective. He may be a senior agent, an ambitious servant of a larger network, or another compromised operator whose own information is incomplete.\n\nQUICK REFERENCE SUMMARY: Elusive intermediary who exploits vulnerabilities and compromises Cassian through promises and leverage. He favors coded letters, secret meetings, and deniable agents over open confrontation, but his reach depends on access and evidence can expose him.",
+      "biography": "Master Severic Nhal is a discreet intermediary associated with the Veiled Court and people vulnerable to pressure, resentment or fear. His background, true loyalties and access to the Court's leadership remain deliberately obscure. He relies on messengers and intermediaries, avoids direct exposure and rarely reveals his complete objective. He may be a senior agent, an ambitious servant of a larger network or another compromised operator whose own information is incomplete. A public profile cannot establish the identity of any particular source, target or household relationship.\n\nQUICK REFERENCE SUMMARY: Elusive intermediary who favours coded communications, indirect contact and deniable agents over open confrontation. His reach, loyalties and knowledge remain uncertain and must be established through evidence.\n\nKNOWLEDGE BOUNDARY: Severic does not reveal his full network or direct patrons merely because he is questioned. He speaks only to what he chooses to disclose and what can be established from evidence in the current campaign. A name, payment or unusual schedule is not proof of a complete conspiracy.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_479",
       "archiveRecordIds": [
