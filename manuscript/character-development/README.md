@@ -347,3 +347,12 @@ The current authoring and gameplay standard is consolidated in [Character Realis
 ## Darian Garamov and Lady Eveline Rosenthal — Volume LVII
 
 [**LVII — The Silver Thaw: A Name in the Margin**](./expanded-journeys/57-the-silver-thaw.md) clarifies Eldar and Eveline's mutual adult love and freely chosen intimacy, the respectful end of their romance, and their enduring affection and cooperative co-parenting. It gives Eveline an independent correspondence dispute and Darian a supervised coming-of-age choice without changing the Dynastic Register. The playable three-stage sequence is integrated in Godot `CampaignState`, Archive record `ext_1076`, and regression test `test_silver_thaw.gd`; it records branch choices without automatic relationship, resource, troop, Elector or succession changes.
+
+
+## Twelve-character Black Stair follow-through — Volume LX
+
+[**LX — The Weight of One More Cart**](./expanded-journeys/60-the-weight-of-one-more-cart.md) interlocks the household, Ordel, Avarran, Thornwald and Ashen perspectives around the physical meaning of the Day 35 Black Stair ultimatum. It extends the existing six-stage campaign with six later location-gated decisions rather than creating a parallel campaign. Corvin, Tristan, Isolde, Mathias, Seraphine, Nadir, Orren, Corin, Beatrice, Ysoria, Nella and Rhela retain their canonical roles and information boundaries. The follow-through records choices without inventing resources, troops, routes, treaties, medical outcomes, legal judgments or campaign victory. The new in-game Archive record is ext_1080; the existing SAVE_VERSION 6 remains unchanged.
+
+## Rhela Taryn — completed viewpoint chapter
+
+[**26 — The Boundary Under Snow**](./chapters/26-rhela-taryn-the-boundary-under-snow.md) is a 13,346-word third-person-limited campaign-period viewpoint chapter. It expands Rhela's Troutmarket rights dispute and former bond with Edran without turning either into a predetermined legal or romantic outcome. The canonical chapter register now records 28 completed chapters. Five other Peak Six full-length viewpoint manuscripts remain outstanding.

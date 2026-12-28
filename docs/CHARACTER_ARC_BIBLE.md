@@ -632,3 +632,18 @@ The five-stage story links eight established people without collapsing their res
 - **Tristan Valehart:** wants humane and sound animal care; fears cruelty disguised as discipline; his private stable and mount remit remains separate from Harlan's Banner transport.
 
 For every character, scenes should reveal drive, fear, wound, moral boundary, public mask, coping mechanism and breaking point through observable decisions. Gratitude is not an obligation; a missing person is not automatically dead; a request is not an intrusion; a weighed load is not proof of quality. The saga adds no automatic relationship score or predetermined personal outcome.
+
+
+---
+
+## The Black Stair follow-through — Volume LX
+
+[**LX — The Weight of One More Cart**](../manuscript/character-development/expanded-journeys/60-the-weight-of-one-more-cart.md) continues the established Black Stair rivalry after its original six decisions. The original Day 60–105 stages and Day 35 imperial ultimatum remain unchanged. The added Day 112–147 follow-through uses existing locations and offices and is conditional on the player's choices.
+
+**Character boundaries:** Corvin's Pell and Nhal files remain independent and his age-22 crisis stays private. Tristan controls House Garamov's private mounts, not Harlan Wycliffe's Banner transport. Isolde remains the household physician; Elowen retains the established Banner infirmary. Mathias records and prepares options; Garran assigns; Ysabet approves expenditure. Beatrice retains household precedence duties, Ysoria remains a literate companion, and Nella receives no new linen or medical office. Rhela's mandate remains Ordel/Troutmarket only; her former bond with Edran is genuine history, not a current relationship or legal instrument. Corin's work is modest Avarran engineering and maintenance; Orren audits rather than commanding the Thornwald levy; Seraphine and Nadir distinguish imperial wording from real capacity without pre-deciding Darius's strategic choice.
+
+The runtime follows existing dispatch, Chronicle, parley, Archive and save-version-6 systems. New follow-through decisions have no invented treasury or grain cost and create no unit, resource pool, route, treaty, trust delta, Elector vote, medical outcome, verdict or war result. The sovereign Day 105 gate decision remains binding; a three-day civilian writ is not silently renewed. Physical load, lawful permission, actual delivery and forecast remain distinct.
+
+### Rhela Taryn — completed viewpoint
+
+[**The Boundary Under Snow**](../manuscript/character-development/chapters/26-rhela-taryn-the-boundary-under-snow.md) is a 13,346-word third-person-limited chapter. It develops the Troutmarket landing dispute through witness consent, source limits, a named appeal route and an intentionally partial result. Five other Peak Six full-length viewpoint manuscripts remain outstanding.

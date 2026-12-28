@@ -96,10 +96,48 @@ func test_black_stair_rivalry_waits_for_prior_dispatches_and_resolves_six_costed
 	assert_eq(CampaignState.treasury_sm, 852, "Only the selected SM costs are charged.")
 	assert_eq(CampaignState.winter_grain_t, initial_grain - 8, "Only the selected eight-tonne physical issue is deducted.")
 	assert_eq(int(CampaignState.black_stair_rivalry.get("stage", 0)), 6)
-	assert_eq(str(CampaignState.black_stair_rivalry.get("status", "")), "decision_recorded")
-	assert_eq(int(CampaignState.black_stair_rivalry.get("next_offer_day", -1)), 0)
+	assert_eq(str(CampaignState.black_stair_rivalry.get("status", "")), "operational_follow_through")
+	assert_eq(int(CampaignState.black_stair_rivalry.get("next_offer_day", -1)), 112)
 	assert_eq((CampaignState.black_stair_rivalry.get("choice_history", []) as Array).size(), 6)
 	assert_eq((CampaignState.black_stair_rivalry.get("debt_ledger", []) as Array).size(), 6)
+	assert_true(bool(CampaignState.black_stair_rivalry.get("mentor_disclosed", false)))
+
+	var followup_locations: Array[String] = ["blackthorne_keep", "troutmarket", "falcrest", "thornhall", "aurevannis", "frostgate_outer_hall"]
+	var followup_days: Array[int] = [112, 119, 126, 133, 140, 147]
+	var followup_choices: Array[String] = [
+		"stable_private_roster", "rhela_attributed_record", "corin_draining_plan",
+		"orren_cross_household_audit", "ashen_cost_appendix", "blackstair_qualified_load_record"
+	]
+	var followup_treasury: int = CampaignState.treasury_sm
+	var followup_grain: int = CampaignState.winter_grain_t
+	for offset: int in range(6):
+		CampaignState.campaign_day = followup_days[offset]
+		CampaignState.player_location_id = "blackthorne_keep" if followup_locations[offset] != "blackthorne_keep" else "troutmarket"
+		CampaignState.offer_black_stair_rivalry_dispatch()
+		assert_eq(offers.size(), 0, "Follow-through stage %d must require its own location." % (offset + 6))
+		CampaignState.player_location_id = followup_locations[offset]
+		CampaignState.offer_black_stair_rivalry_dispatch()
+		assert_eq(offers.size(), 1, "Follow-through stage %d should be offered after seven days at its location." % (offset + 6))
+		var dispatch: Dictionary = offers.pop_back()
+		assert_eq(str(dispatch.get("id", "")), "black_stair_rivalry_%02d" % (offset + 6))
+		assert_eq((dispatch.get("choices", []) as Array).size(), 4 if offset == 0 else 3)
+		var selected_choice: Dictionary = {}
+		for option_v: Variant in dispatch.get("choices", []) as Array:
+			var option: Dictionary = option_v as Dictionary
+			assert_eq(int(option.get("sm", 0)), 0)
+			assert_eq(int(option.get("grain", 0)), 0)
+			if str(option.get("black_stair_rivalry_choice", "")) == followup_choices[offset]:
+				selected_choice = option
+		assert_false(selected_choice.is_empty(), "The expected choice must exist for stage %d." % (offset + 6))
+		CampaignState.resolve_dispatch_choice(selected_choice)
+		assert_eq(int(CampaignState.black_stair_rivalry.get("stage", 0)), offset + 7)
+		assert_eq(CampaignState.treasury_sm, followup_treasury, "Follow-through cannot debit an invented cost.")
+		assert_eq(CampaignState.winter_grain_t, followup_grain, "Follow-through cannot create or debit grain.")
+	assert_eq(int(CampaignState.black_stair_rivalry.get("stage", 0)), 12)
+	assert_eq(str(CampaignState.black_stair_rivalry.get("status", "")), "decision_recorded")
+	assert_eq(int(CampaignState.black_stair_rivalry.get("next_offer_day", -1)), 0)
+	assert_eq((CampaignState.black_stair_rivalry.get("choice_history", []) as Array).size(), 12)
+	assert_eq((CampaignState.black_stair_rivalry.get("debt_ledger", []) as Array).size(), 12)
 	assert_true(bool(CampaignState.black_stair_rivalry.get("mentor_disclosed", false)))
 
 	assert_eq(CampaignState.electors_pledged, elector_count, "The rivalry must not imply an Elector vote.")
@@ -116,8 +154,8 @@ func test_black_stair_rivalry_waits_for_prior_dispatches_and_resolves_six_costed
 	var final_save: Dictionary = CampaignState.serialize_state()
 	CampaignState.black_stair_rivalry = CampaignState._default_black_stair_rivalry_state()
 	assert_true(CampaignState.deserialize_state(final_save))
-	assert_eq(int(CampaignState.black_stair_rivalry.get("stage", 0)), 6)
-	assert_eq((CampaignState.black_stair_rivalry.get("debt_ledger", []) as Array).size(), 6)
+	assert_eq(int(CampaignState.black_stair_rivalry.get("stage", 0)), 12)
+	assert_eq((CampaignState.black_stair_rivalry.get("debt_ledger", []) as Array).size(), 12)
 
 	var legacy_save: Dictionary = final_save.duplicate(true)
 	legacy_save.erase("black_stair_rivalry")
@@ -132,7 +170,7 @@ func test_black_stair_rivalry_waits_for_prior_dispatches_and_resolves_six_costed
 		"debt_ledger": [{"day": 1, "counterparty": "", "obligation": "invalid"}]
 	}
 	assert_true(CampaignState.deserialize_state(malformed_save))
-	assert_eq(int(CampaignState.black_stair_rivalry.get("stage", 0)), 6)
+	assert_eq(int(CampaignState.black_stair_rivalry.get("stage", 0)), 12)
 	assert_eq(int(CampaignState.black_stair_rivalry.get("pending_stage", -1)), -1)
 	assert_eq((CampaignState.black_stair_rivalry.get("choice_history", []) as Array).size(), 0)
 	assert_eq((CampaignState.black_stair_rivalry.get("debt_ledger", []) as Array).size(), 0)
@@ -198,4 +236,62 @@ func test_black_stair_choice_validation_rejects_cost_forgery() -> void:
 	assert_eq(CampaignState.treasury_sm, before_sm, "A forged cost cannot spend more than the authored choice.")
 	assert_eq(int(CampaignState.black_stair_rivalry.get("stage", 0)), 0)
 	assert_eq(int(CampaignState.black_stair_rivalry.get("pending_stage", -1)), 0)
+	assert_true(CampaignState.deserialize_state(backup))
+
+
+func test_black_stair_followup_dialogue_preserves_role_and_privacy_boundaries() -> void:
+	var backup: Dictionary = CampaignState.serialize_state()
+	CampaignState.black_stair_rivalry = CampaignState._default_black_stair_rivalry_state()
+	CampaignState.black_stair_rivalry["stage"] = 7
+	CampaignState.black_stair_rivalry["pending_stage"] = 7
+	var corvin: String = CampaignState.generate_offline_parley_reply(Vault.characters_by_id.get("corvin_garamov", {}), "Discuss the Black Stair campaign", "black_stair_rivalry")
+	assert_true(corvin.to_lower().contains("separate"))
+	assert_false(corvin.to_lower().contains("private crisis"))
+	var tristan: String = CampaignState.generate_offline_parley_reply(Vault.characters_by_id.get("tristan_valehart", {}), "Discuss the Black Stair campaign", "black_stair_rivalry")
+	assert_true(tristan.contains("Harlan"))
+	var isolde: String = CampaignState.generate_offline_parley_reply(Vault.characters_by_id.get("isolde_fenwick", {}), "Discuss the Black Stair campaign", "black_stair_rivalry")
+	assert_true(isolde.contains("Elowen"))
+	var mathias: String = CampaignState.generate_offline_parley_reply(Vault.characters_by_id.get("mathias_wrenford", {}), "Discuss the Black Stair campaign", "black_stair_rivalry")
+	assert_true(mathias.contains("Garran"))
+	assert_true(mathias.contains("Ysabet"))
+	var rhela: String = CampaignState.generate_offline_parley_reply(Vault.characters_by_id.get("rhela_taryn", {}), "Discuss the Black Stair campaign", "black_stair_rivalry")
+	assert_true(rhela.contains("Troutmarket"))
+	assert_true(rhela.contains("jurisdiction"))
+	var corin: String = CampaignState.generate_offline_parley_reply(Vault.characters_by_id.get("corin_avarenne", {}), "Discuss the Black Stair campaign", "black_stair_rivalry")
+	assert_true(corin.contains("Drainage"))
+	var seraphine: String = CampaignState.generate_offline_parley_reply(Vault.characters_by_id.get("seraphine_varkhan", {}), "Discuss the Black Stair campaign", "black_stair_rivalry")
+	assert_true(seraphine.contains("purse"))
+	var nadir: String = CampaignState.generate_offline_parley_reply(Vault.characters_by_id.get("nadir_varkhan", {}), "Discuss the Black Stair campaign", "black_stair_rivalry")
+	assert_true(nadir.contains("interchangeable"))
+	assert_true(CampaignState.deserialize_state(backup))
+
+
+func test_black_stair_followup_rejects_forged_ledger_payload() -> void:
+	var backup: Dictionary = CampaignState.serialize_state()
+	CampaignState.campaign_day = 112
+	CampaignState.player_location_id = "blackthorne_keep"
+	CampaignState.black_stair_rivalry = CampaignState._default_black_stair_rivalry_state()
+	CampaignState.black_stair_rivalry["stage"] = 6
+	CampaignState.black_stair_rivalry["next_offer_day"] = 112
+	CampaignState.black_stair_rivalry["last_resolved_day"] = 105
+	CampaignState.black_stair_rivalry["choice_history"] = [{"stage": 5, "day": 105, "choice_id": "gate_remain_closed"}]
+	CampaignState.black_stair_rivalry["pending_stage"] = -1
+	CampaignState.eighth_measure["stage"] = CampaignState.EIGHTH_MEASURE_STAGE_COUNT
+	CampaignState.halvar_reckoning["stage"] = 7
+	CampaignState.valedorn_rivalry["pending_stage"] = -1
+	CampaignState.four_ledgers_state["pending_stage"] = -1
+	CampaignState.offer_black_stair_rivalry_dispatch()
+	var forged: Dictionary = {
+		"label": "Keep Corvin's Two Credit Files Outside the Campaign Account",
+		"sm": 0, "required_sm": 0, "grain": 0, "required_grain": 0,
+		"black_stair_rivalry_stage": 6,
+		"black_stair_rivalry_choice": "corvin_account_separate",
+		"black_stair_rivalry_counterparty": "invented counterparty",
+		"black_stair_rivalry_ledger": "Invented obligation.",
+		"note": "Invented Chronicle entry."
+	}
+	var history_before: Array = (CampaignState.black_stair_rivalry.get("choice_history", []) as Array).duplicate(true)
+	CampaignState.resolve_dispatch_choice(forged)
+	assert_eq(CampaignState.black_stair_rivalry.get("choice_history", []), history_before)
+	assert_eq(int(CampaignState.black_stair_rivalry.get("stage", 0)), 6)
 	assert_true(CampaignState.deserialize_state(backup))

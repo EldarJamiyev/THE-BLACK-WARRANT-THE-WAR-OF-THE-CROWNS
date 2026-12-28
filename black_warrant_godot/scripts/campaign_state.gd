@@ -3262,15 +3262,25 @@ func _resolve_weir_ford_choice(choice: Dictionary) -> void:
 		add_chronicle("The Weir and the Ford: the player recorded a process choice. Ordel and Steppe water systems, sovereign jurisdictions and the Northern Pastures war remain governed by their existing records.")
 
 const BLACK_STAIR_RIVALRY_FIRST_DAY: int = 60
-const BLACK_STAIR_RIVALRY_STAGE_COUNT: int = 6
+const BLACK_STAIR_RIVALRY_STAGE_COUNT: int = 12
 const BLACK_STAIR_RIVALRY_INTERVAL_DAYS: int = 9
+const BLACK_STAIR_RIVALRY_FOLLOWUP_INTERVAL_DAYS: int = 7
+const BLACK_STAIR_RIVALRY_FOLLOWUP_LOCATIONS: Array[String] = [
+	"blackthorne_keep", "troutmarket", "falcrest", "thornhall", "aurevannis", "frostgate_outer_hall"
+]
 const BLACK_STAIR_RIVALRY_STAGE_CHOICE_IDS: Array = [
 	["bridge_independent_audit", "bridge_low_load_trial", "bridge_hold"],
 	["access_separate_manifests", "access_civilian_relief", "access_no_change"],
 	["grain_issue_audit", "grain_relief", "grain_preserve"],
 	["mentor_private_question", "mentor_respect_privacy", "mentor_provenance_review"],
 	["human_plan_redesign", "human_relief", "human_cost_record"],
-	["gate_civilian_writ", "gate_independent_review", "gate_remain_closed"]
+	["gate_civilian_writ", "gate_independent_review", "gate_remain_closed"],
+	["stable_private_roster", "household_service_return", "clinical_referral", "corvin_account_separate"],
+	["rhela_attributed_record", "rhela_local_hearing", "rhela_preserve_unresolved"],
+	["corin_draining_plan", "corin_maintenance_terms", "corin_hold_profile"],
+	["orren_cross_household_audit", "orren_separate_carts", "orren_preserve_muster"],
+	["ashen_cost_appendix", "ashen_revise_mandate", "ashen_retain_wording"],
+	["blackstair_qualified_load_record", "blackstair_independent_review", "blackstair_maintain_closure"]
 ]
 const BLACK_STAIR_RIVALRY_CHOICE_COSTS: Dictionary = {
 	"bridge_independent_audit": {"sm": -45, "grain": 0},
@@ -3290,7 +3300,26 @@ const BLACK_STAIR_RIVALRY_CHOICE_COSTS: Dictionary = {
 	"human_cost_record": {"sm": 0, "grain": 0},
 	"gate_civilian_writ": {"sm": -35, "grain": 0},
 	"gate_independent_review": {"sm": -25, "grain": 0},
-	"gate_remain_closed": {"sm": 0, "grain": 0}
+	"gate_remain_closed": {"sm": 0, "grain": 0},
+	"stable_private_roster": {"sm": 0, "grain": 0},
+	"household_service_return": {"sm": 0, "grain": 0},
+	"clinical_referral": {"sm": 0, "grain": 0},
+	"corvin_account_separate": {"sm": 0, "grain": 0},
+	"rhela_attributed_record": {"sm": 0, "grain": 0},
+	"rhela_local_hearing": {"sm": 0, "grain": 0},
+	"rhela_preserve_unresolved": {"sm": 0, "grain": 0},
+	"corin_draining_plan": {"sm": 0, "grain": 0},
+	"corin_maintenance_terms": {"sm": 0, "grain": 0},
+	"corin_hold_profile": {"sm": 0, "grain": 0},
+	"orren_cross_household_audit": {"sm": 0, "grain": 0},
+	"orren_separate_carts": {"sm": 0, "grain": 0},
+	"orren_preserve_muster": {"sm": 0, "grain": 0},
+	"ashen_cost_appendix": {"sm": 0, "grain": 0},
+	"ashen_revise_mandate": {"sm": 0, "grain": 0},
+	"ashen_retain_wording": {"sm": 0, "grain": 0},
+	"blackstair_qualified_load_record": {"sm": 0, "grain": 0},
+	"blackstair_independent_review": {"sm": 0, "grain": 0},
+	"blackstair_maintain_closure": {"sm": 0, "grain": 0}
 }
 
 func _default_black_stair_rivalry_state() -> Dictionary:
@@ -3308,9 +3337,16 @@ func _sanitize_black_stair_rivalry_state(raw: Variant) -> Dictionary:
 	var source: Dictionary = raw as Dictionary
 	var stage: int = clampi(int(source.get("stage", 0)), 0, BLACK_STAIR_RIVALRY_STAGE_COUNT)
 	state["stage"] = stage
-	state["next_offer_day"] = 0 if stage >= BLACK_STAIR_RIVALRY_STAGE_COUNT else maxi(BLACK_STAIR_RIVALRY_FIRST_DAY, int(source.get("next_offer_day", BLACK_STAIR_RIVALRY_FIRST_DAY)))
 	state["last_offer_day"] = clampi(int(source.get("last_offer_day", 0)), 0, campaign_day)
 	state["last_resolved_day"] = clampi(int(source.get("last_resolved_day", 0)), 0, campaign_day)
+	var stored_next_offer_day: int = int(source.get("next_offer_day", BLACK_STAIR_RIVALRY_FIRST_DAY))
+	if stage >= BLACK_STAIR_RIVALRY_STAGE_COUNT:
+		state["next_offer_day"] = 0
+	elif stage == 6 and stored_next_offer_day <= 0:
+		# Existing v6 saves that completed the original six stages begin the additive follow-through seven days later.
+		state["next_offer_day"] = maxi(BLACK_STAIR_RIVALRY_FIRST_DAY, int(state["last_resolved_day"]) + BLACK_STAIR_RIVALRY_FOLLOWUP_INTERVAL_DAYS)
+	else:
+		state["next_offer_day"] = maxi(BLACK_STAIR_RIVALRY_FIRST_DAY, stored_next_offer_day)
 	var pending: int = int(source.get("pending_stage", -1))
 	state["pending_stage"] = pending if pending == stage and stage < BLACK_STAIR_RIVALRY_STAGE_COUNT else -1
 	var history: Array = []
@@ -3357,7 +3393,7 @@ func _sanitize_black_stair_rivalry_state(raw: Variant) -> Dictionary:
 			})
 	state["debt_ledger"] = debt_ledger.slice(maxi(0, debt_ledger.size() - BLACK_STAIR_RIVALRY_STAGE_COUNT), debt_ledger.size())
 	state["mentor_disclosed"] = mentor_disclosed
-	state["status"] = "decision_recorded" if stage >= BLACK_STAIR_RIVALRY_STAGE_COUNT else ("active" if stage > 0 or int(state["last_offer_day"]) > 0 else "not_started")
+	state["status"] = "decision_recorded" if stage >= BLACK_STAIR_RIVALRY_STAGE_COUNT else ("operational_follow_through" if stage >= 6 else ("active" if stage > 0 or int(state["last_offer_day"]) > 0 else "not_started"))
 	return state
 
 func _black_stair_rivalry_choice_at(stage: int) -> String:
@@ -3381,6 +3417,12 @@ func offer_black_stair_rivalry_dispatch(force_reoffer: bool = false) -> void:
 		return
 	if int(valedorn_rivalry.get("pending_stage", -1)) >= 0 or int(four_ledgers_state.get("pending_stage", -1)) >= 0:
 		return
+	if stage >= 6:
+		var followup_index: int = stage - 6
+		if followup_index < 0 or followup_index >= BLACK_STAIR_RIVALRY_FOLLOWUP_LOCATIONS.size():
+			return
+		if player_location_id != BLACK_STAIR_RIVALRY_FOLLOWUP_LOCATIONS[followup_index]:
+			return
 	var pending: int = int(black_stair_rivalry.get("pending_stage", -1))
 	if pending >= 0 and pending != stage:
 		return
@@ -3498,6 +3540,100 @@ func _build_black_stair_rivalry_dispatch(stage: int) -> Dictionary:
 				{"label": "Fund a Final Independent Route-and-Law Review (−25 SM)", "sm": -25, "required_sm": 25, "black_stair_rivalry_stage": 5, "black_stair_rivalry_choice": "gate_independent_review", "black_stair_rivalry_counterparty": "independent route engineers and Domain legal clerks", "black_stair_rivalry_ledger": "Return separate findings on physical capacity and legal authority; the review grants no passage and cannot decide the sovereign's final policy.", "note": "The Unopened Gate: Blackthorne funded a final independent route-and-law review (−25 SM). No passage, treaty or military outcome was authorized."},
 				{"label": "Maintain the Existing Closure; Accept Its Cost", "sm": 0, "required_sm": 0, "black_stair_rivalry_stage": 5, "black_stair_rivalry_choice": "gate_remain_closed", "black_stair_rivalry_counterparty": "Domain residents and civilian carriers awaiting access", "black_stair_rivalry_ledger": "The existing closure remains under Domain authority; no new passage, relief or review is promised, and its costs remain visible in the Chronicle.", "note": "The Unopened Gate: Eldar maintained the existing sovereign closure. The campaign has no automatic victory, peace settlement or military transfer."}
 			]
+		6:
+			var gate_line: String = "The sovereign gate decision remains the controlling record; no later note can enlarge it."
+			match _black_stair_rivalry_choice_at(5):
+				"gate_civilian_writ":
+					gate_line = "The three-day named-carrier writ has expired by its own term. No renewal or further crossing permission is inferred."
+				"gate_independent_review":
+					gate_line = "The independent route-and-law review was requested; until returned, no passage or military access is established."
+				"gate_remain_closed":
+					gate_line = "The existing closure was maintained by sovereign choice; the costs of delay remain real."
+			title = "THE WAR OF THE BLACK STAIR · THE HORSE THAT WOULD NOT GO"
+			subtitle = "Campaign Day %d · Blackthorne Keep · Household readiness and separate offices" % campaign_day
+			body = "%s The dispatch table carries four objects: a worn horseshoe Tristan has declined to certify, a household service roll Mathias has marked for reconciliation, two small-credit notices Corvin insists remain separate, and Isolde's referral note. Tristan's register concerns House Garamov's private riding mounts; Harlan Wycliffe retains Banner campaign transport and remounts. Isolde is the household physician; complex Banner and battlefield cases remain with Mistress Elowen's established infirmary. Mathias records overlaps and prepares rota options; Garran Holt approves assignments and Ysabet Marlowe controls expenditure. Beatrice can identify work that would otherwise become an unpriced overnight expectation but cannot authorize wages. Ysoria notices a phrase changed between copies; she is not the chancery. Nella notices a split glove seam while attending a servant; she is not appointed keeper of linen. Corvin's Nhal and Pell papers remain separate and authenticate only their own terms; his age-twenty-two family crisis is neither stated nor added to this public record. Choose which existing household boundary the Keep must put into a signed return." % gate_line
+			choices = [
+				{"label": "Keep Private Mounts Off the Banner Transport Return", "sm": 0, "required_sm": 0, "grain": 0, "required_grain": 0, "black_stair_rivalry_stage": 6, "black_stair_rivalry_choice": "stable_private_roster", "black_stair_rivalry_counterparty": "Tristan Valehart and Harlan Wycliffe", "black_stair_rivalry_ledger": "Tristan's private household mount record remains separate from Harlan's Banner transport and field-remount records; no horse is transferred or certified by this entry.", "note": "The Horse That Would Not Go: House Garamov's private mount register remained separate from Harlan Wycliffe's Banner transport return. No horse was transferred, declared fit or added to the campaign pool."},
+				{"label": "Request a Verified Household Service Return", "sm": 0, "required_sm": 0, "grain": 0, "required_grain": 0, "black_stair_rivalry_stage": 6, "black_stair_rivalry_choice": "household_service_return", "black_stair_rivalry_counterparty": "Mathias Wrenford, Garran Holt and Ysabet Marlowe", "black_stair_rivalry_ledger": "Mathias may compare hours, overlapping duties and unresolved entries; Garran retains staffing authority and Ysabet retains financial approval. Beatrice's concern is referred rather than converted into unpaid work.", "note": "The Horse That Would Not Go: a household service return was requested from Mathias for Garran's review and Ysabet's financial decision. No rota, payment or staffing order was approved by the clerk."},
+				{"label": "Keep Isolde's Household Cases Distinct and Refer Complex Cases", "sm": 0, "required_sm": 0, "grain": 0, "required_grain": 0, "black_stair_rivalry_stage": 6, "black_stair_rivalry_choice": "clinical_referral", "black_stair_rivalry_counterparty": "Mistress Isolde Fenwick and Mistress Elowen", "black_stair_rivalry_ledger": "Isolde maintains household care and refers cases needing the Banner's established infirmary capacity to Elowen; no extra medical billet, supply stock or patient outcome is created.", "note": "The Horse That Would Not Go: Isolde's household medical remit remained distinct, with complex Banner cases referred to Elowen. No treatment result or additional medical capacity is presumed."},
+				{"label": "Keep Corvin's Two Credit Files Outside the Campaign Account", "sm": 0, "required_sm": 0, "grain": 0, "required_grain": 0, "black_stair_rivalry_stage": 6, "black_stair_rivalry_choice": "corvin_account_separate", "black_stair_rivalry_counterparty": "Lord Corvin Garamov; Factor Osvan Pell and Master Severic Nhal", "black_stair_rivalry_ledger": "Pell's and Nhal's claims remain separate, subject to independent authentication of principal, maturity, collateral and assignment; no age-twenty-two family history or private crisis is disclosed.", "note": "The Horse That Would Not Go: Corvin's two small-credit files remained outside the Black Stair campaign account. Their terms require separate authentication; no private family crisis was made public."}
+			]
+		7:
+			title = "THE WAR OF THE BLACK STAIR · THE BOUNDARY UNDER SNOW"
+			subtitle = "Campaign Day %d · Troutmarket · Customary use and the right to appeal" % campaign_day
+			body = "Rhela Taryn's current petition concerns Troutmarket's river landing, not Avarran land and not the Black Stair road. Two households describe the same narrow landing in different terms: one relies on a remembered seasonal access custom; another holds a household instrument whose new schedule clause may narrow that access. The old record says Edran Sarven once promised that the people who fostered him would not be displaced by a distant seal. That memory is real, but it is not a legal instrument and does not prove his present intent. Rhela refuses to turn their former bond into evidence for either side. The draft protects existing use in one clause and gives an unnamed authority power to alter the schedule in another; the appeal clause names neither the hearing office nor whether access remains open while review is pending. No single petitioner speaks for all Troutmarket. Choose whether to request Rhela's attributed account, refer the narrow clause for a local hearing under existing Ordel authority or preserve the present uncertainty without claiming a verdict."
+			choices = [
+				{"label": "Request Rhela's Attributed Rights-and-Use Record", "sm": 0, "required_sm": 0, "grain": 0, "required_grain": 0, "black_stair_rivalry_stage": 7, "black_stair_rivalry_choice": "rhela_attributed_record", "black_stair_rivalry_counterparty": "Rhela Taryn and the Troutmarket petitioners", "black_stair_rivalry_ledger": "Record only the households Rhela has permission to represent, the custom each witness personally observed and the limits of her mandate; no Avarran or Domain jurisdiction is implied.", "note": "The Boundary Under Snow: an attributed Troutmarket rights-and-use record was requested. Rhela's Ordel mandate was not extended to Avarra or the Garamov Domain."},
+				{"label": "Refer the Unnamed Schedule Clause to the Existing Local Hearing", "sm": 0, "required_sm": 0, "grain": 0, "required_grain": 0, "black_stair_rivalry_stage": 7, "black_stair_rivalry_choice": "rhela_local_hearing", "black_stair_rivalry_counterparty": "Troutmarket's competent local hearing authority", "black_stair_rivalry_ledger": "Ask the existing Ordel hearing authority to identify who may alter the landing schedule and who hears an appeal; no ruling, closure or household victory is prewritten.", "note": "The Boundary Under Snow: the disputed schedule clause was referred to the existing local hearing authority. No decision or enforcement result is assumed."},
+				{"label": "Preserve the Present Record; Claim No Result", "sm": 0, "required_sm": 0, "grain": 0, "required_grain": 0, "black_stair_rivalry_stage": 7, "black_stair_rivalry_choice": "rhela_preserve_unresolved", "black_stair_rivalry_counterparty": "the two Troutmarket households and absent users", "black_stair_rivalry_ledger": "Keep each party's version separately attributed; do not convert silence, old affection or an incomplete schedule into consent or refusal.", "note": "The Boundary Under Snow: both accounts remained separately attributed. No appeal, settlement, rejection or public judgment was fabricated."}
+			]
+		8:
+			var rhela_line: String = "No Troutmarket attribution or local hearing is yet recorded; its local rights remain separate from Avarran jurisdiction."
+			if _black_stair_rivalry_choice_at(7) == "rhela_attributed_record":
+				rhela_line = "Rhela's attributed Troutmarket record was requested, with each witness and the limits of her mandate kept visible."
+			elif _black_stair_rivalry_choice_at(7) == "rhela_local_hearing":
+				rhela_line = "The Troutmarket schedule clause was referred to its existing local hearing authority; no outcome is assumed."
+			title = "THE WAR OF THE BLACK STAIR · THE ROAD THAT CHANGES WHO OWNS THE MOUNTAIN"
+			subtitle = "Campaign Day %d · Falcrest · Drainage, retaining work and maintenance" % campaign_day
+			body = "%s Corin Avarenne's proposal is deliberately modest: clear and protect drainage, inspect one retaining section, reinforce only the measured weak point and test whether a single turning area can be widened without taking unconsented land. The pass-lords ask who maintains the work after the first winter and whose access is changed by the repair. Corin has no authority to compel a pass-lord or declare a new road. A road survey describes a physical line; it does not create a right of way, timber entitlement or military capacity. No tunnel, new corridor, land transfer or engineering completion is presumed. The Troutmarket record is comparative evidence about how customary use should be attributed, not a rule binding Avarra. Choose a staged maintenance statement, a bounded load-and-drainage comparison or the existing profile without a new construction promise." % rhela_line
+			choices = [
+				{"label": "Require a Staged Drainage and Retaining-Maintenance Statement", "sm": 0, "required_sm": 0, "grain": 0, "required_grain": 0, "black_stair_rivalry_stage": 8, "black_stair_rivalry_choice": "corin_draining_plan", "black_stair_rivalry_counterparty": "Corin Avarenne and the Avarran pass-lords", "black_stair_rivalry_ledger": "Corin must separate immediate inspection, drainage, retaining repair, land access and future maintenance; the statement is not construction or an appropriation.", "note": "The Road That Changes Who Owns the Mountain: Corin was asked for a staged maintenance statement. No land, corridor, tunnel, treasury appropriation or military right was created."},
+				{"label": "Request an Independent Load-and-Drainage Comparison", "sm": 0, "required_sm": 0, "grain": 0, "required_grain": 0, "black_stair_rivalry_stage": 8, "black_stair_rivalry_choice": "corin_maintenance_terms", "black_stair_rivalry_counterparty": "independent Avarran road engineers and maintenance stewards", "black_stair_rivalry_ledger": "Compare only measured sections, stated weather and identified loads; a single inspection cannot certify every season, cart or military column.", "note": "The Road That Changes Who Owns the Mountain: a bounded load-and-drainage comparison was requested. It grants no general pass rating or construction authority."},
+				{"label": "Keep the Existing Pass Profile; Make No New Construction Promise", "sm": 0, "required_sm": 0, "grain": 0, "required_grain": 0, "black_stair_rivalry_stage": 8, "black_stair_rivalry_choice": "corin_hold_profile", "black_stair_rivalry_counterparty": "Avarran pass-lords and existing road users", "black_stair_rivalry_ledger": "The current pass profile remains the reference; no widening, timber use, land taking, maintenance obligation or new military capacity is promised.", "note": "The Road That Changes Who Owns the Mountain: the existing pass profile was retained. No land right or engineering result was assumed."}
+			]
+		9:
+			var corin_line: String = "Corin's plan remains an uncosted proposal; no construction or capacity is credited."
+			if _black_stair_rivalry_choice_at(8) == "corin_draining_plan":
+				corin_line = "Corin owes a staged maintenance statement; inspection and later upkeep remain distinct."
+			elif _black_stair_rivalry_choice_at(8) == "corin_maintenance_terms":
+				corin_line = "A bounded load-and-drainage comparison was requested; its conditions will not certify every season."
+			title = "THE WAR OF THE BLACK STAIR · THE MUSTER THAT DID NOT EXIST"
+			subtitle = "Campaign Day %d · Thornhall · Household obligations and military availability" % campaign_day
+			body = "%s Orren Thornhart receives three noble returns that appear to describe separate contributions. One counts the same men as a muster, cart crews and bridge wardens. Another lists carts but omits drivers and animals. A third counts households as available before their seasonal work has ended. None of the figures is necessarily fraudulent; they refer to different obligations. Orren can request a cross-household audit, separate the carts and labour from combat availability, or preserve the old return and accept its uncertainty. He cannot command every Thornwald levy by virtue of being heir, and this review does not create troops, requisition transport or move the Black Banner. The road plan from Falcrest remains subject to measurement and future maintenance."
+			choices = [
+				{"label": "Ask the Houses to Audit One Another's Actual Muster", "sm": 0, "required_sm": 0, "grain": 0, "required_grain": 0, "black_stair_rivalry_stage": 9, "black_stair_rivalry_choice": "orren_cross_household_audit", "black_stair_rivalry_counterparty": "the participating Thornwald houses", "black_stair_rivalry_ledger": "Each house checks the others' dated people-and-duty returns; disagreements remain attributed, and the review creates no common command or additional levy.", "note": "The Muster That Did Not Exist: Thornwald houses were asked to cross-audit their own returns. No troops or joint command were created."},
+				{"label": "Separate Cart Crews, Animals and Work Duties from Combat Names", "sm": 0, "required_sm": 0, "grain": 0, "required_grain": 0, "black_stair_rivalry_stage": 9, "black_stair_rivalry_choice": "orren_separate_carts", "black_stair_rivalry_counterparty": "Thornwald household muster clerks and transport stewards", "black_stair_rivalry_ledger": "A person, cart, draught animal and duty are recorded separately; no one is counted as simultaneously present in incompatible roles.", "note": "The Muster That Did Not Exist: Thornwald's people, carts, animals and duties were separated in the return. Availability remains a dated fact, not an army."},
+				{"label": "Preserve the Existing Muster; Mark Its Uncertainty", "sm": 0, "required_sm": 0, "grain": 0, "required_grain": 0, "black_stair_rivalry_stage": 9, "black_stair_rivalry_choice": "orren_preserve_muster", "black_stair_rivalry_counterparty": "the Thornwald muster office", "black_stair_rivalry_ledger": "Preserve the existing returns with an uncertainty note; do not silently convert the declared total into a deployable force.", "note": "The Muster That Did Not Exist: the old Thornwald returns were preserved with their limits visible. No number was treated as a deployment order."}
+			]
+		10:
+			var orren_line: String = "No cross-household audit or separation of carts and duties is recorded; the Thornwald total remains provisional."
+			if _black_stair_rivalry_choice_at(9) == "orren_cross_household_audit":
+				orren_line = "A cross-household audit was requested; it does not create a shared command or a larger force."
+			elif _black_stair_rivalry_choice_at(9) == "orren_separate_carts":
+				orren_line = "The muster now distinguishes people, carts, animals and duties; availability still depends on date and place."
+			title = "THE WAR OF THE BLACK STAIR · THE COST OF A CROWN"
+			subtitle = "Campaign Day %d · Aurevannis · Ashen imperial court" % campaign_day
+			body = "%s Seraphine Varkhan turns the northern map face down and places the garrison obligations beside it. The map can show the reach of an army; it cannot show whether the garrisons already promised provisions, whether the treasury can pay another season, or which households have been assigned transport. Nadir carries the Day 35 Black Stair ultimatum, but its wording never defined what load or force the word OPEN described. Seraphine does not deny Darius's strategic argument; she asks that the court name which existing obligation will be delayed and who signs for it. Nadir must decide whether to attach engineering and muster qualifications to the imperial record, request a revised mandate, or preserve the original wording and its unresolved assumptions. A qualification is not a rebellion; a seal is not a supply train."
+			choices = [
+				{"label": "Attach the Cost and Capacity Appendix to the Imperial Mandate", "sm": 0, "required_sm": 0, "grain": 0, "required_grain": 0, "black_stair_rivalry_stage": 10, "black_stair_rivalry_choice": "ashen_cost_appendix", "black_stair_rivalry_counterparty": "Empress Seraphine Varkhan and Prince Nadir Varkhan", "black_stair_rivalry_ledger": "The court records current obligations and uncertainty in road, load, transport and muster reports; the appendix creates no appropriation or military order.", "note": "The Cost of a Crown: the Ashen court attached a cost-and-capacity appendix. No new levy, appropriation, command or war outcome was authorized."},
+				{"label": "Request a Revised Mandate with a Defined Operational Meaning", "sm": 0, "required_sm": 0, "grain": 0, "required_grain": 0, "black_stair_rivalry_stage": 10, "black_stair_rivalry_choice": "ashen_revise_mandate", "black_stair_rivalry_counterparty": "Prince Nadir Varkhan and the Ashen chancery", "black_stair_rivalry_ledger": "Ask the chancery to distinguish messenger, civilian carrier, pack train, infantry, wagons and siege transport; no revised order is presumed before issuance.", "note": "The Cost of a Crown: a defined operational mandate was requested from the Ashen chancery. The request itself does not amend the ultimatum."},
+				{"label": "Retain the Original Wording; Record the Unresolved Assumptions", "sm": 0, "required_sm": 0, "grain": 0, "required_grain": 0, "black_stair_rivalry_stage": 10, "black_stair_rivalry_choice": "ashen_retain_wording", "black_stair_rivalry_counterparty": "the Ashen imperial chancery", "black_stair_rivalry_ledger": "Retain the original mandate while recording that its load, transport and supply assumptions remain undefined; no deployment is inferred.", "note": "The Cost of a Crown: the original Ashen wording was retained with its operational assumptions documented. No order or campaign result is inferred."}
+			]
+		11:
+			var gate_choice: String = _black_stair_rivalry_choice_at(5)
+			var ashen_choice: String = _black_stair_rivalry_choice_at(10)
+			var ashen_line: String = "The Ashen mandate remains unchanged; its operational meaning has not been clarified."
+			if ashen_choice == "ashen_cost_appendix":
+				ashen_line = "The Ashen court attached a cost-and-capacity appendix; it is not a new appropriation or deployment order."
+			elif ashen_choice == "ashen_revise_mandate":
+				ashen_line = "A revised operational mandate was requested, not yet granted; the request itself has no force."
+			elif ashen_choice == "ashen_retain_wording":
+				ashen_line = "The original wording was retained with its undefined load and supply assumptions recorded."
+			var gate_final_line: String = "The sovereign gate decision remains controlling; no later report enlarges its scope."
+			if gate_choice == "gate_civilian_writ":
+				gate_final_line = "The earlier three-day named-carrier writ has expired; no new permission or extension is inferred."
+			elif gate_choice == "gate_independent_review":
+				gate_final_line = "The independent route-and-law review was selected; this record does not convert pending findings into passage."
+			elif gate_choice == "gate_remain_closed":
+				gate_final_line = "The sovereign closure remains the last binding access decision."
+			title = "THE WAR OF THE BLACK STAIR · THE WEIGHT OF ONE MORE CART"
+			subtitle = "Campaign Day %d · Frostgate Outer Hall · The operational record" % campaign_day
+			body = "%s %s At Frostgate, the next cart waits while a clerk compares its declared cargo with what the axle and bridge report actually describe. A load record cannot certify a different road or season. The bridge audit, manifest, grain calculation, district cost, Tristan's mount list, Rhela's Troutmarket testimony, Corin's pass proposal and Orren's muster return are separate evidence, not a universal readiness score. Seraphine's concern remains financial obligation; Nadir's mandate remains a political instrument. The Domain's stage-five gate choice is not reopened by this follow-through. Choose whether to publish a qualified load record, request a separate route-and-law examination or maintain closure. No option moves a unit, extends an expired writ, opens a new route, settles a treaty or declares a battle result." % [ashen_line, gate_final_line]
+			choices = [
+				{"label": "Publish a Qualified Load Record for Independent Review", "sm": 0, "required_sm": 0, "grain": 0, "required_grain": 0, "black_stair_rivalry_stage": 11, "black_stair_rivalry_choice": "blackstair_qualified_load_record", "black_stair_rivalry_counterparty": "Frostgate gate clerks and independent road inspectors", "black_stair_rivalry_ledger": "Record only inspected cargo, observed axle condition, named route segment, weather and date; this is not permission or military capacity certification.", "note": "The Weight of One More Cart: a qualified load record was published for review. It certifies only recorded cargo, segment, weather and date; no passage or military capacity is granted."},
+				{"label": "Request a Separate Route-and-Law Examination", "sm": 0, "required_sm": 0, "grain": 0, "required_grain": 0, "black_stair_rivalry_stage": 11, "black_stair_rivalry_choice": "blackstair_independent_review", "black_stair_rivalry_counterparty": "Frostgate route engineers and Domain legal clerks", "black_stair_rivalry_ledger": "Engineers report physical capacity; competent legal officers report authority. Neither supplies the other's conclusion or guarantees a military result.", "note": "The Weight of One More Cart: a separate route-and-law examination was requested. Physical capacity and legal permission remain distinct findings."},
+				{"label": "Maintain the Existing Closure and Record Its Cost", "sm": 0, "required_sm": 0, "grain": 0, "required_grain": 0, "black_stair_rivalry_stage": 11, "black_stair_rivalry_choice": "blackstair_maintain_closure", "black_stair_rivalry_counterparty": "Domain residents, civilian carriers and the sovereign gate office", "black_stair_rivalry_ledger": "Keep the existing closure and record who bears the delay; no new passage, compensation, military movement or future budget is promised.", "note": "The Weight of One More Cart: the existing closure remained. Its costs were recorded without inventing a new passage right or military outcome."}
+			]
 		_:
 			return {}
 	return {"id": "black_stair_rivalry_%02d" % stage, "title": title, "subtitle": subtitle, "body": body, "choices": choices}
@@ -3524,7 +3660,23 @@ func _can_resolve_black_stair_rivalry_choice(choice: Dictionary) -> bool:
 		return false
 	if treasury_sm < maxi(0, -sm_cost) or winter_grain_t < maxi(0, -grain_cost):
 		return false
-	return true
+	# The exact authored payload is authoritative; client-supplied ledger text cannot forge obligations.
+	var dispatch: Dictionary = _build_black_stair_rivalry_dispatch(stage)
+	for option_v: Variant in dispatch.get("choices", []) as Array:
+		if typeof(option_v) != TYPE_DICTIONARY:
+			continue
+		var authored: Dictionary = option_v as Dictionary
+		if authored.size() != choice.size():
+			continue
+		var exact_match: bool = true
+		for key_v: Variant in authored.keys():
+			var key: String = str(key_v)
+			if not choice.has(key) or choice[key] != authored[key]:
+				exact_match = false
+				break
+		if exact_match:
+			return true
+	return false
 
 func _resolve_black_stair_rivalry_choice(choice: Dictionary) -> void:
 	var stage: int = int(choice.get("black_stair_rivalry_stage", -1))
@@ -3545,8 +3697,9 @@ func _resolve_black_stair_rivalry_choice(choice: Dictionary) -> void:
 	black_stair_rivalry["pending_stage"] = -1
 	black_stair_rivalry["last_resolved_day"] = campaign_day
 	if stage < BLACK_STAIR_RIVALRY_STAGE_COUNT - 1:
-		black_stair_rivalry["next_offer_day"] = campaign_day + BLACK_STAIR_RIVALRY_INTERVAL_DAYS
-		black_stair_rivalry["status"] = "active"
+		var interval_days: int = BLACK_STAIR_RIVALRY_INTERVAL_DAYS if stage < 5 else BLACK_STAIR_RIVALRY_FOLLOWUP_INTERVAL_DAYS
+		black_stair_rivalry["next_offer_day"] = campaign_day + interval_days
+		black_stair_rivalry["status"] = "active" if stage < 5 else "operational_follow_through"
 	else:
 		black_stair_rivalry["next_offer_day"] = 0
 		black_stair_rivalry["status"] = "decision_recorded"
@@ -4549,7 +4702,7 @@ func generate_offline_parley_reply(character: Dictionary, player_line: String, t
 		q.contains("why do you support odran") or q.contains("support odran")
 	):
 		return _custody_rivalry_parley_reply(cid, q)
-	if cid in ["mahir_qadren", "lucien_veyne"] and (key == "black_stair_rivalry" or q.contains("black stair") or q.contains("greybridge") or q.contains("ashen stair") or q.contains("frostgate") or q.contains("the sword that reads")):
+	if cid in ["mahir_qadren", "lucien_veyne", "corvin_garamov", "tristan_valehart", "isolde_fenwick", "mathias_wrenford", "seraphine_varkhan", "nadir_varkhan", "orren_thornhart", "corin_avarenne", "beatrice_fenwick", "ysoria_vale", "nella_reed", "rhela_taryn"] and (key == "black_stair_rivalry" or q.contains("black stair") or q.contains("greybridge") or q.contains("ashen stair") or q.contains("frostgate") or q.contains("the sword that reads")):
 		return _black_stair_rivalry_parley_reply(cid)
 	if cid in ["aliya_jamiyeva", "serella_garamov"] and (key == "eighth_measure" or q.contains("the eighth measure") or q.contains("recipient receipt") or q.contains("hamlet provision")):
 		return _eighth_measure_parley_reply(cid)
@@ -4726,11 +4879,41 @@ func _odran_nhal_parley_reply() -> String:
 			return "Odran leaves the two reports separate: \"The warning remains provisional. Delay has a cost, but an accusation made from one voice repeated twice can cost an innocent person far more.\""
 	return "Odran studies the damp edge of the carrier copy: \"Nhal and I have tested each other's methods for more than a decade. He divides obligations and information; I follow provenance until the separate records either meet or fail to meet. I have outmanoeuvred him in direct evidentiary contests, but a warning is not a verdict and I will not name a source without proof.\""
 
+func _black_stair_followup_parley_reply(char_id: String) -> String:
+	match char_id:
+		"corvin_garamov":
+			return "Corvin keeps the two creditor copies apart: \"Pell's paper must prove its own principal and terms. Nhal's assignment must prove its own chain. Do not place either beside my family history and call the arrangement settled.\""
+		"tristan_valehart":
+			return "Tristan leaves the unsaddled bridle on its peg: \"I will inspect hoof, shoe, feed and rest before I name a mount fit. Harlan's Banner transport is not my private stable, and a list cannot make a tired animal sound.\""
+		"isolde_fenwick":
+			return "Isolde rinses her hands before answering: \"My register is for the household. A case that needs the Banner infirmary goes to Elowen's established care. I can describe what I observed; I cannot promise the patient's course.\""
+		"mathias_wrenford":
+			return "Mathias closes the service roll without covering the correction: \"I can show the hours, the overlap and the missing entry. Garran decides the assignment. Ysabet decides the expenditure. My signature does neither.\""
+		"seraphine_varkhan":
+			return "Seraphine turns the map face down: \"A crown can demand an answer. It must still name the purse, the transport and the obligation that will wait while the answer is carried out.\""
+		"nadir_varkhan":
+			return "Nadir keeps the mandate beside the engineer's note: \"The order says open. It does not define whether the word means a courier, a pack train or a siege wagon. I will not pretend those loads are interchangeable.\""
+		"orren_thornhart":
+			return "Orren taps the muster roll once: \"A man cannot drive a cart and stand in the line at the same moment. Put the duty beside the name before you count him twice.\""
+		"corin_avarenne":
+			return "Corin studies the wet edge of the pass drawing: \"Drainage first. Then the retaining face, then the turning room. A road that survives one inspection may still fail under another season's water.\""
+		"beatrice_fenwick":
+			return "Beatrice sets the seating plan aside: \"Precedence is my office. I can identify the hours a request would consume; Garran must assign the work and Ysabet must approve its cost. Gratitude is not a wage.\""
+		"ysoria_vale":
+			return "Ysoria leaves one finger beside the altered phrase: \"The second copy says 'may enter'; the first says 'may request entry'. I can tell you what changed. I cannot make either sentence a writ.\""
+		"nella_reed":
+			return "Nella turns the glove so the split seam can be seen: \"This needs mending before the next cold ride. It tells me about this glove, not the whole store, and not a patient's wound.\""
+		"rhela_taryn":
+			return "Rhela keeps the landing petition open: \"A custom belongs to the people who can describe how they use it and to the authority that can hear them. Do not carry my Troutmarket mandate across a border and call it jurisdiction.\""
+	return "The Black Stair reports must be read by their own source, location, date and authority. No character can make a physical limit disappear by naming it a political inconvenience."
+
 func _black_stair_rivalry_parley_reply(char_id: String) -> String:
 	var stage: int = int(black_stair_rivalry.get("stage", 0))
 	var pending: int = int(black_stair_rivalry.get("pending_stage", -1))
 	var dialogue_stage: int = pending if pending >= 0 else stage - 1
 	var mentor_disclosed: bool = bool(black_stair_rivalry.get("mentor_disclosed", false))
+	if dialogue_stage >= 6:
+		return _black_stair_followup_parley_reply(char_id)
 	if char_id == "mahir_qadren":
 		match dialogue_stage:
 			0:
