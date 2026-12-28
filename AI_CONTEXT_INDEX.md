@@ -149,3 +149,12 @@ The five-stage chain starts no earlier than Day 66 after the six-stage Winter Le
 - **Regression suite:** `black_warrant_godot/tests/test_ten_character_stories.gd`
 
 Ten existing characters receive three location-gated decisions each. Khasar follows the existing Weir and Ford chain; Dain and Haakon follow the existing Four Ledgers chain. Optional silver costs are bounded at 12 SM for Alistair, 20 SM for Hugh and 24 SM for Edric. No new grain, force, horse, ship, route, office, treaty, Elector pledge, relationship score or adjudicated outcome is created. The state is additive to save version 6; older saves missing it are not interrupted retroactively.
+
+
+## Ilyan Serat — full-length viewpoint chapter
+- **Manuscript:** `manuscript/character-development/chapters/26-ilyan-serat-the-price-of-a-final-word.md`
+- **Register:** `manuscript/character-development/chapters/README.md` (11,305 words; above the 10,001-word threshold)
+- **Character foundation:** `manuscript/character-development/peak-six/character-bibles-and-journeys.md`
+- **Companion vignette:** `manuscript/character-development/peak-six/authored-viewpoint-scenes.md`
+
+The chapter is pre-campaign, third-person-limited, and does not decide the later player-contingent Ilyan Serat campaign arc or create a court ruling, treaty, new office or language mastery.
