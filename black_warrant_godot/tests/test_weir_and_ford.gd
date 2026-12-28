@@ -220,8 +220,8 @@ func test_archive_record_and_existing_character_links_are_complete() -> void:
 		assert_true((card.get("locationIds", []) as Array).has("ordu_tengir"))
 		var entry: String = str(card.get("entry", "")).to_lower()
 		for invariant: String in [
-			"three-stage", "day 107", "day 114/121", "separate watersheds",
-			"no water pool", "no automatic relationship change", "save schema v6"
+			"three-stage", "day 107", "day 114/121", "separate ordel and steppe watersheds remain distinct",
+			"no water pool or water allocation", "no automatic relationship change", "save schema v6"
 		]:
 			assert_true(entry.contains(invariant), "Archive entry must preserve %s." % invariant)
 	assert_true(found, "The Sovereign Archive must expose The Weir and the Ford.")
