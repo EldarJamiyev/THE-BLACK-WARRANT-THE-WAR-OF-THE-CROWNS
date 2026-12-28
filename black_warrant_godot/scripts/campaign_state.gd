@@ -5660,6 +5660,7 @@ func _sanitize_ten_character_story_state(raw: Variant) -> Dictionary:
 		var saved: Dictionary = source_v as Dictionary
 		var raw_history: Variant = saved.get("choice_history", [])
 		var valid_history: Array = []
+		var last_history_day: int = 0
 		if typeof(raw_history) == TYPE_ARRAY:
 			for index: int in range(mini((raw_history as Array).size(), 3)):
 				var record_v: Variant = (raw_history as Array)[index]
@@ -5669,7 +5670,7 @@ func _sanitize_ten_character_story_state(raw: Variant) -> Dictionary:
 				var record_stage: int = int(record.get("stage", -1))
 				var record_day: int = int(record.get("day", 0))
 				var choice_id: String = str(record.get("choice_id", ""))
-				if record_stage != index or record_day < _ten_character_story_first_day(arc_id) + index * 4 or record_day > campaign_day:
+				if record_stage != index or record_day < _ten_character_story_first_day(arc_id) + index * 4 or record_day < last_history_day + 4 or record_day > campaign_day:
 					break
 				var data: Dictionary = _ten_character_story_stage_data(arc_id, index)
 				var valid_choice: bool = false
@@ -5680,6 +5681,7 @@ func _sanitize_ten_character_story_state(raw: Variant) -> Dictionary:
 				if not valid_choice:
 					break
 				valid_history.append({"stage": index, "day": record_day, "choice_id": choice_id})
+				last_history_day = record_day
 		var stage: int = valid_history.size()
 		base["stage"] = stage
 		base["choice_history"] = valid_history
@@ -5733,6 +5735,36 @@ func _ten_character_story_other_dispatch_pending() -> bool:
 		or int(winter_broken_measures.get("pending_stage", -1)) >= 0
 	)
 
+func _ten_character_story_prior_decision_context(arc_id: String, stage: int) -> String:
+	if stage <= 0:
+		return ""
+	var arc_state: Dictionary = (ten_character_story_state.get("arcs", {}) as Dictionary).get(arc_id, {}) as Dictionary
+	var history: Array = arc_state.get("choice_history", []) as Array
+	var lines: PackedStringArray = []
+	for record_v: Variant in history:
+		if typeof(record_v) != TYPE_DICTIONARY:
+			continue
+		var record: Dictionary = record_v as Dictionary
+		var prior_stage: int = int(record.get("stage", -1))
+		if prior_stage < 0 or prior_stage >= stage:
+			continue
+		var prior_data: Dictionary = _ten_character_story_stage_data(arc_id, prior_stage)
+		for choice_v: Variant in prior_data.get("choices", []) as Array:
+			var prior_choice: Dictionary = choice_v as Dictionary
+			if str(prior_choice.get("ten_character_story_choice_id", "")) != str(record.get("choice_id", "")):
+				continue
+			lines.append("Stage %d — %s [%s]. Record: %s. Named holder: %s. Fulfilment remains unclaimed until separately evidenced." % [
+				prior_stage + 1,
+				str(prior_choice.get("label", "")),
+				str(record.get("choice_id", "")),
+				str(prior_choice.get("note", "")),
+				str(prior_choice.get("ten_character_story_counterparty", ""))
+			])
+			break
+	if lines.is_empty():
+		return ""
+	return "CONTINUITY FROM YOUR EARLIER DECISIONS\n" + "\n".join(lines)
+
 func _build_ten_character_story_dispatch(arc_id: String, stage: int) -> Dictionary:
 	var data: Dictionary = _ten_character_story_stage_data(arc_id, stage)
 	if data.is_empty():
@@ -5751,7 +5783,7 @@ func _build_ten_character_story_dispatch(arc_id: String, stage: int) -> Dictiona
 		"id": "ten_character_story_%s_%02d" % [arc_id, stage],
 		"title": str(data.get("title", "TEN CHARACTER STORY")),
 		"subtitle": "Campaign Day %d · %s · Player-contingent character decision" % [campaign_day, _ten_character_story_location(arc_id, stage)],
-		"body": str(data.get("body", "")),
+		"body": str(data.get("body", "")) + ("\n\n" + _ten_character_story_prior_decision_context(arc_id, stage) if stage > 0 else ""),
 		"choices": choices
 	}
 
