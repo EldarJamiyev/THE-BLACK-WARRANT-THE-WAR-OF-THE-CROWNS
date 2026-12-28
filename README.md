@@ -129,7 +129,7 @@ Valedorn is the kingdom and High Capital where the High Throne sits; it is not a
 
 <div align="center">
 
-| **128** | **120** | **13** | **190** | **1,076** |
+| **128** | **120** | **13** | **190** | **1,077** |
 |:---:|:---:|:---:|:---:|:---:|
 | Characters | Settlements | Polities | Routes | Story Cards |
 
