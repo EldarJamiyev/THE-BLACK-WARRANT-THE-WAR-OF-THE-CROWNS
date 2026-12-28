@@ -64,6 +64,7 @@ func test_three_stage_chain_respects_day_location_evidence_cost_and_save() -> vo
 	assert_true(str(river_dispatch.get("body", "")).contains("Crown Sluice-Gates"))
 	assert_true(str(river_dispatch.get("body", "")).contains("not part of the Ordel River"))
 	assert_true(str(river_dispatch.get("body", "")).contains("Tumar's Ford"))
+	assert_true(str(river_dispatch.get("body", "")).contains("Khasar Tegin"), "Khasar is identified as forward commander in the remount evidence stage.")
 	assert_eq(int(CampaignState.weir_ford_state.get("pending_stage", -1)), 0)
 	assert_eq(CampaignState.speed, 0, "The chain uses the existing smart-pause dispatch.")
 
