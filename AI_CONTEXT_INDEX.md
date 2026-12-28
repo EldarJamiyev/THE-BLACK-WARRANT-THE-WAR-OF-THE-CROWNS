@@ -123,8 +123,19 @@ The three-stage sequence first becomes eligible on Day 18 at Blackthorne Keep, t
 ## Seraphine, Amara, Zarek, Corvin, Torren and Sela / The Winter Ledger
 - **Authoritative six-arc manuscript:** `manuscript/character-development/expanded-journeys/58-the-winter-ledger.md`
 - **Campaign dispatches, saved player choices, obligation ledger and name-gated witness state:** `black_warrant_godot/scripts/campaign_state.gd` (`six_character_cycle`)
-- **In-game Archive record:** `black_warrant_godot/data/story_cards.json` (`ext_1076`)
+- **In-game Archive record:** `black_warrant_godot/data/story_cards.json` (`ext_1077`)
 - **Character registry:** `black_warrant_godot/data/characters.json` (`corvin_garamov`, hidden `zarek_shivergaol`)
 - **Regression suite:** `black_warrant_godot/tests/test_six_character_winter_ledger.gd`
 
 The sequence starts no earlier than Day 36 after the existing seven-stage Halvar Reckoning and advances in five-day intervals. It uses the existing generic dispatch/Chronicle/parley/v6 save systems. Seraphine remains within Roderic Vale's cavalry-arm command and Aldwin Crowe's field-deployment authority; the 360–420 mounted pool and 3–4 tonnes/day fodder figure are planning assumptions, not new troops or a human-grain debit. Amara's ledgers do not create or deliver grain. Zarek's name remains hidden from player-facing dossiers and dialogue until two existing evidence fragments are matched to a separately held Rimegard duty return and the player chooses that check; the name match is not proof of murder. Corvin's private crisis, parentage, debt amount and residence remain unrecorded. Torren gains no new route or scouts; buckles do not prove a patrol's fate. Sela creates no medical stock and guarantees no patient outcome. No new treaty, jurisdiction, troop, resource pool, trust delta or predetermined outcome is added.
+
+
+## Eight-character winter restitution saga — The Winter of Broken Measures
+- **Authoritative manuscript:** `manuscript/character-development/expanded-journeys/59-the-winter-of-broken-measures.md`
+- **Runtime chain and saved player branches:** `black_warrant_godot/scripts/campaign_state.gd` (`winter_broken_measures`)
+- **In-game Archive:** `black_warrant_godot/data/story_cards.json` (`ext_1078`)
+- **Character registry:** `black_warrant_godot/data/characters.json` (`bastian_harrow`, `evelyne_marcell`, `gareth_blackthorn`, `halric_voss`, `brenna_wolfwalker`, `aldous_barrowman`, `roland_ashcombe`, `tristan_valehart`)
+- **Existing location presence:** `black_warrant_godot/data/locations.json` (`blackthorne_keep`, `rimegard`, `wolfcross`, `frostgate_outer_hall`, `whitebarrow`)
+- **Regression suite:** `black_warrant_godot/tests/test_winter_broken_measures.gd`
+
+The five-stage chain starts no earlier than Day 66 after the six-stage Winter Ledger and advances at least five days between choices. The exact location order is Blackthorne Keep, Wolfcross, Frostgate Outer Hall, Whitebarrow and Blackthorne Keep. Existing shared resources are debited only for funded options: 16 SM, 12 SM, 14 SM and a capped 8-tonne dispatch from existing winter grain. Dispatch is not delivery; a discounted offer is not treasury revenue. The forage check concerns one opened bale until further evidence exists. Tristan's private stables remain distinct from Harlan Wycliffe's Banner transport; Brenna's tally records non-return, not death; Harrow remains in Rimegard, stripped of command; Evelyne has no proxy or romantic obligation; Roland does not acquire Garran's Keep-access authority. No new resource pool, unit, route, office, treaty, trust score, Elector vote, verdict, Warden identity or predetermined outcome is created. Save version remains 6 and older saves beyond Day 66 do not receive a retroactive dispatch.

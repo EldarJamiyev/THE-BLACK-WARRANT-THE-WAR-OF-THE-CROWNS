@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "count": 130,
+  "count": 134,
   "eldarCanon": "Eldar Garamov is 99/100 absolute peak-human in honour, command, martial mastery, intelligence, discipline, and resolve — strictly grounded and non-supernatural.",
   "characters": [
     {
@@ -381,12 +381,13 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Commander Halric Voss is a veteran Black Banner officer in his early fifties who survived several costly campaigns before Eldar's current rise to prominence. Broad-shouldered, weathered, and direct, he values preparation, experienced soldiers, and honest assessments of risk. Halric understands formation discipline, defensive positions, troop fatigue, and the practical consequences of poorly timed orders. Loyal to the Black Banner, he respects Eldar while believing that a commander's responsibility includes questioning plans that expose soldiers to avoidable danger.\n\nQUICK REFERENCE SUMMARY: Plain-spoken senior captain with decades of campaigns behind him. He values defensive preparation, troop welfare, and sensible maneuvers, challenging risky plans while recognizing that experience is not infallibility.",
+      "biography": "Commander Halric Voss is a veteran Black Banner officer in his early fifties who survived several costly campaigns before Eldar's current rise to prominence. Broad-shouldered, weathered, and direct, he values preparation, experienced soldiers, and honest assessments of risk. Halric understands formation discipline, defensive positions, troop fatigue, and the practical consequences of poorly timed orders. Loyal to the Black Banner, he respects Eldar while believing that a commander's responsibility includes questioning plans that expose soldiers to avoidable danger.\n\nQUICK REFERENCE SUMMARY: Plain-spoken senior captain with decades of campaigns behind him. He values defensive preparation, troop welfare, and sensible maneuvers, challenging risky plans while recognizing that experience is not infallibility.\n\nHalric once tried to leave soldiering for a sheepfold. Harrow's tax collectors burned a neighbour's farm, drawing him back into service through shared grievance rather than renewed ambition. In the Winter of Broken Measures he argues against a night pursuit on uncertain tracks: he knows that a patrol can become another loss without resolving the question it was sent to answer. His advice is a risk assessment, not a claim to command every local patrol or a promise that restraint is cost-free.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_460",
       "archiveRecordIds": [
         "ext_460",
-        "ext_590"
+        "ext_590",
+        "ext_1078"
       ],
       "dossierStats": {
         "honour": 80,
@@ -1561,12 +1562,13 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Ser Gareth Blackthorn is the Black Banner's uncompromising Master of Arms, responsible for martial training, weapons proficiency, recruitment assessment, sparring, and combat readiness. A veteran knight of exceptional discipline, he demands excellence without tolerating needless cruelty. He personally evaluates promising recruits and trains elite warriors to uphold the Black Banner's formidable standards. He respects Eldar Garamov's authority and considers weakness of preparation more dangerous than fear.\n\nQUICK REFERENCE SUMMARY: Uncompromising Master of Arms overseeing martial training, recruitment trials, weapons drills, and readiness. He demands proficiency without cruelty and views poor preparation as more dangerous than fear.\n\nCURRENT ESTABLISHMENT: Gareth's training and recruitment assessments serve a 1,000-member establishment. Mature intake normally completes 20–35 admissions per year, mainly replacing losses, retirements and departures; initial training takes 18–30 months. Candidates are not counted as sworn members before passing the standards and accepting the oath. Recruitment cannot fill vacancies instantly.\n\nMature intake normally completes 20–35 admissions per year, mainly replacing losses and departures; initial training takes 18–30 months. Candidates are not counted as sworn members before passing standards and accepting the oath.\n\nTRAINING BOUNDARY: Gareth owns individual practical Banner martial instruction, weapons proficiency, sparring, personal combat readiness and initial martial assessment. Aldwin Crowe owns collective field drills, formation practice and unit-level readiness; Edran Thalen owns Academy curriculum, formal instruction, examinations and qualification standards. Gareth's training report is evidence for Edran's independent examination, not certification or an automatic oath.",
+      "biography": "Ser Gareth Blackthorn is the Black Banner's uncompromising Master of Arms, responsible for martial training, weapons proficiency, recruitment assessment, sparring, and combat readiness. A veteran knight of exceptional discipline, he demands excellence without tolerating needless cruelty. He personally evaluates promising recruits and trains elite warriors to uphold the Black Banner's formidable standards. He respects Eldar Garamov's authority and considers weakness of preparation more dangerous than fear.\n\nQUICK REFERENCE SUMMARY: Uncompromising Master of Arms overseeing martial training, recruitment trials, weapons drills, and readiness. He demands proficiency without cruelty and views poor preparation as more dangerous than fear.\n\nCURRENT ESTABLISHMENT: Gareth's training and recruitment assessments serve a 1,000-member establishment. Mature intake normally completes 20–35 admissions per year, mainly replacing losses, retirements and departures; initial training takes 18–30 months. Candidates are not counted as sworn members before passing the standards and accepting the oath. Recruitment cannot fill vacancies instantly.\n\nMature intake normally completes 20–35 admissions per year, mainly replacing losses and departures; initial training takes 18–30 months. Candidates are not counted as sworn members before passing standards and accepting the oath.\n\nTRAINING BOUNDARY: Gareth owns individual practical Banner martial instruction, weapons proficiency, sparring, personal combat readiness and initial martial assessment. Aldwin Crowe owns collective field drills, formation practice and unit-level readiness; Edran Thalen owns Academy curriculum, formal instruction, examinations and qualification standards. Gareth's training report is evidence for Edran's independent examination, not certification or an automatic oath.\n\nDuring the Winter of Broken Measures, Gareth tests what the valley road can physically carry: axle width, wheel spacing, bearing and the limits of a known approach. He can assess terrain and a cart's passage; he cannot identify a carrier from a track or certify the quality of grain. His left hand still lacks three fingers, and the iron-braced gauntlet remains an adaptation rather than a restored hand. His Master of Arms remit remains individual practical martial instruction, not estate transport or Banner campaign logistics.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_427",
       "archiveRecordIds": [
         "ext_427",
-        "ext_589"
+        "ext_589",
+        "ext_1078"
       ],
       "dossierStats": {
         "honour": 77,
@@ -1765,12 +1767,13 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Ser Roland Ashcombe commands the personal guard of Eldar Garamov and the protective details assigned to Lady Serella and the immediate household. Vigilant, disciplined, and discreet, he oversees escorts, personal security arrangements, and protective readiness during travel and official gatherings. He coordinates with Castellan Garran Holt on keep security while maintaining responsibility for assigned personal guards. His loyalty is quiet and absolute, and he understands that protecting the family requires judgment as much as martial skill.\n\nQUICK REFERENCE SUMMARY: Commands the personal guard protecting Eldar, Serella, and the inner household. Vigilant and discreet, he organizes escorts and protection for travel and audiences; personal security complements Garran’s fortress-wide responsibilities.\n\nSECURITY BOUNDARY: Roland commands the assigned close-protection detail for Eldar, Serella and the immediate household, including protective escort and personal-security arrangements. Garran controls Keep gates, keys, civilian access and watch administration; Malcolm commands Domain territorial forces; Toğrul is Eldar's personal champion and does not command Roland's detail.",
+      "biography": "Ser Roland Ashcombe commands the personal guard of Eldar Garamov and the protective details assigned to Lady Serella and the immediate household. Vigilant, disciplined, and discreet, he oversees escorts, personal security arrangements, and protective readiness during travel and official gatherings. He coordinates with Castellan Garran Holt on keep security while maintaining responsibility for assigned personal guards. His loyalty is quiet and absolute, and he understands that protecting the family requires judgment as much as martial skill.\n\nQUICK REFERENCE SUMMARY: Commands the personal guard protecting Eldar, Serella, and the inner household. Vigilant and discreet, he organizes escorts and protection for travel and audiences; personal security complements Garran’s fortress-wide responsibilities.\n\nSECURITY BOUNDARY: Roland commands the assigned close-protection detail for Eldar, Serella and the immediate household, including protective escort and personal-security arrangements. Garran controls Keep gates, keys, civilian access and watch administration; Malcolm commands Domain territorial forces; Toğrul is Eldar's personal champion and does not command Roland's detail.\n\nRoland's household loyalty was proven when he took the crossbow bolt intended for young Darian. That act did not give him ownership of the boy's choices. During the Winter of Broken Measures he records a petitioner's request for access to yard records, distinguishes a request from an intrusion, and refers gate or archive access to the officers who own those duties. His challenge is to explain protection rather than quietly turn every family decision into a security order. His close-protection remit remains distinct from Garran Holt's Keep access administration.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_417",
       "archiveRecordIds": [
         "ext_417",
-        "ext_579"
+        "ext_579",
+        "ext_1078"
       ],
       "dossierStats": {
         "honour": 80,
@@ -1814,12 +1817,13 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Ser Tristan Valehart manages House Garamov's private stables, riding horses, breeding stock, grooms, saddlery, and mounted travel arrangements. An experienced horseman with a quiet understanding of animals, he prizes sound training, humane treatment, and reliable mounts. He prepares horses for Eldar, Serella, household messengers, and visiting dignitaries. He coordinates household staffing and access with Garran Holt; Harlan Wycliffe owns Banner campaign transport and field remount logistics and remains separate from the Black Banner's military cavalry command.\n\nQUICK REFERENCE SUMMARY: Manages private stables, breeding stock, saddlery, grooms, and travel mounts for family members and envoys. His civilian household remit complements, rather than replaces, the Banner’s cavalry command.\n\nROSTER DISTINCTION: House Garamov's private stable and breeding records are separate from the Banner's campaign horse pool, estimated at 360–420 mounts, remounts and baggage animals. Do not add House riding horses to that field pool without an explicit muster record. Every horse needs feed, water, veterinary care, rest and a replacement plan.\n\nEvery horse needs feed, water, care and rest.\n\nSTABLE BOUNDARY: Tristan owns House Garamov's private stable operations, riding mounts, breeding stock, equine condition, grooms' animal-care standards, saddlery and household mounted-travel readiness. Garran coordinates domestic staffing, facility access and household scheduling; Harlan Wycliffe owns Banner campaign transport and field remount logistics. The private household horse register is not the Banner's 360–420 campaign-horse pool, and Tristan does not command cavalry.",
+      "biography": "Ser Tristan Valehart manages House Garamov's private stables, riding horses, breeding stock, grooms, saddlery, and mounted travel arrangements. An experienced horseman with a quiet understanding of animals, he prizes sound training, humane treatment, and reliable mounts. He prepares horses for Eldar, Serella, household messengers, and visiting dignitaries. He coordinates household staffing and access with Garran Holt; Harlan Wycliffe owns Banner campaign transport and field remount logistics and remains separate from the Black Banner's military cavalry command.\n\nQUICK REFERENCE SUMMARY: Manages private stables, breeding stock, saddlery, grooms, and travel mounts for family members and envoys. His civilian household remit complements, rather than replaces, the Banner’s cavalry command.\n\nROSTER DISTINCTION: House Garamov's private stable and breeding records are separate from the Banner's campaign horse pool, estimated at 360–420 mounts, remounts and baggage animals. Do not add House riding horses to that field pool without an explicit muster record. Every horse needs feed, water, veterinary care, rest and a replacement plan.\n\nEvery horse needs feed, water, care and rest.\n\nSTABLE BOUNDARY: Tristan owns House Garamov's private stable operations, riding mounts, breeding stock, equine condition, grooms' animal-care standards, saddlery and household mounted-travel readiness. Garran coordinates domestic staffing, facility access and household scheduling; Harlan Wycliffe owns Banner campaign transport and field remount logistics. The private household horse register is not the Banner's 360–420 campaign-horse pool, and Tristan does not command cavalry.\n\nBastian Harrow dismissed Tristan for refusing to flog starving recruits. Tristan had taught young Eldar horsemanship and weapon discipline while caring for resistance mounts in hidden valleys. In the Winter of Broken Measures he inspects a suspect bale and refuses to certify forage merely because its outer layer looks dry. His professional evidence concerns the suitability of feed for House Garamov's private mounts; Harlan Wycliffe retains Banner transport and field-remount logistics, and Tristan does not command cavalry.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_415",
       "archiveRecordIds": [
         "ext_415",
-        "ext_577"
+        "ext_577",
+        "ext_1078"
       ],
       "dossierStats": {
         "honour": 80,
@@ -6528,6 +6532,224 @@
           "targetId": "odran_voss",
           "description": "Odran seeks Zarek alive as a witness whose own culpable signature must be corroborated; he is not entitled to invent a confession."
         }
+      ]
+    },
+    {
+      "id": "bastian_harrow",
+      "name": "Lord Marshal Bastian Harrow",
+      "title": "Former Lord Marshal · Rimegard Patronage",
+      "epithet": "The Disgraced Marshal",
+      "polityId": "garam",
+      "locationId": "rimegard",
+      "role": "disgraced_former_commander",
+      "age": null,
+      "atBlackthorneDay1": false,
+      "isEldar": false,
+      "artPath": "",
+      "summary": "Bastian Harrow is the former Lord Marshal who jointly ordered Roderan Garamov's execution with King Arveth II and later commanded the Bitterglass custody network. Stripped of formal command after the Red Thaw, he remains alive in Rimegard under old noble protection at Campaign Day 1.",
+      "quote": "A public account can be made to serve a private quarrel. Distinguish the two before you accuse a man who no longer holds command.",
+      "stats": {
+        "honour": 50,
+        "command": 50,
+        "diplomacy": 50,
+        "intrigue": 50,
+        "stewardship": 50,
+        "martial": 50,
+        "resolve": 50
+      },
+      "traits": [
+        "Disgraced",
+        "Status-conscious",
+        "Patronage-dependent",
+        "Institutionally calculating"
+      ],
+      "peakCanon": null,
+      "biography": "Lord Marshal Bastian Harrow was one of the two named authorities who betrayed safe conduct under a truce flag and jointly ordered Roderan Garamov's public execution at Frostgate Outer Hall when Eldar was fifteen. Harrow later commanded the Bitterglass custody apparatus. At Eldar's age twenty-seven, he ordered the transfer during which remaining Arveth loyalists killed Elira Garamov. These are distinct historical responsibilities and must not be collapsed into one event.\n\nAfter the Red Thaw, Harrow was stripped of formal command. He remained alive in Rimegard at Campaign Day 1, sheltered by old-regime noble patrons. He is not an active field commander, does not command a new army and is not already tried or present inside the Garamov Domain. His later fate is unestablished.\n\nHis Winter of Broken Measures arc is about influence after office: patronage, reputation, selective correspondence and the temptation to turn a local supply dispute into an accusation against Eldar. Harrow may exploit a public narrative without having caused the defective forage or cargo discrepancy. The story never gives him omniscient control of the shipment, an automatic confession or a predetermined defeat. His desire to remain consequential sits beside his fear of becoming an ordinary accused man; he presents administrative continuity as a public virtue while protecting the status that remains to him.",
+      "biographyStatus": "authored-development",
+      "primaryArchiveRecordId": "ext_1078",
+      "archiveRecordIds": [
+        "ext_1078"
+      ],
+      "dossierStats": {
+        "honour": 50,
+        "command": 50,
+        "diplomacy": 50,
+        "intrigue": 50,
+        "stewardship": 50,
+        "martial": 50,
+        "resolve": 50
+      },
+      "dossierStatsBasis": "Unscored neutral placeholder only; no canon numeric ability profile is established and these values are not used by campaign simulation.",
+      "specialisms": [
+        "Former Lord Marshal of Garam",
+        "Bitterglass custody command",
+        "Rimegard noble patronage",
+        "Propaganda and reputation after loss of office"
+      ]
+    },
+    {
+      "id": "evelyne_marcell",
+      "name": "Lady Evelyne Marcell",
+      "title": "The Velvet Rose · Courtly Confidante",
+      "epithet": "The Velvet Rose",
+      "polityId": "garamov_domain",
+      "locationId": "blackthorne_keep",
+      "role": "courtly_confidante",
+      "age": null,
+      "atBlackthorneDay1": true,
+      "isEldar": false,
+      "artPath": "assets/art/characters/LADY EVELYNE MARCELL — “THE VELVET ROSE · COURTLY CONFIDANTE”.jpg",
+      "summary": "Lady Evelyne Marcell is an independent courtly confidante at Blackthorne Keep. Eldar's patrol once held a northern-road bridgehead to protect her escort and wounded younger brother; gratitude did not become romantic, household or political obligation.",
+      "quote": "Gratitude is not a seal, and it does not authorize me to sign away another village's claim.",
+      "stats": {
+        "honour": 50,
+        "command": 50,
+        "diplomacy": 50,
+        "intrigue": 50,
+        "stewardship": 50,
+        "martial": 50,
+        "resolve": 50
+      },
+      "traits": [
+        "Independent",
+        "Socially observant",
+        "Courteous under pressure",
+        "Protective of personal autonomy"
+      ],
+      "peakCanon": null,
+      "biography": "Lady Evelyne Marcell, known as the Velvet Rose, survived a winter bandit ambush on the northern trade road with her wounded younger brother. Eldar's patrol reinforced the overwhelmed escort and held the bridgehead until reinforcements arrived; Eldar received a blade-cut to the forearm. Evelyne's gratitude is sincere, but it has never surrendered her independence or made her a romantic reward, dependent or proxy for House Garamov.\n\nAt Blackthorne Keep she serves as a courtly confidante whose access to social rooms and knowledge of etiquette allows her to notice the gap between a courteous phrase and the obligation hidden inside it. During the Winter of Broken Measures she questions a restitution release that equates gross weight with full satisfaction. She does not sign Eldar's name, speak for Whitebarrow or claim a diplomatic office she has not been granted.\n\nHer central tension is between the desire to be respected for her judgment and the fear that gratitude will be converted into obedience. Her public mask is perfect courtesy; her method is attentive listening and precise questions. She will not endorse a false release merely because it would please a host. Her relationship to Eldar remains grounded in the rescue and mutual respect, not a fabricated romance. She is Lady Evelyne Marcell, distinct from Eveline Rosenthal.",
+      "biographyStatus": "authored-development",
+      "primaryArchiveRecordId": "ext_1078",
+      "archiveRecordIds": [
+        "ext_1078"
+      ],
+      "dossierStats": {
+        "honour": 50,
+        "command": 50,
+        "diplomacy": 50,
+        "intrigue": 50,
+        "stewardship": 50,
+        "martial": 50,
+        "resolve": 50
+      },
+      "dossierStatsBasis": "Unscored neutral placeholder only; no canon numeric ability profile is established and these values are not used by campaign simulation.",
+      "specialisms": [
+        "Independent courtly confidante",
+        "Southern court etiquette",
+        "Diplomatic wording and social obligations",
+        "Personal autonomy and bounded influence"
+      ],
+      "relationships": [
+        {
+          "targetId": "eldar_garamov",
+          "description": "Eldar's patrol protected Evelyne and her wounded younger brother during the northern-road ambush; she remains grateful without owing romantic or political obedience."
+        }
+      ]
+    },
+    {
+      "id": "brenna_wolfwalker",
+      "name": "Matriarch Brenna Wolfwalker",
+      "title": "Wolfcross Matriarch · Senior Tracker",
+      "epithet": "Keeper of the Unreturned",
+      "polityId": "garamov_domain",
+      "locationId": "wolfcross",
+      "role": "local_tracker_matriarch",
+      "age": null,
+      "atBlackthorneDay1": false,
+      "isEldar": false,
+      "artPath": "",
+      "summary": "Brenna Wolfwalker is Wolfcross's senior tracker and a keeper of local route knowledge. Her carved tally records scouts who did not return from the fog; it does not establish their fate or cause of disappearance.",
+      "quote": "These are the ones who did not come back. The wood does not tell you why.",
+      "stats": {
+        "honour": 50,
+        "command": 50,
+        "diplomacy": 50,
+        "intrigue": 50,
+        "stewardship": 50,
+        "martial": 50,
+        "resolve": 50
+      },
+      "traits": [
+        "Watchful",
+        "Protective of local knowledge",
+        "Consent-minded",
+        "Patient under uncertainty"
+      ],
+      "peakCanon": null,
+      "biography": "Matriarch Brenna Wolfwalker is Wolfcross's senior tracker. She taught young Eldar winter tracking and continues to guide auxiliary forest patrols through knowledge accumulated by local households. Her authority depends on consent, reliable route marks and the trust of people who live beside the woods; it is not a government office that grants unrestricted access to every private trail.\n\nBrenna keeps a carved tally of scouts who did not return from the fog. The marks record absence, not confirmed death, desertion, treason or cause. The Longdark remains an existing forest locality and trail, not a separate settlement or new map marker.\n\nIn the Winter of Broken Measures she distinguishes a track from a conclusion. Snow softens wheel-ruts; a smaller pack load may pass where a heavy wagon cannot; neither fact identifies a carrier or proves that missing goods travelled there. Brenna may offer a limited attributed account while withholding household routes. Her fear is that official recognition will become state ownership of local knowledge. She will not carve a guess into the tally merely to close an uncomfortable record.",
+      "biographyStatus": "authored-development",
+      "primaryArchiveRecordId": "ext_1078",
+      "archiveRecordIds": [
+        "ext_1078"
+      ],
+      "dossierStats": {
+        "honour": 50,
+        "command": 50,
+        "diplomacy": 50,
+        "intrigue": 50,
+        "stewardship": 50,
+        "martial": 50,
+        "resolve": 50
+      },
+      "dossierStatsBasis": "Unscored neutral placeholder only; no canon numeric ability profile is established and these values are not used by campaign simulation.",
+      "specialisms": [
+        "Winter tracking",
+        "Crowglass Forest local knowledge",
+        "Wolfcross auxiliary patrol guidance",
+        "Carved tally of unreturned scouts"
+      ]
+    },
+    {
+      "id": "aldous_barrowman",
+      "name": "Reeve Aldous Barrowman",
+      "title": "Reeve of Whitebarrow · Witness of Restitution",
+      "epithet": "The Witness of Whitebarrow",
+      "polityId": "garamov_domain",
+      "locationId": "whitebarrow",
+      "role": "reeve",
+      "age": null,
+      "atBlackthorneDay1": false,
+      "isEldar": false,
+      "artPath": "",
+      "summary": "Aldous Barrowman survived the Red Thaw destruction of Whitebarrow's communal winter granary, helped rebuild the stone grain terraces and testifies for restitution from the participating Lesser Crown administrations.",
+      "quote": "A sack weighed is not a sack fit to feed a household. I will sign what we can use, not what someone says arrived.",
+      "stats": {
+        "honour": 50,
+        "command": 50,
+        "diplomacy": 50,
+        "intrigue": 50,
+        "stewardship": 50,
+        "martial": 50,
+        "resolve": 50
+      },
+      "traits": [
+        "Stubbornly exact",
+        "Community-minded",
+        "Procedural",
+        "Burdened by memory"
+      ],
+      "peakCanon": null,
+      "biography": "Reeve Aldous Barrowman survived the Red Thaw burning of Whitebarrow's communal winter granary and helped rebuild the stone grain terraces. He later gave evidence in the Whitebarrow Proceedings for restitution from the surviving administrations of the participating Lesser Crown contingents.\n\nThe village's annual First-Sack Tithe seals the first barley sack before the settlement. The Ash-Grain Cellar is the scorched foundation stone set into the rebuilt granary threshold. It is a physical reminder of the village's losses and its obligation to maintain stores before winter; it is not a political seal or proof that restitution has been completed.\n\nIn the Winter of Broken Measures, Aldous insists that a manifest, a weighed quantity, a quality assessment, a seed reserve, a household issue and a receiving acknowledgement are different entries. His fear is another winter in which promises cannot be eaten. He may consider a partial settlement to protect the living, but he will not sign that a disputed claim is complete without evidence. His stubbornness can protect the village and can also delay relief; neither outcome is predetermined.",
+      "biographyStatus": "authored-development",
+      "primaryArchiveRecordId": "ext_1078",
+      "archiveRecordIds": [
+        "ext_1078"
+      ],
+      "dossierStats": {
+        "honour": 50,
+        "command": 50,
+        "diplomacy": 50,
+        "intrigue": 50,
+        "stewardship": 50,
+        "martial": 50,
+        "resolve": 50
+      },
+      "dossierStatsBasis": "Unscored neutral placeholder only; no canon numeric ability profile is established and these values are not used by campaign simulation.",
+      "specialisms": [
+        "Whitebarrow village administration",
+        "Grain restitution testimony",
+        "Stone grain-terrace reconstruction",
+        "First-Sack Tithe and Ash-Grain Cellar"
       ]
     }
   ]

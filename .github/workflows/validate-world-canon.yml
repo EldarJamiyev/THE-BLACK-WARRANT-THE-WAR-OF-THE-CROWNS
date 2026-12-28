@@ -46,6 +46,9 @@ jobs:
       - name: Run Six-Character Winter Ledger GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_six_character_winter_ledger.gd -gexit
+      - name: Run Winter of Broken Measures GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_winter_broken_measures.gd -gexit
       - name: Run Eldar Canon GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_eldar_canon.gd -gexit

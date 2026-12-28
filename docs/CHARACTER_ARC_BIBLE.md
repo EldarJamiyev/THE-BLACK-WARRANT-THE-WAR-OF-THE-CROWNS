@@ -616,3 +616,19 @@ Torren investigates patrol buckles deliberately stacked at a cairn and competing
 Sela's triage depends on clean linen, water, fuel, time and labour for collection, washing, boiling, drying and inspection. Maelin, Garran and Aurelian retain separate jurisdictions. A medical ledger records injury and treatment; it does not promise survival, settle a feud or grant sanctuary.
 
 **Runtime boundary:** one six-stage player-choice chain begins Day 36 after the Halvar chain and advances in five-day intervals. It uses the existing CampaignState dispatch, Chronicle, Archive, parley and v6 save paths. It creates no stock, troop, road, tariff change, trust delta, treaty, legal ruling or predetermined end.
+
+
+## The Winter of Broken Measures — eight-person pressure and status ledger
+
+The five-stage story links eight established people without collapsing their responsibilities into a single conspiracy:
+
+- **Bastian Harrow:** wants influence after command; fears ordinary accountability; uses patronage and reputation; cannot restore military authority or be presumed to have caused the cargo loss.
+- **Evelyne Marcell:** wants judgment without indebted obedience; fears rescue becoming ownership; uses courtesy and exact questions; does not sign or speak for the sovereign or Whitebarrow.
+- **Gareth Blackthorn:** wants local competence respected; fears distant orders wasting valley lives; uses physical inspection; his three missing fingers remain missing and his remit remains practical arms instruction.
+- **Halric Voss:** wants ordinary people safe; fears renewed wasteful war; his return to service followed a neighbour's burned farm; he may advise restraint without owning every patrol.
+- **Brenna Wolfwalker:** wants to protect local knowledge; fears government ownership of private trails; the carved tally records scouts who did not return, not their deaths or causes.
+- **Aldous Barrowman:** wants complete and usable restitution; fears another hungry winter; his public claim can conflict with immediate relief; First-Sack Tithe and Ash-Grain Cellar keep their established meanings.
+- **Roland Ashcombe:** wants household safety; fears a repeated attack on Darian; his close-protection remit must not absorb Garran's Keep-access duties or Darian's agency.
+- **Tristan Valehart:** wants humane and sound animal care; fears cruelty disguised as discipline; his private stable and mount remit remains separate from Harlan's Banner transport.
+
+For every character, scenes should reveal drive, fear, wound, moral boundary, public mask, coping mechanism and breaking point through observable decisions. Gratitude is not an obligation; a missing person is not automatically dead; a request is not an intrusion; a weighed load is not proof of quality. The saga adds no automatic relationship score or predetermined personal outcome.

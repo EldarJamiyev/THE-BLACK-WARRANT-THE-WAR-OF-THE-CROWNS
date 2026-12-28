@@ -2,8 +2,8 @@ extends GutTest
 ## Regression coverage for player-facing dossier completeness and Archive integrity.
 
 func test_roster_has_minimum_player_facing_identity() -> void:
-	assert_eq(Vault.characters.size(), 130)
-	assert_eq(Vault.story_cards.size(), 1078)
+	assert_eq(Vault.characters.size(), 134)
+	assert_eq(Vault.story_cards.size(), 1079)
 	var seen: Dictionary = {}
 	for ch_v: Variant in Vault.characters:
 		var ch: Dictionary = ch_v as Dictionary
@@ -115,7 +115,7 @@ func test_all_profiles_are_explicitly_classified_by_biography_depth() -> void:
 			authored_development += 1
 	assert_eq(source_backed, 98)
 	assert_eq(identity_only, 26)
-	assert_eq(authored_development, 6)
+	assert_eq(authored_development, 10)
 
 func test_dossier_back_navigation_preserves_origin_context() -> void:
 	var main_source: String = FileAccess.get_file_as_string("res://scripts/main_ui.gd")
@@ -188,7 +188,10 @@ func test_character_jurisdiction_topic_keeps_each_office_in_its_lane() -> void:
 	for character_v: Variant in Vault.characters:
 		var character_record: Dictionary = character_v as Dictionary
 		runtime_character_ids.append(str(character_record.get("id", "")))
-	assert_false(runtime_character_ids.has("evelyne_marcell"), "Story-card-only Evelyne Marcell must not receive autonomous parley.")
+	assert_true(runtime_character_ids.has("evelyne_marcell"), "Evelyne Marcell now has an authored dossier and bounded independent parley.")
+	var evelyne: Dictionary = Vault.characters_by_id["evelyne_marcell"] as Dictionary
+	var evelyne_reply: String = CampaignState.generate_offline_parley_reply(evelyne, "Discuss the Winter of Broken Measures", "winter_broken_measures")
+	assert_true(evelyne_reply.contains("Gratitude is not a seal"), "Evelyne's registered dossier must expose her own voice without granting a new office.")
 	assert_false(runtime_character_ids.has("vane_garamov"), "Vane must not enter the runtime roster before his persistent-NPC feature is implemented.")
 
 func test_winter_ledger_dispatch_choice_is_persisted_and_v4_saves_migrate() -> void:
