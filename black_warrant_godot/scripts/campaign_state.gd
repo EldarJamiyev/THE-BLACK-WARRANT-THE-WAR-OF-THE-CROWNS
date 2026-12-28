@@ -723,6 +723,7 @@ func _resolve_valedorn_rivalry_choice(choice: Dictionary) -> void:
 		var ledger: Array = valedorn_rivalry.get("debt_ledger", []) as Array
 		ledger.append({"day": campaign_day, "counterparty": counterparty, "obligation": obligation})
 		valedorn_rivalry["debt_ledger"] = ledger.slice(maxi(0, ledger.size() - VALEDORN_RIVALRY_STAGE_COUNT), ledger.size())
+		add_chronicle("Valedorn obligation ledger · %s: %s" % [counterparty, obligation])
 	valedorn_rivalry["stage"] = stage + 1
 	valedorn_rivalry["pending_stage"] = -1
 	valedorn_rivalry["last_resolved_day"] = campaign_day
@@ -1675,7 +1676,7 @@ func generate_offline_parley_reply(character: Dictionary, player_line: String, t
 
 	if cid == "odran_voss" and (key == "odran_nhal_rivalry" or q.contains("severic nhal") or q.contains("same source twice") or q.contains("ledger war")):
 		return _odran_nhal_parley_reply()
-	if cid in ["isolde_valemont", "maerwynn_solmere"] and (key in ["valedorn_rivalry", "valedorn_succession"] or q.contains("the lion and the ledger war") or q.contains("elder-line claim") or q.contains("solmere charter") or q.contains("queen isolde")):
+	if cid in ["isolde_valemont", "maerwynn_solmere"] and (key in ["valedorn_rivalry", "valedorn_succession"] or q.contains("the lion and the ledger war") or q.contains("rivalry") or q.contains("elder-line") or q.contains("solmere") or q.contains("maerwynn") or q.contains("isolde") or q.contains("valedorn")):
 		return _valedorn_rivalry_parley_reply(cid)
 
 	if cid == "cassian_garamov" and (key == "cassian_inquiry" or q.contains("severic") or q.contains("veiled court") or q.contains("promissory") or q.contains("4,200") or q.contains("surety") or q.contains("secret debt")):
