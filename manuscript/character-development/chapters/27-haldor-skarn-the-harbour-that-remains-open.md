@@ -1328,3 +1328,243 @@ The physician folded the cloth. "I do not know enough about the Articles to answ
 
 The physician did not elaborate. Haldor found that more useful than reassurance.
 
+
+## IX. After the Moorings
+
+The outer vessel remained beyond the markers through the next watch.
+
+The temporary line held under the conditions observed. It was not tested against every possible change of wind, and the report said so. The master had not asked to break the cargo seal. The merchant's representative had not arrived. No one had inspected the vessel's internal compartments. The harbour office had given the watch a narrow task: observe, report, and assist with the line only if the master consented and the work remained safe.
+
+By the next morning, the master sent word that he intended to wait for a more settled turn before deciding whether to leave or request another inspection. He did not ask for the inner berth. The request stayed open in the harbour record, but no new promise had been made.
+
+The local working boat kept its berth. The repair foreman completed the fastening and asked the harbour officer to check the edge under the ordinary procedure. The officer recorded the result and the conditions of the test. The repair was not certified for every vessel or every load; it was recorded as sound for the work and use that had actually been inspected. The working boat could complete its unloading under the berth order. The time lost was still time lost.
+
+Haldor read the report in the lower office. The fastening had been seated. The edge remained limited until the final inspection of the stones. The foreman had not called the landing fully repaired. The harbour officer had not called it open for any load. The wording was less satisfying than a line marked complete. It was also useful.
+
+He signed the receipt of the report and asked that the boatmaster be given a copy. He would have to decide whether the crew's delay claim required a hearing under the existing local process. The claim was not an automatic entitlement. Nor was it unreasonable merely because the repair had been necessary. The crew had kept to the berth order and lost part of the tide while the harbour office dealt with another request. Haldor would not answer the claim from memory. The record would have to show what was promised, what changed and who had authorized the delay.
+
+The clerk brought a draft notice. It named the foreman and the harbour officer as the persons responsible for the repair and inspection reports. It named Haldor as the authority who had retained the berth decision. It also noted that the outer vessel's request remained open without acceptance.
+
+Haldor read the page carefully.
+
+"Why is the outer vessel named before the local boat?"
+
+"The outer request was recorded first in the current file."
+
+"The berth order is older."
+
+"The record is arranged by date."
+
+"Then keep the order by date. But add a separate line that the working boat's berth preceded the outer request and remained in force."
+
+The clerk wrote it.
+
+"Do you want the master's name?"
+
+"It is in the request. Keep it there. Do not repeat it where it adds nothing."
+
+The clerk made the correction.
+
+Haldor looked at the page. Two vessels. One quay. A repair. A line that had parted. The record had become long enough to be read without asking the people who had been present to remember every detail. That was a better result than a neat page whose missing facts had to be recovered by whoever happened to know them.
+
+"Send the notice to the working crew," he said. "Ask them to review it before the claim is heard. They may correct what concerns them. Do not write that they have accepted it merely because they received it."
+
+The clerk smiled faintly. "You have added another distinction."
+
+"It was already there."
+
+The clerk left with the notice.
+
+Haldor remained in the lower office. The chair was not the one in the hearing room. It had a lower seat and a firm back. He had not requested it. The harbour officer had moved it from the record chamber after Haldor spent the previous day at the table. The change had been made quietly. It was useful, and he allowed it to remain.
+
+The physician had asked him to take a longer rest before the next hearing. Haldor had agreed to delay the hearing until the afternoon. He had not agreed to abandon it. The difference mattered to him, though he did not expect everyone to understand why.
+
+He flexed the fingers of his right hand. The swelling had not disappeared. The stiffness was less than it had been at dawn, but the pain had moved into the wrist and the base of the thumb. The physician had described the pattern before. He could describe it again, but neither man could tell Haldor exactly how the next morning would feel.
+
+He was tired of being asked whether he was better.
+
+The harbour did not need a better man. It needed the reports, the inspection, the hearing and the next tide.
+
+A message arrived from the outer watch. The vessel was still holding. The master had not requested another inspection. The watch had observed no movement that required intervention. The report did not say that the line would hold indefinitely.
+
+Haldor read the final sentence twice.
+
+"Keep the watch's observation at its ordinary level," he told the clerk when he returned. "Do not station extra men solely because the vessel is there. If the master asks for help, use the normal procedure. If the line begins to drag, report the observed movement. Do not turn an uncertain risk into a permanent emergency."
+
+The clerk nodded. There was no new watch, no new garrison and no special force assigned. The existing duty would continue.
+
+"Should I send word to the master that we are watching?"
+
+"Tell him the report has been received. Do not promise that someone will stand at the marker all day. We have other duties."
+
+The clerk wrote the message.
+
+It would be easy to spend an entire watch proving that a harbour was concerned. It would also mean leaving other places without the men assigned to them. Haldor had no authority to make the Cove larger by insisting that every task be done at once. The watch had its ordinary responsibilities. The repair crew had its own work. The market boats needed the landing. A damaged vessel could not become the only thing in the harbour merely because it had arrived in trouble.
+
+He looked through the lower window. The water was quieter. The light had flattened the distance and made the outer markers appear closer than they were. The vessel was visible, though its line was not. Someone moved along the deck. The ship did not look safe or unsafe from this distance. It looked like a ship waiting.
+
+Haldor turned away.
+
+## X. The Harbour That Remains Open
+
+The hearing about the working boat's lost unloading period took place after the repair report had been copied and checked.
+
+The crew did not ask to overturn the berth order. They asked that the delay be recognized and that the harbour office stop treating the original promise as if it had been renewed by courtesy every time a new problem appeared. They wanted the next allocation to be clear. They also wanted the repair crew to state the condition of the landing before a vessel was told to wait.
+
+The clerk read their claim aloud.
+
+Haldor asked whether the crew had received the earlier notice.
+
+"They have," the clerk said.
+
+"Have they corrected it?"
+
+"They asked for one sentence to be changed. The notice said they had accepted the delay. They said they had only acknowledged receiving the notice."
+
+Haldor looked at the draft.
+
+"Change it."
+
+The clerk crossed out the phrase.
+
+The boatmaster had attended again. He looked less angry than before, but not pleased. Haldor did not mistake the difference for forgiveness.
+
+"You were right about the sentence," Haldor said.
+
+The boatmaster tilted his head.
+
+"You received the notice. You did not accept the delay. The record should not say otherwise."
+
+The boatmaster glanced at the clerk. "Then the claim remains?"
+
+"It remains for the hearing."
+
+"Will it be heard today?"
+
+"Yes. Under the existing process."
+
+The clerk presented the repair report. The foreman confirmed that the fastening had been seated. He also confirmed that the final inspection of the edge had not authorized a second vessel to use the landing. The working boat had completed its unloading under the existing berth order. The crew had lost part of the tide but had not lost the entire use of the berth. The report did not establish any broader loss.
+
+The boatmaster asked whether the harbour would compensate the crew for the time.
+
+Haldor did not answer at once. The authority to consider a claim lay within the local process, but the record contained no established sum or automatic rule. The crew had not provided a measured loss beyond the hours and work they described. The harbour had not contracted to guarantee every tide. The delay had been real, but not every lost hour created a payment.
+
+"Your claim will be recorded as a request for consideration," Haldor said. "The authority under the Articles can hear whether the delay gives rise to compensation or another remedy. I will not promise an amount without a basis."
+
+"And if there is no payment?"
+
+"Then the record will show why."
+
+The boatmaster studied him. "You will leave us with a paper."
+
+"I will leave you with the answer the process permits. It may be a paper. It may be a payment if the authority finds that one is due. I will not call either result before the hearing."
+
+The boatmaster looked away. He had hoped for a better answer. Haldor understood the hope. He also understood that if he invented a payment because the crew had been inconvenienced, the money would come from somewhere else, or the next crew would expect the same without the same facts. No such allocation had been authorized. He would not make the Treasurer of the Cove answer for a promise he had no authority to make.
+
+The hearing continued. The boatmaster's statement was compared with the berth order. The foreman's report was compared with the work record. The clerk identified the time the outer request had first been received and the time the local crew had been told that its berth remained in force. The delay had begun before the crew was assured of its position. That was the part Haldor had not considered until the hearing.
+
+The crew had been asked whether it could move before being told that it did not have to.
+
+Haldor looked at the officer's note. It was a small detail, but it had changed the way the crew experienced the day. The officers had not taken the berth. They had made the crew defend it. The difference did not decide a compensation claim, but it belonged in the record.
+
+"Add that the first inquiry was made before the berth order was confirmed to the crew," Haldor said. "The sequence matters."
+
+The clerk wrote it.
+
+The hearing authority considered the claim. The available record did not establish an automatic payment. It did establish that the crew had lost time and had been asked to answer questions that should have been preceded by confirmation of its existing order. The authority directed that the berth record be corrected and that future delay requests be accompanied by a clear statement of whether an existing berth was being held, varied or ended. It did not award a payment on the information presented. The crew could bring further evidence through the existing process if it wished.
+
+The result was partial. The boatmaster did not thank Haldor. The foreman looked relieved that the repair could continue without being blamed for the whole delay. The harbour officer received a corrected procedure to use with future berth inquiries. The office gained a clearer record. No one regained the lost tide.
+
+Haldor did not call the hearing a success.
+
+When the room emptied, he asked the clerk to leave the corrected record on the table. He read the new wording. The order remained. The inspection remained bounded. The repair remained subject to its proper report. The local crew's lost time was noted without inventing compensation. The outer vessel's request remained open, and its master retained the decision to stay or leave under the ordinary harbour process.
+
+"Is that all?" the clerk asked.
+
+"For this matter."
+
+The clerk began to gather the documents.
+
+"Wait."
+
+He stopped.
+
+"I spoke sharply to the watch officer yesterday."
+
+The clerk said nothing.
+
+"I corrected his inference and treated it as if he had offered it in bad faith. He was trying to anticipate a problem. I should have asked what he had seen before I corrected what he had said."
+
+"Would you like me to put that in the record?"
+
+"No."
+
+The clerk nodded.
+
+"I will tell him myself."
+
+The clerk closed the folder. Haldor disliked apologies that were made in writing because the writer did not want to face the person. The correction belonged between them. The record did not need to become a mirror of every private failure.
+
+The watch officer came to the lower office before the next shift. Haldor asked him to sit.
+
+"I spoke sharply to you at the landing," he said.
+
+"Yes, Jarl."
+
+"I was right to correct the report. I was wrong to assume you were trying to make the warning stronger than it was. You were trying to keep the watch ahead of a difficulty."
+
+The officer shifted in the chair. "I should have written the warning."
+
+"Yes. And I should have made the office's task limits clear before the next vessel arrived."
+
+The officer looked at the table. "I thought you wanted us to keep things moving."
+
+"I do. I do not want you to guess which parts of my authority I have given away when I have given away none."
+
+The officer nodded.
+
+"Do you understand the inspection instruction?"
+
+"Inspect and report what I have observed. Do not accept, reassign the berth or decide a hearing unless the Articles give me that authority."
+
+"Good. Do you understand that I may delegate an inspection without the harbour becoming yours?"
+
+A small smile appeared at the corner of the officer's mouth. "I do."
+
+"Then we can work."
+
+Haldor did not ask him to promise that he would never make the same mistake. The officer could make another mistake. The harbour might change. The Articles might be tested in a different way. A good instruction did not remove judgement from the people who used it.
+
+When the officer left, Haldor remained at the table. The physician had advised him to use the lower passage for the next audience. He would do so. He had no need to prove that the stairs were possible every time they were present. He also had no need to hide the staff when it made the work easier. The harbour would not become less his because another person inspected a line.
+
+He looked through the window again.
+
+The outer vessel was still there. The watch had recorded that the master intended to wait for the next change in conditions before deciding whether to leave. The working boat had begun to move its cargo. The repair crew had returned to the quay. A new notice had been placed at the lower landing, stating the current limit of the unfinished edge. The sign was not a new law. It was a practical warning that would remain visible until the repair authority changed it.
+
+The Cove had not solved the sea.
+
+It had not accepted a vessel it could not safely berth. It had not thrown a local crew from a promise. It had not turned a physical inspection into a transfer of office. It had recorded an inconvenience without pretending to compensate it. It had preserved a request without promising a result.
+
+The harbour remained open in the sense that mattered: people could still make a request, receive an answer and know which authority had given it. They could still disagree with the answer. They could still bring another piece of evidence. They could still leave.
+
+Haldor stood. His knees were stiff again, though not as badly as the morning before. He waited until the first movement had settled, then took the staff. The clerk was waiting near the door, not offering a hand. That was right.
+
+"Shall we go to the quay?" the clerk asked.
+
+"Not yet. Bring me the next report."
+
+"Which one?"
+
+"The one that has actually arrived."
+
+The clerk smiled.
+
+Haldor left the chair where it was.
+
+The tide would turn whether he was ready or not. The harbour would keep its duties whether he walked every stair or delegated the inspection. The Articles would remain older than his judgement and less forgiving than his pride. He could not make the next day certain. He could make the record honest enough that the next officer would not have to guess what had happened.
+
+That was work worth doing.
+
+### Continuity note
+
+This chapter records a bounded pre-campaign harbour dispute and a case-specific administrative clarification. It does not create a new harbour law, independent fleet, garrison command, permanent successor, medical diagnosis, cure, incapacity, fixed prognosis, treaty, route or resource pool. Haldor remains the local Jarl under the Articles of the Sea and Skeld maritime law. The existing vignette **"The Chair Moved Three Inches"** remains a distinct earlier scene about bounded delegation; this chapter does not replace or repeat it.
