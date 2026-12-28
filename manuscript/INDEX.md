@@ -101,3 +101,8 @@ The source audit has identified 98 Part I files with 96 distinct legacy numeric 
 ## Supplemental Aurelian–Halric campaign story
 
 - [**Volume LIV — The Question Beneath the Sanctuary**](./character-development/expanded-journeys/54-the-question-beneath-the-sanctuary.md): a three-stage, player-contingent personal cold war between Pontiff-King Aurelian IX and First Justiciar Halric Sorne. It tests the distinct limits of ecclesiastical sanctuary, document provenance and independent judicial jurisdiction before a courier carries Halric's private question about God's presence during Garamov's suffering. Runtime integration uses the existing Godot CampaignState dispatch and v6 save paths; no verdict, Elector vote, Church–Domain war, relationship-score change or reconciliation is prewritten.
+
+
+## Supplemental three-jurisdiction campaign story
+
+- [Volume LVI — The Three-Seal Crisis](./character-development/expanded-journeys/56-the-three-seal-crisis.md): a three-stage, player-contingent crisis linking existing Thornwald Guest Right, Veyrmark safe-conduct and Lumenhold sanctuary instruments. The composite cover sheet is not a shared legal instrument; each authority retains its own jurisdiction and the courier's intent remains unresolved.

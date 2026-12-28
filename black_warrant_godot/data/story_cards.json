@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "total": 1075,
+  "total": 1076,
   "cards": [
     {
       "id": 1,
@@ -12845,6 +12845,30 @@
         "tiravel",
         "ordu_tengir",
         "blackthorne_keep"
+      ],
+      "recordKind": "campaign-story-architecture"
+    },
+    {
+      "id": "ext_1075",
+      "tier": "extended",
+      "title": "The Three-Seal Crisis — Thornwald, Veyrmark and Lumenhold",
+      "type": "Three-Stage Campaign Story · Guest Right, Neutrality and Sanctuary",
+      "keys": "three-seal crisis, three seal guarantee, maelin thornhart, othmar veyrmark, aurelian ix, thornwald guest right, silvercross neutrality, lumenhold sanctuary, cover sheet, separate instruments, custody",
+      "entry": "THREE-STAGE, PLAYER-CONTINGENT GODOT CAMPAIGN STORY — THE THREE-SEAL CRISIS. First eligible on Campaign Day 161 after the Aurelian IX–Halric Sorne sanctuary chain is resolved; later stages wait at least fourteen days after the player's preceding decision. An unarmed courier with an armed escort reaches Thornhall's existing Guest-Right wayhouse. The packet contains a Thornwald Guest Right admission for the courier, a Veyrmark safe-conduct pass and a Lumenhold sanctuary attestation beneath one disputed cover sheet calling them a single Three-Seal Guarantee. The three registers show separate instruments, not a common counter-instrument; the cover sheet's authorship and a custody interval remain unresolved. The stages ask the player to preserve separate custody, determine each authority's actual scope and choose a final public/private/review protocol. Maelin, Othmar and Aurelian retain separate jurisdictions. Guest Right does not shelter the armed escort; the Veyrmark pass cannot compel a foreign gate; Lumenhold sanctuary protects only what its charter and attestation name. No seal is treated as proof of guilt, innocence, forgery or joint endorsement. This modern packet is not the First Garamov Compact and does not alter its historical seals (House Garamov, the Seven Hearths and the Crown of Garam). Uses existing Thornhall, Silvercross and Lumenhold locations, existing characters, generic dispatch modal, Chronicle, parley and v6 save paths. No new polity, route, troop, resource, treaty, vote, relationship delta or legal authority; the cover sheet's origin and the bearer's intent remain open.",
+      "entityIds": [
+        "maelin_thornhart",
+        "othmar_veyrmark",
+        "aurelian_ix",
+        "orren_thornhart",
+        "garran_veld",
+        "helena_veyrmark",
+        "albrecht_silvermint",
+        "arch_prelate_solon"
+      ],
+      "locationIds": [
+        "thornhall",
+        "silvercross",
+        "lumenhold"
       ],
       "recordKind": "campaign-story-architecture"
     }

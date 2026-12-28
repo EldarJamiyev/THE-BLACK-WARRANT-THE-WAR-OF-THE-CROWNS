@@ -89,3 +89,14 @@ The sequence begins after the Day 107 Northern Pastures demand: Tiravel (Day 108
 - **Regression coverage:** `black_warrant_godot/tests/test_custody_rivalry_parley.gd`
 
 The multi-year Kerran Vale–Odran Voss dispute, and Serella Garamov's open support for Odran, take place entirely before King Aldric III's death. Day-1 parley only discusses this established history; it does not create a post-death hearing, new dispatch, save field, resource debit, relationship score, trust change, Elector vote or succession outcome. The three document groups are Elira's fragmentary Field Names Ledger, erased Compact clauses and dormant contingency writs prepared while Aldric is alive. Kerran's private working copy remains known only to Kerran until a credible disclosure. A custody gap is not proof of forgery; a complete chain does not prove the contents true. Serella helps through her existing register and House Adviser remit, without taking guard command, intelligence authority or treasury control.
+
+
+## Thornwald–Veyrmark–Lumenhold / The Three-Seal Crisis (Volume LVI)
+- Authoritative conditional story: `manuscript/character-development/expanded-journeys/56-the-three-seal-crisis.md`
+- CampaignState dispatches, bounded choice/obligation memory, v6 save migration and parley: `black_warrant_godot/scripts/campaign_state.gd` (`three_seal_crisis`)
+- In-game Archive record: `black_warrant_godot/data/story_cards.json` (`ext_1075`)
+- Character dossier links: `black_warrant_godot/data/characters.json` (`maelin_thornhart`, `othmar_veyrmark`, `aurelian_ix`)
+- Regression coverage: `black_warrant_godot/tests/test_three_seal_crisis.gd`
+- CI: `.github/workflows/validate-world-canon.yml`
+
+The three-stage chain first becomes eligible on Day 161, after the Aurelian IX–Halric Sorne sanctuary chain, and waits behind any pending dispatch, including the location-gated Weir and Ford chain. The modern packet combines three separate instruments: Thornwald Guest Right, Veyrmark safe-conduct and Lumenhold ecclesiastical sanctuary. Their issuing registers do not establish a common counter-instrument; the cover sheet's author and one custody interval remain unknown. Keep Maelin, Othmar and Aurelian within their own jurisdictions. Do not confuse this packet with the First Garamov Compact's historical seals (House Garamov, the Seven Hearths and the Crown of Garam), extend Guest Right to an armed escort, treat a Veyrmark pass as extraterritorial command, or turn sanctuary into political endorsement. No new route, office, polity, treaty, troop, resource, Elector vote, relationship score or save schema is created.
