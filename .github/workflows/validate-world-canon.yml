@@ -25,6 +25,9 @@ jobs:
       - name: Run Unobserved Handover GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_custody_rivalry_parley.gd -gexit
+      - name: Run Sanctuary Cold War GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_sanctuary_cold_war.gd -gexit
       - name: Run Halvar Reckoning GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_halvar_reckoning.gd -gexit

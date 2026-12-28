@@ -47,6 +47,7 @@ var cassian_inquiry: Dictionary = { "evidence": [], "offered_days": [] } # Priva
 var rivalry_state: Dictionary = { "response": "" } # Additive, save-compatible result of the Day 13 Iron Trinity dispatch.
 var valedorn_rivalry: Dictionary = { "stage": 0, "next_offer_day": 36, "pending_stage": -1, "last_offer_day": 0, "last_resolved_day": 0, "choice_history": [], "debt_ledger": [] } # Player-contingent multi-year Isolde–Maerwynn pressure; not a claimant relationship score.
 var eighth_measure: Dictionary = { "stage": 0, "next_offer_day": 33, "pending_stage": -1, "last_offer_day": 0, "last_resolved_day": 0, "opening_choice": "", "final_choice": "", "released_tonnes": 0, "status": "not_started", "choice_history": [] } # Aliya–Serella civil/archival story; friendship and jurisdictions remain independent.
+var sanctuary_cold_war: Dictionary = { "stage": 0, "next_offer_day": 116, "pending_stage": -1, "last_offer_day": 0, "last_resolved_day": 0, "opening_choice": "", "intervention_choice": "", "final_choice": "", "status": "not_started", "choice_history": [], "obligation_ledger": [] } # Aurelian–Halric personal cold war; no Court verdict, Church bloc, Elector vote or automatic relationship delta.
 var black_stair_rivalry: Dictionary = { "stage": 0, "next_offer_day": 60, "pending_stage": -1, "last_offer_day": 0, "last_resolved_day": 0, "choice_history": [], "debt_ledger": [], "mentor_disclosed": false, "status": "not_started" } # Player-contingent Mahir–Lucien campaign; no troop, treaty, vote or relationship changes.
 var four_ledgers_state: Dictionary = {
 	"stage": 0, "next_offer_day": 82, "pending_stage": -1, "last_offer_day": 0, "last_resolved_day": 0,
@@ -388,6 +389,7 @@ func _on_new_day() -> void:
 	offer_valedorn_rivalry_dispatch()
 	offer_four_ledgers_dispatch()
 	offer_black_stair_rivalry_dispatch()
+	offer_sanctuary_cold_war_dispatch()
 
 func _check_frontier_dispatches() -> void:
 	match campaign_day:
@@ -799,6 +801,309 @@ func _resolve_eighth_measure_choice(choice: Dictionary) -> void:
 	if stage == 0:
 		eighth_measure["last_resolved_day"] = campaign_day
 		add_chronicle("The Eighth Measure advanced to its recipient-record decision; %d tonnes have been released from the shared reserve." % int(eighth_measure.get("released_tonnes", 0)))
+
+const SANCTUARY_COLD_WAR_FIRST_DAY: int = 116
+const SANCTUARY_COLD_WAR_STAGE_COUNT: int = 3
+const SANCTUARY_COLD_WAR_INTERVAL_DAYS: int = 15
+const SANCTUARY_COLD_WAR_STAGE_CHOICE_IDS: Array = [
+	["offer_voluntary_deposition", "request_sanctuary_charter", "refer_to_independent_bench"],
+	["affirm_judicial_independence", "acknowledge_aurelian_grief", "leave_private_exchange_untouched"],
+	["maintain_formal_distance", "courtesy_without_retraction", "invite_conditional_audience"]
+]
+const SANCTUARY_COLD_WAR_STATUS_VALUES: Array = [
+	"not_started", "sanctuary_claim_pending", "personal_cold_war",
+	"formal_distance", "courtesy_without_retraction", "conditional_audience_pending",
+	"legacy_migrated_not_retroactive"
+]
+
+func _default_sanctuary_cold_war_state() -> Dictionary:
+	return {
+		"stage": 0, "next_offer_day": SANCTUARY_COLD_WAR_FIRST_DAY,
+		"pending_stage": -1, "last_offer_day": 0, "last_resolved_day": 0,
+		"opening_choice": "", "intervention_choice": "", "final_choice": "",
+		"status": "not_started", "choice_history": [], "obligation_ledger": []
+	}
+
+func _sanitize_sanctuary_cold_war_state(raw: Variant) -> Dictionary:
+	var state: Dictionary = _default_sanctuary_cold_war_state()
+	if typeof(raw) != TYPE_DICTIONARY:
+		# A pre-existing save must not be interrupted by a story that was not
+		# present when the campaign had already passed its first eligible day.
+		if campaign_day >= SANCTUARY_COLD_WAR_FIRST_DAY:
+			state["stage"] = SANCTUARY_COLD_WAR_STAGE_COUNT
+			state["next_offer_day"] = campaign_day + 1
+			state["status"] = "legacy_migrated_not_retroactive"
+		return state
+
+	var source: Dictionary = raw as Dictionary
+	var stage: int = clampi(int(source.get("stage", 0)), 0, SANCTUARY_COLD_WAR_STAGE_COUNT)
+	state["stage"] = stage
+	state["next_offer_day"] = maxi(SANCTUARY_COLD_WAR_FIRST_DAY, int(source.get("next_offer_day", SANCTUARY_COLD_WAR_FIRST_DAY)))
+	state["last_offer_day"] = clampi(int(source.get("last_offer_day", 0)), 0, campaign_day)
+	state["last_resolved_day"] = clampi(int(source.get("last_resolved_day", 0)), 0, campaign_day)
+	var pending: int = int(source.get("pending_stage", -1))
+	state["pending_stage"] = pending if pending == stage and stage < SANCTUARY_COLD_WAR_STAGE_COUNT else -1
+
+	var opening: String = str(source.get("opening_choice", ""))
+	state["opening_choice"] = opening if (SANCTUARY_COLD_WAR_STAGE_CHOICE_IDS[0] as Array).has(opening) else ""
+	var intervention: String = str(source.get("intervention_choice", ""))
+	state["intervention_choice"] = intervention if (SANCTUARY_COLD_WAR_STAGE_CHOICE_IDS[1] as Array).has(intervention) else ""
+	var final_choice: String = str(source.get("final_choice", ""))
+	state["final_choice"] = final_choice if (SANCTUARY_COLD_WAR_STAGE_CHOICE_IDS[2] as Array).has(final_choice) else ""
+	var status: String = str(source.get("status", "not_started"))
+	state["status"] = status if SANCTUARY_COLD_WAR_STATUS_VALUES.has(status) else "not_started"
+
+	var history: Array = []
+	var seen_stages: Dictionary = {}
+	var raw_history: Variant = source.get("choice_history", [])
+	if typeof(raw_history) == TYPE_ARRAY:
+		for record_v: Variant in raw_history:
+			if typeof(record_v) != TYPE_DICTIONARY:
+				continue
+			var record: Dictionary = record_v as Dictionary
+			var event_stage: int = int(record.get("stage", -1))
+			var event_day: int = int(record.get("day", 0))
+			var choice_id: String = str(record.get("choice_id", ""))
+			if event_stage < 0 or event_stage >= stage or event_day < 1 or event_day > campaign_day:
+				continue
+			var allowed: Array = SANCTUARY_COLD_WAR_STAGE_CHOICE_IDS[event_stage] as Array
+			if not allowed.has(choice_id) or seen_stages.has(event_stage):
+				continue
+			seen_stages[event_stage] = true
+			history.append({"stage": event_stage, "day": event_day, "choice_id": choice_id})
+	history.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.get("stage", 0)) < int(b.get("stage", 0)))
+	state["choice_history"] = history.slice(maxi(0, history.size() - SANCTUARY_COLD_WAR_STAGE_COUNT), history.size())
+
+	var obligations: Array = []
+	var raw_obligations: Variant = source.get("obligation_ledger", [])
+	if typeof(raw_obligations) == TYPE_ARRAY:
+		for obligation_v: Variant in raw_obligations:
+			if typeof(obligation_v) != TYPE_DICTIONARY:
+				continue
+			var obligation_record: Dictionary = obligation_v as Dictionary
+			var counterparty: String = str(obligation_record.get("counterparty", "")).strip_edges()
+			var obligation: String = str(obligation_record.get("obligation", "")).strip_edges()
+			var day: int = int(obligation_record.get("day", 0))
+			if counterparty.is_empty() or obligation.is_empty() or day < 1 or day > campaign_day:
+				continue
+			obligations.append({
+				"day": day,
+				"counterparty": counterparty.substr(0, 96),
+				"obligation": obligation.substr(0, 280)
+			})
+	state["obligation_ledger"] = obligations.slice(maxi(0, obligations.size() - SANCTUARY_COLD_WAR_STAGE_COUNT), obligations.size())
+	return state
+
+func offer_sanctuary_cold_war_dispatch(force_reoffer: bool = false) -> void:
+	var stage: int = int(sanctuary_cold_war.get("stage", 0))
+	if campaign_day < SANCTUARY_COLD_WAR_FIRST_DAY or campaign_day < int(sanctuary_cold_war.get("next_offer_day", SANCTUARY_COLD_WAR_FIRST_DAY)):
+		return
+	if stage >= SANCTUARY_COLD_WAR_STAGE_COUNT:
+		return
+	# Earlier chains retain the dispatch channel while a player decision is pending.
+	var other_pending: Array = [
+		int(halvar_reckoning.get("pending_stage", -1)),
+		int(eighth_measure.get("pending_stage", -1)),
+		int(valedorn_rivalry.get("pending_stage", -1)),
+		int(four_ledgers_state.get("pending_stage", -1)),
+		int(black_stair_rivalry.get("pending_stage", -1))
+	]
+	for pending_v: Variant in other_pending:
+		if int(pending_v) >= 0:
+			return
+	var pending: int = int(sanctuary_cold_war.get("pending_stage", -1))
+	if pending >= 0 and pending != stage:
+		return
+	if not force_reoffer and pending == stage:
+		return
+	if not force_reoffer and int(sanctuary_cold_war.get("last_offer_day", 0)) == campaign_day:
+		return
+	var dispatch: Dictionary = _build_sanctuary_cold_war_dispatch(stage)
+	if dispatch.is_empty():
+		return
+	sanctuary_cold_war["pending_stage"] = stage
+	sanctuary_cold_war["last_offer_day"] = campaign_day
+	speed = 0
+	dispatch_offered.emit(dispatch)
+	state_changed.emit()
+
+func _build_sanctuary_cold_war_dispatch(stage: int) -> Dictionary:
+	var choices: Array = []
+	var title: String = ""
+	var subtitle: String = ""
+	var body: String = ""
+	if stage == 0:
+		title = "THE SANCTUARY AT FROSTGATE · A NAME UNDER PROTECTION"
+		subtitle = "Campaign Day %d · Frostgate Outer Hall · Church and High Court" % campaign_day
+		body = "A physical courier brings a report from the existing Frostgate Outer Hall, beyond the surveyed Closed Frontier. A traveller has requested protection in a temporary prayer-room used by visiting Lumenhold clergy. The claimant invokes Church sanctuary, but the room's dedication, charter and the scope of any protection remain unverified. Wet wool hangs from a peg beside the door; a bowl of barley bread and a fresh basket of kindling have been set aside for the extra guest, drawing on the Outer Hall's finite overnight stores. The traveller offers a damaged fragment said to derive from Elira Garamov's Field Names Ledger: two old binding holes and two spellings of one settlement invite comparison, but the writing hand and chain of custody are not established. It refers to names, custody transfers and confiscated holdings; the surviving leaves are incomplete and not self-authenticating. Halric's sealed High Court preservation-and-appearance writ is addressed to the record's custodian and requests preservation plus voluntary testimony; it is not an order for armed seizure outside the Domain. Sanctuary would protect a person only to the extent the relevant Church charter actually provides; it does not authenticate the fragment or prove innocence. The writ does not settle extraterritorial enforcement. Halric will not decide a challenge to his own notice: the competent independent bench must determine the Court's jurisdiction. No one has entered the Domain, no entry permission is implied, and no guilt finding or Elector commitment exists. Choose a sovereign diplomatic step, not a judicial verdict."
+		choices = [
+			{
+				"label": "Offer a Voluntary, Witnessed Deposition at the Outer Hall",
+				"sanctuary_cold_war_stage": 0,
+				"sanctuary_cold_war_choice": "offer_voluntary_deposition",
+				"sanctuary_cold_war_counterparty": "the sanctuary claimant and the Church custodian",
+				"sanctuary_cold_war_obligation": "Offer a neutral place for voluntary testimony and document inspection; no seizure, compulsion or presumption of guilt is authorised.",
+				"note": "The Sanctuary at Frostgate: Blackthorne offered a voluntary, witnessed deposition at the existing Outer Hall. The claimant may refuse; sanctuary status, document provenance and guilt remain unresolved."
+			},
+			{
+				"label": "Request the Church Charter and Custodian's Written Terms",
+				"sanctuary_cold_war_stage": 0,
+				"sanctuary_cold_war_choice": "request_sanctuary_charter",
+				"sanctuary_cold_war_counterparty": "the Lumenhold Church custodian",
+				"sanctuary_cold_war_obligation": "Request the sanctuary charter, the room's dedication and the custodian's written account; the request grants no Court access and assumes no immunity.",
+				"note": "The Sanctuary at Frostgate: Blackthorne requested the Church's charter and the custodian's written terms. The claim remains protected from forcible interference only to the extent the applicable charter provides; no legal conclusion was entered."
+			},
+			{
+				"label": "Refer the Jurisdiction Challenge to an Independent High Court Bench",
+				"sanctuary_cold_war_stage": 0,
+				"sanctuary_cold_war_choice": "refer_to_independent_bench",
+				"sanctuary_cold_war_counterparty": "the competent independent High Court bench",
+				"sanctuary_cold_war_obligation": "Ask the competent bench to determine jurisdiction and the writ's reach; the sovereign gives no direction on findings and Halric does not adjudicate his own notice.",
+				"note": "The Sanctuary at Frostgate: the jurisdiction challenge was referred to the competent independent High Court bench. Halric's own notice is not self-validating; the bench's finding remains pending."
+			}
+		]
+	elif stage == 1:
+		title = "THE QUESTION BENEATH THE SANCTUARY"
+		subtitle = "Campaign Day %d · Sealed correspondence · Aurelian IX and Halric Sorne" % campaign_day
+		body = "The next physical courier carries the private words Halric sent to Aurelian IX: \"Where was God when the people of Garamov suffered?\" Halric writes that he has carried the question for years; he does not claim to know the answer. Aurelian's reply is genuinely angry. He refuses to let the suffering of Garamov be used to call the dead people's prayers foolish, and warns that their pain must not become a weapon against those who still believe. Halric's answer is spare: \"I did not say their prayers were foolish. I asked where He was. I did not claim to know.\" The exchange is sealed private correspondence, not a public rebuke, disciplinary order or ecclesiastical sanction. Aurelian's anger is real; it does not change the standing of their peoples. Aurelian remains at Lumenhold and Halric at Blackthorne Keep; this is correspondence, not an invented instant journey or face-to-face meeting. The letter is not evidence, a doctrinal ruling, a miracle or a Court finding. The sanctuary claimant's case remains separate."
+		choices = [
+			{
+				"label": "Affirm the Court's Independence; Do Not Direct Halric",
+				"sanctuary_cold_war_stage": 1,
+				"sanctuary_cold_war_choice": "affirm_judicial_independence",
+				"sanctuary_cold_war_counterparty": "Aurelian IX and Halric Sorne",
+				"sanctuary_cold_war_obligation": "Confirm that the sovereign will not discipline or direct the First Justiciar for a private question; Church and Court must answer through their own lawful channels.",
+				"note": "The Question Beneath the Sanctuary: Eldar affirmed the High Court's independence and gave no instruction to Halric. Aurelian's anger and Halric's doubt remain personal; no jurisdiction or evidentiary finding followed."
+			},
+			{
+				"label": "Acknowledge Aurelian's Pain Without Demanding a Retraction",
+				"sanctuary_cold_war_stage": 1,
+				"sanctuary_cold_war_choice": "acknowledge_aurelian_grief",
+				"sanctuary_cold_war_counterparty": "Aurelian IX",
+				"sanctuary_cold_war_obligation": "Send a private courtesy recognising the Pontiff-King's sincere faith and anger without asking Halric to withdraw an honest question.",
+				"note": "The Question Beneath the Sanctuary: Eldar acknowledged Aurelian's personal hurt without asking Halric to recant. Courtesy did not settle theology, sanctuary or the Court's jurisdiction."
+			},
+			{
+				"label": "Leave the Private Exchange Untouched; Answer Only the Writ",
+				"sanctuary_cold_war_stage": 1,
+				"sanctuary_cold_war_choice": "leave_private_exchange_untouched",
+				"sanctuary_cold_war_counterparty": "the High Court and Lumenhold chancery",
+				"sanctuary_cold_war_obligation": "Keep the private exchange out of the case file and send no sovereign judgment on either man's beliefs; answer only formal procedural correspondence.",
+				"note": "The Question Beneath the Sanctuary: Eldar left the private exchange untouched and answered only the procedural correspondence. Silence was not treated as agreement, a threat or a verdict."
+			}
+		]
+	else:
+		var intervention: String = str(sanctuary_cold_war.get("intervention_choice", ""))
+		var interim_line: String = "No personal intervention was sent; the question remains between the two men."
+		if intervention == "affirm_judicial_independence":
+			interim_line = "The sovereign reaffirmed judicial independence and did not direct Halric; Aurelian received no promise of a preferred ruling."
+		elif intervention == "acknowledge_aurelian_grief":
+			interim_line = "Aurelian received a private courtesy that recognised his hurt without retracting Halric's question."
+		elif intervention == "leave_private_exchange_untouched":
+			interim_line = "The private exchange was kept outside the case file; only formal procedural correspondence continued."
+		title = "THE COURTESY OF ENEMIES · NO ANSWER ENTERED"
+		subtitle = "Campaign Day %d · Lumenhold and Blackthorne · Personal aftermath" % campaign_day
+		body = "%s The claimant's sanctuary and the High Court's reach remain separate questions. The Field Names fragment is still only a lead until its source, custody and contents are tested. No verdict has been supplied by the story, no one has crossed the Closed Frontier without permission, and the Church has made no Elector pledge. The personal cold war persists even if courtesy is restored. Choose how the sovereign leaves the two men to continue their duties. A future audience can be invited only on neutral ground, by mutual consent and when their actual itineraries permit; no one is moved by this choice." % interim_line
+		choices = [
+			{
+				"label": "Maintain Formal Distance; Let Each Man Discharge His Office",
+				"sanctuary_cold_war_stage": 2,
+				"sanctuary_cold_war_choice": "maintain_formal_distance",
+				"sanctuary_cold_war_counterparty": "the High Court and Lumenhold Church",
+				"sanctuary_cold_war_obligation": "Keep future communication official and jurisdiction-specific; do not convert personal disagreement into institutional retaliation.",
+				"note": "The Courtesy of Enemies: formal distance was maintained. Halric and Aurelian continue their offices; neither the personal question nor the sanctuary claim is resolved by silence."
+			},
+			{
+				"label": "Send Courtesy Without Retracting the Question",
+				"sanctuary_cold_war_stage": 2,
+				"sanctuary_cold_war_choice": "courtesy_without_retraction",
+				"sanctuary_cold_war_counterparty": "Aurelian IX and Halric Sorne",
+				"sanctuary_cold_war_obligation": "Keep a channel for civil correspondence while leaving Halric free to retain his doubt and Aurelian free to retain his faith; no reconciliation is presumed.",
+				"note": "The Courtesy of Enemies: a courtesy was sent without retracting Halric's question or demanding that Aurelian abandon his faith. Respect remains possible; reconciliation is not recorded."
+			},
+			{
+				"label": "Invite a Future Neutral Audience, Subject to Both Men's Consent",
+				"sanctuary_cold_war_stage": 2,
+				"sanctuary_cold_war_choice": "invite_conditional_audience",
+				"sanctuary_cold_war_counterparty": "Aurelian IX and Halric Sorne",
+				"sanctuary_cold_war_obligation": "Offer a future audience at an existing neutral venue only if both men accept and their real travel schedules align; no entry right, journey or meeting is created.",
+				"note": "The Courtesy of Enemies: a conditional neutral audience was invited. No travel, meeting, apology, relationship repair or institutional settlement is assumed."
+			}
+		]
+	return {
+		"id": "sanctuary_cold_war_%02d" % stage,
+		"title": title,
+		"subtitle": subtitle,
+		"body": body,
+		"choices": choices
+	}
+
+func _can_resolve_sanctuary_cold_war_choice(choice: Dictionary) -> bool:
+	var stage: int = int(choice.get("sanctuary_cold_war_stage", -1))
+	var choice_id: String = str(choice.get("sanctuary_cold_war_choice", ""))
+	if stage < 0 or stage >= SANCTUARY_COLD_WAR_STAGE_COUNT:
+		return false
+	if stage != int(sanctuary_cold_war.get("stage", 0)) or stage != int(sanctuary_cold_war.get("pending_stage", -1)):
+		return false
+	var allowed: Array = SANCTUARY_COLD_WAR_STAGE_CHOICE_IDS[stage] as Array
+	if not allowed.has(choice_id):
+		return false
+	# This is a process and relationship-memory chain: it cannot mint costs,
+	# votes, trust, units, readiness, evidence or jurisdiction by injected fields.
+	if int(choice.get("sm", 0)) != 0 or int(choice.get("grain", 0)) != 0:
+		return false
+	for forbidden: String in [
+		"elector", "trust_character", "trust_delta", "stratum", "readiness_delta", "cassian_evidence",
+		"halvar_stage", "valedorn_rivalry_stage", "four_ledgers_stage", "black_stair_rivalry_stage",
+		"eighth_measure_stage", "rivalry_choice", "odran_nhal_choice", "winter_ledger_choice",
+		"winter_ledger_followup_resolved"
+	]:
+		if choice.has(forbidden):
+			return false
+	if choice.has("sanctuary_cold_war_counterparty") != choice.has("sanctuary_cold_war_obligation"):
+		return false
+	return true
+
+func _resolve_sanctuary_cold_war_choice(choice: Dictionary) -> void:
+	var stage: int = int(choice.get("sanctuary_cold_war_stage", -1))
+	var choice_id: String = str(choice.get("sanctuary_cold_war_choice", ""))
+	var history: Array = sanctuary_cold_war.get("choice_history", []) as Array
+	history.append({"stage": stage, "day": campaign_day, "choice_id": choice_id})
+	sanctuary_cold_war["choice_history"] = history.slice(maxi(0, history.size() - SANCTUARY_COLD_WAR_STAGE_COUNT), history.size())
+	var counterparty: String = str(choice.get("sanctuary_cold_war_counterparty", "")).strip_edges()
+	var obligation: String = str(choice.get("sanctuary_cold_war_obligation", "")).strip_edges()
+	if not counterparty.is_empty() and not obligation.is_empty():
+		var ledger: Array = sanctuary_cold_war.get("obligation_ledger", []) as Array
+		ledger.append({"day": campaign_day, "counterparty": counterparty, "obligation": obligation})
+		sanctuary_cold_war["obligation_ledger"] = ledger.slice(maxi(0, ledger.size() - SANCTUARY_COLD_WAR_STAGE_COUNT), ledger.size())
+
+	if stage == 0:
+		sanctuary_cold_war["opening_choice"] = choice_id
+		sanctuary_cold_war["status"] = "sanctuary_claim_pending"
+		sanctuary_cold_war["stage"] = 1
+		sanctuary_cold_war["pending_stage"] = -1
+		sanctuary_cold_war["next_offer_day"] = campaign_day + SANCTUARY_COLD_WAR_INTERVAL_DAYS
+		add_chronicle("The Sanctuary at Frostgate: the sovereign selected %s. No seizure, Domain entry, guilt finding or automatic sanctuary ruling was recorded." % choice_id)
+	elif stage == 1:
+		sanctuary_cold_war["intervention_choice"] = choice_id
+		sanctuary_cold_war["status"] = "personal_cold_war"
+		sanctuary_cold_war["stage"] = 2
+		sanctuary_cold_war["pending_stage"] = -1
+		sanctuary_cold_war["next_offer_day"] = campaign_day + SANCTUARY_COLD_WAR_INTERVAL_DAYS
+		add_chronicle("The Question Beneath the Sanctuary: Aurelian IX's anger and Halric Sorne's doubt remain personal. The sovereign's response was %s; no relationship score or judicial finding changed." % choice_id)
+	else:
+		sanctuary_cold_war["final_choice"] = choice_id
+		match choice_id:
+			"maintain_formal_distance":
+				sanctuary_cold_war["status"] = "formal_distance"
+			"courtesy_without_retraction":
+				sanctuary_cold_war["status"] = "courtesy_without_retraction"
+			"invite_conditional_audience":
+				sanctuary_cold_war["status"] = "conditional_audience_pending"
+		sanctuary_cold_war["stage"] = SANCTUARY_COLD_WAR_STAGE_COUNT
+		sanctuary_cold_war["pending_stage"] = -1
+		add_chronicle("The Courtesy of Enemies closed as %s. The personal cold war remains; any future audience requires both men's consent and an actual shared itinerary. The sanctuary claim, provenance and Court jurisdiction remain undecided." % str(sanctuary_cold_war.get("status", "")))
+	sanctuary_cold_war["last_resolved_day"] = campaign_day
 
 const VALEDORN_RIVALRY_CHOICE_IDS: Array = [
 	"bridge_audit", "bridge_relief", "bridge_noninterference",
@@ -2047,6 +2352,8 @@ func resolve_dispatch_choice(choice: Dictionary) -> void:
 		return
 	if choice.has("eighth_measure_stage") and not _can_resolve_eighth_measure_choice(choice):
 		return
+	if choice.has("sanctuary_cold_war_stage") and not _can_resolve_sanctuary_cold_war_choice(choice):
+		return
 	treasury_sm = max(0, treasury_sm + int(choice.get("sm", 0)))
 	winter_grain_t = max(0, winter_grain_t + int(choice.get("grain", 0)))
 	var el: String = str(choice.get("elector", ""))
@@ -2076,6 +2383,8 @@ func resolve_dispatch_choice(choice: Dictionary) -> void:
 		_resolve_black_stair_rivalry_choice(choice)
 	if choice.has("eighth_measure_stage"):
 		_resolve_eighth_measure_choice(choice)
+	if choice.has("sanctuary_cold_war_stage"):
+		_resolve_sanctuary_cold_war_choice(choice)
 	var rivalry_choice: String = str(choice.get("rivalry_choice", ""))
 	if rivalry_choice in ["joint_inquiry", "secure_frontier", "compact_refusal"]:
 		rivalry_state["response"] = rivalry_choice
@@ -2530,6 +2839,8 @@ func generate_offline_parley_reply(character: Dictionary, player_line: String, t
 	if cid in ["darius_varkhan", "roderic_vael"] and (key == "iron_trinity" or q.contains("iron trinity") or q.contains("road mandate") or q.contains("rivalry")):
 		return _iron_trinity_parley_reply(cid)
 
+	if cid in ["aurelian_ix", "halric_sorne"] and (key == "sanctuary_cold_war" or q.contains("where was god") or q.contains("sanctuary") or q.contains("field names ledger")):
+		return _sanctuary_cold_war_parley_reply(cid)
 	if cid == "odran_voss" and (key == "odran_nhal_rivalry" or q.contains("severic nhal") or q.contains("same source twice") or q.contains("ledger war")):
 		return _odran_nhal_parley_reply()
 	if cid in ["kerran_vale", "odran_voss", "serella_garamov"] and (
@@ -2778,6 +3089,57 @@ func _eighth_measure_parley_reply(char_id: String) -> String:
 				return "Serella leaves the register unclosed: \"The source is still missing. I will preserve the provisional entry, not fill its blank with suspicion or a convenient explanation.\""
 	return "Serella closes the Dynastic Register: \"The record will say exactly what was received, counted, dispatched and acknowledged. None of those verbs will be substituted for another.\""
 
+func _sanctuary_cold_war_parley_reply(char_id: String) -> String:
+	var opening: String = str(sanctuary_cold_war.get("opening_choice", ""))
+	var intervention: String = str(sanctuary_cold_war.get("intervention_choice", ""))
+	var final_choice: String = str(sanctuary_cold_war.get("final_choice", ""))
+	var status: String = str(sanctuary_cold_war.get("status", "not_started"))
+	if char_id == "aurelian_ix":
+		var sanctuary_line: String = "Aurelian keeps his answer measured: \"A sanctuary claim must rest on the room's actual charter. Shelter does not make a damaged document true, and a Court notice does not by itself confer a right to seize a guest.\""
+		match opening:
+			"offer_voluntary_deposition":
+				sanctuary_line = "Aurelian answers the proposed voluntary deposition without surrendering the sanctuary claim: \"A guest may speak freely if he chooses. A deposition offered without compulsion is not a surrender of ecclesiastical protection.\""
+			"request_sanctuary_charter":
+				sanctuary_line = "Aurelian's reply is exact: \"The Church's charter and the custodian's terms will be stated in their own words. Do not mistake a request for the record as proof that the claimant is guilty.\""
+			"refer_to_independent_bench":
+				sanctuary_line = "Aurelian accepts the distinction between the Court's jurisdictions: \"An independent bench may determine the reach of its own writ. It cannot decide what the Church believes, and the Church cannot dictate its finding.\""
+		if intervention == "affirm_judicial_independence":
+			return sanctuary_line + " He adds, still cold: \"The sovereign has rightly refused to direct his Justiciar. That does not make Halric's question less painful to hear.\""
+		if intervention == "acknowledge_aurelian_grief":
+			return sanctuary_line + " Aurelian acknowledges the courtesy but does not soften the point: \"Your note recognised my hurt. It did not answer the question, and I did not ask you to make Halric recant.\""
+		if intervention == "leave_private_exchange_untouched":
+			return sanctuary_line + " Aurelian keeps to formal address: \"The private exchange remains unanswered by your office. I will not turn that silence into a vote or a threat.\""
+		if final_choice == "maintain_formal_distance":
+			return "Aurelian continues to answer official Church correspondence: \"The sanctuary question must be decided on its own authority. My personal disagreement with the First Justiciar is not a warrant against his Court.\""
+		if final_choice == "courtesy_without_retraction":
+			return "Aurelian receives the courtesy but remains wounded: \"A civil word is not a retraction. I remain a man of faith, and Halric remains a man with a question. We are not reconciled by good manners.\""
+		if final_choice == "invite_conditional_audience":
+			return "Aurelian has received the conditional invitation: \"I will consider an audience if our duties and journeys bring us to the same neutral place. I will not promise travel, a meeting or forgiveness by letter.\""
+		return sanctuary_line + " Aurelian's anger is sincere, but he does not claim that a divine sign has answered anyone."
+	var court_line: String = "Halric keeps the questions separate: \"The claimant's protection, the document's provenance, the Court's jurisdiction and any eventual remedy are four different matters. None proves the others.\""
+	match opening:
+		"offer_voluntary_deposition":
+			court_line = "Halric accepts the limit of a voluntary process: \"The witness may refuse. I asked that testimony be preserved, not that a sanctuary door be broken.\""
+		"request_sanctuary_charter":
+			court_line = "Halric waits for the written terms: \"The charter may define protection. It cannot authenticate the Field Names fragment or establish the truth of the names within it.\""
+		"refer_to_independent_bench":
+			court_line = "Halric confirms the boundary: \"I will not decide a challenge to my own notice. The competent bench must establish jurisdiction before the Court claims any remedy.\""
+	if intervention == "affirm_judicial_independence":
+		return court_line + " He remains exact: \"The sovereign did not direct my office. That is as it should be. My doubt is not a judicial finding, and my question is not evidence.\""
+	if intervention == "acknowledge_aurelian_grief":
+		return court_line + " Halric does not retract the question: \"I can recognise that he was hurt without pretending I have found an answer. His anger is not proof that I meant to insult the dead.\""
+	if intervention == "leave_private_exchange_untouched":
+		return court_line + " Halric keeps the exchange private: \"The sovereign did not make my question a matter of policy. I will not make it one either.\""
+	if final_choice == "maintain_formal_distance":
+		return "Halric continues to address Lumenhold through formal channels: \"Aurelian's faith is his own. The Court must still examine only what falls within its jurisdiction and what the evidence can support.\""
+	if final_choice == "courtesy_without_retraction":
+		return "Halric accepts the courtesy but not a required confession: \"I can be civil without withdrawing an honest question. I will not use it to decide the claimant's case.\""
+	if final_choice == "invite_conditional_audience":
+		return "Halric will consider a neutral audience only if the invitation is accepted and the journeys actually meet: \"A conversation is not a hearing, and neither is a promise of agreement.\""
+	if status == "personal_cold_war":
+		return "Halric's answer remains spare: \"I did not say their prayers were foolish. I asked where He was. I did not claim to know.\""
+	return court_line + " He does not convert private doubt into an accusation, a verdict or a campaign against the Church."
+
 func _valedorn_rivalry_parley_reply(char_id: String) -> String:
 	var stage: int = int(valedorn_rivalry.get("stage", 0))
 	var pending: int = int(valedorn_rivalry.get("pending_stage", -1))
@@ -2957,6 +3319,7 @@ func serialize_state() -> Dictionary:
 		"rivalry_state": rivalry_state.duplicate(true),
 		"valedorn_rivalry": valedorn_rivalry.duplicate(true),
 		"eighth_measure": eighth_measure.duplicate(true),
+		"sanctuary_cold_war": sanctuary_cold_war.duplicate(true),
 		"four_ledgers_state": four_ledgers_state.duplicate(true),
 		"black_stair_rivalry": black_stair_rivalry.duplicate(true),
 		"halvar_reckoning": halvar_reckoning.duplicate(true),
@@ -3033,6 +3396,7 @@ func deserialize_state(parsed: Dictionary) -> bool:
 	campaign_day = int(parsed.get("campaign_day", 1))
 	valedorn_rivalry = _sanitize_valedorn_rivalry_state(parsed.get("valedorn_rivalry", {}))
 	eighth_measure = _sanitize_eighth_measure_state(parsed.get("eighth_measure", null))
+	sanctuary_cold_war = _sanitize_sanctuary_cold_war_state(parsed.get("sanctuary_cold_war", null))
 	four_ledgers_state = _sanitize_four_ledgers_state(parsed.get("four_ledgers_state", {}))
 	black_stair_rivalry = _sanitize_black_stair_rivalry_state(parsed.get("black_stair_rivalry", {}))
 	hour_of_day = int(parsed.get("hour_of_day", 6))

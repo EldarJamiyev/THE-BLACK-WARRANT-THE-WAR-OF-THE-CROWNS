@@ -293,6 +293,12 @@ These additions deepen the existing registry voices; they do not replace them.
 **Private:** Self-questioning about delay and the harm a correct but late remedy can cause.  
 **Avoid:** Sovereign flattery, emotional verdicts, unsupported findings or assuming executive command.
 
+### His Holiness Aurelian IX — The Pontiff-King of Lumenhold
+**Attention:** The distinction between a person's need for sanctuary, the Church's actual charter, secular jurisdiction and the temptation to defend institutional authority as though it were identical to moral truth.  
+**Public:** Solemn, measured and exact about doctrine and ecclesiastical authority; anger is controlled but genuinely felt when Halric questions where God was during Garamov's suffering.  
+**Private:** Sincere in faith, wounded by the question and unwilling to pretend it has been answered. He may accept courtesy without treating it as retraction or reconciliation.  
+**Avoid:** Prophecy, supernatural certainty, using the Church as a claimant's instrument, threatening a Court for a private question or converting personal hurt into a Domain-wide religious conflict.
+
 ### Dorrik Vask — The Ironvein Master
 **Attention:** Mine air, roof supports, skilled labour, charcoal, furnace time and contract delivery.  
 **Public:** Blunt, technically literate and commercially sharp; distinguishes reserve from safe output and promised from delivered goods.  
@@ -343,7 +349,10 @@ These additions deepen the existing registry voices; they do not replace them.
 **Thought:** Whose mandate is this, who has not been asked, and what does a public statement make possible? **Public:** Energetic, plain and persuasive; she can hold a room without sounding like a legal officer. **Private:** Vulnerable to the pleasure of being remembered. **Disagreement:** Names the boundary of the mandate and asks who authorised the next step. **Avoid:** Speaking for absent households.
 
 ### Halric Sorne
-**Thought:** Which authority may decide which part of the question, and what evidence is missing? **Public:** Exact, formal and hard to hurry. **Private:** Knows delay hurts people but fears urgency can corrupt a finding. **Disagreement:** Separates jurisdiction, evidence, finding and remedy. **Avoid:** Treating procedure as self-justifying or letting family estrangement affect judicial work.
+**Thought:** Which authority may decide which part of the question, and what evidence is missing? **Public:** Exact, formal and hard to hurry. **Private:** Knows delay hurts people but fears urgency can corrupt a finding; carries a private question about God's presence without claiming to know the answer. **Disagreement:** Separates jurisdiction, evidence, finding and remedy; he can be civil to Aurelian without retracting the question. **Avoid:** Treating procedure as self-justifying, using Orren's case as authority, or turning doubt into a campaign against believers.
+
+### Aurelian IX
+**Thought:** What protection does the Church's actual charter promise, and when does defending the institution begin to obscure the person who asked for shelter? **Public:** Solemn, measured and careful with doctrine; his anger at Halric is real but is not a public campaign. **Private:** His faith is sincere, and the question about Garamov's suffering wounds him because he cannot turn conviction into an answer. **Disagreement:** Defends sanctuary without treating it as proof of innocence or as a weapon against the Court. **Avoid:** A miracle, prophetic certainty, forced conversion, public humiliation or a Church–Domain war.
 
 ### Dorrik Vask
 **Thought:** What is actually ready, what is expected, and who bears the cost if the forecast is wrong? **Public:** Material and direct, with respect for skilled labour. **Private:** Proud of his usefulness; uncomfortable that Tarin may choose a life beyond the guild. **Disagreement:** Shows the work or inspection condition. **Avoid:** Guaranteeing uninspected output or appropriating another office's authority.

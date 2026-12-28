@@ -531,7 +531,8 @@
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_1018",
       "archiveRecordIds": [
-        "ext_1018"
+        "ext_1018",
+        "ext_1073"
       ],
       "dossierStats": {
         "honour": 93,
@@ -5094,7 +5095,7 @@
       "atBlackthorneDay1": false,
       "isEldar": false,
       "artPath": "assets/art/characters/his-holiness-aurelian-ix.jpg",
-      "summary": "Elector of the Church of First Light · Ruler of Lumenhold is recorded as elector within Theocracy of Lumenhold; current seat: Lumenhold. The in-game register does not yet contain a longer verified biography.",
+      "summary": "Elector of the Church of First Light and ruler of Lumenhold. His authored campaign development tests sincere faith, sanctuary duty and ecclesiastical independence when First Justiciar Halric Sorne voices a private question about Garamov's suffering; their disagreement remains personal and does not predetermine an Elector vote.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -5107,12 +5108,13 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
-      "biographyStatus": "identity-and-office-only",
+      "biography": "Pontiff-King Aurelian IX is the Elector of the Church of First Light and ruler of Lumenhold. His established campaign role requires him to distinguish sincere conviction, doctrine, sanctuary and constitutional authority. He resists turning the Church into an instrument for a claimant or treating religious authority as a substitute for evidence.\n\nHis conditional campaign development, The Question Beneath the Sanctuary, places his sanctuary obligations beside a High Court notice concerning a traveller and an incomplete fragment said to derive from Elira Garamov's Field Names Ledger. The fragment is not self-authenticating. The applicable sanctuary charter and the Court's jurisdiction must be considered by their competent authorities; neither institution absorbs the other's powers.\n\nThe same story tests Aurelian personally when Halric asks, in private correspondence, where God was when the people of Garamov suffered. Aurelian is sincerely angered by the question, but the disagreement does not create a religious campaign, a Church–Domain bloc, a forced reconciliation or an automatic Elector decision. No unverified family history, private biography, supernatural sign or completed campaign outcome is added.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1046",
       "archiveRecordIds": [
         "ext_311",
-        "ext_1046"
+        "ext_1046",
+        "ext_1073"
       ],
       "dossierStats": {
         "honour": 74,

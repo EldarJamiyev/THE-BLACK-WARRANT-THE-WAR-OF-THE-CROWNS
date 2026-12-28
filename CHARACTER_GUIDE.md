@@ -1964,7 +1964,7 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 - Evidence and procedure
 - Reasoned remedies
 **Primary Story Card:** #ext_1018
-**Related Story Cards:** #ext_1018
+**Related Story Cards:** #ext_1018, #ext_1073
 **Record ID:** `halric_sorne`
 </details>
 
@@ -4994,9 +4994,16 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 **Role:** elector · **Polity:** Theocracy of Lumenhold · **Recorded location:** Lumenhold
 **At a glance**
 
-Elector of the Church of First Light · Ruler of Lumenhold is recorded as elector within Theocracy of Lumenhold; current seat: Lumenhold. The in-game register does not yet contain a longer verified biography.
+Elector of the Church of First Light and ruler of Lumenhold. His authored development distinguishes sincere faith, sanctuary duty, constitutional authority and the limits of what religious conviction can answer.
 [View portrait / artwork](<./assets/art/characters/his-holiness-aurelian-ix.jpg>)
-**Biography status:** identity-and-office-only
+### Biography
+
+Pontiff-King Aurelian IX is the Elector of the Church of First Light and ruler of Lumenhold. His campaign role requires him to distinguish conviction, doctrine, sanctuary and constitutional authority. He resists turning the Church into a claimant's instrument or treating religious authority as a substitute for evidence.
+
+His conditional story, *The Question Beneath the Sanctuary*, places the Church's sanctuary duty beside a High Court preservation notice concerning a traveller and an incomplete fragment said to derive from Elira Garamov's Field Names Ledger. The fragment is not self-authenticating. The room's dedication, the applicable Church charter and the Court's jurisdiction remain questions for their competent authorities.
+
+The same story develops a personal disagreement with First Justiciar Halric Sorne after Halric asks, in private correspondence, where God was when the people of Garamov suffered. Aurelian is genuinely angry, but the disagreement remains individual: it does not create a Church–Domain conflict, predetermine an Elector vote or force reconciliation. This is conditional campaign development, not a claim that every event has already occurred.
+**Biography status:** authored-development
 ### Recorded attributes
 
 | Attribute | Value |
@@ -5027,7 +5034,7 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 - Succession deliberation
 - Territorial interests
 **Primary Story Card:** #ext_1046
-**Related Story Cards:** #ext_311, #ext_1046
+**Related Story Cards:** #ext_311, #ext_1046, #ext_1073
 **Record ID:** `aurelian_ix`
 </details>
 

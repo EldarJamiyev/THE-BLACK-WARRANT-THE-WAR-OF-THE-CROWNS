@@ -96,3 +96,8 @@ The source audit has identified 98 Part I files with 96 distinct legacy numeric 
 
 ## Supplemental Aliya–Serella campaign story
 - [**Volume LIII — The Eighth Measure: The Receipt at the Door**](./character-development/expanded-journeys/53-the-eighth-measure.md): a two-stage, player-contingent civil-provision and archival-provenance story for Aliya Jamiyeva and Serella Garamov. It preserves their established friendship and separate jurisdictions, uses the existing shared reserve only when the player authorizes a capped 8-tonne release, and distinguishes a store count, dispatch and recipient acknowledgement. Runtime integration uses the existing Godot CampaignState dispatch and v6 save paths; no outcome is prewritten.
+
+
+## Supplemental Aurelian–Halric campaign story
+
+- [**Volume LIV — The Question Beneath the Sanctuary**](./character-development/expanded-journeys/54-the-question-beneath-the-sanctuary.md): a three-stage, player-contingent personal cold war between Pontiff-King Aurelian IX and First Justiciar Halric Sorne. It tests the distinct limits of ecclesiastical sanctuary, document provenance and independent judicial jurisdiction before a courier carries Halric's private question about God's presence during Garamov's suffering. Runtime integration uses the existing Godot CampaignState dispatch and v6 save paths; no verdict, Elector vote, Church–Domain war, relationship-score change or reconciliation is prewritten.
