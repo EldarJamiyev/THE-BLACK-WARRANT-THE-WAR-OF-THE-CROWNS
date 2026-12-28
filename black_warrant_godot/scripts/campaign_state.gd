@@ -3435,7 +3435,7 @@ func offer_black_stair_rivalry_dispatch(force_reoffer: bool = false) -> void:
 		return
 	black_stair_rivalry["pending_stage"] = stage
 	black_stair_rivalry["last_offer_day"] = campaign_day
-	black_stair_rivalry["status"] = "active"
+	black_stair_rivalry["status"] = "active" if stage < 6 else "operational_follow_through"
 	speed = 0
 	dispatch_offered.emit(dispatch)
 	state_changed.emit()

@@ -157,6 +157,21 @@ func test_black_stair_rivalry_waits_for_prior_dispatches_and_resolves_six_costed
 	assert_eq(int(CampaignState.black_stair_rivalry.get("stage", 0)), 12)
 	assert_eq((CampaignState.black_stair_rivalry.get("debt_ledger", []) as Array).size(), 12)
 
+	var completed_v6_save: Dictionary = final_save.duplicate(true)
+	var completed_v6_state: Dictionary = (completed_v6_save.get("black_stair_rivalry", {}) as Dictionary).duplicate(true)
+	completed_v6_state["stage"] = 6
+	completed_v6_state["pending_stage"] = -1
+	completed_v6_state["last_offer_day"] = 105
+	completed_v6_state["last_resolved_day"] = 105
+	completed_v6_state["next_offer_day"] = 0
+	completed_v6_state["choice_history"] = (completed_v6_state.get("choice_history", []) as Array).slice(0, 6)
+	completed_v6_state["debt_ledger"] = (completed_v6_state.get("debt_ledger", []) as Array).slice(0, 6)
+	completed_v6_save["black_stair_rivalry"] = completed_v6_state
+	assert_true(CampaignState.deserialize_state(completed_v6_save), "Completed v6 Black Stair saves must migrate without a save-version bump.")
+	assert_eq(int(CampaignState.black_stair_rivalry.get("stage", 0)), 6)
+	assert_eq(int(CampaignState.black_stair_rivalry.get("next_offer_day", 0)), 112)
+	assert_eq(str(CampaignState.black_stair_rivalry.get("status", "")), "operational_follow_through")
+
 	var legacy_save: Dictionary = final_save.duplicate(true)
 	legacy_save.erase("black_stair_rivalry")
 	assert_true(CampaignState.deserialize_state(legacy_save), "Existing v6 saves without this key must load.")
@@ -295,3 +310,29 @@ func test_black_stair_followup_rejects_forged_ledger_payload() -> void:
 	assert_eq(CampaignState.black_stair_rivalry.get("choice_history", []), history_before)
 	assert_eq(int(CampaignState.black_stair_rivalry.get("stage", 0)), 6)
 	assert_true(CampaignState.deserialize_state(backup))
+
+
+func test_black_stair_followup_archive_links_all_twelve_existing_characters_and_locations() -> void:
+	var found: bool = false
+	var required_characters: Array[String] = [
+		"corvin_garamov", "tristan_valehart", "isolde_fenwick", "mathias_wrenford",
+		"seraphine_varkhan", "nadir_varkhan", "orren_thornhart", "corin_avarenne",
+		"beatrice_fenwick", "ysoria_vale", "nella_reed", "rhela_taryn"
+	]
+	var required_locations: Array[String] = [
+		"blackthorne_keep", "troutmarket", "falcrest", "thornhall", "aurevannis", "frostgate_outer_hall"
+	]
+	for card_v: Variant in Vault.story_cards:
+		if typeof(card_v) != TYPE_DICTIONARY:
+			continue
+		var card: Dictionary = card_v as Dictionary
+		if str(card.get("id", "")) != "ext_1080":
+			continue
+		found = true
+		for character_id: String in required_characters:
+			assert_true((card.get("entityIds", []) as Array).has(character_id), "Archive must link %s." % character_id)
+		for location_id: String in required_locations:
+			assert_true((card.get("locationIds", []) as Array).has(location_id), "Archive must link %s." % location_id)
+	assert_true(found, "The twelve-character continuation must be discoverable as Archive ext_1080.")
+	for character_id: String in required_characters:
+		assert_true(Vault.characters_by_id.has(character_id), "The dossier identity must already exist: %s." % character_id)
