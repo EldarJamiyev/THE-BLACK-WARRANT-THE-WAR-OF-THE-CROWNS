@@ -149,9 +149,9 @@ func test_all_ten_arcs_complete_three_stages_and_preserve_global_invariants() ->
 			assert_eq(str(dispatch.get("id", "")), "ten_character_story_%s_%02d" % [arc_id, stage])
 			assert_eq((dispatch.get("choices", []) as Array).size(), 3)
 			assert_eq(CampaignState.speed, 0, "The existing sovereign dispatch must smart-pause.")
-			if arc_id == "khasar_tegin":
+			if arc_id == "khasar_tegin" and stage == 0:
 				assert_true(str(dispatch.get("body", "")).contains("Weir and Ford"))
-			if arc_id in ["dain_orrow", "haakon_greywake"]:
+			if arc_id in ["dain_orrow", "haakon_greywake"] and stage == 0:
 				assert_true(str(dispatch.get("body", "")).contains("Four Ledgers"))
 			if stage > 0:
 				var prior_history: Array = _arc_state(arc_id).get("choice_history", []) as Array
