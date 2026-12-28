@@ -400,7 +400,7 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 
 Imperial Chancellor of Avarra · Chair of the Pass Council is recorded as chancellor within Avarran High Empire; current seat: Falcrest. The in-game register does not yet contain a longer verified biography.
 [View portrait / artwork](<./assets/art/characters/Chancellor%20Lady%20Mira%20Solen%20%E2%80%94%20Imperial%20Chancellor%20of%20Avarra%20%C2%B7%20Chair%20of%20the%20Pass%20Council.jpg>)
-**Biography status:** identity-and-office-only
+**Biography status:** source-backed; grounded in the Peak Six character bible
 ### Recorded attributes
 
 | Attribute | Value |
@@ -4553,7 +4553,7 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 - Skeld Maritime Empire service
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_1037
-**Related Story Cards:** #ext_1037
+**Related Story Cards:** #ext_1037, #ext_1080
 **Record ID:** `haldor_skarn`
 </details>
 
