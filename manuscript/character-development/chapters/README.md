@@ -35,8 +35,9 @@ A chapter is registered as complete only when its current file exists on main, e
 | [23 — Ysabet Marlowe — The Silver Before Winter](./23-ysabet-marlowe-the-silver-before-winter.md) | Ysabet Marlowe | 11,654 | complete |
 | [24 — Serella Garamov — The Hours the Register Cannot Hold](./24-serella-the-hours-the-register-cannot-hold.md) | Serella Garamov | 13,465 | complete |
 | [25 — Ser Kael Draven — The Measure Before the Charge](./25-kael-draven-the-measure-before-the-charge.md) | Kael Draven | 16,999 | complete |
+| [26 — Ilyan Serat — The Price of a Final Word](./26-ilyan-serat-the-price-of-a-final-word.md) | Ilyan Serat | 11,305 | complete |
 
-**Current register total:** 27/27 files meet the 10,001-word minimum; **354,539** whitespace-delimited words across the 27 registered chapter files; 0 missing and 0 below threshold. Counts are recorded from the post-expansion UTF-8 Markdown files.
+**Current register total:** 28/28 files meet the 10,001-word minimum; **365,844** whitespace-delimited words across the 28 registered chapter files; 0 missing and 0 below threshold. Counts are recorded from the post-expansion UTF-8 Markdown files.
 
 **Aldwin companion note:** Chapter 15B is a separate personal-life viewpoint expansion. It complements, and does not replace or rewrite, Chapter 15's established founding, recruitment and institutional-memory account.
 
