@@ -411,6 +411,10 @@ func test_cassian_inquiry_requires_two_independent_verified_evidence_kinds_and_s
 	var backup_speed: int = CampaignState.speed
 	CampaignState.cassian_inquiry = { "evidence": [], "offered_days": [] }
 	assert_false(CampaignState.has_cassian_inquiry_access())
+	assert_eq(CampaignState.get_cassian_confidential_summary(), "", "The 4,200 SM surety and correspondence remain sealed before both independent sources are verified.")
+	var unopened_cassian: Dictionary = Vault.characters_by_id.get("cassian_garamov", {}) as Dictionary
+	var pre_evidence_reply: String = CampaignState.generate_offline_parley_reply(unopened_cassian, "Tell me about Severic and the surety", "cassian_inquiry").to_lower()
+	assert_false(pre_evidence_reply.contains("4,200") or pre_evidence_reply.contains("2,100") or pre_evidence_reply.contains("forty-two bales"), "Ordinary parley must not disclose the hidden debt before the two-source gate.")
 	assert_false(CampaignState.record_cassian_evidence("arbitrary_story_rumour", "a convenient unverified rumour", 0.99, true), "Only the two named independently authenticated evidence types may be accepted.")
 	assert_false(CampaignState.record_cassian_evidence("factor_account_ledger", "fabricated factor ledger", 0.80, true), "An approved evidence label with invented provenance must not be accepted.")
 	assert_false(CampaignState.record_cassian_evidence("factor_account_ledger", "Merchant-factor original account ledger cross-checked against a separately retained notarial duplicate; four promissory notes and their 4,200 SM total match.", 0.90, false))
@@ -422,7 +426,14 @@ func test_cassian_inquiry_requires_two_independent_verified_evidence_kinds_and_s
 	assert_false(CampaignState.record_cassian_evidence("carrier_correspondence_copy", "A carrier's separately retained dispatch copy was matched to the independent gate-stamp register and the dated receipt sequence.", 0.70, true))
 	assert_true(CampaignState.record_cassian_evidence("carrier_correspondence_copy", "A carrier's separately retained dispatch copy was matched to the independent gate-stamp register and the dated receipt sequence.", 0.78, true))
 	assert_true(CampaignState.has_cassian_inquiry_access())
-	assert_true(CampaignState.get_cassian_confidential_summary().contains("4,200 SM"))
+	var confidential_summary: String = CampaignState.get_cassian_confidential_summary()
+	for required: String in ["four promissory instruments", "4,200 SM", "first two", "2,100 SM", "within thirty days", "forty-two bales", "Factor Hollen", "Factor Merrin", "12,000 SM", "1,900-tonne", "not proof that Merrin was Nhal's agent"]:
+		assert_true(confidential_summary.to_lower().contains(required.to_lower()), "The sealed finding must distinguish the four-note maturity, blocked wool redemption and separate Merrin warning: %s" % required)
+	var cassian: Dictionary = Vault.characters_by_id.get("cassian_garamov", {}) as Dictionary
+	assert_false(cassian.is_empty())
+	var evidence_reply: String = CampaignState.generate_offline_parley_reply(cassian, "Explain the surety and the creditor letters", "cassian_inquiry")
+	for required: String in ["four instruments", "4,200 marks", "first pair", "2,100", "thirty days", "forty-two bales", "Merrin was part of that bargain"]:
+		assert_true(evidence_reply.to_lower().contains(required.to_lower()), "Cassian's evidence-gated parley must address the verified sequence: %s" % required)
 	var snapshot: Dictionary = CampaignState.serialize_state()
 	assert_eq(int(snapshot.get("save_version", 0)), 6)
 	assert_true(CampaignState.deserialize_state(snapshot))
@@ -499,6 +510,22 @@ func test_cassian_inquiry_dispatch_adds_only_selected_authenticated_sources() ->
 		assert_false(entry.contains("cassian") or entry.contains("severic") or entry.contains("veiled court") or entry.contains("4,200"), "Private evidence must not be narrated into the public Chronicle.")
 	CampaignState.deserialize_state(backup)
 	CampaignState.speed = backup_speed
+
+func test_cassian_confidential_archive_record_preserves_the_four_note_and_distinct_factor_roles() -> void:
+	var sealed_record: Dictionary = {}
+	for card_v: Variant in Vault.story_cards:
+		var card: Dictionary = card_v as Dictionary
+		if str(card.get("id", "")) == "ext_1057":
+			sealed_record = card
+			break
+	assert_false(sealed_record.is_empty(), "The existing confidential Cassian inquiry record must remain registered.")
+	assert_eq(str(sealed_record.get("visibility", "")), "confidential", "The inquiry must remain hidden until the existing two-source gate.")
+	assert_eq(str(sealed_record.get("recordKind", "")), "confidential-campaign-inquiry")
+	var entry: String = str(sealed_record.get("entry", "")).to_lower()
+	for required: String in ["four promissory instruments", "4,200 sm", "first two", "2,100 sm", "within thirty days", "factor hollen", "forty-two bales", "factor merrin", "12,000 sm", "1,900-tonne", "not proof that merrin was nh al's agent"]:
+		assert_true(entry.contains(required), "The sealed Archive record must preserve the exact creditor chain and role distinction: %s" % required.replace("nh al", "nhal"))
+	assert_true((sealed_record.get("entityIds", []) as Array).has("cassian_garamov"))
+	assert_true((sealed_record.get("entityIds", []) as Array).has("severic_nhal"))
 
 func test_confidential_archive_and_character_topics_are_gated_and_connected() -> void:
 	var archive_source: String = FileAccess.get_file_as_string("res://ui/screens/sovereign_archive.gd")
