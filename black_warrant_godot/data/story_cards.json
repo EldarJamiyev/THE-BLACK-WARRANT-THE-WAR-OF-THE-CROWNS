@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "total": 1069,
+  "total": 1070,
   "cards": [
     {
       "id": 1,
@@ -12727,6 +12727,22 @@
         "severic_nhal"
       ],
       "locationIds": [],
+      "recordKind": "campaign-story-architecture"
+    },
+    {
+      "id": "ext_1060",
+      "tier": "extended",
+      "title": "The Lion and the Ledger War — Isolde Valemont & Maerwynn Solmere",
+      "type": "Campaign Story and Constitutional Rivalry",
+      "keys": "the lion and the ledger war, isolde valemont, maerwynn solmere, the bridge account, the measure of salt, the unpaid oath, the widow's third, three copies, valedorn, four of seven electors, elder-line charter",
+      "entry": "CAMPAIGN STORY RECORD — THE LION AND THE LEDGER WAR. A five-stage, player-contingent political rivalry begins no earlier than Campaign Day 36, after the existing Day-15 seven-stage Halvar Reckoning is resolved. The five earliest offers are separated by 270 campaign days: The Bridge Account (toll rights and maintenance liability); The Measure of Salt (revised weights, old contracts and market conversion); The Unpaid Oath (House Solmere's 1,600 sworn household men-at-arms, whose sworn total is not a deployed or ready force, plus pay receipts and verified dependants); The Widow's Third (independent dower rights against a creditor's lien, without making the widow an Elector's proxy); and Three Copies, One Question (the submitted charter copy, a later royal confirmation and an archival transcript whose relationship requires comparison). Isolde uses royal procedure and administrative accountability; Maerwynn uses private leverage, selective disclosure and coercive bargaining, but neither is omniscient and neither receives automatic victory. Maerwynn's jealousy is triggered by Isolde's ability to acknowledge a genuine error and retain voluntary support. Choices spend only selected silver and create a saved obligation/status ledger. The chain does not change claimant relationship scores, troop numbers, grain, treaties, Elector pledges or the four-of-seven Recognition rule. The charter's authenticity and legal effect remain unresolved; custody, collation, authentication, interpretation and Recognition remain separate. Every stage is conditional on the player's choice and can be delayed by earlier campaign events.",
+      "entityIds": [
+        "isolde_valemont",
+        "maerwynn_solmere"
+      ],
+      "locationIds": [
+        "valedorn_city"
+      ],
       "recordKind": "campaign-story-architecture"
     }
   ]
