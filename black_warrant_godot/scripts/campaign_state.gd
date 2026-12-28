@@ -1675,6 +1675,8 @@ func generate_offline_parley_reply(character: Dictionary, player_line: String, t
 
 	if cid == "odran_voss" and (key == "odran_nhal_rivalry" or q.contains("severic nhal") or q.contains("same source twice") or q.contains("ledger war")):
 		return _odran_nhal_parley_reply()
+	if cid in ["isolde_valemont", "maerwynn_solmere"] and (key in ["valedorn_rivalry", "valedorn_succession"] or q.contains("the lion and the ledger war") or q.contains("elder-line claim") or q.contains("solmere charter") or q.contains("queen isolde")):
+		return _valedorn_rivalry_parley_reply(cid)
 
 	if cid == "cassian_garamov" and (key == "cassian_inquiry" or q.contains("severic") or q.contains("veiled court") or q.contains("promissory") or q.contains("4,200") or q.contains("surety") or q.contains("secret debt")):
 		if has_cassian_inquiry_access():
@@ -1815,6 +1817,38 @@ func _odran_nhal_parley_reply() -> String:
 		"hold_provisional":
 			return "Odran leaves the two reports separate: \"The warning remains provisional. Delay has a cost, but an accusation made from one voice repeated twice can cost an innocent person far more.\""
 	return "Odran studies the damp edge of the carrier copy: \"Nhal and I have tested each other's methods for more than a decade. He divides obligations and information; I follow provenance until the separate records either meet or fail to meet. I have outmanoeuvred him in direct evidentiary contests, but a warning is not a verdict and I will not name a source without proof.\""
+
+func _valedorn_rivalry_parley_reply(char_id: String) -> String:
+	var stage: int = int(valedorn_rivalry.get("stage", 0))
+	var pending: int = int(valedorn_rivalry.get("pending_stage", -1))
+	var dialogue_stage: int = pending if pending >= 0 else stage - 1
+	if char_id == "isolde_valemont":
+		match dialogue_stage:
+			0:
+				return "Queen Isolde keeps the toll receipt beside the maintenance roll: \"A right to collect is not proof that the road was maintained. I will not call a liability settled until the two accounts can be read together.\""
+			1:
+				return "Queen Isolde turns the revised market measure over in her hand: \"The standard may be sound and the notice still have failed. A correct conversion does not repay a merchant who was given the terms too late.\""
+			2:
+				return "Queen Isolde closes the payroll file: \"A sworn household total is not a muster in the field. A disputed receipt is not mutiny, and a verified claim is not yet a payment.\""
+			3:
+				return "Queen Isolde leaves the widow's petition open on the table: \"Her dower is not an Elector's pledge. The court must hear her as a rights-holder, not as a useful name in somebody else's argument.\""
+			4:
+				return "Queen Isolde marks five separate headings in the archive schedule: \"Custody, collation, authentication, legal effect and Recognition are not the same finding. Four of seven Electors are still required.\""
+		return "Queen Isolde speaks with the measured restraint of an incumbent: \"The palace can keep its offices working. That does not make every royal record complete, or every constitutional question settled. The Electors must decide under the law.\""
+	if char_id == "maerwynn_solmere":
+		match dialogue_stage:
+			0:
+				return "Lady Maerwynn Solmere studies the old grant without touching its seal: \"A claim is not strengthened by asking people to accept a paper they have not examined. Read the right beside the duty that accompanied it.\""
+			1:
+				return "Lady Maerwynn lays a conversion table beside an older contract: \"A measure written in a chamber does not tell a merchant what he will receive at the stall. Publish the terms before demanding obedience to them.\""
+			2:
+				return "Lady Maerwynn closes the pay book: \"My sworn total is not a parade-ground muster. Do not turn a disputed receipt into an accusation against men whose service you have not counted.\""
+			3:
+				return "Lady Maerwynn sets the creditor's offer aside: \"The widow's property is not an Elector's coin. She will speak for herself, whether her answer pleases the Crown or my House.\""
+			4:
+				return "Lady Maerwynn asks for the custody schedule: \"Three records are not three witnesses. Name the custodian of each, compare the language and return the originals before anyone announces a conclusion.\""
+		return "Lady Maerwynn Solmere holds her copy by its unmarked edge: \"The elder-line claim must be examined, not dismissed and not declared proven for my convenience. Four of seven votes are required. I intend to make my case before them.\""
+	return ""
 
 func get_character_jurisdiction(char_id: String) -> String:
 	match char_id:
