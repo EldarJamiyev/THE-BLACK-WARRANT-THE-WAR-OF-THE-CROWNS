@@ -338,3 +338,8 @@ The current authoring and gameplay standard is consolidated in [Character Realis
 ## Talia Ordel, Arslan Temur and the Steppe water records — Volume LV
 
 [**LV — The Weir and the Ford**](./expanded-journeys/55-the-weir-and-the-ford.md) adds a three-stage, player-contingent campaign chain to the existing Godot dispatch system. It compares Ordel's Crown Sluice-Gates records with the Steppe's ford and cistern queue evidence without claiming that the watersheds connect or that one ruler controls the other's sources. The live offers are gated at Tiravel, Ordu-Tengir and Blackthorne Keep from Day 108 onward. The player funds bounded measurement, hears attributed testimony or preserves jurisdictional objections; the final decision does not change the Northern Pastures war, territory, water allocation, treaties, troops or relationship values. Archive record ext_1074; save schema remains version 6.
+
+
+## Empress Maelin Thornhart, Grand Duke Othmar and Pontiff-King Aurelian IX — Volume LVI
+
+[**LVI — The Three-Seal Crisis**](./expanded-journeys/56-the-three-seal-crisis.md) develops a modern courier packet that combines three separate instruments beneath one disputed cover sheet. The three-stage campaign uses the existing Godot dispatch, Chronicle, Archive, parley and v6 save paths. It preserves Thornwald Guest Right, Veyrmark safe-conduct and Lumenhold sanctuary as separate authorities; it does not reinterpret the First Garamov Compact's historical three seals, establish a common treaty, grant safe passage or decide the courier's guilt.
