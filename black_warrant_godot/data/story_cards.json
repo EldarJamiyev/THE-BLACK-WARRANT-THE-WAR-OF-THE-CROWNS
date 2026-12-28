@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "total": 1081,
+  "total": 1082,
   "cards": [
     {
       "id": 1,
@@ -13014,6 +13014,37 @@
         "tiravel",
         "krakens_reach",
         "silvercross"
+      ],
+      "recordKind": "campaign-arc"
+    },
+    {
+      "id": "ext_1081",
+      "tier": "extended",
+      "title": "The Lines They Refuse to Cross — Ten Lives Under the Cost of Holding a Line",
+      "type": "Ten-Character Campaign Saga",
+      "keys": "The Lines They Refuse to Cross; Garran Veld; Malcolm Greymark; Gareth Blackthorn; Roderic Vale; Benedict Crownhall; Oswin Fletcher; Brynn Calder; Severan Korr; Hadran Keld; Haldor Skarn; Thornwald Guest Right; Domain security; Black Banner jurisdiction; cavalry readiness; military payroll; archery stores; Crowned Raven standard; Frostgate; Greybridge; Sea-Wolf Cove; Articles of the Sea",
+      "entry": "THE LINES THEY REFUSE TO CROSS is a ten-character, three-stage, player-contingent follow-on cycle in the existing Ten Witnesses CampaignState controller. It adds 30 location-gated stages and 90 choices for Marshal Severan Korr, Garran Veld, Ser Malcolm Greymark, Ser Gareth Blackthorn, Lord Roderic Vale, Master Benedict Crownhall, Ser Oswin Fletcher, Ser Brynn Calder, Grand Constable Hadran Keld and Jarl Haldor Skarn. The first eligibility days are 238, 250, 262, 274, 286, 298, 310, 322, 334 and 346 respectively; each stage follows at least four days after the previous resolution. Severan's story retrospectively audits the already-established Day 41 Frostgate and Day 48 Greybridge reports; it does not create a new battle or change either result.\n\nThe arcs develop: Guest Right and anger; Domain Warden/Black Banner jurisdiction; Gareth's permanent three-finger loss and practical instruction within the separate Edran Academy/Aldwin formation authorities; Roderic's horse condition and cavalry task readiness; Benedict's wage/Family Compact receipt reconciliation under Ysabet Marlowe's treasury control; Oswin's inspected arrow stock and sustainable timber; Brynn's Crowned Raven custody, sightlines and bearer safety; Hadran's imperial readiness within the First Garamov Compact; and Haldor's bounded harbour authority under the Articles of the Sea. The Haldor viewpoint is the separate 14,390-word Chapter 28, not a replacement for 'The Chair Moved Three Inches'.\n\nHard invariants: Domain security remains 700 and separate from the 1,000 sworn Black Banner and Garam's conventional Imperial Army; cavalry and horsemaster billets and the campaign-mount pool are not double-counted; Oswin's 120 service bows, 24 reserve bows, 18,000 prepared arrows and 6,000 spare shafts remain targets, not added inventory; Benedict cannot allocate treasury funds; Gareth cannot waive Edran's exams or Aldwin's formations; Brynn is not field commander; Hadran cannot enter the Domain without Eldar's express permission and mission scope; Haldor does not acquire the Cove garrison, a fleet, succession or new maritime law. All 90 choices have zero SM cost and add no money, grain, troops, horses, arrows, routes, offices, rights, treaties, relationships, Elector votes, legal verdicts or predetermined campaign outcomes. SAVE_VERSION remains 6; the original Ten Witnesses remains Archive ext_1080.",
+      "entityIds": [
+        "severan_korr",
+        "garran_veld",
+        "malcolm_greymark",
+        "gareth_blackthorn",
+        "roderic_vale",
+        "benedict_crownhall",
+        "oswin_fletcher",
+        "brynn_calder",
+        "hadran_keld",
+        "haldor_skarn"
+      ],
+      "locationIds": [
+        "frostgate",
+        "greybridge",
+        "thornhall",
+        "stags_leap",
+        "blackthorne_keep",
+        "wolfcross",
+        "rimegard",
+        "seawolf_cove"
       ],
       "recordKind": "campaign-arc"
     }
