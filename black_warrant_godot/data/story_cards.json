@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "total": 1068,
+  "total": 1069,
   "cards": [
     {
       "id": 1,
@@ -12713,6 +12713,20 @@
       "locationIds": [
         "blackthorne_keep"
       ],
+      "recordKind": "campaign-story-architecture"
+    },
+    {
+      "id": "ext_1059",
+      "tier": "extended",
+      "title": "The Ledger War — Odran Voss and Severic Nhal",
+      "type": "Pre-Campaign Rivalry and Playable Campaign Dispatch",
+      "keys": "odran_voss, severic_nhal, ledger war, counter-watch, counter-intelligence, evidentiary law, source independence, provenance, custody, creditor assignment, pledged goods, winter allocation, same source twice",
+      "entry": "PRE-CAMPAIGN RIVALRY DOSSIER — THE LEDGER WAR. Master Odran Voss and Master Severic Nhal have tested one another's methods for more than a decade before Campaign Day 1. Their first encounter is professional cooperation over a disputed grain account: Odran separates physical loss, measurement and custody while Severic traces the commercial obligations. Respect becomes hostility after a witness's financial vulnerability is used to make testimony unsafe. Later contests turn on three separate release authorities, reports that appear independent but share a possible origin, pledged stock delayed by competing claims, and the extra records created when a compartmentalised channel changes hands. Odran consistently wins the direct provenance and evidentiary contests by narrowing each question to what can actually be proved. Severic remains dangerous through distributed obligations, delay and collateral hardship, not omniscience or command of the whole Veiled Court. Every victory leaves a material cost: unpaid carriers, delayed goods, damaged credit and time that cannot be returned. The rivalry does not establish an automatic conviction, a complete network map, a new office or a change to any character's knowledge.\n\nPLAYABLE CAMPAIGN DISPATCH — CAMPAIGN DAY 14: Odran presents two reports whose matching wording and sequence may indicate a common source rather than independent corroboration. The player may fund a sealed comparison of original documents and custody marks, refer the narrow custody question to the competent court, or preserve the warning provisionally. The selected response is saved and reflected in Odran's later parley. It does not identify a source, disclose a protected inquiry, create a legal verdict or change troop strength, grain stock, electoral standing or faction hierarchy.",
+      "entityIds": [
+        "odran_voss",
+        "severic_nhal"
+      ],
+      "locationIds": [],
       "recordKind": "campaign-story-architecture"
     }
   ]

@@ -95,9 +95,13 @@ A coherent arc may involve growth, deterioration, hardening, reconciliation, ren
 ## Tier II — Major arcs
 
 ### Odran Voss
-**Anchor:** Founding recruiter and senior intelligence figure; corroboration discipline; unresolved identities and incomplete Graveglass statement.
+**Anchor:** Founding recruiter and senior intelligence figure; human-source collection, source protection, provenance verification and operational counter-intelligence; corroboration discipline; unresolved identities and incomplete Graveglass statement.
 
-**Arc:** source protection → urgent pressure to act before certainty → scrutiny of his own inference → accountability for secrecy’s human cost.
+**Long rivalry:** Odran and Severic Nhal have tested one another's methods for more than a decade. Their relationship began in useful professional cooperation, deteriorated through the manipulation of a witness's financial vulnerability, and became a sustained contest over source independence, custody, creditor obligations and the legal meaning of an authentic document. Odran consistently dominates the direct tactical and evidentiary confrontations. Severic survives by distributing obligations, imposing delay and making innocent participants bear costs—not by becoming a better investigator or commanding the whole Veiled Court.
+
+**Specific blind spot:** Odran's trust in the Garamov family causes him to accept a genuine family authorization at face value when he has no independent evidence connecting its use to Cassian's later compromise. This is a bounded failure of scope and trust, not a general collapse of his judgement. The protected Cassian inquiry remains inaccessible until the existing evidence, confession or formal-exposure requirements are met.
+
+**Arc:** source protection → rivalry with a leverage operator who exploits legal and material gaps → urgent pressure to act before certainty → scrutiny of his own inference and trust → accountability for secrecy’s human cost.
 
 **Question:** How does a protector act before certainty without turning uncertainty into guilt?
 
@@ -141,9 +145,11 @@ A coherent arc may involve growth, deterioration, hardening, reconciliation, ren
 ## Tier III — Antagonistic and supporting arcs
 
 ### Severic Nhal
-**Anchor:** Veiled Court agent; coercive surety leverage; upper hierarchy undisclosed.
+**Anchor:** Ashen High Inquisitor and Veiled Agent; coercive surety leverage; personal operational access is limited; upper Veiled Court hierarchy and direct patrons remain undisclosed.
 
-**Arc:** compartmentalized leverage → people refuse predictable compliance → evidence and exposure test deniability.
+**Long rivalry:** More than a decade of professional conflict with Odran Voss, beginning in mutual respect and ending in open hostility. Severic repeatedly loses direct provenance and evidentiary contests, but uses divided obligations, intermediaries, delayed remedies and collateral financial pressure to preserve leverage outside the narrow case Odran can prove. The repeated defeats damage his standing and channels; they do not make Odran omniscient or collapse the entire Veiled Court.
+
+**Arc:** compartmentalized leverage → repeated evidentiary defeats → people refuse predictable compliance → pride and retaliation damage useful channels → evidence and exposure test deniability.
 
 **Question:** What happens when a system built on dependence meets genuine conviction?
 
