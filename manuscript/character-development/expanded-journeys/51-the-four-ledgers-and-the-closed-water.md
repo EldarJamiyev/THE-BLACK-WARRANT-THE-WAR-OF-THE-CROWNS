@@ -37,7 +37,7 @@ His blind spot: a rule applied by one fleet, beyond its own waters and without a
 
 ### Elsbeth of Goldmere — No Grain Under Compulsion
 
-Elsbeth argues that Hakon's order turns protection into tribute. A Goldmere merchant would have to accept a foreign inspection authority before exercising a contract over Goldmere grain. A countess who cannot decide how her harvest is sold is a countess only in name.
+Elsbeth is one of Valedorn's Seven Electors, giving her a constitutional voice beyond Goldmere's harvest and warrants. Her electoral standing and her grain authority are distinct: a vote cannot release a cargo, and a warrant cannot command a fleet. She argues that Hakon's order turns protection into tribute. A Goldmere merchant would have to accept a foreign inspection authority before exercising a contract over Goldmere grain. A countess who cannot decide how her harvest is sold is a countess only in name.
 
 She suspends Goldmere food-export warrants to Skeld-linked buyers and routes. The restriction lasts for years. It is not a theatrical gesture or a brief tariff. It disrupts contracts, drives up prices, strands crews, weakens credit and leaves households paying for an argument they cannot influence.
 
