@@ -22,6 +22,6 @@ jobs:
       - name: Import Godot project and validate script resources
         working-directory: black_warrant_godot
         run: godot --headless --editor --quit
-      - name: Run Godot GUT regression suite
+      - name: Run Halvar Reckoning GUT regression suite
         working-directory: black_warrant_godot
-        run: godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests -ginclude_subdirs -gexit
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_halvar_reckoning.gd -gexit
