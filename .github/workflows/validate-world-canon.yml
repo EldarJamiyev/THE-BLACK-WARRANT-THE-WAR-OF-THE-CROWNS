@@ -43,6 +43,9 @@ jobs:
       - name: Run Dossier and Archive Integrity GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_dossier_archive_integrity.gd -gexit
+      - name: Run Six-Character Winter Ledger GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_six_character_winter_ledger.gd -gexit
       - name: Run Eldar Canon GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_eldar_canon.gd -gexit

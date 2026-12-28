@@ -61,7 +61,7 @@ The six movements, central conflicts, five succession claims, seven Electors, fi
 <td width="50%" valign="top">
 <a href="./CHARACTER_GUIDE.md"><img src="./assets/art/characters/eldar-and-aliya.jpg" alt="Eldar Garamov and Aliya Jamiyeva" width="100%" /></a>
 <h3>03 · The people</h3>
-All 128 registered characters, with expandable biographies, roles, relationships, attributes, milestones and portrait references.
+All 130 registered characters, with expandable biographies, roles, relationships, attributes, milestones and portrait references.
 <p><a href="./CHARACTER_GUIDE.md"><strong>MEET THE CAST →</strong></a></p>
 </td>
 <td width="50%" valign="top">
@@ -129,7 +129,7 @@ Valedorn is the kingdom and High Capital where the High Throne sits; it is not a
 
 <div align="center">
 
-| **128** | **120** | **13** | **190** | **1,077** |
+| **130** | **120** | **13** | **190** | **1,078** |
 |:---:|:---:|:---:|:---:|:---:|
 | Characters | Settlements | Polities | Routes | Story Cards |
 
@@ -141,8 +141,8 @@ These are current records in the committed Godot data vault—not claims that ev
 
 The reader guides are generated from the committed source records. Use the original files when you need the full structured data:
 
-- [1,077 Story Cards](./black_warrant_godot/data/story_cards.json)
-- [128 character records](./black_warrant_godot/data/characters.json)
+- [1,078 Story Cards](./black_warrant_godot/data/story_cards.json)
+- [130 character records](./black_warrant_godot/data/characters.json)
 - [120 settlements, 13 polities and 190 routes](./black_warrant_godot/data/locations.json)
 - [Complete manuscript index](./manuscript/INDEX.md)
 

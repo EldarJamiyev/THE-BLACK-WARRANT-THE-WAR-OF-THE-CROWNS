@@ -5,7 +5,7 @@ Obey [AGENTS.md](./AGENTS.md) and [ELDAR_GARAMOV_CANON.md](./ELDAR_GARAMOV_CANON
 ## 1. Character GLB Preservation & Original Design Laws
 - **Character GLB Preservation Lock:** ALL existing character `.glb` skins, mesh identities, and textures are canonical and CORRECT. Never replace, swap, regenerate, or alter any character `.glb` skin unless explicitly instructed by the user. Fix characters exclusively via rigging, skinning, procedural animation/pose calibration, pedestal-island stripping, runtime shader/lighting calibration, and consistent cross-scene loading via `Vault.get_character_glb(char_id)`.
 - **Original Design Only:** Never reference, cite, or imitate external commercial game titles in code, comments, UI, or docs.
-- **Canon Vault (`SAVE_VERSION = 6`):** `128` characters (Eldar `99/100`), `120` settlements, `13` polities (`Aurevannis` capital of Ashen Empire), `190` corridors, `1,077` Story Cards, `40` MP3 songs.
+- **Canon Vault (`SAVE_VERSION = 6`):** `130` characters (Eldar `99/100`), `120` settlements, `13` polities (`Aurevannis` capital of Ashen Empire), `190` corridors, `1,078` Story Cards, `40` MP3 songs.
 
 ## 2. Coordinate, Rigging & Performance Laws (Zero Guessing)
 - Godot 4 is Right-Handed Y-Up (`-Z` forward, `+Y` up, `+X` right); Blender is Z-Up (`-Y` forward). Use `TransformOracle` (`res://src/math/transform_oracle.gd`) for orthonormal Basis/Quaternion math (`absf(basis.determinant() - 1.0) < 0.002`).

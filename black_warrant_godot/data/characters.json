@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "count": 128,
+  "count": 130,
   "eldarCanon": "Eldar Garamov is 99/100 absolute peak-human in honour, command, martial mastery, intelligence, discipline, and resolve — strictly grounded and non-supernatural.",
   "characters": [
     {
@@ -485,7 +485,6 @@
         "ext_1022",
         "ext_1056",
         "ext_1076"
-      
       ],
       "dossierStats": {
         "honour": 71,
@@ -635,7 +634,6 @@
         "ext_411",
         "ext_573",
         "ext_1076"
-      
       ],
       "dossierStats": {
         "honour": 77,
@@ -6412,6 +6410,125 @@
         }
       ],
       "peakCanon": null
+    },
+    {
+      "id": "corvin_garamov",
+      "name": "Lord Corvin Garamov",
+      "title": "Collateral Garamov · The Unacknowledged Obligation",
+      "epithet": "The Collateral Name",
+      "polityId": "garamov_domain",
+      "locationId": "",
+      "role": "collateral_kin",
+      "age": null,
+      "atBlackthorneDay1": false,
+      "isEldar": false,
+      "artPath": "",
+      "summary": "Lord Corvin Garamov is a collateral kinsman behind Serella in the Dynastic Register. At Eldar's age twenty-two, Eldar sacrificed a major personal advancement to rescue Corvin from a serious private crisis; Corvin dismissed the act as an obligation that had never been acknowledged. His exact parentage, the nature of that crisis and his present residence remain unrecorded. Factor Osvan Pell and Master Severic Nhal now exploit small, flattering credit arrangements and wounded status without needing Corvin to declare a succession claim.",
+      "quote": "A favor does not become a debt because strangers decide what it meant.",
+      "stats": {
+        "honour": 50,
+        "command": 50,
+        "diplomacy": 50,
+        "intrigue": 50,
+        "stewardship": 50,
+        "martial": 50,
+        "resolve": 50
+      },
+      "traits": [
+        "Proud",
+        "Status-conscious",
+        "Defensive about private obligations"
+      ],
+      "peakCanon": null,
+      "biography": "Lord Corvin Garamov is a collateral kinsman of House Garamov. His exact parentage, age and present residence are deliberately unrecorded. The Dynastic Register places him behind Serella; that position does not make him a rival heir or give him an independent claim.\n\nWhen Eldar was twenty-two, Eldar sacrificed a major personal advancement to rescue Corvin from a serious private crisis. Corvin dismissed the sacrifice as an unacknowledged obligation. The nature of the crisis remains private and is not to be invented as a criminal conspiracy, inheritance dispute or public scandal.\n\nCorvin's vulnerability is status as much as money. Factor Osvan Pell offers convenient credit and careful recognition; Master Severic Nhal acquires or uses the claims to make a private household obligation appear to be a dynastic grievance. The actual principal, maturity, collateral and assignment terms remain matters for authenticated documents, not authorial guesswork.\n\nCorvin is not a predetermined traitor. His pride can make him an instrument of outside creditors without requiring him to commit treason. His meaningful choice is whether to disclose the account, authenticate the claims and take responsibility for his own terms rather than asking Eldar to rescue him a second time.",
+      "biographyStatus": "authored-development",
+      "primaryArchiveRecordId": "ext_1077",
+      "archiveRecordIds": [
+        "ext_1077"
+      ],
+      "dossierStats": {
+        "honour": 50,
+        "command": 50,
+        "diplomacy": 50,
+        "intrigue": 50,
+        "stewardship": 50,
+        "martial": 50,
+        "resolve": 50
+      },
+      "dossierStatsBasis": "Unscored neutral placeholder only; no canon numeric ability profile is established and these values are not used by campaign simulation.",
+      "specialisms": [
+        "Collateral dynastic standing",
+        "Private household account exposure",
+        "Creditor assignment and documentary provenance"
+      ],
+      "relationships": [
+        {
+          "targetId": "eldar_garamov",
+          "description": "Collateral cousin. Eldar sacrificed a major personal advancement at age twenty-two to rescue Corvin from a serious private crisis; Corvin dismissed the sacrifice as an unacknowledged obligation."
+        },
+        {
+          "targetId": "serella_garamov",
+          "description": "Corvin stands behind Serella in the Dynastic Register. This is a registered order, not an automatic rivalry or a claim against her."
+        }
+      ]
+    },
+    {
+      "id": "zarek_shivergaol",
+      "name": "Zarek Shivergaol",
+      "title": "Bitterglass Custody Warden · The Man Who Signed Twice",
+      "epithet": "The Man Who Signed Twice",
+      "polityId": "garam",
+      "locationId": "rimegard",
+      "role": "custody_officer",
+      "age": null,
+      "atBlackthorneDay1": false,
+      "isEldar": false,
+      "artPath": "",
+      "hiddenUntilEvidence": true,
+      "summary": "Zarek Shivergaol is the former senior Warden of Bitterglass custody, concealed inside Bastian Harrow's Rimegard retinue on Campaign Day 1. He signed an irregular custody transfer concerning Elira Garamov and later certified a corrected register that obscured a gap in the custody sequence. He did not carry out or witness the killing. His identity is withheld from the player until an independently held Rimegard duty return is matched against at least two existing evidence fragments.",
+      "quote": "I signed what I knew was irregular. I will not tell you I saw what I did not see.",
+      "stats": {
+        "honour": 50,
+        "command": 50,
+        "diplomacy": 50,
+        "intrigue": 50,
+        "stewardship": 50,
+        "martial": 50,
+        "resolve": 50
+      },
+      "traits": [
+        "Methodical",
+        "Risk-averse",
+        "Procedurally exacting",
+        "Complicit through omission"
+      ],
+      "peakCanon": null,
+      "biography": "Zarek Shivergaol served as a senior custody Warden at Bitterglass. He was not the prison network's commander and did not hold Harrow's military or political authority. His office concerned keys, gates, cell registers, meal counts, injury returns and the custody entries by which a prisoner passed from one responsible officer to another.\n\nHe learned his trade through stores and gatehouses rather than the command tent. He could tell a frequently used key by the wear on its teeth, distinguish a forced hasp from a badly seated bolt, and notice when a prisoner count changed without a corresponding meal issue or witnessed handover. His professional rule was simple: a prisoner must be accounted for at every transfer, because a person who disappears between two signatures has ceased to belong to any law.\n\nDuring Elira Garamov's custody at age twenty-seven, an instruction connected to Bastian Harrow's ordered transfer reached Zarek without the supporting custody material required by ordinary procedure. Zarek recognized the irregularity. He signed the movement register anyway, telling himself that the missing authority would be regularized afterward. When the record was later amended to represent a continuous chain, Zarek certified the correction rather than disclose the gap. This is his culpable act: he knowingly made an incomplete custody sequence appear administratively regular.\n\nZarek did not physically kill Elira, did not witness the killing and cannot identify the method or the person who delivered the fatal act. He cannot authenticate every Field Names Ledger fragment, supply an exact transfer date or site, or speak for officers whose actions he did not observe. His evidence is narrower and more useful: his own signature, the procedural defect he recognized, the custody count he recorded and the correction he certified. Each must be checked against separate records and witnesses.\n\nAfter the killing, Zarek's position became a trap of his own making. He could expose the irregularity only by admitting that he had knowingly certified it. Harrow's remaining network kept him close inside the Rimegard retinue under an unremarkable administrative role. Harrow's protection is conditional: the Warden remains useful while silent and dangerous if he speaks. Halvar Garamov may seek him as a target; Odran Voss needs him alive, uncoerced and corroborated. Zarek fears not only death but being made to claim more than he knows, thereby destroying the one account he can honestly give.\n\nThe name is author-known but not public campaign knowledge. The player can identify him only after at least two existing evidence fragments are joined to an independently held Rimegard duty return and the player authorizes that check. Identification is not proof of murder or a completed case. Zarek may survive, refuse, lie, give an incomplete account, or be lost before testimony; no ending is guaranteed.",
+      "biographyStatus": "authored-development",
+      "primaryArchiveRecordId": "",
+      "archiveRecordIds": [],
+      "dossierStats": {
+        "honour": 50,
+        "command": 50,
+        "diplomacy": 50,
+        "intrigue": 50,
+        "stewardship": 50,
+        "martial": 50,
+        "resolve": 50
+      },
+      "dossierStatsBasis": "Unscored neutral placeholder only; no canon numeric ability profile is established and these values are not used by campaign simulation.",
+      "specialisms": [
+        "Bitterglass custody registers",
+        "Key and handover control",
+        "Witness testimony bounded by personal observation",
+        "Administrative complicity and self-incrimination"
+      ],
+      "relationships": [
+        {
+          "targetId": "odran_voss",
+          "description": "Odran seeks Zarek alive as a witness whose own culpable signature must be corroborated; he is not entitled to invent a confession."
+        }
+      ]
     }
   ]
 }

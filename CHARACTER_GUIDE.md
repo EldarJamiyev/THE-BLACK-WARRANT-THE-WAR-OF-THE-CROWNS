@@ -1,7 +1,7 @@
 # The People of The Black Warrant
 ## Complete character register
 
-> **128 canonical character records · expandable dossiers · sourced from the committed Godot data vault**
+> **130 canonical character records · expandable dossiers · sourced from the committed Godot data vault**
 
 This is the reader-facing index to the people of *The Black Warrant: The War of the Crowns*. Every dossier is generated from the current `black_warrant_godot/data/characters.json` record. It preserves the source biography and the fields actually present. Missing information is deliberately left unspecified rather than invented.
 
@@ -28,7 +28,7 @@ This is the reader-facing index to the people of *The Black Warrant: The War of 
 - **Master Severic Nhal** — The Veiled Court's Hand · Discreet Intermediary.
 - **Veyra Sorn** — The Ashen Voice · Leader of the People's Rising.
 
-## All 128 dossiers
+## All 130 dossiers
 
 Open one name at a time. The register is grouped by polity so the cast reads as a living world rather than an alphabetical wall.
 
@@ -6578,3 +6578,36 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 ---
 
 *The complete structured record—including identifiers, role codes, archive references and all source fields—is preserved in [characters.json](./black_warrant_godot/data/characters.json).*
+
+
+<details>
+<summary><strong>Lord Corvin Garamov</strong> — Collateral Garamov · The Unacknowledged Obligation</summary>
+**Role:** collateral kin · **Polity:** Garamov Domain · **Recorded location:** Not recorded
+**At a glance**
+
+A collateral kinsman behind Serella in the Dynastic Register. Eldar sacrificed a major personal advancement at age twenty-two to rescue Corvin from a serious private crisis; Corvin dismissed the act as an unacknowledged obligation. His exact parentage, age, residence and the nature of the crisis remain unrecorded.
+### Biography
+
+Corvin's vulnerability is status as much as money. Factor Osvan Pell offers manageable credit and careful recognition; Master Severic Nhal uses creditor assignment to make a private household obligation appear to be a dynastic grievance. The principal, maturity, collateral and assignment terms must be established from authenticated documents. Corvin is not a predetermined traitor or claimant. His meaningful choice is whether to expose the account, authenticate it and take responsibility for his own terms rather than asking Eldar to rescue him again.
+**Biography status:** authored development
+**Primary Story Card:** #ext_1077
+**Record ID:** `corvin_garamov`
+</details>
+
+---
+
+<details>
+<summary><strong>Zarek Shivergaol</strong> — Bitterglass Custody Warden · The Man Who Signed Twice</summary>
+**Role:** former custody officer · **Polity:** Garam Empire · **Recorded location:** Rimegard (Campaign Day 1, concealed in Harrow's retinue)
+**Information boundary:** Author-known identity. The player-facing identity remains withheld until two existing evidence fragments are matched against an independently held Rimegard duty return and the player authorizes that check.
+### Biography
+
+Zarek was a senior custody Warden at Bitterglass, responsible for keys, gates, cell registers, meal counts, injury returns and the custody entries between responsible officers. During Elira Garamov's custody at age twenty-seven, an instruction connected to Bastian Harrow's ordered transfer arrived without the supporting custody material required by ordinary procedure. Zarek recognized the irregularity but signed the movement register anyway, telling himself the missing authority would be regularized afterward. He later certified a correction that made the custody sequence appear continuous.
+
+That is his culpable act: he knowingly made an incomplete custody sequence appear administratively regular. Zarek did not physically kill Elira, did not witness the killing and cannot identify the method or the person who delivered the fatal act. His testimony is limited to his signature, the procedural defect he recognized, the custody count and the correction he certified. Each must be tested against independent records and testimony.
+
+Harrow's remaining network keeps Zarek close in Rimegard under an unremarkable administrative role. Odran Voss needs him alive and uncoerced; Halvar may prefer vengeance to a trial. Zarek may survive, refuse, lie, give an incomplete statement or be lost before testimony. His identification is not a conviction.
+**Biography status:** authored development · identity-gated in campaign
+**Archive visibility:** no public character Archive link before the two-source player choice
+**Record ID:** `zarek_shivergaol`
+</details>
