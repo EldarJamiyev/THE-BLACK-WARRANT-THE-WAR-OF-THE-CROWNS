@@ -467,7 +467,7 @@ The three recurring records are Elira Garamov's fragmentary Field Names Ledger, 
 
 These connections are carried by the single player-contingent Winter Ledger cycle. They do not create numeric relationship deltas, private NPC memories, automatic trust, new commands or completed campaign outcomes.
 
-## Volume LXIII — The Price of the Causeway: professional pressure points
+## Volume LXIV — The Price of the Causeway: professional pressure points
 
 These edges are authorial relationship directions surfaced in the ten dossiers. They are not pre-written trust, affection, loyalty, respect or resentment changes. The relationship-state system remains event-driven; a witnessed action must justify any later score change.
 
