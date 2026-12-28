@@ -240,8 +240,8 @@ func populate(ch: Dictionary) -> void:
 	footer_hb.add_child(b_back)
 
 	var b_locate := Button.new()
-	b_locate.text = "Locate on Atlas" if not target_loc_id.is_empty() else "Location Not Recorded"
-	b_locate.disabled = target_loc_id.is_empty()
+	b_locate.text = "Locate on Atlas" if not loc_id.is_empty() else "Location Not Recorded"
+	b_locate.disabled = loc_id.is_empty()
 	b_locate.custom_minimum_size = Vector2(168, 36)
 	b_locate.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	UITokens.apply_gold_cta_style(b_locate)

@@ -2,8 +2,8 @@ extends GutTest
 ## Regression coverage for player-facing dossier completeness and Archive integrity.
 
 func test_roster_has_minimum_player_facing_identity() -> void:
-	assert_eq(Vault.characters.size(), 128)
-	assert_eq(Vault.story_cards.size(), 1077)
+	assert_eq(Vault.characters.size(), 130)
+	assert_eq(Vault.story_cards.size(), 1078)
 	var seen: Dictionary = {}
 	for ch_v: Variant in Vault.characters:
 		var ch: Dictionary = ch_v as Dictionary
@@ -14,7 +14,10 @@ func test_roster_has_minimum_player_facing_identity() -> void:
 		assert_false(str(ch.get("summary", "")).strip_edges().is_empty(), "Every character needs a concise dossier identity: %s" % cid)
 		assert_true(typeof(ch.get("dossierStats", null)) == TYPE_DICTIONARY, "Every character needs a dossier aptitude profile: %s" % cid)
 		assert_true(typeof(ch.get("specialisms", null)) == TYPE_ARRAY, "Every character needs role-specific specialisms: %s" % cid)
-		assert_false(str(ch.get("primaryArchiveRecordId", "")).is_empty(), "Every roster character needs an Archive record: %s" % cid)
+		if bool(ch.get("hiddenUntilEvidence", false)):
+			assert_true(str(ch.get("primaryArchiveRecordId", "")).is_empty(), "Evidence-gated identities must not leak through a public Archive record: %s" % cid)
+		else:
+			assert_false(str(ch.get("primaryArchiveRecordId", "")).is_empty(), "Every public roster character needs an Archive record: %s" % cid)
 
 func test_korvin_is_a_normal_roster_entry_with_his_approved_portrait() -> void:
 	assert_true(Vault.characters_by_id.has("korvin_varga"))
@@ -51,6 +54,9 @@ func test_repaired_character_records_match_their_named_subjects() -> void:
 func test_archive_contains_a_registered_record_for_every_character() -> void:
 	for ch_v: Variant in Vault.characters:
 		var ch: Dictionary = ch_v as Dictionary
+		if bool(ch.get("hiddenUntilEvidence", false)):
+			assert_true(str(ch.get("primaryArchiveRecordId", "")).is_empty(), "Hidden identities must remain unlinked until corroborated: %s" % str(ch.get("id", "")))
+			continue
 		var record_id: String = str(ch.get("primaryArchiveRecordId", ""))
 		var found: bool = false
 		for card_v: Variant in Vault.story_cards:
@@ -104,7 +110,7 @@ func test_all_profiles_are_explicitly_classified_by_biography_depth() -> void:
 			authored_development += 1
 	assert_eq(source_backed, 98)
 	assert_eq(identity_only, 26)
-	assert_eq(authored_development, 4)
+	assert_eq(authored_development, 6)
 
 func test_dossier_back_navigation_preserves_origin_context() -> void:
 	var main_source: String = FileAccess.get_file_as_string("res://scripts/main_ui.gd")
