@@ -353,7 +353,10 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 
 Grand Vizier of the Aurevannis Chancery · Ashen Treasury is recorded as chancellor within Ashen Empire; current seat: Aurevannis. The in-game register does not yet contain a longer verified biography.
 [View portrait / artwork](<./assets/art/characters/Vizier%20Zahra%20al-Khalid%20%E2%80%94%20Grand%20Vizier%20of%20the%20Aurevannis%20Chancery%20%C2%B7%20Ashen%20Treasury.jpeg>)
-**Biography status:** identity-and-office-only
+**Biography status:** source-backed; grounded in the Peak Six character bible
+**Primary Story Card:** #ext_1037
+**Related Story Cards:** #ext_1037, #ext_1080
+**Record ID:** `haldor_skarn`
 ### Recorded attributes
 
 | Attribute | Value |
@@ -4517,7 +4520,7 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 **Role:** local sovereign · **Polity:** Skeld Maritime Empire · **Recorded location:** Sea-Wolf Cove
 **At a glance**
 
-Harbour Jarl of Sea-Wolf Cove · Keeper of the Articles is recorded as local sovereign within Skeld Maritime Empire; current seat: Sea-Wolf Cove. The in-game register does not yet contain a longer verified biography.
+Jarl Haldor Skarn is forty-nine at Campaign Day 1 and serves as Harbour Jarl of Sea-Wolf Cove and Keeper of the Articles. He presides over local harbour custom and hearings assigned to his office under the Articles of the Sea. His authority remains local and bounded; he does not command the village garrison or an independent fleet. Haldor lives with a variable chronic inflammatory joint condition. Physicians can describe pain, swelling, stiffness, fatigue and changes in range of movement without modern diagnostic certainty. He adapts daily routines and can delegate physical inspection without automatically transferring acceptance, hearing or berth-allocation authority. His central concern is that Sea-Wolf Cove remain a functioning community under its existing law.
 [View portrait / artwork](<./assets/art/extended/steward-skeld.jpg>)
 **Biography status:** identity-and-office-only
 ### Recorded attributes
