@@ -49,6 +49,14 @@ The pre-game record is expanded in [The Years of the Fractured Crown](../manuscr
 
 The associated court rivalries are also pre-Aldric: Isolde and Elenora's palace-access dispute; Garrick Vane's refusal and the separate roles of Edwyn Marr and Othric Pell; Rovan and Eldar's existing Frostgate Outer Hall armed peace; Darius/Roderic/Eldar's unresolved road-mandate disagreement; Cassian/Nhal's protected information path; and Elsbeth/Veyra's conflict over grain release and local grievances. These are undated where the source chronology is undated. The volume adds no exact calendar year, new casualty total, extra army, new treaty or secret identity disclosure.
 
+### The Iron Trinity — six winters of rivalry before Campaign Day 1
+
+The new historical supplement [The Iron Trinity — Six Winters of Blood Debt](../manuscript/character-development/expanded-journeys/36-the-iron-trinity.md) establishes a sustained Darius Varkhan–Roderic Vael rivalry with Eldar Garamov as the third sovereign power. The relative sequence runs from the first refusal of an open-ended emergency command, through the Winter Axle dispute, rival military musters and a fatal but incompletely documented frontier clash, into the already-established Frostgate coalition standoff and the succession-era consultation recorded in **The Map Within the Order**.
+
+The fatal crossing adds one confirmed death, but no unsupported casualty total, responsible commander or hidden sponsor. Its surviving Ashen, Vael and Garamov records disagree about the scope of the orders and the first unlawful act. This incident is distinct from Widow's Notch, Greybridge, the later War of the Black Stair and the later War of the Crown and the Compact. Veyr/Salk remain unidentified; no link to Vhalzareth, the Severed Legions or the Veiled Court is established.
+
+The three military displays are demonstrations, not extra battles. Darius's theatre force remains constrained by the established sustainable-theatre estimate; Roderic's 5,500-veteran House Vael core remains distinct from the 10,000-person Frostgate coalition; Eldar's 1,000 sworn Banner remain distinct from Domain security and are not presumed to be simultaneously deployed. No treaty, garrison, command transfer or campaign outcome is created by the pre-campaign sequence.
+
 **Day 1 carry-forward:** These histories do not automatically reduce the opening treasury, grain, Banner strength, garrison, population or readiness. They do not move the later playable wars: War of the Black Stair (Campaign Day 35), War of the Crown and the Compact (Day 58), War of the Four Ledgers (Day 82) and War of the Northern Pastures (Day 107).
 
 ## 3. Campaign calendar
