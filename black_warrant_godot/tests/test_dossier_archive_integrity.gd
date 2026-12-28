@@ -3,7 +3,7 @@ extends GutTest
 
 func test_roster_has_minimum_player_facing_identity() -> void:
 	assert_eq(Vault.characters.size(), 128)
-	assert_eq(Vault.story_cards.size(), 1067)
+	assert_eq(Vault.story_cards.size(), 1069)
 	var seen: Dictionary = {}
 	for ch_v: Variant in Vault.characters:
 		var ch: Dictionary = ch_v as Dictionary
@@ -513,3 +513,85 @@ func test_confidential_archive_and_character_topics_are_gated_and_connected() ->
 	var academy_reply: String = CampaignState.generate_offline_parley_reply(Vault.characters_by_id["edran_thalen"], "Discuss lessons", "academy_lesson")
 	assert_true(household_reply.to_lower().contains("precedence"))
 	assert_true(academy_reply.contains("Eleven strong marks"))
+
+func test_odran_severic_rivalry_card_is_public_safe_and_linked_to_both_dossiers() -> void:
+	var rivalry_card: Dictionary = {}
+	for card_v: Variant in Vault.story_cards:
+		var card: Dictionary = card_v as Dictionary
+		if str(card.get("id", "")) == "ext_1059":
+			rivalry_card = card
+			break
+	assert_false(rivalry_card.is_empty(), "The Odran–Severic rivalry must have a searchable Archive record.")
+	assert_eq(str(rivalry_card.get("title", "")), "The Ledger War — Odran Voss and Severic Nhal")
+	assert_eq(rivalry_card.get("entityIds", []), ["odran_voss", "severic_nhal"])
+	var public_entry: String = str(rivalry_card.get("entry", "")).to_lower()
+	for forbidden: String in ["cassian", "4,200", "surety", "upper keep", "promissory"]:
+		assert_false(public_entry.contains(forbidden), "The public rivalry record must not expose the protected Cassian inquiry: %s" % forbidden)
+	for cid: String in ["odran_voss", "severic_nhal"]:
+		var character: Dictionary = Vault.characters_by_id[cid] as Dictionary
+		assert_true((character.get("archiveRecordIds", []) as Array).has("ext_1059"), "The rivalry dossier must be linked from %s." % cid)
+
+func test_odran_severic_counter_watch_dispatch_records_choices_and_save_state() -> void:
+	var backup: Dictionary = CampaignState.serialize_state()
+	var backup_speed: int = CampaignState.speed
+	var cases: Array = [
+		{"choice_index": 0, "response": "sealed_audit", "cost": 60, "trust": 2},
+		{"choice_index": 1, "response": "court_review", "cost": 25, "trust": 1},
+		{"choice_index": 2, "response": "hold_provisional", "cost": 0, "trust": 0}
+	]
+	for case_v: Variant in cases:
+		CampaignState.deserialize_state(backup)
+		CampaignState.campaign_day = 14
+		CampaignState.speed = 1
+		CampaignState.treasury_sm = 1000
+		CampaignState.rivalry_state = {"response": "", "odran_nhal_response": ""}
+		var captured: Dictionary = {}
+		var callback := func(dispatch: Dictionary) -> void:
+			captured["dispatch"] = dispatch.duplicate(true)
+		CampaignState.dispatch_offered.connect(callback)
+		CampaignState._check_frontier_dispatches()
+		CampaignState.dispatch_offered.disconnect(callback)
+		var dispatch: Dictionary = captured.get("dispatch", {}) as Dictionary
+		assert_eq(str(dispatch.get("id", "")), "odran_nhal_counterwatch")
+		assert_eq(str(dispatch.get("subtitle", "")).begins_with("Campaign Day 14"), true)
+		var body: String = str(dispatch.get("body", "")).to_lower()
+		for forbidden: String in ["cassian", "4,200", "surety", "upper keep", "promissory"]:
+			assert_false(body.contains(forbidden), "The public counter-watch dispatch must not disclose the protected inquiry: %s" % forbidden)
+		var choices: Array = dispatch.get("choices", []) as Array
+		assert_eq(choices.size(), 3)
+		var chosen: Dictionary = choices[int(case_v["choice_index"])] as Dictionary
+		var treasury_before: int = CampaignState.treasury_sm
+		var grain_before: int = CampaignState.winter_grain_t
+		var banner_before: int = CampaignState.black_banner_active
+		var elector_before: int = CampaignState.electors_pledged
+		var readiness_before: int = CampaignState.watch_station_readiness
+		var trust_before: int = CampaignState.get_character_trust("odran_voss")
+		CampaignState.resolve_dispatch_choice(chosen)
+		assert_eq(str(CampaignState.rivalry_state.get("odran_nhal_response", "")), str(case_v["response"]))
+		assert_eq(CampaignState.treasury_sm, treasury_before - int(case_v["cost"]))
+		assert_eq(CampaignState.get_character_trust("odran_voss"), mini(100, trust_before + int(case_v["trust"])))
+		assert_eq(CampaignState.winter_grain_t, grain_before, "Counter-Watch must not alter grain stock.")
+		assert_eq(CampaignState.black_banner_active, banner_before, "Counter-Watch must not create or remove troops.")
+		assert_eq(CampaignState.electors_pledged, elector_before, "Counter-Watch must not alter succession standing.")
+		assert_eq(CampaignState.watch_station_readiness, readiness_before, "A provenance review is not a military readiness upgrade.")
+		var public_chronicle: String = " ".join(PackedStringArray(CampaignState.chronicle)).to_lower()
+		for forbidden: String in ["cassian", "4,200", "surety", "upper keep", "promissory"]:
+			assert_false(public_chronicle.contains(forbidden), "The public Chronicle must not expose the protected inquiry: %s" % forbidden)
+		var snapshot: Dictionary = CampaignState.serialize_state()
+		assert_eq(int(snapshot.get("save_version", 0)), 6, "The additive rivalry state must not force a save-version migration.")
+		assert_true(CampaignState.deserialize_state(snapshot))
+		assert_eq(str(CampaignState.rivalry_state.get("odran_nhal_response", "")), str(case_v["response"]), "The chosen path must survive save/load.")
+		var odran: Dictionary = Vault.characters_by_id["odran_voss"] as Dictionary
+		var reply: String = CampaignState.generate_offline_parley_reply(odran, "Explain the long rivalry with Severic Nhal", "odran_nhal_rivalry").to_lower()
+		assert_true(reply.contains("severic") or reply.contains("odran"), "Odran's parley must acknowledge the rivalry.")
+		for forbidden: String in ["cassian", "4,200", "surety", "upper keep", "promissory"]:
+			assert_false(reply.contains(forbidden), "Odran's public parley must not reveal the protected Cassian file: %s" % forbidden)
+	var forged: Dictionary = CampaignState.serialize_state()
+	var forged_rivalry: Dictionary = (forged.get("rivalry_state", {}) as Dictionary).duplicate(true)
+	forged_rivalry["odran_nhal_response"] = "cassian_unlock"
+	forged["rivalry_state"] = forged_rivalry
+	assert_true(CampaignState.deserialize_state(forged))
+	assert_eq(str(CampaignState.rivalry_state.get("odran_nhal_response", "")), "", "Unknown rivalry states must not become secret-access shortcuts.")
+	CampaignState.deserialize_state(backup)
+	CampaignState.speed = backup_speed
+
