@@ -4888,7 +4888,7 @@ func _odran_nhal_parley_reply() -> String:
 func _black_stair_followup_parley_reply(char_id: String) -> String:
 	match char_id:
 		"corvin_garamov":
-			return "Corvin keeps the two creditor copies apart: \"Pell's paper must prove its own principal and terms. Nhal's assignment must prove its own chain. Do not place either beside my family history and call the arrangement settled.\""
+			return "Corvin keeps the two creditor files separate: \"Pell's paper must prove its own principal and terms. Nhal's assignment must prove its own chain. Do not place either beside my family history and call the arrangement settled.\""
 		"tristan_valehart":
 			return "Tristan leaves the unsaddled bridle on its peg: \"I taught Eldar to judge a seat and discipline a blade when he was young; I will still inspect hoof, shoe, feed and rest before I name a mount fit. Harlan's Banner transport is not my private stable, and a list cannot make a tired animal sound.\""
 		"isolde_fenwick":
