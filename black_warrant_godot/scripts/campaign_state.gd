@@ -1407,9 +1407,12 @@ func _resolve_silver_thaw_choice(choice: Dictionary) -> void:
 	if stage == 0:
 		silver_thaw_state["opening_choice"] = choice_id
 		match choice_id:
-			"eveline_reviews_own_letters": silver_thaw_state["status"] = "private_review_requested"
-			"odran_corroborates_receipts": silver_thaw_state["status"] = "independent_corroboration_requested"
-			"hold_for_silvercross_reply": silver_thaw_state["status"] = "reply_held"
+			"eveline_reviews_own_letters":
+				silver_thaw_state["status"] = "private_review_requested"
+			"odran_corroborates_receipts":
+				silver_thaw_state["status"] = "independent_corroboration_requested"
+			"hold_for_silvercross_reply":
+				silver_thaw_state["status"] = "reply_held"
 		silver_thaw_state["stage"] = 1
 		silver_thaw_state["pending_stage"] = -1
 		silver_thaw_state["next_offer_day"] = campaign_day + SILVER_THAW_INTERVAL_DAYS
@@ -1417,9 +1420,12 @@ func _resolve_silver_thaw_choice(choice: Dictionary) -> void:
 	elif stage == 1:
 		silver_thaw_state["corridor_choice"] = choice_id
 		match choice_id:
-			"eveline_issues_bounded_reply": silver_thaw_state["status"] = "bounded_envoy_reply"
-			"request_protocol_basis": silver_thaw_state["status"] = "protocol_basis_requested"
-			"request_intelligence_provenance": silver_thaw_state["status"] = "intelligence_provenance_requested"
+			"eveline_issues_bounded_reply":
+				silver_thaw_state["status"] = "bounded_envoy_reply"
+			"request_protocol_basis":
+				silver_thaw_state["status"] = "protocol_basis_requested"
+			"request_intelligence_provenance":
+				silver_thaw_state["status"] = "intelligence_provenance_requested"
 		silver_thaw_state["stage"] = 2
 		silver_thaw_state["pending_stage"] = -1
 		silver_thaw_state["next_offer_day"] = campaign_day + SILVER_THAW_INTERVAL_DAYS
@@ -1427,9 +1433,12 @@ func _resolve_silver_thaw_choice(choice: Dictionary) -> void:
 	else:
 		silver_thaw_state["final_choice"] = choice_id
 		match choice_id:
-			"serella_explains_register": silver_thaw_state["status"] = "register_explained"
-			"darien_writes_personal_reply": silver_thaw_state["status"] = "personal_reply_drafted_not_sent"
-			"eldar_declines_direct_contact": silver_thaw_state["status"] = "parental_reply_only"
+			"serella_explains_register":
+				silver_thaw_state["status"] = "register_explained"
+			"darien_writes_personal_reply":
+				silver_thaw_state["status"] = "personal_reply_drafted_not_sent"
+			"eldar_declines_direct_contact":
+				silver_thaw_state["status"] = "parental_reply_only"
 		silver_thaw_state["stage"] = SILVER_THAW_STAGE_COUNT
 		silver_thaw_state["pending_stage"] = -1
 		add_chronicle("The Silver Thaw closed as %s. Darian remains an acknowledged son without automatic succession; Serella remains the established heir, and Eveline remains an independent co-parent and bounded envoy." % str(silver_thaw_state.get("status", "")))
