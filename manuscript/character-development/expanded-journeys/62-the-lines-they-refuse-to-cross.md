@@ -5,7 +5,7 @@
 **Chronology:** Campaign-contingent. Severan Korr's existing Day 41 Frostgate and Day 48 Greybridge milestones are retained; the other stories have later minimum eligibility days and may be delayed by location, pending events or player choice.  
 **Runtime:** `black_warrant_godot/scripts/campaign_state.gd`, integrated through `CampaignState`  
 **Archive:** `ext_1081`  
-**Regression:** `black_warrant_godot/tests/test_campaign_state.gd`  
+**Regression:** `black_warrant_godot/tests/test_ten_character_stories.gd`  
 **Save schema:** Existing version 6; no version bump.
 
 ## Editorial premise
