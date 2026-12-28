@@ -2943,7 +2943,8 @@
       "primaryArchiveRecordId": "ext_377",
       "archiveRecordIds": [
         "ext_377",
-        "ext_551"
+        "ext_551",
+        "ext_1075"
       ],
       "dossierStats": {
         "honour": 79,
@@ -3186,7 +3187,8 @@
       "primaryArchiveRecordId": "ext_540",
       "archiveRecordIds": [
         "ext_540",
-        "ext_635"
+        "ext_635",
+        "ext_1075"
       ],
       "dossierStats": {
         "honour": 77,
@@ -5119,7 +5121,8 @@
       "archiveRecordIds": [
         "ext_311",
         "ext_1046",
-        "ext_1073"
+        "ext_1073",
+        "ext_1075"
       ],
       "dossierStats": {
         "honour": 74,
