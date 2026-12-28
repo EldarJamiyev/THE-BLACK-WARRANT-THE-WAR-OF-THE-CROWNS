@@ -182,3 +182,14 @@ The six original stage days remain Day 60, 69, 78, 87, 96 and 105. The six locat
 - **Haldor viewpoint:** `manuscript/character-development/chapters/28-haldor-skarn-the-harbour-that-remains-open.md` (14,390 words; registered Chapter 28)
 
 The ten follow-on arcs are gated Day 238–346 and use existing settlements and save-version-6 state. Severan's Day 41 Frostgate / Day 48 Greybridge milestones remain historical anchors. All 90 new choices have zero SM cost and no resource, unit, route, relationship, treaty, office, legal or battle-result side effects. Existing 700 Domain security, 1,000 Banner, conventional imperial army, treasury and institutional authority boundaries remain unchanged. Legacy saves do not receive retroactive dispatches.
+
+
+## Aliya Garamov–Eldar / The Ledger Beneath the Salt
+
+- **Authoritative story architecture:** `manuscript/character-development/expanded-journeys/63-the-ledger-beneath-the-salt.md`
+- **Campaign state, three location-gated choices, six-week intervals, v6 migration and parley:** `black_warrant_godot/scripts/campaign_state.gd` (`aliya_salt_mire`)
+- **In-game Archive record:** `black_warrant_godot/data/story_cards.json` (`ext_1082`)
+- **Character dossier:** `black_warrant_godot/data/characters.json` (`aliya_jamiyeva`, present House style Aliya Garamov, born Jamiyeva)
+- **Regression coverage:** `black_warrant_godot/tests/test_aliya_salt_mire.gd`
+
+The chain begins no earlier than Day 183 at Blackthorne Keep, compares an independent existing Redmill Market tally after at least 42 days, and returns to Blackthorne Keep for a final disposition after a further 42 days. It reuses Mara Venn's existing market-record expertise and the current CampaignState dispatch, Chronicle, parley, Archive and save-version-6 systems. Limited correspondence never proves a transfer, prisoner identity, guilt or exoneration. Aliya and Eldar's established marriage is genuinely loving; Eldar supports her agency without taking over the inquiry. The story adds no character, settlement, route, office, treaty, relationship score, grain, troop, vote or automatic verdict. Older v6 saves already beyond Day 183 migrate without retroactive interruption.
