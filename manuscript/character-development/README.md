@@ -318,3 +318,14 @@ The current authoring and gameplay standard is consolidated in [Character Realis
 ## Regional polity and corridor cycle — 24 December 2026
 
 [**Volume XLI — The Roads Must Answer**](./expanded-journeys/41-the-roads-must-answer.md) adds ten canon-bounded regional story chains for thirty existing characters across all seven living empires, the Marcher League, Veyrmark and Lumenhold. The material is linked to the existing character journey registry and the live authored-event engine. It adds **30 conditional campaign stages and 90 choices**, using existing event memory, Chronicle, settlement, polity, institution, relationship and save/load pathways. It does not create new NPCs, full-length viewpoint chapters, offices, military strength, routes, resource pools or predetermined political outcomes. The 27-file completed character chapter register remains unchanged.
+
+
+## Isolde Valemont and Maerwynn Solmere — conditional rivalry cycle
+
+[**L — The Lion and the Ledger War**](./expanded-journeys/50-the-lion-and-the-ledger-war.md) adds five player-contingent political dispatches over approximately three campaign years, with the earliest offer on Day 36 and 270-day spacing. Its Bridge Account, Measure of Salt, Unpaid Oath, Widow's Third and Three Copies stages translate the constitutional rivalry into gameplay through bounded silver costs, evidence-sensitive decisions and a persistent obligation ledger. The matching in-game Archive record is `ext_1060`. This is conditional campaign material, not a completed single-viewpoint chapter or a fixed succession history; it preserves the unresolved elder-line charter, the four-of-seven recognition rule, the 1,600 sworn household total and independent player agency.
+
+
+## Aliya Jamiyeva and Serella Garamov — The Eighth Measure
+
+[**LIII — The Eighth Measure: The Receipt at the Door**](./expanded-journeys/53-the-eighth-measure.md) adds a conditional two-stage campaign story to the existing Godot dispatch system. It tests the distinction between civil allocation and archival proof without manufacturing a rivalry: Aliya and Serella remain genuine friends with independent authority. The player may pay for a witnessed recount, issue one capped 8-tonne release from the existing reserve, or hold for the source record; the follow-up distinguishes dispatch from recipient acknowledgement. The in-game Archive record is `ext_1072`. It is an author-only campaign architecture, not a completed viewpoint chapter or a predetermined memory.
+

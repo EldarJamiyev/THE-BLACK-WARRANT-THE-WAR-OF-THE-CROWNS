@@ -44,6 +44,26 @@ var deep_reach_survey_pct: Array = [78, 62, 44, 26, 12]
 var winter_ledger_choice: String = "" # reweigh, reserve_order or hold; persisted Day 3 story branch.
 var winter_ledger_followup_resolved: bool = false # Day 7 report/receipt has been processed.
 var cassian_inquiry: Dictionary = { "evidence": [], "offered_days": [] } # Private, player-saved two-source inquiry; no default knowledge.
+var rivalry_state: Dictionary = { "response": "" } # Additive, save-compatible result of the Day 13 Iron Trinity dispatch.
+var valedorn_rivalry: Dictionary = { "stage": 0, "next_offer_day": 36, "pending_stage": -1, "last_offer_day": 0, "last_resolved_day": 0, "choice_history": [], "debt_ledger": [] } # Player-contingent multi-year Isolde–Maerwynn pressure; not a claimant relationship score.
+var eighth_measure: Dictionary = { "stage": 0, "next_offer_day": 33, "pending_stage": -1, "last_offer_day": 0, "last_resolved_day": 0, "opening_choice": "", "final_choice": "", "released_tonnes": 0, "status": "not_started", "choice_history": [] } # Aliya–Serella civil/archival story; friendship and jurisdictions remain independent.
+var black_stair_rivalry: Dictionary = { "stage": 0, "next_offer_day": 60, "pending_stage": -1, "last_offer_day": 0, "last_resolved_day": 0, "choice_history": [], "debt_ledger": [], "mentor_disclosed": false, "status": "not_started" } # Player-contingent Mahir–Lucien campaign; no troop, treaty, vote or relationship changes.
+var four_ledgers_state: Dictionary = {
+	"stage": 0, "next_offer_day": 82, "pending_stage": -1, "last_offer_day": 0, "last_resolved_day": 0,
+	"manifest_path": "", "harbour_path": "", "settlement_path": "", "route_flow": 35,
+	"cargo_pending_t": 640, "delivered_tonnes": 0, "status": "manifest_disputed",
+	"choice_history": [], "obligation_ledger": []
+} # Additive Day 82/88/95 Four Ledgers campaign state; four source ledgers remain distinct.
+var halvar_reckoning: Dictionary = {
+	"started": false, "status": "not_started", "stage": 0, "next_offer_day": 15,
+	"pending_stage": -1, "last_offer_day": 0, "last_resolved_day": 0,
+	"trail_quality": 0, "evidence_fragments": 0, "witness_safety": 0,
+	"patron_pressure": 0, "source_exposure": 0, "support_level": 0,
+	"band_total": 15, "band_fit": 15, "band_wounded": 0, "band_separated": 0, "band_dead": 0,
+	"halvar_wounded": false, "harrow_alive": true, "harrow_condition": "uninjured",
+	"warden_status": "concealed", "halvar_treatment": "untreated", "rovan_tension": 0,
+	"path": "", "resolved_events": []
+}
 const CASSIAN_EVIDENCE_PROVENANCE: Dictionary = {
 	"factor_account_ledger": "Merchant-factor original account ledger cross-checked against a separately retained notarial duplicate; four promissory notes and their 4,200 SM total match.",
 	"carrier_correspondence_copy": "A carrier's separately retained dispatch copy was matched to the independent gate-stamp register and the dated receipt sequence."
@@ -121,6 +141,7 @@ func _init_strategy_state() -> void:
 		party_prisoners = [
 			{ "id": "ashen_conscript", "name": "Ashen Border Raider", "count": 3, "ransom_sm": 75 }
 		]
+	_apply_four_ledgers_route_flow()
 
 func start_new_campaign_mode(mode: String, culture_id: String = "garam") -> void:
 	var spec: Dictionary = CampaignOriginPresets.build_start_spec(mode, culture_id)
@@ -362,6 +383,11 @@ func _on_new_day() -> void:
 		add_chronicle(d_line)
 
 	_check_frontier_dispatches()
+	offer_halvar_reckoning_dispatch()
+	offer_eighth_measure_dispatch()
+	offer_valedorn_rivalry_dispatch()
+	offer_four_ledgers_dispatch()
+	offer_black_stair_rivalry_dispatch()
 
 func _check_frontier_dispatches() -> void:
 	match campaign_day:
@@ -496,6 +522,1407 @@ func _check_frontier_dispatches() -> void:
 				]
 			})
 
+
+		13:
+			_offer_iron_trinity_dispatch()
+		14:
+			_offer_odran_nhal_dispatch()
+
+func _offer_iron_trinity_dispatch() -> void:
+	if not str(rivalry_state.get("response", "")).is_empty():
+		return
+	speed = 0
+	dispatch_offered.emit({
+		"id": "iron_trinity_road_dossier",
+		"title": "THE IRON TRINITY · THE SEALED ROAD DOSSIER",
+		"subtitle": "Campaign Day 13 · Blackthorne Keep · Odran Voss's Intelligence Ledger",
+		"body": "Odran Voss submits a sealed account of six winters of rivalry between Emperor Darius Varkhan and Duke Roderic Vael, with Eldar Garamov repeatedly refusing to let either man's authority cross the Compact boundary. The file separates the Winter Axle dispute, rival military musters, a fatal but incompletely documented frontier clash, the disputed Broken Standards reports and the established Frostgate standoff. One death is confirmed in the old crossing return; the wider casualty accounts do not reconcile. No responsible commander, sponsor or secret order is proved. The 10,000-person Frostgate coalition and House Vael's 5,500-veteran core remain distinct. The later Ashen campaign (Day 35) and Vael claimant campaign (Day 58) remain ahead. You must decide how Blackthorne answers the road dispute now.",
+		"choices": [
+			{ "label": "Open a Sealed Joint Evidence Review (-150 SM)", "sm": -150, "rivalry_choice": "joint_inquiry", "note": "The Iron Trinity: Eldar funded a bounded joint evidence review (-150 SM), preserving the original Ashen, Vael and Garamov copies. The inquiry does not identify a killer, decide a jurisdictional claim or settle the future campaigns." },
+			{ "label": "Secure Existing Frontier Watch Rotations (-260 SM · +4 Readiness)", "sm": -260, "readiness_delta": 4, "rivalry_choice": "secure_frontier", "note": "The Iron Trinity: Eldar funded inspection, stores and a limited rotation across existing watch stations (-260 SM · +4 readiness). No new soldiers were recruited, no foreign force admitted and no campaign outcome selected." },
+			{ "label": "Reject Both Unilateral Command Claims", "rivalry_choice": "compact_refusal", "note": "The Iron Trinity: Eldar rejected both unilateral command claims and restated the Compact boundary. No silver was spent, no troop movement authorized and no High Throne or war outcome decided." }
+		]
+	})
+
+func _offer_odran_nhal_dispatch() -> void:
+	var response: String = str(rivalry_state.get("odran_nhal_response", ""))
+	if not response.is_empty():
+		return
+	var choices: Array = []
+	if treasury_sm >= 60:
+		choices.append({
+			"label": "Fund a Sealed Original-and-Custody Comparison (-60 SM)",
+			"sm": -60,
+			"odran_nhal_choice": "sealed_audit",
+			"trust_character": "odran_voss",
+			"trust_delta": 2,
+			"trust_reason": "Funded an independent provenance check without demanding a premature source accusation.",
+			"note": "Counter-Watch: an independent comparison of the surviving originals, dates and custody marks was funded (-60 SM). The reports' common-origin risk was recorded; no source was named and no legal finding was made."
+		})
+	if treasury_sm >= 25:
+		choices.append({
+			"label": "Refer the Custody Question to the Competent Court (-25 SM)",
+			"sm": -25,
+			"odran_nhal_choice": "court_review",
+			"trust_character": "odran_voss",
+			"trust_delta": 1,
+			"trust_reason": "Kept intelligence assessment separate from judicial authority and requested a narrow lawful review.",
+			"note": "Counter-Watch: the narrow custody question was referred for lawful review (-25 SM). The court's authority was respected; no verdict, source identity or guilt finding was entered."
+		})
+	choices.append({
+		"label": "Preserve the Warning Provisionally (No Expenditure)",
+		"odran_nhal_choice": "hold_provisional",
+		"note": "Counter-Watch: both report versions were preserved and the warning remained provisional. No accusation, source identification, expenditure or judicial finding was made."
+	})
+	speed = 0
+	dispatch_offered.emit({
+		"id": "odran_nhal_counterwatch",
+		"title": "COUNTER-WATCH · THE SAME SOURCE TWICE",
+		"subtitle": "Campaign Day 14 · Blackthorne Keep · Master Odran Voss",
+		"body": "Odran lays two reports beside a creased carrier copy. Their phrasing and sequence may indicate a common origin rather than independent corroboration. The papers are not necessarily false, but copies of one account cannot become two witnesses by being carried through different hands. A narrow review can compare the originals, dates and custody marks; it cannot name an unseen source or establish a legal finding. Odran recommends preserving the originals while the proper authority decides whether the record is sufficient.",
+		"choices": choices
+	})
+
+
+const HALVAR_RECKONING_FIRST_DAY: int = 15
+const HALVAR_RECKONING_STAGE_COUNT: int = 7
+const HALVAR_UNPARDONED_TOTAL: int = 15
+const EIGHTH_MEASURE_FIRST_DAY: int = 33
+const EIGHTH_MEASURE_STAGE_COUNT: int = 2
+const EIGHTH_MEASURE_INTERVAL_DAYS: int = 2
+const EIGHTH_MEASURE_RELEASE_TONNES: int = 8
+const EIGHTH_MEASURE_OPENING_CHOICES: Array = ["commission_receiver_recount", "release_capped_eight", "hold_for_original"]
+const EIGHTH_MEASURE_FOLLOWUP_CHOICES: Array = ["release_after_count", "archive_count_no_release", "request_source_review", "fund_return_receipt", "record_dispatch_only", "suspend_further_release", "commission_second_recount", "release_on_provisional", "maintain_hold"]
+const EIGHTH_MEASURE_STATUS_VALUES: Array = ["not_started", "count_pending", "dispatched_unverified", "recipient_acknowledged", "counted_no_release", "source_review_requested", "suspended_pending_receipt", "recount_ordered", "held_pending_source", "legacy_migrated_not_retroactive"]
+const VALEDORN_RIVALRY_FIRST_DAY: int = 36
+const VALEDORN_RIVALRY_STAGE_COUNT: int = 5
+const VALEDORN_RIVALRY_INTERVAL_DAYS: int = 270
+const FOUR_LEDGERS_FIRST_DAY: int = 82
+const FOUR_LEDGERS_STAGE_COUNT: int = 3
+const FOUR_LEDGERS_CARGO_TONNES: int = 640
+const FOUR_LEDGERS_GOLMERE_CARAVAN_BASE_SPEED: float = 0.065
+const FOUR_LEDGERS_STAGE_DAYS: Array = [82, 88, 95]
+const FOUR_LEDGERS_STAGE_LOCATIONS: Array = ["blackthorne_keep", "krakens_reach", "frostgate"]
+const FOUR_LEDGERS_STAGE_CHOICE_IDS: Array = [
+	["manifest_joint_audit", "manifest_goldmere_escrow", "manifest_hold"],
+	["harbour_neutral_inspection", "harbour_limited_escort", "harbour_suspend_sailing"],
+	["settlement_neutral_charter", "settlement_reconciled_fees", "settlement_suspend_skeld"]
+]
+func _default_eighth_measure_state() -> Dictionary:
+	return {
+		"stage": 0, "next_offer_day": EIGHTH_MEASURE_FIRST_DAY,
+		"pending_stage": -1, "last_offer_day": 0, "last_resolved_day": 0,
+		"opening_choice": "", "final_choice": "", "released_tonnes": 0,
+		"status": "not_started", "choice_history": []
+	}
+
+func _sanitize_eighth_measure_state(raw: Variant) -> Dictionary:
+	var state: Dictionary = _default_eighth_measure_state()
+	if typeof(raw) != TYPE_DICTIONARY:
+		# A save created before this story existed must not have its later campaign
+		# interrupted by an event that did not exist when that save was made.
+		if campaign_day >= EIGHTH_MEASURE_FIRST_DAY:
+			state["stage"] = EIGHTH_MEASURE_STAGE_COUNT
+			state["next_offer_day"] = campaign_day + 1
+			state["status"] = "legacy_migrated_not_retroactive"
+		return state
+	var source: Dictionary = raw as Dictionary
+	var stage: int = clampi(int(source.get("stage", 0)), 0, EIGHTH_MEASURE_STAGE_COUNT)
+	state["stage"] = stage
+	state["next_offer_day"] = maxi(EIGHTH_MEASURE_FIRST_DAY, int(source.get("next_offer_day", EIGHTH_MEASURE_FIRST_DAY)))
+	state["last_offer_day"] = clampi(int(source.get("last_offer_day", 0)), 0, campaign_day)
+	state["last_resolved_day"] = clampi(int(source.get("last_resolved_day", 0)), 0, campaign_day)
+	var pending: int = int(source.get("pending_stage", -1))
+	state["pending_stage"] = pending if pending == stage and stage < EIGHTH_MEASURE_STAGE_COUNT else -1
+	var opening: String = str(source.get("opening_choice", ""))
+	state["opening_choice"] = opening if EIGHTH_MEASURE_OPENING_CHOICES.has(opening) else ""
+	var final_choice: String = str(source.get("final_choice", ""))
+	state["final_choice"] = final_choice if EIGHTH_MEASURE_FOLLOWUP_CHOICES.has(final_choice) else ""
+	state["released_tonnes"] = clampi(int(source.get("released_tonnes", 0)), 0, EIGHTH_MEASURE_RELEASE_TONNES)
+	var status: String = str(source.get("status", "not_started"))
+	state["status"] = status if EIGHTH_MEASURE_STATUS_VALUES.has(status) else "not_started"
+	var history: Array = []
+	var seen: Dictionary = {}
+	var raw_history: Variant = source.get("choice_history", [])
+	if typeof(raw_history) == TYPE_ARRAY:
+		for record_v: Variant in raw_history:
+			if typeof(record_v) != TYPE_DICTIONARY:
+				continue
+			var record: Dictionary = record_v as Dictionary
+			var event_stage: int = int(record.get("stage", -1))
+			var event_day: int = int(record.get("day", 0))
+			var choice_id: String = str(record.get("choice_id", ""))
+			var valid_id: bool = EIGHTH_MEASURE_OPENING_CHOICES.has(choice_id) if event_stage == 0 else EIGHTH_MEASURE_FOLLOWUP_CHOICES.has(choice_id)
+			if event_stage < 0 or event_stage >= stage or event_day < 1 or event_day > campaign_day or not valid_id or seen.has(event_stage):
+				continue
+			seen[event_stage] = true
+			history.append({"stage": event_stage, "day": event_day, "choice_id": choice_id})
+	history.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.get("stage", 0)) < int(b.get("stage", 0)))
+	state["choice_history"] = history.slice(maxi(0, history.size() - EIGHTH_MEASURE_STAGE_COUNT), history.size())
+	return state
+
+func _eighth_measure_choice_at(stage: int) -> String:
+	for record_v: Variant in eighth_measure.get("choice_history", []):
+		if typeof(record_v) != TYPE_DICTIONARY:
+			continue
+		var record: Dictionary = record_v as Dictionary
+		if int(record.get("stage", -1)) == stage:
+			return str(record.get("choice_id", ""))
+	return ""
+
+func offer_eighth_measure_dispatch(force_reoffer: bool = false) -> void:
+	var stage: int = int(eighth_measure.get("stage", 0))
+	if campaign_day < EIGHTH_MEASURE_FIRST_DAY or campaign_day < int(eighth_measure.get("next_offer_day", EIGHTH_MEASURE_FIRST_DAY)):
+		return
+	if stage >= EIGHTH_MEASURE_STAGE_COUNT:
+		return
+	if int(halvar_reckoning.get("stage", 0)) < HALVAR_RECKONING_STAGE_COUNT or int(halvar_reckoning.get("pending_stage", -1)) >= 0:
+		return
+	var pending: int = int(eighth_measure.get("pending_stage", -1))
+	if pending >= 0 and pending != stage:
+		return
+	if not force_reoffer and pending == stage:
+		return
+	if not force_reoffer and int(eighth_measure.get("last_offer_day", 0)) == campaign_day:
+		return
+	var dispatch: Dictionary = _build_eighth_measure_dispatch(stage)
+	if dispatch.is_empty():
+		return
+	eighth_measure["pending_stage"] = stage
+	eighth_measure["last_offer_day"] = campaign_day
+	speed = 0
+	dispatch_offered.emit(dispatch)
+	state_changed.emit()
+
+func _build_eighth_measure_dispatch(stage: int) -> Dictionary:
+	var choices: Array = []
+	var body: String = ""
+	var title: String = ""
+	var subtitle: String = ""
+	if stage == 0:
+		title = "THE EIGHTH MEASURE · WHAT THE LEDGER CANNOT FEED"
+		subtitle = "Campaign Day %d · Blackthorne Keep · Civil Provision and Register" % campaign_day
+		body = "A petition from one of the Domain's twelve hamlets reaches Aliya's civil office. Its return names food held at a receiving store, but the period covered by the count is unclear and the original handover sheet is absent. The shared Blackthorne reserve currently stands at %s tonnes; that figure does not tell the Regent what has reached a household, what remains fit to eat, or how long the local store can last. Aliya asks for a bounded answer before the next distribution. Serella will not enter a copied summary as a final receipt. The Standing Regency Writ is not presumed active: its separate incapacity/imprisonment or fourteen-day absence-and-unreachability trigger must be met. The player makes any sovereign reserve decision; Aliya defines the civil terms, Serella preserves authority and provenance, and the existing store officers retain physical custody. Any silver cost is booked through Ysabet Marlowe's treasury remit. The first seven measures can describe the grain. The eighth asks whether the intended household has actually received usable provision. No theft, spoilage or deliberate obstruction is established." % UITokens.format_int(winter_grain_t)
+		if treasury_sm >= 18:
+			choices.append({"label": "Commission a Witnessed Recount and Recipient-Roll Check (−18 SM)", "sm": -18, "required_sm": 18, "eighth_measure_stage": 0, "eighth_measure_choice": "commission_receiver_recount", "note": "The Eighth Measure: Aliya authorised a witnessed recount and recipient-roll check (−18 SM). Serella kept the missing original and final receipt distinct; no cause was presumed."})
+		if winter_grain_t >= EIGHTH_MEASURE_RELEASE_TONNES:
+			choices.append({"label": "Issue a Capped Civil Release (−8 t from Existing Reserve)", "grain": -EIGHTH_MEASURE_RELEASE_TONNES, "required_grain": EIGHTH_MEASURE_RELEASE_TONNES, "eighth_measure_stage": 0, "eighth_measure_choice": "release_capped_eight", "note": "The Eighth Measure: the sovereign approved one capped 8-tonne release from the existing Domain reserve on Aliya's civil recommendation. Stock was debited at issue; delivery to the hamlet remains unconfirmed until a recipient receipt returns."})
+		choices.append({"label": "Hold the Promise; Request the Original Handover Sheet", "sm": 0, "eighth_measure_stage": 0, "eighth_measure_choice": "hold_for_original", "note": "The Eighth Measure: no grain was released. Aliya requested the original handover sheet and Serella preserved the entry as provisional; the petition was not dismissed."})
+	else:
+		var opening: String = str(eighth_measure.get("opening_choice", ""))
+		title = "THE EIGHTH MEASURE · THE RECEIPT THAT IS STILL DUE"
+		subtitle = "Campaign Day %d · Blackthorne Keep · Follow-up and Recipient Acknowledgement" % campaign_day
+		if opening == "commission_receiver_recount":
+			body = "The witnessed recount establishes the quantity present at the inspected store, but the copy still does not show when the receiving period began or whether the same quantity reached the hamlet. A count is not a household receipt. Aliya can recommend a bounded civil release for the sovereign's approval, ask the originating office to complete its source record, or close the recount without pretending the distribution has been solved. The Writ is not treated as active unless its established trigger has been met. Serella will register the instrument and its limits; she does not decide civil allocation."
+			if winter_grain_t >= EIGHTH_MEASURE_RELEASE_TONNES:
+				choices.append({"label": "Release 8 t Under a Separately Numbered Civil Warrant (−8 t)", "grain": -EIGHTH_MEASURE_RELEASE_TONNES, "required_grain": EIGHTH_MEASURE_RELEASE_TONNES, "eighth_measure_stage": 1, "eighth_measure_choice": "release_after_count", "note": "The Eighth Measure: after the witnessed count, the sovereign approved a separately numbered 8-tonne civil release on Aliya's recommendation. The central reserve was debited; receipt at the hamlet is not yet confirmed."})
+			choices.append({"label": "Close the Recount; Make No Distribution Claim", "eighth_measure_stage": 1, "eighth_measure_choice": "archive_count_no_release", "note": "The Eighth Measure: the witnessed store count was preserved without a grain release. The receiving household's usable provision remains unverified."})
+			if treasury_sm >= 12:
+				choices.append({"label": "Fund a Source Return for the Missing Period and Handover (−12 SM)", "sm": -12, "required_sm": 12, "eighth_measure_stage": 1, "eighth_measure_choice": "request_source_review", "note": "The Eighth Measure: a return courier was funded to retrieve the dated source and handover record (−12 SM). No inventory was adjusted and no receipt was invented."})
+		elif opening == "release_capped_eight":
+			body = "The 8 tonnes were deducted from the shared reserve when the civil warrant was issued. The dispatch copy records that the load left the store; the hamlet's signed acknowledgement has not returned. Aliya will not deny the urgent release simply because the paperwork is late, but she will not promise a second load against the same unverified receipt. Serella has entered the event as dispatched, not delivered. The disagreement is about the sentence the record can support, not the friendship between the women."
+			if treasury_sm >= 12:
+				choices.append({"label": "Pay for the Return Courier and Signed Recipient Acknowledgement (−12 SM)", "sm": -12, "required_sm": 12, "eighth_measure_stage": 1, "eighth_measure_choice": "fund_return_receipt", "note": "The Eighth Measure: Ysabet's treasury office funded a return courier (−12 SM), which brought back the recipient's signed acknowledgement for the single 8-tonne release. The record now supports receipt of that load only; it does not prove the hamlet's whole winter need was met."})
+			choices.append({"label": "Record Dispatch Only; Leave the Receipt Outstanding", "eighth_measure_stage": 1, "eighth_measure_choice": "record_dispatch_only", "note": "The Eighth Measure: Serella recorded the 8-tonne load as dispatched while its recipient acknowledgement remained outstanding. No delivery finding was entered."})
+			choices.append({"label": "Suspend Further Releases Until the First Receipt Is Reconciled", "eighth_measure_stage": 1, "eighth_measure_choice": "suspend_further_release", "note": "The Eighth Measure: Aliya suspended additional releases against the unresolved dispatch. The first 8 tonnes remain deducted; the receipt is still outstanding."})
+		else:
+			body = "The original source has not arrived, and no grain has left the shared reserve. The petition remains open. The player can commission a second independent count, approve one tightly bounded civil release on Aliya's recommendation while marking the source provisional, or maintain the hold and ask the originating office for the original sheet. Serella's register will show the choice and the missing condition without turning either into an accusation."
+			if treasury_sm >= 18:
+				choices.append({"label": "Commission an Independent Recount (−18 SM)", "sm": -18, "required_sm": 18, "eighth_measure_stage": 1, "eighth_measure_choice": "commission_second_recount", "note": "The Eighth Measure: a second independent recount was commissioned (−18 SM). It can confirm the store count; it cannot substitute for the recipient's acknowledgement."})
+			if winter_grain_t >= EIGHTH_MEASURE_RELEASE_TONNES:
+				choices.append({"label": "Release 8 t on a Provisional Civil Account (−8 t)", "grain": -EIGHTH_MEASURE_RELEASE_TONNES, "required_grain": EIGHTH_MEASURE_RELEASE_TONNES, "eighth_measure_stage": 1, "eighth_measure_choice": "release_on_provisional", "note": "The Eighth Measure: the sovereign approved a capped 8-tonne release on a provisional civil account at Aliya's recommendation. The reserve was debited; delivery remains unverified pending the recipient's acknowledgement."})
+			choices.append({"label": "Maintain the Hold; Keep the Source Request Open", "eighth_measure_stage": 1, "eighth_measure_choice": "maintain_hold", "note": "The Eighth Measure: no release was made and the source request remained open. The account stayed provisional without assigning blame."})
+	return {
+		"id": "eighth_measure_%02d" % stage,
+		"title": title,
+		"subtitle": subtitle,
+		"body": body,
+		"choices": choices
+	}
+
+func _can_resolve_eighth_measure_choice(choice: Dictionary) -> bool:
+	var stage: int = int(choice.get("eighth_measure_stage", -1))
+	var choice_id: String = str(choice.get("eighth_measure_choice", ""))
+	if stage < 0 or stage >= EIGHTH_MEASURE_STAGE_COUNT:
+		return false
+	if stage != int(eighth_measure.get("stage", 0)) or stage != int(eighth_measure.get("pending_stage", -1)):
+		return false
+	var allowed: bool = EIGHTH_MEASURE_OPENING_CHOICES.has(choice_id) if stage == 0 else EIGHTH_MEASURE_FOLLOWUP_CHOICES.has(choice_id)
+	if not allowed:
+		return false
+	if treasury_sm < int(choice.get("required_sm", 0)) or winter_grain_t < int(choice.get("required_grain", 0)):
+		return false
+	return true
+
+func _resolve_eighth_measure_choice(choice: Dictionary) -> void:
+	var stage: int = int(choice.get("eighth_measure_stage", -1))
+	var choice_id: String = str(choice.get("eighth_measure_choice", ""))
+	var history: Array = eighth_measure.get("choice_history", []) as Array
+	history.append({"stage": stage, "day": campaign_day, "choice_id": choice_id})
+	eighth_measure["choice_history"] = history.slice(maxi(0, history.size() - EIGHTH_MEASURE_STAGE_COUNT), history.size())
+	if stage == 0:
+		eighth_measure["opening_choice"] = choice_id
+		if choice_id == "commission_receiver_recount":
+			eighth_measure["status"] = "count_pending"
+		elif choice_id == "release_capped_eight":
+			eighth_measure["released_tonnes"] = EIGHTH_MEASURE_RELEASE_TONNES
+			eighth_measure["status"] = "dispatched_unverified"
+		else:
+			eighth_measure["status"] = "held_pending_source"
+		eighth_measure["stage"] = 1
+		eighth_measure["pending_stage"] = -1
+		eighth_measure["next_offer_day"] = campaign_day + EIGHTH_MEASURE_INTERVAL_DAYS
+	else:
+		eighth_measure["final_choice"] = choice_id
+		match choice_id:
+			"release_after_count", "release_on_provisional":
+				eighth_measure["released_tonnes"] = EIGHTH_MEASURE_RELEASE_TONNES
+				eighth_measure["status"] = "dispatched_unverified"
+			"fund_return_receipt":
+				eighth_measure["status"] = "recipient_acknowledged"
+			"archive_count_no_release":
+				eighth_measure["status"] = "counted_no_release"
+			"request_source_review":
+				eighth_measure["status"] = "source_review_requested"
+			"record_dispatch_only":
+				eighth_measure["status"] = "dispatched_unverified"
+			"suspend_further_release":
+				eighth_measure["status"] = "suspended_pending_receipt"
+			"commission_second_recount":
+				eighth_measure["status"] = "recount_ordered"
+			"maintain_hold":
+				eighth_measure["status"] = "held_pending_source"
+		eighth_measure["stage"] = EIGHTH_MEASURE_STAGE_COUNT
+		eighth_measure["pending_stage"] = -1
+		eighth_measure["last_resolved_day"] = campaign_day
+		add_chronicle("The Eighth Measure closed as %s; %d tonnes were released from the shared reserve and no unreceived grain was added." % [str(eighth_measure.get("status", "")), int(eighth_measure.get("released_tonnes", 0))])
+	if stage == 0:
+		eighth_measure["last_resolved_day"] = campaign_day
+		add_chronicle("The Eighth Measure advanced to its recipient-record decision; %d tonnes have been released from the shared reserve." % int(eighth_measure.get("released_tonnes", 0)))
+
+const VALEDORN_RIVALRY_CHOICE_IDS: Array = [
+	"bridge_audit", "bridge_relief", "bridge_noninterference",
+	"salt_public_scales", "salt_conversion", "salt_preserve_contracts",
+	"oath_muster_audit", "oath_dependant_relief", "oath_no_intervention",
+	"widow_hearing", "widow_stay", "widow_noninterference",
+	"copies_collation", "copies_public_schedule", "copies_preserve"
+]
+
+func _default_valedorn_rivalry_state() -> Dictionary:
+	return {
+		"stage": 0, "next_offer_day": VALEDORN_RIVALRY_FIRST_DAY,
+		"pending_stage": -1, "last_offer_day": 0, "last_resolved_day": 0,
+		"choice_history": [], "debt_ledger": []
+	}
+
+func _sanitize_valedorn_rivalry_state(raw: Variant) -> Dictionary:
+	var state: Dictionary = _default_valedorn_rivalry_state()
+	if typeof(raw) != TYPE_DICTIONARY:
+		return state
+	var source: Dictionary = raw as Dictionary
+	var stage: int = clampi(int(source.get("stage", 0)), 0, VALEDORN_RIVALRY_STAGE_COUNT)
+	state["stage"] = stage
+	state["next_offer_day"] = maxi(VALEDORN_RIVALRY_FIRST_DAY, int(source.get("next_offer_day", VALEDORN_RIVALRY_FIRST_DAY)))
+	state["last_offer_day"] = clampi(int(source.get("last_offer_day", 0)), 0, campaign_day)
+	state["last_resolved_day"] = clampi(int(source.get("last_resolved_day", 0)), 0, campaign_day)
+	var pending: int = int(source.get("pending_stage", -1))
+	state["pending_stage"] = pending if pending == stage and stage < VALEDORN_RIVALRY_STAGE_COUNT else -1
+	var history: Array = []
+	var seen_stages: Dictionary = {}
+	var raw_history: Variant = source.get("choice_history", [])
+	if typeof(raw_history) == TYPE_ARRAY:
+		for record_v: Variant in raw_history:
+			if typeof(record_v) != TYPE_DICTIONARY:
+				continue
+			var record: Dictionary = record_v as Dictionary
+			var event_stage: int = int(record.get("stage", -1))
+			var event_day: int = int(record.get("day", 0))
+			var choice_id: String = str(record.get("choice_id", ""))
+			if event_stage < 0 or event_stage >= stage or event_day < 1 or event_day > campaign_day:
+				continue
+			if not VALEDORN_RIVALRY_CHOICE_IDS.has(choice_id) or seen_stages.has(event_stage):
+				continue
+			seen_stages[event_stage] = true
+			history.append({"stage": event_stage, "day": event_day, "choice_id": choice_id})
+	history.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.get("stage", 0)) < int(b.get("stage", 0)))
+	state["choice_history"] = history.slice(maxi(0, history.size() - VALEDORN_RIVALRY_STAGE_COUNT), history.size())
+	var debt_ledger: Array = []
+	var raw_ledger: Variant = source.get("debt_ledger", [])
+	if typeof(raw_ledger) == TYPE_ARRAY:
+		for entry_v: Variant in raw_ledger:
+			if typeof(entry_v) != TYPE_DICTIONARY:
+				continue
+			var entry: Dictionary = entry_v as Dictionary
+			var owner: String = str(entry.get("counterparty", "")).strip_edges()
+			var obligation: String = str(entry.get("obligation", "")).strip_edges()
+			var day: int = int(entry.get("day", 0))
+			if owner.is_empty() or obligation.is_empty() or day < 1 or day > campaign_day:
+				continue
+			debt_ledger.append({
+				"day": day,
+				"counterparty": owner.substr(0, 72),
+				"obligation": obligation.substr(0, 240)
+			})
+	state["debt_ledger"] = debt_ledger.slice(maxi(0, debt_ledger.size() - VALEDORN_RIVALRY_STAGE_COUNT), debt_ledger.size())
+	return state
+
+func _valedorn_rivalry_choice_at(stage: int) -> String:
+	for record_v: Variant in valedorn_rivalry.get("choice_history", []):
+		if typeof(record_v) != TYPE_DICTIONARY:
+			continue
+		var record: Dictionary = record_v as Dictionary
+		if int(record.get("stage", -1)) == stage:
+			return str(record.get("choice_id", ""))
+	return ""
+
+func offer_valedorn_rivalry_dispatch(force_reoffer: bool = false) -> void:
+	var stage: int = int(valedorn_rivalry.get("stage", 0))
+	if campaign_day < VALEDORN_RIVALRY_FIRST_DAY or campaign_day < int(valedorn_rivalry.get("next_offer_day", VALEDORN_RIVALRY_FIRST_DAY)):
+		return
+	if stage >= VALEDORN_RIVALRY_STAGE_COUNT:
+		return
+	# The earlier Day-15 family reckoning owns the dispatch channel until all seven of its stages are resolved.
+	if int(halvar_reckoning.get("stage", 0)) < HALVAR_RECKONING_STAGE_COUNT or int(halvar_reckoning.get("pending_stage", -1)) >= 0:
+		return
+	if int(eighth_measure.get("stage", 0)) < EIGHTH_MEASURE_STAGE_COUNT or int(eighth_measure.get("pending_stage", -1)) >= 0:
+		return
+	var pending: int = int(valedorn_rivalry.get("pending_stage", -1))
+	if pending >= 0 and pending != stage:
+		return
+	if not force_reoffer and pending == stage:
+		return
+	if not force_reoffer and int(valedorn_rivalry.get("last_offer_day", 0)) == campaign_day:
+		return
+	var dispatch: Dictionary = _build_valedorn_rivalry_dispatch(stage)
+	if dispatch.is_empty():
+		return
+	valedorn_rivalry["pending_stage"] = stage
+	valedorn_rivalry["last_offer_day"] = campaign_day
+	speed = 0
+	dispatch_offered.emit(dispatch)
+
+func _build_valedorn_rivalry_dispatch(stage: int) -> Dictionary:
+	var bridge_choice: String = _valedorn_rivalry_choice_at(0)
+	var salt_choice: String = _valedorn_rivalry_choice_at(1)
+	var oath_choice: String = _valedorn_rivalry_choice_at(2)
+	var widow_choice: String = _valedorn_rivalry_choice_at(3)
+	var body: String = ""
+	var title: String = ""
+	var subtitle: String = "Campaign Day %d · Valedorn succession correspondence" % campaign_day
+	var choices: Array = []
+	match stage:
+		0:
+			title = "THE LION THRONE · THE BRIDGE ACCOUNT"
+			subtitle = "Campaign Day %d · Crownland approach · Toll and maintenance" % campaign_day
+			body = "A freight bridge on an approach to Valedorn has been closed after an axle failure. Royal receipts show tolls collected; the maintenance roll shows gaps. Queen Isolde's officers have ordered the chain lowered while they assign the repair liability. House Solmere's advocate answers that the old grant joined the right to collect with a duty to maintain. Neither account, as delivered, proves who owes what. Wagons wait; no cargo loss is yet verified. Maerwynn offers to preserve her copy under a separate receipt. Eldar cannot command the bridge or decide Valedorn law. Blackthorne may fund a bounded comparison, offer relief without claiming a precedent, or remain outside the dispute."
+			choices = [
+				{"label": "Fund an Independent Toll-and-Maintenance Comparison (−70 SM)", "sm": -70, "required_sm": 70, "valedorn_rivalry_stage": 0, "valedorn_rivalry_choice": "bridge_audit", "valedorn_rivalry_counterparty": "bridge guild and Crownland accounts", "valedorn_rivalry_ledger": "The comparison must be returned to both sides; funding it admits no liability and creates no toll right.", "note": "The Bridge Account: Blackthorne funded an independent comparison of toll receipts and maintenance records (−70 SM). No liability, toll right or claimant's legal position was decided."},
+				{"label": "Offer a One-Time Repair Grant Under Separate Receipt (−150 SM)", "sm": -150, "required_sm": 150, "valedorn_rivalry_stage": 0, "valedorn_rivalry_choice": "bridge_relief", "valedorn_rivalry_counterparty": "bridge users and repair contractor", "valedorn_rivalry_ledger": "The grant is one-time relief only; it does not renew the toll, admit Crown liability or bind future budgets.", "note": "The Bridge Account: Blackthorne offered a one-time repair grant (−150 SM), expressly without accepting a toll precedent or assuming future maintenance."},
+				{"label": "Record the Dispute; Make No Commitment", "sm": 0, "required_sm": 0, "valedorn_rivalry_stage": 0, "valedorn_rivalry_choice": "bridge_noninterference", "valedorn_rivalry_counterparty": "bridge users", "valedorn_rivalry_ledger": "No Blackthorne repair or audit promise was made; the bridge dispute remains with its competent Valedorn authorities.", "note": "The Bridge Account: Eldar kept Blackthorne outside the bridge dispute. The toll, repair duty and claimant positions remain unresolved."}
+			]
+		1:
+			title = "THE LION THRONE · THE MEASURE OF SALT"
+			subtitle = "Campaign Day %d · Market weights · Contract conversion" % campaign_day
+			var bridge_line: String = "No Blackthorne intervention is recorded in the earlier bridge dispute."
+			if bridge_choice == "bridge_audit":
+				bridge_line = "The bridge comparison was funded; its report is still an obligation to return, not a ruling."
+			elif bridge_choice == "bridge_relief":
+				bridge_line = "The one-time bridge grant was recorded separately from any admission of liability."
+			body = "%s Several Valedorn markets have changed to the revised royal weight. Older supply contracts and guild books use a different measure. A few conversion tables reached private buyers before the official public schedule; one copy bears the mark of a Solmere intermediary, but its route and purpose are not established. Isolde orders a public conversion register. The register corrects a real administrative inconsistency, yet traders holding old-price contracts may still lose money during the change. Maerwynn can use the early table to strengthen private bargaining without proving that the Queen's measure is unlawful. Choose whether Blackthorne funds public scales, supports the published conversion or preserves the disputed contracts without taking a side." % bridge_line
+			choices = [
+				{"label": "Fund Dual-Calibration Public Scales (−45 SM)", "sm": -45, "required_sm": 45, "valedorn_rivalry_stage": 1, "valedorn_rivalry_choice": "salt_public_scales", "valedorn_rivalry_counterparty": "market guilds", "valedorn_rivalry_ledger": "The public scales must remain available to merchants using either contract measure; compensation is not promised.", "note": "The Measure of Salt: Blackthorne funded dual-calibrated public scales (−45 SM). The conversion became easier to verify; losses under old contracts were not automatically compensated."},
+				{"label": "Fund Distribution of Isolde's Published Conversion Register (−25 SM)", "sm": -25, "required_sm": 25, "valedorn_rivalry_stage": 1, "valedorn_rivalry_choice": "salt_conversion", "valedorn_rivalry_counterparty": "royal market clerks and contract holders", "valedorn_rivalry_ledger": "The Crown's conversion schedule must be distributed with its assumptions and effective date visible.", "note": "The Measure of Salt: Blackthorne funded distribution of Isolde's published conversion register (−25 SM). Publication did not settle private contract compensation."},
+				{"label": "Preserve Contract Copies; Decline to Finance Either Standard", "sm": 0, "required_sm": 0, "valedorn_rivalry_stage": 1, "valedorn_rivalry_choice": "salt_preserve_contracts", "valedorn_rivalry_counterparty": "merchants holding older contracts", "valedorn_rivalry_ledger": "Original contract copies are to be preserved; no market loss or royal wrongdoing is presumed.", "note": "The Measure of Salt: Blackthorne preserved the disputed contract copies without financing either side. The measure conversion and claimed losses remain open."}
+			]
+		2:
+			title = "THE LION THRONE · THE UNPAID OATH"
+			subtitle = "Campaign Day %d · House Solmere · Muster and pay records" % campaign_day
+			var salt_line: String = "No prior Blackthorne-funded market intervention is recorded."
+			if salt_choice == "salt_public_scales":
+				salt_line = "Dual-calibrated scales were funded, but they did not compensate old-price contracts."
+			elif salt_choice == "salt_conversion":
+				salt_line = "The published conversion register was distributed; private contract losses remain separate."
+			body = "%s A review of House Solmere's 1,600 sworn household men-at-arms begins after several pay receipts are challenged by dependants and creditors. The 1,600 is the household's sworn total, not a force assembled in one place or immediately deployable. Muster, present strength, leave, injury, arrears and a household's ability to pay are separate records. Isolde's administration offers a narrow verification process and a sealed appeal; it cannot take command of Solmere's men. Maerwynn resists allowing disputed receipts to be used as proof of mutiny, while a private creditor circulates a severe advance against future estate income. Its principal is not reliably identified. Choose whether to fund neutral verification, relief for verified dependants or no intervention." % salt_line
+			choices = [
+				{"label": "Fund an Independent Muster-and-Receipt Audit (−95 SM)", "sm": -95, "required_sm": 95, "valedorn_rivalry_stage": 2, "valedorn_rivalry_choice": "oath_muster_audit", "valedorn_rivalry_counterparty": "Solmere household pay claimants", "valedorn_rivalry_ledger": "The audit must distinguish sworn total, present muster, pay due and paid receipts; it cannot certify command readiness.", "note": "The Unpaid Oath: Blackthorne funded an independent comparison of the Solmere muster and pay receipts (−95 SM). The audit did not deploy troops, certify arrears or declare mutiny."},
+				{"label": "Fund a Verified Dependants' Food Convoy (−140 SM)", "sm": -140, "required_sm": 140, "valedorn_rivalry_stage": 2, "valedorn_rivalry_choice": "oath_dependant_relief", "valedorn_rivalry_counterparty": "verified Solmere military dependants", "valedorn_rivalry_ledger": "Relief is limited to verified dependants and counted deliveries; it is not a wage settlement or promise of continuing support.", "note": "The Unpaid Oath: Blackthorne funded a one-time food convoy for verified Solmere dependants (−140 SM). No household payroll was assumed and no troop total changed."},
+				{"label": "Leave Solmere's Household Accounts to Solmere", "sm": 0, "required_sm": 0, "valedorn_rivalry_stage": 2, "valedorn_rivalry_choice": "oath_no_intervention", "valedorn_rivalry_counterparty": "House Solmere", "valedorn_rivalry_ledger": "Blackthorne assumed no payroll, relief or muster obligation; House Solmere retains its own accounts and command.", "note": "The Unpaid Oath: Eldar declined to intervene in House Solmere's pay and muster records. Its 1,600 sworn household total and actual readiness remain distinct."}
+			]
+		3:
+			title = "THE LION THRONE · THE WIDOW'S THIRD"
+			subtitle = "Campaign Day %d · Dower rights · Creditor's lien" % campaign_day
+			var oath_line: String = "No Blackthorne payment or audit obligation was accepted in the Solmere pay dispute."
+			if oath_choice == "oath_muster_audit":
+				oath_line = "The independent muster-and-receipt comparison was funded; no arrears or mutiny finding was made."
+			elif oath_choice == "oath_dependant_relief":
+				oath_line = "A one-time food convoy for verified dependants was funded; it did not settle military wages."
+			body = "%s A widow's dower claim over an estate is challenged by a creditor's lien. The marriage settlement, rent accounts and loan schedule do not yet agree. A private factor offers to clear the debt in return for a share of future estate income; the offer uses details not present in the public notice. Its source is unproven. Maerwynn's intermediary argues that the estate should not be left to decay while the court deliberates. Isolde insists that the widow receive an independent hearing and that neither claimant use the estate as a proxy for an Elector's vote. The widow refuses to endorse either woman. Blackthorne can support a hearing, seek a temporary no-disposal order, or leave the claim to the court." % oath_line
+			choices = [
+				{"label": "Fund the Widow's Independent Dower Hearing (−55 SM)", "sm": -55, "required_sm": 55, "valedorn_rivalry_stage": 3, "valedorn_rivalry_choice": "widow_hearing", "valedorn_rivalry_counterparty": "the widow and the competent Valedorn court", "valedorn_rivalry_ledger": "The widow is owed a hearing, not a political pledge; the result remains with the court.", "note": "The Widow's Third: Blackthorne funded an independent dower hearing (−55 SM). The widow made no promise of support and the court's finding remains open."},
+				{"label": "Fund a Temporary No-Disposal Filing (−80 SM)", "sm": -80, "required_sm": 80, "valedorn_rivalry_stage": 3, "valedorn_rivalry_choice": "widow_stay", "valedorn_rivalry_counterparty": "the widow's estate and existing tenants", "valedorn_rivalry_ledger": "The estate is protected from disposal only until the stated review date; the filing does not decide ownership or dower value.", "note": "The Widow's Third: Blackthorne funded a time-limited no-disposal filing (−80 SM). It did not decide the dower, validate the lien or secure an Elector's vote."},
+				{"label": "Decline to Make the Widow a Political Instrument", "sm": 0, "required_sm": 0, "valedorn_rivalry_stage": 3, "valedorn_rivalry_choice": "widow_noninterference", "valedorn_rivalry_counterparty": "the widow", "valedorn_rivalry_ledger": "No political support or legal promise was made; the widow remains free to pursue her own case.", "note": "The Widow's Third: Eldar declined to use the widow's dispute for either claimant. Her independent claim remains before the competent court."}
+			]
+		4:
+			title = "THE LION THRONE · THREE COPIES, ONE QUESTION"
+			subtitle = "Campaign Day %d · Royal Archives · Provenance and legal scope" % campaign_day
+			var widow_line: String = "No Blackthorne commitment is recorded in the widow's dower claim."
+			if widow_choice == "widow_hearing":
+				widow_line = "The independent hearing was funded; the widow's support was never pledged."
+			elif widow_choice == "widow_stay":
+				widow_line = "A temporary no-disposal filing was funded; ownership and dower value remain undecided."
+			body = "%s A delayed archive reply identifies three relevant records in separate custody: the copy already submitted by House Solmere, a later confirmation kept in a royal collection, and an archival transcript whose relationship to the other two is not yet established. They are not three independent witnesses. Their wording, material, seals, dates, repair history and custody still require comparison. An authentic document would not by itself determine the full legal effect of the elder-line claim. Maerwynn asks that each item be returned to a named custody point after examination. Isolde's clerks agree to publish a schedule of what was compared, not a conclusion before the work is done. Four of seven Electors remain necessary for formal Recognition. Choose whether Blackthorne funds independent collation, pays for a public schedule or preserves the existing records without financing the review." % widow_line
+			choices = [
+				{"label": "Fund Independent Three-Record Collation (−120 SM)", "sm": -120, "required_sm": 120, "valedorn_rivalry_stage": 4, "valedorn_rivalry_choice": "copies_collation", "valedorn_rivalry_counterparty": "House Solmere and the Royal Archives", "valedorn_rivalry_ledger": "All three records must be returned to named custodians; collation is not authentication or political recognition.", "note": "Three Copies, One Question: Blackthorne funded an independent collation (−120 SM). The report remains evidentiary; it does not authenticate the charter, settle its legal effect or record a vote."},
+				{"label": "Fund a Public Comparison Schedule (−65 SM)", "sm": -65, "required_sm": 65, "valedorn_rivalry_stage": 4, "valedorn_rivalry_choice": "copies_public_schedule", "valedorn_rivalry_counterparty": "the seven Elector offices and archive custodians", "valedorn_rivalry_ledger": "The public schedule must identify what was and was not compared without publishing protected source details.", "note": "Three Copies, One Question: Blackthorne funded a public schedule of the archive comparison (−65 SM). No record was declared genuine and no Elector vote was counted."},
+				{"label": "Preserve Existing Copies; Finance No Further Review", "sm": 0, "required_sm": 0, "valedorn_rivalry_stage": 4, "valedorn_rivalry_choice": "copies_preserve", "valedorn_rivalry_counterparty": "House Solmere and the Royal Archives", "valedorn_rivalry_ledger": "The records remain in their current custody; no claim is made that silence proves authenticity or forgery.", "note": "Three Copies, One Question: Eldar preserved the existing records without funding further review. The charter's provenance and legal effect remain unresolved."}
+			]
+		_:
+			return {}
+	return {
+		"id": "valedorn_rivalry_%02d" % stage,
+		"title": title,
+		"subtitle": subtitle,
+		"body": body,
+		"choices": choices
+	}
+
+func _can_resolve_valedorn_rivalry_choice(choice: Dictionary) -> bool:
+	var stage: int = int(choice.get("valedorn_rivalry_stage", -1))
+	var choice_id: String = str(choice.get("valedorn_rivalry_choice", ""))
+	if stage < 0 or stage >= VALEDORN_RIVALRY_STAGE_COUNT:
+		return false
+	if stage != int(valedorn_rivalry.get("stage", 0)) or stage != int(valedorn_rivalry.get("pending_stage", -1)):
+		return false
+	if not VALEDORN_RIVALRY_CHOICE_IDS.has(choice_id):
+		return false
+	if treasury_sm < int(choice.get("required_sm", 0)):
+		return false
+	return true
+
+func _resolve_valedorn_rivalry_choice(choice: Dictionary) -> void:
+	var stage: int = int(choice.get("valedorn_rivalry_stage", -1))
+	var choice_id: String = str(choice.get("valedorn_rivalry_choice", ""))
+	var history: Array = valedorn_rivalry.get("choice_history", []) as Array
+	history.append({"stage": stage, "day": campaign_day, "choice_id": choice_id})
+	valedorn_rivalry["choice_history"] = history.slice(maxi(0, history.size() - VALEDORN_RIVALRY_STAGE_COUNT), history.size())
+	var counterparty: String = str(choice.get("valedorn_rivalry_counterparty", "")).strip_edges()
+	var obligation: String = str(choice.get("valedorn_rivalry_ledger", "")).strip_edges()
+	if not counterparty.is_empty() and not obligation.is_empty():
+		var ledger: Array = valedorn_rivalry.get("debt_ledger", []) as Array
+		ledger.append({"day": campaign_day, "counterparty": counterparty, "obligation": obligation})
+		valedorn_rivalry["debt_ledger"] = ledger.slice(maxi(0, ledger.size() - VALEDORN_RIVALRY_STAGE_COUNT), ledger.size())
+		add_chronicle("Valedorn obligation ledger · %s: %s" % [counterparty, obligation])
+	valedorn_rivalry["stage"] = stage + 1
+	valedorn_rivalry["pending_stage"] = -1
+	valedorn_rivalry["last_resolved_day"] = campaign_day
+	valedorn_rivalry["next_offer_day"] = campaign_day + VALEDORN_RIVALRY_INTERVAL_DAYS
+
+func _default_four_ledgers_state() -> Dictionary:
+	return {
+		"stage": 0, "next_offer_day": FOUR_LEDGERS_FIRST_DAY, "pending_stage": -1,
+		"last_offer_day": 0, "last_resolved_day": 0,
+		"manifest_path": "", "harbour_path": "", "settlement_path": "",
+		"route_flow": 35, "cargo_pending_t": FOUR_LEDGERS_CARGO_TONNES,
+		"delivered_tonnes": 0, "status": "manifest_disputed",
+		"choice_history": [], "obligation_ledger": []
+	}
+
+func _sanitize_four_ledgers_state(raw: Variant) -> Dictionary:
+	var state: Dictionary = _default_four_ledgers_state()
+	if typeof(raw) != TYPE_DICTIONARY:
+		return state
+	var source: Dictionary = raw as Dictionary
+	var stage: int = clampi(int(source.get("stage", 0)), 0, FOUR_LEDGERS_STAGE_COUNT)
+	state["stage"] = stage
+	var minimum_offer_day: int = int(FOUR_LEDGERS_STAGE_DAYS[stage]) if stage < FOUR_LEDGERS_STAGE_COUNT else 0
+	state["next_offer_day"] = maxi(minimum_offer_day, int(source.get("next_offer_day", minimum_offer_day))) if stage < FOUR_LEDGERS_STAGE_COUNT else 0
+	state["last_offer_day"] = clampi(int(source.get("last_offer_day", 0)), 0, campaign_day)
+	state["last_resolved_day"] = clampi(int(source.get("last_resolved_day", 0)), 0, campaign_day)
+	var pending: int = int(source.get("pending_stage", -1))
+	state["pending_stage"] = pending if pending == stage and stage < FOUR_LEDGERS_STAGE_COUNT else -1
+	state["route_flow"] = clampi(int(source.get("route_flow", 35)), 0, 100)
+	state["cargo_pending_t"] = clampi(int(source.get("cargo_pending_t", FOUR_LEDGERS_CARGO_TONNES)), 0, FOUR_LEDGERS_CARGO_TONNES)
+	state["delivered_tonnes"] = clampi(int(source.get("delivered_tonnes", 0)), 0, FOUR_LEDGERS_CARGO_TONNES)
+	if int(state["delivered_tonnes"]) == FOUR_LEDGERS_CARGO_TONNES:
+		state["cargo_pending_t"] = 0
+	var manifest_path: String = str(source.get("manifest_path", ""))
+	state["manifest_path"] = manifest_path if manifest_path in ["", "independent_audit", "goldmere_escrow", "held"] else ""
+	var harbour_path: String = str(source.get("harbour_path", ""))
+	state["harbour_path"] = harbour_path if harbour_path in ["", "neutral_inspection", "limited_escort", "suspended"] else ""
+	var settlement_path: String = str(source.get("settlement_path", ""))
+	state["settlement_path"] = settlement_path if settlement_path in ["", "neutral_charter", "reconciled_fees", "skeld_suspended"] else ""
+	var status: String = str(source.get("status", "manifest_disputed"))
+	state["status"] = status if status in ["manifest_disputed", "awaiting_harbour", "awaiting_exchange", "delivered", "held"] else "manifest_disputed"
+	if int(state["delivered_tonnes"]) == FOUR_LEDGERS_CARGO_TONNES:
+		state["status"] = "delivered"
+	var history: Array = []
+	var seen_stages: Dictionary = {}
+	var raw_history: Variant = source.get("choice_history", [])
+	if typeof(raw_history) == TYPE_ARRAY:
+		for record_v: Variant in raw_history:
+			if typeof(record_v) != TYPE_DICTIONARY:
+				continue
+			var record: Dictionary = record_v as Dictionary
+			var event_stage: int = int(record.get("stage", -1))
+			var event_day: int = int(record.get("day", 0))
+			var choice_id: String = str(record.get("choice_id", ""))
+			if event_stage < 0 or event_stage >= stage or event_stage >= FOUR_LEDGERS_STAGE_COUNT:
+				continue
+			if event_day < int(FOUR_LEDGERS_STAGE_DAYS[event_stage]) or event_day > campaign_day or seen_stages.has(event_stage):
+				continue
+			if not (FOUR_LEDGERS_STAGE_CHOICE_IDS[event_stage] as Array).has(choice_id):
+				continue
+			seen_stages[event_stage] = true
+			history.append({"stage": event_stage, "day": event_day, "choice_id": choice_id})
+	history.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.get("stage", 0)) < int(b.get("stage", 0)))
+	state["choice_history"] = history.slice(maxi(0, history.size() - FOUR_LEDGERS_STAGE_COUNT), history.size())
+	var obligations: Array = []
+	var raw_obligations: Variant = source.get("obligation_ledger", [])
+	if typeof(raw_obligations) == TYPE_ARRAY:
+		for obligation_v: Variant in raw_obligations:
+			if typeof(obligation_v) != TYPE_DICTIONARY:
+				continue
+			var obligation: Dictionary = obligation_v as Dictionary
+			var obligation_stage: int = int(obligation.get("stage", -1))
+			var holder: String = str(obligation.get("holder", "")).strip_edges()
+			var entry: String = str(obligation.get("entry", "")).strip_edges()
+			var obligation_day: int = int(obligation.get("day", 0))
+			if obligation_stage < 0 or obligation_stage >= stage or obligation_day < int(FOUR_LEDGERS_STAGE_DAYS[obligation_stage]) or obligation_day > campaign_day:
+				continue
+			if holder.is_empty() or entry.is_empty():
+				continue
+			obligations.append({"stage": obligation_stage, "day": obligation_day, "holder": holder.substr(0, 72), "entry": entry.substr(0, 240)})
+	state["obligation_ledger"] = obligations.slice(maxi(0, obligations.size() - FOUR_LEDGERS_STAGE_COUNT), obligations.size())
+	return state
+
+func offer_four_ledgers_dispatch(force_reoffer: bool = false) -> void:
+	var stage: int = int(four_ledgers_state.get("stage", 0))
+	if int(eighth_measure.get("stage", 0)) < EIGHTH_MEASURE_STAGE_COUNT or int(eighth_measure.get("pending_stage", -1)) >= 0:
+		return
+	if stage >= FOUR_LEDGERS_STAGE_COUNT or campaign_day < int(four_ledgers_state.get("next_offer_day", FOUR_LEDGERS_FIRST_DAY)):
+		return
+	if player_location_id != str(FOUR_LEDGERS_STAGE_LOCATIONS[stage]):
+		return
+	if int(halvar_reckoning.get("pending_stage", -1)) >= 0 or int(valedorn_rivalry.get("pending_stage", -1)) >= 0 or int(black_stair_rivalry.get("pending_stage", -1)) >= 0:
+		return
+	var pending: int = int(four_ledgers_state.get("pending_stage", -1))
+	if (pending >= 0 and (not force_reoffer or pending != stage)) or (not force_reoffer and int(four_ledgers_state.get("last_offer_day", 0)) == campaign_day):
+		return
+	var dispatch: Dictionary = _build_four_ledgers_dispatch(stage)
+	if dispatch.is_empty():
+		return
+	four_ledgers_state["pending_stage"] = stage
+	four_ledgers_state["last_offer_day"] = campaign_day
+	speed = 0
+	dispatch_offered.emit(dispatch)
+
+func _build_four_ledgers_dispatch(stage: int) -> Dictionary:
+	var choices: Array = []
+	var title: String = ""
+	var subtitle: String = ""
+	var body: String = ""
+	match stage:
+		0:
+			title = "THE WAR OF THE FOUR LEDGERS · THE ELEVEN-BARGE MANIFEST"
+			subtitle = "Campaign Day %d · Blackthorne Keep · 640 tonnes / 11 barges" % campaign_day
+			body = "Four sealed records reach Blackthorne. Ordel's River Ledger, held by Jorin Vass, records gauge, toll, custody and dispatch. Skeld's Convoy Tonnage Ledger, held under Sea-Empress Ysra Hald and High Admiral Hakon Strom, records hulls and declared loads. Mina Pell's corrected manifest and Verena Bargewell's insurance file do not yet reconcile with Countess Elsbeth's Goldmere Grain Writ. Elsbeth is one of Valedorn's Seven Electors; the grain warrant and her vote are separate powers, and neither can certify the receiving weight. The Garamov Reserve Ledger will recognize nothing until authorised carriers receive a weighed, inspected delivery at Frostgate Exchange Yard. The cargo is exactly 640 tonnes across eleven barges: ten at 58 tonnes and Ashen Bell at 60. The Domain imports roughly 35–45 percent of its annual grain, about 2,000–3,100 tonnes; this convoy is approximately 20.6–32 percent of that import stream before inspection or spoilage. A forecast, a warrant, a loaded hold and received stock are four different facts. Hakon's universal Black Certificate would place every major waterway under Skeld inspection; Elsbeth has answered by withholding Skeld-bound Goldmere food warrants. Earlier clashes have killed sailors and marines; no single casualty return reconciles the claims. The present cargo is disputed, not lost. Corridor flow: %d/100." % int(four_ledgers_state.get("route_flow", 35))
+			choices = [
+				{"label": "Fund a Four-Record Manifest and Insurance Audit (−80 SM)", "sm": -80, "required_sm": 80, "four_ledgers_stage": 0, "four_ledgers_choice_id": "manifest_joint_audit", "note": "Four Ledgers · Manifest: funded an independent comparison of the Ordel, Skeld, Goldmere and Garamov records (−80 SM). The 640 tonnes remain pending; no cargo was added to stores."},
+				{"label": "Place a Goldmere Release and Carrier Escrow (−220 SM)", "sm": -220, "required_sm": 220, "four_ledgers_stage": 0, "four_ledgers_choice_id": "manifest_goldmere_escrow", "note": "Four Ledgers · Warrant: placed a bounded Goldmere release and authorised-carrier escrow (−220 SM). The shipment remains pending inspection and physical receipt."},
+				{"label": "Hold the Manifest; Make No Accusation (No Cost)", "sm": 0, "required_sm": 0, "four_ledgers_stage": 0, "four_ledgers_choice_id": "manifest_hold", "note": "Four Ledgers · Hold: kept the conflicting manifest and warrant open. No cargo, credit, route access or wrongdoing was presumed."}
+			]
+		1:
+			title = "THE WAR OF THE FOUR LEDGERS · THE IRON BOOM CONVOY ENGAGEMENT"
+			subtitle = "Campaign Day %d · Kraken's Reach · Armed inspection and pilotage" % campaign_day
+			var manifest_line: String = "The first-stage manifest decision is not recorded."
+			match str(four_ledgers_state.get("manifest_path", "")):
+				"independent_audit":
+					manifest_line = "The four-record audit is funded; its copy comparison does not itself release cargo."
+				"goldmere_escrow":
+					manifest_line = "Goldmere's limited release escrow is funded; the receiving receipt is still outstanding."
+				"held":
+					manifest_line = "The original manifest remains held without an allegation of fraud."
+			body = "%s At Kraken's Reach, Hakon Strom has raised the mechanically operated Iron Boom and demands the Skeld Black Certificate for commercial vessels on every major waterway. He calls it a common safeguard against blockades and piracy; other sovereigns see a single admiralty claiming authority over their waters. Freya Skarsdottir's repair list distinguishes registered hulls from seaworthy ships, while Eira Hald's pilot soundings do not match every clean chart. The 420 Chain Guard and 280 Greywake Boarding Company are present, but a muster is not proof that every marine is fit or every ship ready. An armed boarding dispute has already cost lives during the long cold war. The current tide window is narrow; no report alone proves piracy, sabotage or lawful seizure. The convoy's insurer has reserved its position on general-average expenses; no claim is paid merely by being entered. Corridor flow: %d/100. Choose a bounded inspection, a costly limited escort, or a suspension until hull, crew and tide records agree." % [manifest_line, int(four_ledgers_state.get("route_flow", 35))]
+			choices = [
+				{"label": "Accept an Independent Pilot, Hull and Cargo Inspection (−120 SM)", "sm": -120, "required_sm": 120, "four_ledgers_stage": 1, "four_ledgers_choice_id": "harbour_neutral_inspection", "note": "Four Ledgers · Kraken's Reach: funded independent pilot, hull and cargo inspection (−120 SM); Skeld retains no exclusive right to certify foreign waters."},
+				{"label": "Arrange a Limited Commercial Escort; Contest the Monopoly (−260 SM)", "sm": -260, "required_sm": 260, "four_ledgers_stage": 1, "four_ledgers_choice_id": "harbour_limited_escort", "note": "Four Ledgers · Kraken's Reach: funded a limited commercial escort and formally contested exclusive Skeld inspection (−260 SM). This is not a Garamov troop deployment or declaration of war."},
+				{"label": "Suspend Sailing Until the Tide and Repair Returns Reconcile", "sm": 0, "required_sm": 0, "four_ledgers_stage": 1, "four_ledgers_choice_id": "harbour_suspend_sailing", "note": "Four Ledgers · Kraken's Reach: sailing was suspended pending independent pilot and repair evidence. The delay costs time; no vessel is declared captured or lost."}
+			]
+		2:
+			title = "THE WAR OF THE FOUR LEDGERS · THE FOUR SIGNATURES"
+			subtitle = "Campaign Day %d · Frostgate Exchange Yard · Outside the Domain boundary" % campaign_day
+			var harbour_line: String = "No harbour decision is recorded."
+			match str(four_ledgers_state.get("harbour_path", "")):
+				"neutral_inspection":
+					harbour_line = "An independent pilot, hull and cargo inspection is on file."
+				"limited_escort":
+					harbour_line = "A limited commercial escort was funded; no Domain soldiers were dispatched."
+				"suspended":
+					harbour_line = "Sailing was suspended; the delay and berth costs remain part of the account."
+			body = "Current Goldmere–Frostgate corridor flow: %d/100. At Frostgate Exchange Yard, outside the closed Domain frontier, the eleven barges can be transferred only through measured bays, inspected cargo and authorised Domain carriers. Verena Bargewell's insurer invokes general average for the extraordinary voyage expense; the captains insist that a saved hull does not settle who ordered the sacrifice. The manifest declares 640 tonnes; the receiving weight, condition and signed delivery receipt remain separate facts. Outside officials do not gain entry to internal roads, and a commercial charter does not grant military passage. King Aldric III's armistice stopped the general armed contest months before his death on Campaign Day 1; it did not erase the Skeld food restriction, old claims or the need for a successor guarantee. Eldar convenes the receiving authorities and the wider sovereign witnesses; he can guarantee the Domain's side of the handover, not command the other crowns. The other sovereigns have joined this narrow settlement because none can safely let either universal naval inspection or retaliatory food denial become a continental rule. %s Select the neutral charter, pay the reconciled claims in full, or suspend Skeld convoy privileges." % [int(four_ledgers_state.get("route_flow", 35)), harbour_line]
+			choices = [
+				{"label": "Sign the Neutral Four-Party Charter; Release Measured Cargo (−120 SM)", "sm": -120, "required_sm": 120, "four_ledgers_stage": 2, "four_ledgers_choice_id": "settlement_neutral_charter", "note": "Four Ledgers · Frostgate: the neutral four-party charter was signed; all eleven barges were weighed and the inspected 640 tonnes were received at Frostgate Exchange Yard (+640 t grain, −120 SM). Trade access is not Domain entry."},
+				{"label": "Pay Reconciled Fees, Insurance and Crew Claims (−350 SM)", "sm": -350, "required_sm": 350, "four_ledgers_stage": 2, "four_ledgers_choice_id": "settlement_reconciled_fees", "note": "Four Ledgers · Frostgate: reconciled fees, insurance and crew claims were paid (−350 SM); the inspected 640 tonnes were received at Frostgate Exchange Yard (+640 t grain). No unpaid claim is silently forgiven."},
+				{"label": "Suspend Skeld Convoy Privileges; Keep Cargo Held", "sm": 0, "required_sm": 0, "four_ledgers_stage": 2, "four_ledgers_choice_id": "settlement_suspend_skeld", "note": "Four Ledgers · Frostgate: Skeld convoy privileges were suspended. The corridor remains impaired and all 640 tonnes remain undelivered; no food was added to the Domain stores."}
+			]
+	return {"id": "four_ledgers_%02d" % stage, "title": title, "subtitle": subtitle, "body": body, "choices": choices}
+
+func _can_resolve_four_ledgers_choice(choice: Dictionary) -> bool:
+	var stage: int = int(choice.get("four_ledgers_stage", -1))
+	if stage < 0 or stage >= FOUR_LEDGERS_STAGE_COUNT:
+		return false
+	if stage != int(four_ledgers_state.get("stage", 0)) or stage != int(four_ledgers_state.get("pending_stage", -1)):
+		return false
+	var choice_id: String = str(choice.get("four_ledgers_choice_id", ""))
+	if not (FOUR_LEDGERS_STAGE_CHOICE_IDS[stage] as Array).has(choice_id):
+		return false
+	var expected_cost: int = 0
+	match choice_id:
+		"manifest_joint_audit": expected_cost = 80
+		"manifest_goldmere_escrow": expected_cost = 220
+		"harbour_neutral_inspection": expected_cost = 120
+		"harbour_limited_escort": expected_cost = 260
+		"settlement_neutral_charter": expected_cost = 120
+		"settlement_reconciled_fees": expected_cost = 350
+	if int(choice.get("required_sm", -1)) != expected_cost or int(choice.get("sm", 0)) != -expected_cost:
+		return false
+	return treasury_sm >= expected_cost
+
+func _resolve_four_ledgers_choice(choice: Dictionary) -> void:
+	var stage: int = int(choice.get("four_ledgers_stage", -1))
+	var choice_id: String = str(choice.get("four_ledgers_choice_id", ""))
+	if stage < 0 or stage >= FOUR_LEDGERS_STAGE_COUNT:
+		return
+	var history: Array = four_ledgers_state.get("choice_history", []) as Array
+	history.append({"stage": stage, "day": campaign_day, "choice_id": choice_id})
+	four_ledgers_state["choice_history"] = history.slice(maxi(0, history.size() - FOUR_LEDGERS_STAGE_COUNT), history.size())
+	var holder: String = ""
+	var obligation: String = ""
+	match stage:
+		0:
+			match choice_id:
+				"manifest_joint_audit":
+					four_ledgers_state["manifest_path"] = "independent_audit"
+					four_ledgers_state["route_flow"] = clampi(int(four_ledgers_state.get("route_flow", 35)) + 8, 0, 100)
+					holder = "Mina Pell and Verena Bargewell"
+					obligation = "Return the four original ledgers and insurance terms for independent comparison; 640 tonnes remain pending."
+				"manifest_goldmere_escrow":
+					four_ledgers_state["manifest_path"] = "goldmere_escrow"
+					four_ledgers_state["route_flow"] = clampi(int(four_ledgers_state.get("route_flow", 35)) + 15, 0, 100)
+					holder = "Countess Elsbeth of Goldmere"
+					obligation = "Hold the release warrant and carrier escrow to measured delivery; no stock is received early."
+				"manifest_hold":
+					four_ledgers_state["manifest_path"] = "held"
+					four_ledgers_state["route_flow"] = clampi(int(four_ledgers_state.get("route_flow", 35)) - 5, 0, 100)
+					holder = "Blackthorne receiving office"
+					obligation = "Preserve conflicting originals without an accusation; route delay and cargo risk remain open."
+			four_ledgers_state["status"] = "awaiting_harbour"
+		1:
+			match choice_id:
+				"harbour_neutral_inspection":
+					four_ledgers_state["harbour_path"] = "neutral_inspection"
+					four_ledgers_state["route_flow"] = clampi(int(four_ledgers_state.get("route_flow", 35)) + 15, 0, 100)
+					holder = "Eira Hald and Freya Skarsdottir"
+					obligation = "Compare original soundings, hull repairs and crew readiness; an inspection certificate is not a sovereignty grant."
+				"harbour_limited_escort":
+					four_ledgers_state["harbour_path"] = "limited_escort"
+					four_ledgers_state["route_flow"] = clampi(int(four_ledgers_state.get("route_flow", 35)) + 8, 0, 100)
+					holder = "Verena Bargewell and the licensed captains"
+					obligation = "Limit the escort to the contracted convoy; no Domain troop transfer or general declaration of war is authorized."
+				"harbour_suspend_sailing":
+					four_ledgers_state["harbour_path"] = "suspended"
+					four_ledgers_state["route_flow"] = clampi(int(four_ledgers_state.get("route_flow", 35)) - 20, 0, 100)
+					holder = "Skeld harbour office"
+					obligation = "Keep the convoy berthed until pilot, repair and tide evidence agrees; no capture or cargo loss is presumed."
+			four_ledgers_state["status"] = "awaiting_exchange"
+		2:
+			match choice_id:
+				"settlement_neutral_charter":
+					four_ledgers_state["settlement_path"] = "neutral_charter"
+					four_ledgers_state["route_flow"] = clampi(int(four_ledgers_state.get("route_flow", 35)) + 25, 0, 100)
+					holder = "Ordel, Skeld, Goldmere and the Garamov receiving office"
+					obligation = "Neutral inspection replaces exclusive naval certification; contracted civilian grain moves only on a measured receipt."
+					winter_grain_t += FOUR_LEDGERS_CARGO_TONNES
+					four_ledgers_state["delivered_tonnes"] = FOUR_LEDGERS_CARGO_TONNES
+					four_ledgers_state["cargo_pending_t"] = 0
+					four_ledgers_state["status"] = "delivered"
+				"settlement_reconciled_fees":
+					four_ledgers_state["settlement_path"] = "reconciled_fees"
+					four_ledgers_state["route_flow"] = clampi(int(four_ledgers_state.get("route_flow", 35)) + 35, 0, 100)
+					holder = "Verena Bargewell, the licensed captains and Goldmere warrant office"
+					obligation = "Reconciled freight, insurance and crew claims are paid; no disputed loss is erased by a general release."
+					winter_grain_t += FOUR_LEDGERS_CARGO_TONNES
+					four_ledgers_state["delivered_tonnes"] = FOUR_LEDGERS_CARGO_TONNES
+					four_ledgers_state["cargo_pending_t"] = 0
+					four_ledgers_state["status"] = "delivered"
+				"settlement_suspend_skeld":
+					four_ledgers_state["settlement_path"] = "skeld_suspended"
+					four_ledgers_state["route_flow"] = clampi(int(four_ledgers_state.get("route_flow", 35)) - 25, 0, 100)
+					holder = "Four-party commission"
+					obligation = "Skeld convoy privileges are suspended; all 640 tonnes remain held and no grain is credited to stores."
+					four_ledgers_state["status"] = "held"
+	var obligation_ledger: Array = four_ledgers_state.get("obligation_ledger", []) as Array
+	obligation_ledger.append({"stage": stage, "day": campaign_day, "holder": holder, "entry": obligation})
+	four_ledgers_state["obligation_ledger"] = obligation_ledger.slice(maxi(0, obligation_ledger.size() - FOUR_LEDGERS_STAGE_COUNT), obligation_ledger.size())
+	four_ledgers_state["stage"] = stage + 1
+	four_ledgers_state["pending_stage"] = -1
+	four_ledgers_state["last_resolved_day"] = campaign_day
+	four_ledgers_state["next_offer_day"] = FOUR_LEDGERS_STAGE_DAYS[stage + 1] if stage + 1 < FOUR_LEDGERS_STAGE_COUNT else 0
+	_apply_four_ledgers_route_flow()
+
+func _apply_four_ledgers_route_flow() -> void:
+	if party_manager == null:
+		return
+	var flow: int = clampi(int(four_ledgers_state.get("route_flow", 35)), 0, 100)
+	for party: Dictionary in party_manager.parties:
+		if str(party.get("id", "")) != "caravan_goldmere_grain":
+			continue
+		# This is the existing land-side Goldmere -> Greybridge -> Frostgate grain carrier.
+		# Port/inspection policy throttles its road-leg throughput; no route edge or party is created.
+		party["four_ledgers_base_speed"] = FOUR_LEDGERS_GOLMERE_CARAVAN_BASE_SPEED
+		party["four_ledgers_route_flow"] = flow
+		party["four_ledgers_corridor_status"] = "held" if flow == 0 else ("restricted" if flow < 70 else "open")
+		party["speed"] = FOUR_LEDGERS_GOLMERE_CARAVAN_BASE_SPEED * float(flow) / 100.0
+		return
+
+const BLACK_STAIR_RIVALRY_FIRST_DAY: int = 60
+const BLACK_STAIR_RIVALRY_STAGE_COUNT: int = 6
+const BLACK_STAIR_RIVALRY_INTERVAL_DAYS: int = 9
+const BLACK_STAIR_RIVALRY_STAGE_CHOICE_IDS: Array = [
+	["bridge_independent_audit", "bridge_low_load_trial", "bridge_hold"],
+	["access_separate_manifests", "access_civilian_relief", "access_no_change"],
+	["grain_issue_audit", "grain_relief", "grain_preserve"],
+	["mentor_private_question", "mentor_respect_privacy", "mentor_provenance_review"],
+	["human_plan_redesign", "human_relief", "human_cost_record"],
+	["gate_civilian_writ", "gate_independent_review", "gate_remain_closed"]
+]
+const BLACK_STAIR_RIVALRY_CHOICE_COSTS: Dictionary = {
+	"bridge_independent_audit": {"sm": -45, "grain": 0},
+	"bridge_low_load_trial": {"sm": -20, "grain": 0},
+	"bridge_hold": {"sm": 0, "grain": 0},
+	"access_separate_manifests": {"sm": -30, "grain": 0},
+	"access_civilian_relief": {"sm": -20, "grain": 0},
+	"access_no_change": {"sm": 0, "grain": 0},
+	"grain_issue_audit": {"sm": -45, "grain": 0},
+	"grain_relief": {"sm": -18, "grain": -8},
+	"grain_preserve": {"sm": 0, "grain": 0},
+	"mentor_private_question": {"sm": 0, "grain": 0},
+	"mentor_respect_privacy": {"sm": 0, "grain": 0},
+	"mentor_provenance_review": {"sm": -12, "grain": 0},
+	"human_plan_redesign": {"sm": -30, "grain": 0},
+	"human_relief": {"sm": -20, "grain": -5},
+	"human_cost_record": {"sm": 0, "grain": 0},
+	"gate_civilian_writ": {"sm": -35, "grain": 0},
+	"gate_independent_review": {"sm": -25, "grain": 0},
+	"gate_remain_closed": {"sm": 0, "grain": 0}
+}
+
+func _default_black_stair_rivalry_state() -> Dictionary:
+	return {
+		"stage": 0, "next_offer_day": BLACK_STAIR_RIVALRY_FIRST_DAY,
+		"pending_stage": -1, "last_offer_day": 0, "last_resolved_day": 0,
+		"choice_history": [], "debt_ledger": [],
+		"mentor_disclosed": false, "status": "not_started"
+	}
+
+func _sanitize_black_stair_rivalry_state(raw: Variant) -> Dictionary:
+	var state: Dictionary = _default_black_stair_rivalry_state()
+	if typeof(raw) != TYPE_DICTIONARY:
+		return state
+	var source: Dictionary = raw as Dictionary
+	var stage: int = clampi(int(source.get("stage", 0)), 0, BLACK_STAIR_RIVALRY_STAGE_COUNT)
+	state["stage"] = stage
+	state["next_offer_day"] = 0 if stage >= BLACK_STAIR_RIVALRY_STAGE_COUNT else maxi(BLACK_STAIR_RIVALRY_FIRST_DAY, int(source.get("next_offer_day", BLACK_STAIR_RIVALRY_FIRST_DAY)))
+	state["last_offer_day"] = clampi(int(source.get("last_offer_day", 0)), 0, campaign_day)
+	state["last_resolved_day"] = clampi(int(source.get("last_resolved_day", 0)), 0, campaign_day)
+	var pending: int = int(source.get("pending_stage", -1))
+	state["pending_stage"] = pending if pending == stage and stage < BLACK_STAIR_RIVALRY_STAGE_COUNT else -1
+	var history: Array = []
+	var seen_stages: Dictionary = {}
+	var mentor_disclosed: bool = false
+	var raw_history: Variant = source.get("choice_history", [])
+	if typeof(raw_history) == TYPE_ARRAY:
+		for record_v: Variant in raw_history:
+			if typeof(record_v) != TYPE_DICTIONARY:
+				continue
+			var record: Dictionary = record_v as Dictionary
+			var event_stage: int = int(record.get("stage", -1))
+			var event_day: int = int(record.get("day", 0))
+			var choice_id: String = str(record.get("choice_id", ""))
+			if event_stage < 0 or event_stage >= stage or event_day < 1 or event_day > campaign_day:
+				continue
+			if seen_stages.has(event_stage):
+				continue
+			var stage_choices: Array = BLACK_STAIR_RIVALRY_STAGE_CHOICE_IDS[event_stage] as Array
+			if not stage_choices.has(choice_id):
+				continue
+			seen_stages[event_stage] = true
+			history.append({"stage": event_stage, "day": event_day, "choice_id": choice_id})
+			if event_stage == 3 and choice_id == "mentor_private_question":
+				mentor_disclosed = true
+	history.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.get("stage", 0)) < int(b.get("stage", 0)))
+	state["choice_history"] = history.slice(maxi(0, history.size() - BLACK_STAIR_RIVALRY_STAGE_COUNT), history.size())
+	var debt_ledger: Array = []
+	var raw_ledger: Variant = source.get("debt_ledger", [])
+	if typeof(raw_ledger) == TYPE_ARRAY:
+		for entry_v: Variant in raw_ledger:
+			if typeof(entry_v) != TYPE_DICTIONARY:
+				continue
+			var entry: Dictionary = entry_v as Dictionary
+			var owner: String = str(entry.get("counterparty", "")).strip_edges()
+			var obligation: String = str(entry.get("obligation", "")).strip_edges()
+			var day: int = int(entry.get("day", 0))
+			if owner.is_empty() or obligation.is_empty() or day < 1 or day > campaign_day:
+				continue
+			debt_ledger.append({
+				"day": day,
+				"counterparty": owner.substr(0, 72),
+				"obligation": obligation.substr(0, 240)
+			})
+	state["debt_ledger"] = debt_ledger.slice(maxi(0, debt_ledger.size() - BLACK_STAIR_RIVALRY_STAGE_COUNT), debt_ledger.size())
+	state["mentor_disclosed"] = mentor_disclosed
+	state["status"] = "decision_recorded" if stage >= BLACK_STAIR_RIVALRY_STAGE_COUNT else ("active" if stage > 0 or int(state["last_offer_day"]) > 0 else "not_started")
+	return state
+
+func _black_stair_rivalry_choice_at(stage: int) -> String:
+	for record_v: Variant in black_stair_rivalry.get("choice_history", []):
+		if typeof(record_v) != TYPE_DICTIONARY:
+			continue
+		var record: Dictionary = record_v as Dictionary
+		if int(record.get("stage", -1)) == stage:
+			return str(record.get("choice_id", ""))
+	return ""
+
+func offer_black_stair_rivalry_dispatch(force_reoffer: bool = false) -> void:
+	var stage: int = int(black_stair_rivalry.get("stage", 0))
+	if int(eighth_measure.get("stage", 0)) < EIGHTH_MEASURE_STAGE_COUNT or int(eighth_measure.get("pending_stage", -1)) >= 0:
+		return
+	if campaign_day < BLACK_STAIR_RIVALRY_FIRST_DAY or campaign_day < int(black_stair_rivalry.get("next_offer_day", BLACK_STAIR_RIVALRY_FIRST_DAY)):
+		return
+	if stage >= BLACK_STAIR_RIVALRY_STAGE_COUNT:
+		return
+	if int(halvar_reckoning.get("stage", 0)) < HALVAR_RECKONING_STAGE_COUNT or int(halvar_reckoning.get("pending_stage", -1)) >= 0:
+		return
+	if int(valedorn_rivalry.get("pending_stage", -1)) >= 0 or int(four_ledgers_state.get("pending_stage", -1)) >= 0:
+		return
+	var pending: int = int(black_stair_rivalry.get("pending_stage", -1))
+	if pending >= 0 and pending != stage:
+		return
+	if not force_reoffer and pending == stage:
+		return
+	if not force_reoffer and int(black_stair_rivalry.get("last_offer_day", 0)) == campaign_day:
+		return
+	var dispatch: Dictionary = _build_black_stair_rivalry_dispatch(stage)
+	if dispatch.is_empty():
+		return
+	black_stair_rivalry["pending_stage"] = stage
+	black_stair_rivalry["last_offer_day"] = campaign_day
+	black_stair_rivalry["status"] = "active"
+	speed = 0
+	dispatch_offered.emit(dispatch)
+	state_changed.emit()
+
+func _build_black_stair_rivalry_dispatch(stage: int) -> Dictionary:
+	var bridge_choice: String = _black_stair_rivalry_choice_at(0)
+	var access_choice: String = _black_stair_rivalry_choice_at(1)
+	var grain_choice: String = _black_stair_rivalry_choice_at(2)
+	var mentor_choice: String = _black_stair_rivalry_choice_at(3)
+	var human_cost_choice: String = _black_stair_rivalry_choice_at(4)
+	var title: String = ""
+	var subtitle: String = "Campaign Day %d · War of the Black Stair" % campaign_day
+	var body: String = ""
+	var choices: Array = []
+	match stage:
+		0:
+			title = "THE WAR OF THE BLACK STAIR · THE BRIDGE THAT REFUSED THE NUMBERS"
+			subtitle = "Campaign Day %d · Greybridge Bastion · Structural capacity and authority" % campaign_day
+			body = "Mahir Qadren's first siege approach is built around Greybridge's engineering record. A recent axle failure has halted a civilian convoy on the near bank; no cargo loss or breach is confirmed. The bridge report describes its condition, but it does not establish a safe sustained load, a lawful military crossing or the availability of repair crews. Lucien Veyne separates three questions: what the bridge can bear, what the crossing permits and who has authority to approve movement. A structural estimate cannot issue a writ; a writ cannot repair stone. Choose whether to fund an independent audit, support a bounded low-load test under Domain authority or keep the existing restriction."
+			choices = [
+				{"label": "Fund an Independent Structural-and-Traffic Audit (−45 SM)", "sm": -45, "required_sm": 45, "black_stair_rivalry_stage": 0, "black_stair_rivalry_choice": "bridge_independent_audit", "black_stair_rivalry_counterparty": "Greybridge keepers and road engineers", "black_stair_rivalry_ledger": "Return a measured structural and traffic assessment to the Domain; the audit grants no passage, military access or standing load guarantee.", "note": "The Bridge That Refused the Numbers: Blackthorne funded an independent Greybridge structural-and-traffic audit (−45 SM). Engineering findings do not grant a right of passage or settle the military question."},
+				{"label": "Authorize a Bounded Low-Load Test (−20 SM)", "sm": -20, "required_sm": 20, "black_stair_rivalry_stage": 0, "black_stair_rivalry_choice": "bridge_low_load_trial", "black_stair_rivalry_counterparty": "Greybridge bridge crew", "black_stair_rivalry_ledger": "Any test remains under Domain control, within the inspected load and weather conditions, and creates no general or imperial crossing right.", "note": "The Bridge That Refused the Numbers: Eldar authorized only a bounded low-load Greybridge test (−20 SM). The result applies to the tested condition, not every convoy or season."},
+				{"label": "Keep the Crossing Restricted; Make No New Commitment", "sm": 0, "required_sm": 0, "black_stair_rivalry_stage": 0, "black_stair_rivalry_choice": "bridge_hold", "black_stair_rivalry_counterparty": "Greybridge civilian carriers", "black_stair_rivalry_ledger": "The existing crossing restriction remains; no repair, audit, military access or new permission is promised.", "note": "The Bridge That Refused the Numbers: the existing Greybridge restriction remained in force. No new access, repair or engineering promise was made."}
+			]
+		1:
+			title = "THE WAR OF THE BLACK STAIR · THE CHARTER THAT COULD NOT FEED ANYONE"
+			subtitle = "Campaign Day %d · External exchange ground · Civil and military manifests" % campaign_day
+			var bridge_line: String = "No new bridge assessment was commissioned; Greybridge's sustained capacity remains unverified."
+			if bridge_choice == "bridge_independent_audit":
+				bridge_line = "The independent Greybridge audit was funded; its findings apply only to the measured structure and conditions."
+			elif bridge_choice == "bridge_low_load_trial":
+				bridge_line = "A bounded low-load test was authorized; it does not certify a full convoy or a military column."
+			elif bridge_choice == "bridge_hold":
+				bridge_line = "The existing Greybridge restriction remains; no new capacity or repair promise is recorded."
+			body = "%s An imperial charter can authorize a merchant's work, but it cannot supply grain that has not been harvested, animals that have not been fed or carts that cannot pass a road. Mahir has identified civilian carriers whose route might support a limited exchange; Lucien insists that civilian passage, cargo receipt and military movement remain separate categories. A permitted route is not proof of available freight, and a merchant's offer is not delivered stock. Select a bounded manifest inspection, one-time civilian relief at the external yard or no change to the present restriction. None of these choices invites armed units into the Domain." % bridge_line
+			choices = [
+				{"label": "Fund Separate Civilian and Military Manifests (−30 SM)", "sm": -30, "required_sm": 30, "black_stair_rivalry_stage": 1, "black_stair_rivalry_choice": "access_separate_manifests", "black_stair_rivalry_counterparty": "external carriers and Domain gate clerks", "black_stair_rivalry_ledger": "Passenger, cargo and military categories must remain separate; inspection identifies what is presented but does not promise delivery or entry.", "note": "The Charter That Could Not Feed Anyone: Blackthorne funded separate civilian and military manifests (−30 SM). The inspection did not create a passage right or prove that contracted goods arrived."},
+				{"label": "Provide One-Time Civilian Yard Relief (−20 SM)", "sm": -20, "required_sm": 20, "black_stair_rivalry_stage": 1, "black_stair_rivalry_choice": "access_civilian_relief", "black_stair_rivalry_counterparty": "verified civilian carriers at the external yard", "black_stair_rivalry_ledger": "The relief is one-time and limited to verified civilian carriers; it is not an imperial supply contract, military subsidy or future budget commitment.", "note": "The Charter That Could Not Feed Anyone: one-time relief reached verified civilian carriers at the external yard (−20 SM). It did not authorize entry or establish a recurring supply route."},
+				{"label": "Leave the Existing Access Terms Unchanged", "sm": 0, "required_sm": 0, "black_stair_rivalry_stage": 1, "black_stair_rivalry_choice": "access_no_change", "black_stair_rivalry_counterparty": "civilian carriers awaiting the existing terms", "black_stair_rivalry_ledger": "No new inspection, relief, passage or supply promise is made; existing lawful restrictions remain.", "note": "The Charter That Could Not Feed Anyone: Eldar made no new civilian access or relief commitment. Existing terms and their practical limits remain."}
+			]
+		2:
+			title = "THE WAR OF THE BLACK STAIR · THE SIXTEEN-WEEK CALCULATION"
+			subtitle = "Campaign Day %d · Blackthorne stores · Physical stock and forecast" % campaign_day
+			var access_line: String = "No new carrier manifest or civilian relief was funded; promised cargo remains distinct from received goods."
+			if access_choice == "access_separate_manifests":
+				access_line = "Separate manifests were funded; the paperwork identifies categories but does not prove that cargo was delivered."
+			elif access_choice == "access_civilian_relief":
+				access_line = "One-time civilian yard relief was paid; it is not a recurring supply agreement or a military movement."
+			elif access_choice == "access_no_change":
+				access_line = "Existing access terms were left unchanged; no new supply or passage promise exists."
+			body = "%s The campaign's opening planning sheet listed 1,900 tonnes and a sixteen-week estimate at its stated issue rate. That is not the present store. Blackthorne's live recorded balance is %d tonnes; daily consumption, reserved obligations, quality, transport capacity and unreceived orders remain separate facts. Mahir's model treats the reserve as a finite operational variable. Lucien asks which households and public works have already been promised a share. Choose an independent physical-stock and issue audit, a measured eight-tonne civilian relief allocation if stock permits, or preservation of existing allocations." % [access_line, winter_grain_t]
+			choices = [
+				{"label": "Fund a Physical Stock, Issue and Reserve Audit (−45 SM)", "sm": -45, "required_sm": 45, "black_stair_rivalry_stage": 2, "black_stair_rivalry_choice": "grain_issue_audit", "black_stair_rivalry_counterparty": "Blackthorne granary keepers and household stewards", "black_stair_rivalry_ledger": "Compare physical stock, quality, recorded issue, earmarked reserves and unreceived orders; a forecast or purchase order is not received grain.", "note": "The Sixteen-Week Calculation: Blackthorne funded an independent stock-and-issue audit (−45 SM). The opening 1,900-tonne forecast remains historical planning context, not a guarantee of current supply."},
+				{"label": "Issue Eight Tonnes for Verified Civilian Relief (−18 SM and 8 t)", "sm": -18, "grain": -8, "required_sm": 18, "required_grain": 8, "black_stair_rivalry_stage": 2, "black_stair_rivalry_choice": "grain_relief", "black_stair_rivalry_counterparty": "verified civilian households on the affected approach", "black_stair_rivalry_ledger": "Eight tonnes are issued from the currently recorded physical store to verified civilian households; no replacement cargo is assumed or added.", "note": "The Sixteen-Week Calculation: eight tonnes were issued from existing physical stores for verified civilian relief (−18 SM; −8 t). The allocation reduced the reserve and created no replacement stock."},
+				{"label": "Preserve Existing Allocations; Make No New Issue", "sm": 0, "required_sm": 0, "black_stair_rivalry_stage": 2, "black_stair_rivalry_choice": "grain_preserve", "black_stair_rivalry_counterparty": "existing grain and household obligations", "black_stair_rivalry_ledger": "Existing allocations remain unchanged; no new relief, purchase, delivery or stock claim is entered.", "note": "The Sixteen-Week Calculation: existing grain allocations were preserved. No unreceived cargo was counted and no new civilian issue was made."}
+			]
+		3:
+			title = "THE WAR OF THE BLACK STAIR · THE STUDENT'S UNWRITTEN LESSON"
+			subtitle = "Campaign Day %d · Blackthorne Map-Vault · Private counsel" % campaign_day
+			var grain_line: String = "No independent store audit or new civilian issue is recorded."
+			if grain_choice == "grain_issue_audit":
+				grain_line = "The independent stock-and-issue audit was commissioned; its result remains an obligation until returned."
+			elif grain_choice == "grain_relief":
+				grain_line = "Eight tonnes were issued from recorded stock; no replenishment or replacement delivery is implied."
+			elif grain_choice == "grain_preserve":
+				grain_line = "Existing grain allocations were preserved without a new issue."
+			body = "%s Mahir notices that Lucien has corrected an old legal note by separating the authority named in its heading from the power actually granted in its clauses. The correction is precise, but its author and private history are not part of the public dispatch. Lucien does not volunteer them. Eldar may ask privately, respect the boundary or commission a narrow custody-and-date review. The question is not whether the argument is sound; it is whether a private lesson should become public leverage." % grain_line
+			choices = [
+				{"label": "Ask Lucien Privately About the Lesson's Source", "sm": 0, "required_sm": 0, "black_stair_rivalry_stage": 3, "black_stair_rivalry_choice": "mentor_private_question", "black_stair_rivalry_counterparty": "Lord Lucien Veyne", "black_stair_rivalry_ledger": "Lucien may disclose his private education to Eldar; the information remains confidential and is not a public credential or command authority.", "note": "The Student's Unwritten Lesson: Lucien privately confirmed that Vane Garamov taught him Compact jurisprudence, evidence standards and High Court procedure during the restoration. The disclosure remains private; Vane gains no office or authority."},
+				{"label": "Respect Lucien's Privacy; Do Not Ask", "sm": 0, "required_sm": 0, "black_stair_rivalry_stage": 3, "black_stair_rivalry_choice": "mentor_respect_privacy", "black_stair_rivalry_counterparty": "Lord Lucien Veyne", "black_stair_rivalry_ledger": "No private history is requested, disclosed or used as public leverage; Lucien's counsel remains accountable on its merits.", "note": "The Student's Unwritten Lesson: Eldar did not ask for Lucien's private history. The quality of his counsel remains judged by its reasoning, not a mentor's name."},
+				{"label": "Fund a Narrow Date-and-Custody Review (−12 SM)", "sm": -12, "required_sm": 12, "black_stair_rivalry_stage": 3, "black_stair_rivalry_choice": "mentor_provenance_review", "black_stair_rivalry_counterparty": "Map-Vault record custodian", "black_stair_rivalry_ledger": "The review is limited to the record's date and custody; it cannot establish authorship, expose a private conversation or convert a lesson into legal authority.", "note": "The Student's Unwritten Lesson: Blackthorne funded a narrow date-and-custody review (−12 SM). It did not establish authorship or disclose private instruction."}
+			]
+		4:
+			title = "THE WAR OF THE BLACK STAIR · THE CALCULATION THAT SAVES AN ARMY"
+			subtitle = "Campaign Day %d · Civilian district · Distribution of costs" % campaign_day
+			var mentor_line: String = "Lucien's private history remains undisclosed; his advice must be assessed on its evidence."
+			if mentor_choice == "mentor_private_question":
+				mentor_line = "Lucien privately disclosed Vane Garamov's limited teaching in Compact law, evidence and procedure; the disclosure remains confidential."
+			elif mentor_choice == "mentor_respect_privacy":
+				mentor_line = "Eldar respected Lucien's privacy; no personal history is added to the public case."
+			elif mentor_choice == "mentor_provenance_review":
+				mentor_line = "The narrow record review established no authorship or private conversation."
+			body = "%s Mahir presents an operational plan whose model preserves the main imperial force by shifting severe pressure onto a civilian district. It is a forecast, not an executed result: the district's food, mill access, animal fodder and winter work would bear the cost while the army gains time. Lucien does not claim the arithmetic is false. He asks Mahir to name who pays, what can be mitigated and what military risk follows from redesign. Rejecting the plan also has a price; no casualty count or outcome is predetermined. Choose a redesign, a bounded five-tonne relief issue if stock permits or a formal cost account before any sovereign approval." % mentor_line
+			choices = [
+				{"label": "Fund a Redesign That Reduces Civilian Disruption (−30 SM)", "sm": -30, "required_sm": 30, "black_stair_rivalry_stage": 4, "black_stair_rivalry_choice": "human_plan_redesign", "black_stair_rivalry_counterparty": "district road crews and affected households", "black_stair_rivalry_ledger": "Pay for a revised sequence and engineering review; delay and operational uncertainty remain, and no safe result is guaranteed.", "note": "The Calculation That Saves an Army: Blackthorne funded a revised approach intended to reduce civilian disruption (−30 SM). It costs time and engineering work; it does not guarantee military success or erase the risk."},
+				{"label": "Issue Five Tonnes for Verified District Relief (−20 SM and 5 t)", "sm": -20, "grain": -5, "required_sm": 20, "required_grain": 5, "black_stair_rivalry_stage": 4, "black_stair_rivalry_choice": "human_relief", "black_stair_rivalry_counterparty": "verified households in the affected civilian district", "black_stair_rivalry_ledger": "Five tonnes are issued from the current physical store to verified households; the issue reduces stock and is not replenished by an order.", "note": "The Calculation That Saves an Army: five tonnes were issued from existing stores for verified district relief (−20 SM; −5 t). The allocation reduces the reserve and does not decide the military operation."},
+				{"label": "Require a Named Cost Account Before Sovereign Approval", "sm": 0, "required_sm": 0, "black_stair_rivalry_stage": 4, "black_stair_rivalry_choice": "human_cost_record", "black_stair_rivalry_counterparty": "Mahir Qadren and the affected district's competent stewards", "black_stair_rivalry_ledger": "A cost account must identify affected households, services, mitigation and military alternatives before the sovereign decides; recording is not compensation or approval.", "note": "The Calculation That Saves an Army: Eldar required a named civilian-cost account before any sovereign approval. No military movement, compensation or outcome was authorized by the record alone."}
+			]
+		5:
+			title = "THE WAR OF THE BLACK STAIR · THE UNOPENED GATE"
+			subtitle = "Campaign Day %d · Frostgate and Greybridge · Sovereign decision" % campaign_day
+			var human_cost_line: String = "No redesign, relief allocation or named civilian-cost account is recorded."
+			if human_cost_choice == "human_plan_redesign":
+				human_cost_line = "A redesigned approach was funded; delay and uncertainty remain, and success is not guaranteed."
+			elif human_cost_choice == "human_relief":
+				human_cost_line = "Five tonnes were issued for verified district relief; that issue reduced the physical reserve."
+			elif human_cost_choice == "human_cost_record":
+				human_cost_line = "A named civilian-cost account was required before sovereign approval; the record itself is not compensation."
+			body = "%s Mahir's calculations and Lucien's constitutional review now meet at the gate. Greybridge's measured condition, Frostgate's lawful entry status, the current store balance and the district's costs remain separate questions. Darius may seek an imperial advantage; Eldar retains the decision over Domain entry. A narrow civilian writ can identify named carriers, cargo, crossing and expiry, but cannot admit armed units, override unsafe weather or create a general right of passage. Further review or continued closure are also defensible. No option declares peace, wins the war or transfers command." % human_cost_line
+			choices = [
+				{"label": "Issue a Three-Day Writ for Named Civilian Carriers (−35 SM)", "sm": -35, "required_sm": 35, "black_stair_rivalry_stage": 5, "black_stair_rivalry_choice": "gate_civilian_writ", "black_stair_rivalry_counterparty": "named civilian carriers and the Domain gate office", "black_stair_rivalry_ledger": "Permission is limited to named civilian carriers, inspected cargo, one authorised crossing and a three-day expiry; it excludes armed personnel and does not override physical closure.", "note": "The Unopened Gate: Eldar issued a three-day, named-carrier civilian writ under the Domain's existing authority (−35 SM). It grants no armed passage, permanent access, treaty or general imperial right."},
+				{"label": "Fund a Final Independent Route-and-Law Review (−25 SM)", "sm": -25, "required_sm": 25, "black_stair_rivalry_stage": 5, "black_stair_rivalry_choice": "gate_independent_review", "black_stair_rivalry_counterparty": "independent route engineers and Domain legal clerks", "black_stair_rivalry_ledger": "Return separate findings on physical capacity and legal authority; the review grants no passage and cannot decide the sovereign's final policy.", "note": "The Unopened Gate: Blackthorne funded a final independent route-and-law review (−25 SM). No passage, treaty or military outcome was authorized."},
+				{"label": "Maintain the Existing Closure; Accept Its Cost", "sm": 0, "required_sm": 0, "black_stair_rivalry_stage": 5, "black_stair_rivalry_choice": "gate_remain_closed", "black_stair_rivalry_counterparty": "Domain residents and civilian carriers awaiting access", "black_stair_rivalry_ledger": "The existing closure remains under Domain authority; no new passage, relief or review is promised, and its costs remain visible in the Chronicle.", "note": "The Unopened Gate: Eldar maintained the existing sovereign closure. The campaign has no automatic victory, peace settlement or military transfer."}
+			]
+		_:
+			return {}
+	return {"id": "black_stair_rivalry_%02d" % stage, "title": title, "subtitle": subtitle, "body": body, "choices": choices}
+
+func _can_resolve_black_stair_rivalry_choice(choice: Dictionary) -> bool:
+	var stage: int = int(choice.get("black_stair_rivalry_stage", -1))
+	var choice_id: String = str(choice.get("black_stair_rivalry_choice", ""))
+	if stage < 0 or stage >= BLACK_STAIR_RIVALRY_STAGE_COUNT:
+		return false
+	if stage != int(black_stair_rivalry.get("stage", 0)) or stage != int(black_stair_rivalry.get("pending_stage", -1)):
+		return false
+	var stage_choices: Array = BLACK_STAIR_RIVALRY_STAGE_CHOICE_IDS[stage] as Array
+	if not stage_choices.has(choice_id):
+		return false
+	var expected_v: Variant = BLACK_STAIR_RIVALRY_CHOICE_COSTS.get(choice_id, {})
+	if typeof(expected_v) != TYPE_DICTIONARY:
+		return false
+	var expected: Dictionary = expected_v as Dictionary
+	var sm_cost: int = int(expected.get("sm", 0))
+	var grain_cost: int = int(expected.get("grain", 0))
+	if int(choice.get("sm", 0)) != sm_cost or int(choice.get("grain", 0)) != grain_cost:
+		return false
+	if int(choice.get("required_sm", 0)) != maxi(0, -sm_cost) or int(choice.get("required_grain", 0)) != maxi(0, -grain_cost):
+		return false
+	if treasury_sm < maxi(0, -sm_cost) or winter_grain_t < maxi(0, -grain_cost):
+		return false
+	return true
+
+func _resolve_black_stair_rivalry_choice(choice: Dictionary) -> void:
+	var stage: int = int(choice.get("black_stair_rivalry_stage", -1))
+	var choice_id: String = str(choice.get("black_stair_rivalry_choice", ""))
+	var history: Array = black_stair_rivalry.get("choice_history", []) as Array
+	history.append({"stage": stage, "day": campaign_day, "choice_id": choice_id})
+	black_stair_rivalry["choice_history"] = history.slice(maxi(0, history.size() - BLACK_STAIR_RIVALRY_STAGE_COUNT), history.size())
+	var counterparty: String = str(choice.get("black_stair_rivalry_counterparty", "")).strip_edges()
+	var obligation: String = str(choice.get("black_stair_rivalry_ledger", "")).strip_edges()
+	if not counterparty.is_empty() and not obligation.is_empty():
+		var ledger: Array = black_stair_rivalry.get("debt_ledger", []) as Array
+		ledger.append({"day": campaign_day, "counterparty": counterparty, "obligation": obligation})
+		black_stair_rivalry["debt_ledger"] = ledger.slice(maxi(0, ledger.size() - BLACK_STAIR_RIVALRY_STAGE_COUNT), ledger.size())
+		add_chronicle("Black Stair obligation ledger · %s: %s" % [counterparty, obligation])
+	if choice_id == "mentor_private_question":
+		black_stair_rivalry["mentor_disclosed"] = true
+	black_stair_rivalry["stage"] = stage + 1
+	black_stair_rivalry["pending_stage"] = -1
+	black_stair_rivalry["last_resolved_day"] = campaign_day
+	if stage < BLACK_STAIR_RIVALRY_STAGE_COUNT - 1:
+		black_stair_rivalry["next_offer_day"] = campaign_day + BLACK_STAIR_RIVALRY_INTERVAL_DAYS
+		black_stair_rivalry["status"] = "active"
+	else:
+		black_stair_rivalry["next_offer_day"] = 0
+		black_stair_rivalry["status"] = "decision_recorded"
+
+func _default_halvar_reckoning_state() -> Dictionary:
+	return {
+		"started": false, "status": "not_started", "stage": 0,
+		"next_offer_day": HALVAR_RECKONING_FIRST_DAY, "pending_stage": -1,
+		"last_offer_day": 0, "last_resolved_day": 0,
+		"trail_quality": 0, "evidence_fragments": 0, "witness_safety": 0,
+		"patron_pressure": 0, "source_exposure": 0, "support_level": 0,
+		"band_total": HALVAR_UNPARDONED_TOTAL, "band_fit": HALVAR_UNPARDONED_TOTAL,
+		"band_wounded": 0, "band_separated": 0, "band_dead": 0,
+		"halvar_wounded": false, "harrow_alive": true, "harrow_condition": "uninjured",
+		"warden_status": "concealed", "halvar_treatment": "untreated",
+		"rovan_tension": 0, "path": "", "resolved_events": []
+	}
+
+func _sanitize_halvar_reckoning_state(raw: Variant) -> Dictionary:
+	var state: Dictionary = _default_halvar_reckoning_state()
+	if typeof(raw) != TYPE_DICTIONARY:
+		return state
+	var source: Dictionary = raw as Dictionary
+	state["started"] = bool(source.get("started", false))
+	state["stage"] = clampi(int(source.get("stage", 0)), 0, HALVAR_RECKONING_STAGE_COUNT)
+	state["status"] = "route_selected" if int(state["stage"]) >= HALVAR_RECKONING_STAGE_COUNT else ("active" if bool(state["started"]) else "not_started")
+	state["next_offer_day"] = maxi(HALVAR_RECKONING_FIRST_DAY, int(source.get("next_offer_day", HALVAR_RECKONING_FIRST_DAY)))
+	state["pending_stage"] = clampi(int(source.get("pending_stage", -1)), -1, HALVAR_RECKONING_STAGE_COUNT - 1)
+	if int(state["pending_stage"]) != int(state["stage"]):
+		state["pending_stage"] = -1
+	state["last_offer_day"] = maxi(0, int(source.get("last_offer_day", 0)))
+	state["last_resolved_day"] = maxi(0, int(source.get("last_resolved_day", 0)))
+	for key: String in ["trail_quality", "evidence_fragments", "witness_safety", "patron_pressure", "source_exposure"]:
+		state[key] = clampi(int(source.get(key, 0)), 0, 10)
+	state["support_level"] = clampi(int(source.get("support_level", 0)), 0, HALVAR_RECKONING_STAGE_COUNT)
+	var wounded: int = clampi(int(source.get("band_wounded", 0)), 0, HALVAR_UNPARDONED_TOTAL)
+	var separated: int = clampi(int(source.get("band_separated", 0)), 0, HALVAR_UNPARDONED_TOTAL - wounded)
+	var dead: int = clampi(int(source.get("band_dead", 0)), 0, HALVAR_UNPARDONED_TOTAL - wounded - separated)
+	state["band_total"] = HALVAR_UNPARDONED_TOTAL
+	state["band_wounded"] = wounded
+	state["band_separated"] = separated
+	state["band_dead"] = dead
+	state["band_fit"] = HALVAR_UNPARDONED_TOTAL - wounded - separated - dead
+	state["halvar_wounded"] = bool(source.get("halvar_wounded", false))
+	state["harrow_alive"] = bool(source.get("harrow_alive", true))
+	var harrow_condition: String = str(source.get("harrow_condition", "uninjured"))
+	state["harrow_condition"] = harrow_condition if harrow_condition in ["uninjured", "severely_wounded_castration_survived"] else "uninjured"
+	var warden_status: String = str(source.get("warden_status", "concealed"))
+	state["warden_status"] = warden_status if warden_status in ["concealed", "unlocated_after_storehouse"] else "concealed"
+	var treatment: String = str(source.get("halvar_treatment", "untreated"))
+	state["halvar_treatment"] = treatment if treatment in ["untreated", "secured", "limited", "delayed"] else "untreated"
+	state["rovan_tension"] = clampi(int(source.get("rovan_tension", 0)), -5, 5)
+	var path: String = str(source.get("path", ""))
+	state["path"] = path if path in ["", "unfinished_hunt", "evidence_reckoning", "personal_reckoning"] else ""
+	var history_v: Variant = source.get("resolved_events", [])
+	var history: Array = []
+	if typeof(history_v) == TYPE_ARRAY:
+		for event_v: Variant in history_v:
+			if typeof(event_v) != TYPE_DICTIONARY:
+				continue
+			var event: Dictionary = event_v as Dictionary
+			var event_stage: int = int(event.get("stage", -1))
+			var event_day: int = int(event.get("day", 0))
+			var event_choice: String = str(event.get("choice", ""))
+			if event_stage >= 0 and event_stage < HALVAR_RECKONING_STAGE_COUNT and event_day > 0 and not event_choice.is_empty():
+				history.append({"stage": event_stage, "day": event_day, "choice": event_choice})
+	state["resolved_events"] = history.slice(maxi(0, history.size() - HALVAR_RECKONING_STAGE_COUNT), history.size())
+	return state
+
+func get_halvar_reckoning_stage_name(stage: int) -> String:
+	var names: Array[String] = [
+		"The White Toll", "The House Without a Master", "The Nine Lanterns",
+		"The Frozen Storehouse", "The Physician's Night", "Rimegard's Demand",
+		"The Last Track"
+	]
+	if stage < 0 or stage >= names.size():
+		return "Reckoning Complete"
+	return names[stage]
+
+func offer_halvar_reckoning_dispatch(force_reoffer: bool = false) -> void:
+	var stage: int = int(halvar_reckoning.get("stage", 0))
+	if campaign_day < HALVAR_RECKONING_FIRST_DAY or stage >= HALVAR_RECKONING_STAGE_COUNT:
+		return
+	if campaign_day < int(halvar_reckoning.get("next_offer_day", HALVAR_RECKONING_FIRST_DAY)):
+		return
+	var pending_stage: int = int(halvar_reckoning.get("pending_stage", -1))
+	if pending_stage >= 0 and pending_stage != stage:
+		return
+	if not force_reoffer and int(halvar_reckoning.get("last_offer_day", 0)) == campaign_day:
+		return
+	var dispatch: Dictionary = _build_halvar_reckoning_dispatch(stage)
+	if dispatch.is_empty():
+		return
+	halvar_reckoning["started"] = true
+	halvar_reckoning["status"] = "active"
+	halvar_reckoning["pending_stage"] = stage
+	halvar_reckoning["last_offer_day"] = campaign_day
+	speed = 0
+	dispatch_offered.emit(dispatch)
+	state_changed.emit()
+
+func _build_halvar_reckoning_dispatch(stage: int) -> Dictionary:
+	match stage:
+		0:
+			return {
+				"id": "halvar_reckoning_white_toll",
+				"title": "THE ICE-AND-BLOOD RECKONING · THE WHITE TOLL",
+				"subtitle": "Campaign Day %d · Outer Wolfhaven–Rimegard Road · Covert Family Channel" % campaign_day,
+				"body": "A merchant's report reaches Blackthorne through an ordinary freight account. A horse has died beside an empty wagon; the replacement shoe is from a Rimegard forge used by former military suppliers. The load is ordinary winter food, lamp oil and repair stock. Halvar has not seized it. He is watching who comes to collect it. Eldar can quietly verify the supply trail without issuing a command, exposing the Unpardoned or crossing the Domain boundary.",
+				"choices": [
+					{"label": "Mark the Rimegard Horseshoe Route (−90 SM)", "sm": -90, "required_sm": 90, "halvar_stage": 0, "halvar_choice_id": "white_toll_marked_sacks", "halvar_delay_days": 3, "note": "The White Toll: Eldar paid for a second, independent route check. The marked freight is watched rather than looted; a trace is gained, not a confirmed Harrow location."},
+					{"label": "Protect the Freight Workers (−50 SM)", "sm": -50, "required_sm": 50, "halvar_stage": 0, "halvar_choice_id": "white_toll_protect_workers", "halvar_delay_days": 3, "note": "The White Toll: discreet relief reached the freight workers. Their safety improved; no one was pressured to invent a statement."},
+					{"label": "Observe Without Spending the Covert Purse", "sm": 0, "required_sm": 0, "halvar_stage": 0, "halvar_choice_id": "white_toll_wait", "halvar_delay_days": 3, "note": "The White Toll: Halvar kept the wagon under observation without Eldar's money. The route remains a lead, not proof."}
+				]
+			}
+		1:
+			return {
+				"id": "halvar_reckoning_empty_house",
+				"title": "THE ICE-AND-BLOOD RECKONING · THE HOUSE WITHOUT A MASTER",
+				"subtitle": "Campaign Day %d · Rimegard Patron Network · Private Account" % campaign_day,
+				"body": "Halvar reaches a private residence connected to a retired Rimegard official. The household has been paid to remain silent, but the house is empty and Harrow has moved on. Different staff members saw different pieces of his stay; none can establish his present location. A ledger copy, a frightened housekeeper and a physician's invoice offer three different kinds of lead. Eldar can protect a source, preserve a record or accept that the trail will remain incomplete.",
+				"choices": [
+					{"label": "Preserve the Household Account Copy (−110 SM)", "sm": -110, "required_sm": 110, "halvar_stage": 1, "halvar_choice_id": "house_preserve_ledger", "halvar_delay_days": 3, "note": "The House Without a Master: a copy of the household account was preserved with its source and date. It connects a patron to expenditure, not to Harrow's exact whereabouts."},
+					{"label": "Move the Housekeeper to Neutral Protection (−160 SM)", "sm": -160, "required_sm": 160, "halvar_stage": 1, "halvar_choice_id": "housekeeper_safe", "halvar_delay_days": 3, "note": "The House Without a Master: protection was arranged without promising immunity or a statement. A witness remains a person, not a disposable intelligence source."},
+					{"label": "Leave the House Quiet; Follow the Invoice Later", "sm": 0, "required_sm": 0, "halvar_stage": 1, "halvar_choice_id": "house_wait_invoice", "halvar_delay_days": 3, "note": "The House Without a Master: the household was left undisturbed. The physician's invoice remains an unverified lead."}
+				]
+			}
+		2:
+			return {
+				"id": "halvar_reckoning_nine_lanterns",
+				"title": "THE ICE-AND-BLOOD RECKONING · THE NINE LANTERNS",
+				"subtitle": "Campaign Day %d · Snow Road Observations · Conflicting Accounts" % campaign_day,
+				"body": "Reports place Harrow's retinue near several lanterns and an abandoned freight stop. The witnesses are not necessarily lying; each saw a different fragment of a deliberately confusing movement. A false safehouse may be intended to make Halvar divide his fifteen people. He refuses a blind pursuit. The Unpardoned can hold together and observe, split their watch at a real cost, or abandon the false trace to protect their sources.",
+				"choices": [
+					{"label": "Keep the Fifteen Together and Watch (−40 SM)", "sm": -40, "required_sm": 40, "halvar_stage": 2, "halvar_choice_id": "lantern_hold_together", "halvar_delay_days": 3, "note": "The Nine Lanterns: Halvar refused to split the band. Observation cost time and provisions, but no one was sent after a shadow on an unverified report."},
+					{"label": "Fund Separate Road Observers (−80 SM)", "sm": -80, "required_sm": 80, "halvar_stage": 2, "halvar_choice_id": "lantern_split_observation", "halvar_delay_days": 3, "note": "The Nine Lanterns: separate observations narrowed the route, but the additional intermediaries increased the chance that Harrow could identify a source."},
+					{"label": "Withdraw from the False Trace; Protect Sources", "sm": 0, "required_sm": 0, "halvar_stage": 2, "halvar_choice_id": "lantern_protect_sources", "halvar_delay_days": 3, "note": "The Nine Lanterns: the false trace was abandoned. No source was exposed, but Harrow's location remained uncertain for longer."}
+				]
+			}
+		3:
+			return {
+				"id": "halvar_reckoning_frozen_storehouse",
+				"title": "THE ICE-AND-BLOOD RECKONING · THE FROZEN STOREHOUSE",
+				"subtitle": "Campaign Day %d · Freight Storehouse · Confirmed Contact" % campaign_day,
+				"body": "Halvar reaches Bastian Harrow. The encounter is close, chaotic and costly; Harrow's guards use concealed weapons, prepared exits and confusion rather than offer a fair duel. Halvar is injured and cuts away Harrow's testicles during the struggle. Harrow survives and is pulled from the storehouse by his retinue. The unnamed Bitterglass Custody Warden disappears in the confusion. Halvar chooses to free a trapped Unpardoned member instead of pursuing Harrow. One companion needs serious treatment; the band cannot be treated as fifteen untouched men after this night.",
+				"choices": [
+					{"label": "Fund the Quiet Extraction and Medical Provisions (−220 SM)", "sm": -220, "required_sm": 220, "halvar_stage": 3, "halvar_choice_id": "storehouse_extract", "halvar_delay_days": 2, "note": "The Frozen Storehouse: Eldar's covert channel paid for quiet extraction and treatment. Halvar and one Unpardoned companion are wounded; thirteen are fit for immediate field work. Harrow remains alive; the Warden is unlocated."},
+					{"label": "Recover the Freight Books Before the Thaw (−140 SM)", "sm": -140, "required_sm": 140, "halvar_stage": 3, "halvar_choice_id": "storehouse_records", "halvar_delay_days": 2, "note": "The Frozen Storehouse: Halvar and one companion are wounded, and another member is separated. The freight record is a lead requiring corroboration, not proof of the Warden's identity or Harrow's current address."},
+					{"label": "Keep Eldar's Covert Purse Closed; Halvar Withdraws Unaided", "sm": 0, "required_sm": 0, "halvar_stage": 3, "halvar_choice_id": "storehouse_unaided", "halvar_delay_days": 2, "note": "The Frozen Storehouse: Halvar and one companion are wounded; another Unpardoned member dies covering the unaided withdrawal. Harrow remains alive and the Warden remains unlocated."}
+				]
+			}
+		4:
+			return {
+				"id": "halvar_reckoning_physicians_night",
+				"title": "THE ICE-AND-BLOOD RECKONING · THE PHYSICIAN'S NIGHT",
+				"subtitle": "Campaign Day %d · Separate Medical Needs · Patron Fracture" % campaign_day,
+				"body": "A delayed report says Harrow's injury requires treatment and that his remaining patrons disagree over the risk of keeping a wounded former Lord Marshal under their roofs. Some want him moved; others fear what he can disclose. Halvar's damaged lungs, missing fingers and old leg injury already limit him; the storehouse wound adds a temporary medical burden. Eldar can support the Unpardoned without taking command of them, protect a local medical source or keep the covert channel closed.",
+				"choices": [
+					{"label": "Send Halvar's Band a Discreet Medical Supply (−180 SM)", "sm": -180, "required_sm": 180, "halvar_stage": 4, "halvar_choice_id": "physician_supply", "halvar_delay_days": 3, "note": "The Physician's Night: discreet medical supplies reached Halvar's band. Treatment was secured without restoring any old injury or erasing the storehouse's costs."},
+					{"label": "Protect the Local Physician and Staff (−90 SM)", "sm": -90, "required_sm": 90, "halvar_stage": 4, "halvar_choice_id": "physician_protection", "halvar_delay_days": 3, "note": "The Physician's Night: the medical source received protection and a lawful payment. Harrow's patrons remain divided; no medical witness has been promised a particular statement."},
+					{"label": "Keep the Medical Channel Private; Accept Delay", "sm": 0, "required_sm": 0, "halvar_stage": 4, "halvar_choice_id": "physician_delay", "halvar_delay_days": 3, "note": "The Physician's Night: Eldar did not expose another contact. Halvar remains independent and treatment is delayed; the decision is not cost-free."}
+				]
+			}
+		5:
+			return {
+				"id": "halvar_reckoning_rimegard_demand",
+				"title": "THE ICE-AND-BLOOD RECKONING · RIMEGARD'S DEMAND",
+				"subtitle": "Campaign Day %d · King Rovan III · Armed Peace Under Strain" % campaign_day,
+				"body": "Harrow's patrons circulate a version of the storehouse encounter that presents the Ash-Reaver as the only aggressor. Rimegard asks for an explanation. Eldar's anger is real, but Rovan III did not order Roderan's execution, the Ashen Hearth massacre or Elira's custody death. Eldar can send a redacted, evidence-bounded account that does not identify Halvar, continue discreet assistance at greater exposure, or restate the Compact boundary without making a military move.",
+				"choices": [
+					{"label": "Send Rovan a Redacted, Verified Brief (−160 SM)", "sm": -160, "required_sm": 160, "halvar_stage": 5, "halvar_choice_id": "rovan_redacted_brief", "halvar_delay_days": 3, "note": "Rimegard's Demand: Eldar separated Rovan III from Arveth-era crimes and sent only a redacted, sourced chronology. Halvar's location and the Unpardoned's command were not disclosed."},
+					{"label": "Continue Covert Assistance (−120 SM)", "sm": -120, "required_sm": 120, "halvar_stage": 5, "halvar_choice_id": "covert_assistance", "halvar_delay_days": 3, "note": "Rimegard's Demand: Eldar continued to support Halvar secretly. The band remains independent; increased intermediaries raise the risk of exposing the channel."},
+					{"label": "Restate the Compact Boundary; Name No One", "sm": 0, "required_sm": 0, "halvar_stage": 5, "halvar_choice_id": "compact_boundary", "halvar_delay_days": 3, "note": "Rimegard's Demand: Eldar restated the lawful boundary without identifying Halvar or authorizing troops. The armed peace remains strained, not broken."}
+				]
+			}
+		6:
+			return {
+				"id": "halvar_reckoning_last_track",
+				"title": "THE ICE-AND-BLOOD RECKONING · THE LAST TRACK",
+				"subtitle": "Campaign Day %d · The Hunt's Next Direction" % campaign_day,
+				"body": "Harrow is alive, injured and increasingly costly for his patrons to shelter. The unnamed Warden remains unlocated; no testimony has been obtained. Halvar has not crossed the Domain boundary, and Eldar has not betrayed him. The immediate campaign chain can now continue along one of three directions. None kills Harrow, names the Warden or declares war automatically; each sets the evidence, assistance and political priorities for the next playable reckoning.",
+				"choices": [
+					{"label": "Continue the Hunt; Keep Halvar Independent", "sm": 0, "required_sm": 0, "halvar_stage": 6, "halvar_choice_id": "path_unfinished_hunt", "halvar_delay_days": 0, "note": "The Last Track: the hunt remains active beyond this chain. Halvar keeps his oath and independent command; no final confrontation is prewritten."},
+					{"label": "Prepare the Custody Evidence Reckoning (Requires 2 Evidence Fragments)", "sm": 0, "required_sm": 0, "required_evidence": 2, "halvar_stage": 6, "halvar_choice_id": "path_evidence_reckoning", "halvar_delay_days": 0, "note": "The Last Track: Eldar prioritised a corroborated custody record and the Warden's potential testimony. The Warden remains unnamed and unlocated; no confession or legal finding is invented."},
+					{"label": "Prepare a Personal Reckoning; Leave the Final Choice to Halvar", "sm": 0, "required_sm": 0, "halvar_stage": 6, "halvar_choice_id": "path_personal_reckoning", "halvar_delay_days": 0, "note": "The Last Track: Eldar prepared a private route toward a future personal confrontation. Halvar retains the final decision; Harrow's death is not recorded."}
+				]
+			}
+	return {}
+
+func _can_resolve_halvar_reckoning_choice(choice: Dictionary) -> bool:
+	var stage: int = int(choice.get("halvar_stage", -1))
+	if stage < 0 or stage >= HALVAR_RECKONING_STAGE_COUNT:
+		return false
+	if stage != int(halvar_reckoning.get("stage", 0)) or stage != int(halvar_reckoning.get("pending_stage", -1)):
+		return false
+	if treasury_sm < int(choice.get("required_sm", 0)) or winter_grain_t < int(choice.get("required_grain", 0)):
+		return false
+	if int(halvar_reckoning.get("evidence_fragments", 0)) < int(choice.get("required_evidence", 0)):
+		return false
+	return true
+
+func _reconcile_halvar_band_counts() -> void:
+	var wounded: int = clampi(int(halvar_reckoning.get("band_wounded", 0)), 0, HALVAR_UNPARDONED_TOTAL)
+	var separated: int = clampi(int(halvar_reckoning.get("band_separated", 0)), 0, HALVAR_UNPARDONED_TOTAL - wounded)
+	var dead: int = clampi(int(halvar_reckoning.get("band_dead", 0)), 0, HALVAR_UNPARDONED_TOTAL - wounded - separated)
+	halvar_reckoning["band_total"] = HALVAR_UNPARDONED_TOTAL
+	halvar_reckoning["band_wounded"] = wounded
+	halvar_reckoning["band_separated"] = separated
+	halvar_reckoning["band_dead"] = dead
+	halvar_reckoning["band_fit"] = HALVAR_UNPARDONED_TOTAL - wounded - separated - dead
+
+func _sync_halvar_reckoning_party_state() -> void:
+	_reconcile_halvar_band_counts()
+	var fit: int = int(halvar_reckoning.get("band_fit", HALVAR_UNPARDONED_TOTAL))
+	var wounded: int = int(halvar_reckoning.get("band_wounded", 0))
+	var separated: int = int(halvar_reckoning.get("band_separated", 0))
+	var dead: int = int(halvar_reckoning.get("band_dead", 0))
+	var operational_status: String = "shadow_watch"
+	if bool(halvar_reckoning.get("halvar_wounded", false)):
+		operational_status = "wounded_recovering"
+	if int(halvar_reckoning.get("stage", 0)) >= HALVAR_RECKONING_STAGE_COUNT:
+		operational_status = "route_selected"
+	if party_manager != null:
+		for party: Dictionary in party_manager.parties:
+			if str(party.get("id", "")) != "unpardoned_halvar":
+				continue
+			party["member_count"] = HALVAR_UNPARDONED_TOTAL
+			party["strength"] = fit
+			party["fit_count"] = fit
+			party["wounded_count"] = wounded
+			party["separated_count"] = separated
+			party["dead_count"] = dead
+			party["halvar_wounded"] = bool(halvar_reckoning.get("halvar_wounded", false))
+			party["operational_status"] = operational_status
+			break
+	for party_v: Variant in world_parties_state:
+		if typeof(party_v) != TYPE_DICTIONARY:
+			continue
+		var visual_party: Dictionary = party_v as Dictionary
+		if str(visual_party.get("id", "")) != "raider_halvar_garamov":
+			continue
+		visual_party["member_count"] = HALVAR_UNPARDONED_TOTAL
+		visual_party["strength"] = fit
+		visual_party["fit_count"] = fit
+		visual_party["wounded_count"] = wounded
+		visual_party["separated_count"] = separated
+		visual_party["dead_count"] = dead
+		visual_party["halvar_wounded"] = bool(halvar_reckoning.get("halvar_wounded", false))
+		visual_party["operational_status"] = operational_status
+		break
+
+func _apply_halvar_reckoning_effect(effect: String) -> void:
+	match effect:
+		"white_toll_marked_sacks":
+			halvar_reckoning["trail_quality"] = clampi(int(halvar_reckoning.get("trail_quality", 0)) + 2, 0, 10)
+			halvar_reckoning["evidence_fragments"] = clampi(int(halvar_reckoning.get("evidence_fragments", 0)) + 1, 0, 10)
+			halvar_reckoning["source_exposure"] = clampi(int(halvar_reckoning.get("source_exposure", 0)) + 1, 0, 10)
+			halvar_reckoning["support_level"] = clampi(int(halvar_reckoning.get("support_level", 0)) + 1, 0, HALVAR_RECKONING_STAGE_COUNT)
+		"white_toll_protect_workers":
+			halvar_reckoning["witness_safety"] = clampi(int(halvar_reckoning.get("witness_safety", 0)) + 2, 0, 10)
+			halvar_reckoning["patron_pressure"] = clampi(int(halvar_reckoning.get("patron_pressure", 0)) + 1, 0, 10)
+			halvar_reckoning["support_level"] = clampi(int(halvar_reckoning.get("support_level", 0)) + 1, 0, HALVAR_RECKONING_STAGE_COUNT)
+		"white_toll_wait":
+			halvar_reckoning["trail_quality"] = clampi(int(halvar_reckoning.get("trail_quality", 0)) + 1, 0, 10)
+		"house_preserve_ledger":
+			halvar_reckoning["evidence_fragments"] = clampi(int(halvar_reckoning.get("evidence_fragments", 0)) + 2, 0, 10)
+			halvar_reckoning["patron_pressure"] = clampi(int(halvar_reckoning.get("patron_pressure", 0)) + 1, 0, 10)
+			halvar_reckoning["support_level"] = clampi(int(halvar_reckoning.get("support_level", 0)) + 1, 0, HALVAR_RECKONING_STAGE_COUNT)
+		"housekeeper_safe":
+			halvar_reckoning["witness_safety"] = clampi(int(halvar_reckoning.get("witness_safety", 0)) + 2, 0, 10)
+			halvar_reckoning["support_level"] = clampi(int(halvar_reckoning.get("support_level", 0)) + 1, 0, HALVAR_RECKONING_STAGE_COUNT)
+		"house_wait_invoice":
+			halvar_reckoning["trail_quality"] = clampi(int(halvar_reckoning.get("trail_quality", 0)) + 1, 0, 10)
+		"lantern_hold_together":
+			halvar_reckoning["trail_quality"] = clampi(int(halvar_reckoning.get("trail_quality", 0)) + 2, 0, 10)
+		"lantern_split_observation":
+			halvar_reckoning["trail_quality"] = clampi(int(halvar_reckoning.get("trail_quality", 0)) + 2, 0, 10)
+			halvar_reckoning["source_exposure"] = clampi(int(halvar_reckoning.get("source_exposure", 0)) + 2, 0, 10)
+		"lantern_protect_sources":
+			halvar_reckoning["witness_safety"] = clampi(int(halvar_reckoning.get("witness_safety", 0)) + 1, 0, 10)
+		"storehouse_extract":
+			halvar_reckoning["halvar_wounded"] = true
+			halvar_reckoning["band_wounded"] = 2
+			halvar_reckoning["support_level"] = clampi(int(halvar_reckoning.get("support_level", 0)) + 1, 0, HALVAR_RECKONING_STAGE_COUNT)
+			halvar_reckoning["harrow_alive"] = true
+			halvar_reckoning["harrow_condition"] = "severely_wounded_castration_survived"
+			halvar_reckoning["warden_status"] = "unlocated_after_storehouse"
+		"storehouse_records":
+			halvar_reckoning["halvar_wounded"] = true
+			halvar_reckoning["band_wounded"] = 2
+			halvar_reckoning["band_separated"] = 1
+			halvar_reckoning["evidence_fragments"] = clampi(int(halvar_reckoning.get("evidence_fragments", 0)) + 2, 0, 10)
+			halvar_reckoning["source_exposure"] = clampi(int(halvar_reckoning.get("source_exposure", 0)) + 1, 0, 10)
+			halvar_reckoning["harrow_alive"] = true
+			halvar_reckoning["harrow_condition"] = "severely_wounded_castration_survived"
+			halvar_reckoning["warden_status"] = "unlocated_after_storehouse"
+		"storehouse_unaided":
+			halvar_reckoning["halvar_wounded"] = true
+			halvar_reckoning["band_wounded"] = 2
+			halvar_reckoning["band_dead"] = 1
+			halvar_reckoning["harrow_alive"] = true
+			halvar_reckoning["harrow_condition"] = "severely_wounded_castration_survived"
+			halvar_reckoning["warden_status"] = "unlocated_after_storehouse"
+		"physician_supply":
+			halvar_reckoning["halvar_treatment"] = "secured"
+			halvar_reckoning["support_level"] = clampi(int(halvar_reckoning.get("support_level", 0)) + 2, 0, HALVAR_RECKONING_STAGE_COUNT)
+			halvar_reckoning["source_exposure"] = clampi(int(halvar_reckoning.get("source_exposure", 0)) + 1, 0, 10)
+		"physician_protection":
+			halvar_reckoning["halvar_treatment"] = "limited"
+			halvar_reckoning["witness_safety"] = clampi(int(halvar_reckoning.get("witness_safety", 0)) + 2, 0, 10)
+			halvar_reckoning["patron_pressure"] = clampi(int(halvar_reckoning.get("patron_pressure", 0)) + 1, 0, 10)
+		"physician_delay":
+			halvar_reckoning["halvar_treatment"] = "delayed"
+		"rovan_redacted_brief":
+			halvar_reckoning["rovan_tension"] = clampi(int(halvar_reckoning.get("rovan_tension", 0)) - 1, -5, 5)
+			halvar_reckoning["source_exposure"] = clampi(int(halvar_reckoning.get("source_exposure", 0)) + 1, 0, 10)
+		"covert_assistance":
+			halvar_reckoning["support_level"] = clampi(int(halvar_reckoning.get("support_level", 0)) + 1, 0, HALVAR_RECKONING_STAGE_COUNT)
+			halvar_reckoning["source_exposure"] = clampi(int(halvar_reckoning.get("source_exposure", 0)) + 2, 0, 10)
+			halvar_reckoning["rovan_tension"] = clampi(int(halvar_reckoning.get("rovan_tension", 0)) + 1, -5, 5)
+		"compact_boundary":
+			halvar_reckoning["rovan_tension"] = clampi(int(halvar_reckoning.get("rovan_tension", 0)) - 1, -5, 5)
+			halvar_reckoning["patron_pressure"] = clampi(int(halvar_reckoning.get("patron_pressure", 0)) + 1, 0, 10)
+		"path_unfinished_hunt":
+			halvar_reckoning["path"] = "unfinished_hunt"
+		"path_evidence_reckoning":
+			halvar_reckoning["path"] = "evidence_reckoning"
+		"path_personal_reckoning":
+			halvar_reckoning["path"] = "personal_reckoning"
+	_reconcile_halvar_band_counts()
+
+func _resolve_halvar_reckoning_choice(choice: Dictionary) -> void:
+	var stage: int = int(choice.get("halvar_stage", -1))
+	var effect: String = str(choice.get("halvar_choice_id", ""))
+	_apply_halvar_reckoning_effect(effect)
+	var history: Array = halvar_reckoning.get("resolved_events", []) as Array
+	history.append({"stage": stage, "day": campaign_day, "choice": effect})
+	if history.size() > HALVAR_RECKONING_STAGE_COUNT:
+		history.pop_front()
+	halvar_reckoning["resolved_events"] = history
+	halvar_reckoning["last_resolved_day"] = campaign_day
+	halvar_reckoning["stage"] = stage + 1
+	halvar_reckoning["pending_stage"] = -1
+	var delay_days: int = int(choice.get("halvar_delay_days", 3))
+	if stage < HALVAR_RECKONING_STAGE_COUNT - 1:
+		halvar_reckoning["next_offer_day"] = campaign_day + maxi(1, delay_days)
+	else:
+		halvar_reckoning["next_offer_day"] = 0
+		halvar_reckoning["status"] = "route_selected"
+	halvar_reckoning["started"] = true
+	_sync_halvar_reckoning_party_state()
+
 func _offer_cassian_inquiry_dispatch() -> void:
 	if has_cassian_inquiry_access():
 		return
@@ -610,6 +2037,16 @@ func get_cassian_confidential_summary() -> String:
 	return "TWO-SOURCE FINDING — PRIVATE SOVEREIGN ACCESS ONLY. The authenticated factor ledger establishes a joint-and-several surety arrangement involving four promissory notes totalling 4,200 SM after a partner default. The independently retained carrier correspondence corroborates contact with Master Severic Nhal and an exchange in which silence and acquisition of the notes were tied to selected household schedules, moods and grain-import timings. The records establish financial pressure and a compromised information channel. They do not prove Cassian intended the ruin of House Garamov, that he commanded the Veiled Court, or that every later security failure came from this channel. This is not a confession, treason bar or High Court judgment; confrontation and remedy remain separate decisions."
 
 func resolve_dispatch_choice(choice: Dictionary) -> void:
+	if choice.has("halvar_stage") and not _can_resolve_halvar_reckoning_choice(choice):
+		return
+	if choice.has("valedorn_rivalry_stage") and not _can_resolve_valedorn_rivalry_choice(choice):
+		return
+	if choice.has("four_ledgers_stage") and not _can_resolve_four_ledgers_choice(choice):
+		return
+	if choice.has("black_stair_rivalry_stage") and not _can_resolve_black_stair_rivalry_choice(choice):
+		return
+	if choice.has("eighth_measure_stage") and not _can_resolve_eighth_measure_choice(choice):
+		return
 	treasury_sm = max(0, treasury_sm + int(choice.get("sm", 0)))
 	winter_grain_t = max(0, winter_grain_t + int(choice.get("grain", 0)))
 	var el: String = str(choice.get("elector", ""))
@@ -631,6 +2068,26 @@ func resolve_dispatch_choice(choice: Dictionary) -> void:
 		adjust_character_trust(str(choice["trust_character"]), int(choice["trust_delta"]), str(choice.get("trust_reason", "Story decision recorded.")))
 	if bool(choice.get("winter_ledger_followup_resolved", false)):
 		winter_ledger_followup_resolved = true
+	if choice.has("valedorn_rivalry_stage"):
+		_resolve_valedorn_rivalry_choice(choice)
+	if choice.has("four_ledgers_stage"):
+		_resolve_four_ledgers_choice(choice)
+	if choice.has("black_stair_rivalry_stage"):
+		_resolve_black_stair_rivalry_choice(choice)
+	if choice.has("eighth_measure_stage"):
+		_resolve_eighth_measure_choice(choice)
+	var rivalry_choice: String = str(choice.get("rivalry_choice", ""))
+	if rivalry_choice in ["joint_inquiry", "secure_frontier", "compact_refusal"]:
+		rivalry_state["response"] = rivalry_choice
+	var odran_nhal_choice: String = str(choice.get("odran_nhal_choice", ""))
+	if odran_nhal_choice in ["sealed_audit", "court_review", "hold_provisional"]:
+		rivalry_state["odran_nhal_response"] = odran_nhal_choice
+	var readiness_delta: int = int(choice.get("readiness_delta", 0))
+	if rivalry_choice == "secure_frontier" and readiness_delta > 0:
+		watch_station_readiness = clampi(watch_station_readiness + readiness_delta, 0, 100)
+		strategy_engine.watch_station_readiness = watch_station_readiness
+	if choice.has("halvar_stage"):
+		_resolve_halvar_reckoning_choice(choice)
 	var evidence_v: Variant = choice.get("cassian_evidence", {})
 	if typeof(evidence_v) == TYPE_DICTIONARY:
 		var evidence: Dictionary = evidence_v as Dictionary
@@ -1070,6 +2527,20 @@ func generate_offline_parley_reply(character: Dictionary, player_line: String, t
 	var q: String = player_line.strip_edges().to_lower()
 	var key: String = topic_key.strip_edges().to_lower()
 
+	if cid in ["darius_varkhan", "roderic_vael"] and (key == "iron_trinity" or q.contains("iron trinity") or q.contains("road mandate") or q.contains("rivalry")):
+		return _iron_trinity_parley_reply(cid)
+
+	if cid == "odran_voss" and (key == "odran_nhal_rivalry" or q.contains("severic nhal") or q.contains("same source twice") or q.contains("ledger war")):
+		return _odran_nhal_parley_reply()
+	if cid in ["mahir_qadren", "lucien_veyne"] and (key == "black_stair_rivalry" or q.contains("black stair") or q.contains("greybridge") or q.contains("ashen stair") or q.contains("frostgate") or q.contains("the sword that reads")):
+		return _black_stair_rivalry_parley_reply(cid)
+	if cid in ["aliya_jamiyeva", "serella_garamov"] and (key == "eighth_measure" or q.contains("the eighth measure") or q.contains("recipient receipt") or q.contains("hamlet provision")):
+		return _eighth_measure_parley_reply(cid)
+	if cid in ["isolde_valemont", "maerwynn_solmere"] and (key in ["valedorn_rivalry", "valedorn_succession"] or q.contains("the lion and the ledger war") or q.contains("rivalry") or q.contains("elder-line") or q.contains("solmere") or q.contains("maerwynn") or q.contains("isolde") or q.contains("valedorn")):
+		return _valedorn_rivalry_parley_reply(cid)
+	if cid in ["hakon_strom", "elsbeth_goldmere", "ysra_hald", "talia_ordel", "mina_pell", "verena_bargewell", "jorin_vass"] and (key == "four_ledgers" or q.contains("four ledgers") or q.contains("black certificate") or q.contains("grain blockade") or q.contains("iron boom") or q.contains("goldmere warrant")):
+		return _four_ledgers_parley_reply(cid)
+
 	if cid == "cassian_garamov" and (key == "cassian_inquiry" or q.contains("severic") or q.contains("veiled court") or q.contains("promissory") or q.contains("4,200") or q.contains("surety") or q.contains("secret debt")):
 		if has_cassian_inquiry_access():
 			return get_cassian_confidential_summary()
@@ -1178,6 +2649,158 @@ func generate_offline_parley_reply(character: Dictionary, player_line: String, t
 	return "%s inclines their head %s over the parchment ledger: \"Your meaning on '%s' is unclear, Your Sovereign Highness—ask of winter grain, the Seven Electors, the Black Banner, treaties, or Korvin Varga's Deep Reach.\"" % [
 		cname, tone_phrase, player_line.strip_edges().substr(0, 42)
 	]
+
+
+func _iron_trinity_parley_reply(character_id: String) -> String:
+	var response: String = str(rivalry_state.get("response", ""))
+	if character_id == "darius_varkhan":
+		match response:
+			"joint_inquiry":
+				return "Darius studies the sealed road file: \"You have ordered the records preserved. Good. A review must answer a question, not become a permanent veto over every movement the Empire is required to make.\""
+			"secure_frontier":
+				return "Darius regards the watch report without surprise: \"You have strengthened your boundary. That is your right; it does not settle the authority required for a common road.\""
+			"compact_refusal":
+				return "Darius closes the copy of the Compact: \"You have refused both articles. The Empire will record the refusal and measure the next request against the same boundary.\""
+		return "Darius keeps one hand on the movement schedule: \"The road still requires an answer. I will not call an unverified accusation evidence, nor call a closed route an open one.\""
+	if response == "joint_inquiry":
+		return "Roderic taps the sealed copy: \"A hearing is useful only if the centre answers the same questions as every local commander: who pays, who inspects, who may challenge the order and when the authority expires.\""
+	if response == "secure_frontier":
+		return "Roderic studies the watch rotation: \"A guarded road is harder to seize, but a line of sentries is not a settlement. The command question remains.\""
+	if response == "compact_refusal":
+		return "Roderic looks at the returned articles: \"You have made your refusal public. Now the Compact must show how it protects the people who still depend on that road.\""
+	return "Roderic places the draft order flat: \"The road cannot be governed by two contradictory commands. Show me the authority, the funding and the expiry clause.\""
+
+func _odran_nhal_parley_reply() -> String:
+	var response: String = str(rivalry_state.get("odran_nhal_response", ""))
+	match response:
+		"sealed_audit":
+			return "Odran keeps one finger on the sealed comparison: \"We paid to compare originals and custody, not to purchase a name. The reports may share an origin. Until an independent source is established, I will not call repetition corroboration.\""
+		"court_review":
+			return "Odran folds the referral copy along its old crease: \"The custody question belongs before the competent court. My office can preserve provenance and assess sources; it cannot turn an intelligence report into a judgment.\""
+		"hold_provisional":
+			return "Odran leaves the two reports separate: \"The warning remains provisional. Delay has a cost, but an accusation made from one voice repeated twice can cost an innocent person far more.\""
+	return "Odran studies the damp edge of the carrier copy: \"Nhal and I have tested each other's methods for more than a decade. He divides obligations and information; I follow provenance until the separate records either meet or fail to meet. I have outmanoeuvred him in direct evidentiary contests, but a warning is not a verdict and I will not name a source without proof.\""
+
+func _black_stair_rivalry_parley_reply(char_id: String) -> String:
+	var stage: int = int(black_stair_rivalry.get("stage", 0))
+	var pending: int = int(black_stair_rivalry.get("pending_stage", -1))
+	var dialogue_stage: int = pending if pending >= 0 else stage - 1
+	var mentor_disclosed: bool = bool(black_stair_rivalry.get("mentor_disclosed", false))
+	if char_id == "mahir_qadren":
+		match dialogue_stage:
+			0:
+				return "Mahir studies the Greybridge plan without looking up: \"The bridge's condition is a measurement. Its lawful use is a separate decision. I will not pretend one proves the other.\""
+			1:
+				return "Mahir turns the carrier schedule over: \"A charter can permit a journey. It cannot put grain in a cart or fodder in a stable. Count what has arrived, not what was promised.\""
+			2:
+				return "Mahir keeps the opening estimate beside the current tally: \"Sixteen weeks was a relation between a stock and an issue rate. It was never a guarantee that either would remain unchanged.\""
+			3:
+				return "Mahir marks the margin of the legal note: \"Veyne has learned to find the authority a clause does not grant. I would rather test the reasoning than attack the hand that taught it.\""
+			4:
+				return "Mahir leaves the district column visible: \"I have added the households, mills and carriers to the model. The figures are clearer. They have not told me which burden is just.\""
+			5:
+				return "Mahir closes the movement schedule: \"An unopened gate is not a defeated army. It is a decision whose cost has not disappeared.\""
+		return "Mahir Qadren speaks without triumph: \"My calculations describe what an operation may achieve under stated conditions. They do not make those conditions permanent, or the people beneath them expendable.\""
+	if mentor_disclosed and dialogue_stage >= 3:
+		return "Lucien Veyne answers quietly: \"Vane Garamov taught me Compact jurisprudence, evidence standards and High Court procedure during the restoration. I have never claimed that his instruction gives me authority. It taught me to ask what the record actually permits.\""
+	match dialogue_stage:
+		0:
+			return "Lucien places the bridge report beside the gate register: \"The structure may bear a load. The law may permit a crossing. Neither conclusion supplies the other.\""
+		1:
+			return "Lucien taps the separate manifests: \"A passenger, a cargo and an armed formation do not become the same thing because they share a road. Nor does a merchant's promise become received stock.\""
+		2:
+			return "Lucien checks the current granary tally: \"The opening sixteen-week forecast is not today's reserve. We must distinguish physical stock, earmarked obligations, issue and delivery.\""
+		3:
+			return "Lucien closes the private note: \"A useful lesson does not become public authority because an opponent recognises its quality. Judge the argument; do not turn a private history into leverage.\""
+		4:
+			return "Lucien sets the civilian-cost account beside Mahir's model: \"His arithmetic may be sound. The question is whether the people carrying its cost were allowed to appear in the calculation.\""
+		5:
+			return "Lucien rests a finger on the draft writ: \"The gate may be opened under a named, expiring permission. That is not an invitation to an army, nor a permanent right.\""
+	return "Lucien Veyne keeps the private note closed: \"We can discuss the strategy and its costs. My private history is not a public premise.\""
+
+func _eighth_measure_parley_reply(char_id: String) -> String:
+	var status: String = str(eighth_measure.get("status", "not_started"))
+	var released: int = int(eighth_measure.get("released_tonnes", 0))
+	if char_id == "aliya_jamiyeva":
+		match status:
+			"recipient_acknowledged":
+				return "Aliya closes the civil return: \"The signed acknowledgement covers the single %d-tonne release. It does not tell me that every household's winter need is met, and I will not pretend otherwise.\"" % released
+			"dispatched_unverified", "suspended_pending_receipt":
+				return "Aliya keeps the next warrant unsigned: \"The %d tonnes left the shared reserve under a capped civil order. Until the recipient's acknowledgement returns, there will be no second release against the same account.\"" % released
+			"counted_no_release", "recount_ordered":
+				return "Aliya sets the petition beside the count: \"We know what was measured at the store. We do not yet know what reached the households. Those are different questions, and both matter.\""
+			"held_pending_source", "source_review_requested":
+				return "Aliya leaves the petition open: \"No grain was issued and no need was dismissed. I asked for the original period and receiving record because a civil promise must be deliverable.\""
+		return "Aliya rests her hand on the provision docket: \"A reserve total is not a household's remaining days. I can issue a bounded civil warrant; I cannot turn a forecast or a dispatch copy into a receipt.\""
+	if char_id == "serella_garamov":
+		match status:
+			"recipient_acknowledged":
+				return "Serella places the signed copy beside the original docket: \"The recipient acknowledged the one %d-tonne load. I have entered that receipt and no wider conclusion. A household's full winter need remains a civil question, not an archival inference.\"" % released
+			"dispatched_unverified", "suspended_pending_receipt":
+				return "Serella keeps the line open: \"The record proves that %d tonnes were dispatched. It does not yet prove delivery. I can preserve the distinction without judging Aliya's decision to issue the warrant.\"" % released
+			"counted_no_release", "recount_ordered":
+				return "Serella turns the witnessed tally toward you: \"The count is evidence of what stood in the store at inspection. It cannot speak for the receiving table or for the cause of an earlier variance.\""
+			"held_pending_source", "source_review_requested":
+				return "Serella leaves the register unclosed: \"The source is still missing. I will preserve the provisional entry, not fill its blank with suspicion or a convenient explanation.\""
+	return "Serella closes the Dynastic Register: \"The record will say exactly what was received, counted, dispatched and acknowledged. None of those verbs will be substituted for another.\""
+
+func _valedorn_rivalry_parley_reply(char_id: String) -> String:
+	var stage: int = int(valedorn_rivalry.get("stage", 0))
+	var pending: int = int(valedorn_rivalry.get("pending_stage", -1))
+	var dialogue_stage: int = pending if pending >= 0 else stage - 1
+	if char_id == "isolde_valemont":
+		match dialogue_stage:
+			0:
+				return "Queen Isolde keeps the toll receipt beside the maintenance roll: \"A right to collect is not proof that the road was maintained. I will not call a liability settled until the two accounts can be read together.\""
+			1:
+				return "Queen Isolde turns the revised market measure over in her hand: \"The standard may be sound and the notice still have failed. A correct conversion does not repay a merchant who was given the terms too late.\""
+			2:
+				return "Queen Isolde closes the payroll file: \"A sworn household total is not a muster in the field. A disputed receipt is not mutiny, and a verified claim is not yet a payment.\""
+			3:
+				return "Queen Isolde leaves the widow's petition open on the table: \"Her dower is not an Elector's pledge. The court must hear her as a rights-holder, not as a useful name in somebody else's argument.\""
+			4:
+				return "Queen Isolde marks five separate headings in the archive schedule: \"Custody, collation, authentication, legal effect and Recognition are not the same finding. Four of seven Electors are still required.\""
+		return "Queen Isolde speaks with the measured restraint of an incumbent: \"The palace can keep its offices working. That does not make every royal record complete, or every constitutional question settled. Four of seven Electors are required for Recognition; the elder-line charter remains unresolved until the evidence and law are examined.\""
+	if char_id == "maerwynn_solmere":
+		match dialogue_stage:
+			0:
+				return "Lady Maerwynn Solmere studies the old grant without touching its seal: \"A claim is not strengthened by asking people to accept a paper they have not examined. Read the right beside the duty that accompanied it.\""
+			1:
+				return "Lady Maerwynn lays a conversion table beside an older contract: \"A measure written in a chamber does not tell a merchant what he will receive at the stall. Publish the terms before demanding obedience to them.\""
+			2:
+				return "Lady Maerwynn closes the pay book: \"My sworn total is not a parade-ground muster. Do not turn a disputed receipt into an accusation against men whose service you have not counted.\""
+			3:
+				return "Lady Maerwynn sets the creditor's offer aside: \"The widow's property is not an Elector's coin. She will speak for herself, whether her answer pleases the Crown or my House.\""
+			4:
+				return "Lady Maerwynn asks for the custody schedule: \"Three records are not three witnesses. Name the custodian of each, compare the language and return the originals before anyone announces a conclusion.\""
+		return "Lady Maerwynn Solmere holds her copy by its unmarked edge: \"The elder-line claim must be examined, not dismissed and not declared proven for my convenience. Four of seven votes are required. I intend to make my case before them.\""
+	return ""
+
+
+func _four_ledgers_parley_reply(char_id: String) -> String:
+	var stage: int = int(four_ledgers_state.get("stage", 0))
+	var flow: int = int(four_ledgers_state.get("route_flow", 35))
+	var status: String = str(four_ledgers_state.get("status", "manifest_disputed")).replace("_", " ")
+	match char_id:
+		"hakon_strom":
+			if stage <= 1:
+				return "High Admiral Hakon Strom keeps one finger on the harbour chart: \"A sea closed by every petty ruler is a sea owned by the strongest blockade. One certificate, one inspection standard, one authority that can enforce passage. Call it monopoly if you please; I call it the end of arbitrary closure.\""
+			return "Hakon studies the recorded corridor flow (%d/100): \"A charter that cannot be enforced is a request. I will accept limits on Skeld's certificate only if no sovereign can close a route by whim.\"" % flow
+		"elsbeth_goldmere":
+			if stage <= 1:
+				return "Countess Elsbeth of Goldmere checks the receiving weight against the warrant: \"A harvest forecast is not a store, and a seal is not a delivery. Skeld will not dictate where my grain may be sold while its admiral claims every waterway.\""
+			return "Elsbeth closes the Goldmere writ book: \"The armistice ended the battle orders, not the claims. The current cargo is %s; no one will enter the Domain on the strength of a grain contract.\"" % status
+		"ysra_hald":
+			return "Sea-Empress Ysra Hald lays the pilot's original sounding beside the Admiralty chart: \"A raised boom can close a harbour. It cannot make a channel deep enough for a damaged hull, nor turn an unverified chart into a safe passage.\""
+		"talia_ordel":
+			return "Empress Talia Ordel taps the gauge column: \"A barge's declared draft, the river reading and the receiving weight are separate measures. The River Ledger will not certify a cargo merely because the toll was paid.\""
+		"mina_pell":
+			return "Mina Pell keeps the corrected manifest beside the original: \"I can show which copy changed. I cannot make a captain's receipt appear or certify cargo that has not been weighed.\""
+		"verena_bargewell":
+			return "Guildmistress Verena Bargewell turns the insurance clause toward you: \"A general-average claim is a claim to be examined, not a purse that opens itself. Name the sacrifice, the order and the receipt.\""
+		"jorin_vass":
+			return "River Marshal Jorin Vass points to the gauge mark: \"If the tide, draft and release hour do not agree, the barge waits. Delay costs money; a broken hull costs more.\""
+	return "The four ledgers remain separate until their records can be reconciled."
 
 func get_character_jurisdiction(char_id: String) -> String:
 	match char_id:
@@ -1297,6 +2920,12 @@ func serialize_state() -> Dictionary:
 		"winter_ledger_choice": winter_ledger_choice,
 		"winter_ledger_followup_resolved": winter_ledger_followup_resolved,
 		"cassian_inquiry": cassian_inquiry.duplicate(true),
+		"rivalry_state": rivalry_state.duplicate(true),
+		"valedorn_rivalry": valedorn_rivalry.duplicate(true),
+		"eighth_measure": eighth_measure.duplicate(true),
+		"four_ledgers_state": four_ledgers_state.duplicate(true),
+		"black_stair_rivalry": black_stair_rivalry.duplicate(true),
+		"halvar_reckoning": halvar_reckoning.duplicate(true),
 		"campaign_day": campaign_day,
 		"hour_of_day": hour_of_day,
 		"season": season,
@@ -1357,7 +2986,21 @@ func deserialize_state(parsed: Dictionary) -> bool:
 		}
 	else:
 		cassian_inquiry = { "evidence": [], "offered_days": [] }
+	rivalry_state = { "response": "" }
+	halvar_reckoning = _sanitize_halvar_reckoning_state(parsed.get("halvar_reckoning", {}))
+	if typeof(parsed.get("rivalry_state")) == TYPE_DICTIONARY:
+		var loaded_rivalry: Dictionary = parsed["rivalry_state"] as Dictionary
+		var saved_response: String = str(loaded_rivalry.get("response", ""))
+		if saved_response in ["joint_inquiry", "secure_frontier", "compact_refusal"]:
+			rivalry_state["response"] = saved_response
+		var saved_odran_nhal_response: String = str(loaded_rivalry.get("odran_nhal_response", ""))
+		if saved_odran_nhal_response in ["sealed_audit", "court_review", "hold_provisional"]:
+			rivalry_state["odran_nhal_response"] = saved_odran_nhal_response
 	campaign_day = int(parsed.get("campaign_day", 1))
+	valedorn_rivalry = _sanitize_valedorn_rivalry_state(parsed.get("valedorn_rivalry", {}))
+	eighth_measure = _sanitize_eighth_measure_state(parsed.get("eighth_measure", null))
+	four_ledgers_state = _sanitize_four_ledgers_state(parsed.get("four_ledgers_state", {}))
+	black_stair_rivalry = _sanitize_black_stair_rivalry_state(parsed.get("black_stair_rivalry", {}))
 	hour_of_day = int(parsed.get("hour_of_day", 6))
 	season = str(parsed.get("season", "Late Autumn"))
 	is_winter = bool(parsed.get("is_winter", false))
@@ -1457,6 +3100,8 @@ func deserialize_state(parsed: Dictionary) -> bool:
 		world_parties_state = []
 	var wp_dict: Dictionary = parsed.get("world_parties", {}) as Dictionary if typeof(parsed.get("world_parties")) == TYPE_DICTIONARY else {}
 	party_manager.deserialize(wp_dict, Vault.settlements_by_id, Vault.routes)
+	_apply_four_ledgers_route_flow()
+	_sync_halvar_reckoning_party_state()
 	state_changed.emit()
 	return true
 

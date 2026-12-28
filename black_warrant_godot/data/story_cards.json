@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "total": 1067,
+  "total": 1073,
   "cards": [
     {
       "id": 1,
@@ -12696,6 +12696,115 @@
       ],
       "recordKind": "confidential-campaign-inquiry",
       "visibility": "confidential"
+    },
+    {
+      "id": "ext_1058",
+      "tier": "extended",
+      "title": "The Iron Trinity — Six Winters of Blood Debt",
+      "type": "Pre-Campaign Rivalry and Playable Campaign Dispatch",
+      "keys": "iron_trinity, darius_varkhan, roderic_vael, eldar_garamov, six winters, blood debt, Winter Axle, Broken Standards, Frostgate, Map Within the Order, road mandate, Campaign Day 13",
+      "entry": "PRE-CAMPAIGN HISTORICAL DOSSIER — THE IRON TRINITY. Darius Varkhan and Roderic Vael have contested continental command and military authority for six winters before Campaign Day 1; Eldar Garamov is the third sovereign, not either man's subordinate. The sequence includes the Winter Axle dispute, rival military displays, one confirmed death at an unnamed frontier crossing with no established responsible commander or wider casualty total, the disputed Broken Standards reports, the established 10,000-person Frostgate coalition with House Vael's 5,500-veteran core, and the succession-era consultation in The Map Within the Order. Darius's empire, Roderic's claimant force and Eldar's Black Banner retain their distinct strengths and limits. No unproved attribution is made to Veyr/Salk, Vhalzareth, the Severed Legions or the Veiled Court. Playable consequence: Campaign Day 13 presents Odran Voss's sealed road dossier; the player may fund a joint evidence review, improve existing frontier readiness or reject both unilateral command claims. The choice is saved and informs subsequent parley but does not predetermine the Day 35 Ashen war, Day 58 Vael campaign, any casualty, treaty or Elector vote.",
+      "entityIds": [
+        "darius_varkhan",
+        "roderic_vael",
+        "eldar_garamov",
+        "odran_voss"
+      ],
+      "locationIds": [
+        "blackthorne_keep"
+      ],
+      "recordKind": "campaign-story-architecture"
+    },
+    {
+      "id": "ext_1059",
+      "tier": "extended",
+      "title": "The Ledger War — Odran Voss and Severic Nhal",
+      "type": "Pre-Campaign Rivalry and Playable Campaign Dispatch",
+      "keys": "odran_voss, severic_nhal, ledger war, counter-watch, counter-intelligence, evidentiary law, source independence, provenance, custody, creditor assignment, pledged goods, winter allocation, same source twice",
+      "entry": "PRE-CAMPAIGN RIVALRY DOSSIER — THE LEDGER WAR. Master Odran Voss and Master Severic Nhal have tested one another's methods for more than a decade before Campaign Day 1. Their first encounter is professional cooperation over a disputed grain account: Odran separates physical loss, measurement and custody while Severic traces the commercial obligations. Respect becomes hostility after a witness's financial vulnerability is used to make testimony unsafe. Later contests turn on three separate release authorities, reports that appear independent but share a possible origin, pledged stock delayed by competing claims, and the extra records created when a compartmentalised channel changes hands. Odran consistently wins the direct provenance and evidentiary contests by narrowing each question to what can actually be proved. Severic remains dangerous through distributed obligations, delay and collateral hardship, not omniscience or command of the whole Veiled Court. Every victory leaves a material cost: unpaid carriers, delayed goods, damaged credit and time that cannot be returned. The rivalry does not establish an automatic conviction, a complete network map, a new office or a change to any character's knowledge.\n\nPLAYABLE CAMPAIGN DISPATCH — CAMPAIGN DAY 14: Odran presents two reports whose matching wording and sequence may indicate a common source rather than independent corroboration. The player may fund a sealed comparison of original documents and custody marks, refer the narrow custody question to the competent court, or preserve the warning provisionally. The selected response is saved and reflected in Odran's later parley. It does not identify a source, disclose a protected inquiry, create a legal verdict or change troop strength, grain stock, electoral standing or faction hierarchy.",
+      "entityIds": [
+        "odran_voss",
+        "severic_nhal"
+      ],
+      "locationIds": [],
+      "recordKind": "campaign-story-architecture"
+    },
+    {
+      "id": "ext_1060",
+      "tier": "extended",
+      "title": "The Lion and the Ledger War — Isolde Valemont & Maerwynn Solmere",
+      "type": "Campaign Story and Constitutional Rivalry",
+      "keys": "the lion and the ledger war, isolde valemont, maerwynn solmere, the bridge account, the measure of salt, the unpaid oath, the widow's third, three copies, valedorn, four of seven electors, elder-line charter",
+      "entry": "CAMPAIGN STORY RECORD — THE LION AND THE LEDGER WAR. Four of seven Electors are required for Recognition; the elder-line charter remains unresolved. A five-stage, player-contingent political rivalry begins no earlier than Campaign Day 36, after the existing Day-15 seven-stage Halvar Reckoning is resolved. The five earliest offers are separated by 270 campaign days: The Bridge Account (toll rights and maintenance liability); The Measure of Salt (revised weights, old contracts and market conversion); The Unpaid Oath (House Solmere's 1,600 sworn household men-at-arms, whose sworn total is not a deployed or ready force, plus pay receipts and verified dependants); The Widow's Third (independent dower rights against a creditor's lien, without making the widow an Elector's proxy); and Three Copies, One Question (the submitted charter copy, a later royal confirmation and an archival transcript whose relationship requires comparison). Isolde uses royal procedure and administrative accountability; Maerwynn uses private leverage, selective disclosure and coercive bargaining, but neither is omniscient and neither receives automatic victory. Maerwynn's jealousy is triggered by Isolde's ability to acknowledge a genuine error and retain voluntary support. Choices spend only selected silver and create a saved obligation/status ledger. The chain does not change claimant relationship scores, troop numbers, grain, treaties, Elector pledges or the rule that four of seven Electors are required for Recognition. The charter's authenticity and legal effect remain unresolved; custody, collation, authentication, interpretation and Recognition remain separate. Every stage is conditional on the player's choice and can be delayed by earlier campaign events.",
+      "entityIds": [
+        "isolde_valemont",
+        "maerwynn_solmere"
+      ],
+      "locationIds": [
+        "valedorn_city"
+      ],
+      "recordKind": "campaign-story-architecture"
+    },
+    {
+      "id": "ext_1061",
+      "tier": "extended",
+      "title": "The War of the Four Ledgers — The Sea Cannot Be Owned",
+      "type": "Campaign Story Architecture",
+      "keys": "The War of the Four Ledgers; Hakon Strom; Elsbeth of Goldmere; the Unclosed Sea; Black Certificate; Goldmere Grain Writ; Ordel River Ledger; Skeld Convoy Tonnage Ledger; Garamov Reserve Ledger; Day 82; Day 88; Day 95; Frostgate Exchange Yard",
+      "entry": "CAMPAIGN STORY ARCHITECTURE — THE WAR OF THE FOUR LEDGERS.\n\nCORE CONFLICT: For several years, High Admiral Hakon Strom has pressed for a continent-wide maritime order under which registered commercial vessels must carry a common Skeld Black Certificate and submit to Skeld inspections on major waterways. He presents the order as a way to prevent arbitrary blockades and piracy. Its practical effect is to place other sovereigns' passage decisions under the Iron-Boom Fleet. Countess Elsbeth of Goldmere, one of Valedorn's Seven Electors, answers by withholding Goldmere food-export warrants from Skeld-linked buyers and routes. The restriction lasts for years and harms ordinary households as well as the admiralty. Neither actor controls all ships, harvests, ports, rivers, insurance or credit; neither can make the material consequences disappear.\n\nHUMAN COST: The cold war includes armed boarding actions, harbour clashes, damaged vessels, deaths and injuries among sailors, marines and dockworkers. The Domain imports roughly 35–45 percent of annual grain, about 2,000–3,100 tonnes; the Day 82 640-tonne convoy is approximately 20.6–32 percent of that annual import stream before inspection or spoilage. The four source ledgers preserve conflicting descriptions and incomplete returns. Do not invent a single reconciled casualty total or assume every missing crew member was killed. A casualty-and-claims appendix belongs beside the four ledgers; it is not a fifth ledger.\n\nTHE FOUR RECORDS: (1) Ordel River Ledger — gauges, tolls, dispatch, custody and river conditions; (2) Skeld Convoy Tonnage Ledger — hull, draft, crew, repairs, inspection and declared cargo; (3) Goldmere Grain Writ Ledger — actual harvest stock, release authority, quality, price and contracted delivery; (4) Garamov Reserve Ledger — measured, inspected and physically received grain. Insurance and general-average claims attach to the relevant convoy records. A forecast is not a store; a warrant is not a cargo; a manifest is not a receipt. The bounded corridor-flow value scales the existing Goldmere Winter Grain Convoy party's speed on its Goldmere–Greybridge–Frostgate land leg; zero flow holds that carrier, without creating a new route edge or simulating a ship.\n\nPRE-CAMPAIGN SETTLEMENT: King Aldric III negotiated an armistice several months before his death on Campaign Day 1. It stopped the general armed contest but did not erase the Goldmere restriction, Skeld's certificate regime, contested insurance claims or the debts created by the conflict. Aldric's death did not produce a posthumous decision or solve the dispute. The campaign's post-death coalition must be negotiated by the player; the wider sovereigns cooperate because both unilateral maritime monopoly and retaliatory food denial threaten their own sovereignty and commerce.\n\nCAMPAIGN SEQUENCE: Day 82 — eleven barges carry exactly 640 tonnes (ten at 58 tonnes; Ashen Bell at 60). Day 88 — the player must reach Kraken's Reach to confront the Iron Boom inspection order; the strategic dispatch distinguishes independent pilotage, limited commercial escort and suspension. Day 95 — the player must reach Frostgate to settle at the Exchange Yard outside the Domain boundary. A neutral charter or payment of reconciled fees records 640 tonnes as received; suspending Skeld privileges leaves all 640 tonnes undelivered. No external official gains routine entry to the Domain. No shipment is added to reserves before the measured receiving receipt.\n\nTHE 640-TONNE MANIFEST: Ashen Bell (60 tonnes, Hareth Venn); Measure's Due (58, Selka Oris); Winter's Hearth (58, Bren Tal); Silver Reed (58, Mero Cask); Gold Thread (58, Dalen Quist); Blue Oar (58, Ressa Pell); Northbound Oath (58, Varlan Tern); Red Mill (58, Ilyra Fen); Last Granary (58, Odrin Mare); Frostward (58, Sella Thorn); The Warrant (58, Jorren Vale). Total: 60 + (10 × 58) = 640 tonnes. Do not change the cargo total or treat manifest weight as usable grain before inspection.\n\nBEHAVIOURAL CONTRADICTIONS: Hakon's fear is that every local sovereign can make a waterway a private weapon; his blind spot is treating uniform enforcement as legitimacy. Elsbeth's fear is subordination of Goldmere's harvest and contracts; her blind spot is treating embargo pressure as a controllable calculation when people outside her council bear its cost. Both can refuse Eldar while respecting him. Their positions change only when evidence, resources, institutional incentives or obligations change.\n\nKNOWLEDGE RULE: Hakon knows the admiralty's certificates, hulls, pilotage and orders; Elsbeth knows Goldmere's warrants, harvests, contracts and political commitments. Neither automatically knows the other's private deliberations, all cargo movements or every casualty. Talia, Ysra, Jorin, Mina, Verena, Eira and Freya hold different pieces of evidence. Three records are not three independent witnesses.\n\nCONTINUITY: This is an economic and maritime conflict, not a formal Garamov–Skeld declaration of war. Preserve all four established ledger names, all named barges and the 640-tonne total. Aldric's armistice is pre-Day-1 history; no manuscript scene or Aldric point of view occurs after his death. Day 82, 88 and 95 are earliest playable dispatch dates and are also gated by actual campaign location. The current Day 88 implementation is a strategic campaign dispatch, not a fabricated coastal Battle3D arena; do not reuse the Greybridge battlefield as a harbour or invent tactical casualties. The setting remains strictly non-supernatural.",
+      "entityIds": [
+        "hakon_strom",
+        "elsbeth_goldmere",
+        "talia_ordel",
+        "ysra_hald",
+        "verena_bargewell",
+        "mina_pell",
+        "jorin_vass",
+        "eira_hald",
+        "freya_skarsdottir"
+      ],
+      "locationIds": [
+        "goldmere",
+        "krakens_reach",
+        "frostgate"
+      ],
+      "recordKind": "campaign-story-architecture"
+    },
+    {
+      "id": "ext_1071",
+      "tier": "extended",
+      "title": "The War of the Black Stair — Mahir Qadren and Lucien Veyne",
+      "type": "Campaign Story Event · Imperial Strategy and Constitutional Statecraft",
+      "keys": "Mahir Qadren | The Sword That Reads | Lord Lucien Veyne | The War of the Black Stair | Imperial Calculation | Constitutional Statecraft | Greybridge | Frostgate | Ashen Stair | Six-stage campaign",
+      "entry": "SIX-STAGE CAMPAIGN ARCHITECTURE — THE WAR OF THE BLACK STAIR. Mahir Qadren, the Ashen Empire's Sword That Reads, and Lord Lucien Veyne, Eldar Garamov's Master of Strategic and Political Counsel, contest the approaches to Greybridge and Frostgate. Mahir tests engineering, terrain, traffic, physical stores, timing and operational assumptions; Lucien separates legal authority, civilian passage, cargo receipt, military movement and the people who bear each cost. Six conditional stages: The Bridge That Refused the Numbers; The Charter That Could Not Feed Anyone; The Sixteen-Week Calculation; The Student's Unwritten Lesson; The Calculation That Saves an Army; The Unopened Gate. The chain first becomes eligible on Campaign Day 60, after the seven-stage Halvar Reckoning is resolved; each later stage waits at least nine campaign days after the player's preceding choice. The runtime uses live treasury and physical grain balances; eight-tonne and five-tonne relief options subtract from current stores and are disabled when insufficient. Opening planning context of 1,900 tonnes and sixteen weeks is never treated as today's stock. Private mentorship knowledge is not disclosed to other NPCs unless the player first asks Lucien privately. The story changes no relationship score, troop strength, command, Elector vote, treaty, automatic passage right or military outcome. Four of seven Electors remain required for High Throne Recognition; this campaign casts no vote. The Domain remains sovereign; a named three-day civilian writ, if selected, excludes armed units and cannot override physical closure or unsafe weather. Darius and Eldar retain their respective sovereign decision authority. The campaign does not predetermine a battle, victory, surrender or peace settlement; selected costs and obligations enter the Chronicle and save-compatible campaign state.",
+      "entityIds": [
+        "mahir_qadren",
+        "lucien_veyne",
+        "darius_varkhan"
+      ],
+      "locationIds": [
+        "greybridge",
+        "frostgate",
+        "ashen_stair",
+        "blackthorne_keep"
+      ],
+      "recordKind": "campaign-story-architecture"
+    },
+    {
+      "id": "ext_1072",
+      "tier": "extended",
+      "title": "The Eighth Measure — The Receipt at the Door",
+      "type": "Campaign Story and Civil/Archival Friendship",
+      "keys": "the eighth measure, aliya jamiyeva, serella garamov, standing regency writ, dynastic register, recipient acknowledgement, winter grain, capped civil release, dispatch not delivered, blackthorne keep",
+      "entry": "CAMPAIGN STORY RECORD — THE EIGHTH MEASURE. A two-stage, player-contingent CampaignState story for Aliya Jamiyeva and Serella Garamov, first eligible on Day 33 after the seven-stage Halvar Reckoning. It distinguishes source and ownership, quality, quantity, prior commitment, loading, dispatch and route, receiving count, and the final acknowledgement that the intended household has usable provision. Aliya remains the named First Civil Regent under the Standing Regency Writ, but the Writ's incapacity/imprisonment or fourteen-day absence-and-unreachability trigger is not presumed active in this event. The player makes any sovereign reserve decision; Aliya sets civil purpose and terms; Serella preserves provenance; physical store custody remains with existing officers. Any silver cost remains under Ysabet Marlowe's treasury remit. They remain genuine friends, not rivals. The player may fund a witnessed recount (18 SM), approve one capped 8-tonne release from the existing shared winter-grain reserve, or hold for the original handover sheet. The 8 tonnes are debited once at issue; a dispatch is not a delivery and a receipt never replenishes the central reserve. A return courier costs 12 SM if selected. The story adds no grain pool, route, settlement, troop, treaty, Elector pledge or automatic relationship change. No theft, spoilage or sabotage is presumed. Old saves already beyond Day 33 are not retroactively interrupted; save version remains 6.",
+      "entityIds": [
+        "aliya_jamiyeva",
+        "serella_garamov"
+      ],
+      "locationIds": [
+        "blackthorne_keep"
+      ],
+      "recordKind": "campaign-story-architecture"
     }
   ]
 }

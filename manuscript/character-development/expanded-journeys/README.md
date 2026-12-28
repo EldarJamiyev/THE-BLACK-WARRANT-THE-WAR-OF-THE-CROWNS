@@ -8,6 +8,10 @@
 
 [38 — Halvar Garamov: The Ash-Reaver](./38-halvar-the-ash-reaver.md) adds a campaign-contingent external-family journey for Halvar, Vane’s younger son and Roderan’s younger brother. It is not a new pre-war novel chapter, does not alter the 18-chapter manuscript endpoint, and does not add Halvar to the Black Banner or the Blackthorne Keep roster. The character’s evidence-bounded operational ledger and staged Outer Hall contact are integrated in `game/halvar-garamov-canon.js` and `game/campaign-event-engine.js`.
 
+## Supplemental campaign continuation — The Ice-and-Blood Reckoning
+
+[47 — The Ice-and-Blood Reckoning](./47-the-ice-and-blood-reckoning.md) is a Day-15-onward, campaign-contingent continuation for Halvar Garamov, Bastian Harrow, Eldar and the unnamed Bitterglass Warden. It uses the existing dispatch, Chronicle, save, campaign-party and world-party systems; it does not resolve the hunt at campaign start, alter the five-person Rimegard reckoning, add a new military formation or identify the Warden. Halvar's injuries, independent fifteen-person Unpardoned band and Domain-border oath remain binding.
+
 ## Supplemental northern command journey — Leif Halvorsson
 
 [46 — Leif Halvorsson: The Watch Is Never Empty](./46-leif-halvorsson-the-watch-is-never-empty.md) records the Monolith’s sole operational Lord Commander, its 3,200-person garrison, material scarcity, delayed dispatches, jurisdictional boundaries and the consequences of an unsustainable recall. Leif is a canon-authoritative supplemental officer: the 139-character cognitive core and the 1,025 Story Cards remain unchanged.
@@ -287,3 +291,28 @@ The matching gameplay integration adds fifteen three-stage campaign arcs (45 sta
 [**XLI — The Roads Must Answer**](./41-the-roads-must-answer.md) develops all seven living empires plus Veyrmark, Lumenhold and the Marcher League through practical, branch-contingent stories: Garam winter provisioning and watch relief; Ashen provincial receipts and road repair; Marcher League mandate and river-watch; Steppe cistern and remount shares; Avarran pass maintenance; Ordel gauges and cargo receipts; Skeld harbour readiness; Thornwald Guest Right and charcoal; Veyrmark neutral credit and safe-conduct; and Lumenhold sanctuary and winter almonry.
 
 The scenes use existing characters and distinguish authority from proximity, a forecast from received stock, a roster from a mustered force, a chart from a sounding and sanctuary from political recognition. Each story has three stages and three player choices per stage. The live authored-event system records the chosen branch through existing local settlement, polity, institution, NPC-goal, relationship, personal-memory, Chronicle and save/load paths. This volume does not create new active NPCs, offices, military units, routes, fixed resource totals, treaties, votes or campaign outcomes; it is not a set of completed 10,001-word viewpoint chapters.
+
+
+## Campaign-contingent sovereign rivalry — Volume L
+
+[**L — The Lion and the Ledger War**](./50-the-lion-and-the-ledger-war.md) develops the multi-year constitutional contest between Queen Isolde Valemont and Lady Maerwynn Solmere through five conditional stages: the Bridge Account, Measure of Salt, Unpaid Oath, Widow's Third and Three Copies, One Question. Each stage tests a different interface between inherited rights, public administration, private credit, household military obligations, dower law and archival provenance. The authored cycle is integrated as five player-facing CampaignState dispatches at earliest offers on Days 36, 306, 576, 846 and 1,116; earlier unfinished campaign chains may delay them. The saved obligation ledger records what the player actually promised without creating a parallel relationship engine. It does not settle the elder-line charter, count an Elector vote, make the 1,600 sworn Solmere men immediately deployable, or predetermine either claimant's victory.
+
+
+## Campaign-contingent maritime and grain cold war — Volume LI
+
+[**LI — The Four Ledgers: The Sea Cannot Be Owned**](./51-the-four-ledgers-and-the-closed-water.md) develops the multi-year maritime and food embargo conflict between High Admiral Hakon Strom and Countess Elsbeth of Goldmere. Hakon's Unclosed Sea doctrine claims universal inspection authority through the Skeld Black Certificate; Elsbeth answers with years of withheld Goldmere food warrants for Skeld-linked routes. The story follows the material limits of hulls, pilots, harvests, insurance, credit and winter stores; it records civilian and military losses without inventing a reconciled casualty total. The four canon records remain the Ordel River Ledger, Skeld Convoy Tonnage Ledger, Goldmere Grain Writ Ledger and Garamov Reserve Ledger.
+
+King Aldric III's armistice is pre-Day-1 history and ends the general armed contest months before his established death. The posthumous campaign is a player-contingent Day 82/88/95 dispatch chain, gated by actual travel to Blackthorne Keep, Kraken's Reach and Frostgate. The 640-tonne, eleven-barge manifest is unchanged; stock is credited only after a measured Frostgate receipt. The day-88 confrontation is a strategic dispatch, not a false coastal Battle3D scene. The new Archive card is linked to the existing participants' dossiers; no character relationship scores, Elector pledges, troops, jurisdiction or Domain access are changed automatically.
+
+
+## Campaign-contingent imperial–constitutional rivalry — Volume LII
+
+[**LII — The War of the Black Stair**](./52-the-war-of-the-black-stair.md) develops the six-stage strategic rivalry between Mahir Qadren, the Ashen Empire's Sword That Reads, and Lord Lucien Veyne, Eldar Garamov's Master of Strategic and Political Counsel. The campaign tests Greybridge's engineering and crossing limits, civilian and military manifests, the live granary balance, Lucien's private Vane Garamov education, the civilian costs embedded in Mahir's operational model and Eldar's final sovereign gate decision.
+
+The live chain begins no earlier than Campaign Day 60 after the seven-stage Halvar Reckoning and advances no earlier than nine days after each player choice. It uses the existing CampaignState dispatch, Chronicle, obligation-ledger, Archive and v6 save paths. Selected relief issues deduct from physical grain; orders and forecasts never become received stock. The private mentorship is disclosed only through the player's private question. The arc adds no relationship score, troop strength, command authority, Elector vote, treaty, automatic passage right, battle result or predetermined end to the war. Mahir and Lucien remain formidable, fallible advisers; Darius and Eldar retain sovereign decision authority.
+
+
+## Campaign-contingent civil and archival friendship — Volume LIII
+
+[**LIII — The Eighth Measure: The Receipt at the Door**](./53-the-eighth-measure.md) follows Aliya Jamiyeva and Serella Garamov through a two-stage, player-contingent question of winter provision, civil authority and archival proof. Their genuine friendship remains intact: Aliya decides within the Standing Regency Writ, while Serella preserves source, custody and the exact scope of the record. The live chain begins no earlier than Day 33 after the Halvar Reckoning, records either an 18 SM witnessed recount, a capped 8-tonne release from the existing shared reserve, or a hold for the original handover sheet, and follows up no earlier than two days later. A release is debited once; dispatched grain is not treated as delivered, and a recipient acknowledgement does not replenish stock. Runtime uses CampaignState, Chronicle, the existing parley path, Archive card `ext_1072` and save version 6. No new resource pool, relationship score, route, unit, vote or predetermined outcome is added.
+

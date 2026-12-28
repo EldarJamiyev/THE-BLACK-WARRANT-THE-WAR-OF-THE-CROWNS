@@ -28,6 +28,7 @@ var _warband_indices: Array[int] = []
 var _caravan_indices: Array[int] = []
 var _settlement_ids: Array[String] = []
 var _dirty_batches: bool = true
+var _snapshot_accum: float = 0.0
 
 func setup(settlement_positions: Dictionary, height_sampler: Callable) -> void:
 	_settlement_positions = settlement_positions
@@ -41,7 +42,12 @@ func setup(settlement_positions: Dictionary, height_sampler: Callable) -> void:
 		deserialize_parties(CampaignState.world_parties_state)
 	else:
 		_spawn_deterministic_parties()
+	_sync_halvar_party_state()
 	_sync_multimesh_transforms()
+	_snapshot_campaign_parties()
+
+func _snapshot_campaign_parties() -> void:
+	CampaignState.world_parties_state = serialize_parties()
 
 func _extract_sculpted_mesh(glb_path: String) -> Mesh:
 	var inst: Node3D = WeaponSocketRig.load_glb_instance(glb_path)
@@ -149,41 +155,26 @@ func _spawn_deterministic_parties() -> void:
 		{"faction": "valedorn", "label": "Crownlands Supply Train", "hostile": false, "role": FSM_TRADE, "base_str": 36}
 	]
 
-	# Named raider lords strictly outside Garamov Domain borders
-	var outside_a: String = _pick_settlement(rng.randi_range(12, 55))
-	var outside_b: String = _pick_settlement(rng.randi_range(56, 110))
-	if outside_a == "blackthorne_keep":
-		outside_a = "aurevannis"
-	if outside_b == "blackthorne_keep":
-		outside_b = "greybridge"
-
+	# One independent, fifteen-person band on the established outer Wolfhaven–Rimegard corridor.
 	var named_raiders: Array[Dictionary] = [
 		{
 			"id": "raider_halvar_garamov",
-			"name": "Halvar Garamov's Outriders",
+			"name": "The Unpardoned — Halvar Garamov",
 			"faction": "unpardoned",
-			"strength": 118,
-			"disposition": "hostile",
-			"is_hostile": true,
-			"fsm": FSM_INTERCEPT,
-			"from_id": outside_a,
-			"to_id": outside_b,
+			"strength": 15,
+			"member_count": 15,
+			"independent_actor": true,
+			"hunt_target_id": "bastian_harrow",
+			"domain_border_oath": true,
+			"domain_entry_permit": false,
+			"operational_status": "shadow_watch",
+			"disposition": "neutral",
+			"is_hostile": false,
+			"fsm": FSM_PATROL,
+			"from_id": "wolfhaven",
+			"to_id": "rimegard",
 			"progress": 0.35,
-			"speed": 0.042,
-			"kind": "warband"
-		},
-		{
-			"id": "raider_the_unpardoned",
-			"name": "The Unpardoned Warband",
-			"faction": "unpardoned",
-			"strength": 92,
-			"disposition": "hostile",
-			"is_hostile": true,
-			"fsm": FSM_PURSUE,
-			"from_id": outside_b,
-			"to_id": outside_a,
-			"progress": 0.62,
-			"speed": 0.038,
+			"speed": 0.082,
 			"kind": "warband"
 		}
 	]
@@ -258,6 +249,7 @@ func _sample_y(wx: float, wz: float) -> float:
 func step_simulation(delta: float, player_pos: Vector3 = Vector3.ZERO, player_active: bool = false) -> void:
 	if parties.is_empty():
 		return
+	_sync_halvar_party_state()
 	var step_dt: float = maxf(0.0, delta)
 	var player_str: int = maxi(1, CampaignState.black_banner_active)
 	for i: int in range(parties.size()):
@@ -322,6 +314,34 @@ func step_simulation(delta: float, player_pos: Vector3 = Vector3.ZERO, player_ac
 		parties[i] = p
 	_dirty_batches = true
 	_sync_multimesh_transforms()
+	_snapshot_accum += step_dt
+	if _snapshot_accum >= 1.0:
+		_snapshot_accum = 0.0
+		_snapshot_campaign_parties()
+
+
+func _sync_halvar_party_state() -> void:
+	var state: Dictionary = CampaignState.halvar_reckoning
+	for party_v: Variant in parties:
+		if typeof(party_v) != TYPE_DICTIONARY:
+			continue
+		var party: Dictionary = party_v as Dictionary
+		if str(party.get("id", "")) != "raider_halvar_garamov":
+			continue
+		party["strength"] = int(state.get("band_fit", 15))
+		party["member_count"] = 15
+		party["fit_count"] = int(state.get("band_fit", 15))
+		party["wounded_count"] = int(state.get("band_wounded", 0))
+		party["separated_count"] = int(state.get("band_separated", 0))
+		party["dead_count"] = int(state.get("band_dead", 0))
+		party["halvar_wounded"] = bool(state.get("halvar_wounded", false))
+		var status: String = "shadow_watch"
+		if bool(state.get("halvar_wounded", false)):
+			status = "wounded_recovering"
+		if int(state.get("stage", 0)) >= 7:
+			status = "route_selected"
+		party["operational_status"] = status
+		return
 
 func _party_heading_yaw(p: Dictionary) -> float:
 	var fp: Vector3 = _settlement_positions.get(str(p.get("from_id", "")), Vector3.ZERO) as Vector3
@@ -400,6 +420,80 @@ func pick_nearest_party(camera: Camera3D, screen_pos: Vector2) -> Dictionary:
 			}
 	return {}
 
+
+func _make_halvar_world_party(progress: float) -> Dictionary:
+	var route_progress: float = clampf(progress, 0.05, 0.95)
+	var from_pos: Vector3 = _settlement_positions.get("wolfhaven", Vector3.ZERO) as Vector3
+	var to_pos: Vector3 = _settlement_positions.get("rimegard", Vector3.ZERO) as Vector3
+	var world_pos: Vector3 = from_pos.lerp(to_pos, route_progress)
+	return {
+		"id": "raider_halvar_garamov",
+		"name": "The Unpardoned — Halvar Garamov",
+		"faction": "unpardoned",
+		"strength": 15,
+		"member_count": 15,
+		"fit_count": 15,
+		"wounded_count": 0,
+		"separated_count": 0,
+		"dead_count": 0,
+		"halvar_wounded": false,
+		"independent_actor": true,
+		"hunt_target_id": "bastian_harrow",
+		"domain_border_oath": true,
+		"domain_entry_permit": false,
+		"operational_status": "shadow_watch",
+		"disposition": "neutral",
+		"is_hostile": false,
+		"fsm": FSM_PATROL,
+		"from_id": "wolfhaven",
+		"to_id": "rimegard",
+		"progress": route_progress,
+		"speed": 0.082,
+		"kind": "warband",
+		"biome_id": _biome_for_pos(world_pos),
+		"world_pos": world_pos,
+		"cooldown": 0.0
+	}
+
+func _make_legacy_freight_party(progress: float) -> Dictionary:
+	var route_progress: float = clampf(1.0 - progress, 0.05, 0.95)
+	var from_pos: Vector3 = _settlement_positions.get("rimegard", Vector3.ZERO) as Vector3
+	var to_pos: Vector3 = _settlement_positions.get("wolfhaven", Vector3.ZERO) as Vector3
+	var world_pos: Vector3 = from_pos.lerp(to_pos, route_progress)
+	return {
+		"id": "caravan_rimegard_freight_legacy",
+		"name": "Rimegard Freight Wagon",
+		"faction": "garam",
+		"strength": 22,
+		"disposition": "neutral",
+		"is_hostile": false,
+		"fsm": FSM_TRADE,
+		"from_id": "rimegard",
+		"to_id": "wolfhaven",
+		"progress": route_progress,
+		"speed": 0.065,
+		"kind": "caravan",
+		"biome_id": _biome_for_pos(world_pos),
+		"world_pos": world_pos,
+		"cooldown": 0.0
+	}
+
+func _normalize_unpardoned_markers() -> void:
+	var canonical_seen: bool = false
+	for idx: int in range(parties.size()):
+		var record: Dictionary = parties[idx] as Dictionary
+		var party_id: String = str(record.get("id", ""))
+		if party_id not in ["raider_halvar_garamov", "raider_the_unpardoned"]:
+			continue
+		var progress: float = float(record.get("progress", 0.35))
+		if not canonical_seen:
+			parties[idx] = _make_halvar_world_party(progress)
+			canonical_seen = true
+		else:
+			parties[idx] = _make_legacy_freight_party(progress)
+	if not canonical_seen and parties.size() < TARGET_PARTY_COUNT:
+		parties.append(_make_halvar_world_party(0.35))
+
 func serialize_parties() -> Array:
 	var out: Array = []
 	for p_var: Variant in parties:
@@ -414,6 +508,17 @@ func serialize_parties() -> Array:
 			"strength": int(p.get("strength", 30)),
 			"disposition": str(p.get("disposition", "neutral")),
 			"is_hostile": bool(p.get("is_hostile", false)),
+			"member_count": int(p.get("member_count", 0)),
+			"fit_count": int(p.get("fit_count", 0)),
+			"wounded_count": int(p.get("wounded_count", 0)),
+			"separated_count": int(p.get("separated_count", 0)),
+			"dead_count": int(p.get("dead_count", 0)),
+			"halvar_wounded": bool(p.get("halvar_wounded", false)),
+			"independent_actor": bool(p.get("independent_actor", false)),
+			"hunt_target_id": str(p.get("hunt_target_id", "")),
+			"domain_border_oath": bool(p.get("domain_border_oath", false)),
+			"domain_entry_permit": bool(p.get("domain_entry_permit", false)),
+			"operational_status": str(p.get("operational_status", "")),
 			"fsm": str(p.get("fsm", FSM_PATROL)),
 			"from_id": str(p.get("from_id", "")),
 			"to_id": str(p.get("to_id", "")),
@@ -439,5 +544,9 @@ func deserialize_parties(arr: Array) -> void:
 		parties.append(rec)
 	if parties.is_empty():
 		_spawn_deterministic_parties()
+	else:
+		_normalize_unpardoned_markers()
+	_sync_halvar_party_state()
 	_rebuild_batch_indices()
 	_sync_multimesh_transforms()
+	_snapshot_campaign_parties()

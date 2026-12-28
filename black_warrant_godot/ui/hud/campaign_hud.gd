@@ -189,7 +189,8 @@ func _build_left_rail() -> void:
 		["domain", "realm", "Domain", "Garamov Domain, Academy & Deep Reach"],
 		["host", "host", "Battle", "The Black Banner — 3D Tactical Drill"],
 		["crowns", "diplomacy", "Crowns", "Foreign Crowns & 13-Polity Treaties"],
-		["archive", "chronicle", "Archive", "[M] The Grand Archive (1,063 Story Cards)"],
+		["reckoning", "chronicle", "Reckoning", "Halvar Garamov · The Ice-and-Blood Reckoning"],
+		["archive", "chronicle", "Archive", "[M] The Grand Archive"],
 		["settings", "settings", "Settings", "Game, Vulkan & Accessibility"]
 	]
 	for entry: Variant in items:
