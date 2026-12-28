@@ -55,7 +55,8 @@
         1,
         "ext_524",
         "ext_548",
-        "ext_643"
+        "ext_643",
+        "ext_1082"
       ],
       "dossierStats": {
         "honour": 99,
@@ -4670,7 +4671,8 @@
       "primaryArchiveRecordId": "ext_1001",
       "archiveRecordIds": [
         "ext_1001",
-        "ext_1005"
+        "ext_1005",
+        "ext_1082"
       ],
       "dossierStats": {
         "honour": 84,
