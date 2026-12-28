@@ -1,6 +1,6 @@
 # Peak Six — Original Character Expansion
 
-**Status:** Integrated character foundations, six original pre-campaign vignettes, six supplemental lived-in scenes and 18 live player-contingent event stages; six full-length viewpoint manuscripts remain outstanding. 
+**Status:** Integrated character foundations, six original pre-campaign vignettes, six supplemental lived-in scenes and 18 live player-contingent event stages; Ilyan Serat's full-length viewpoint manuscript is complete; five remain outstanding. 
 **Campaign horizon:** Day 1 · Late Autumn · 06:00.  
 **World boundary:** Seven empires, thirteen polities and existing settlement manifest remain unchanged.
 
@@ -39,7 +39,7 @@ Ilyan's expertise is bounded by languages he has studied, documents he has recei
 
 ## Completion boundary
 
-These bibles, runtime profiles and six supplementary scenes do not substitute for six completed viewpoint manuscripts. A chapter counts as complete only when its saved file exceeds 10,001 whitespace-separated words, uses one controlling third-person-limited viewpoint and passes the existing validators. No chapter count has been increased merely by adding these foundations.
+These bibles, runtime profiles and six supplementary scenes do not substitute for the five still-outstanding viewpoint manuscripts. A chapter counts as complete only when its saved file exceeds 10,001 whitespace-separated words, uses one controlling third-person-limited viewpoint and passes the existing validators. No chapter count has been increased merely by adding these foundations.
 
 No portrait path is declared in runtime data. The deterministic SVG fallback remains available until original individual 3:4 artwork is actually created, committed and validated.
 
@@ -56,13 +56,13 @@ The six original vignettes and six Volume XL scenes are third-person-limited, pr
 - The Peak Six integration test is included in the package test command. Event-registry expectations have been revised for 493 authored events, 23 authored arcs, 27 total arc chains and a 521-event deck.
 
 ### Remaining completion gates
-- **Six full biographical manuscripts remain incomplete.** Each character still requires an individually authored chapter exceeding 10,001 words. The bibles, original vignettes and Volume XL are supporting canon, not substitutes for those manuscripts.
+- **Five full-length biographical manuscripts remain incomplete.** Ilyan Serat's 11,305-word chapter is registered at `manuscript/character-development/chapters/26-ilyan-serat-the-price-of-a-final-word.md`. The other five characters still require individually authored chapters exceeding 10,001 words; the bibles, original vignettes and Volume XL remain supporting canon, not substitutes.
 - The six individual campaign arcs are imported into the live authored-event expansion: 18 three-choice stages, six branch-dependent chains, personal consequences, directed NPC deltas and Chronicle entries. These are conditional gameplay dilemmas, not prewritten campaign memories.
 - The new portrait assets are functional original vector illustrations. A final visual-art review against the repository's cinematic semi-realistic concept-art direction remains outstanding.
 - A green, current run of lint, the full automated test suite, build and end-to-end validation has not been recorded in this ledger. Do not treat source edits or test definitions as proof that those commands passed.
 
 ### Completion rule
-This integration is not to be marked fully complete until all six long-form manuscripts are registered in the character-journey system, the canonical chapter register and word-count validator; the portrait review is accepted; and the full validation run succeeds on `main`.
+This integration is not to be marked fully complete until the five remaining long-form manuscripts are registered in the character-journey system, the canonical chapter register and word-count validator; the portrait review is accepted; and the full validation run succeeds on `main`.
 
 
 ## 24 December 2026 — Individual lives and live consequence arcs
@@ -71,4 +71,9 @@ The six Peak Six characters now have a second authored scene each, focused on or
 
 The five conditional arcs in [Volume XXXIX — The Crowns at the Threshold](../expanded-journeys/39-the-crowns-at-the-threshold.md) and the six Peak Six arcs are wired into the existing authored-event expansion. Together they add 33 authored stages and 99 choices, retaining existing branch flags, NPC consequences, Chronicle entries and save/load paths. No parallel quest system, new population, office, settlement, force or campaign outcome is created.
 
-The six full-length Peak Six viewpoint manuscripts remain the outstanding long-form editorial gate. No new 10,001-word chapter is claimed.
+Ilyan Serat's full-length chapter is now registered at `manuscript/character-development/chapters/26-ilyan-serat-the-price-of-a-final-word.md` (11,305 whitespace-delimited words). Five Peak Six full-length viewpoint manuscripts remain outstanding; the chapter does not change the six existing campaign arcs or their runtime state.
+
+
+## Full-length viewpoint completion — Ilyan Serat
+
+[26 — The Price of a Final Word](../chapters/26-ilyan-serat-the-price-of-a-final-word.md) is an 11,305-word, pre-campaign third-person-limited chapter. It develops Ilyan's family formation, documentary method, professional error, source correction and acceptance of the limits of interpretation. It adds no court ruling, treaty, new office, hidden patron, language mastery, political allegiance or campaign outcome. The chapter is registered in the 10,001-word completion register; its authorial interior remains separate from live NPC memory.
