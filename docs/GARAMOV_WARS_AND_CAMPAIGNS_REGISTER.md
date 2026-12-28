@@ -160,46 +160,65 @@ The player's choice is stored as the campaign's resolution path. Winning a battl
 
 ## 6. The War of the Four Ledgers
 
-**Classification:** Economic and maritime conflict; not a formal Garamov–Skeld war  
+**Classification:** Multi-year economic and maritime cold war; not a formal Garamov–Skeld declaration of war  
 **Ordel:** Empress Talia Ordel, River Marshal Jorin Vass and Mina Pell  
 **Skeld:** Sea-Empress Ysra Hald and High Admiral Hakon Strom  
 **Commercial parties:** Guildmistress Verena Bargewell and Countess Elsbeth of Goldmere  
-**Cargo:** eleven named barges carrying exactly 640 tonnes of grain — ten vessels of 58 tonnes and Ashen Bell at 60 tonnes.
+**Garamov receiving authority:** the authorised Frostgate carriers and the Garamov Reserve Ledger  
+**Cargo:** eleven named barges carrying exactly 640 tonnes — ten vessels of 58 tonnes and Ashen Bell at 60 tonnes.
+
+### The years before the armistice
+
+Hakon Strom presses for an international maritime order: major commercial waterways must remain open, but registered vessels must carry a common Skeld Black Certificate and submit to Iron-Boom Fleet inspection. He argues that a patchwork of sovereign controls makes every harbour a potential blockade. The practical result is a Skeld admiralty claiming authority over passage far beyond Skeld waters. Its limits are material: ships need sound hulls, seasoned timber, repair crews, provisions, navigators, pilots, safe soundings, favourable tide and money for wages. A fleet register does not prove that every listed hull can sail.
+
+Countess Elsbeth of Goldmere answers by suspending food-export warrants to Skeld-linked buyers and routes. She argues that Goldmere will not finance a maritime order that makes its merchants subject to a foreign fleet. The restriction lasts for years. It damages Skeld's food supply and commercial credit, but also harms ordinary households, ship crews, dockworkers and merchants who did not choose the policy. Elsbeth cannot create harvests or prevent every alternative supplier; Hakon cannot place a warship beside every river, inlet or coastal vessel.
+
+The cold war includes boarding actions and harbour clashes in which sailors, marines and dockworkers are killed or injured. Casualty returns disagree about whether a person was a crewman, an armed obstructionist, a passenger or a missing hand. Preserve the disagreement; do not invent one authoritative casualty total. Attach casualty and compensation dockets to the relevant four records rather than adding a fifth ledger.
 
 ### Four controlling records
 
-1. Ordel River Ledger.
-2. Skeld Convoy Tonnage Ledger.
-3. Goldmere Grain Writ Ledger.
-4. Garamov Reserve Ledger.
+1. **Ordel River Ledger** — gauges, tolls, dispatch times, river custody and release receipts.
+2. **Skeld Convoy Tonnage Ledger** — hull condition, draft, crew readiness, declared load, inspection and boarding records.
+3. **Goldmere Grain Writ Ledger** — actual harvest stock, grain quality, release authority, contracted quantities and prices.
+4. **Garamov Reserve Ledger** — measured, inspected, physically received grain and signed storage receipts.
 
-On Campaign Day 82, four sealed manifests reach Blackthorne Keep. Empress Talia Ordel and Sea-Empress Ysra Hald dispute the same eleven-barge cargo. Guildmistress Verena Bargewell holds the convoy insurance. Mina Pell carries the corrected manifest. Countess Elsbeth of Goldmere controls the grain release warrant. River Marshal Jorin Vass holds the Ordel counter-ledger. The 640-tonne cargo comprises Ashen Bell (60 tonnes, Captain Hareth Venn), Measure's Due (58 tonnes, Captain Selka Oris), Winter's Hearth (58 tonnes, Captain Bren Tal), Silver Reed (58 tonnes, Captain Mero Cask), Gold Thread (58 tonnes, Captain Dalen Quist), Blue Oar (58 tonnes, Captain Ressa Pell), Northbound Oath (58 tonnes, Captain Varlan Tern), Red Mill (58 tonnes, Captain Ilyra Fen), Last Granary (58 tonnes, Captain Odrin Mare), Frostward (58 tonnes, Captain Sella Thorn) and The Warrant (58 tonnes, Captain Jorren Vale).
+The insurer's policy, freight account and any general-average claim attach to the relevant convoy records. A general-average demand is not self-authenticating: the extraordinary sacrifice, authority to order it, vessel interests and receipts must be examined. A forecast is not stock; a warrant is not delivery; a manifest is not a receiving receipt.
 
-### Harbour engagement
+### The Aldric armistice — months before Campaign Day 1
 
-**Day 88 — The Iron Boom Convoy Engagement**
+King Aldric III negotiates an armistice several months before his death on Campaign Day 1. It ends the general armed contest without declaring either doctrine legitimate. It does not automatically lift Elsbeth's restrictions, grant Hakon universal inspection authority, pay insurers, repair ships or settle civilian compensation. The war's open military phase is stopped; the cold peace remains dangerous.
 
-- Theatre: Kraken's Reach.
-- Skeld commander: High Admiral Hakon Strom.
-- Opposing force: High Admiral Hakon Strom's Iron-Boom Fleet, the 420-marine Chain Guard and the 280-marine Greywake Boarding Company.
-- Battlefield: coastal harbour.
-- Enemy scale: 1.95 times the player's mobilized battle strength.
-- Formation composition: 32% infantry, 30% heavy infantry, 5% cavalry and 33% archers.
+Aldric's death does not settle the dispute posthumously. He is not present in the Day 82–95 campaign and receives no scenes or actions after his established Day 1 death. The later coalition must be formed by the living sovereigns and the player's decisions.
 
-This is an armed convoy and blockade action. It is not a formal Garamov–Skeld declaration of war, and it does not authorize Garamov occupation of Kraken's Reach. Its outcome is preserved in the campaign ledger, not misrepresented as territorial conquest.
+### Campaign Day 82 — The Eleven-Barge Manifest
 
-### Cargo consequences
+Four sealed records reach Blackthorne Keep. Empress Talia Ordel and Sea-Empress Ysra Hald dispute the same cargo. Verena Bargewell holds the insurance file; Mina Pell carries the corrected manifest; Elsbeth controls the Goldmere release warrant; Jorin Vass holds Ordel's counter-ledger. The Garamov Reserve Ledger records nothing until the cargo is weighed, inspected and received at Frostgate Exchange Yard.
 
-**Day 95 — The Four Signatures at Frostgate Exchange**
+The 640 tonnes comprise Ashen Bell (60 tonnes, Hareth Venn), Measure's Due (58, Selka Oris), Winter's Hearth (58, Bren Tal), Silver Reed (58, Mero Cask), Gold Thread (58, Dalen Quist), Blue Oar (58, Ressa Pell), Northbound Oath (58, Varlan Tern), Red Mill (58, Ilyra Fen), Last Granary (58, Odrin Mare), Frostward (58, Sella Thorn) and The Warrant (58, Jorren Vale). Total: 60 + (10 × 58) = 640 tonnes.
 
-The settlement occurs at Frostgate Exchange Yard. The choices alter the live Goldmere–Frostgate trade-route flow and pending grain import ledger:
+### Campaign Day 88 — The Iron Boom Convoy Engagement
 
-- The neutral four-party charter improves route flow and queues the 640-tonne grain delivery.
-- Paying the reconciled fees costs additional silver, improves route flow further and queues the cargo.
-- Suspending Skeld convoy privileges reduces route flow and does not queue the grain cargo.
+**Theatre:** Kraken's Reach. **Skeld commander:** High Admiral Hakon Strom. **Registered forces:** the Iron-Boom Fleet, 420 Chain Guard marines and 280 Greywake Boarding Company marines.
 
-The crisis therefore affects winter food security and trade routes, not just dialogue.
+Hakon demands the Black Certificate; Eira Hald's pilot soundings and Freya Skarsdottir's repair list challenge the assumption that every registered hull is safe to sail. The player's options are independent pilot/hull inspection, a limited commercial escort that contests the monopoly, or suspension until tide, repair and crew records reconcile. A muster is not proof of readiness, and a detention is not proof of lawful seizure.
 
+**Implementation boundary:** Day 88 is a location-gated strategic CampaignState dispatch at Kraken's Reach. It is not a fabricated coastal Battle3D match; the current tactical arena set does not contain a coastal harbour. Do not route it to Greybridge, invent tactical casualties or treat the dispatch as a Garamov troop deployment. Its consequences are recorded as passage, cost, claims and route-flow decisions.
+
+### Campaign Day 95 — The Four Signatures at Frostgate Exchange Yard
+
+The settlement takes place at Frostgate Exchange Yard, outside the Domain boundary. External merchants use measured bays and inspection sheds; authorised Domain carriers take approved goods inward after the handover. A commercial charter is not a travel pass, and no foreign official receives routine access to internal roads or military positions.
+
+The player chooses one of three outcomes:
+
+- **Neutral four-party charter:** Ordel, Skeld, Goldmere and the Garamov receiving office accept independent verification and protected civilian delivery. The route-flow measure improves and the inspected 640 tonnes are credited only after the signed receipt.
+- **Reconciled fees and claims:** additional silver pays the verified freight, insurance and crew obligations. Route flow improves further and the 640 tonnes are credited after receipt.
+- **Suspend Skeld convoy privileges:** the route-flow measure falls and all 640 tonnes remain held; no grain is added to reserves.
+
+### Live gameplay and state invariants
+
+The Godot CampaignState owns a save-compatible three-stage chain with earliest offer days 82, 88 and 95. The player must actually be at Blackthorne Keep, Kraken's Reach and Frostgate respectively; the events do not teleport the player or stack over an unresolved sovereign dispatch. The obligation ledger records the selected branch. The corridor-flow value is bounded from 0 to 100. The cargo is fixed at 640 tonnes; it cannot enter winter stores on the strength of a promise, warrant or manifest. It is credited once, and only on a completed Frostgate receipt path. The suspend path leaves it undelivered.
+
+The wider coalition cooperates because no sovereign wants either universal naval monopoly or retaliatory food denial to become a precedent against its own waters and harvests. Cooperation is not friendship: Hakon may still reject limits, Elsbeth may still refuse a warrant, and the other rulers retain their own interests. All outcomes remain player-contingent.
 ## 7. The War of the Northern Pastures
 
 **Classification:** Formal empire war  
