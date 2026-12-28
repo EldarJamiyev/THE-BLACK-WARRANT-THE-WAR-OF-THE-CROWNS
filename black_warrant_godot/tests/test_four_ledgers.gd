@@ -129,6 +129,12 @@ func test_three_stage_chain_respects_time_location_cost_and_physical_receipt() -
 	assert_true(CampaignState.deserialize_state(completed_save))
 	assert_eq(int(CampaignState.four_ledgers_state.get("delivered_tonnes", 0)), 640)
 	assert_eq(CampaignState.winter_grain_t, completed_grain)
+	var restored_convoy_speed: float = -1.0
+	for party: Dictionary in CampaignState.party_manager.parties:
+		if str(party.get("id", "")) == "caravan_goldmere_grain":
+			restored_convoy_speed = float(party.get("speed", -1.0))
+			break
+	assert_true(absf(restored_convoy_speed - 0.065 * 0.83) < 0.0001, "Save loading must reapply the recorded corridor flow to the living grain convoy.")
 	assert_true(absf(float(convoy_party.get("speed", 0.0)) - 0.065 * 0.83) < 0.0001, "Loading a save must reapply the persisted convoy flow to the living party.")
 	var legacy_save: Dictionary = completed_save.duplicate(true)
 	legacy_save.erase("four_ledgers_state")
