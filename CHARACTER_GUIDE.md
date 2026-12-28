@@ -6611,3 +6611,59 @@ Harrow's remaining network keeps Zarek close in Rimegard under an unremarkable a
 **Archive visibility:** no public character Archive link before the two-source player choice
 **Record ID:** `zarek_shivergaol`
 </details>
+
+---
+
+<details>
+<summary><strong>Lord Marshal Bastian Harrow</strong> — Former Lord Marshal · Rimegard Patronage</summary>
+**Role:** disgraced former commander · **Polity:** Garam Empire · **Recorded location:** Rimegard
+### Biography
+
+Harrow jointly betrayed safe conduct under a truce flag with King Arveth II and ordered Roderan Garamov's execution at Frostgate Outer Hall. He later commanded the Bitterglass custody apparatus and ordered the transfer during which Arveth loyalists killed Elira. These are separate historical responsibilities.
+
+Stripped of formal command after the Red Thaw, Harrow remained alive in Rimegard under old noble protection at Campaign Day 1. He does not command an army, is not present in the Domain and has not been tried. His later fate is open. The Winter of Broken Measures explores his ability to exploit patronage and reputation without making him the cause of every material shortage or documentary discrepancy.
+**Biography status:** authored development
+**Primary Story Card:** #ext_1078
+**Record ID:** `bastian_harrow`
+</details>
+
+<details>
+<summary><strong>Lady Evelyne Marcell</strong> — The Velvet Rose · Courtly Confidante</summary>
+**Role:** courtly confidante · **Polity:** Garamov Domain · **Recorded location:** Blackthorne Keep
+### Biography
+
+Evelyne survived a winter bandit ambush on the northern trade road with her wounded younger brother. Eldar's patrol reinforced the escort and held the bridgehead until help arrived; Eldar took a blade-cut to the forearm. Her gratitude remains sincere but does not create romantic, household or political obedience.
+
+At Blackthorne Keep she uses social observation and careful questions to expose obligations concealed in polite wording. In the Winter of Broken Measures she identifies a restitution release that confuses gross weight with usable receipt. She does not sign Eldar's name or speak for Whitebarrow.
+**Biography status:** authored development
+**Primary Story Card:** #ext_1078
+**Record ID:** `evelyne_marcell`
+**Identity boundary:** Lady Evelyne Marcell is distinct from Eveline Rosenthal.
+</details>
+
+<details>
+<summary><strong>Matriarch Brenna Wolfwalker</strong> — Wolfcross Matriarch · Senior Tracker</summary>
+**Role:** local tracker matriarch · **Polity:** Garamov Domain · **Recorded location:** Wolfcross
+### Biography
+
+Brenna is Wolfcross's senior tracker and a keeper of local route knowledge. She taught young Eldar winter tracking and guides auxiliary forest patrols. Her carved tally records scouts who did not return from the fog; it does not establish their deaths, desertion, capture or cause of absence.
+
+Her authority depends on consent and reliable route marks. The Longdark remains an existing forest locality and trail, not a new settlement or map marker. In the Winter of Broken Measures she distinguishes a possible track from a conclusion and may provide a limited attributed account without surrendering private household trails.
+**Biography status:** authored development
+**Primary Story Card:** #ext_1078
+**Record ID:** `brenna_wolfwalker`
+</details>
+
+<details>
+<summary><strong>Reeve Aldous Barrowman</strong> — Reeve of Whitebarrow · Witness of Restitution</summary>
+**Role:** reeve · **Polity:** Garamov Domain · **Recorded location:** Whitebarrow
+### Biography
+
+Aldous survived the Red Thaw destruction of Whitebarrow's communal winter granary, helped rebuild the stone grain terraces and later testified for restitution from the participating Lesser Crown administrations. The annual First-Sack Tithe seals the first barley sack before the village. The Ash-Grain Cellar is the scorched foundation stone set into the rebuilt granary threshold.
+
+In the Winter of Broken Measures he insists that declared weight, witnessed weight, condition, seed held back, household issue and receiving acknowledgement remain separate entries. He may reconsider a partial emergency issue to protect the living, but he will not certify a false final settlement.
+**Biography status:** authored development
+**Primary Story Card:** #ext_1078
+**Record ID:** `aldous_barrowman`
+</details>
+
