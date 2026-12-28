@@ -119,7 +119,7 @@ func test_three_stage_story_is_location_gated_bounded_and_save_compatible() -> v
 	var third_body: String = str(third.get("body", "")).to_lower()
 	for required: String in ["edric aldricson", "corvin garamov", "serella", "acknowledged natural son", "roland ashcombe"]:
 		assert_true(third_body.contains(required), "The final stage must preserve distinct succession positions and past attack boundary: %s" % required)
-	var draft_choice: Dictionary = _choice_for(third, "darien_writes_personal_reply")
+	var draft_choice: Dictionary = _choice_for(third, "darian_writes_personal_reply")
 	assert_false(draft_choice.is_empty())
 	CampaignState.resolve_dispatch_choice(draft_choice)
 	assert_eq(int(CampaignState.silver_thaw_state.get("stage", -1)), CampaignState.SILVER_THAW_STAGE_COUNT)
@@ -137,7 +137,7 @@ func test_three_stage_story_is_location_gated_bounded_and_save_compatible() -> v
 	var final_save: Dictionary = CampaignState.serialize_state()
 	CampaignState.silver_thaw_state = CampaignState._default_silver_thaw_state()
 	assert_true(CampaignState.deserialize_state(final_save))
-	assert_eq(str(CampaignState.silver_thaw_state.get("final_choice", "")), "darien_writes_personal_reply")
+	assert_eq(str(CampaignState.silver_thaw_state.get("final_choice", "")), "darian_writes_personal_reply")
 	assert_eq(str(CampaignState.silver_thaw_state.get("status", "")), "personal_reply_drafted_not_sent")
 	CampaignState.dispatch_offered.disconnect(capture)
 	assert_true(CampaignState.deserialize_state(backup), "Restore the live state after the test.")
