@@ -523,7 +523,7 @@ func test_cassian_confidential_archive_record_preserves_the_four_note_and_distin
 	assert_eq(str(sealed_record.get("recordKind", "")), "confidential-campaign-inquiry")
 	var entry: String = str(sealed_record.get("entry", "")).to_lower()
 	for required: String in ["four promissory instruments", "4,200 sm", "first two", "2,100 sm", "within thirty days", "factor hollen", "forty-two bales", "factor merrin", "12,000 sm", "1,900-tonne", "not proof that merrin was nhal's agent"]:
-		assert_true(entry.contains(required), "The sealed Archive record must preserve the exact creditor chain and role distinction: %s" % required.replace("nh al", "nhal"))
+		assert_true(entry.contains(required), "The sealed Archive record must preserve the exact creditor chain and role distinction: %s" % required)
 	assert_true((sealed_record.get("entityIds", []) as Array).has("cassian_garamov"))
 	assert_true((sealed_record.get("entityIds", []) as Array).has("severic_nhal"))
 
