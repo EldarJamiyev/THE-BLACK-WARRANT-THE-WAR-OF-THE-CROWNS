@@ -13,7 +13,7 @@ func _clear_competing_dispatches() -> void:
 	CampaignState.silver_thaw_state["pending_stage"] = -1
 	CampaignState.six_character_cycle["pending_stage"] = -1
 	CampaignState.winter_broken_measures["pending_stage"] = -1
-	CampaignState.ten_character_story_state["pending_stage"] = -1
+	CampaignState.ten_character_story_state = CampaignState._default_ten_character_story_state()
 
 func _find_choice(dispatch: Dictionary, choice_id: String) -> Dictionary:
 	for value: Variant in dispatch.get("choices", []) as Array:
@@ -112,6 +112,16 @@ func test_location_pending_dispatch_and_forged_payload_are_rejected() -> void:
 	CampaignState.offer_aliya_salt_mire_dispatch()
 	assert_eq(offers.size(), 0, "An existing open dispatch must never be overwritten.")
 	CampaignState.eighth_measure["pending_stage"] = -1
+	var ten_arcs: Dictionary = CampaignState.ten_character_story_state.get("arcs", {}) as Dictionary
+	var first_ten_arc: Dictionary = ten_arcs["torvan_keld"] as Dictionary
+	first_ten_arc["pending_stage"] = 0
+	ten_arcs["torvan_keld"] = first_ten_arc
+	CampaignState.ten_character_story_state["arcs"] = ten_arcs
+	CampaignState.offer_aliya_salt_mire_dispatch()
+	assert_eq(offers.size(), 0, "An open Ten Witnesses stage must keep exclusive use of the sovereign dispatch modal.")
+	first_ten_arc["pending_stage"] = -1
+	ten_arcs["torvan_keld"] = first_ten_arc
+	CampaignState.ten_character_story_state["arcs"] = ten_arcs
 	CampaignState.offer_aliya_salt_mire_dispatch()
 	assert_eq(offers.size(), 1)
 	var before: int = CampaignState.treasury_sm
