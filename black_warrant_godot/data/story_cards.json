@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "total": 1079,
+  "total": 1080,
   "cards": [
     {
       "id": 1,
@@ -12951,6 +12951,37 @@
         "frostgate_outer_hall",
         "whitebarrow",
         "rimegard"
+      ],
+      "recordKind": "campaign-arc"
+    },
+    {
+      "id": "ext_1079",
+      "tier": "extended",
+      "title": "The Weight of One More Cart — Twelve Lives Under the Black Stair",
+      "type": "Twelve-Character Campaign Continuation · Winter Logistics and Political Capacity",
+      "keys": "The Black Stair; The Weight of One More Cart; Corvin Garamov; Tristan Valehart; Isolde Fenwick; Mathias Wrenford; Seraphine Varkhan; Nadir Varkhan; Orren Thornhart; Corin Avarenne; Beatrice Fenwick; Ysoria Vale; Nella Reed; Rhela Taryn; winter scarcity; Day 35 ultimatum; Greybridge; Frostgate; Troutmarket; Falcrest; Thornhall; Aurevannis",
+      "entry": "TWELVE-CHARACTER CAMPAIGN CONTINUATION — THE WEIGHT OF ONE MORE CART. The original six-stage Black Stair chain remains unchanged on Days 60, 69, 78, 87, 96 and 105. Six additional player-contingent follow-through decisions are offered no earlier than Days 112, 119, 126, 133, 140 and 147, each at its existing location gate: Blackthorne Keep, Troutmarket, Falcrest, Thornhall, Aurevannis and Frostgate Outer Hall. The follow-through is additive to the existing black_stair_rivalry state and reuses its dispatch, Chronicle, parley, save/load and location systems.\n\nThe new stages are: The Horse That Would Not Go; The Boundary Under Snow; The Road That Changes Who Owns the Mountain; The Muster That Did Not Exist; The Cost of a Crown; The Weight of One More Cart. Corvin's Pell and Nhal papers remain separate and his age-22 private crisis stays undisclosed. Tristan's household mounts remain separate from Harlan Wycliffe's Banner transport; Isolde's household medical role remains distinct from Elowen's Banner infirmary; Mathias records service but Garran assigns and Ysabet approves expenditure. Beatrice has no wage authority; Ysoria is not chancery; Nella gains no new linen office. Rhela's Ordel mandate is limited to Troutmarket; her real former bond with Edran is not legal evidence. Corin's Avarran proposal is limited engineering and maintenance, not a new corridor or land right. Orren audits overlapping returns but creates no levy or command. Seraphine and Nadir distinguish imperial wording from transport capacity without caricaturing Darius or changing the Day 35 ultimatum.\n\nAll six new gameplay decisions use existing characters and locations and cost zero additional SM or grain. They add no resource pool, units, route, treaty, trust delta, Elector vote, verdict, medical outcome, horse transfer or predetermined war result. The original Day 105 sovereign gate choice remains controlling; a three-day civilian writ is never silently renewed. A qualified load record applies only to its named cargo, segment, weather and date. Engineers report physical capacity; competent legal officers report authority. Archive record ext_1079.",
+      "entityIds": [
+        "corvin_garamov",
+        "tristan_valehart",
+        "isolde_fenwick",
+        "mathias_wrenford",
+        "seraphine_varkhan",
+        "nadir_varkhan",
+        "orren_thornhart",
+        "corin_avarenne",
+        "beatrice_fenwick",
+        "ysoria_vale",
+        "nella_reed",
+        "rhela_taryn"
+      ],
+      "locationIds": [
+        "blackthorne_keep",
+        "troutmarket",
+        "falcrest",
+        "thornhall",
+        "aurevannis",
+        "frostgate_outer_hall"
       ],
       "recordKind": "campaign-arc"
     }

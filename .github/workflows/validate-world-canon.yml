@@ -15,6 +15,8 @@ jobs:
         with:
           node-version: '20'
       - run: npm run build
+      - name: Validate completed character viewpoint manuscripts
+        run: npm run validate:character-chapters
       - uses: chickensoft-games/setup-godot@v2
         with:
           version: '4.8.0'
@@ -52,15 +54,15 @@ jobs:
       - name: Run Eldar Canon GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_eldar_canon.gd -gexit
+      - name: Run Black Stair Rivalry GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_black_stair_rivalry.gd -gexit
       - name: Run Halvar Reckoning GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_halvar_reckoning.gd -gexit
       - name: Run Valedorn Rivalry GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_valedorn_rivalry.gd -gexit
-      - name: Run Black Stair Rivalry GUT regression suite
-        working-directory: black_warrant_godot
-        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_black_stair_rivalry.gd -gexit
       - name: Run Eighth Measure GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_eighth_measure.gd -gexit

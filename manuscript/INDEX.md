@@ -119,3 +119,9 @@ The source audit has identified 98 Part I files with 96 distinct legacy numeric 
 
 ## Supplemental eight-character winter campaign
 - [**Volume LIX — The Winter of Broken Measures**](./character-development/expanded-journeys/59-the-winter-of-broken-measures.md): five player-contingent decisions for Bastian Harrow, Evelyne Marcell, Gareth Blackthorn, Halric Voss, Brenna Wolfwalker, Aldous Barrowman, Roland Ashcombe and Tristan Valehart. It builds on the existing Whitebarrow restitution claim and Crowglass tracker knowledge, uses material condition and documentary provenance instead of a universal conspiracy, and keeps existing resource, authority, route and save invariants.
+
+
+## Volume LX — The Weight of One More Cart
+
+- [**Volume LX — The Weight of One More Cart**](./character-development/expanded-journeys/60-the-weight-of-one-more-cart.md): twelve-character, six-stage follow-through to the existing Black Stair rivalry. The original Day 60–105 chain remains intact; new decisions begin no earlier than Day 112 at existing location gates and use seven-day intervals. It carries material scarcity, engineering limits, horse readiness, household service, medical jurisdiction, local rights, muster overlap and Ashen fiscal authority into the actual Godot campaign without inventing resources, routes, troops, treaties or outcomes.
+- [**Rhela Taryn — The Boundary Under Snow**](./character-development/chapters/26-rhela-taryn-the-boundary-under-snow.md): 13,346-word third-person-limited viewpoint chapter. It develops her Troutmarket customary-rights advocacy and genuine former bond with Edran while preserving the limits of her mandate and leaving the full custom unresolved.

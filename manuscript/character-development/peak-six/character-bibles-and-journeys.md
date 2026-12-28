@@ -1,6 +1,6 @@
 # The Peak Six — Character Bibles and Journeys
 
-**Editorial status:** Canonical character foundations and provisional biography. These records add the six original characters; they are not a substitute for six full-length viewpoint manuscripts. Newly introduced details in this volume are proposed additions to the established world, not retroactive facts about prior characters.
+**Editorial status:** Canonical character foundations and provisional biography. These records add the six original characters; they are not a substitute for full-length viewpoint manuscripts. Rhela's completed 13,346-word Chapter 26 is registered; the other five Peak Six viewpoint manuscripts remain outstanding. Newly introduced details in this volume are proposed additions to the established world, not retroactive facts about prior characters.
 
 ---
 
