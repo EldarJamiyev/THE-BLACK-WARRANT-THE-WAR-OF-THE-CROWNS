@@ -257,3 +257,8 @@ Only one of the first two paths completes the 640-tonne receipt. The suspension 
 Keep exposition inside objects and work: a wet corner on a manifest, a rope burn on a marine's palm, a grain sample in a folded cloth, chalk on a dockside tally, a broken seal, a repair invoice that has been carried too long. Dialogue should be short when the speaker is frightened or in command; allow longer sentences when a clerk is defending a record. Avoid speeches that summarize the theme for the reader.
 
 No melodramatic villain laugh, perfect mastermind, convenient storm, spontaneous mutiny, miraculous grain, or instant coalition. No plot armour: a damaged hull stays damaged; an unpaid crew can leave; a merchant can go bankrupt; a delayed shipment can miss the pass window. The world remains human, material and politically contested.
+
+
+### Champion follow-through — Dain Orrow and Haakon Greywake
+
+The Four Ledgers' existing river and harbour decisions now name Dain Orrow's attributed sounding practice and Haakon Greywake's separate crew-account work. Dain is not Jorin Vass or a cargo certifier; Haakon is not High Admiral Hakon Strom or an insurer. Their individual three-stage stories unlock only after the current Four Ledgers chain completes. The original eleven barges and exact 640 tonnes remain unchanged.

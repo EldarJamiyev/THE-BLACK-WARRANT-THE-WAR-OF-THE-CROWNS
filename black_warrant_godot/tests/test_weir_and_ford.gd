@@ -111,6 +111,7 @@ func test_three_stage_chain_respects_day_location_evidence_cost_and_save() -> vo
 	assert_eq(str(ford_dispatch.get("id", "")), "weir_ford_01")
 	assert_true(str(ford_dispatch.get("body", "")).contains("paired Ordel audit was funded"))
 	assert_true(str(ford_dispatch.get("body", "")).contains("Tumar's Ford"))
+	assert_true(str(ford_dispatch.get("body", "")).contains("Khasar Tegin"), "Khasar is identified as forward commander in the remount evidence stage.")
 	assert_true(str(ford_dispatch.get("body", "")).contains("Saran's Cistern"))
 	var ford_choice: Dictionary = _find_choice(ford_dispatch, "ford_witnessed_turn_roll")
 	assert_false(ford_choice.is_empty())

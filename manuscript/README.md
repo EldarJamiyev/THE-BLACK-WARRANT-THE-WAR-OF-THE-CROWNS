@@ -289,3 +289,8 @@ The [supplementary character-history volume XXI — The Rooms Behind the Crowns]
 ## Pre-Aldric historical cycle — Volume XXXV
 
 [**The Years of the Fractured Crown**](./character-development/expanded-journeys/35-the-years-of-the-fractured-crown.md) connects the palace, frontier, constitutional and River Marches pressures that predate Aldric III's final breath. It supplements the historical context without extending the main novel beyond Campaign Day 1 · Late Autumn · 06:00. The document preserves fixed Eldar ages, injuries and casualty records, the 1,000-member Banner, the four-of-seven Electoral rule and the later playable campaign triggers. It is not counted among the 10,001-word viewpoint chapters.
+
+
+## Ten-character campaign story — Volume LXI
+
+[**LXI — The Ten Witnesses**](./character-development/expanded-journeys/61-the-ten-witnesses.md) adds three location-gated player decisions for Torvan Keld, Alistair Penrose, Hugh Fenmere, Edric Stoneward, Garrick Morn, Caelia Varden, Khasar Tegin, Dain Orrow, Haakon Greywake and Ilyan Serat. The champion follow-ups are gated behind the existing Weir and Ford and Four Ledgers chains; no troop, grain, horse, ship, route, office, treaty, relationship score or legal outcome is created. The state is additive to save version 6.
