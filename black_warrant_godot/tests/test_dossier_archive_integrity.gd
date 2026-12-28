@@ -574,7 +574,8 @@ func test_odran_severic_counter_watch_dispatch_records_choices_and_save_state() 
 		assert_eq(CampaignState.black_banner_active, banner_before, "Counter-Watch must not create or remove troops.")
 		assert_eq(CampaignState.electors_pledged, elector_before, "Counter-Watch must not alter succession standing.")
 		assert_eq(CampaignState.watch_station_readiness, readiness_before, "A provenance review is not a military readiness upgrade.")
-		var public_chronicle: String = str(CampaignState.chronicle).to_lower()
+		var new_chronicle_entries: Array = CampaignState.chronicle.slice(0, CampaignState.chronicle.size() - chronicle_start)
+		var public_chronicle: String = str(new_chronicle_entries).to_lower()
 		for forbidden: String in ["cassian", "4,200", "surety", "upper keep", "promissory"]:
 			assert_false(public_chronicle.contains(forbidden), "The public Chronicle must not expose the protected inquiry: %s" % forbidden)
 		var snapshot: Dictionary = CampaignState.serialize_state()
@@ -592,6 +593,21 @@ func test_odran_severic_counter_watch_dispatch_records_choices_and_save_state() 
 	forged["rivalry_state"] = forged_rivalry
 	assert_true(CampaignState.deserialize_state(forged))
 	assert_eq(str(CampaignState.rivalry_state.get("odran_nhal_response", "")), "", "Unknown rivalry states must not become secret-access shortcuts.")
+	CampaignState.deserialize_state(backup)
+	CampaignState.campaign_day = 14
+	CampaignState.treasury_sm = 10
+	CampaignState.speed = 1
+	CampaignState.rivalry_state = {"response": "", "odran_nhal_response": ""}
+	var poor_capture: Dictionary = {}
+	var poor_callback := func(dispatch: Dictionary) -> void:
+		poor_capture["dispatch"] = dispatch.duplicate(true)
+	CampaignState.dispatch_offered.connect(poor_callback)
+	CampaignState._check_frontier_dispatches()
+	CampaignState.dispatch_offered.disconnect(poor_callback)
+	var poor_dispatch: Dictionary = poor_capture.get("dispatch", {}) as Dictionary
+	var poor_choices: Array = poor_dispatch.get("choices", []) as Array
+	assert_eq(poor_choices.size(), 1, "A treasury unable to meet either fee must only be offered the no-cost provisional route.")
+	assert_eq(str((poor_choices[0] as Dictionary).get("odran_nhal_choice", "")), "hold_provisional")
 	CampaignState.deserialize_state(backup)
 	CampaignState.speed = backup_speed
 
