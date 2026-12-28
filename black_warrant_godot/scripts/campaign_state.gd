@@ -1,4 +1,6 @@
 extends Node
+
+const FeaturedCharacterStoryCycleScript = preload("res://scripts/featured_character_story_cycle.gd")
 ## CampaignState — Grounded Day-1 Grand Strategy Simulation Core (Eldar Garamov 99/100 Canon).
 
 signal state_changed
@@ -76,6 +78,7 @@ var winter_broken_measures: Dictionary = {
 	"restitution_choice": "", "final_choice": "", "released_tonnes": 0,
 	"status": "not_started", "choice_history": [], "obligation_ledger": []
 } # Five-stage eight-character winter restitution story; no new stock, route, unit or authority.
+var featured_character_story_cycle: Dictionary = FeaturedCharacterStoryCycleScript.default_state() # Ten player-contingent character stories; process-only consequences, save-compatible.
 var halvar_reckoning: Dictionary = {
 	"started": false, "status": "not_started", "stage": 0, "next_offer_day": 15,
 	"pending_stage": -1, "last_offer_day": 0, "last_resolved_day": 0,
@@ -168,6 +171,7 @@ func _init_strategy_state() -> void:
 func start_new_campaign_mode(mode: String, culture_id: String = "garam") -> void:
 	var spec: Dictionary = CampaignOriginPresets.build_start_spec(mode, culture_id)
 	campaign_mode = str(spec["mode"])
+	featured_character_story_cycle = FeaturedCharacterStoryCycleScript.default_state()
 	player_culture_id = str(spec["culture_id"])
 	treasury_sm = int(spec["treasury_sm"])
 	winter_grain_t = int(spec["winter_grain_t"])
@@ -406,7 +410,7 @@ func _on_new_day() -> void:
 
 	# The generic sovereign dispatch modal is exclusive. A saved pending choice for
 	# this arc also prevents a later daily event from replacing the player's decision.
-	if int(winter_broken_measures.get("pending_stage", -1)) >= 0:
+	if int(winter_broken_measures.get("pending_stage", -1)) >= 0 or FeaturedCharacterStoryCycleScript.has_pending(featured_character_story_cycle):
 		return
 	_check_frontier_dispatches()
 	offer_halvar_reckoning_dispatch()
@@ -420,6 +424,37 @@ func _on_new_day() -> void:
 	offer_silver_thaw_dispatch()
 	offer_six_character_cycle_dispatch()
 	offer_winter_broken_measures_dispatch()
+	offer_featured_character_story_dispatch()
+
+func _has_featured_story_dispatch_blocker() -> bool:
+	var pending_values: Array = [
+		int(halvar_reckoning.get("pending_stage", -1)),
+		int(valedorn_rivalry.get("pending_stage", -1)),
+		int(four_ledgers_state.get("pending_stage", -1)),
+		int(weir_ford_state.get("pending_stage", -1)),
+		int(black_stair_rivalry.get("pending_stage", -1)),
+		int(eighth_measure.get("pending_stage", -1)),
+		int(sanctuary_cold_war.get("pending_stage", -1)),
+		int(three_seal_crisis.get("pending_stage", -1)),
+		int(silver_thaw_state.get("pending_stage", -1)),
+		int(six_character_cycle.get("pending_stage", -1)),
+		int(winter_broken_measures.get("pending_stage", -1))
+	]
+	for pending_v: Variant in pending_values:
+		if int(pending_v) >= 0:
+			return true
+	return FeaturedCharacterStoryCycleScript.has_pending(featured_character_story_cycle)
+
+func offer_featured_character_story_dispatch() -> void:
+	if _has_featured_story_dispatch_blocker():
+		return
+	var dispatch: Dictionary = FeaturedCharacterStoryCycleScript.build_dispatch(featured_character_story_cycle, campaign_day, player_location_id)
+	if dispatch.is_empty():
+		return
+	FeaturedCharacterStoryCycleScript.mark_offered(featured_character_story_cycle, dispatch, campaign_day)
+	speed = 0
+	dispatch_offered.emit(dispatch)
+	state_changed.emit()
 
 func _check_frontier_dispatches() -> void:
 	match campaign_day:
@@ -4177,6 +4212,9 @@ func _cassian_inquiry_parley_reply() -> String:
 	return "Cassian looks from the two authenticated records to the sealed note. \"The figures are right: four instruments, 4,200 marks. The first pair—2,100—reaches presentation within thirty days unless it is extended. I thought the wool would clear through Rimegate; Hollen's paper never became the hard silver I needed, and the forty-two bales stayed in the loft. My warning about Merrin was separate. I told the council the Blackfen house was short of liquidity; that protected twelve thousand marks and the winter grain. It does not erase the letters I sent Nhal, and I will not pretend Merrin was part of that bargain.\" He does not offer a sworn confession or ask the House to decide the remedy before the evidence is examined."
 
 func resolve_dispatch_choice(choice: Dictionary) -> void:
+	if choice.has("featured_story_arc_id") or choice.has("featured_story_stage") or choice.has("featured_story_choice_id") or choice.has("featured_story_counterparty"):
+		if not FeaturedCharacterStoryCycleScript.can_resolve(choice, featured_character_story_cycle, campaign_day, player_location_id):
+			return
 	if choice.has("halvar_stage") and not _can_resolve_halvar_reckoning_choice(choice):
 		return
 	if choice.has("valedorn_rivalry_stage") and not _can_resolve_valedorn_rivalry_choice(choice):
@@ -4240,6 +4278,8 @@ func resolve_dispatch_choice(choice: Dictionary) -> void:
 		_resolve_six_character_cycle_choice(choice)
 	if choice.has("winter_broken_measures_stage"):
 		_resolve_winter_broken_measures_choice(choice)
+	if choice.has("featured_story_arc_id"):
+		FeaturedCharacterStoryCycleScript.resolve(featured_character_story_cycle, choice, campaign_day, player_location_id)
 	var rivalry_choice: String = str(choice.get("rivalry_choice", ""))
 	if rivalry_choice in ["joint_inquiry", "secure_frontier", "compact_refusal"]:
 		rivalry_state["response"] = rivalry_choice
@@ -5213,6 +5253,7 @@ func serialize_state() -> Dictionary:
 		"silver_thaw_state": silver_thaw_state.duplicate(true),
 		"six_character_cycle": six_character_cycle.duplicate(true),
 		"winter_broken_measures": winter_broken_measures.duplicate(true),
+		"featured_character_story_cycle": featured_character_story_cycle.duplicate(true),
 		"four_ledgers_state": four_ledgers_state.duplicate(true),
 		"weir_ford_state": weir_ford_state.duplicate(true),
 		"black_stair_rivalry": black_stair_rivalry.duplicate(true),
@@ -5295,6 +5336,7 @@ func deserialize_state(parsed: Dictionary) -> bool:
 	silver_thaw_state = _sanitize_silver_thaw_state(parsed.get("silver_thaw_state", null))
 	six_character_cycle = _sanitize_six_character_cycle_state(parsed.get("six_character_cycle", null))
 	winter_broken_measures = _sanitize_winter_broken_measures_state(parsed.get("winter_broken_measures", null))
+	featured_character_story_cycle = FeaturedCharacterStoryCycleScript.sanitize_state(parsed.get("featured_character_story_cycle", null), campaign_day)
 	four_ledgers_state = _sanitize_four_ledgers_state(parsed.get("four_ledgers_state", {}))
 	weir_ford_state = _sanitize_weir_ford_state(parsed.get("weir_ford_state", null))
 	black_stair_rivalry = _sanitize_black_stair_rivalry_state(parsed.get("black_stair_rivalry", {}))
