@@ -153,6 +153,10 @@ func test_all_ten_arcs_complete_three_stages_and_preserve_global_invariants() ->
 				assert_true(str(dispatch.get("body", "")).contains("Weir and Ford"))
 			if arc_id in ["dain_orrow", "haakon_greywake"]:
 				assert_true(str(dispatch.get("body", "")).contains("Four Ledgers"))
+			if stage > 0:
+				var prior_history: Array = _arc_state(arc_id).get("choice_history", []) as Array
+				var prior_record: Dictionary = prior_history[-1] as Dictionary
+				assert_true(str(dispatch.get("body", "")).contains(str(prior_record.get("choice_id", ""))), "The next scene must carry the actual prior player choice forward.")
 			var choices: Array = dispatch.get("choices", []) as Array
 			var selected: Dictionary = choices[2] as Dictionary
 			assert_true(CampaignState._can_resolve_ten_character_story_choice(selected))
@@ -219,3 +223,25 @@ func test_new_campaign_resets_ten_character_story_progress() -> void:
 	assert_eq(str(_arc_state("torvan_keld").get("status", "")), "not_started")
 	assert_eq(int(_arc_state("ilyan_serat").get("stage", -1)), 0)
 	assert_true(CampaignState.deserialize_state(backup), "Restore the saved campaign after testing new-campaign initialization.")
+
+func test_sanitizer_rejects_stage_choices_resolved_too_close_together() -> void:
+	var backup: Dictionary = CampaignState.serialize_state()
+	CampaignState.campaign_day = 230
+	var raw: Dictionary = CampaignState._default_ten_character_story_state()
+	var arcs: Dictionary = raw.get("arcs", {}) as Dictionary
+	var torvan: Dictionary = arcs.get("torvan_keld", {}) as Dictionary
+	torvan["stage"] = 3
+	torvan["choice_history"] = [
+		{"stage": 0, "day": 190, "choice_id": "torvan_rider_only"},
+		{"stage": 1, "day": 194, "choice_id": "torvan_stage_pack_load"},
+		{"stage": 2, "day": 195, "choice_id": "torvan_sign_limited"}
+	]
+	arcs["torvan_keld"] = torvan
+	raw["arcs"] = arcs
+	var sanitized: Dictionary = CampaignState._sanitize_ten_character_story_state(raw)
+	var safe_arcs: Dictionary = sanitized.get("arcs", {}) as Dictionary
+	var safe_torvan: Dictionary = safe_arcs.get("torvan_keld", {}) as Dictionary
+	assert_eq(int(safe_torvan.get("stage", -1)), 2, "A third decision cannot be accepted one day after the second.")
+	assert_eq((safe_torvan.get("choice_history", []) as Array).size(), 2)
+	assert_eq(str(safe_torvan.get("status", "")), "active")
+	assert_true(CampaignState.deserialize_state(backup))
