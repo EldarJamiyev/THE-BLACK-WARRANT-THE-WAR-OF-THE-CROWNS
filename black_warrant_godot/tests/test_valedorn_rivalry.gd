@@ -53,7 +53,7 @@ func test_rivalry_waits_for_the_prior_chain_then_resolves_five_costed_stages() -
 		{"day": 305, "expect_offer": false},
 		{"day": 306, "expect_offer": true, "choice": 1, "id": "valedorn_rivalry_01", "text": "comparison was funded"},
 		{"day": 576, "expect_offer": true, "choice": 1, "id": "valedorn_rivalry_02", "text": "published conversion register"},
-		{"day": 846, "expect_offer": true, "choice": 0, "id": "valedorn_rivalry_03", "text": "independent dower hearing"},
+		{"day": 846, "expect_offer": true, "choice": 0, "id": "valedorn_rivalry_03", "text": "one-time food convoy"},
 		{"day": 1116, "expect_offer": true, "choice": 0, "id": "valedorn_rivalry_04", "text": "three relevant records"}
 	]
 	for scheduled: Dictionary in schedule:
