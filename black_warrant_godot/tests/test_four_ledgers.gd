@@ -49,6 +49,7 @@ func test_three_stage_chain_respects_time_location_cost_and_physical_receipt() -
 	assert_true(manifest_body.contains("Aldric"))
 	assert_true(manifest_body.contains("Peace"))
 	assert_true(manifest_body.contains("Ordel's River Ledger"))
+	assert_true(manifest_body.contains("Dain Orrow"), "Dain contributes attributed sounding evidence without river-office authority.")
 	assert_true(manifest_body.contains("Skeld's Convoy Tonnage Ledger"))
 	assert_eq(int(CampaignState.four_ledgers_state.get("pending_stage", -1)), 0)
 
@@ -95,6 +96,7 @@ func test_three_stage_chain_respects_time_location_cost_and_physical_receipt() -
 	var harbour: Dictionary = offers.pop_back()
 	assert_eq(str(harbour.get("id", "")), "four_ledgers_01")
 	assert_true(str(harbour.get("body", "")).contains("Hakon Strom"))
+	assert_true(str(harbour.get("body", "")).contains("Haakon Greywake"), "Haakon remains distinct from High Admiral Hakon Strom.")
 	assert_true(str(harbour.get("body", "")).contains("420 Chain Guard"))
 	assert_true(str(harbour.get("body", "")).contains("Yseld Avarenne"))
 	assert_true(str(harbour.get("body", "")).contains("Avarran pass law"))
