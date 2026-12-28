@@ -3,7 +3,7 @@
 
 **Status:** Proposed at Campaign Day 1; not ratified, not promulgated and not a source of current marital status.  
 **Proposed second match:** Lady Mirelle Ashcombe, Warden of Blackfen.  
-**Existing marriage:** Eldar Garamov and Grand Duchess Aliya Jamiyeva, married when Eldar was thirty-one.
+**Existing marriage:** Eldar Garamov and Grand Duchess Aliya Garamov (born Jamiyeva), married when Eldar was thirty-one.
 
 ### Purpose and limits
 
@@ -13,7 +13,7 @@ The proposal cannot be used to pressure a spouse, override a refusal, purchase c
 
 ### Article I — Separate legal process
 
-A subsequent marriage requires a documented state necessity, a separately negotiated adult marriage contract, free and informed consent from both Aliya Jamiyeva and Mirelle Ashcombe, High Court review and formal registration. Each stage is independently recorded. A feast, betrothal, treaty or private affection is not a substitute for registration.
+A subsequent marriage requires a documented state necessity, a separately negotiated adult marriage contract, free and informed consent from both Aliya Garamov (born Jamiyeva) and Mirelle Ashcombe, High Court review and formal registration. Each stage is independently recorded. A feast, betrothal, treaty or private affection is not a substitute for registration.
 
 ### Article II — Aliya's established marriage and civil regency
 
