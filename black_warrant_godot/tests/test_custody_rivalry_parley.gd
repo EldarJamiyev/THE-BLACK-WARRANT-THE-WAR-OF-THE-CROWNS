@@ -9,15 +9,15 @@ func test_custody_rivalry_parley_preserves_each_office_and_campaign_state() -> v
 	var electors_before: int = CampaignState.electors_pledged
 	var trust_before: Dictionary = CampaignState.character_trust.duplicate(true)
 
-	var kFeature: Dictionary = Vault.characters_by_id.get("kerran_vale", {}) as Dictionary
+	var kerran: Dictionary = Vault.characters_by_id.get("kerran_vale", {}) as Dictionary
 	var odran: Dictionary = Vault.characters_by_id.get("odran_voss", {}) as Dictionary
 	var serella: Dictionary = Vault.characters_by_id.get("serella_garamov", {}) as Dictionary
-	assert_false(kFeature.is_empty(), "Kerran must remain an existing canonical character.")
+	assert_false(kerran.is_empty(), "Kerran must remain an existing canonical character.")
 	assert_false(odran.is_empty(), "Odran must remain an existing canonical character.")
 	assert_false(serella.is_empty(), "Serella must remain an existing canonical character.")
 
 	var general_question: String = "How do you handle the unobserved handover?"
-	var k_reply: String = CampaignState.generate_offline_parley_reply(kFeature, general_question, "custody_rivalry")
+	var k_reply: String = CampaignState.generate_offline_parley_reply(kerran, general_question, "custody_rivalry")
 	assert_true(k_reply.to_lower().contains("unobserved"), "Kerran must refuse to certify a handover he did not observe.")
 	assert_true(k_reply.to_lower().contains("not proof"), "A custody gap must not become a finding of forgery or guilt.")
 	assert_false(k_reply.to_lower().contains("private working copy"), "Kerran's private copy must not leak through ordinary parley.")
