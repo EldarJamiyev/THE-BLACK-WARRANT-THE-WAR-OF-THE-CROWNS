@@ -141,7 +141,7 @@ These are current records in the committed Godot data vault—not claims that ev
 
 The reader guides are generated from the committed source records. Use the original files when you need the full structured data:
 
-- [1,076 Story Cards](./black_warrant_godot/data/story_cards.json)
+- [1,077 Story Cards](./black_warrant_godot/data/story_cards.json)
 - [128 character records](./black_warrant_godot/data/characters.json)
 - [120 settlements, 13 polities and 190 routes](./black_warrant_godot/data/locations.json)
 - [Complete manuscript index](./manuscript/INDEX.md)
