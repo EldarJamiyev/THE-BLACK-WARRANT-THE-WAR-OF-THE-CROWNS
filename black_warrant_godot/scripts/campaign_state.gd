@@ -128,6 +128,7 @@ func _init_strategy_state() -> void:
 		party_prisoners = [
 			{ "id": "ashen_conscript", "name": "Ashen Border Raider", "count": 3, "ransom_sm": 75 }
 		]
+	_apply_four_ledgers_route_flow()
 
 func _load_optional_env_keys() -> void:
 	var env_path: String = Vault.resolve_repo_asset(".env")
@@ -527,6 +528,7 @@ const VALEDORN_RIVALRY_INTERVAL_DAYS: int = 270
 const FOUR_LEDGERS_FIRST_DAY: int = 82
 const FOUR_LEDGERS_STAGE_COUNT: int = 3
 const FOUR_LEDGERS_CARGO_TONNES: int = 640
+const FOUR_LEDGERS_GOLMERE_CARAVAN_BASE_SPEED: float = 0.065
 const FOUR_LEDGERS_STAGE_DAYS: Array = [82, 88, 95]
 const FOUR_LEDGERS_STAGE_LOCATIONS: Array = ["blackthorne_keep", "krakens_reach", "frostgate"]
 const FOUR_LEDGERS_STAGE_CHOICE_IDS: Array = [
@@ -998,6 +1000,22 @@ func _resolve_four_ledgers_choice(choice: Dictionary) -> void:
 	four_ledgers_state["pending_stage"] = -1
 	four_ledgers_state["last_resolved_day"] = campaign_day
 	four_ledgers_state["next_offer_day"] = FOUR_LEDGERS_STAGE_DAYS[stage + 1] if stage + 1 < FOUR_LEDGERS_STAGE_COUNT else 0
+	_apply_four_ledgers_route_flow()
+
+func _apply_four_ledgers_route_flow() -> void:
+	if party_manager == null:
+		return
+	var flow: int = clampi(int(four_ledgers_state.get("route_flow", 35)), 0, 100)
+	for party: Dictionary in party_manager.parties:
+		if str(party.get("id", "")) != "caravan_goldmere_grain":
+			continue
+		# This is the existing land-side Goldmere -> Greybridge -> Frostgate grain carrier.
+		# Port/inspection policy throttles its road-leg throughput; no route edge or party is created.
+		party["four_ledgers_base_speed"] = FOUR_LEDGERS_GOLMERE_CARAVAN_BASE_SPEED
+		party["four_ledgers_route_flow"] = flow
+		party["four_ledgers_corridor_status"] = "held" if flow == 0 else ("restricted" if flow < 70 else "open")
+		party["speed"] = FOUR_LEDGERS_GOLMERE_CARAVAN_BASE_SPEED * float(flow) / 100.0
+		return
 
 func _default_halvar_reckoning_state() -> Dictionary:
 	return {
@@ -2426,6 +2444,7 @@ func deserialize_state(parsed: Dictionary) -> bool:
 		world_parties_state = []
 	var wp_dict: Dictionary = parsed.get("world_parties", {}) as Dictionary if typeof(parsed.get("world_parties")) == TYPE_DICTIONARY else {}
 	party_manager.deserialize(wp_dict, Vault.settlements_by_id, Vault.routes)
+	_apply_four_ledgers_route_flow()
 	_sync_halvar_reckoning_party_state()
 	state_changed.emit()
 	return true
