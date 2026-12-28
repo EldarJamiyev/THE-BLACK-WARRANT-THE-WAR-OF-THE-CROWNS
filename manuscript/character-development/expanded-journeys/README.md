@@ -8,6 +8,10 @@
 
 [38 — Halvar Garamov: The Ash-Reaver](./38-halvar-the-ash-reaver.md) adds a campaign-contingent external-family journey for Halvar, Vane’s younger son and Roderan’s younger brother. It is not a new pre-war novel chapter, does not alter the 18-chapter manuscript endpoint, and does not add Halvar to the Black Banner or the Blackthorne Keep roster. The character’s evidence-bounded operational ledger and staged Outer Hall contact are integrated in `game/halvar-garamov-canon.js` and `game/campaign-event-engine.js`.
 
+## Supplemental campaign continuation — The Ice-and-Blood Reckoning
+
+[47 — The Ice-and-Blood Reckoning](./47-the-ice-and-blood-reckoning.md) is a Day-15-onward, campaign-contingent continuation for Halvar Garamov, Bastian Harrow, Eldar and the unnamed Bitterglass Warden. It uses the existing dispatch, Chronicle, save, campaign-party and world-party systems; it does not resolve the hunt at campaign start, alter the five-person Rimegard reckoning, add a new military formation or identify the Warden. Halvar's injuries, independent fifteen-person Unpardoned band and Domain-border oath remain binding.
+
 ## Supplemental northern command journey — Leif Halvorsson
 
 [46 — Leif Halvorsson: The Watch Is Never Empty](./46-leif-halvorsson-the-watch-is-never-empty.md) records the Monolith’s sole operational Lord Commander, its 3,200-person garrison, material scarcity, delayed dispatches, jurisdictional boundaries and the consequences of an unsustainable recall. Leif is a canon-authoritative supplemental officer: the 139-character cognitive core and the 1,025 Story Cards remain unchanged.

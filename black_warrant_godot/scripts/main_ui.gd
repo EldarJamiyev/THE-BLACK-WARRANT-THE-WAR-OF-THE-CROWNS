@@ -448,6 +448,13 @@ func _open_dispatch_modal(dispatch: Dictionary) -> void:
 		btn.text = str(ch.get("label", "Seal Decree"))
 		btn.custom_minimum_size = Vector2(460, 44)
 		btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		var required_sm: int = int(ch.get("required_sm", 0))
+		var required_grain: int = int(ch.get("required_grain", 0))
+		var required_evidence: int = int(ch.get("required_evidence", 0))
+		var current_evidence: int = int(CampaignState.halvar_reckoning.get("evidence_fragments", 0))
+		btn.disabled = CampaignState.treasury_sm < required_sm or CampaignState.winter_grain_t < required_grain or current_evidence < required_evidence
+		if btn.disabled:
+			btn.tooltip_text = "Insufficient resources or verified evidence for this choice."
 		if idx == 0:
 			btn.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
 		btn.pressed.connect(func() -> void:
@@ -456,6 +463,154 @@ func _open_dispatch_modal(dispatch: Dictionary) -> void:
 		)
 		vb.add_child(btn)
 	_open_modal(str(dispatch.get("title", "FRONTIER DISPATCH")), str(dispatch.get("subtitle", "SEALED BY THE BLACK WARRANT")), sheet, true)
+
+
+func _open_halvar_reckoning_screen() -> void:
+	var reckoning: Dictionary = CampaignState.halvar_reckoning
+	var sheet := PanelContainer.new()
+	sheet.add_theme_stylebox_override("panel", UITokens.make_vellum_sheet_style())
+	var root := VBoxContainer.new()
+	root.add_theme_constant_override("separation", 12)
+	sheet.add_child(root)
+
+	var hero_row := HBoxContainer.new()
+	hero_row.add_theme_constant_override("separation", 18)
+	root.add_child(hero_row)
+	var portrait_frame := PanelContainer.new()
+	portrait_frame.add_theme_stylebox_override("panel", UITokens.make_vellum_well_style())
+	hero_row.add_child(portrait_frame)
+	var portrait := TextureRect.new()
+	portrait.texture = Vault.load_art_texture("assets/art/characters/Halvar Garamov, The Ash-Reaver, Paternal Uncle of Eldar Garamov, Former Frost-Vanguard Scout-Captain, and Outlaw Commander of The Unpardoned..png")
+	portrait.custom_minimum_size = Vector2(132, 176)
+	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	portrait_frame.add_child(portrait)
+
+	var identity := VBoxContainer.new()
+	identity.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	identity.add_theme_constant_override("separation", 7)
+	hero_row.add_child(identity)
+	var name_label := Label.new()
+	name_label.text = "HALVAR GARAMOV · THE ASH-REAVER"
+	UITokens.style_display_label(name_label, 24, UITokens.INK_DARK)
+	identity.add_child(name_label)
+	var stage: int = int(reckoning.get("stage", 0))
+	var started: bool = bool(reckoning.get("started", false))
+	var status_label := Label.new()
+	if started and stage < 7:
+		status_label.text = "STAGE %02d / 07 · %s" % [stage + 1, str(reckoning.get("status", "active")).to_upper()]
+	elif stage >= 7:
+		status_label.text = "ROUTE SELECTED · THE HUNT REMAINS OPEN"
+	else:
+		status_label.text = "AWAITING THE DAY-15 OUTER-ROAD REPORT"
+	UITokens.style_serif_label(status_label, 13, UITokens.BRASS, true)
+	identity.add_child(status_label)
+	var overview := Label.new()
+	overview.text = "The Unpardoned are fifteen independent people, including Halvar. Their oath keeps them outside the surveyed Domain until Harrow is dead. Eldar's assistance is covert, voluntary and never a command over his uncle."
+	overview.autowrap_mode = TextServer.AUTOWRAP_WORD
+	UITokens.style_serif_label(overview, 15, UITokens.INK_MUTED)
+	identity.add_child(overview)
+	var next_event := Label.new()
+	if stage < 7 and started:
+		next_event.text = "NEXT: %s · earliest campaign day %d" % [CampaignState.get_halvar_reckoning_stage_name(stage), int(reckoning.get("next_offer_day", 0))]
+	elif stage < 7:
+		next_event.text = "NEXT: The White Toll · earliest campaign day 14"
+	else:
+		next_event.text = "DIRECTION: %s" % str(reckoning.get("path", ""))
+	UITokens.style_serif_label(next_event, 13, UITokens.INK_DARK, true)
+	identity.add_child(next_event)
+
+	var divider := ColorRect.new()
+	divider.color = UITokens.BRASS_MUTED
+	divider.custom_minimum_size = Vector2(0, 1)
+	root.add_child(divider)
+	var metrics := GridContainer.new()
+	metrics.columns = 3
+	metrics.add_theme_constant_override("h_separation", 8)
+	metrics.add_theme_constant_override("v_separation", 8)
+	root.add_child(metrics)
+	var metric_data: Array = [
+		["TRAIL QUALITY", str(reckoning.get("trail_quality", 0)) + " / 10"],
+		["EVIDENCE", str(reckoning.get("evidence_fragments", 0)) + " fragments"],
+		["SOURCE EXPOSURE", str(reckoning.get("source_exposure", 0)) + " / 10"],
+		["PATRON PRESSURE", str(reckoning.get("patron_pressure", 0)) + " / 10"],
+		["WITNESS SAFETY", str(reckoning.get("witness_safety", 0)) + " / 10"],
+		["ROVAN TENSION", str(reckoning.get("rovan_tension", 0)) + " / 5"]
+	]
+	for metric: Variant in metric_data:
+		var pair: Array = metric as Array
+		var card := PanelContainer.new()
+		card.add_theme_stylebox_override("panel", UITokens.make_vellum_well_style())
+		metrics.add_child(card)
+		var card_vb := VBoxContainer.new()
+		card_vb.add_theme_constant_override("separation", 4)
+		card.add_child(card_vb)
+		var metric_label := Label.new()
+		metric_label.text = str(pair[0])
+		UITokens.style_serif_label(metric_label, 10, UITokens.INK_MUTED, true)
+		card_vb.add_child(metric_label)
+		var metric_value := Label.new()
+		metric_value.text = str(pair[1])
+		UITokens.style_serif_label(metric_value, 17, UITokens.INK_DARK)
+		card_vb.add_child(metric_value)
+
+	var status_panel := PanelContainer.new()
+	status_panel.add_theme_stylebox_override("panel", UITokens.make_vellum_well_style())
+	root.add_child(status_panel)
+	var status_vb := VBoxContainer.new()
+	status_vb.add_theme_constant_override("separation", 5)
+	status_panel.add_child(status_vb)
+	var halvar_label := Label.new()
+	halvar_label.text = "HALVAR: %s · TREATMENT %s" % ["WOUNDED" if bool(reckoning.get("halvar_wounded", false)) else "NO NEW WOUND RECORDED", str(reckoning.get("halvar_treatment", "untreated")).replace("_", " ").to_upper()]
+	UITokens.style_serif_label(halvar_label, 13, UITokens.INK_DARK, true)
+	status_vb.add_child(halvar_label)
+	var harrow_label := Label.new()
+	harrow_label.text = "BASTIAN HARROW: %s · %s" % ["ALIVE" if bool(reckoning.get("harrow_alive", true)) else "DEAD", str(reckoning.get("harrow_condition", "uninjured")).replace("_", " ").to_upper()]
+	UITokens.style_serif_label(harrow_label, 13, UITokens.INK_DARK, true)
+	status_vb.add_child(harrow_label)
+	var warden_label := Label.new()
+	warden_label.text = "BITTERGLASS WARDEN: %s · IDENTITY UNDISCLOSED" % str(reckoning.get("warden_status", "concealed")).replace("_", " ").to_upper()
+	UITokens.style_serif_label(warden_label, 13, UITokens.INK_DARK, true)
+	status_vb.add_child(warden_label)
+	var band_label := Label.new()
+	band_label.text = "THE UNPARDONED: %d FIT · %d WOUNDED · %d SEPARATED · %d DEAD (15 TOTAL)" % [
+		int(reckoning.get("band_fit", 15)), int(reckoning.get("band_wounded", 0)),
+		int(reckoning.get("band_separated", 0)), int(reckoning.get("band_dead", 0))
+	]
+	band_label.autowrap_mode = TextServer.AUTOWRAP_WORD
+	UITokens.style_serif_label(band_label, 13, UITokens.INK_DARK, true)
+	status_vb.add_child(band_label)
+	var boundary_label := Label.new()
+	boundary_label.text = "BOUNDARY: WOLFHAVEN — RIMEGARD · NO DOMAIN ENTRY · NO OFFICIAL FORCE COUNT"
+	UITokens.style_serif_label(boundary_label, 11, UITokens.INK_MUTED, true)
+	status_vb.add_child(boundary_label)
+
+	var history_title := Label.new()
+	history_title.text = "SEALED CHRONICLE · DECISIONS REMEMBERED"
+	UITokens.style_serif_label(history_title, 14, UITokens.INK_DARK, true)
+	root.add_child(history_title)
+	var history: Array = reckoning.get("resolved_events", []) as Array
+	if history.is_empty():
+		var empty_label := Label.new()
+		empty_label.text = "No decision has been made. The Day-1 campaign state remains unchanged until the external report reaches Blackthorne."
+		empty_label.autowrap_mode = TextServer.AUTOWRAP_WORD
+		UITokens.style_serif_label(empty_label, 13, UITokens.INK_MUTED)
+		root.add_child(empty_label)
+	else:
+		for event_v: Variant in history:
+			if typeof(event_v) != TYPE_DICTIONARY:
+				continue
+			var event: Dictionary = event_v as Dictionary
+			var event_line := Label.new()
+			event_line.text = "DAY %02d · %s · %s" % [
+				int(event.get("day", 0)),
+				CampaignState.get_halvar_reckoning_stage_name(int(event.get("stage", 0))).to_upper(),
+				str(event.get("choice", "")).replace("_", " ").to_upper()
+			]
+			event_line.autowrap_mode = TextServer.AUTOWRAP_WORD
+			UITokens.style_serif_label(event_line, 11, UITokens.INK_MUTED)
+			root.add_child(event_line)
+	_open_modal("THE ICE-AND-BLOOD RECKONING", "HALVAR GARAMOV · THE UNPARDONED · WOLFHAVEN–RIMEGARD", sheet)
 
 func _sync_world_labels_visibility() -> void:
 	## Hard Invariant: 3D settlement pins ONLY show on the active 3D Campaign Map — NEVER inside Keep, Battle, Duel, Title, or Modals!
@@ -471,6 +626,7 @@ func _enter_campaign() -> void:
 	world_3d.focus_settlement(CampaignState.player_location_id, false)
 	AudioManager.play_mood("campaign")
 	_sync_world_labels_visibility()
+	CampaignState.offer_halvar_reckoning_dispatch(true)
 
 func _on_nav_selected(tab_id: String) -> void:
 	campaign_hud.set_active_nav(tab_id)
@@ -491,6 +647,8 @@ func _on_nav_selected(tab_id: String) -> void:
 			_open_domain_screen(true)
 		"archive":
 			_open_archive_screen()
+		"reckoning":
+			_open_halvar_reckoning_screen()
 		"settings":
 			_open_settings_screen()
 
