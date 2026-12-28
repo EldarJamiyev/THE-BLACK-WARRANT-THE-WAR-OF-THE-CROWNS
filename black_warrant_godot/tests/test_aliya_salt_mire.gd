@@ -137,6 +137,8 @@ func test_location_pending_dispatch_and_forged_payload_are_rejected() -> void:
 	assert_eq(int(CampaignState.aliya_salt_mire.get("stage", -1)), 0)
 	assert_eq(int(CampaignState.aliya_salt_mire.get("pending_stage", -1)), 0)
 	var real_choice: Dictionary = _find_choice(offers[0], "commission_chain_audit")
+	CampaignState.offer_ten_character_story_dispatch()
+	assert_eq(offers.size(), 1, "The Ten Witnesses controller must not overwrite an open Salt-Mire decision.")
 	CampaignState.player_location_id = "redmill_market"
 	CampaignState.resolve_dispatch_choice(real_choice)
 	assert_eq(int(CampaignState.aliya_salt_mire.get("stage", -1)), 0, "A choice cannot resolve after the player leaves its location gate.")
