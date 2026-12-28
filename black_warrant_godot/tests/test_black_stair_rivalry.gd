@@ -12,6 +12,8 @@ func test_black_stair_rivalry_waits_for_prior_dispatches_and_resolves_six_costed
 	CampaignState.treasury_sm = 1000
 	CampaignState.winter_grain_t = 100
 	CampaignState.halvar_reckoning = CampaignState._default_halvar_reckoning_state()
+	CampaignState.eighth_measure = CampaignState._default_eighth_measure_state()
+	CampaignState.eighth_measure["stage"] = CampaignState.EIGHTH_MEASURE_STAGE_COUNT
 	CampaignState.valedorn_rivalry = CampaignState._default_valedorn_rivalry_state()
 	CampaignState.four_ledgers_state["pending_stage"] = -1
 	CampaignState.black_stair_rivalry = CampaignState._default_black_stair_rivalry_state()
@@ -178,6 +180,8 @@ func test_black_stair_choice_validation_rejects_cost_forgery() -> void:
 	CampaignState.campaign_day = 60
 	CampaignState.treasury_sm = 1000
 	CampaignState.winter_grain_t = 100
+	CampaignState.eighth_measure = CampaignState._default_eighth_measure_state()
+	CampaignState.eighth_measure["stage"] = CampaignState.EIGHTH_MEASURE_STAGE_COUNT
 	CampaignState.halvar_reckoning["stage"] = 7
 	CampaignState.halvar_reckoning["pending_stage"] = -1
 	CampaignState.valedorn_rivalry["pending_stage"] = -1
