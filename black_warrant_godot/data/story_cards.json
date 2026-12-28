@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "total": 1082,
+  "total": 1083,
   "cards": [
     {
       "id": 1,
@@ -13045,6 +13045,32 @@
         "wolfcross",
         "rimegard",
         "seawolf_cove"
+      ],
+      "recordKind": "campaign-arc"
+    },
+    {
+      "id": "ext_1082",
+      "tier": "extended",
+      "title": "The Price of the Causeway — Ten Lives Under a Winter Measure",
+      "type": "Three-Stage Black Banner Ensemble Campaign Saga",
+      "keys": "The Price of the Causeway; Brynn Calder; Benedict Crownhall; Garrick Morn; Corvin Steelwright; Tavian Rusk; Gareth Blackthorn; Oswin Fletcher; Edric Stoneward; Seraphine Ashford; Roderic Vale; Grimwater Causeway; Greybridge; Blackthorne Keep; winter road capacity; field roll; standard visibility; military custody; pay records; armoury serviceability; cavalry readiness",
+      "entry": "THE PRICE OF THE CAUSEWAY is a three-stage, player-contingent ensemble story for ten existing Black Banner officers. It begins no earlier than Campaign Day 358 at Grimwater Basin, then requires the player's presence at Greybridge and Blackthorne Keep at least four campaign days after each preceding decision. The first stage tests the difference between an old open mark and a current load-specific inspection on the existing Grimwater Causeway; civil road keepers retain maintenance authority, Harlan Wycliffe retains Banner transport coordination, and Edric can report only an assigned Banner load or temporary military work. The second stage concerns a separate inspection return for the existing Greybridge crossing; it is not presumed to be the same convoy or a continuous route from Grimwater. The third stage assembles the records at Blackthorne Keep. Brynn's standard is a signal, not command; Benedict verifies Banner payroll but Ysabet retains treasury authority; Garrick preserves Banner evidence while Halric Sorne retains independent High Court jurisdiction; Corvin owns armoury custody and serviceability while Hadrik performs specialist forge work; Tavian keeps the Field Roll; Gareth provides individual martial instruction while Aldwin owns collective deployment and Edran owns Academy qualification; Oswin reports inspected ranged readiness; Seraphine commands only her assigned heavy company; Roderic commands the cavalry arm while Aldwin deploys the field force and Torren retains reconnaissance. All nine player choices cost zero SM and record only stage, choice, counterparty and obligation in the existing `ten_character_story_state` system. No route, road closure, repair, delivery, resource, troop, casualty, horse, arrow, relationship score, treaty, legal verdict, office or predetermined victory is created. Save version remains 6; older saves past Day 358 do not receive the arc retroactively.",
+      "entityIds": [
+        "brynn_calder",
+        "benedict_crownhall",
+        "garrick_morn",
+        "corvin_steelwright",
+        "tavian_rusk",
+        "gareth_blackthorn",
+        "oswin_fletcher",
+        "edric_stoneward",
+        "seraphine_ashford",
+        "roderic_vale"
+      ],
+      "locationIds": [
+        "grimwater",
+        "greybridge",
+        "blackthorne_keep"
       ],
       "recordKind": "campaign-arc"
     }
