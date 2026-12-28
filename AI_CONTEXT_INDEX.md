@@ -33,6 +33,15 @@ Five stages are first eligible on Days 36, 306, 576, 846 and 1,116, and wait unt
 
 The chain first becomes eligible on Day 60 after the seven-stage Halvar Reckoning; each subsequent stage waits at least nine campaign days after the player's previous choice and does not stack over open Halvar, Valedorn or Four Ledgers decisions. The dispatches cover Greybridge engineering, civilian manifests, live grain accounting, Lucien's private Vane Garamov mentorship, the human costs of Mahir's operational model and Eldar's final sovereign gate decision. Keep the opening 1,900-tonne/sixteen-week figure as historical planning context, subtract only explicitly selected physical grain issues, preserve private mentorship knowledge until the player asks, and do not alter relationship scores, troops, command, Elector votes, treaties or automatic passage rights. A final civilian writ is named, time-limited, excludes armed units and cannot override physical closure or unsafe weather. The war's outcome remains open.
 
+## Aliya–Serella / The Eighth Measure
+- **Authoritative conditional story architecture:** `manuscript/character-development/expanded-journeys/53-the-eighth-measure.md`
+- **Campaign state, two-stage dispatch, shared-grain debit, save migration and parley:** `black_warrant_godot/scripts/campaign_state.gd` (`eighth_measure`)
+- **In-game Archive record:** `black_warrant_godot/data/story_cards.json` (`ext_1072`)
+- **Regression coverage:** `black_warrant_godot/tests/test_eighth_measure.gd`
+- **CI:** `.github/workflows/validate-world-canon.yml`
+
+The chain is first eligible on Day 33 after the seven-stage Halvar Reckoning; its follow-up is no earlier than two days after the first decision. It gates the later Valedorn, Four Ledgers and Black Stair dispatches so the open choice is not overwritten. Aliya remains the named First Civil Regent under the Standing Regency Writ, but its incapacity/imprisonment or fourteen-day absence-and-unreachability trigger is not presumed active in this story. The player makes any sovereign reserve decision; Aliya sets civil terms, Serella preserves the record, existing store officers retain physical custody and Ysabet retains treasury spending authority. They are genuine friends, not rivals. Only a selected 8-tonne release debits the existing shared reserve; a dispatch is not a delivery, and an acknowledgement never replenishes stock. Save version stays 6; saves already at or beyond Day 33 migrate without retroactive interruption. Do not add a second grain pool, route, unit, treaty, vote, relationship score or accusation.
+
 ## Task-to-File Navigation
 | Domain | Primary Files |
 |---|---|

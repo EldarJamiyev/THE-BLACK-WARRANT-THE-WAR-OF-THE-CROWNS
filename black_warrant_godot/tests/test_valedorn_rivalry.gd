@@ -11,6 +11,8 @@ func test_rivalry_waits_for_the_prior_chain_then_resolves_five_costed_stages() -
 	CampaignState.campaign_day = 35
 	CampaignState.treasury_sm = 1000
 	CampaignState.halvar_reckoning = CampaignState._default_halvar_reckoning_state()
+	CampaignState.eighth_measure = CampaignState._default_eighth_measure_state()
+	CampaignState.eighth_measure["stage"] = CampaignState.EIGHTH_MEASURE_STAGE_COUNT
 	CampaignState.valedorn_rivalry = CampaignState._default_valedorn_rivalry_state()
 	CampaignState.offer_valedorn_rivalry_dispatch()
 	assert_eq(offers.size(), 0, "The rivalry must not begin before its earliest campaign day.")

@@ -34,3 +34,6 @@ jobs:
       - name: Run Black Stair Rivalry GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_black_stair_rivalry.gd -gexit
+      - name: Run Eighth Measure GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_eighth_measure.gd -gexit

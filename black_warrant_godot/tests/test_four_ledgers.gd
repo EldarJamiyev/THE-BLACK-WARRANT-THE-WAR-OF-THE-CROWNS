@@ -21,6 +21,8 @@ func test_three_stage_chain_respects_time_location_cost_and_physical_receipt() -
 	CampaignState.black_banner_active = 200
 	CampaignState.electors_pledged = 1
 	CampaignState.four_ledgers_state = CampaignState._default_four_ledgers_state()
+	CampaignState.eighth_measure = CampaignState._default_eighth_measure_state()
+	CampaignState.eighth_measure["stage"] = CampaignState.EIGHTH_MEASURE_STAGE_COUNT
 	CampaignState._apply_four_ledgers_route_flow()
 	var convoy_party: Dictionary = _find_goldmere_convoy()
 	assert_false(convoy_party.is_empty(), "The existing Goldmere grain convoy must remain in the living world-party simulation.")
@@ -201,6 +203,8 @@ func test_skeld_suspension_keeps_the_640_tonnes_undelivered() -> void:
 	CampaignState.halvar_reckoning["pending_stage"] = -1
 	CampaignState.valedorn_rivalry["pending_stage"] = -1
 	CampaignState.four_ledgers_state = CampaignState._default_four_ledgers_state()
+	CampaignState.eighth_measure = CampaignState._default_eighth_measure_state()
+	CampaignState.eighth_measure["stage"] = CampaignState.EIGHTH_MEASURE_STAGE_COUNT
 	CampaignState.four_ledgers_state["stage"] = 2
 	CampaignState.four_ledgers_state["next_offer_day"] = 95
 	CampaignState.four_ledgers_state["harbour_path"] = "suspended"

@@ -92,3 +92,7 @@ The source audit has identified 98 Part I files with 96 distinct legacy numeric 
 ## Supplemental Halvar campaign continuation
 
 - [**Volume XLVII — The Ice-and-Blood Reckoning**](./character-development/expanded-journeys/47-the-ice-and-blood-reckoning.md): the seven-stage, Day-15-onward continuation of Halvar Garamov's pursuit of Bastian Harrow. It preserves Eldar's covert family loyalty, the fifteen-person independent Unpardoned band, the Wolfhaven–Rimegard boundary, the unnamed Bitterglass Warden's evidence limits and Rovan III's non-involvement in Arveth-era crimes. Runtime state is integrated through the native Godot dispatch and save systems; no Day-1 outcome is prewritten.
+
+
+## Supplemental Aliya–Serella campaign story
+- [**Volume LIII — The Eighth Measure: The Receipt at the Door**](./character-development/expanded-journeys/53-the-eighth-measure.md): a two-stage, player-contingent civil-provision and archival-provenance story for Aliya Jamiyeva and Serella Garamov. It preserves their established friendship and separate jurisdictions, uses the existing shared reserve only when the player authorizes a capped 8-tonne release, and distinguishes a store count, dispatch and recipient acknowledgement. Runtime integration uses the existing Godot CampaignState dispatch and v6 save paths; no outcome is prewritten.

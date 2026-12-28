@@ -46,6 +46,7 @@ var winter_ledger_followup_resolved: bool = false # Day 7 report/receipt has bee
 var cassian_inquiry: Dictionary = { "evidence": [], "offered_days": [] } # Private, player-saved two-source inquiry; no default knowledge.
 var rivalry_state: Dictionary = { "response": "" } # Additive, save-compatible result of the Day 13 Iron Trinity dispatch.
 var valedorn_rivalry: Dictionary = { "stage": 0, "next_offer_day": 36, "pending_stage": -1, "last_offer_day": 0, "last_resolved_day": 0, "choice_history": [], "debt_ledger": [] } # Player-contingent multi-year Isolde–Maerwynn pressure; not a claimant relationship score.
+var eighth_measure: Dictionary = { "stage": 0, "next_offer_day": 33, "pending_stage": -1, "last_offer_day": 0, "last_resolved_day": 0, "opening_choice": "", "final_choice": "", "released_tonnes": 0, "status": "not_started", "choice_history": [] } # Aliya–Serella civil/archival story; friendship and jurisdictions remain independent.
 var black_stair_rivalry: Dictionary = { "stage": 0, "next_offer_day": 60, "pending_stage": -1, "last_offer_day": 0, "last_resolved_day": 0, "choice_history": [], "debt_ledger": [], "mentor_disclosed": false, "status": "not_started" } # Player-contingent Mahir–Lucien campaign; no troop, treaty, vote or relationship changes.
 var four_ledgers_state: Dictionary = {
 	"stage": 0, "next_offer_day": 82, "pending_stage": -1, "last_offer_day": 0, "last_resolved_day": 0,
@@ -322,6 +323,7 @@ func _on_new_day() -> void:
 
 	_check_frontier_dispatches()
 	offer_halvar_reckoning_dispatch()
+	offer_eighth_measure_dispatch()
 	offer_valedorn_rivalry_dispatch()
 	offer_four_ledgers_dispatch()
 	offer_black_stair_rivalry_dispatch()
@@ -524,6 +526,13 @@ func _offer_odran_nhal_dispatch() -> void:
 const HALVAR_RECKONING_FIRST_DAY: int = 15
 const HALVAR_RECKONING_STAGE_COUNT: int = 7
 const HALVAR_UNPARDONED_TOTAL: int = 15
+const EIGHTH_MEASURE_FIRST_DAY: int = 33
+const EIGHTH_MEASURE_STAGE_COUNT: int = 2
+const EIGHTH_MEASURE_INTERVAL_DAYS: int = 2
+const EIGHTH_MEASURE_RELEASE_TONNES: int = 8
+const EIGHTH_MEASURE_OPENING_CHOICES: Array = ["commission_receiver_recount", "release_capped_eight", "hold_for_original"]
+const EIGHTH_MEASURE_FOLLOWUP_CHOICES: Array = ["release_after_count", "archive_count_no_release", "request_source_review", "fund_return_receipt", "record_dispatch_only", "suspend_further_release", "commission_second_recount", "release_on_provisional", "maintain_hold"]
+const EIGHTH_MEASURE_STATUS_VALUES: Array = ["not_started", "count_pending", "dispatched_unverified", "recipient_acknowledged", "counted_no_release", "source_review_requested", "suspended_pending_receipt", "recount_ordered", "held_pending_source", "legacy_migrated_not_retroactive"]
 const VALEDORN_RIVALRY_FIRST_DAY: int = 36
 const VALEDORN_RIVALRY_STAGE_COUNT: int = 5
 const VALEDORN_RIVALRY_INTERVAL_DAYS: int = 270
@@ -538,6 +547,198 @@ const FOUR_LEDGERS_STAGE_CHOICE_IDS: Array = [
 	["harbour_neutral_inspection", "harbour_limited_escort", "harbour_suspend_sailing"],
 	["settlement_neutral_charter", "settlement_reconciled_fees", "settlement_suspend_skeld"]
 ]
+func _default_eighth_measure_state() -> Dictionary:
+	return {
+		"stage": 0, "next_offer_day": EIGHTH_MEASURE_FIRST_DAY,
+		"pending_stage": -1, "last_offer_day": 0, "last_resolved_day": 0,
+		"opening_choice": "", "final_choice": "", "released_tonnes": 0,
+		"status": "not_started", "choice_history": []
+	}
+
+func _sanitize_eighth_measure_state(raw: Variant) -> Dictionary:
+	var state: Dictionary = _default_eighth_measure_state()
+	if typeof(raw) != TYPE_DICTIONARY:
+		# A save created before this story existed must not have its later campaign
+		# interrupted by an event that did not exist when that save was made.
+		if campaign_day >= EIGHTH_MEASURE_FIRST_DAY:
+			state["stage"] = EIGHTH_MEASURE_STAGE_COUNT
+			state["next_offer_day"] = campaign_day + 1
+			state["status"] = "legacy_migrated_not_retroactive"
+		return state
+	var source: Dictionary = raw as Dictionary
+	var stage: int = clampi(int(source.get("stage", 0)), 0, EIGHTH_MEASURE_STAGE_COUNT)
+	state["stage"] = stage
+	state["next_offer_day"] = maxi(EIGHTH_MEASURE_FIRST_DAY, int(source.get("next_offer_day", EIGHTH_MEASURE_FIRST_DAY)))
+	state["last_offer_day"] = clampi(int(source.get("last_offer_day", 0)), 0, campaign_day)
+	state["last_resolved_day"] = clampi(int(source.get("last_resolved_day", 0)), 0, campaign_day)
+	var pending: int = int(source.get("pending_stage", -1))
+	state["pending_stage"] = pending if pending == stage and stage < EIGHTH_MEASURE_STAGE_COUNT else -1
+	var opening: String = str(source.get("opening_choice", ""))
+	state["opening_choice"] = opening if EIGHTH_MEASURE_OPENING_CHOICES.has(opening) else ""
+	var final_choice: String = str(source.get("final_choice", ""))
+	state["final_choice"] = final_choice if EIGHTH_MEASURE_FOLLOWUP_CHOICES.has(final_choice) else ""
+	state["released_tonnes"] = clampi(int(source.get("released_tonnes", 0)), 0, EIGHTH_MEASURE_RELEASE_TONNES)
+	var status: String = str(source.get("status", "not_started"))
+	state["status"] = status if EIGHTH_MEASURE_STATUS_VALUES.has(status) else "not_started"
+	var history: Array = []
+	var seen: Dictionary = {}
+	var raw_history: Variant = source.get("choice_history", [])
+	if typeof(raw_history) == TYPE_ARRAY:
+		for record_v: Variant in raw_history:
+			if typeof(record_v) != TYPE_DICTIONARY:
+				continue
+			var record: Dictionary = record_v as Dictionary
+			var event_stage: int = int(record.get("stage", -1))
+			var event_day: int = int(record.get("day", 0))
+			var choice_id: String = str(record.get("choice_id", ""))
+			var valid_id: bool = EIGHTH_MEASURE_OPENING_CHOICES.has(choice_id) if event_stage == 0 else EIGHTH_MEASURE_FOLLOWUP_CHOICES.has(choice_id)
+			if event_stage < 0 or event_stage >= stage or event_day < 1 or event_day > campaign_day or not valid_id or seen.has(event_stage):
+				continue
+			seen[event_stage] = true
+			history.append({"stage": event_stage, "day": event_day, "choice_id": choice_id})
+	history.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.get("stage", 0)) < int(b.get("stage", 0)))
+	state["choice_history"] = history.slice(maxi(0, history.size() - EIGHTH_MEASURE_STAGE_COUNT), history.size())
+	return state
+
+func _eighth_measure_choice_at(stage: int) -> String:
+	for record_v: Variant in eighth_measure.get("choice_history", []):
+		if typeof(record_v) != TYPE_DICTIONARY:
+			continue
+		var record: Dictionary = record_v as Dictionary
+		if int(record.get("stage", -1)) == stage:
+			return str(record.get("choice_id", ""))
+	return ""
+
+func offer_eighth_measure_dispatch(force_reoffer: bool = false) -> void:
+	var stage: int = int(eighth_measure.get("stage", 0))
+	if campaign_day < EIGHTH_MEASURE_FIRST_DAY or campaign_day < int(eighth_measure.get("next_offer_day", EIGHTH_MEASURE_FIRST_DAY)):
+		return
+	if stage >= EIGHTH_MEASURE_STAGE_COUNT:
+		return
+	if int(halvar_reckoning.get("stage", 0)) < HALVAR_RECKONING_STAGE_COUNT or int(halvar_reckoning.get("pending_stage", -1)) >= 0:
+		return
+	var pending: int = int(eighth_measure.get("pending_stage", -1))
+	if pending >= 0 and pending != stage:
+		return
+	if not force_reoffer and pending == stage:
+		return
+	if not force_reoffer and int(eighth_measure.get("last_offer_day", 0)) == campaign_day:
+		return
+	var dispatch: Dictionary = _build_eighth_measure_dispatch(stage)
+	if dispatch.is_empty():
+		return
+	eighth_measure["pending_stage"] = stage
+	eighth_measure["last_offer_day"] = campaign_day
+	speed = 0
+	dispatch_offered.emit(dispatch)
+	state_changed.emit()
+
+func _build_eighth_measure_dispatch(stage: int) -> Dictionary:
+	var choices: Array = []
+	var body: String = ""
+	var title: String = ""
+	var subtitle: String = ""
+	if stage == 0:
+		title = "THE EIGHTH MEASURE · WHAT THE LEDGER CANNOT FEED"
+		subtitle = "Campaign Day %d · Blackthorne Keep · Civil Provision and Register" % campaign_day
+		body = "A petition from one of the Domain's twelve hamlets reaches Aliya's civil office. Its return names food held at a receiving store, but the period covered by the count is unclear and the original handover sheet is absent. The shared Blackthorne reserve currently stands at %s tonnes; that figure does not tell the Regent what has reached a household, what remains fit to eat, or how long the local store can last. Aliya asks for a bounded answer before the next distribution. Serella will not enter a copied summary as a final receipt. The Standing Regency Writ is not presumed active: its separate incapacity/imprisonment or fourteen-day absence-and-unreachability trigger must be met. The player makes any sovereign reserve decision; Aliya defines the civil terms, Serella preserves authority and provenance, and the existing store officers retain physical custody. Any silver cost is booked through Ysabet Marlowe's treasury remit. The first seven measures can describe the grain. The eighth asks whether the intended household has actually received usable provision. No theft, spoilage or deliberate obstruction is established." % UITokens.format_int(winter_grain_t)
+		if treasury_sm >= 18:
+			choices.append({"label": "Commission a Witnessed Recount and Recipient-Roll Check (−18 SM)", "sm": -18, "required_sm": 18, "eighth_measure_stage": 0, "eighth_measure_choice": "commission_receiver_recount", "note": "The Eighth Measure: Aliya authorised a witnessed recount and recipient-roll check (−18 SM). Serella kept the missing original and final receipt distinct; no cause was presumed."})
+		if winter_grain_t >= EIGHTH_MEASURE_RELEASE_TONNES:
+			choices.append({"label": "Issue a Capped Civil Release (−8 t from Existing Reserve)", "grain": -EIGHTH_MEASURE_RELEASE_TONNES, "required_grain": EIGHTH_MEASURE_RELEASE_TONNES, "eighth_measure_stage": 0, "eighth_measure_choice": "release_capped_eight", "note": "The Eighth Measure: the sovereign approved one capped 8-tonne release from the existing Domain reserve on Aliya's civil recommendation. Stock was debited at issue; delivery to the hamlet remains unconfirmed until a recipient receipt returns."})
+		choices.append({"label": "Hold the Promise; Request the Original Handover Sheet", "sm": 0, "eighth_measure_stage": 0, "eighth_measure_choice": "hold_for_original", "note": "The Eighth Measure: no grain was released. Aliya requested the original handover sheet and Serella preserved the entry as provisional; the petition was not dismissed."})
+	else:
+		var opening: String = str(eighth_measure.get("opening_choice", ""))
+		title = "THE EIGHTH MEASURE · THE RECEIPT THAT IS STILL DUE"
+		subtitle = "Campaign Day %d · Blackthorne Keep · Follow-up and Recipient Acknowledgement" % campaign_day
+		if opening == "commission_receiver_recount":
+			body = "The witnessed recount establishes the quantity present at the inspected store, but the copy still does not show when the receiving period began or whether the same quantity reached the hamlet. A count is not a household receipt. Aliya can recommend a bounded civil release for the sovereign's approval, ask the originating office to complete its source record, or close the recount without pretending the distribution has been solved. The Writ is not treated as active unless its established trigger has been met. Serella will register the instrument and its limits; she does not decide civil allocation."
+			if winter_grain_t >= EIGHTH_MEASURE_RELEASE_TONNES:
+				choices.append({"label": "Release 8 t Under a Separately Numbered Civil Warrant (−8 t)", "grain": -EIGHTH_MEASURE_RELEASE_TONNES, "required_grain": EIGHTH_MEASURE_RELEASE_TONNES, "eighth_measure_stage": 1, "eighth_measure_choice": "release_after_count", "note": "The Eighth Measure: after the witnessed count, the sovereign approved a separately numbered 8-tonne civil release on Aliya's recommendation. The central reserve was debited; receipt at the hamlet is not yet confirmed."})
+			choices.append({"label": "Close the Recount; Make No Distribution Claim", "eighth_measure_stage": 1, "eighth_measure_choice": "archive_count_no_release", "note": "The Eighth Measure: the witnessed store count was preserved without a grain release. The receiving household's usable provision remains unverified."})
+			if treasury_sm >= 12:
+				choices.append({"label": "Fund a Source Return for the Missing Period and Handover (−12 SM)", "sm": -12, "required_sm": 12, "eighth_measure_stage": 1, "eighth_measure_choice": "request_source_review", "note": "The Eighth Measure: a return courier was funded to retrieve the dated source and handover record (−12 SM). No inventory was adjusted and no receipt was invented."})
+		elif opening == "release_capped_eight":
+			body = "The 8 tonnes were deducted from the shared reserve when the civil warrant was issued. The dispatch copy records that the load left the store; the hamlet's signed acknowledgement has not returned. Aliya will not deny the urgent release simply because the paperwork is late, but she will not promise a second load against the same unverified receipt. Serella has entered the event as dispatched, not delivered. The disagreement is about the sentence the record can support, not the friendship between the women."
+			if treasury_sm >= 12:
+				choices.append({"label": "Pay for the Return Courier and Signed Recipient Acknowledgement (−12 SM)", "sm": -12, "required_sm": 12, "eighth_measure_stage": 1, "eighth_measure_choice": "fund_return_receipt", "note": "The Eighth Measure: Ysabet's treasury office funded a return courier (−12 SM), which brought back the recipient's signed acknowledgement for the single 8-tonne release. The record now supports receipt of that load only; it does not prove the hamlet's whole winter need was met."})
+			choices.append({"label": "Record Dispatch Only; Leave the Receipt Outstanding", "eighth_measure_stage": 1, "eighth_measure_choice": "record_dispatch_only", "note": "The Eighth Measure: Serella recorded the 8-tonne load as dispatched while its recipient acknowledgement remained outstanding. No delivery finding was entered."})
+			choices.append({"label": "Suspend Further Releases Until the First Receipt Is Reconciled", "eighth_measure_stage": 1, "eighth_measure_choice": "suspend_further_release", "note": "The Eighth Measure: Aliya suspended additional releases against the unresolved dispatch. The first 8 tonnes remain deducted; the receipt is still outstanding."})
+		else:
+			body = "The original source has not arrived, and no grain has left the shared reserve. The petition remains open. The player can commission a second independent count, approve one tightly bounded civil release on Aliya's recommendation while marking the source provisional, or maintain the hold and ask the originating office for the original sheet. Serella's register will show the choice and the missing condition without turning either into an accusation."
+			if treasury_sm >= 18:
+				choices.append({"label": "Commission an Independent Recount (−18 SM)", "sm": -18, "required_sm": 18, "eighth_measure_stage": 1, "eighth_measure_choice": "commission_second_recount", "note": "The Eighth Measure: a second independent recount was commissioned (−18 SM). It can confirm the store count; it cannot substitute for the recipient's acknowledgement."})
+			if winter_grain_t >= EIGHTH_MEASURE_RELEASE_TONNES:
+				choices.append({"label": "Release 8 t on a Provisional Civil Account (−8 t)", "grain": -EIGHTH_MEASURE_RELEASE_TONNES, "required_grain": EIGHTH_MEASURE_RELEASE_TONNES, "eighth_measure_stage": 1, "eighth_measure_choice": "release_on_provisional", "note": "The Eighth Measure: the sovereign approved a capped 8-tonne release on a provisional civil account at Aliya's recommendation. The reserve was debited; delivery remains unverified pending the recipient's acknowledgement."})
+			choices.append({"label": "Maintain the Hold; Keep the Source Request Open", "eighth_measure_stage": 1, "eighth_measure_choice": "maintain_hold", "note": "The Eighth Measure: no release was made and the source request remained open. The account stayed provisional without assigning blame."})
+	return {
+		"id": "eighth_measure_%02d" % stage,
+		"title": title,
+		"subtitle": subtitle,
+		"body": body,
+		"choices": choices
+	}
+
+func _can_resolve_eighth_measure_choice(choice: Dictionary) -> bool:
+	var stage: int = int(choice.get("eighth_measure_stage", -1))
+	var choice_id: String = str(choice.get("eighth_measure_choice", ""))
+	if stage < 0 or stage >= EIGHTH_MEASURE_STAGE_COUNT:
+		return false
+	if stage != int(eighth_measure.get("stage", 0)) or stage != int(eighth_measure.get("pending_stage", -1)):
+		return false
+	var allowed: bool = EIGHTH_MEASURE_OPENING_CHOICES.has(choice_id) if stage == 0 else EIGHTH_MEASURE_FOLLOWUP_CHOICES.has(choice_id)
+	if not allowed:
+		return false
+	if treasury_sm < int(choice.get("required_sm", 0)) or winter_grain_t < int(choice.get("required_grain", 0)):
+		return false
+	return true
+
+func _resolve_eighth_measure_choice(choice: Dictionary) -> void:
+	var stage: int = int(choice.get("eighth_measure_stage", -1))
+	var choice_id: String = str(choice.get("eighth_measure_choice", ""))
+	var history: Array = eighth_measure.get("choice_history", []) as Array
+	history.append({"stage": stage, "day": campaign_day, "choice_id": choice_id})
+	eighth_measure["choice_history"] = history.slice(maxi(0, history.size() - EIGHTH_MEASURE_STAGE_COUNT), history.size())
+	if stage == 0:
+		eighth_measure["opening_choice"] = choice_id
+		if choice_id == "commission_receiver_recount":
+			eighth_measure["status"] = "count_pending"
+		elif choice_id == "release_capped_eight":
+			eighth_measure["released_tonnes"] = EIGHTH_MEASURE_RELEASE_TONNES
+			eighth_measure["status"] = "dispatched_unverified"
+		else:
+			eighth_measure["status"] = "held_pending_source"
+		eighth_measure["stage"] = 1
+		eighth_measure["pending_stage"] = -1
+		eighth_measure["next_offer_day"] = campaign_day + EIGHTH_MEASURE_INTERVAL_DAYS
+	else:
+		eighth_measure["final_choice"] = choice_id
+		match choice_id:
+			"release_after_count", "release_on_provisional":
+				eighth_measure["released_tonnes"] = EIGHTH_MEASURE_RELEASE_TONNES
+				eighth_measure["status"] = "dispatched_unverified"
+			"fund_return_receipt":
+				eighth_measure["status"] = "recipient_acknowledged"
+			"archive_count_no_release":
+				eighth_measure["status"] = "counted_no_release"
+			"request_source_review":
+				eighth_measure["status"] = "source_review_requested"
+			"record_dispatch_only":
+				eighth_measure["status"] = "dispatched_unverified"
+			"suspend_further_release":
+				eighth_measure["status"] = "suspended_pending_receipt"
+			"commission_second_recount":
+				eighth_measure["status"] = "recount_ordered"
+			"maintain_hold":
+				eighth_measure["status"] = "held_pending_source"
+		eighth_measure["stage"] = EIGHTH_MEASURE_STAGE_COUNT
+		eighth_measure["pending_stage"] = -1
+		eighth_measure["last_resolved_day"] = campaign_day
+		add_chronicle("The Eighth Measure closed as %s; %d tonnes were released from the shared reserve and no unreceived grain was added." % [str(eighth_measure.get("status", "")), int(eighth_measure.get("released_tonnes", 0))])
+	if stage == 0:
+		eighth_measure["last_resolved_day"] = campaign_day
+		add_chronicle("The Eighth Measure advanced to its recipient-record decision; %d tonnes have been released from the shared reserve." % int(eighth_measure.get("released_tonnes", 0)))
+
 const VALEDORN_RIVALRY_CHOICE_IDS: Array = [
 	"bridge_audit", "bridge_relief", "bridge_noninterference",
 	"salt_public_scales", "salt_conversion", "salt_preserve_contracts",
@@ -621,6 +822,8 @@ func offer_valedorn_rivalry_dispatch(force_reoffer: bool = false) -> void:
 		return
 	# The earlier Day-15 family reckoning owns the dispatch channel until all seven of its stages are resolved.
 	if int(halvar_reckoning.get("stage", 0)) < HALVAR_RECKONING_STAGE_COUNT or int(halvar_reckoning.get("pending_stage", -1)) >= 0:
+		return
+	if int(eighth_measure.get("stage", 0)) < EIGHTH_MEASURE_STAGE_COUNT or int(eighth_measure.get("pending_stage", -1)) >= 0:
 		return
 	var pending: int = int(valedorn_rivalry.get("pending_stage", -1))
 	if pending >= 0 and pending != stage:
@@ -833,6 +1036,8 @@ func _sanitize_four_ledgers_state(raw: Variant) -> Dictionary:
 
 func offer_four_ledgers_dispatch(force_reoffer: bool = false) -> void:
 	var stage: int = int(four_ledgers_state.get("stage", 0))
+	if int(eighth_measure.get("stage", 0)) < EIGHTH_MEASURE_STAGE_COUNT or int(eighth_measure.get("pending_stage", -1)) >= 0:
+		return
 	if stage >= FOUR_LEDGERS_STAGE_COUNT or campaign_day < int(four_ledgers_state.get("next_offer_day", FOUR_LEDGERS_FIRST_DAY)):
 		return
 	if player_location_id != str(FOUR_LEDGERS_STAGE_LOCATIONS[stage]):
@@ -1129,6 +1334,8 @@ func _black_stair_rivalry_choice_at(stage: int) -> String:
 
 func offer_black_stair_rivalry_dispatch(force_reoffer: bool = false) -> void:
 	var stage: int = int(black_stair_rivalry.get("stage", 0))
+	if int(eighth_measure.get("stage", 0)) < EIGHTH_MEASURE_STAGE_COUNT or int(eighth_measure.get("pending_stage", -1)) >= 0:
+		return
 	if campaign_day < BLACK_STAIR_RIVALRY_FIRST_DAY or campaign_day < int(black_stair_rivalry.get("next_offer_day", BLACK_STAIR_RIVALRY_FIRST_DAY)):
 		return
 	if stage >= BLACK_STAIR_RIVALRY_STAGE_COUNT:
@@ -1777,6 +1984,8 @@ func resolve_dispatch_choice(choice: Dictionary) -> void:
 		return
 	if choice.has("black_stair_rivalry_stage") and not _can_resolve_black_stair_rivalry_choice(choice):
 		return
+	if choice.has("eighth_measure_stage") and not _can_resolve_eighth_measure_choice(choice):
+		return
 	treasury_sm = max(0, treasury_sm + int(choice.get("sm", 0)))
 	winter_grain_t = max(0, winter_grain_t + int(choice.get("grain", 0)))
 	var el: String = str(choice.get("elector", ""))
@@ -1804,6 +2013,8 @@ func resolve_dispatch_choice(choice: Dictionary) -> void:
 		_resolve_four_ledgers_choice(choice)
 	if choice.has("black_stair_rivalry_stage"):
 		_resolve_black_stair_rivalry_choice(choice)
+	if choice.has("eighth_measure_stage"):
+		_resolve_eighth_measure_choice(choice)
 	var rivalry_choice: String = str(choice.get("rivalry_choice", ""))
 	if rivalry_choice in ["joint_inquiry", "secure_frontier", "compact_refusal"]:
 		rivalry_state["response"] = rivalry_choice
@@ -2262,6 +2473,8 @@ func generate_offline_parley_reply(character: Dictionary, player_line: String, t
 		return _odran_nhal_parley_reply()
 	if cid in ["mahir_qadren", "lucien_veyne"] and (key == "black_stair_rivalry" or q.contains("black stair") or q.contains("greybridge") or q.contains("ashen stair") or q.contains("frostgate") or q.contains("the sword that reads")):
 		return _black_stair_rivalry_parley_reply(cid)
+	if cid in ["aliya_jamiyeva", "serella_garamov"] and (key == "eighth_measure" or q.contains("the eighth measure") or q.contains("recipient receipt") or q.contains("hamlet provision")):
+		return _eighth_measure_parley_reply(cid)
 	if cid in ["isolde_valemont", "maerwynn_solmere"] and (key in ["valedorn_rivalry", "valedorn_succession"] or q.contains("the lion and the ledger war") or q.contains("rivalry") or q.contains("elder-line") or q.contains("solmere") or q.contains("maerwynn") or q.contains("isolde") or q.contains("valedorn")):
 		return _valedorn_rivalry_parley_reply(cid)
 	if cid in ["hakon_strom", "elsbeth_goldmere", "ysra_hald", "talia_ordel", "mina_pell", "verena_bargewell", "jorin_vass"] and (key == "four_ledgers" or q.contains("four ledgers") or q.contains("black certificate") or q.contains("grain blockade") or q.contains("iron boom") or q.contains("goldmere warrant")):
@@ -2444,6 +2657,32 @@ func _black_stair_rivalry_parley_reply(char_id: String) -> String:
 			return "Lucien rests a finger on the draft writ: \"The gate may be opened under a named, expiring permission. That is not an invitation to an army, nor a permanent right.\""
 	return "Lucien Veyne keeps the private note closed: \"We can discuss the strategy and its costs. My private history is not a public premise.\""
 
+func _eighth_measure_parley_reply(char_id: String) -> String:
+	var status: String = str(eighth_measure.get("status", "not_started"))
+	var released: int = int(eighth_measure.get("released_tonnes", 0))
+	if char_id == "aliya_jamiyeva":
+		match status:
+			"recipient_acknowledged":
+				return "Aliya closes the civil return: \"The signed acknowledgement covers the single %d-tonne release. It does not tell me that every household's winter need is met, and I will not pretend otherwise.\"" % released
+			"dispatched_unverified", "suspended_pending_receipt":
+				return "Aliya keeps the next warrant unsigned: \"The %d tonnes left the shared reserve under a capped civil order. Until the recipient's acknowledgement returns, there will be no second release against the same account.\"" % released
+			"counted_no_release", "recount_ordered":
+				return "Aliya sets the petition beside the count: \"We know what was measured at the store. We do not yet know what reached the households. Those are different questions, and both matter.\""
+			"held_pending_source", "source_review_requested":
+				return "Aliya leaves the petition open: \"No grain was issued and no need was dismissed. I asked for the original period and receiving record because a civil promise must be deliverable.\""
+		return "Aliya rests her hand on the provision docket: \"A reserve total is not a household's remaining days. I can issue a bounded civil warrant; I cannot turn a forecast or a dispatch copy into a receipt.\""
+	if char_id == "serella_garamov":
+		match status:
+			"recipient_acknowledged":
+				return "Serella places the signed copy beside the original docket: \"The recipient acknowledged the one %d-tonne load. I have entered that receipt and no wider conclusion. A household's full winter need remains a civil question, not an archival inference.\"" % released
+			"dispatched_unverified", "suspended_pending_receipt":
+				return "Serella keeps the line open: \"The record proves that %d tonnes were dispatched. It does not yet prove delivery. I can preserve the distinction without judging Aliya's decision to issue the warrant.\"" % released
+			"counted_no_release", "recount_ordered":
+				return "Serella turns the witnessed tally toward you: \"The count is evidence of what stood in the store at inspection. It cannot speak for the receiving table or for the cause of an earlier variance.\""
+			"held_pending_source", "source_review_requested":
+				return "Serella leaves the register unclosed: \"The source is still missing. I will preserve the provisional entry, not fill its blank with suspicion or a convenient explanation.\""
+	return "Serella closes the Dynastic Register: \"The record will say exactly what was received, counted, dispatched and acknowledged. None of those verbs will be substituted for another.\""
+
 func _valedorn_rivalry_parley_reply(char_id: String) -> String:
 	var stage: int = int(valedorn_rivalry.get("stage", 0))
 	var pending: int = int(valedorn_rivalry.get("pending_stage", -1))
@@ -2622,6 +2861,7 @@ func serialize_state() -> Dictionary:
 		"cassian_inquiry": cassian_inquiry.duplicate(true),
 		"rivalry_state": rivalry_state.duplicate(true),
 		"valedorn_rivalry": valedorn_rivalry.duplicate(true),
+		"eighth_measure": eighth_measure.duplicate(true),
 		"four_ledgers_state": four_ledgers_state.duplicate(true),
 		"black_stair_rivalry": black_stair_rivalry.duplicate(true),
 		"halvar_reckoning": halvar_reckoning.duplicate(true),
@@ -2691,6 +2931,7 @@ func deserialize_state(parsed: Dictionary) -> bool:
 			rivalry_state["odran_nhal_response"] = saved_odran_nhal_response
 	campaign_day = int(parsed.get("campaign_day", 1))
 	valedorn_rivalry = _sanitize_valedorn_rivalry_state(parsed.get("valedorn_rivalry", {}))
+	eighth_measure = _sanitize_eighth_measure_state(parsed.get("eighth_measure", null))
 	four_ledgers_state = _sanitize_four_ledgers_state(parsed.get("four_ledgers_state", {}))
 	black_stair_rivalry = _sanitize_black_stair_rivalry_state(parsed.get("black_stair_rivalry", {}))
 	hour_of_day = int(parsed.get("hour_of_day", 6))
