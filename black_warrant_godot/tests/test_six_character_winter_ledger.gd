@@ -48,6 +48,10 @@ func test_six_stages_run_in_order_and_preserve_resources_and_authority() -> void
 	CampaignState.offer_six_character_cycle_dispatch()
 	assert_eq(offers.size(), 0, "The cycle waits for the existing Halvar reckoning.")
 	CampaignState.halvar_reckoning["stage"] = CampaignState.HALVAR_RECKONING_STAGE_COUNT
+	CampaignState.silver_thaw_state["pending_stage"] = 0
+	CampaignState.offer_six_character_cycle_dispatch()
+	assert_eq(offers.size(), 0, "The cycle must not overlap a pending Silver Thaw dispatch.")
+	CampaignState.silver_thaw_state["pending_stage"] = -1
 	CampaignState.campaign_day = 36
 	CampaignState.offer_six_character_cycle_dispatch()
 	assert_eq(offers.size(), 1)

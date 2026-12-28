@@ -1567,7 +1567,8 @@ func offer_six_character_cycle_dispatch(force_reoffer: bool = false) -> void:
 		int(black_stair_rivalry.get("pending_stage", -1)),
 		int(sanctuary_cold_war.get("pending_stage", -1)),
 		int(weir_ford_state.get("pending_stage", -1)),
-		int(three_seal_crisis.get("pending_stage", -1))
+		int(three_seal_crisis.get("pending_stage", -1)),
+		int(silver_thaw_state.get("pending_stage", -1))
 	]
 	for pending_v: Variant in other_pending:
 		if int(pending_v) >= 0:
