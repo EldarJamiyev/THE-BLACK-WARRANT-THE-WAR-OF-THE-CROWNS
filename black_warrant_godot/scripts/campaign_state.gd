@@ -511,6 +511,9 @@ func _offer_odran_nhal_dispatch() -> void:
 	})
 
 
+const HALVAR_RECKONING_FIRST_DAY: int = 15
+const HALVAR_RECKONING_STAGE_COUNT: int = 7
+const HALVAR_UNPARDONED_TOTAL: int = 15
 const VALEDORN_RIVALRY_FIRST_DAY: int = 36
 const VALEDORN_RIVALRY_STAGE_COUNT: int = 5
 const VALEDORN_RIVALRY_INTERVAL_DAYS: int = 270
@@ -728,9 +731,6 @@ func _resolve_valedorn_rivalry_choice(choice: Dictionary) -> void:
 	valedorn_rivalry["pending_stage"] = -1
 	valedorn_rivalry["last_resolved_day"] = campaign_day
 	valedorn_rivalry["next_offer_day"] = campaign_day + VALEDORN_RIVALRY_INTERVAL_DAYS
-const HALVAR_RECKONING_STAGE_COUNT: int = 7
-const HALVAR_UNPARDONED_TOTAL: int = 15
-
 func _default_halvar_reckoning_state() -> Dictionary:
 	return {
 		"started": false, "status": "not_started", "stage": 0,
