@@ -43,6 +43,11 @@ func test_three_stage_chain_respects_time_location_cost_and_physical_receipt() -
 	assert_true(manifest_body.contains("35–45 percent"))
 	assert_true(manifest_body.contains("2,000–3,100 tonnes"))
 	assert_true(manifest_body.contains("20.6–32 percent"))
+	assert_true(manifest_body.contains("five years and seven months"))
+	assert_true(manifest_body.contains("High Pass and the Deep Keel"))
+	assert_true(manifest_body.contains("hundreds of Avarrans and hundreds of Skelders"))
+	assert_true(manifest_body.contains("Aldric"))
+	assert_true(manifest_body.contains("Peace"))
 	assert_true(manifest_body.contains("Ordel's River Ledger"))
 	assert_true(manifest_body.contains("Skeld's Convoy Tonnage Ledger"))
 	assert_eq(int(CampaignState.four_ledgers_state.get("pending_stage", -1)), 0)
@@ -91,6 +96,8 @@ func test_three_stage_chain_respects_time_location_cost_and_physical_receipt() -
 	assert_eq(str(harbour.get("id", "")), "four_ledgers_01")
 	assert_true(str(harbour.get("body", "")).contains("Hakon Strom"))
 	assert_true(str(harbour.get("body", "")).contains("420 Chain Guard"))
+	assert_true(str(harbour.get("body", "")).contains("Yseld Avarenne"))
+	assert_true(str(harbour.get("body", "")).contains("Avarran pass law"))
 	var troop_total: int = CampaignState.black_banner_active
 	CampaignState.resolve_dispatch_choice((harbour.get("choices", []) as Array)[0] as Dictionary)
 	assert_eq(CampaignState.treasury_sm, 800)
@@ -111,6 +118,9 @@ func test_three_stage_chain_respects_time_location_cost_and_physical_receipt() -
 	var settlement_body: String = str(settlement.get("body", "")).to_lower()
 	assert_true(settlement_body.contains("general average"))
 	assert_true(settlement_body.contains("aldric iii"))
+	assert_true(settlement_body.contains("aldric"))
+	assert_true(settlement_body.contains("peace"))
+	assert_true(settlement_body.contains("five years and seven months"))
 	assert_true(settlement_body.contains("outside the closed domain frontier"))
 	var electors_before: int = CampaignState.electors_pledged
 	var grain_before_receipt: int = CampaignState.winter_grain_t
@@ -181,10 +191,11 @@ func test_four_ledgers_archive_card_is_linked_to_the_existing_cast() -> void:
 		assert_eq(str(card.get("recordKind", "")), "campaign-story-architecture")
 		assert_true((card.get("entityIds", []) as Array).has("hakon_strom"))
 		assert_true((card.get("entityIds", []) as Array).has("elsbeth_goldmere"))
-		for invariant: String in ["640 tonnes", "Ordel River Ledger", "Skeld Convoy Tonnage Ledger", "Goldmere Grain Writ Ledger", "Garamov Reserve Ledger", "Campaign Day 1", "general-average", "Seven Electors", "35–45 percent", "2,000–3,100 tonnes", "20.6–32 percent"]:
+		assert_true((card.get("entityIds", []) as Array).has("yseld_avarenne"))
+		for invariant: String in ["640 tonnes", "Ordel River Ledger", "Skeld Convoy Tonnage Ledger", "Goldmere Grain Writ Ledger", "Garamov Reserve Ledger", "Campaign Day 1", "general-average", "Seven Electors", "35–45 percent", "2,000–3,100 tonnes", "20.6–32 percent", "five years and seven months", "The High Pass and the Deep Keel", "hundreds of Avarrans and hundreds of Skelders", "Aldric", "Peace", "Night of Wrong Lanterns", "White Switchback", "Gate Opened for Gold"]:
 			assert_true(str(card.get("entry", "")).to_lower().contains(invariant.to_lower()), "Archive entry must preserve %s." % invariant)
 	assert_true(found, "The Four Ledgers story must be discoverable in the in-game Archive.")
-	for character_id: String in ["hakon_strom", "elsbeth_goldmere", "talia_ordel", "ysra_hald", "verena_bargewell", "mina_pell", "jorin_vass", "eira_hald", "freya_skarsdottir"]:
+	for character_id: String in ["hakon_strom", "elsbeth_goldmere", "talia_ordel", "ysra_hald", "yseld_avarenne", "verena_bargewell", "mina_pell", "jorin_vass", "eira_hald", "freya_skarsdottir"]:
 		var character: Dictionary = Vault.characters_by_id.get(character_id, {}) as Dictionary
 		assert_true((character.get("archiveRecordIds", []) as Array).has("ext_1061"), "The campaign story must be linked to %s." % character_id)
 
