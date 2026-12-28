@@ -418,7 +418,7 @@
       "isEldar": false,
       "artPath": "assets/art/characters/seraphine-ashford.jpg",
       "summary": "Dame Seraphine Ashford is an elite Black Banner knight in her early thirties, 6 feet 1 inch tall, athletic, with dark hair, sharp grey eyes, and a thin scar across her chin. Office boundary: she commands the internal discipline, training and tactical execution of her heavy/shock cavalry company within the cavalry arm; Roderic commands the arm and Aldwin directs field deployment.",
-      "quote": "",
+      "quote": "The horse cannot hear the order.",
       "stats": {
         "honour": 72,
         "command": 68,
@@ -430,12 +430,13 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Dame Seraphine Ashford is an elite Black Banner knight in her early thirties, 6 feet 1 inch tall, athletic, with dark hair, sharp grey eyes, and a thin scar across her chin. She wears fitted dark-steel plate with crimson accents and carries a finely balanced longsword. Disciplined, proud, direct, and honorable, she earned her rank through demanding training and service. She clashes with Kael's reckless methods and challenges Lucien when his schemes risk soldiers without sufficient justification.\n\nQUICK REFERENCE SUMMARY: Disciplined and honorable knight commanding the Banner’s vanguard shock companies. She earned her position through exceptional swordplay and repeatedly challenges recklessness or schemes that place soldiers in needless danger.\n\nCOMMAND BOUNDARY: Seraphine leads her established heavy/shock cavalry company within the Banner's cavalry arm. She owns its internal discipline, training, formation preparation and tactical execution after assignment. Roderic Vale commands the cavalry arm; Aldwin Crowe retains overall field-marshal deployment. Seraphine does not command all cavalry or independently commit the arm to an operation.",
+      "biography": "Dame Seraphine Ashford is an elite Black Banner knight in her early thirties, 6 feet 1 inch tall, athletic, with dark hair, sharp grey eyes, and a thin scar across her chin. She wears fitted dark-steel plate with crimson accents and carries a finely balanced longsword. Disciplined, proud, direct, and honorable, she earned her rank through demanding training and service. She clashes with Kael's reckless methods and challenges Lucien when his schemes risk soldiers without sufficient justification.\n\nQUICK REFERENCE SUMMARY: Disciplined and honorable knight commanding the Banner’s vanguard shock companies. She earned her position through exceptional swordplay and repeatedly challenges recklessness or schemes that place soldiers in needless danger.\n\nCOMMAND BOUNDARY: Seraphine leads her established heavy/shock cavalry company within the Banner's cavalry arm. She owns its internal discipline, training, formation preparation and tactical execution after assignment. Roderic Vale commands the cavalry arm; Aldwin Crowe retains overall field-marshal deployment. Seraphine does not command all cavalry or independently commit the arm to an operation.\n\nVOLUME LXIII · THE PRICE OF THE CAUSEWAY — CONDITIONAL CHARACTER DIRECTION: Seraphine wants her heavy company to arrive capable of doing its assigned work, not merely present on a muster sheet. She fears the cost of driving an exhausted mount beyond safe condition, but can understate the human pressure created when she declines a tactical opportunity. She checks actual horse and rider readiness before accepting a task. She commands only her assigned heavy/shock company internally; Roderic commands the cavalry arm and Aldwin controls field deployment.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_507",
       "archiveRecordIds": [
         "ext_507",
-        "ext_615"
+        "ext_615",
+        "ext_1082"
       ],
       "dossierStats": {
         "honour": 80,
@@ -452,6 +453,12 @@
         "Garamov Domain service",
         "Campaign Day 1 responsibilities",
         "Exclusive scope: internal command, discipline, preparation and execution of her heavy/shock cavalry company within Roderic's cavalry arm; not command of the whole cavalry arm."
+      ],
+      "relationships": [
+        {
+          "targetId": "roderic_vale",
+          "description": "Mutual professional check: Roderic owns cavalry-arm readiness and mounted assignments; Seraphine owns the internal preparation and execution of her assigned company. A disagreement about a horse or charge is not an authority transfer."
+        }
       ]
     },
     {
@@ -766,7 +773,7 @@
       "isEldar": false,
       "artPath": "assets/art/characters/LORD GARRICK MORN — “THE BLACK GAVEL · PROVOST MARSHAL OF THE BLACK BANNER”.jpg",
       "summary": "Lord Garrick Morn is the Black Banner's Provost Marshal, responsible for military discipline, camp order, prisoner custody, misconduct investigations, and enforcement of the order's laws.",
-      "quote": "",
+      "quote": "I can keep the record clean. I cannot promise it will be kind.",
       "stats": {
         "honour": 72,
         "command": 68,
@@ -778,13 +785,14 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Lord Garrick Morn is the Black Banner's Provost Marshal, responsible for military discipline, camp order, prisoner custody, misconduct investigations, and enforcement of the order's laws. Stern, impartial, and resistant to favoritism, he believes loyalty does not excuse betrayal or abuse. He respects the authority of field commanders while maintaining independent responsibility for military justice. He reports serious offenses directly to Eldar Garamov and distinguishes firm discipline from needless brutality.\n\nQUICK REFERENCE SUMMARY: Enforces military law, camp discipline, prisoner custody, and investigations. He rejects favoritism and holds that loyalty to Eldar does not excuse theft, cruelty, or broken oaths.\n\nCURRENT FORCE ACCOUNTING: The Provost Marshal enforces discipline across the 1,000-member Banner but commands no extra force by virtue of office. Investigations, prisoner custody and punishment records must identify the unit and people involved, preserve due process, and never disguise losses or make the roster appear fuller than it is.\n\nJURISDICTION: Garrick investigates Banner offences, preserves military evidence, oversees military prisoner custody and makes disciplinary referrals under Banner law. When a case affects civilian property, rights or a matter within the High Court's jurisdiction, he preserves and submits the evidence; he does not decide the civil claim or issue the Court's finding.",
+      "biography": "Lord Garrick Morn is the Black Banner's Provost Marshal, responsible for military discipline, camp order, prisoner custody, misconduct investigations, and enforcement of the order's laws. Stern, impartial, and resistant to favoritism, he believes loyalty does not excuse betrayal or abuse. He respects the authority of field commanders while maintaining independent responsibility for military justice. He reports serious offenses directly to Eldar Garamov and distinguishes firm discipline from needless brutality.\n\nQUICK REFERENCE SUMMARY: Enforces military law, camp discipline, prisoner custody, and investigations. He rejects favoritism and holds that loyalty to Eldar does not excuse theft, cruelty, or broken oaths.\n\nCURRENT FORCE ACCOUNTING: The Provost Marshal enforces discipline across the 1,000-member Banner but commands no extra force by virtue of office. Investigations, prisoner custody and punishment records must identify the unit and people involved, preserve due process, and never disguise losses or make the roster appear fuller than it is.\n\nJURISDICTION: Garrick investigates Banner offences, preserves military evidence, oversees military prisoner custody and makes disciplinary referrals under Banner law. When a case affects civilian property, rights or a matter within the High Court's jurisdiction, he preserves and submits the evidence; he does not decide the civil claim or issue the Court's finding.\n\nVOLUME LXIII · THE PRICE OF THE CAUSEWAY — CONDITIONAL CHARACTER DIRECTION: Garrick wants a record that remains usable after anger has cooled. He fears the Banner will confuse loyalty with permission to mistreat a captive or silence a complainant. His self-deception is that strict procedure can keep grief outside the hearing; his private discipline is to ask who personally witnessed each act before accepting a neat report. He investigates Banner offences, preserves military evidence and manages military custody. Civil rights and High Court adjudication remain with Halric Sorne and the proper civil authorities.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_422",
       "archiveRecordIds": [
         "ext_422",
         "ext_584",
-        "ext_1080"
+        "ext_1080",
+        "ext_1082"
       ],
       "dossierStats": {
         "honour": 85,
@@ -801,6 +809,12 @@
         "Military order",
         "Personnel process",
         "Exclusive scope: Banner offence investigations, military evidence and custody; Halric independently determines High Court jurisdiction and adjudication."
+      ],
+      "relationships": [
+        {
+          "targetId": "benedict_crownhall",
+          "description": "Professional tension: Benedict distinguishes paid, unpaid and merely promised amounts; Garrick distinguishes allegation, evidence and finding. Their ledgers may corroborate process but neither can substitute for the other's authority."
+        }
       ]
     },
     {
@@ -966,7 +980,7 @@
       "isEldar": false,
       "artPath": "assets/art/characters/LORD RODERIC VALE — “THE BLACK SPUR · COMMANDER OF THE BANNER CAVALRY”.jpg",
       "summary": "Lord Roderic Vale commands the Black Banner's cavalry, mounted escorts, and warhorses. A decisive and experienced cavalry officer, he specializes in battlefield mobility, disciplined charges, flanking movements, pursuit, and mounted…",
-      "quote": "",
+      "quote": "I saw movement. I will not give you a number I did not count.",
       "stats": {
         "honour": 72,
         "command": 68,
@@ -978,13 +992,14 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Lord Roderic Vale commands the Black Banner's cavalry, mounted escorts, and warhorses. A decisive and experienced cavalry officer, he specializes in battlefield mobility, disciplined charges, flanking movements, pursuit, and mounted reconnaissance support. He coordinates with Field Marshal Aldwin Crowe and Scoutmaster Torren Reed without usurping their responsibilities. He is proud, measured, and fiercely protective of his riders and horses.\n\nQUICK REFERENCE SUMMARY: Commands cavalry, mounted scouts, and warhorses, specializing in flanking, shock charges, and pursuit. Proud and protective of riders, he coordinates with field command rather than supplanting Aldwin’s authority.\n\nCURRENT FORCE ACCOUNTING: The Banner's primary-duty census assigns 120 billets to cavalry and 40 to horsemasters/remount care. These are distinct primary jobs within the same 1,000 sworn members; the 360–420 campaign-horse pool includes mounts, remounts and baggage animals, not additional cavalry soldiers. Roderic's command coordinates with Aldwin and Torren without creating duplicate personnel totals.\n\nThese are distinct jobs within the same 1,000 sworn members; the 360–420 campaign-horse pool includes mounts, remounts and baggage animals, not extra cavalry soldiers. Roderic coordinates with Aldwin and Torren without duplicating personnel totals.\n\nCOMMAND BOUNDARY: Roderic commands the Banner cavalry arm, its mounted readiness, escort assignments and cavalry-specific operations within the field mission. Aldwin Crowe retains field-marshal deployment and formation coordination; Roderic does not replace him. Seraphine commands her assigned elite company internally, while Torren Reed owns field reconnaissance.",
+      "biography": "Lord Roderic Vale commands the Black Banner's cavalry, mounted escorts, and warhorses. A decisive and experienced cavalry officer, he specializes in battlefield mobility, disciplined charges, flanking movements, pursuit, and mounted reconnaissance support. He coordinates with Field Marshal Aldwin Crowe and Scoutmaster Torren Reed without usurping their responsibilities. He is proud, measured, and fiercely protective of his riders and horses.\n\nQUICK REFERENCE SUMMARY: Commands cavalry, mounted scouts, and warhorses, specializing in flanking, shock charges, and pursuit. Proud and protective of riders, he coordinates with field command rather than supplanting Aldwin’s authority.\n\nCURRENT FORCE ACCOUNTING: The Banner's primary-duty census assigns 120 billets to cavalry and 40 to horsemasters/remount care. These are distinct primary jobs within the same 1,000 sworn members; the 360–420 campaign-horse pool includes mounts, remounts and baggage animals, not additional cavalry soldiers. Roderic's command coordinates with Aldwin and Torren without creating duplicate personnel totals.\n\nThese are distinct jobs within the same 1,000 sworn members; the 360–420 campaign-horse pool includes mounts, remounts and baggage animals, not extra cavalry soldiers. Roderic coordinates with Aldwin and Torren without duplicating personnel totals.\n\nCOMMAND BOUNDARY: Roderic commands the Banner cavalry arm, its mounted readiness, escort assignments and cavalry-specific operations within the field mission. Aldwin Crowe retains field-marshal deployment and formation coordination; Roderic does not replace him. Seraphine commands her assigned elite company internally, while Torren Reed owns field reconnaissance.\n\nVOLUME LXIII · THE PRICE OF THE CAUSEWAY — CONDITIONAL CHARACTER DIRECTION: Roderic wants his reconnaissance and readiness reports to be useful without becoming more certain at each retelling. He fears another commander will act on a confident number that was never observed. His coping habit is to ask returning riders what they failed to see as carefully as what they found. He commands the Banner cavalry arm and its mounted readiness; Torren Reed retains field reconnaissance and Aldwin Crowe retains field-marshal deployment. He must recommend under uncertainty without inventing certainty.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_426",
       "archiveRecordIds": [
         "ext_426",
         "ext_588",
-        "ext_1081"
+        "ext_1081",
+        "ext_1082"
       ],
       "dossierStats": {
         "honour": 78,
@@ -1001,6 +1016,16 @@
         "Mounted readiness",
         "Field command",
         "Exclusive scope: command of the Banner cavalry arm and mounted readiness within Aldwin's Field Marshal deployment; Seraphine commands her company internally."
+      ],
+      "relationships": [
+        {
+          "targetId": "oswin_fletcher",
+          "description": "Professional friction: Oswin reports local sight, weather and equipment conditions; Roderic separates direct observation from inference before transmitting a cavalry assessment."
+        },
+        {
+          "targetId": "seraphine_ashford",
+          "description": "Mutual professional check: Roderic coordinates the cavalry arm and mounted readiness; Seraphine commands her assigned heavy company internally after deployment. Neither can silently replace the other's remit."
+        }
       ]
     },
     {
@@ -1016,7 +1041,7 @@
       "isEldar": false,
       "artPath": "assets/art/characters/MASTER BENEDICT CROWNHALL — “KEEPER OF THE PURSE · BLACK BANNER PAYMASTER”.jpg",
       "summary": "Master Benedict Crownhall manages Black Banner military wages, campaign expenses, bonuses, payment records, and financial accountability.",
-      "quote": "",
+      "quote": "The column adds up. That does not mean the claim is settled.",
       "stats": {
         "honour": 72,
         "command": 68,
@@ -1028,13 +1053,14 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Master Benedict Crownhall manages Black Banner military wages, campaign expenses, bonuses, payment records, and financial accountability. Discreet, numerate, and scrupulously honest, he investigates discrepancies without fear of offending senior officers. He coordinates with Harlan Wycliffe on supply expenditure and communicates financial requirements to Eldar through proper channels. He understands that unpaid soldiers, concealed debts, and fraudulent accounts can undermine an army as effectively as defeat in battle.\n\nQUICK REFERENCE SUMMARY: Administers campaign wages, bonuses, and financial ledgers. Skilled with numbers and resistant to corruption, he investigates discrepancies because unpaid troops and payroll fraud weaken morale and cohesion.\n\nCURRENT PAYROLL BASELINE: The Banner's annual maintenance allocation is estimated at 36,000–46,000 Garamov silver marks, including pay, training, equipment and the Family Compact. This is a budget for the whole 1,000-member establishment, not an amount per soldier or a separate sum on top of the Lord Treasurer's Banner allocation. Payroll, casualty compensation, supply accounts and sworn roster must reconcile.\n\nThis is for the whole 1,000-member establishment, not an amount per soldier or a separate sum on top of the Lord Treasurer's Banner allocation. Payroll, casualty compensation, supplies and sworn roster must reconcile.\n\nPAYROLL BOUNDARY: Benedict verifies the Banner muster/payment roll and executes individual approved wages, bonuses, receipts and arrears. He reports discrepancies through the proper channel; he does not set the House budget, authorize treasury expenditure, create a second 36,000–46,000 SM allocation or use Banner payroll as a household purchasing fund.",
+      "biography": "Master Benedict Crownhall manages Black Banner military wages, campaign expenses, bonuses, payment records, and financial accountability. Discreet, numerate, and scrupulously honest, he investigates discrepancies without fear of offending senior officers. He coordinates with Harlan Wycliffe on supply expenditure and communicates financial requirements to Eldar through proper channels. He understands that unpaid soldiers, concealed debts, and fraudulent accounts can undermine an army as effectively as defeat in battle.\n\nQUICK REFERENCE SUMMARY: Administers campaign wages, bonuses, and financial ledgers. Skilled with numbers and resistant to corruption, he investigates discrepancies because unpaid troops and payroll fraud weaken morale and cohesion.\n\nCURRENT PAYROLL BASELINE: The Banner's annual maintenance allocation is estimated at 36,000–46,000 Garamov silver marks, including pay, training, equipment and the Family Compact. This is a budget for the whole 1,000-member establishment, not an amount per soldier or a separate sum on top of the Lord Treasurer's Banner allocation. Payroll, casualty compensation, supply accounts and sworn roster must reconcile.\n\nThis is for the whole 1,000-member establishment, not an amount per soldier or a separate sum on top of the Lord Treasurer's Banner allocation. Payroll, casualty compensation, supplies and sworn roster must reconcile.\n\nPAYROLL BOUNDARY: Benedict verifies the Banner muster/payment roll and executes individual approved wages, bonuses, receipts and arrears. He reports discrepancies through the proper channel; he does not set the House budget, authorize treasury expenditure, create a second 36,000–46,000 SM allocation or use Banner payroll as a household purchasing fund.\n\nVOLUME LXIII · THE PRICE OF THE CAUSEWAY — CONDITIONAL CHARACTER DIRECTION: Benedict wants every Banner wage, receipt and arrear to reconcile because a missing payment lands in a real household. He fears that an honest but incomplete record will be mistaken for dishonesty; he sometimes hides behind arithmetic when a person needs an explanation. He checks the date and scope of a receipt before its seal. His moral boundary is refusing to convert an estimate, promise or civil claim into a paid Banner entry. Ysabet retains treasury authority; Benedict does not set or reallocate the House budget.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_420",
       "archiveRecordIds": [
         "ext_420",
         "ext_582",
-        "ext_1081"
+        "ext_1081",
+        "ext_1082"
       ],
       "dossierStats": {
         "honour": 80,
@@ -1051,6 +1077,12 @@
         "Pay records",
         "Supply accountability",
         "Exclusive scope: verified individual Banner payroll, receipts and arrears within Ysabet's single authorized allocation; no treasury-wide budget or reallocation authority."
+      ],
+      "relationships": [
+        {
+          "targetId": "garrick_morn",
+          "description": "Professional tension: Benedict needs an auditable pay or receipt record; Garrick needs evidence that can survive a disciplined inquiry. Neither may use the other's register to decide a matter outside his remit."
+        }
       ]
     },
     {
@@ -1066,7 +1098,7 @@
       "isEldar": false,
       "artPath": "assets/art/characters/MASTER CORVIN STEELWRIGHT — “THE STEEL KEEPER · BANNER ARMOURY CUSTODIAN”.jpg",
       "summary": "Master Corvin Steelwright is the Black Banner's central armory custodian. He controls inventory, issue and return, inspections, condition tags and serviceability records. Specialist metal defects go to Hadrik Stonehand for forge work.",
-      "quote": "",
+      "quote": "Returned is not the same word as fit.",
       "stats": {
         "honour": 72,
         "command": 68,
@@ -1078,12 +1110,13 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Master Corvin Steelwright is the Black Banner's central armory custodian. He oversees weapon and armour custody, inventory, issue and return, inspection records, condition tags and serviceability status. Meticulous and exacting, he values durability and reliable records over polished appearances. He coordinates supply records with Harlan Wycliffe and routes specialist metal defects to Hadrik Stonehand; he does not operate Hadrik's forge or command its craftsmen. He understands that an item listed as available is not necessarily safe to issue.\n\nQUICK REFERENCE SUMMARY: Controls the Banner's central armory register and the movement of equipment in and out of service. Corvin inspects, tags and records; Hadrik performs specialist forging and metal repairs.\n\nCURRENT FORCE ACCOUNTING: The Banner's primary-duty roster contains 40 armoury and repair billets within its total of 1,000. This is one allocation, counted once. The central stores target one spare serviceable weapon per ten issued in common classes and roughly 10% replaceable armour/tack components when practical. Readiness is measured by serviceable inventory, not by items once issued.\n\nARMOURY BOUNDARY: Corvin owns central equipment custody, stock records, issue and return, condition tags, inspection, serviceability status and the readiness register. He identifies and routes specialist metal defects to Hadrik; Hadrik performs forge work and does not control central custody or issue. The existing 40 armourer/repair billets remain one shared primary-duty allocation inside the 1,000 sworn members.",
+      "biography": "Master Corvin Steelwright is the Black Banner's central armory custodian. He oversees weapon and armour custody, inventory, issue and return, inspection records, condition tags and serviceability status. Meticulous and exacting, he values durability and reliable records over polished appearances. He coordinates supply records with Harlan Wycliffe and routes specialist metal defects to Hadrik Stonehand; he does not operate Hadrik's forge or command its craftsmen. He understands that an item listed as available is not necessarily safe to issue.\n\nQUICK REFERENCE SUMMARY: Controls the Banner's central armory register and the movement of equipment in and out of service. Corvin inspects, tags and records; Hadrik performs specialist forging and metal repairs.\n\nCURRENT FORCE ACCOUNTING: The Banner's primary-duty roster contains 40 armoury and repair billets within its total of 1,000. This is one allocation, counted once. The central stores target one spare serviceable weapon per ten issued in common classes and roughly 10% replaceable armour/tack components when practical. Readiness is measured by serviceable inventory, not by items once issued.\n\nARMOURY BOUNDARY: Corvin owns central equipment custody, stock records, issue and return, condition tags, inspection, serviceability status and the readiness register. He identifies and routes specialist metal defects to Hadrik; Hadrik performs forge work and does not control central custody or issue. The existing 40 armourer/repair billets remain one shared primary-duty allocation inside the 1,000 sworn members.\n\nVOLUME LXIII · THE PRICE OF THE CAUSEWAY — CONDITIONAL CHARACTER DIRECTION: Corvin is most uncomfortable when an item passes back into the armoury with a clean surface and an uncertain condition. He wants the issue-and-return register to describe the object as it is, not as command hopes it to be. He keeps damaged condition tags until the disposition is recorded; his breaking point is pressure to mark equipment serviceable without inspection. He owns central custody, inventory, inspection and serviceability records. Hadrik Stonehand performs specialist forge work; Corvin does not take over the forge.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_421",
       "archiveRecordIds": [
         "ext_421",
-        "ext_583"
+        "ext_583",
+        "ext_1082"
       ],
       "dossierStats": {
         "honour": 76,
@@ -1100,6 +1133,12 @@
         "Equipment readiness",
         "Inventory control",
         "Exclusive scope: central Banner armoury custody, inventory, issue/return, inspections and serviceability; Hadrik performs specialist forge work. One existing 40-billet allocation is counted once."
+      ],
+      "relationships": [
+        {
+          "targetId": "edric_stoneward",
+          "description": "Complementary specialists: Corvin reports the serviceability and custody state of Banner equipment; Edric reports field-engineering and load conditions. A repair plan must not treat either record as a substitute for the other's inspection."
+        }
       ]
     },
     {
@@ -1115,7 +1154,7 @@
       "isEldar": false,
       "artPath": "assets/art/characters/MASTER EDRIC STONEWARD — “THE STONEBREAKER · BANNER MASTER OF ENGINEERS”.jpg",
       "summary": "Master Edric Stoneward directs the Black Banner's military engineering, siege equipment, sappers, defensive earthworks, bridges, and field fortifications.",
-      "quote": "",
+      "quote": "The stone has not agreed to your timetable.",
       "stats": {
         "honour": 72,
         "command": 68,
@@ -1127,13 +1166,14 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Master Edric Stoneward directs the Black Banner's military engineering, siege equipment, sappers, defensive earthworks, bridges, and field fortifications. Patient, methodical, and technically brilliant, he studies fortresses before committing men to costly assaults. He advises Eldar and Aldwin on siege feasibility, defensive weaknesses, and engineering requirements. He regards preparation, sound construction, and conserving soldiers' lives as marks of true military professionalism.\n\nQUICK REFERENCE SUMMARY: Directs siege engines, defensive earthworks, sappers, and engineering. Patient and technically gifted, he studies fortresses before assaults and prioritizes sound construction and preservation of soldiers.\n\nCURRENT FORCE ACCOUNTING: The Banner's order of battle allocates 60 primary-duty billets to engineers and engineering support, counted within the 1,000 sworn members. Engineering detachments may attach to field companies, but attachment does not create a second headcount. Bridge and siege plans must match available tools, transport, labour and supply.\n\nCURRENT FORCE ACCOUNTING: The Banner allocates 60 primary-duty billets to engineers and engineering support within the 1,000 sworn members. Engineering detachments may attach to field companies, but this does not create a second headcount.\n\nENGINEERING BOUNDARY: Edric directs Banner field engineering, siege equipment, sappers, defensive earthworks, temporary military bridges and campaign fortifications. Korvin owns lawful subsurface engineering under the Deep Reach writ; Garran schedules ordinary Keep facility maintenance; Hadrik performs specialist forge work. Edric is not a general engineer for the Domain.",
+      "biography": "Master Edric Stoneward directs the Black Banner's military engineering, siege equipment, sappers, defensive earthworks, bridges, and field fortifications. Patient, methodical, and technically brilliant, he studies fortresses before committing men to costly assaults. He advises Eldar and Aldwin on siege feasibility, defensive weaknesses, and engineering requirements. He regards preparation, sound construction, and conserving soldiers' lives as marks of true military professionalism.\n\nQUICK REFERENCE SUMMARY: Directs siege engines, defensive earthworks, sappers, and engineering. Patient and technically gifted, he studies fortresses before assaults and prioritizes sound construction and preservation of soldiers.\n\nCURRENT FORCE ACCOUNTING: The Banner's order of battle allocates 60 primary-duty billets to engineers and engineering support, counted within the 1,000 sworn members. Engineering detachments may attach to field companies, but attachment does not create a second headcount. Bridge and siege plans must match available tools, transport, labour and supply.\n\nCURRENT FORCE ACCOUNTING: The Banner allocates 60 primary-duty billets to engineers and engineering support within the 1,000 sworn members. Engineering detachments may attach to field companies, but this does not create a second headcount.\n\nENGINEERING BOUNDARY: Edric directs Banner field engineering, siege equipment, sappers, defensive earthworks, temporary military bridges and campaign fortifications. Korvin owns lawful subsurface engineering under the Deep Reach writ; Garran schedules ordinary Keep facility maintenance; Hadrik performs specialist forge work. Edric is not a general engineer for the Domain.\n\nVOLUME LXIII · THE PRICE OF THE CAUSEWAY — CONDITIONAL CHARACTER DIRECTION: Edric wants an inspection that can be trusted after the men who commissioned it have gone. He fears that urgency will turn a provisional support into an implied guarantee. His self-deception is that another measurement will remove every risk; his hard lesson is that waiting also costs people and provisions. He distinguishes observed cracking, moisture, load and unknown foundation conditions. His authority remains Banner field and siege engineering, not general Domain road maintenance, Keep facilities or the Deep Reach.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_425",
       "archiveRecordIds": [
         "ext_425",
         "ext_587",
-        "ext_1080"
+        "ext_1080",
+        "ext_1082"
       ],
       "dossierStats": {
         "honour": 76,
@@ -1150,6 +1190,12 @@
         "Works coordination",
         "Material readiness",
         "Exclusive scope: Banner field/siege engineering, sappers, earthworks and campaign bridges; Korvin owns Deep Reach subsurface works, Garran Keep maintenance and Hadrik forge manufacture."
+      ],
+      "relationships": [
+        {
+          "targetId": "corvin_steelwright",
+          "description": "Complementary specialists: Edric assesses military works and load paths; Corvin controls the serviceability record of issued Banner equipment. Their reports meet at the decision point but do not merge their offices."
+        }
       ]
     },
     {
@@ -1513,7 +1559,7 @@
       "isEldar": false,
       "artPath": "assets/art/characters/SER BRYNN CALDER — “THE STANDARD-BEARER · KEEPER OF THE CROWNED RAVEN”.jpg",
       "summary": "Ser Brynn Calder is the Black Banner's standard-bearer, a veteran warrior in his late thirties entrusted with carrying and protecting the crowned-raven standard.",
-      "quote": "",
+      "quote": "A flag can be seen from the ridge. It cannot tell me who is still below it.",
       "stats": {
         "honour": 72,
         "command": 68,
@@ -1525,13 +1571,14 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Ser Brynn Calder is the Black Banner's standard-bearer, a veteran warrior in his late thirties entrusted with carrying and protecting the crowned-raven standard. Broad-shouldered, steady, and laconic, Brynn understands that a standard is both a rallying point and a practical aid to battlefield coordination. He has survived several campaigns and treats the banner as a responsibility owed to those who fought before him. He is not the army's highest commander, but his position carries great symbolic weight. Brynn is brave without being reckless and knows that preserving the lives of soldiers matters more than making a theatrical last stand.\n\nQUICK REFERENCE SUMMARY: Resolute veteran who carries and defends the crowned-raven standard, a rallying point and memorial to fallen comrades. His courage strengthens morale, but the standard can expose him to danger rather than protect him.",
+      "biography": "Ser Brynn Calder is the Black Banner's standard-bearer, a veteran warrior in his late thirties entrusted with carrying and protecting the crowned-raven standard. Broad-shouldered, steady, and laconic, Brynn understands that a standard is both a rallying point and a practical aid to battlefield coordination. He has survived several campaigns and treats the banner as a responsibility owed to those who fought before him. He is not the army's highest commander, but his position carries great symbolic weight. Brynn is brave without being reckless and knows that preserving the lives of soldiers matters more than making a theatrical last stand.\n\nQUICK REFERENCE SUMMARY: Resolute veteran who carries and defends the crowned-raven standard, a rallying point and memorial to fallen comrades. His courage strengthens morale, but the standard can expose him to danger rather than protect him.\n\nVOLUME LXIII · THE PRICE OF THE CAUSEWAY — CONDITIONAL CHARACTER DIRECTION: Brynn's private contradiction is the temptation to treat an upright Crowned Raven as proof that the formation remains whole. He learns to ask what a signal can actually reach before exposing the bearer or the men who orient themselves by it. His quiet habit is repairing hidden stitching where no spectator looks. His breaking point is an order that values a visible symbol above the people who must follow it. He remains a standard-bearer, never a field commander.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_469",
       "archiveRecordIds": [
         "ext_469",
         "ext_594",
-        "ext_1081"
+        "ext_1081",
+        "ext_1082"
       ],
       "dossierStats": {
         "honour": 81,
@@ -1547,6 +1594,12 @@
         "Standard custody",
         "Formation identity",
         "Field signals"
+      ],
+      "relationships": [
+        {
+          "targetId": "tavian_rusk",
+          "description": "Professional counterweight: Brynn protects the signal's meaning; Tavian verifies the people and files the signal is meant to connect. Their trust is earned when either is willing to lower the symbol or halt the line."
+        }
       ]
     },
     {
@@ -1562,7 +1615,7 @@
       "isEldar": false,
       "artPath": "assets/art/characters/SER GARETH BLACKTHORN — “THE IRON HAND · MASTER OF ARMS”.jpg",
       "summary": "Ser Gareth Blackthorn is the Black Banner's uncompromising Master of Arms, responsible for martial training, weapons proficiency, recruitment assessment, sparring, and combat readiness.",
-      "quote": "",
+      "quote": "Do not borrow my hand. Learn what yours can still do.",
       "stats": {
         "honour": 72,
         "command": 68,
@@ -1574,14 +1627,15 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Ser Gareth Blackthorn is the Black Banner's uncompromising Master of Arms, responsible for martial training, weapons proficiency, recruitment assessment, sparring, and combat readiness. A veteran knight of exceptional discipline, he demands excellence without tolerating needless cruelty. He personally evaluates promising recruits and trains elite warriors to uphold the Black Banner's formidable standards. He respects Eldar Garamov's authority and considers weakness of preparation more dangerous than fear.\n\nQUICK REFERENCE SUMMARY: Uncompromising Master of Arms overseeing martial training, recruitment trials, weapons drills, and readiness. He demands proficiency without cruelty and views poor preparation as more dangerous than fear.\n\nCURRENT ESTABLISHMENT: Gareth's training and recruitment assessments serve a 1,000-member establishment. Mature intake normally completes 20–35 admissions per year, mainly replacing losses, retirements and departures; initial training takes 18–30 months. Candidates are not counted as sworn members before passing the standards and accepting the oath. Recruitment cannot fill vacancies instantly.\n\nMature intake normally completes 20–35 admissions per year, mainly replacing losses and departures; initial training takes 18–30 months. Candidates are not counted as sworn members before passing standards and accepting the oath.\n\nTRAINING BOUNDARY: Gareth owns individual practical Banner martial instruction, weapons proficiency, sparring, personal combat readiness and initial martial assessment. Aldwin Crowe owns collective field drills, formation practice and unit-level readiness; Edran Thalen owns Academy curriculum, formal instruction, examinations and qualification standards. Gareth's training report is evidence for Edran's independent examination, not certification or an automatic oath.\n\nDuring the Winter of Broken Measures, Gareth tests what the valley road can physically carry: axle width, wheel spacing, bearing and the limits of a known approach. He can assess terrain and a cart's passage; he cannot identify a carrier from a track or certify the quality of grain. His left hand still lacks three fingers, and the iron-braced gauntlet remains an adaptation rather than a restored hand. His Master of Arms remit remains individual practical martial instruction, not estate transport or Banner campaign logistics.",
+      "biography": "Ser Gareth Blackthorn is the Black Banner's uncompromising Master of Arms, responsible for martial training, weapons proficiency, recruitment assessment, sparring, and combat readiness. A veteran knight of exceptional discipline, he demands excellence without tolerating needless cruelty. He personally evaluates promising recruits and trains elite warriors to uphold the Black Banner's formidable standards. He respects Eldar Garamov's authority and considers weakness of preparation more dangerous than fear.\n\nQUICK REFERENCE SUMMARY: Uncompromising Master of Arms overseeing martial training, recruitment trials, weapons drills, and readiness. He demands proficiency without cruelty and views poor preparation as more dangerous than fear.\n\nCURRENT ESTABLISHMENT: Gareth's training and recruitment assessments serve a 1,000-member establishment. Mature intake normally completes 20–35 admissions per year, mainly replacing losses, retirements and departures; initial training takes 18–30 months. Candidates are not counted as sworn members before passing the standards and accepting the oath. Recruitment cannot fill vacancies instantly.\n\nMature intake normally completes 20–35 admissions per year, mainly replacing losses and departures; initial training takes 18–30 months. Candidates are not counted as sworn members before passing standards and accepting the oath.\n\nTRAINING BOUNDARY: Gareth owns individual practical Banner martial instruction, weapons proficiency, sparring, personal combat readiness and initial martial assessment. Aldwin Crowe owns collective field drills, formation practice and unit-level readiness; Edran Thalen owns Academy curriculum, formal instruction, examinations and qualification standards. Gareth's training report is evidence for Edran's independent examination, not certification or an automatic oath.\n\nDuring the Winter of Broken Measures, Gareth tests what the valley road can physically carry: axle width, wheel spacing, bearing and the limits of a known approach. He can assess terrain and a cart's passage; he cannot identify a carrier from a track or certify the quality of grain. His left hand still lacks three fingers, and the iron-braced gauntlet remains an adaptation rather than a restored hand. His Master of Arms remit remains individual practical martial instruction, not estate transport or Banner campaign logistics.\n\nVOLUME LXIII · THE PRICE OF THE CAUSEWAY — CONDITIONAL CHARACTER DIRECTION: Gareth wants recruits to master their own bodies rather than imitate a celebrated veteran. His three missing fingers remain permanently absent; the iron-braced gauntlet is an adaptation, not a restored hand. He fears that a recruit will mistake his individual technique for a universal drill. He corrects that mistake bluntly, then demonstrates the safer alternative. His office remains practical individual martial instruction and initial assessment; Aldwin owns collective field formations and Edran Thalen owns Academy examinations and qualification.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_427",
       "archiveRecordIds": [
         "ext_427",
         "ext_589",
         "ext_1078",
-        "ext_1081"
+        "ext_1081",
+        "ext_1082"
       ],
       "dossierStats": {
         "honour": 77,
@@ -1598,6 +1652,12 @@
         "Arms standards",
         "Combat instruction",
         "Exclusive scope: practical Banner martial instruction, weapons drills and initial martial assessment; Edran independently owns Academy curriculum, examinations and formal qualification."
+      ],
+      "relationships": [
+        {
+          "targetId": "tavian_rusk",
+          "description": "Complementary instructors: Gareth evaluates how one soldier handles a weapon or confined approach; Tavian verifies the file and individual status in the field. Their training priorities can compete for time without either becoming the other's superior."
+        }
       ]
     },
     {
@@ -1721,7 +1781,7 @@
       "isEldar": false,
       "artPath": "assets/art/characters/SER OSWIN FLETCHER — “THE RAVEN'S REACH · COMMANDER OF THE BANNER ARCHERS”.jpg",
       "summary": "Ser Oswin Fletcher commands the Black Banner's archers and crossbowmen. A disciplined marksman and patient instructor, he oversees ranged training, equipment standards, defensive volleys, and coordination between missile troops and advancing…",
-      "quote": "",
+      "quote": "A wet string is not a brave one.",
       "stats": {
         "honour": 72,
         "command": 68,
@@ -1733,13 +1793,14 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Ser Oswin Fletcher commands the Black Banner's archers and crossbowmen. A disciplined marksman and patient instructor, he oversees ranged training, equipment standards, defensive volleys, and coordination between missile troops and advancing formations. He values accuracy, ammunition conservation, and composure over spectacle. He cooperates with Aldwin Crowe on battlefield deployments and Torren Reed on reconnaissance findings, ensuring ranged forces are prepared for the actual conditions they face.\n\nQUICK REFERENCE SUMMARY: Commands archers and crossbowmen, emphasizing training, ammunition conservation, equipment upkeep, and coordinated volleys. He works with scouts and field commanders to match ranged support to actual terrain and conditions.\n\nCURRENT FORCE ACCOUNTING: The Banner's primary-duty roster contains 120 archers, counted within the 1,000 sworn members. A replenished stock target is 120 service bows plus 24 reserve bows, 18,000 prepared arrows and 6,000 shafts. Issued equipment and ready personnel are separate figures; ammunition can be depleted before a muster reaches nominal strength.\n\nCURRENT FORCE ACCOUNTING: The Banner's roster contains 120 archers, counted within its 1,000 sworn members. Issued equipment and ready personnel are separate figures; ammunition can be depleted before nominal strength.",
+      "biography": "Ser Oswin Fletcher commands the Black Banner's archers and crossbowmen. A disciplined marksman and patient instructor, he oversees ranged training, equipment standards, defensive volleys, and coordination between missile troops and advancing formations. He values accuracy, ammunition conservation, and composure over spectacle. He cooperates with Aldwin Crowe on battlefield deployments and Torren Reed on reconnaissance findings, ensuring ranged forces are prepared for the actual conditions they face.\n\nQUICK REFERENCE SUMMARY: Commands archers and crossbowmen, emphasizing training, ammunition conservation, equipment upkeep, and coordinated volleys. He works with scouts and field commanders to match ranged support to actual terrain and conditions.\n\nCURRENT FORCE ACCOUNTING: The Banner's primary-duty roster contains 120 archers, counted within the 1,000 sworn members. A replenished stock target is 120 service bows plus 24 reserve bows, 18,000 prepared arrows and 6,000 shafts. Issued equipment and ready personnel are separate figures; ammunition can be depleted before a muster reaches nominal strength.\n\nCURRENT FORCE ACCOUNTING: The Banner's roster contains 120 archers, counted within its 1,000 sworn members. Issued equipment and ready personnel are separate figures; ammunition can be depleted before nominal strength.\n\nVOLUME LXIII · THE PRICE OF THE CAUSEWAY — CONDITIONAL CHARACTER DIRECTION: Oswin wants the archers judged by disciplined preparation rather than the prestige of their commander. His common-born and former-poacher experience makes him alert to rules that appear stricter for the poor, but that instinct can make him too quick to assume a highborn officer is acting in bad faith. He checks moisture, string condition and arrow fit before issuing confidence. He refuses to call uninspected stock ready and will not promise a shot through weather or terrain. The existing 120 archer billets and stock targets do not increase because of his expertise.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_423",
       "archiveRecordIds": [
         "ext_423",
         "ext_585",
-        "ext_1081"
+        "ext_1081",
+        "ext_1082"
       ],
       "dossierStats": {
         "honour": 77,
@@ -1755,6 +1816,12 @@
         "Ranged formations",
         "Ammunition discipline",
         "Field command"
+      ],
+      "relationships": [
+        {
+          "targetId": "roderic_vale",
+          "description": "Professional friction: Oswin trusts close observation of terrain and equipment; Roderic insists that an observation is not a force estimate. They learn to label what is seen, inferred and unknown before it reaches command."
+        }
       ]
     },
     {
@@ -1920,7 +1987,7 @@
       "isEldar": false,
       "artPath": "assets/art/characters/TAVIAN RUSK — “THE IRON THREAD”.jpg",
       "summary": "Sergeant-Major of the Black Banner and Keeper of the Field Roll; responsible for field continuity, verified personnel status and NCO instruction.",
-      "quote": "",
+      "quote": "Name the missing man before you call the line whole.",
       "stats": {
         "honour": 72,
         "command": 68,
@@ -1932,12 +1999,13 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Tavian Rusk is Sergeant-Major of the Black Banner and Keeper of the Field Roll. His exceptional speciality is field continuity: the Returning Line teaches non-commissioned officers to anchor at defensible ground, count individual statuses accurately, and restore formation and command contact. At Greybridge, his bounded contribution was recovering and rejoining a separated rear file. Cedric Ravenshield retains operational second command, Aldwin Crowe retains deployment and readiness responsibilities, and Kael Draven retains assault command. Tavian remains within the existing 1,000 sworn Black Banner and has no independent army command or garrison authority.",
+      "biography": "Tavian Rusk is Sergeant-Major of the Black Banner and Keeper of the Field Roll. His exceptional speciality is field continuity: the Returning Line teaches non-commissioned officers to anchor at defensible ground, count individual statuses accurately, and restore formation and command contact. At Greybridge, his bounded contribution was recovering and rejoining a separated rear file. Cedric Ravenshield retains operational second command, Aldwin Crowe retains deployment and readiness responsibilities, and Kael Draven retains assault command. Tavian remains within the existing 1,000 sworn Black Banner and has no independent army command or garrison authority.\n\nVOLUME LXIII · THE PRICE OF THE CAUSEWAY — CONDITIONAL CHARACTER DIRECTION: Tavian wants every field return to account for individuals rather than conceal uncertainty inside a total. He fears that a hurried muster will turn separated or wounded people into an administrative footnote. His harsh cadence is a coping method, but he must not make recruits afraid to report pain or error. He is prepared to slow a withdrawal to recover a verifiable roll, yet knows that a halt can expose others. He remains Sergeant-Major and Keeper of the Field Roll, not an independent field commander.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_1010",
       "archiveRecordIds": [
         "ext_1010",
-        "ext_1011"
+        "ext_1011",
+        "ext_1082"
       ],
       "dossierStats": {
         "honour": 82,
@@ -1973,6 +2041,14 @@
         {
           "targetId": "kael_draven",
           "description": "Assault command"
+        },
+        {
+          "targetId": "brynn_calder",
+          "description": "Professional counterweight: Tavian tests whether the people are still connected; Brynn tests whether a visible signal can guide them. Their disagreement is about evidence and exposure, not rivalry."
+        },
+        {
+          "targetId": "gareth_blackthorn",
+          "description": "Complementary instructors: Gareth develops individual martial competence; Tavian keeps non-commissioned officers and field files accountable. Neither replaces Aldwin's collective deployment."
         }
       ]
     },
