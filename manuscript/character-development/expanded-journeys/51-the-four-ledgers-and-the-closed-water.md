@@ -21,7 +21,70 @@ At Goldmere, Countess Elsbeth opens a grain-warrant book. Two export columns hav
 
 Neither is speaking only about trade. Neither has yet admitted that the other can make their policy fail.
 
-## 1. The war's two doctrines
+## The older war — The High Pass and the Deep Keel
+
+The **War of the High Pass and the Deep Keel** was the formal Avarran–Skeld war preceding the present Four Ledgers crisis. It lasted **five years and seven months** during King Aldric III's reign and ended by an armistice Aldric negotiated several months before his established death on Campaign Day 1. It was not a Garamov–Skeld war, a Domain-border conflict or a campaign involving Eldar or the Black Banner.
+
+Its sovereign protagonists were **Empress Yseld Avarenne of the Avarran High Empire** and **Sea-Empress Ysra Hald of the Skeld Maritime Empire**. Yseld governed hereditary pass lords whose charters tied toll rights to maintaining roads, bridges, animal yards, shelters, retaining walls and winter stores. Ysra commanded fleets and merchant houses able to bypass inland toll stations, but every cargo still needed safe harbour, pilotage, unloading labour, warehouses and onward carriers before reaching continental markets.
+
+### The hinge: when a voyage became a road shipment
+
+A Skeld ship could pay port and maritime charges, unload at a coastal store, then transfer grain, salt or iron to mules for an inland journey. Avarran pass holders claimed a posted maintenance toll once goods used their road, bridge, animal yard or protected wayhouse. Skeld factors argued that cargo was charged twice, or that a pass lord invented an emergency levy after the ship had completed its contract. Both claims could be legitimate in part; records often described different services, times and weights.
+
+A wet sack could weigh correctly and still be poor grain. A mule could carry only the load its footing and the grade allowed. A road open to a scout was not necessarily safe for a loaded train. A hull listed in a fleet register was not necessarily seaworthy. The legal argument depended on observable work: which road had been used, what maintenance had been performed, where cargo was unloaded, who weighed it, which pilot sounded the channel and which seal accompanied each handover.
+
+### Five years and seven months
+
+**The first year — The Double Measure.** Avarran customs detained a consignment at a coastal transshipment yard after a hereditary pass lord assessed a road-maintenance charge on the inland leg. The Skeld factor disputed the amount and when the toll became due. A Skeld escort removed part of the cargo before the local hearing. Avarran guards intervened; a warehouse burned and people died. Neither imperial court produced a reliable account of who struck the first fatal blow. Yseld upheld the pass charter while ordering the rate and service reviewed. Ysra treated the detention as an attack on Skeld commerce and refused to let the case close under Avarran jurisdiction alone.
+
+**The second year — The Iron Boom.** Ysra authorised a sustained naval interdiction of selected Avarran-linked harbour approaches. High Admiral Hakon Strom commanded enforcement; he did not hold Ysra's sovereign office. Skeld did not need to seal every mile of coast: making several approaches too risky for ordinary merchants redirected insurance, credit and shipping. Yseld answered with targeted closure orders on Avarran Passchain approaches for Skeld-flagged cargo and increased local guard duties. The closures harmed Avarran merchants and pass lords' own toll receipts as well as Skeld. A coastal engagement and a mountain-road interception each ended with one side holding ground but neither able to sustain the movement that ground was meant to protect.
+
+**The third year — The Night of Wrong Lanterns.** A Skeld convoy entered a harbour approach using a tide notation that did not match the pilot's later account. Two vessels grounded as the water fell; the remaining ships could not manoeuvre safely around them. The first official report blamed an Avarran signal. A later copy showed that a local pilot's approach sheet had been altered before it reached the fleet. The evidence supported deliberate interference, but did not establish an imperial order or prove which rival authority benefited. Hakon's first report omitted the disputed copy because he feared that admitting the error would put every convoy order under challenge. The omission damaged his credibility when the second copy surfaced. The pilot guild had motive to protect its work from Admiralty control; motive did not prove every pilot complicit.
+
+**The fourth year — The White Switchback and the Closed Gates.** An Avarran supply column was directed onto a mountain approach whose bridge footing had already been reported unsafe. The warning did not reach the column. A local pass lord's agents had held the closure notice while pressing Yseld for compensation and protection of hereditary rights. When the baggage train halted, Skeld scouts struck its exposed rear and pack animals scattered. The column lost provisions and men without securing the corridor. Yseld's inquiry established that the closure report had been withheld; it did not establish that every guide or guard knew why. One of her pass lords then refused animals and stores until the imperial treasury acknowledged the campaign's cost. The crown considered forcing open an Avarran gate against an Avarran charter holder; an imperial order could not move without local labour, fodder and maintenance.
+
+**The fifth year — The Gate Opened for Gold and the Fleet Without Wages.** A pass lord's representative privately sold a Skeld commercial agent access through a secondary corridor while separately promising Yseld that the gate would remain closed to hostile movement. The arrangement was exposed when both sets of terms were compared at the gate. The cargo was held, the agent arrested under local authority, and the pass lord denied authorising the representative. No single paper proved the full chain of command. At sea, merchant houses began withholding advances for repairs and wages. The fleet register listed ships that lacked repaired spars, dry rope, fit crews or provisions for another long patrol. Some captains refused to sail until pay and repair orders were written down. Ysra could still command the fleet, but could not make merchants finance a voyage they believed would lose money.
+
+**The final seven months — The King's Winter.** Both empires could still win a local engagement; neither could convert it into a durable strategic victory. Avarra's pass stations had consumed animals, fodder, timber and local credit. Skeld's interdiction had damaged the trade that paid its crews and repaired its hulls. Food prices rose in markets dependent on both systems. Hundreds of Avarrans and hundreds of Skelders were killed across road clashes, harbour fighting, boarding actions, imprisonment, exposure and failed supply movements. Records were incomplete and politically interested. They did not support one exact aggregate, nor did they allow every missing person to be declared dead. The dead were real; the final count was not.
+
+### The two empresses — seven pressures, no easy villain
+
+| Axis | Yseld Avarenne | Ysra Hald |
+|---|---|---|
+| Deep fear | Pass lords may withhold the physical means of rule or become independent brokers | Merchants may stop financing the fleet and treat naval power as an expensive liability |
+| Central desire | Imperial coordination without dissolving the charters that keep roads usable | Reliable maritime movement without foreign control of Skeld's fleet or trade |
+| Status wound | Avarran law treated as valid only when a foreign captain finds it convenient | Skeld treated as a carrier inland rulers may tax and dismiss |
+| Loyalty | The crown, pass institutions and communities whose labour maintains the roads | Sailors, captains, merchant houses and the security of the maritime capital |
+| Self-deception | Preserving the charter must mean preserving the road, even when its holder obstructs it | A safer sea justifies a certificate whose reach exceeds Skeld's jurisdiction |
+| Private shame | Imperial pressure protected toll claims even where the work or amount was disputed | Blockade decisions damaged merchants and crews whose livelihoods depended on useful trade |
+| Breaking pressure | A pass lord refuses animals, fodder or the closure record needed by the crown | Captains and financiers refuse another patrol without repairs, wages and credible pilotage |
+
+Neither ruler is a caricature. Yseld cannot abolish hereditary tolls without losing the men, animals and maintenance that keep routes open. Ysra cannot keep the sea open by ordering ships into unsafe channels or spending wages merchants will not advance. Both are responsible for choices made in their names; neither controls every local act.
+
+### Aldric's Peace — an armistice, not a reconciliation
+
+King Aldric III ended the general armed contest by separating services each jurisdiction could lawfully charge for from powers neither sovereign could claim. The settlement is remembered as **Aldric's Peace**; its operative instrument was an armistice, not a surrender.
+
+1. Avarran pass tolls remained lawful for a documented road, bridge, animal-yard or wayhouse service actually used. A voyage that never used an Avarran road incurred no Avarran road toll. Unloading into inland carriage did not exempt a shipment from the posted charge for a pass it then used.
+2. Pass holders had to publish ordinary maintenance rates, issue receipts and state the reason and review point for an emergency closure or surcharge. The armistice did not abolish hereditary charters or make every pass an imperial road.
+3. Skeld could inspect vessels within its own lawful port and fleet jurisdiction, or under a specific agreed safety procedure. The Iron-Boom Fleet gained no universal right to certify, stop or police foreign waters.
+4. Port handling, storage, pilotage and inland road maintenance were separate services. A manifest had to identify where each charge arose; the same service could not be billed twice under different names.
+5. A disputed tide, draft, hull or cargo condition required a dated sounding or inspection and a separately identified witness. A clean chart did not prove a safe tide; a ship register did not prove a seaworthy hull.
+6. Civilian food cargoes could not be treated as military cargo merely because their destination was politically inconvenient. A specific danger could justify a limited hold, but its reason, custodian and review had to be recorded.
+7. Deaths, missing crews, prisoner status, unpaid wages, salvage, damaged cargo and insurance claims remained open claims. The armistice created no automatic compensation fund and did not turn an incomplete casualty return into a final list.
+
+Aldric used the parties' own accounts, their need for future trade and the cost of continued mobilisation to make settlement preferable to another winter campaign. He did not conquer either capital, command the Iron-Boom Fleet or appoint pass lords. Yseld could defend the published toll schedule as recognition of Avarran law. Ysra could defend the end of a universal naval claim as protection of maritime independence. Neither had to call the other right.
+
+The armistice stopped the war. It did not restore the dead, repair every ship, repay every crew or make the empresses friends.
+
+### The aftershock that reaches the Four Ledgers
+
+The later Hakon Strom–Elsbeth of Goldmere cold conflict is the **commercial aftershock**, not another name for the five-year-seven-month Avarran–Skeld war. Hakon's proposed Black Certificate recast Skeld's wartime inspection doctrine as a common maritime standard. Its uniform wording concealed the old question of who could inspect or delay a foreign vessel. Elsbeth's multi-year refusal of Goldmere food-export warrants to Skeld-linked buyers was a countermeasure against that reach; it also hurt farmers, carriers and households outside her council. The armistice's boundary had not vanished. It was being tested through insurance, credit, grain warrants and disputed manifests instead of a declared campaign.
+
+The Day 82–95 crisis is the War of the Four Ledgers. Its four existing records establish river dispatch, ship condition and declared cargo, grain authority, and physical receipt. They cannot settle every historical grievance or turn a disputed account into a fifth source of truth. Yseld and Ysra remain living sovereigns with their own interests; their past war informs the present, but it does not predetermine their choices or create a new alliance, feud score or campaign state.
+
+
+## The doctrines that outlived the war — Hakon and Elsbeth
 
 ### Hakon Strom — The Unclosed Sea
 
@@ -45,7 +108,7 @@ Elsbeth's own people are not immune. Grain retained in a store still has to be d
 
 Her blind spot: she treats the pressure as if it were a number in an account. Hunger is not a number to the person waiting outside a closed granary.
 
-## 2. How a cold war becomes self-sustaining
+## How the armistice's unresolved terms became a cold war
 
 The first measures are defensible in isolation. Hakon standardizes inspections after a series of disputes over cargo declarations. Elsbeth refuses a new Skeld certificate requirement for food exports. Each side describes the other's action as the first breach.
 
