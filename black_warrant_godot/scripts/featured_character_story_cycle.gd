@@ -548,8 +548,8 @@ static func resolve(state: Dictionary, choice: Dictionary, campaign_day: int, lo
 		arc_state["next_offer_day"] = campaign_day + 1
 	else:
 		arc_state["next_offer_day"] = maxi(int((ARC_DATA[arc_id] as Dictionary)["stage_days"][stage + 1]), campaign_day + (7 if arc_id == "severan_korr" else 6))
-		arcs[arc_id] = arc_state
-		state["arcs"] = arcs
+	arcs[arc_id] = arc_state
+	state["arcs"] = arcs
 	return true
 
 static func get_arc_state(state: Dictionary, arc_id: String) -> Dictionary:
