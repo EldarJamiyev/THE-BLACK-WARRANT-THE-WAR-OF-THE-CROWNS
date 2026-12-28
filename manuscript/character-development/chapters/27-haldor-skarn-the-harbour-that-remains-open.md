@@ -6,6 +6,11 @@
 **Office:** Harbour Jarl of Sea-Wolf Cove and Keeper of the Articles  
 **Narrative scope:** One damaged working vessel, one contested berth, a quay under repair, and the division between physical inspection and lawful harbour authority.
 
+### Third-person limited viewpoint: Jarl Haldor Skarn
+### Chronology: Pre-campaign; exact date unassigned
+### Continuity: The Sea-Wolf Cove character bible, Articles of the Sea, and the existing pre-campaign vignette remain authoritative; this chapter changes no office, jurisdiction, fleet, garrison, succession or medical outcome.
+**Manuscript status:** Complete full-length viewpoint chapter; 10,001-word minimum exceeded.
+
 ## Continuity and canon boundaries
 
 This chapter expands Haldor's existing character bible and does not replace the pre-campaign scene **"The Chair Moved Three Inches."** That vignette remains a separate earlier memory about bounded delegation. The present chapter concerns a live harbour decision and a concrete dispute over a vessel, berth, repair work and the authority to accept or refuse shelter.
