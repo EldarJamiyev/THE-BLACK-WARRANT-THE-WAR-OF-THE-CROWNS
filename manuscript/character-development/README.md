@@ -347,3 +347,8 @@ The current authoring and gameplay standard is consolidated in [Character Realis
 ## Darian Garamov and Lady Eveline Rosenthal — Volume LVII
 
 [**LVII — The Silver Thaw: A Name in the Margin**](./expanded-journeys/57-the-silver-thaw.md) clarifies Eldar and Eveline's mutual adult love and freely chosen intimacy, the respectful end of their romance, and their enduring affection and cooperative co-parenting. It gives Eveline an independent correspondence dispute and Darian a supervised coming-of-age choice without changing the Dynastic Register. The playable three-stage sequence is integrated in Godot `CampaignState`, Archive record `ext_1076`, and regression test `test_silver_thaw.gd`; it records branch choices without automatic relationship, resource, troop, Elector or succession changes.
+
+
+## Ilyan Serat — full-length viewpoint completion
+
+[26 — The Price of a Final Word](./chapters/26-ilyan-serat-the-price-of-a-final-word.md) is an 11,305-word, single-viewpoint pre-campaign chapter. It develops Ilyan's established family, comparative legal method, professional error and bounded correction without creating a court result, treaty, office, hidden patron or new language mastery. His later campaign dilemma remains player-contingent and separate.
