@@ -138,7 +138,7 @@ func test_five_stages_are_location_gated_ordered_and_resource_bounded() -> void:
 	assert_eq((CampaignState.winter_broken_measures.get("choice_history", []) as Array).size(), 5)
 	assert_eq(int(CampaignState.winter_broken_measures.get("obligation_ledger", []).size()), 5)
 	assert_eq(str(CampaignState.winter_broken_measures.get("status", "")), "lawful_witness_channel_requested")
-	assert_eq(CampaignState.treasury_sm, treasury_before - 30)
+	assert_eq(CampaignState.treasury_sm, treasury_before - 42, "Only the three funded decisions debit treasury.")
 	assert_eq(CampaignState.winter_grain_t, grain_before - 8)
 	assert_eq(CampaignState.black_banner_active, troops_before)
 	assert_eq(CampaignState.character_trust, trust_before)
