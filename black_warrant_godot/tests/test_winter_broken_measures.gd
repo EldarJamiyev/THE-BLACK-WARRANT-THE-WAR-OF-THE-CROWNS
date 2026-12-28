@@ -59,6 +59,11 @@ func test_five_stages_are_location_gated_ordered_and_resource_bounded() -> void:
 	CampaignState.offer_winter_broken_measures_dispatch()
 	assert_eq(offers.size(), 0, "The first stage requires the existing Blackthorne Keep location.")
 	CampaignState.player_location_id = "blackthorne_keep"
+	var saved_treasury: int = CampaignState.treasury_sm
+	CampaignState.treasury_sm = 0
+	var unfunded: Dictionary = CampaignState._build_winter_broken_measures_dispatch(0)
+	assert_true(_choice(unfunded, "commission_forage_audit").is_empty(), "An unaffordable inspection must not be offered.")
+	CampaignState.treasury_sm = saved_treasury
 	CampaignState.six_character_cycle["stage"] = CampaignState.SIX_CHARACTER_CYCLE_STAGE_COUNT - 1
 	CampaignState.offer_winter_broken_measures_dispatch()
 	assert_eq(offers.size(), 0, "The saga waits for the six-stage Winter Ledger.")
@@ -128,7 +133,7 @@ func test_five_stages_are_location_gated_ordered_and_resource_bounded() -> void:
 	assert_true(str(dispatch.get("body", "")).contains("dispatched; no receiving acknowledgement"))
 	CampaignState.resolve_dispatch_choice(_choice(dispatch, "request_lawful_rimegard_channel"))
 	assert_eq(int(CampaignState.winter_broken_measures.get("stage", -1)), CampaignState.WINTER_BROKEN_MEASURES_STAGE_COUNT)
-	assert_eq(int(CampaignState.winter_broken_measures.get("choice_history", []).size()), 5)
+	assert_eq((CampaignState.winter_broken_measures.get("choice_history", []) as Array).size(), 5)
 	assert_eq(int(CampaignState.winter_broken_measures.get("obligation_ledger", []).size()), 5)
 	assert_eq(str(CampaignState.winter_broken_measures.get("status", "")), "lawful_witness_channel_requested")
 	assert_eq(CampaignState.treasury_sm, treasury_before - 30)
