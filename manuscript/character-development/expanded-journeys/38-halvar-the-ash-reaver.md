@@ -44,7 +44,7 @@ This was the beginning of the Unpardoned’s discipline: the band would not conf
 
 On Campaign Day 1, Halvar is not drunk in a ditch or raging at the sky. He is awake before first light, checking the wind, the condition of the horses and the watch changes visible from the outer road. His cough breaks once. He waits until it passes before speaking.
 
-The first message he sends toward Frostgate Outer Hall is narrow. It contains a dated observation about movement connected to Harrow’s household, not a claim to know the unnamed Bitterglass Warden’s identity or location. It does not reveal the outcome of the succession crisis. It has no authority to enter the Domain.
+The first message he sends toward Frostgate Outer Hall is narrow. It contains a dated observation about movement connected to Harrow’s household, not a claim to know the Bitterglass Warden’s still-hidden identity or precise location. It does not reveal the outcome of the succession crisis. It has no authority to enter the Domain.
 
 If Eldar receives it, he may accept the report, require corroboration or decline contact. Each choice changes the relationship. Halvar cannot force a meeting by appearing at the gates.
 

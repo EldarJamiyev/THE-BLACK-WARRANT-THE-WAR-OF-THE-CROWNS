@@ -91,7 +91,7 @@ The source audit has identified 98 Part I files with 96 distinct legacy numeric 
 
 ## Supplemental Halvar campaign continuation
 
-- [**Volume XLVII — The Ice-and-Blood Reckoning**](./character-development/expanded-journeys/47-the-ice-and-blood-reckoning.md): the seven-stage, Day-15-onward continuation of Halvar Garamov's pursuit of Bastian Harrow. It preserves Eldar's covert family loyalty, the fifteen-person independent Unpardoned band, the Wolfhaven–Rimegard boundary, the unnamed Bitterglass Warden's evidence limits and Rovan III's non-involvement in Arveth-era crimes. Runtime state is integrated through the native Godot dispatch and save systems; no Day-1 outcome is prewritten.
+- [**Volume XLVII — The Ice-and-Blood Reckoning**](./character-development/expanded-journeys/47-the-ice-and-blood-reckoning.md): the seven-stage, Day-15-onward continuation of Halvar Garamov's pursuit of Bastian Harrow. It preserves Eldar's covert family loyalty, the fifteen-person independent Unpardoned band, the Wolfhaven–Rimegard boundary, Zarek Shivergaol's player-hidden identity and evidence limits and Rovan III's non-involvement in Arveth-era crimes. Runtime state is integrated through the native Godot dispatch and save systems; no Day-1 outcome is prewritten.
 
 
 ## Supplemental Aliya–Serella campaign story

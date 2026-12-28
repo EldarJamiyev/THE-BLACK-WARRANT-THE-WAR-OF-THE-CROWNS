@@ -27,9 +27,9 @@ Halvar can be wrong about what Eldar knows. Eldar can refuse to endorse Halvar's
 
 ## II. The Record Beneath the Custody Seal — Eldar, Odran, Halvar and Harrow
 
-The historical findings remain fixed: Arveth II and Bastian Harrow jointly ordered Roderan's execution under violated safe conduct; Harrow later commanded the Bitterglass custody apparatus and ordered the transfer during which Elira was killed. Harrow remains alive in Rimegard on Campaign Day 1. The unnamed Bitterglass Custody Warden also remains alive there.
+The historical findings remain fixed: Arveth II and Bastian Harrow jointly ordered Roderan's execution under violated safe conduct; Harrow later commanded the Bitterglass custody apparatus and ordered the transfer during which Elira was killed. Harrow remains alive in Rimegard on Campaign Day 1. Zarek Shivergaol, the Bitterglass Custody Warden, also remains alive there, but his identity is not known to Halvar or to the player at Campaign Day 1.
 
-The unknown Warden is not a blank cheque for a new villain. Do not give this person a name, precise office history, invented motive, confession or unrecorded act. The surviving fragments are not a complete file. A custody gap is not proof of forgery, and a copied order is not proof that every later hand received it.
+The author-known biography now gives Zarek a bounded office history and one culpable administrative act: he knowingly signed an irregular Elira custody transfer and later certified a correction that concealed a gap. This does not make him the physical killer or an omniscient witness. His name is disclosed only after two existing evidence fragments are matched to an independently held Rimegard duty return and the player authorizes the check. The surviving fragments remain incomplete; a custody gap is not proof of every later act, and a copied order does not prove that every officer received it.
 
 Odran's work begins with what can be checked: the source of a copy, its date, a handover mark, a receiving register and the limits of a witness's direct observation. Halvar can supply only the account of his own intermittent Rimegard watch. He cannot know a person's intention from a movement across a courtyard. Eldar must decide whether to request a further lawful record, retain the file under seal or publish only the already-established history.
 

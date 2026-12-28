@@ -10,7 +10,7 @@
 
 ## Supplemental campaign continuation — The Ice-and-Blood Reckoning
 
-[47 — The Ice-and-Blood Reckoning](./47-the-ice-and-blood-reckoning.md) is a Day-15-onward, campaign-contingent continuation for Halvar Garamov, Bastian Harrow, Eldar and the unnamed Bitterglass Warden. It uses the existing dispatch, Chronicle, save, campaign-party and world-party systems; it does not resolve the hunt at campaign start, alter the five-person Rimegard reckoning, add a new military formation or identify the Warden. Halvar's injuries, independent fifteen-person Unpardoned band and Domain-border oath remain binding.
+[47 — The Ice-and-Blood Reckoning](./47-the-ice-and-blood-reckoning.md) is a Day-15-onward, campaign-contingent continuation for Halvar Garamov, Bastian Harrow, Eldar and the Bitterglass Warden, author-known as Zarek Shivergaol but still unidentified to Halvar and the player. It uses the existing dispatch, Chronicle, save, campaign-party and world-party systems; it does not resolve the hunt at campaign start, alter the five-person Rimegard reckoning, add a new military formation or reveal the Warden's identity before the two-source player check. Halvar's injuries, independent fifteen-person Unpardoned band and Domain-border oath remain binding.
 
 ## Supplemental northern command journey — Leif Halvorsson
 

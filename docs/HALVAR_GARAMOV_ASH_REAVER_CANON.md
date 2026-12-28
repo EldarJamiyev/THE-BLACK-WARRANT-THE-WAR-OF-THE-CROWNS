@@ -40,7 +40,7 @@ Halvar has one continuous life and one canonical identity. The Prime profile bel
 | Honour and mercy | Honour 84; mercy 72. Respected truce flags, sworn oaths, prisoners and the protection of northern civilians. | Honour 18; mercy 5. Treats truce flags as potential traps and accepts cruelty against people he considers complicit. |
 | Cynicism and cruelty | Cynicism 28; cruelty 15. Trusted the Crown's compact and served within Frost-Vanguard discipline. | Cynicism 95; cruelty 88. Uses cold, fire, fear and deprivation deliberately; his vengeance has harmed people beyond his intended targets. |
 | Allegiance | Decorated Frost-Vanguard Scout-Captain serving under Lord Marshal Roderan; loyal to Roderan, House Garamov and lawful northern service. | Wanted outlaw commander of the Unpardoned, fifteen riders, operating outside the Domain. King Rovan III's authorities seek him; Eldar's express writ is required for Domain entry. Bound by a personal blood-oath against Bastian Harrow. |
-| Core motive | Duty and family: protect his wife, two children, his brother Roderan and the northern frontier. | Unfinished reckoning and protective distance: pursue Harrow and the unnamed Bitterglass Custody Warden in Rimegard while keeping his crimes away from Eldar, Serella and Toğrul. |
+| Core motive | Duty and family: protect his wife, two children, his brother Roderan and the northern frontier. | Unfinished reckoning and protective distance: pursue Harrow and the still-unidentified-to-Halvar Bitterglass Custody Warden in Rimegard while keeping his crimes away from Eldar, Serella and Toğrul. |
 
 The age-thirty-seven transition is specific: Halvar fails to reach Roderan at Frostgate; weeks later, while away on reconnaissance, he loses Ragna, Tovin and Eydis in the Ashen Hearth. His barehanded recovery attempt scars his palms and permanently damages his lungs. The later Bitterglass retreat costs him two fingers and leaves a lasting left-leg injury. Rime-Hollow Gulch adds the lance graze across his ribs. These injuries reduce his physical ceiling; they do not erase his fieldcraft or make him incapable of sound judgement.
 
@@ -91,9 +91,9 @@ The order of the Shadow-Watch is a span, not a claim of continuous omniscience. 
 
 ## 7. Campaign Day 1 position
 
-At Campaign Day 1 · Late Autumn · 06:00, Halvar is sober and active around Wolfhaven and Rimegard. His party is an external, independent scout group. He tracks public movements and seeks evidence concerning Bastian Harrow and the unnamed Bitterglass Custody Warden, both of whom remain alive in Rimegard at the campaign opening.
+At Campaign Day 1 · Late Autumn · 06:00, Halvar is sober and active around Wolfhaven and Rimegard. His party is an external, independent scout group. He tracks public movements and seeks evidence concerning Bastian Harrow and the Bitterglass Custody Warden, author-known as Zarek Shivergaol but still unidentified to Halvar; both remain alive in Rimegard at the campaign opening.
 
-Halvar has not killed Harrow, the Warden, King Arveth II, Commander Othric Marrowe or Provost Serad Veyl. Arveth II, Othric Marrowe and Serad Veyl remain dead before Day 1; Harrow and the Warden remain the two established living figures in the Rimegard reckoning. Halvar does not know the Warden’s identity or exact position unless a credible source establishes it.
+Halvar has not killed Harrow, the Warden, King Arveth II, Commander Othric Marrowe or Provost Serad Veyl. Arveth II, Othric Marrowe and Serad Veyl remain dead before Day 1; Harrow and Zarek remains one of the two established living figures in the Rimegard reckoning, but his identity is not known to Halvar. Halvar does not know the Warden’s identity or exact position unless a credible source establishes it.
 
 He does not automatically know about King Aldric III’s death, the Great Gathering or any message that has not reached him. His information reaches Eldar only through an actual courier, witnessed encounter or logged event.
 
