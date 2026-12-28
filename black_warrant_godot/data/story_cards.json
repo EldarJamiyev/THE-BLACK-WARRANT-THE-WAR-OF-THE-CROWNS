@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "total": 1080,
+  "total": 1081,
   "cards": [
     {
       "id": 1,
@@ -12982,6 +12982,38 @@
         "thornhall",
         "aurevannis",
         "frostgate_outer_hall"
+      ],
+      "recordKind": "campaign-arc"
+    },
+    {
+      "id": "ext_1080",
+      "tier": "extended",
+      "title": "The Lines They Refuse to Cross — Ten Lives Under the Cost of Holding a Line",
+      "type": "Ten-Character Campaign Story Cycle · Authority, Scarcity, Readiness and Institutional Continuity",
+      "keys": "The Lines They Refuse to Cross; Garran Veld; Malcolm Greymark; Gareth Blackthorn; Roderic Vale; Benedict Crownhall; Oswin Fletcher; Brynn Calder; Severan Korr; Hadran Keld; Haldor Skarn; Guest Right; Domain security; Black Banner; cavalry readiness; military payroll; archery stores; Crowned Raven; Frostgate; Greybridge; Sea-Wolf Cove; Articles of the Sea",
+      "entry": "TEN-CHARACTER CAMPAIGN STORY CYCLE — THE LINES THEY REFUSE TO CROSS. Thirty player-contingent decisions across ten existing characters, reusing CampaignState dispatch, Chronicle, Archive and save-version-6 systems. The first arc follows Marshal Severan Korr's 18,600-strong Ashen Northern Expeditionary Host at the established Day 41 Frostgate and Day 48 Greybridge milestones; it records attributed reports and uncertainty without deciding either operation's outcome. The later arcs develop Garran Veld's Thornwald Guest Right dispute; Malcolm Greymark's Domain Warden/Black Banner jurisdiction boundary; Gareth Blackthorn's practical martial instruction with his three missing fingers and the separate Academy/formation authorities; Roderic Vale's horse-by-horse cavalry readiness; Benedict Crownhall's payroll and receipt reconciliation under Ysabet Marlowe's treasury authority; Oswin Fletcher's inspected archery stock; Brynn Calder's Crowned Raven signal and custody duties; Hadran Keld's imperial readiness under the First Garamov Compact; and Haldor Skarn's bounded harbour authority under the Articles of the Sea.\n\nEvery story uses three stages and three choices per stage. Choices record branch history, follow-up context and an obligation ledger only. No choice creates or debits money, grain, troop strength, personnel, horses, arrows, routes, rights, treaties, relationship scores, Elector votes, jurisdiction or predetermined battle/legal outcomes. The 700-person Domain security establishment remains separate from the 1,000-member Black Banner and Garam's conventional Imperial Army. Roderic's 120 cavalry billets and 40 horsemaster billets remain inside the same Banner establishment; campaign mounts are not additional soldiers. Oswin's 120 service bows, 24 reserve bows, 18,000 prepared arrows and 6,000 spare shafts remain replenishment targets, not invented inventory. Benedict does not control treasury allocation; Ysabet does. Gareth cannot waive Edran Thalen's examinations or Aldwin Crowe's formation command. Brynn remains standard-bearer, not field commander. Hadran cannot enter the protected Domain without Eldar's express permission and mission scope; Rovan's order does not substitute. Haldor remains a local Jarl with variable physician-described illness, no automatic cure, cognitive decline, succession or command over the Cove garrison/fleet.\n\nSave version remains 6. Older saves at or beyond an arc's first eligibility day mark that arc as migrated and do not receive retroactive interruptions. Archive record ext_1080. Haldor's separate full-length pre-campaign viewpoint is registered as Chapter 27 and does not replace the existing \"The Chair Moved Three Inches\" vignette.",
+      "entityIds": [
+        "garran_veld",
+        "malcolm_greymark",
+        "gareth_blackthorn",
+        "roderic_vale",
+        "benedict_crownhall",
+        "oswin_fletcher",
+        "brynn_calder",
+        "severan_korr",
+        "hadran_keld",
+        "haldor_skarn"
+      ],
+      "locationIds": [
+        "frostgate",
+        "greybridge",
+        "thornhall",
+        "stags_leap",
+        "blackthorne_keep",
+        "wolfcross",
+        "aurevannis",
+        "rimegard",
+        "seawolf_cove"
       ],
       "recordKind": "campaign-arc"
     }
