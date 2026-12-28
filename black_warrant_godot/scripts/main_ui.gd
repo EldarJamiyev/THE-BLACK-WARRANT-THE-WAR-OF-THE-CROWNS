@@ -525,7 +525,7 @@ func _open_halvar_reckoning_screen() -> void:
 	divider.custom_minimum_size = Vector2(0, 1)
 	root.add_child(divider)
 	var metrics := GridContainer.new()
-	metrics.columns = 4
+	metrics.columns = 3
 	metrics.add_theme_constant_override("h_separation", 8)
 	metrics.add_theme_constant_override("v_separation", 8)
 	root.add_child(metrics)
@@ -533,7 +533,9 @@ func _open_halvar_reckoning_screen() -> void:
 		["TRAIL QUALITY", str(reckoning.get("trail_quality", 0)) + " / 10"],
 		["EVIDENCE", str(reckoning.get("evidence_fragments", 0)) + " fragments"],
 		["SOURCE EXPOSURE", str(reckoning.get("source_exposure", 0)) + " / 10"],
-		["PATRON PRESSURE", str(reckoning.get("patron_pressure", 0)) + " / 10"]
+		["PATRON PRESSURE", str(reckoning.get("patron_pressure", 0)) + " / 10"],
+		["WITNESS SAFETY", str(reckoning.get("witness_safety", 0)) + " / 10"],
+		["ROVAN TENSION", str(reckoning.get("rovan_tension", 0)) + " / 5"]
 	]
 	for metric: Variant in metric_data:
 		var pair: Array = metric as Array
@@ -563,7 +565,7 @@ func _open_halvar_reckoning_screen() -> void:
 	UITokens.style_serif_label(halvar_label, 13, UITokens.INK_DARK, true)
 	status_vb.add_child(halvar_label)
 	var harrow_label := Label.new()
-	harrow_label.text = "BASTIAN HARROW: ALIVE · %s" % str(reckoning.get("harrow_condition", "uninjured")).replace("_", " ").to_upper()
+	harrow_label.text = "BASTIAN HARROW: %s · %s" % ["ALIVE" if bool(reckoning.get("harrow_alive", true)) else "DEAD", str(reckoning.get("harrow_condition", "uninjured")).replace("_", " ").to_upper()]
 	UITokens.style_serif_label(harrow_label, 13, UITokens.INK_DARK, true)
 	status_vb.add_child(harrow_label)
 	var warden_label := Label.new()

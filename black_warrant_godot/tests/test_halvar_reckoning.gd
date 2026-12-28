@@ -160,6 +160,7 @@ func test_old_visual_map_duplicates_normalize_to_one_unpardoned_marker() -> void
 		var wz: float = (float(settlement.get("ny", 0.5)) - 0.5) * 160.0
 		positions[sid] = Vector3(wx, 1.0, wz)
 	sim.call("setup", positions, Callable(self, "_flat_height"))
+	assert_eq(CampaignState.world_parties_state.size(), (sim.get("parties") as Array).size(), "Initial visual parties must be included in the campaign save snapshot.")
 
 	var old_markers: Array = sim.call("serialize_parties") as Array
 	var legacy_halvar: Dictionary = {}

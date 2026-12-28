@@ -553,7 +553,7 @@ func _sanitize_halvar_reckoning_state(raw: Variant) -> Dictionary:
 	state["band_dead"] = dead
 	state["band_fit"] = HALVAR_UNPARDONED_TOTAL - wounded - separated - dead
 	state["halvar_wounded"] = bool(source.get("halvar_wounded", false))
-	state["harrow_alive"] = true
+	state["harrow_alive"] = bool(source.get("harrow_alive", true))
 	var harrow_condition: String = str(source.get("harrow_condition", "uninjured"))
 	state["harrow_condition"] = harrow_condition if harrow_condition in ["uninjured", "severely_wounded_castration_survived"] else "uninjured"
 	var warden_status: String = str(source.get("warden_status", "concealed"))

@@ -27,6 +27,7 @@ var _warband_indices: Array[int] = []
 var _caravan_indices: Array[int] = []
 var _settlement_ids: Array[String] = []
 var _dirty_batches: bool = true
+var _snapshot_accum: float = 0.0
 
 func setup(settlement_positions: Dictionary, height_sampler: Callable) -> void:
 	_settlement_positions = settlement_positions
@@ -42,6 +43,10 @@ func setup(settlement_positions: Dictionary, height_sampler: Callable) -> void:
 		_spawn_deterministic_parties()
 	_sync_halvar_party_state()
 	_sync_multimesh_transforms()
+	_snapshot_campaign_parties()
+
+func _snapshot_campaign_parties() -> void:
+	CampaignState.world_parties_state = serialize_parties()
 
 func _build_multimesh_renderers() -> void:
 	var wb_mm := MultiMesh.new()
@@ -264,6 +269,10 @@ func step_simulation(delta: float, player_pos: Vector3 = Vector3.ZERO, player_ac
 		parties[i] = p
 	_dirty_batches = true
 	_sync_multimesh_transforms()
+	_snapshot_accum += step_dt
+	if _snapshot_accum >= 1.0:
+		_snapshot_accum = 0.0
+		_snapshot_campaign_parties()
 
 
 func _sync_halvar_party_state() -> void:
@@ -471,3 +480,4 @@ func deserialize_parties(arr: Array) -> void:
 	_sync_halvar_party_state()
 	_rebuild_batch_indices()
 	_sync_multimesh_transforms()
+	_snapshot_campaign_parties()
