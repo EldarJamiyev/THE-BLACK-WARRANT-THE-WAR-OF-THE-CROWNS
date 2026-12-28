@@ -16,6 +16,15 @@ Consult this map after `AGENTS.md` and `GEMINI.md` to jump directly to authorita
 
 The chain starts no earlier than Day 15, after the existing Day 14 Counter-Watch dispatch; it leaves Harrow alive and the Warden unnamed at the end of the initial seven stages. Keep Halvar's existing injuries and private Domain-border oath, exactly fifteen Unpardoned places, zero Black Banner enlistment, and Rovan III's non-involvement in Arveth-era crimes. Do not add a parallel quest, relationship or secret-memory engine.
 
+## Isolde–Maerwynn / The Lion and the Ledger War
+- **Authoritative conditional story cycle:** `manuscript/character-development/expanded-journeys/50-the-lion-and-the-ledger-war.md`
+- **Campaign dispatches, choice costs, obligation ledger and save-compatible state:** `black_warrant_godot/scripts/campaign_state.gd` (`valedorn_rivalry`)
+- **In-game Archive record:** `black_warrant_godot/data/story_cards.json` (`ext_1060`)
+- **Regression coverage:** `black_warrant_godot/tests/test_valedorn_rivalry.gd`
+- **Existing generic presentation:** `black_warrant_godot/scripts/main_ui.gd`, `black_warrant_godot/ui/hud/campaign_hud.gd`
+
+Five stages are first eligible on Days 36, 306, 576, 846 and 1,116, and wait until the seven-stage Halvar Reckoning is resolved. The obligation ledger records only selected, bounded commitments. Do not add a parallel quest or relationship system, infer a vote from support or expenditure, deploy the full 1,600 Solmere sworn household, or treat the three archival records as independent witnesses. Charter provenance, legal effect and High Throne Recognition remain unresolved; four of seven Electors are still required.
+
 ## Task-to-File Navigation
 | Domain | Primary Files |
 |---|---|
