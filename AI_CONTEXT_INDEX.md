@@ -123,7 +123,7 @@ The three-stage sequence first becomes eligible on Day 18 at Blackthorne Keep, t
 ## Seraphine, Amara, Zarek, Corvin, Torren and Sela / The Winter Ledger
 - **Authoritative six-arc manuscript:** `manuscript/character-development/expanded-journeys/58-the-winter-ledger.md`
 - **Campaign dispatches, saved player choices, obligation ledger and name-gated witness state:** `black_warrant_godot/scripts/campaign_state.gd` (`six_character_cycle`)
-- **In-game Archive record:** `black_warrant_godot/data/story_cards.json` (`ext_1076`)
+- **In-game Archive record:** `black_warrant_godot/data/story_cards.json` (`ext_1077`)
 - **Character registry:** `black_warrant_godot/data/characters.json` (`corvin_garamov`, hidden `zarek_shivergaol`)
 - **Regression suite:** `black_warrant_godot/tests/test_six_character_winter_ledger.gd`
 
