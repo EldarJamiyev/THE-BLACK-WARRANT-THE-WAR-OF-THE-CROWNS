@@ -52,6 +52,14 @@ The chain is first eligible on Day 33 after the seven-stage Halvar Reckoning; it
 
 The chain tests ecclesiastical sanctuary against the independent High Court through the existing Frostgate Outer Hall, a non-self-authenticating Field Names fragment and a private courier exchange. Halric's question about where God was during Garamov's suffering genuinely angers Aurelian, but their cold war remains personal. The claimant's guilt, sanctuary charter, document provenance and Court jurisdiction remain separate and unresolved. Do not add a Domain-scale war, Church–Domain bloc, Elector vote, automatic relationship delta, forced verdict or reconciliation, new NPC, location, route, office or save schema.
 
+## Yseld–Ysra / The High Pass and the Deep Keel
+- Authoritative historical and campaign-story architecture: manuscript/character-development/expanded-journeys/51-the-four-ledgers-and-the-closed-water.md
+- Existing in-game Archive record: black_warrant_godot/data/story_cards.json (ext_1061), linked to Yseld Avarenne and Ysra Hald
+- Existing Day 82/88/95 dispatches and route-flow consequences: black_warrant_godot/scripts/campaign_state.gd (four_ledgers_state)
+- Regression coverage: black_warrant_godot/tests/test_four_ledgers.gd
+
+The formal Avarra–Skeld war lasted five years and seven months during King Aldric III's reign. Hundreds of Avarrans and hundreds of Skelders were killed; Aldric's armistice, commonly called Aldric's Peace, ended the general armed contest several months before his death on Campaign Day 1. The later Hakon Strom–Elsbeth of Goldmere cold conflict is its commercial aftershock, not the same declared war. Keep Avarran pass tariffs tied to road services actually used and Skeld inspection limited by jurisdiction. The playable aftermath is the existing four-ledger sequence: Day 82 manifest, Day 88 Kraken's Reach inspection and Day 95 Frostgate settlement. Preserve all four source records, the 640-tonne cargo, the existing convoy, location gates, physical receipt, save version 6 and branch choices. Do not add a fifth ledger, new route, separate quest/state, automatic relationship delta, military deployment or posthumous Aldric action.
+
 ## Task-to-File Navigation
 | Domain | Primary Files |
 |---|---|
