@@ -5672,7 +5672,7 @@ func load_campaign() -> bool:
 # ---------------------------------------------------------------------------
 
 func _ten_character_story_arc_ids() -> Array[String]:
-	return ["torvan_keld", "alistair_penrose", "hugh_fenmere", "edric_stoneward", "garrick_morn", "caelia_varden", "khasar_tegin", "dain_orrow", "haakon_greywake", "ilyan_serat", "severan_korr", "garran_veld", "malcolm_greymark", "gareth_blackthorn", "roderic_vale", "benedict_crownhall", "oswin_fletcher", "brynn_calder", "hadran_keld", "haldor_skarn"]
+	return ["torvan_keld", "alistair_penrose", "hugh_fenmere", "edric_stoneward", "garrick_morn", "caelia_varden", "khasar_tegin", "dain_orrow", "haakon_greywake", "ilyan_serat", "severan_korr", "garran_veld", "malcolm_greymark", "gareth_blackthorn", "roderic_vale", "benedict_crownhall", "oswin_fletcher", "brynn_calder", "hadran_keld", "haldor_skarn", "causeway_price"]
 
 func _ten_character_story_first_day(arc_id: String) -> int:
 	match arc_id:
@@ -5696,6 +5696,7 @@ func _ten_character_story_first_day(arc_id: String) -> int:
 		"brynn_calder": return 322
 		"hadran_keld": return 334
 		"haldor_skarn": return 346
+		"causeway_price": return 358
 	return 9999
 
 func _ten_character_story_location(arc_id: String, stage: int) -> String:
@@ -5718,6 +5719,7 @@ func _ten_character_story_location(arc_id: String, stage: int) -> String:
 		"brynn_calder": return "blackthorne_keep" if stage == 0 else ("frostgate" if stage == 1 else "greybridge")
 		"hadran_keld": return "rimegard"
 		"haldor_skarn": return "seawolf_cove"
+		"causeway_price": return "grimwater" if stage == 0 else ("greybridge" if stage == 1 else "blackthorne_keep")
 	return ""
 
 func _ten_character_story_prerequisite_met(arc_id: String) -> bool:
@@ -6379,6 +6381,39 @@ func _ten_character_story_stage_data(arc_id: String, stage: int) -> Dictionary:
 							_ten_character_story_choice("haldor_publish_limits", "Publish the Bounded Delegation and Its Limits", 0, "Sea-Wolf Cove harbour office", "State exactly which inspection task was delegated and which decisions stayed with the Jarl or Articles.", "Haldor publishes a case-specific record; no standing authority or successor is created.")
 						]
 					}
+
+		"causeway_price":
+			match stage:
+				0:
+					return {
+						"title": "THE PRICE OF THE CAUSEWAY · THE FROST UNDER THE TRACK",
+						"body": "At Grimwater Basin, the existing Grimwater Causeway is marked open in a movement register. The mark predates a freeze–thaw change. A dark wet line remains in a wheel rut beside an existing culvert; the crust looks firm, but no one has tested the intended loaded axle. Nothing has failed, and there is no evidence of sabotage. The civil road keepers retain maintenance and public-road authority. Edric may assess only a specifically assigned Banner load or temporary military work, not certify the Domain's roads. Harlan Wycliffe retains Banner transport and stores coordination. Roderic reports cavalry-arm readiness; Seraphine judges only her assigned heavy company; Aldwin retains field deployment. Corvin can mark armoury equipment serviceable or hold it for Hadrik's specialist forge inspection, while Benedict reconciles only Banner pay records under Ysabet's treasury authority. Brynn asks whether the Crowned Raven can actually be seen from the lower approach. The register cannot make the ground stronger.",
+						"choices": [
+							_ten_character_story_choice("causeway_hold_heavy", "Hold the Unverified Heavy-Wagon Load", 0, "Grimwater civil road keepers and Harlan Wycliffe", "Keep only the proposed heavy-wagon movement provisional until the intended load, axle and current road condition are separately inspected; this does not halt unrelated lawful traffic.", "The player held the unverified heavy-wagon load. The existing causeway was not declared closed or repaired."),
+							_ten_character_story_choice("causeway_classify_passage", "Separate Rider, Pack and Wagon Passage", 0, "Black Banner movement register", "Record each observed load class separately; rider or pack passage cannot certify a loaded wagon.", "The player required load-class distinctions. The earlier open mark remains qualified by what was actually inspected."),
+							_ten_character_story_choice("causeway_transmit_caveat", "Transmit the Existing Mark With Its Inspection Caveat", 0, "Black Banner quartermaster's record", "Forward the existing register with its date, scope and unknowns visible; do not turn an old mark into a new clearance.", "The player transmitted the existing mark with its limits. No new passage right or capacity finding was created.")
+						]
+					}
+				1:
+					return {
+						"title": "THE PRICE OF THE CAUSEWAY · THE LOAD THAT WAS NOT COUNTED",
+						"body": "At Greybridge, a separate return concerns the existing western stone crossing. It records a wagon axle with fresh scoring and repeats an older bridge mark, but does not establish whether the scoring came from the road, the wheel or prior damage. This is not assumed to be the same convoy or a continuous route from Grimwater. Edric distinguishes measured bridge conditions from a load estimate; Corvin records the damaged item and routes specialist metal work to Hadrik rather than claiming the forge. Tavian's Returning Line report names confirmed present, wounded, separated and unknown personnel instead of hiding uncertainty in a clean total. Gareth can assess an individual's safe handling and close-approach technique, not replace Aldwin's collective drills or Edran's examinations. Oswin reports actual bow, string and arrow condition and the limits of visibility; he cannot promise a shot through snow or stone. Brynn must decide whether the standard is useful from this sightline or merely exposes its bearer. Roderic commands the cavalry arm, Seraphine her assigned company, and Aldwin alone coordinates field deployment. The Greybridge report cannot validate Grimwater by analogy.",
+						"choices": [
+							_ten_character_story_choice("causeway_keep_heavy_held", "Keep the Unverified Heavy Crossing on Hold", 0, "Greybridge crossing record", "Preserve the existing crossing's load uncertainty until its current condition and intended axle are measured together.", "The player kept the unverified heavy crossing on hold; neither bridge failure nor route closure was inferred."),
+							_ten_character_story_choice("causeway_record_load_classes", "Record Only the Passage Classes Actually Inspected", 0, "Greybridge crossing keeper and Banner roll", "Separate foot, rider, pack and wagon findings; do not extrapolate from one class to another.", "The player recorded only inspected passage classes. No larger load was certified by assumption."),
+							_ten_character_story_choice("causeway_return_for_reinspection", "Return the Incomplete Load Record for Reinspection", 0, "Banner engineering and armoury registers", "Keep the axle defect, bridge observation and inspection date as separate entries until the missing comparison is completed.", "The player returned the incomplete record. The axle's cause and the crossing's capacity remain unresolved.")
+						]
+					}
+				2:
+					return {
+						"title": "THE PRICE OF THE CAUSEWAY · WHAT THE RECORD CAN BEAR",
+						"body": "At Blackthorne Keep, the ten officers assemble the reports without pretending that one signature settles every claim. Benedict can reconcile the Banner detachment's approved pay and receipts; he cannot authorize treasury spending or prove that a civil repair was paid. Ysabet retains disbursement authority. Garrick preserves any complaint about Banner conduct, identifies the unit and witnesses, and refers civil claims or High Court questions to Halric Sorne; he does not decide guilt or the civil right. Tavian refuses to call an unaccounted soldier present merely to close the roll. Corvin's serviceability tag does not replace Hadrik's forge work. Edric's load-specific report does not become a standing road certificate. Oswin's stores remain the existing stock targets, not a replenished reserve. Seraphine and Roderic retain their separate company and cavalry-arm remits. Brynn's standard remains a signal and memorial, not an order. The player must decide what the institution is prepared to certify—and what remains an open obligation.",
+						"choices": [
+							_ten_character_story_choice("causeway_publish_bounded_record", "Publish the Bounded Crossing Record", 0, "Keep Archive and Banner command", "Publish inspection dates, load classes, unresolved defects and responsible offices without upgrading an estimate into certification.", "The player published a bounded record. The unverified physical questions and named obligations remain open."),
+							_ten_character_story_choice("causeway_refer_civil_claim", "Preserve Banner Evidence and Refer the Civil Claim", 0, "Garrick Morn and Halric Sorne", "Keep military evidence and custody within Banner procedure; submit civil property or jurisdiction questions to the independent High Court.", "The player preserved Banner evidence and referred the civil claim. No verdict, punishment or innocence finding was created."),
+							_ten_character_story_choice("causeway_keep_record_open", "Keep the Record Open Until the Next Inspection", 0, "Harlan Wycliffe and the relevant existing road keepers", "Retain the outstanding inspection, serviceability and receipt obligations; a signed dispatch is not a repair, payment or delivery.", "The player left the record open. The campaign carries forward the named work rather than inventing a completed crossing.")
+						]
+					}
 	return {}
 
 func _default_ten_character_story_state() -> Dictionary:
@@ -6492,6 +6527,7 @@ func _ten_character_story_other_dispatch_pending() -> bool:
 		or int(silver_thaw_state.get("pending_stage", -1)) >= 0
 		or int(six_character_cycle.get("pending_stage", -1)) >= 0
 		or int(winter_broken_measures.get("pending_stage", -1)) >= 0
+		or int(aliya_salt_mire.get("pending_stage", -1)) >= 0
 	)
 
 func _ten_character_story_prior_decision_context(arc_id: String, stage: int) -> String:

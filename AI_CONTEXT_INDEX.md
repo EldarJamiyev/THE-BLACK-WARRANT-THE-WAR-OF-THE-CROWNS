@@ -183,6 +183,16 @@ The six original stage days remain Day 60, 69, 78, 87, 96 and 105. The six locat
 
 The ten follow-on arcs are gated Day 238–346 and use existing settlements and save-version-6 state. Severan's Day 41 Frostgate / Day 48 Greybridge milestones remain historical anchors. All 90 new choices have zero SM cost and no resource, unit, route, relationship, treaty, office, legal or battle-result side effects. Existing 700 Domain security, 1,000 Banner, conventional imperial army, treasury and institutional authority boundaries remain unchanged. Legacy saves do not receive retroactive dispatches.
 
+## Volume LXIV — The Price of the Causeway (ten-officer Black Banner ensemble)
+
+- **Manuscript / seven-axis character development:** `manuscript/character-development/expanded-journeys/64-the-price-of-the-causeway.md`
+- **Runtime controller:** `black_warrant_godot/scripts/campaign_state.gd`, existing `ten_character_story_state`, arc `causeway_price`; first eligible Day 358; stages at `grimwater`, `greybridge`, `blackthorne_keep`; at least four campaign days between resolutions.
+- **Dossiers and relationship UI:** `black_warrant_godot/data/characters.json` — ten existing biographies gain conditional Volume LXIV direction, individual dialogue lines, reciprocal professional relationship links and `ext_1083` in `archiveRecordIds`. Primary Archive IDs and source-backed identity anchors remain unchanged.
+- **Archive:** `black_warrant_godot/data/story_cards.json` — `ext_1083`, linked to exactly the ten existing officer IDs; 1,083 total cards.
+- **Regression:** `black_warrant_godot/tests/test_ten_character_stories.gd` (21 arcs / 63 stages / 189 options across the shared controller) and `test_dossier_archive_integrity.gd` (ext_1083 and dossier-link checks).
+- **Hard boundaries:** Grimwater and Greybridge are separate existing assessment sites; no continuous route is presumed. All nine choices cost zero SM and change no troop, stock, route, relationship score, office, treaty, court finding or battle result. The 1,000 Banner / 700 Domain security distinction, Ysabet treasury authority, Halric High Court authority, Hadrik forge role, Edran Academy role, Aldwin field deployment, Roderic cavalry-arm command, Seraphine company remit, Torren reconnaissance and Brynn's standard-bearer office remain unchanged. Save version remains 6; old saves beyond Day 358 migrate without a retroactive dispatch.
+
+
 
 ## Aliya Garamov–Eldar / The Ledger Beneath the Salt
 
