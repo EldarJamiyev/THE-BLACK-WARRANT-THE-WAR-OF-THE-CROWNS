@@ -163,7 +163,7 @@ The player's choice is stored as the campaign's resolution path. Winning a battl
 **Classification:** Multi-year economic and maritime cold war; not a formal Garamov–Skeld declaration of war  
 **Ordel:** Empress Talia Ordel, River Marshal Jorin Vass and Mina Pell  
 **Skeld:** Sea-Empress Ysra Hald and High Admiral Hakon Strom  
-**Commercial parties:** Guildmistress Verena Bargewell and Countess Elsbeth of Goldmere  
+**Commercial parties:** Guildmistress Verena Bargewell and Countess Elsbeth of Goldmere (one of Valedorn's Seven Electors)  
 **Garamov receiving authority:** the authorised Frostgate carriers and the Garamov Reserve Ledger  
 **Cargo:** eleven named barges carrying exactly 640 tonnes — ten vessels of 58 tonnes and Ashen Bell at 60 tonnes.
 
