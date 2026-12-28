@@ -3,7 +3,7 @@ extends GutTest
 
 func test_roster_has_minimum_player_facing_identity() -> void:
 	assert_eq(Vault.characters.size(), 134)
-	assert_eq(Vault.story_cards.size(), 1079)
+	assert_eq(Vault.story_cards.size(), 1080)
 	var seen: Dictionary = {}
 	for ch_v: Variant in Vault.characters:
 		var ch: Dictionary = ch_v as Dictionary
@@ -651,3 +651,15 @@ func test_odran_severic_counter_watch_dispatch_records_choices_and_save_state() 
 	CampaignState.deserialize_state(backup)
 	CampaignState.speed = backup_speed
 
+
+func test_ten_witnesses_archive_record_links_all_ten_characters() -> void:
+	var expected: Array[String] = ["torvan_keld", "alistair_penrose", "hugh_fenmere", "edric_stoneward", "garrick_morn", "caelia_varden", "khasar_tegin", "dain_orrow", "haakon_greywake", "ilyan_serat"]
+	var found: bool = false
+	for card_v: Variant in Vault.story_cards:
+		var card: Dictionary = card_v as Dictionary
+		if str(card.get("id", "")) == "ext_1079":
+			found = true
+			assert_eq(str(card.get("recordKind", "")), "campaign-arc")
+			for character_id: String in expected:
+				assert_true((card.get("entityIds", []) as Array).has(character_id), "Ten Witnesses Archive record must link %s" % character_id)
+	assert_true(found, "Ten Witnesses must have a player-facing Archive record.")
