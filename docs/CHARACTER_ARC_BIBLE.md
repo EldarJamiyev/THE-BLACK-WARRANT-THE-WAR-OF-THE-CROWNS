@@ -690,3 +690,27 @@ The follow-on story cycle uses the existing Ten Witnesses `CampaignState` machin
 **Runtime and Archive:** `black_warrant_godot/scripts/campaign_state.gd` extends the existing `ten_character_story_state`; the original Ten Witnesses remains `ext_1080`, and this follow-on set is `ext_1081`. `black_warrant_godot/tests/test_ten_character_stories.gd` validates all 20 arcs. Save version remains 6, and older saves are not retroactively interrupted by new arcs.
 
 **Haldor manuscript:** [Chapter 28 — The Harbour That Remains Open](../manuscript/character-development/chapters/28-haldor-skarn-the-harbour-that-remains-open.md), 14,390 words. This is separate from the existing **The Chair Moved Three Inches** vignette.
+
+## Volume LXIII — The Price of the Causeway
+
+[**LXIII — The Price of the Causeway**](../manuscript/character-development/expanded-journeys/63-the-price-of-the-causeway.md) deepens ten existing Black Banner officers through a three-stage, player-contingent winter ensemble arc. The story uses the existing Grimwater Causeway, Greybridge crossing and Blackthorne Keep as separate assessment sites; it does not invent a continuous route between them. Seven-axis direction, private behavioral tells, unspoken status/debt pressures and six professional relationships distinguish the officers without adding unsupported pre-campaign events. The existing dossier records carry conditional authored direction and signature dialogue; the Archive links all ten to ext_1082. The runtime uses the existing save-version-6 Ten Witnesses controller, first eligible Day 358, four-day minimum stage spacing, location gates and saved obligation ledger. All nine choices cost zero SM and create no resource, unit, route, relationship-score, office, treaty, legal verdict or predetermined campaign outcome.
+
+### Ten character engines
+
+| Officer | Contradiction that drives the arc | Private behavioral tell | Pressure that can break their method |
+|---|---|---|---|
+| Brynn Calder | The standard's visibility versus the bearer's and formation's safety | Repairs stitching on the hidden side of the cloth | Treating a visible Raven as proof that the file is whole |
+| Benedict Crownhall | Verifiable accounts versus a human claim that is not yet provable | Checks the recipient and date before the seal | Pressure to turn an estimate or promise into a paid entry |
+| Garrick Morn | Lawful restraint versus exhausted soldiers' demand for vengeance | Separates allegation, witness and finding in his notes | Being ordered to convert incomplete evidence into punishment |
+| Corvin Steelwright | A returned item versus actual serviceability | Keeps the condition tag with the object | Pressure to issue uncertain equipment without inspection |
+| Tavian Rusk | Individual accountability versus the danger of slowing a moving file | Leaves unknown statuses visible on the field roll | Being ordered to report an unverified person as present |
+| Gareth Blackthorn | Teaching individual skill versus encouraging imitation of his injury adaptation | Corrects grip and stance before praising force | A recruit injured while copying his personal technique |
+| Oswin Fletcher | Fair treatment of common-born archers versus suspicion of elite motives | Tests string, fletching and moisture before claiming readiness | Orders to issue uninspected stock for appearances |
+| Edric Stoneward | Safe engineering certainty versus the real cost of delay | Leaves unknown foundation conditions blank | A qualified report being treated as a guarantee |
+| Seraphine Ashford | Heavy-company opportunity versus mount and rider readiness | Checks the horse before discussing the charge | Pressure to commit a company to unassessed terrain |
+| Roderic Vale | Useful recommendation versus false intelligence certainty | Asks returning riders what they failed to see | A commander demanding a number that was never counted |
+
+The six relationship edges are Brynn–Tavian, Benedict–Garrick, Corvin–Edric, Oswin–Roderic, Seraphine–Roderic and Gareth–Tavian. These are professional pressure points, not automatic friendship claims or relationship-score changes.
+
+**Office invariants:** Benedict remains inside Ysabet's authorized Banner allocation; Garrick preserves Banner evidence while Halric adjudicates High Court matters; Corvin owns armoury custody while Hadrik performs specialist forge work; Tavian does not displace Cedric, Aldwin or Kael; Gareth does not replace Aldwin's formations or Edran's Academy; Edric does not own Domain civil roads, Keep maintenance or Deep Reach; Seraphine commands only her assigned heavy company; Roderic commands the cavalry arm while Aldwin deploys and Torren scouts; Brynn is not a commander. The 1,000 Banner, 700 Domain security and conventional Garam Imperial Army remain distinct.
+
