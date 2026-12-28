@@ -46,6 +46,12 @@ var winter_ledger_followup_resolved: bool = false # Day 7 report/receipt has bee
 var cassian_inquiry: Dictionary = { "evidence": [], "offered_days": [] } # Private, player-saved two-source inquiry; no default knowledge.
 var rivalry_state: Dictionary = { "response": "" } # Additive, save-compatible result of the Day 13 Iron Trinity dispatch.
 var valedorn_rivalry: Dictionary = { "stage": 0, "next_offer_day": 36, "pending_stage": -1, "last_offer_day": 0, "last_resolved_day": 0, "choice_history": [], "debt_ledger": [] } # Player-contingent multi-year Isolde–Maerwynn pressure; not a claimant relationship score.
+var four_ledgers_state: Dictionary = {
+	"stage": 0, "next_offer_day": 82, "pending_stage": -1, "last_offer_day": 0, "last_resolved_day": 0,
+	"manifest_path": "", "harbour_path": "", "settlement_path": "", "route_flow": 35,
+	"cargo_pending_t": 640, "delivered_tonnes": 0, "status": "manifest_disputed",
+	"choice_history": [], "obligation_ledger": []
+} # Additive Day 82/88/95 Four Ledgers campaign state; four source ledgers remain distinct.
 var halvar_reckoning: Dictionary = {
 	"started": false, "status": "not_started", "stage": 0, "next_offer_day": 15,
 	"pending_stage": -1, "last_offer_day": 0, "last_resolved_day": 0,
@@ -315,6 +321,7 @@ func _on_new_day() -> void:
 	_check_frontier_dispatches()
 	offer_halvar_reckoning_dispatch()
 	offer_valedorn_rivalry_dispatch()
+	offer_four_ledgers_dispatch()
 
 func _check_frontier_dispatches() -> void:
 	match campaign_day:
@@ -517,6 +524,16 @@ const HALVAR_UNPARDONED_TOTAL: int = 15
 const VALEDORN_RIVALRY_FIRST_DAY: int = 36
 const VALEDORN_RIVALRY_STAGE_COUNT: int = 5
 const VALEDORN_RIVALRY_INTERVAL_DAYS: int = 270
+const FOUR_LEDGERS_FIRST_DAY: int = 82
+const FOUR_LEDGERS_STAGE_COUNT: int = 3
+const FOUR_LEDGERS_CARGO_TONNES: int = 640
+const FOUR_LEDGERS_STAGE_DAYS: Array = [82, 88, 95]
+const FOUR_LEDGERS_STAGE_LOCATIONS: Array = ["blackthorne_keep", "krakens_reach", "frostgate"]
+const FOUR_LEDGERS_STAGE_CHOICE_IDS: Array = [
+	["manifest_joint_audit", "manifest_goldmere_escrow", "manifest_hold"],
+	["harbour_neutral_inspection", "harbour_limited_escort", "harbour_suspend_sailing"],
+	["settlement_neutral_charter", "settlement_reconciled_fees", "settlement_suspend_skeld"]
+]
 const VALEDORN_RIVALRY_CHOICE_IDS: Array = [
 	"bridge_audit", "bridge_relief", "bridge_noninterference",
 	"salt_public_scales", "salt_conversion", "salt_preserve_contracts",
@@ -1197,6 +1214,8 @@ func resolve_dispatch_choice(choice: Dictionary) -> void:
 		return
 	if choice.has("valedorn_rivalry_stage") and not _can_resolve_valedorn_rivalry_choice(choice):
 		return
+	if choice.has("four_ledgers_stage") and not _can_resolve_four_ledgers_choice(choice):
+		return
 	treasury_sm = max(0, treasury_sm + int(choice.get("sm", 0)))
 	winter_grain_t = max(0, winter_grain_t + int(choice.get("grain", 0)))
 	var el: String = str(choice.get("elector", ""))
@@ -1220,6 +1239,8 @@ func resolve_dispatch_choice(choice: Dictionary) -> void:
 		winter_ledger_followup_resolved = true
 	if choice.has("valedorn_rivalry_stage"):
 		_resolve_valedorn_rivalry_choice(choice)
+	if choice.has("four_ledgers_stage"):
+		_resolve_four_ledgers_choice(choice)
 	var rivalry_choice: String = str(choice.get("rivalry_choice", ""))
 	if rivalry_choice in ["joint_inquiry", "secure_frontier", "compact_refusal"]:
 		rivalry_state["response"] = rivalry_choice
@@ -1678,6 +1699,8 @@ func generate_offline_parley_reply(character: Dictionary, player_line: String, t
 		return _odran_nhal_parley_reply()
 	if cid in ["isolde_valemont", "maerwynn_solmere"] and (key in ["valedorn_rivalry", "valedorn_succession"] or q.contains("the lion and the ledger war") or q.contains("rivalry") or q.contains("elder-line") or q.contains("solmere") or q.contains("maerwynn") or q.contains("isolde") or q.contains("valedorn")):
 		return _valedorn_rivalry_parley_reply(cid)
+	if cid in ["hakon_strom", "elsbeth_goldmere", "ysra_hald", "talia_ordel", "mina_pell", "verena_bargewell", "jorin_vass"] and (key == "four_ledgers" or q.contains("four ledgers") or q.contains("black certificate") or q.contains("grain blockade") or q.contains("iron boom") or q.contains("goldmere warrant")):
+		return _four_ledgers_parley_reply(cid)
 
 	if cid == "cassian_garamov" and (key == "cassian_inquiry" or q.contains("severic") or q.contains("veiled court") or q.contains("promissory") or q.contains("4,200") or q.contains("surety") or q.contains("secret debt")):
 		if has_cassian_inquiry_access():
@@ -1851,6 +1874,32 @@ func _valedorn_rivalry_parley_reply(char_id: String) -> String:
 		return "Lady Maerwynn Solmere holds her copy by its unmarked edge: \"The elder-line claim must be examined, not dismissed and not declared proven for my convenience. Four of seven votes are required. I intend to make my case before them.\""
 	return ""
 
+
+func _four_ledgers_parley_reply(char_id: String) -> String:
+	var stage: int = int(four_ledgers_state.get("stage", 0))
+	var flow: int = int(four_ledgers_state.get("route_flow", 35))
+	var status: String = str(four_ledgers_state.get("status", "manifest_disputed")).replace("_", " ")
+	match char_id:
+		"hakon_strom":
+			if stage <= 1:
+				return "High Admiral Hakon Strom keeps one finger on the harbour chart: \"A sea closed by every petty ruler is a sea owned by the strongest blockade. One certificate, one inspection standard, one authority that can enforce passage. Call it monopoly if you please; I call it the end of arbitrary closure.\""
+			return "Hakon studies the recorded corridor flow (%d/100): \"A charter that cannot be enforced is a request. I will accept limits on Skeld's certificate only if no sovereign can close a route by whim.\"" % flow
+		"elsbeth_goldmere":
+			if stage <= 1:
+				return "Countess Elsbeth of Goldmere checks the receiving weight against the warrant: \"A harvest forecast is not a store, and a seal is not a delivery. Skeld will not dictate where my grain may be sold while its admiral claims every waterway.\""
+			return "Elsbeth closes the Goldmere writ book: \"The armistice ended the battle orders, not the claims. The current cargo is %s; no one will enter the Domain on the strength of a grain contract.\"" % status
+		"ysra_hald":
+			return "Sea-Empress Ysra Hald lays the pilot's original sounding beside the Admiralty chart: \"A raised boom can close a harbour. It cannot make a channel deep enough for a damaged hull, nor turn an unverified chart into a safe passage.\""
+		"talia_ordel":
+			return "Empress Talia Ordel taps the gauge column: \"A barge's declared draft, the river reading and the receiving weight are separate measures. The River Ledger will not certify a cargo merely because the toll was paid.\""
+		"mina_pell":
+			return "Mina Pell keeps the corrected manifest beside the original: \"I can show which copy changed. I cannot make a captain's receipt appear or certify cargo that has not been weighed.\""
+		"verena_bargewell":
+			return "Guildmistress Verena Bargewell turns the insurance clause toward you: \"A general-average claim is a claim to be examined, not a purse that opens itself. Name the sacrifice, the order and the receipt.\""
+		"jorin_vass":
+			return "River Marshal Jorin Vass points to the gauge mark: \"If the tide, draft and release hour do not agree, the barge waits. Delay costs money; a broken hull costs more.\""
+	return "The four ledgers remain separate until their records can be reconciled."
+
 func get_character_jurisdiction(char_id: String) -> String:
 	match char_id:
 		"garran_holt": return "Keep operations, civilian access, keys, household schedules and maintenance. Mathias keeps the service roll; Garran approves. No Banner, treasury, court or medical command."
@@ -1971,6 +2020,7 @@ func serialize_state() -> Dictionary:
 		"cassian_inquiry": cassian_inquiry.duplicate(true),
 		"rivalry_state": rivalry_state.duplicate(true),
 		"valedorn_rivalry": valedorn_rivalry.duplicate(true),
+		"four_ledgers_state": four_ledgers_state.duplicate(true),
 		"halvar_reckoning": halvar_reckoning.duplicate(true),
 		"campaign_day": campaign_day,
 		"hour_of_day": hour_of_day,
@@ -2038,6 +2088,7 @@ func deserialize_state(parsed: Dictionary) -> bool:
 			rivalry_state["odran_nhal_response"] = saved_odran_nhal_response
 	campaign_day = int(parsed.get("campaign_day", 1))
 	valedorn_rivalry = _sanitize_valedorn_rivalry_state(parsed.get("valedorn_rivalry", {}))
+	four_ledgers_state = _sanitize_four_ledgers_state(parsed.get("four_ledgers_state", {}))
 	hour_of_day = int(parsed.get("hour_of_day", 6))
 	season = str(parsed.get("season", "Late Autumn"))
 	is_winter = bool(parsed.get("is_winter", false))
