@@ -410,7 +410,7 @@ func _on_new_day() -> void:
 		add_chronicle(d_line)
 
 	# The generic sovereign dispatch modal is exclusive. Pending choices survive daily ticks.
-	if int(winter_broken_measures.get("pending_stage", -1)) >= 0 or _has_pending_ten_character_story():
+	if int(winter_broken_measures.get("pending_stage", -1)) >= 0 or _has_pending_ten_character_story() or int(aliya_salt_mire.get("pending_stage", -1)) >= 0:
 		return
 	_check_frontier_dispatches()
 	offer_halvar_reckoning_dispatch()
@@ -926,6 +926,7 @@ func _aliya_salt_mire_other_dispatch_pending() -> bool:
 		or int(silver_thaw_state.get("pending_stage", -1)) >= 0
 		or int(six_character_cycle.get("pending_stage", -1)) >= 0
 		or int(winter_broken_measures.get("pending_stage", -1)) >= 0
+		or int(aliya_salt_mire.get("pending_stage", -1)) >= 0
 		or _has_pending_ten_character_story()
 	)
 
