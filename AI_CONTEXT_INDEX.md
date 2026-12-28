@@ -151,3 +151,14 @@ The five-stage chain starts no earlier than Day 66 after the six-stage Winter Le
 - **Regression:** `black_warrant_godot/tests/test_black_stair_rivalry.gd`
 
 The six original stage days remain Day 60, 69, 78, 87, 96 and 105. The six location-gated follow-through stages begin no earlier than Day 112 and proceed every seven days through Blackthorne Keep, Troutmarket, Falcrest, Thornhall, Aurevannis and Frostgate Outer Hall. Existing v6 saves that had completed the original six stages receive a seven-day follow-up interval; the save schema stays at version 6. The new stages use zero additional SM and grain and do not create troops, routes, rights, treaties, medical capacity, trust changes or a predetermined campaign outcome. Corvin's private age-22 crisis remains undisclosed; all household, military, medical, legal and regional authority boundaries remain explicit.
+
+
+## Aliya Garamov–Eldar / The Ledger Beneath the Salt
+
+- **Authoritative story architecture:** `manuscript/character-development/expanded-journeys/61-the-ledger-beneath-the-salt.md`
+- **Campaign state, three location-gated choices, six-week intervals, v6 migration and parley:** `black_warrant_godot/scripts/campaign_state.gd` (`aliya_salt_mire`)
+- **In-game Archive record:** `black_warrant_godot/data/story_cards.json` (`ext_1080`)
+- **Character dossier:** `black_warrant_godot/data/characters.json` (`aliya_jamiyeva`, present House style Aliya Garamov, born Jamiyeva)
+- **Regression coverage:** `black_warrant_godot/tests/test_aliya_salt_mire.gd`
+
+The chain begins no earlier than Day 183 at Blackthorne Keep, compares an independent existing Redmill Market tally after at least 42 days, and returns to Blackthorne Keep for a final disposition after a further 42 days. It reuses Mara Venn's existing market-record expertise and the current CampaignState dispatch, Chronicle, parley, Archive and save-version-6 systems. Limited correspondence never proves a transfer, prisoner identity, guilt or exoneration. Aliya and Eldar's existing marriage is written as genuinely loving; Eldar supports her agency without taking over the inquiry. The story adds no character, settlement, route, office, treaty, relationship score, grain, troop, vote or automatic verdict. Older v6 saves already beyond Day 183 migrate without retroactive interruption.
