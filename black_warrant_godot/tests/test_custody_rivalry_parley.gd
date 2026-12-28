@@ -36,8 +36,15 @@ func test_custody_rivalry_parley_preserves_each_office_and_campaign_state() -> v
 	assert_true(serella_reply.to_lower().contains("security officers"), "Her assistance must respect the established guard and security remit.")
 	assert_true(serella_reply.to_lower().contains("treasury"), "She must not assume the Treasurer's spending authority.")
 
+	var prior_rivalry: Dictionary = CampaignState.rivalry_state.duplicate(true)
+	CampaignState.rivalry_state["odran_nhal_response"] = "sealed_audit"
 	var old_odran_reply: String = CampaignState.generate_offline_parley_reply(odran, "The same source twice", "odran_nhal_rivalry")
 	assert_true(old_odran_reply.to_lower().contains("same origin") or old_odran_reply.to_lower().contains("independent source"), "The existing Odran–Nhal parley route must remain intact.")
+	CampaignState.rivalry_state = prior_rivalry
+
+	var private_copy_reply: String = CampaignState.generate_offline_parley_reply(kerran, "What is in your private copy?", "custody_rivalry")
+	assert_false(private_copy_reply.to_lower().contains("private working copy"), "Kerran must not disclose the private copy without an in-world disclosure path.")
+	assert_false(private_copy_reply.to_lower().contains("unregistered copy"), "The private-copy secret must remain gated.")
 
 	assert_eq(CampaignState.treasury_sm, treasury_before)
 	assert_eq(CampaignState.winter_grain_t, grain_before)
