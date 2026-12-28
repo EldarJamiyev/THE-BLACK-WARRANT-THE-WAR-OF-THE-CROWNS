@@ -3,8 +3,8 @@ extends StaticBody3D
 ## CourtNPC — Interactive rigged court officer inside Blackthorne Keep Great Hall (Layer 6: Interact).
 
 @export var character_id: String = "aliya_jamiyeva"
-@export var display_name: String = "Aliya Jamiyeva"
-@export var role_title: String = "Sovereign Consort"
+@export var display_name: String = "Aliya Garamov"
+@export var role_title: String = "Grand Duchess · First Civil Regent"
 @export var char_glb: String = "res://assets/models/characters/char_black_banner_infantry.glb"
 @export var weapon_id: String = ""
 

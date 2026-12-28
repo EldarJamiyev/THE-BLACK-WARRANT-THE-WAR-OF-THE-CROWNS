@@ -1268,11 +1268,11 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 **Role:** companion spouse · **Polity:** Garamov Domain · **Recorded location:** Blackthorne Keep
 **At a glance**
 
-Aliya Jamiyeva is Eldar Garamov's wife and the Grand Duchess of House Garamov by marriage. She keeps her name and identity. She has long blonde hair, crystal-blue eyes, fair skin, delicate features, and a graceful, elegant bearing.
+Aliya Garamov, born Jamiyeva, is Eldar Garamov's wife and the Grand Duchess of House Garamov by marriage. She keeps her name and identity. She has long blonde hair, crystal-blue eyes, fair skin, delicate features, and a graceful, elegant bearing.
 [View portrait / artwork](<./assets/art/characters/aliya-jamiyeva.jpg>)
 ### Biography
 
-Aliya Jamiyeva is Eldar Garamov's wife and the Grand Duchess of House Garamov by marriage. She keeps her name and identity. She has long blonde hair, crystal-blue eyes, fair skin, delicate features, and a graceful, elegant bearing. Gentle, intelligent, affectionate, patient, loyal, compassionate, emotionally mature, and quietly confident, she is well-mannered without being passive. Aliya understands the man beneath Eldar's fearsome reputation and offers honesty and tenderness while retaining her own opinions and boundaries. As Grand Duchess, she may take part in household administration, diplomacy, charitable obligations, and the protection of the domain's people. Her judgment matters in public and private; her title does not make her a prop, a possession, or someone whose reactions the narrator may decide without cause.
+Aliya Garamov, born Jamiyeva, is Eldar Garamov's wife and the Grand Duchess of House Garamov by marriage. She keeps her name and identity. She has long blonde hair, crystal-blue eyes, fair skin, delicate features, and a graceful, elegant bearing. Gentle, intelligent, affectionate, patient, loyal, compassionate, emotionally mature, and quietly confident, she is well-mannered without being passive. Aliya understands the man beneath Eldar's fearsome reputation and offers honesty and tenderness while retaining her own opinions and boundaries. As Grand Duchess, she may take part in household administration, diplomacy, charitable obligations, and the protection of the domain's people. Her judgment matters in public and private; her title does not make her a prop, a possession, or someone whose reactions the narrator may decide without cause.
 
 QUICK REFERENCE SUMMARY: Aliya Jamiyeva is Eldar’s established wife and Grand Duchess by marriage. Graceful, compassionate, intelligent, and emotionally strong, she contributes to household affairs and diplomacy while retaining her own voice, boundaries, and independent judgment.
 
@@ -1311,12 +1311,12 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 - Independent counsel
 ### Recorded milestones
 
-- **Eldar's age 31 · Marriage and civil partnership** — Aliya marries Eldar, retains her name and independent judgement, and holds the First Civil Regent office under the Standing Regency Writ.
+- **Eldar's age 31 · Marriage and civil partnership** — Aliya marries Eldar, retains Jamiyeva as her birth name, is styled Aliya Garamov by marriage, retains her independent judgement, and holds the First Civil Regent office under the Standing Regency Writ.
 ### Relationships
 
 - **Eldar Garamov:** Spouse · Independent civil partner
 **Primary Story Card:** #ext_494
-**Related Story Cards:** #ext_494, #ext_611
+**Related Story Cards:** #ext_494, #ext_611, #ext_1082
 **Record ID:** `aliya_jamiyeva`
 </details>
 
@@ -1914,7 +1914,7 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 - **Tavian Rusk:** Sergeant-Major · Keeper of the Field Roll
 - **Korvin Varga:** Master Engineer · Deep Reach under the sovereign writ
 **Primary Story Card:** #ext_548
-**Related Story Cards:** #1, #ext_524, #ext_548, #ext_643
+**Related Story Cards:** #1, #ext_524, #ext_548, #ext_643, #ext_1082
 **Record ID:** `eldar_garamov`
 </details>
 
@@ -6096,7 +6096,7 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 - Petition work
 - Community needs
 **Primary Story Card:** #ext_1001
-**Related Story Cards:** #ext_1001, #ext_1005
+**Related Story Cards:** #ext_1001, #ext_1005, #ext_1082
 **Record ID:** `mara_venn`
 </details>
 

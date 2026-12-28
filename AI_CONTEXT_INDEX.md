@@ -192,3 +192,14 @@ The ten follow-on arcs are gated Day 238–346 and use existing settlements and 
 - **Regression:** `black_warrant_godot/tests/test_ten_character_stories.gd` (21 arcs / 63 stages / 189 options across the shared controller) and `test_dossier_archive_integrity.gd` (ext_1083 and dossier-link checks).
 - **Hard boundaries:** Grimwater and Greybridge are separate existing assessment sites; no continuous route is presumed. All nine choices cost zero SM and change no troop, stock, route, relationship score, office, treaty, court finding or battle result. The 1,000 Banner / 700 Domain security distinction, Ysabet treasury authority, Halric High Court authority, Hadrik forge role, Edran Academy role, Aldwin field deployment, Roderic cavalry-arm command, Seraphine company remit, Torren reconnaissance and Brynn's standard-bearer office remain unchanged. Save version remains 6; old saves beyond Day 358 migrate without a retroactive dispatch.
 
+
+
+## Aliya Garamov–Eldar / The Ledger Beneath the Salt
+
+- **Authoritative story architecture:** `manuscript/character-development/expanded-journeys/63-the-ledger-beneath-the-salt.md`
+- **Campaign state, three location-gated choices, six-week intervals, v6 migration and parley:** `black_warrant_godot/scripts/campaign_state.gd` (`aliya_salt_mire`)
+- **In-game Archive record:** `black_warrant_godot/data/story_cards.json` (`ext_1082`)
+- **Character dossier:** `black_warrant_godot/data/characters.json` (`aliya_jamiyeva`, present House style Aliya Garamov, born Jamiyeva)
+- **Regression coverage:** `black_warrant_godot/tests/test_aliya_salt_mire.gd`
+
+The chain begins no earlier than Day 183 at Blackthorne Keep, compares an independent existing Redmill Market tally after at least 42 days, and returns to Blackthorne Keep for a final disposition after a further 42 days. It reuses Mara Venn's existing market-record expertise and the current CampaignState dispatch, Chronicle, parley, Archive and save-version-6 systems. Limited correspondence never proves a transfer, prisoner identity, guilt or exoneration. Aliya and Eldar's established marriage is genuinely loving; Eldar supports her agency without taking over the inquiry. The story adds no character, settlement, route, office, treaty, relationship score, grain, troop, vote or automatic verdict. Older v6 saves already beyond Day 183 migrate without retroactive interruption.

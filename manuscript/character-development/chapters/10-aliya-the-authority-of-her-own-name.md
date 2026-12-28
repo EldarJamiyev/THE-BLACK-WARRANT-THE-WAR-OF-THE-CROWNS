@@ -1,5 +1,5 @@
-# Aliya Jamiyeva — The Authority of Her Own Name
-### Third-person limited viewpoint: Aliya Jamiyeva
+# Aliya Garamov (born Jamiyeva) — The Authority of Her Own Name
+### Third-person limited viewpoint: Aliya Garamov (born Jamiyeva)
 ### Chronology: Late Autumn, during the weeks preceding Campaign Day 1
 ### Continuity: Independent civil and household viewpoint under the Standing Regency Writ, aligned with Book I and ELDAR_GARAMOV_CANON.md
 
@@ -7,7 +7,7 @@
 
 *Independent viewpoint chapter · Third-person limited · Late Autumn, during the weeks preceding Campaign Day 1 · An independent civil and household viewpoint*
 
-### Third-person limited viewpoint: Aliya Jamiyeva
+### Third-person limited viewpoint: Aliya Garamov (born Jamiyeva)
 
 ### Chronology: Late Autumn, during the weeks preceding Campaign Day 1; no calendar date supplied
 
@@ -1050,3 +1050,4 @@ Aliya asked whether Elowen would take the cloth inside now or rest a little long
 Aliya did not turn the choice into an instruction. The infirmary would continue to function. The list would still be there when they returned.
 
 For a short while, the two women sat without being needed by the next person who passed.
+

@@ -3,7 +3,7 @@ extends GutTest
 
 func test_roster_has_minimum_player_facing_identity() -> void:
 	assert_eq(Vault.characters.size(), 134)
-	assert_eq(Vault.story_cards.size(), 1083)
+	assert_eq(Vault.story_cards.size(), 1084)
 	var seen: Dictionary = {}
 	for ch_v: Variant in Vault.characters:
 		var ch: Dictionary = ch_v as Dictionary
@@ -681,3 +681,20 @@ func test_ten_witnesses_archive_record_links_all_ten_characters() -> void:
 				assert_true((card.get("entityIds", []) as Array).has(character_id), "Ten Witnesses Archive record must link %s" % character_id)
 	assert_true(found, "Ten Witnesses must have a player-facing Archive record.")
 
+
+
+func test_salt_mire_archive_record_links_aliya_eldar_mara_and_existing_locations() -> void:
+	var expected: Array[String] = ["aliya_jamiyeva", "eldar_garamov", "mara_venn"]
+	var found: bool = false
+	for card_v: Variant in Vault.story_cards:
+		var card: Dictionary = card_v as Dictionary
+		if str(card.get("id", "")) == "ext_1082":
+			found = true
+			assert_eq(str(card.get("recordKind", "")), "campaign-arc")
+			assert_eq(card.get("locationIds", []), ["blackthorne_keep", "redmill_market"])
+			for character_id: String in expected:
+				assert_true((card.get("entityIds", []) as Array).has(character_id))
+	assert_true(found, "The Salt-Mire inquiry must have a player-facing Archive record.")
+	for character_id: String in expected:
+		var character: Dictionary = Vault.characters_by_id.get(character_id, {}) as Dictionary
+		assert_true((character.get("archiveRecordIds", []) as Array).has("ext_1082"), "%s must link to the Salt-Mire inquiry." % character_id)

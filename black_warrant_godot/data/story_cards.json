@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "total": 1083,
+  "total": 1084,
   "cards": [
     {
       "id": 1,
@@ -13045,6 +13045,24 @@
         "wolfcross",
         "rimegard",
         "seawolf_cove"
+      ],
+      "recordKind": "campaign-arc"
+    },
+    {
+      "id": "ext_1082",
+      "tier": "extended",
+      "title": "The Ledger Beneath the Salt — Aliya Garamov and the Red Ford",
+      "type": "Three-Stage Campaign Mystery · Marriage, Custody Records and Civil Evidence",
+      "keys": "Aliya Garamov; Aliya Jamiyeva; Eldar Garamov; Salt-Mire; Red Ford; Redmill Market; Mara Venn; prisoner custody extract; former Salt-Mire prisoners; chain of custody; independent market tally; six-week courier interval; marriage; mutual love",
+      "entry": "CAMPAIGN STORY — THE LEDGER BENEATH THE SALT. A three-stage, player-contingent inquiry for Aliya Garamov (born Jamiyeva) and Eldar Garamov, first eligible no earlier than Campaign Day 183. A copied Salt-Mire custody extract contains a transfer notation toward the Red Ford, but its source seal, date range and receiving signature are incomplete; blank or obscured name fields do not identify any former captive. The first decision is location-gated at Blackthorne Keep, the independent comparison at existing Redmill Market, and the final disposition back at Blackthorne Keep. Mara Venn contributes only her existing independent market-weight tally; it does not make her a custody witness or identify people carried in a cart.\n\nThe three stages are separated by at least forty-two campaign days each, representing a six-week source-return interval. The player may commission a chain-of-custody audit (18 SM), request a redacted source copy (12 SM) or hold; compare the custody, date and weight columns (20 SM), obtain a witnessed copy of Mara's existing tally (14 SM) or preserve the conflict; then refer a qualified redacted record to the existing High Court (24 SM), seal the copies in the restricted Archive, or invite voluntary testimony through existing civil channels (18 SM). These costs use the existing treasury. No grain or troop state changes.\n\nA partial match can support only limited correspondence between records. It cannot prove that a transfer occurred, identify a former prisoner, identify an order-giver, condemn or exonerate anyone, or establish the full route. The Salt-Mire and Red Ford references are archival/route descriptions, not new registered settlements, corridors or map pins. All outcomes remain open; no testimony, verdict, rescue, prisoner identity or historical correction is presumed.\n\nThe arc develops Aliya and Eldar's already-established marriage through mutual love, attraction, ordinary warmth and honest disagreement. Eldar makes the records and existing offices available but does not take the inquiry from Aliya. Aliya may ask him to stay beside her; she does not surrender her independent judgement. No first meeting, parent name, rescue date or unrecorded family history is supplied. The stable runtime ID remains aliya_jamiyeva, and her present House style is Aliya Garamov (born Jamiyeva).\n\nThe chain uses CampaignState's existing dispatch, Chronicle, parley, Archive and save-version-6 paths. It adds only its own additive state, three choice stages, one Archive card and regression suite. It adds no character, settlement, route, office, treaty, military unit, relationship score, trust delta, resource pool, population, accusation or automatic legal outcome. Older v6 saves already at or beyond Day 183 migrate without a retroactive interruption; SAVE_VERSION remains 6.",
+      "entityIds": [
+        "aliya_jamiyeva",
+        "eldar_garamov",
+        "mara_venn"
+      ],
+      "locationIds": [
+        "blackthorne_keep",
+        "redmill_market"
       ],
       "recordKind": "campaign-arc"
     },
