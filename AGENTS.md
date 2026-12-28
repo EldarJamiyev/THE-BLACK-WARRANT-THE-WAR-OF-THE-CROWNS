@@ -22,7 +22,7 @@
    - Never commit `.env`, `.env.*`, `.env.local`, or hardcoded API keys. Only `.env.example` with blank values may be committed.
 6. **Canon Truth & Crown Jewels Protection**:
    - **Protected Assets:** Never overwrite or delete any of the `240` canonical JPG artworks in `assets/art/`, `40` MP3 tracks in `assets/songs/`, SFX/voices in `assets/audio/`, portraits in `assets/character-portraits/`, `manuscript/`, or `adventure-USN2mtkSgpdm-story-cards-548.json`.
-   - **Standalone Godot Vault (`black_warrant_godot/data/`):** `1,076` Story Cards, `128` Canonical Characters, `120` Settlements, `13` Polities, `190` Corridors, `40` MP3 Songs, `SAVE_VERSION = 6`.
+   - **Standalone Godot Vault (`black_warrant_godot/data/`):** `1,077` Story Cards, `128` Canonical Characters, `120` Settlements, `13` Polities, `190` Corridors, `40` MP3 Songs, `SAVE_VERSION = 6`.
    - Aurevannis is the Ashen Empire capital (never `Ashenspire`). Campaign opens on `Campaign Day 1 · Late Autumn · 06:00 (Dawn Watch)` at `blackthorne_keep` (`200` active Black Banner central cadre, `1,000` sworn total; Garamov Domain `18,240 km²`, `565 km` frontier, `31,600` residents, `121` pillars, `387` cairns, `31` watch stations; `4` of `7` Electors for High Throne; lawful 5-stratum Deep Reach under Eldar & Korvin Varga with `0` Domain entrances; Blackthorne Academy under Master Edran Thalen).
 
 # Eldar Garamov — Near-Ceiling Peak-Human Canon
