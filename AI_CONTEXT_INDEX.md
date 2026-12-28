@@ -139,3 +139,13 @@ The sequence starts no earlier than Day 36 after the existing seven-stage Halvar
 - **Regression suite:** `black_warrant_godot/tests/test_winter_broken_measures.gd`
 
 The five-stage chain starts no earlier than Day 66 after the six-stage Winter Ledger and advances at least five days between choices. The exact location order is Blackthorne Keep, Wolfcross, Frostgate Outer Hall, Whitebarrow and Blackthorne Keep. Existing shared resources are debited only for funded options: 16 SM, 12 SM, 14 SM and a capped 8-tonne dispatch from existing winter grain. Dispatch is not delivery; a discounted offer is not treasury revenue. The forage check concerns one opened bale until further evidence exists. Tristan's private stables remain distinct from Harlan Wycliffe's Banner transport; Brenna's tally records non-return, not death; Harrow remains in Rimegard, stripped of command; Evelyne has no proxy or romantic obligation; Roland does not acquire Garran's Keep-access authority. No new resource pool, unit, route, office, treaty, trust score, Elector vote, verdict, Warden identity or predetermined outcome is created. Save version remains 6 and older saves beyond Day 66 do not receive a retroactive dispatch.
+
+
+## Ten-character campaign story — The Ten Witnesses
+- **Authoritative manuscript:** `manuscript/character-development/expanded-journeys/60-the-ten-witnesses.md`
+- **Runtime state and branches:** `black_warrant_godot/scripts/campaign_state.gd` (`ten_character_story_state`)
+- **In-game Archive:** `black_warrant_godot/data/story_cards.json` (`ext_1079`)
+- **Character registry:** `black_warrant_godot/data/characters.json` (ten existing character records)
+- **Regression suite:** `black_warrant_godot/tests/test_ten_character_stories.gd`
+
+Ten existing characters receive three location-gated decisions each. Khasar follows the existing Weir and Ford chain; Dain and Haakon follow the existing Four Ledgers chain. Optional silver costs are bounded at 12 SM for Alistair, 20 SM for Hugh and 24 SM for Edric. No new grain, force, horse, ship, route, office, treaty, Elector pledge, relationship score or adjudicated outcome is created. The state is additive to save version 6; older saves missing it are not interrupted retroactively.
