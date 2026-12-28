@@ -1311,12 +1311,12 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 - Independent counsel
 ### Recorded milestones
 
-- **Eldar's age 31 · Marriage and civil partnership** — Aliya marries Eldar, retains Jamiyeva as her birth name, is styled Aliya Garamov by marriage, and retains her independent judgement, and holds the First Civil Regent office under the Standing Regency Writ.
+- **Eldar's age 31 · Marriage and civil partnership** — Aliya marries Eldar, retains Jamiyeva as her birth name, is styled Aliya Garamov by marriage, retains her independent judgement, and holds the First Civil Regent office under the Standing Regency Writ.
 ### Relationships
 
 - **Eldar Garamov:** Spouse · Independent civil partner
 **Primary Story Card:** #ext_494
-**Related Story Cards:** #ext_494, #ext_611
+**Related Story Cards:** #ext_494, #ext_611, #ext_1082
 **Record ID:** `aliya_jamiyeva`
 </details>
 
@@ -1914,7 +1914,7 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 - **Tavian Rusk:** Sergeant-Major · Keeper of the Field Roll
 - **Korvin Varga:** Master Engineer · Deep Reach under the sovereign writ
 **Primary Story Card:** #ext_548
-**Related Story Cards:** #1, #ext_524, #ext_548, #ext_643
+**Related Story Cards:** #1, #ext_524, #ext_548, #ext_643, #ext_1082
 **Record ID:** `eldar_garamov`
 </details>
 
@@ -6096,7 +6096,7 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 - Petition work
 - Community needs
 **Primary Story Card:** #ext_1001
-**Related Story Cards:** #ext_1001, #ext_1005
+**Related Story Cards:** #ext_1001, #ext_1005, #ext_1082
 **Record ID:** `mara_venn`
 </details>
 
