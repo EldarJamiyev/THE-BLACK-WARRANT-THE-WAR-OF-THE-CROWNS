@@ -192,7 +192,7 @@ Aldric's death does not settle the dispute posthumously. He is not present in th
 
 ### Campaign Day 82 — The Eleven-Barge Manifest
 
-Four sealed records reach Blackthorne Keep. Empress Talia Ordel and Sea-Empress Ysra Hald dispute the same cargo. Verena Bargewell holds the insurance file; Mina Pell carries the corrected manifest; Elsbeth controls the Goldmere release warrant; Jorin Vass holds Ordel's counter-ledger. The Garamov Reserve Ledger records nothing until the cargo is weighed, inspected and received at Frostgate Exchange Yard.
+Four sealed records reach Blackthorne Keep. Empress Talia Ordel and Sea-Empress Ysra Hald dispute the same cargo. Verena Bargewell holds the insurance file; Mina Pell carries the corrected manifest; Elsbeth controls the Goldmere release warrant; Jorin Vass holds Ordel's counter-ledger. The Garamov Reserve Ledger records nothing until the cargo is weighed, inspected and received at Frostgate Exchange Yard. The Domain's established annual grain need is 5,800–6,800 tonnes; normal imports are 2,000–3,100 tonnes (35–45%), poor-harvest imports 2,900–4,100 tonnes (50–60%), and stores 1,700–2,100 tonnes (roughly 14–18 full-ration weeks). The 640-tonne convoy is about 20.6–32% of normal annual imports before quality loss.
 
 The 640 tonnes comprise Ashen Bell (60 tonnes, Hareth Venn), Measure's Due (58, Selka Oris), Winter's Hearth (58, Bren Tal), Silver Reed (58, Mero Cask), Gold Thread (58, Dalen Quist), Blue Oar (58, Ressa Pell), Northbound Oath (58, Varlan Tern), Red Mill (58, Ilyra Fen), Last Granary (58, Odrin Mare), Frostward (58, Sella Thorn) and The Warrant (58, Jorren Vale). Total: 60 + (10 × 58) = 640 tonnes.
 
