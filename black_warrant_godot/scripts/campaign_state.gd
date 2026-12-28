@@ -1134,7 +1134,7 @@ const SILVER_THAW_STAGE_LOCATIONS: Array = ["blackthorne_keep", "frostgate_outer
 const SILVER_THAW_STAGE_CHOICE_IDS: Array = [
 	["eveline_reviews_own_letters", "odran_corroborates_receipts", "hold_for_silvercross_reply"],
 	["eveline_issues_bounded_reply", "request_protocol_basis", "request_intelligence_provenance"],
-	["serella_explains_register", "darien_writes_personal_reply", "eldar_declines_direct_contact"]
+	["serella_explains_register", "darian_writes_personal_reply", "eldar_declines_direct_contact"]
 ]
 const SILVER_THAW_STATUS_VALUES: Array = [
 	"not_started", "private_review_requested", "independent_corroboration_requested", "reply_held",
@@ -1349,7 +1349,7 @@ func _build_silver_thaw_dispatch(stage: int) -> Dictionary:
 			},
 			{
 				"label": "Let Darian Draft a Personal Reply Under Parental and Preceptor Supervision",
-				"silver_thaw_stage": 2, "silver_thaw_choice": "darien_writes_personal_reply",
+				"silver_thaw_stage": 2, "silver_thaw_choice": "darian_writes_personal_reply",
 				"silver_thaw_counterparty": "Darian Garamov, with Eldar, Eveline and Edran Thalen",
 				"silver_thaw_obligation": "Mark the draft as personal and unsent; review its wording with his parents and Edran. It is not an official instruction, appointment or succession instrument.",
 				"note": "The Silver Thaw: Darian prepared a supervised personal draft and did not send it as an official dispatch. No command, office, military status or succession right was created."
@@ -1435,7 +1435,7 @@ func _resolve_silver_thaw_choice(choice: Dictionary) -> void:
 		match choice_id:
 			"serella_explains_register":
 				silver_thaw_state["status"] = "register_explained"
-			"darien_writes_personal_reply":
+			"darian_writes_personal_reply":
 				silver_thaw_state["status"] = "personal_reply_drafted_not_sent"
 			"eldar_declines_direct_contact":
 				silver_thaw_state["status"] = "parental_reply_only"
