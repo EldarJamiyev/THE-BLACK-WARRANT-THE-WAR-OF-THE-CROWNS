@@ -81,7 +81,7 @@ func test_six_stages_run_in_order_and_preserve_resources_and_authority() -> void
 		assert_eq(offers.size(), 1, "Each stage is offered only after its five-day interval.")
 		var dispatch: Dictionary = offers.pop_back()
 		assert_eq(str(dispatch.get("id", "")), expected_ids[i])
-		if i == 3:
+		if i == 2:
 			assert_true(str(dispatch.get("body", "")).contains("Zarek Shivergaol"), "The name appears only after the second-source check.")
 		var selected: Dictionary = _choice(dispatch, selected_ids[i])
 		assert_false(selected.is_empty())
