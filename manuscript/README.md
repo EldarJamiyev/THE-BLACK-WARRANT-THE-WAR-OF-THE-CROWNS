@@ -269,17 +269,17 @@ The new [Named Adversaries Register](../docs/ELDAR_GARAMOV_NAMED_ADVERSARIES.md)
 
 The pre-game historical chronicle remains bounded by its established endpoint. For playable, post-opening story material, use the [Character Development master index](./character-development/README.md) and [Expanded Character Journeys index](./character-development/expanded-journeys/README.md). The added scene-ready volumes cover House Garamov and the Black Banner, the Valedorn claimant crisis, the seven realms, regional and civic characters, champions and uncertain historical figures, the interlocking Winter Ledger campaign and relationship crucibles.
 
-All new campaign scenarios are explicitly conditional. They do not add pre-game biography, establish a future claimant outcome, give characters knowledge without a credible route, or resolve a fact the binding canon leaves open. The 21 registered viewpoint chapters and their 10,001-word completion gate remain separate from profile and campaign-story coverage.
+All new campaign scenarios are explicitly conditional. They do not add pre-game biography, establish a future claimant outcome, give characters knowledge without a credible route, or resolve a fact the binding canon leaves open. The 29 registered viewpoint chapters and their 10,001-word completion gate remain separate from profile and campaign-story coverage.
 
 
 ## Supplemental dynastic and family-history scenes
 
-The [supplementary character-history volume XXI — The Rooms Behind the Crowns](./character-development/expanded-journeys/21-family-histories-and-the-heirs.md) adds seven original, undated pre-campaign scenes for existing heirs, rulers and siblings across the Seven Realms. The stories deepen the histories behind the current political conflicts without changing the ancient-era chronology, Eldar Garamov's lifetime canon, the opening courier boundary, the four-of-seven recognition requirement or any unresolved campaign outcome. They remain separate from the 21 registered 10,001-word viewpoint chapters and from the six-volume conditional campaign story cycle.
+The [supplementary character-history volume XXI — The Rooms Behind the Crowns](./character-development/expanded-journeys/21-family-histories-and-the-heirs.md) adds seven original, undated pre-campaign scenes for existing heirs, rulers and siblings across the Seven Realms. The stories deepen the histories behind the current political conflicts without changing the ancient-era chronology, Eldar Garamov's lifetime canon, the opening courier boundary, the four-of-seven recognition requirement or any unresolved campaign outcome. They remain separate from the 29 registered 10,001-word viewpoint chapters and from the six-volume conditional campaign story cycle.
 
 
 ## Complementary viewpoint histories — Volume XXII
 
-[Volume XXII — The Other Side of the Inheritance](./character-development/expanded-journeys/22-the-other-side-of-the-inheritance.md) revisits the seven pre-campaign encounters in Volume XXI through the other participant's third-person-limited perspective: Darius, Arslan, Yseld, Talia, Ysra, Maelin and Edric. The paired accounts distinguish what a person witnesses from what they privately infer. They add no second event, automatic memory, numeric relationship change or predetermined outcome, and remain separate from the 21 registered 10,001-word viewpoint chapters.
+[Volume XXII — The Other Side of the Inheritance](./character-development/expanded-journeys/22-the-other-side-of-the-inheritance.md) revisits the seven pre-campaign encounters in Volume XXI through the other participant's third-person-limited perspective: Darius, Arslan, Yseld, Talia, Ysra, Maelin and Edric. The paired accounts distinguish what a person witnesses from what they privately infer. They add no second event, automatic memory, numeric relationship change or predetermined outcome, and remain separate from the 29 registered 10,001-word viewpoint chapters.
 
 ## Supplementary champion histories — Volume XXXIV
 
