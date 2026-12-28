@@ -80,7 +80,7 @@ His canon fixes him at **100/100 peak-human capability** across the relevant phy
 - **Age 21:** the founding circle establishes the separate oath-bound Black Banner.
 - **Age 25:** the Red Thaw invasion is defeated; the Second Garamov Compact formally recognizes the restored Domain and Eldar's Grand Dukedom.
 - **Age 27:** Elira Garamov is killed by remaining Arveth loyalists during a custody transfer ordered by Bastian Harrow.
-- **Age 31:** Eldar marries Aliya Jamiyeva, who retains her own name and independent judgement.
+- **Age 31:** Eldar marries Aliya Jamiyeva, later styled Aliya Garamov by marriage; she retains her birth identity and independent judgement.
 - **Age 32:** Campaign Day 1 begins.
 
 For the detailed life chronology, see [Eldar Garamov: A Life Under the Mountain](./docs/ELDAR_GARAMOV_HISTORICAL_BIOGRAPHY.md), [The Making of the Unconquered](./manuscript/eldar-garamov/the-making-of-the-unconquered.md), and the [complete character register](./CHARACTER_GUIDE.md).
