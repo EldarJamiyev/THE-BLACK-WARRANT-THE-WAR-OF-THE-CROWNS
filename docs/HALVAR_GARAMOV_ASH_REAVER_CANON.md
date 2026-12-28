@@ -62,7 +62,13 @@ The Day-1 party is represented on the existing world graph between Wolfhaven and
 
 Membership accounting: fifteen original members including Halvar; five die during the fourteen-person Bitterglass expedition, leaving ten original members (nine expedition survivors plus one who did not deploy); five recruits bring the band back to fifteen. Four later die at Rime-Hollow Gulch; four replacements restore the Day-1 strength to fifteen. The historical roster therefore includes twenty-four distinct people across the full period, while the current party strength is fifteen. No individual names or further casualty totals are invented.
 
-## 6. Full operational ledger
+## 6. Campaign continuation integration
+
+The later pursuit of Bastian Harrow is a separate, player-contingent campaign chain documented in `manuscript/character-development/expanded-journeys/47-the-ice-and-blood-reckoning.md`. It begins no earlier than Campaign Day 15, after the existing Day-14 Counter-Watch dispatch. Native Godot state is owned by `CampaignState.halvar_reckoning`; the single external party is represented by `CampaignPartyManager` and `WorldPartySim`. Neither system may enlist the Unpardoned into a sovereign muster, move Halvar inside the Domain without a writ, change his permanent Day-1 injuries or pre-resolve Harrow's death and the Warden's identity.
+
+The band-state equation includes Halvar himself: fit + wounded + separated + dead = fifteen. Any acute injury to Halvar therefore reduces the count of fit members within the same fifteen-person group; it is not a sixteenth slot.
+
+## 7. Full operational ledger
 
 The machine-readable ledger is exported as `HALVAR_GARAMOV_OPERATIONAL_LEDGER` from `game/halvar-garamov-canon.js`. Its twelve anchors are:
 

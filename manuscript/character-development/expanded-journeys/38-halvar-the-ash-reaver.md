@@ -66,6 +66,10 @@ Halvar believes the Sewn-Manifest Courier made Harrow more cautious and may have
 
 The story’s unresolved question is whether Halvar can accept a lawful process that may leave Harrow alive for longer than he can bear. The player’s choices determine whether he becomes a source, a reluctant ally, a continuing independent actor or a danger to the Domain’s peace.
 
+### VII. Campaign continuation
+
+The Day-1 report, optional Frostgate Outer Hall meeting and evidence-bounded relationship choices above remain the opening contact, not an already-started hunt. The later seven-event pursuit is documented in [Volume XLVII — The Ice-and-Blood Reckoning](./47-the-ice-and-blood-reckoning.md) and begins no earlier than Campaign Day 15, after the existing Day-14 Counter-Watch dispatch. It does not rewrite the opening message, force a meeting, resolve the Warden's identity or override the player's choice to accept, limit or decline contact.
+
 ### Continuity checklist
 
 - Roderan’s execution remains at Eldar age fifteen, under Arveth II and Harrow’s joint order.

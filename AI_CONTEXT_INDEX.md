@@ -7,6 +7,15 @@ Consult this map after `AGENTS.md` and `GEMINI.md` to jump directly to authorita
 - **One-Click Windows Launcher:** `PLAY_BLACK_WARRANT_3D.bat`
 - **Architecture & Error Memory:** `black_warrant_godot/ARCHITECTURE.md`, `black_warrant_godot/KNOWLEDGE_BASE.md`, `black_warrant_godot/VISUAL_STYLE.md`
 
+## Halvar / The Ice-and-Blood Reckoning
+- **Authoritative story:** `manuscript/character-development/expanded-journeys/47-the-ice-and-blood-reckoning.md`
+- **Campaign state, seven dispatches and save migration:** `black_warrant_godot/scripts/campaign_state.gd`
+- **In-game dossier and dispatch choices:** `black_warrant_godot/scripts/main_ui.gd`, `black_warrant_godot/ui/hud/campaign_hud.gd`
+- **Single 15-person actor and legacy migration:** `black_warrant_godot/src/strategy/campaign_party_manager.gd`, `black_warrant_godot/src/overworld/world_party_sim.gd`
+- **Regression suite:** `black_warrant_godot/tests/test_halvar_reckoning.gd`
+
+The chain starts no earlier than Day 15, after the existing Day 14 Counter-Watch dispatch; it leaves Harrow alive and the Warden unnamed at the end of the initial seven stages. Keep Halvar's existing injuries and private Domain-border oath, exactly fifteen Unpardoned places, zero Black Banner enlistment, and Rovan III's non-involvement in Arveth-era crimes. Do not add a parallel quest, relationship or secret-memory engine.
+
 ## Task-to-File Navigation
 | Domain | Primary Files |
 |---|---|

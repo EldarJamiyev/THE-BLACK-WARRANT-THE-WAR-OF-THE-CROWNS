@@ -35,7 +35,7 @@ func initialize_default_parties(settlements_by_id: Dictionary, routes: Array) ->
 		["retinue_solon", "Arch-Prelate Solon's Legation", "retinue", "lumenhold", false, 64, ["lumenhold", "valedorn_city", "thornhall"], 0.78],
 		["messenger_elector_west", "High Throne Sealed Courier", "messenger", "valedorn", false, 12, ["valedorn_city", "greybridge", "frostgate"], 0.35],
 		["messenger_ashen_south", "Ashen Diplomatic Dispatch", "messenger", "ashen", false, 14, ["aurevannis", "lumenhold", "valedorn_city"], 0.60],
-		["raider_northern_pass", "Northern Border Raiders", "raider", "hostile", true, 54, ["greybridge", "frostgate", "thornwell"], 0.42],
+		["unpardoned_halvar", "The Unpardoned — Halvar Garamov", "warband", "unaffiliated", false, 15, ["wolfhaven", "rimegard"], 0.35],
 		["raider_ashen_vanguard", "Ashen Marches Skirmishers", "raider", "ashen", true, 76, ["aurevannis", "thornhall", "greybridge"], 0.28],
 		["raider_frostspire_wolves", "Frost-Spire Freebooters", "raider", "hostile", true, 48, ["frostspire_bastion", "wolfhaven", "greybridge"], 0.68],
 		["raider_steppe_outriders", "Steppe Border Outriders", "raider", "khagan", true, 62, ["kara_kuduk", "altai_bazar", "thornhall"], 0.50],
@@ -82,7 +82,7 @@ func initialize_default_parties(settlements_by_id: Dictionary, routes: Array) ->
 
 		var kind: String = str(spec[2])
 		var spd: float = 0.12 if kind == "messenger" else (0.065 if kind == "caravan" else (0.095 if kind == "raider" else 0.082))
-		parties.append({
+		var party_record: Dictionary = {
 			"id": str(spec[0]),
 			"name": str(spec[1]),
 			"kind": kind,
@@ -95,7 +95,85 @@ func initialize_default_parties(settlements_by_id: Dictionary, routes: Array) ->
 			"progress": float(spec[7]),
 			"speed": spd,
 			"cooldown": 0.0
+		}
+		if str(spec[0]) == "unpardoned_halvar":
+			party_record["faction"] = "unpardoned"
+			party_record["member_count"] = 15
+			party_record["fit_count"] = 15
+			party_record["wounded_count"] = 0
+			party_record["separated_count"] = 0
+			party_record["dead_count"] = 0
+			party_record["halvar_wounded"] = false
+			party_record["independent_actor"] = true
+			party_record["hunt_target_id"] = "bastian_harrow"
+			party_record["domain_border_oath"] = true
+			party_record["domain_entry_permit"] = false
+			party_record["operational_status"] = "shadow_watch"
+		parties.append(party_record)
+	_normalize_halvar_party(settlements_by_id)
+
+func _normalize_halvar_party(settlements_by_id: Dictionary) -> void:
+	var target_index: int = -1
+	for idx: int in range(parties.size()):
+		var party_id: String = str(parties[idx].get("id", ""))
+		if party_id in ["unpardoned_halvar", "raider_northern_pass"]:
+			target_index = idx
+			break
+	if target_index < 0:
+		if parties.size() >= PARTY_COUNT_TARGET or not settlements_by_id.has("wolfhaven") or not settlements_by_id.has("rimegard"):
+			return
+		parties.append({
+			"id": "unpardoned_halvar",
+			"name": "The Unpardoned — Halvar Garamov",
+			"kind": "warband",
+			"polity_id": "unaffiliated",
+			"faction": "unpardoned",
+			"hostile": false,
+			"strength": 15,
+			"member_count": 15,
+			"fit_count": 15,
+			"wounded_count": 0,
+			"separated_count": 0,
+			"dead_count": 0,
+			"halvar_wounded": false,
+			"independent_actor": true,
+			"hunt_target_id": "bastian_harrow",
+			"domain_border_oath": true,
+			"domain_entry_permit": false,
+			"operational_status": "shadow_watch",
+			"route": ["wolfhaven", "rimegard"],
+			"hop_idx": 0,
+			"dir": 1,
+			"progress": 0.35,
+			"speed": 0.082,
+			"cooldown": 0.0
 		})
+		return
+	var record: Dictionary = parties[target_index]
+	record["id"] = "unpardoned_halvar"
+	record["name"] = "The Unpardoned — Halvar Garamov"
+	record["kind"] = "warband"
+	record["polity_id"] = "unaffiliated"
+	record["faction"] = "unpardoned"
+	record["hostile"] = false
+	record["strength"] = 15
+	record["member_count"] = 15
+	record["fit_count"] = maxi(0, int(record.get("fit_count", 15)))
+	record["wounded_count"] = maxi(0, int(record.get("wounded_count", 0)))
+	record["separated_count"] = maxi(0, int(record.get("separated_count", 0)))
+	record["dead_count"] = maxi(0, int(record.get("dead_count", 0)))
+	record["halvar_wounded"] = bool(record.get("halvar_wounded", false))
+	record["independent_actor"] = true
+	record["hunt_target_id"] = "bastian_harrow"
+	record["domain_border_oath"] = true
+	record["domain_entry_permit"] = false
+	record["operational_status"] = "shadow_watch"
+	record["route"] = ["wolfhaven", "rimegard"]
+	record["hop_idx"] = 0
+	record["dir"] = 1
+	record["progress"] = clampf(float(record.get("progress", 0.35)), 0.05, 0.95)
+	record["speed"] = 0.082
+	record["cooldown"] = 0.0
 
 func step_parties(dt_hours: float, is_winter: bool, campaign_day: int, settlements_by_id: Dictionary) -> Array[String]:
 	## Advances all living AI parties along their corridors and returns new Epistemic road rumors/events.
@@ -210,3 +288,4 @@ func deserialize(data: Dictionary, settlements_by_id: Dictionary, routes: Array)
 		if pv is Dictionary:
 			parties.append((pv as Dictionary).duplicate(true))
 	contested_roads = (data.get("contested_roads", {}) as Dictionary).duplicate(true) if typeof(data.get("contested_roads")) == TYPE_DICTIONARY else {}
+	_normalize_halvar_party(settlements_by_id)
