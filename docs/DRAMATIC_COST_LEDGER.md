@@ -6,6 +6,12 @@
 
 A cost is recorded only when an authoritative canon source names it. Where a victory's cost is not recorded, the entry is marked **open**, not assumed to be zero and not filled with a convenient tragedy. A scene may add texture, dialogue and a character's immediate reasoning only within known facts and an explicitly bounded viewpoint.
 
+## Pre-campaign political and commercial conflicts
+
+| Event | Established achievement or decision | Confirmed cost / consequence | Scene-level debt and limits |
+|---|---|---|---|
+| War of the High Pass and the Deep Keel | Empress Yseld Avarenne and Sea-Empress Ysra Hald fought for five years and seven months during King Aldric III's reign; Aldric's armistice ended the general armed contest several months before his death on Campaign Day 1. | Hundreds of Avarrans and hundreds of Skelders were killed across road clashes, harbour fighting, boarding actions, imprisonment, exposure and failed supply movements. Surviving casualty and compensation returns remain incomplete. | Preserve the cumulative scale without inventing an exact total, named casualties or a single decisive massacre. Distinguish this formal Avarra–Skeld war from the later Hakon–Elsbeth commercial aftershock and the playable Day 82–95 Four Ledgers chain. |
+
 ## Established operations and their recorded costs
 
 | Event | Established achievement or decision | Confirmed cost / consequence | Scene-level debt and limits |
