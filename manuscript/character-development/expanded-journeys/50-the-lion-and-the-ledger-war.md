@@ -127,6 +127,18 @@ Maerwynn hears the name of the merchant who organized it. He had previously decl
 
 ---
 
+## Additional conditional scene knots
+
+These scenes may be placed inside the five stages when their prerequisites occur. They are not extra mandatory dispatches and do not create a new historical fact at campaign start.
+
+**The Empty Place.** At a formal hearing, the seating clerk places Maerwynn below the precedence she expects. The arrangement may be an administrative convention, not a royal insult. Isolde notices the effect but does not stop the hearing to protect a rival's pride. Maerwynn remembers the chair, the clerk's damp fingers on the seating slip and the witnesses who saw her accept it. Later she can use the incident as a status argument; she cannot honestly call it proof of a constitutional wrong.
+
+**The Letter Kept.** Maerwynn receives a copy of correspondence suggesting that one of her intermediaries has explored terms with the Queen's administration. The letter establishes contact, not betrayal or a completed bargain. She does not confront the intermediary at dinner. She folds the paper along its old crease, places it beside the household accounts and asks for the intermediary's obligations to be reviewed. The choice risks losing a useful agent through suspicion; it also prevents Maerwynn from treating a single letter as a confession.
+
+**The Unfinished Settlement.** After the archive comparison, Isolde offers a compromise that preserves defined Solmere privileges only where their associated obligations can be audited and enforced. Maerwynn sees the trap: accepting acknowledges the Queen's power to define the conditions; refusing makes it harder to claim she wants a workable constitutional settlement. Neither response automatically ends the rivalry. If she accepts, the cost is continuing accountability. If she refuses, the cost is an increasingly narrow coalition. The player must not select either answer on her behalf.
+
+---
+
 ## Adversarial continuity and consequence tests
 
 - Isolde cannot simply arrest Maerwynn without lawful grounds; an arbitrary arrest can turn a claimant into a symbol of royal oppression.
