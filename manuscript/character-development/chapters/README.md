@@ -8,7 +8,7 @@ A chapter is registered as complete only when its current file exists on main, e
 
 | Character / viewpoint | Controlling viewpoint | Saved words | Status |
 |---|---|---:|---|
-| [01 — Aliya Garamov (born Jamiyeva)](./01-aliya-the-rose-against-the-black-stone.md) | Aliya Garamov (born Jamiyeva) | 10,029 | complete |
+| [01 — Aliya Garamov (born Jamiyeva)](./01-aliya-the-rose-against-the-black-stone.md) | Aliya Garamov (born Jamiyeva) | 10,032 | complete |
 | [02 — Serella Garamov](./02-serella-the-keeper-of-the-register.md) | Serella Garamov | 14,620 | complete |
 | [03 — Eldar Garamov — The Weight of the Black Stone](./03-eldar-the-weight-of-the-black-stone.md) | Eldar Garamov | 16,603 | complete |
 | [04A — Cassian Garamov — The Price of a Secret](./04-cassian-the-price-of-a-secret.md) | Cassian Garamov | 15,724 | complete |
@@ -18,7 +18,7 @@ A chapter is registered as complete only when its current file exists on main, e
 | [07 — Caelia Varden](./07-caelia-the-falcon-at-the-final-switchback.md) | Caelia Varden | 10,526 | complete |
 | [08 — Severic Nhal](./08-severic-the-debt-of-silence.md) | Severic Nhal | 10,513 | complete |
 | [09 — Odran Voss](./09-odran-voss-the-cost-of-knowing.md) | Odran Voss | 10,872 | complete |
-| [10 — Aliya Garamov (born Jamiyeva) — The Authority of Her Own Name](./10-aliya-the-authority-of-her-own-name.md) | Aliya Garamov (born Jamiyeva) | 12,851 | complete |
+| [10 — Aliya Garamov (born Jamiyeva) — The Authority of Her Own Name](./10-aliya-the-authority-of-her-own-name.md) | Aliya Garamov (born Jamiyeva) | 12,857 | complete |
 | [11 — Lucien Veyne](./11-lucien-veyne-the-human-measure.md) | Lucien Veyne | 10,888 | complete |
 | [12 — Emperor Darius Varkhan](./12-darius-varkhan-the-iron-weight-of-order.md) | Emperor Darius Varkhan | 21,916 | complete |
 | [13 — Cedric Ravenshield](./13-cedric-ravenshield-the-oath-that-must-think.md) | Cedric Ravenshield | 12,814 | complete |
