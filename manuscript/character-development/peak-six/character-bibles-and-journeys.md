@@ -382,3 +382,8 @@ Edran returns to a household whose accounts, relationships and daily habits have
 6. Tavren and Edran do not automatically know each other's private thoughts.
 7. House Sarven remains a minor Steppe household, not a new realm.
 8. No character's future ending is predetermined.
+
+
+## Haldor Skarn — full-length manuscript completion
+
+[**Chapter 27 — The Harbour That Remains Open**](../chapters/27-haldor-skarn-the-harbour-that-remains-open.md) is a 14,390-word pre-campaign, third-person-limited viewpoint. It develops the berth, tide, quay repair and Articles dispute without repeating **The Chair Moved Three Inches**. Haldor's variable chronic inflammatory joint condition remains physician-described, with no modern diagnosis, cure, cognitive decline, incapacity or succession trigger. The chapter preserves his local Harbour Jarl authority and does not grant him an independent fleet or command of the Cove garrison.
