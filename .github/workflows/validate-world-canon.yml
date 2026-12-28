@@ -31,3 +31,6 @@ jobs:
       - name: Run Four Ledgers GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_four_ledgers.gd -gexit
+      - name: Run Black Stair Rivalry GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_black_stair_rivalry.gd -gexit

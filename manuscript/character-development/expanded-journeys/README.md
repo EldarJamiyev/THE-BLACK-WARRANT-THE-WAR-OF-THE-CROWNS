@@ -304,3 +304,10 @@ The scenes use existing characters and distinguish authority from proximity, a f
 
 King Aldric III's armistice is pre-Day-1 history and ends the general armed contest months before his established death. The posthumous campaign is a player-contingent Day 82/88/95 dispatch chain, gated by actual travel to Blackthorne Keep, Kraken's Reach and Frostgate. The 640-tonne, eleven-barge manifest is unchanged; stock is credited only after a measured Frostgate receipt. The day-88 confrontation is a strategic dispatch, not a false coastal Battle3D scene. The new Archive card is linked to the existing participants' dossiers; no character relationship scores, Elector pledges, troops, jurisdiction or Domain access are changed automatically.
 
+
+## Campaign-contingent imperial–constitutional rivalry — Volume LII
+
+[**LII — The War of the Black Stair**](./52-the-war-of-the-black-stair.md) develops the six-stage strategic rivalry between Mahir Qadren, the Ashen Empire's Sword That Reads, and Lord Lucien Veyne, Eldar Garamov's Master of Strategic and Political Counsel. The campaign tests Greybridge's engineering and crossing limits, civilian and military manifests, the live granary balance, Lucien's private Vane Garamov education, the civilian costs embedded in Mahir's operational model and Eldar's final sovereign gate decision.
+
+The live chain begins no earlier than Campaign Day 60 after the seven-stage Halvar Reckoning and advances no earlier than nine days after each player choice. It uses the existing CampaignState dispatch, Chronicle, obligation-ledger, Archive and v6 save paths. Selected relief issues deduct from physical grain; orders and forecasts never become received stock. The private mentorship is disclosed only through the player's private question. The arc adds no relationship score, troop strength, command authority, Elector vote, treaty, automatic passage right, battle result or predetermined end to the war. Mahir and Lucien remain formidable, fallible advisers; Darius and Eldar retain sovereign decision authority.
+
