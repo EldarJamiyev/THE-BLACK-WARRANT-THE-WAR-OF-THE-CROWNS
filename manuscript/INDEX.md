@@ -115,3 +115,7 @@ The source audit has identified 98 Part I files with 96 distinct legacy numeric 
 ## Supplemental six-character campaign cycle
 
 - [**Volume LVIII — The Winter Ledger: Six Offices Under Material Pressure**](./character-development/expanded-journeys/58-the-winter-ledger.md): six player-contingent character arcs for Seraphine Ashford, Amara Garam, the Bitterglass Custody Warden, Corvin Garamov, Torren Reed and Sela Fen. It begins after the existing seven-stage Halvar reckoning, preserves the Warden's player-facing anonymity until two-source verification, and uses the existing Godot v6 dispatch, Chronicle, Archive and dossier systems without new resources, units, routes, jurisdiction or predetermined outcomes.
+
+
+## Supplemental eight-character winter campaign
+- [**Volume LIX — The Winter of Broken Measures**](./character-development/expanded-journeys/59-the-winter-of-broken-measures.md): five player-contingent decisions for Bastian Harrow, Evelyne Marcell, Gareth Blackthorn, Halric Voss, Brenna Wolfwalker, Aldous Barrowman, Roland Ashcombe and Tristan Valehart. It builds on the existing Whitebarrow restitution claim and Crowglass tracker knowledge, uses material condition and documentary provenance instead of a universal conspiracy, and keeps existing resource, authority, route and save invariants.
