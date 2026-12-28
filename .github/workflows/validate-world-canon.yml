@@ -28,15 +28,15 @@ jobs:
       - name: Run Sanctuary Cold War GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_sanctuary_cold_war.gd -gexit
+      - name: Run Four Ledgers GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_four_ledgers.gd -gexit
       - name: Run Halvar Reckoning GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_halvar_reckoning.gd -gexit
       - name: Run Valedorn Rivalry GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_valedorn_rivalry.gd -gexit
-      - name: Run Four Ledgers GUT regression suite
-        working-directory: black_warrant_godot
-        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_four_ledgers.gd -gexit
       - name: Run Black Stair Rivalry GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_black_stair_rivalry.gd -gexit
