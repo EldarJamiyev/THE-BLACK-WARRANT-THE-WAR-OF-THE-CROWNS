@@ -675,3 +675,18 @@ The runtime follows existing dispatch, Chronicle, parley, Archive and save-versi
 [**Chapter 27 — The Price of a Final Word**](../manuscript/character-development/chapters/27-ilyan-serat-the-price-of-a-final-word.md) is an 11,305-word pre-campaign, third-person-limited viewpoint manuscript. It completes the existing Peak Six literary deliverable without pre-deciding Ilyan's later campaign translation dilemma. Four other Peak Six full-length viewpoint manuscripts remain outstanding.
 
 **Archive and state identity:** Ten Witnesses is Archive `ext_1080`; the Black Stair follow-through remains `ext_1079`. Both use the existing save-version-6 state and must remain separately linked.
+
+
+## Volume LXII — The Lines They Refuse to Cross
+
+**Roster:** Marshal Severan Korr, Garran Veld, Ser Malcolm Greymark, Ser Gareth Blackthorn, Lord Roderic Vale, Master Benedict Crownhall, Ser Oswin Fletcher, Ser Brynn Calder, Grand Constable Hadran Keld and Jarl Haldor Skarn.
+
+The follow-on story cycle uses the existing Ten Witnesses `CampaignState` machinery: three stages per character, three choices per stage, four-day minimum intervals, existing settlement gates, serialized choice history, named counterparties and obligation records. The first eligibility days run from Day 238 through Day 346. Severan's already-established Day 41 Frostgate and Day 48 Greybridge milestones are referenced retrospectively and are not rewritten.
+
+**Seven-axis direction:** Garran's temper is tested by Guest Right; Malcolm's pride by jurisdictional limits; Gareth's standards by the difference between a body and a technique; Roderic's command by actual horse readiness; Benedict's accuracy by incomplete proof of payment; Oswin's confidence by untested stock; Brynn's symbolic duty by signal visibility and bearer safety; Severan's professional identity by incomplete operational information; Hadran's duty by a legal frontier; and Haldor's authority by bounded delegation. Each story has a legitimate opposing position and an outcome that can remain partial.
+
+**Invariant ledger:** Domain security (700), the 1,000 sworn Banner, Garam Imperial Army and Ashen Host remain distinct. Cavalry and horsemaster billets and campaign mounts are not double-counted. Oswin's 18,000-arrow and reserve-equipment values remain targets, not added stock. Benedict does not control treasury allocation; Ysabet does. Gareth's three lost fingers remain permanent and do not grant him Edran's Academy or Aldwin's formation authority. Brynn remains standard-bearer, not field commander. Hadran requires Eldar's express permission and bounded mission scope for Domain entry. Haldor remains a local Jarl under the Articles, without independent fleet, garrison command, automatic succession, cure or incapacity. The 90 choices cost no SM and create no resources, units, routes, treaties, relationships, Elector changes, legal findings or predetermined battle outcomes.
+
+**Runtime and Archive:** `black_warrant_godot/scripts/campaign_state.gd` extends the existing `ten_character_story_state`; the original Ten Witnesses remains `ext_1080`, and this follow-on set is `ext_1081`. `black_warrant_godot/tests/test_ten_character_stories.gd` validates all 20 arcs. Save version remains 6, and older saves are not retroactively interrupted by new arcs.
+
+**Haldor manuscript:** [Chapter 28 — The Harbour That Remains Open](../manuscript/character-development/chapters/28-haldor-skarn-the-harbour-that-remains-open.md), 14,390 words. This is separate from the existing **The Chair Moved Three Inches** vignette.

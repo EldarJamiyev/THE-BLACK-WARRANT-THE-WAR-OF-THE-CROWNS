@@ -38,6 +38,16 @@ func _location_for(arc_id: String, stage: int) -> String:
 		"dain_orrow": return "tiravel"
 		"haakon_greywake": return "krakens_reach"
 		"ilyan_serat": return "silvercross"
+		"severan_korr": return "frostgate" if stage == 0 else "greybridge"
+		"garran_veld": return "thornhall" if stage != 1 else "stags_leap"
+		"malcolm_greymark": return "blackthorne_keep" if stage != 1 else "wolfcross"
+		"gareth_blackthorn": return "blackthorne_keep"
+		"roderic_vale": return "frostgate" if stage == 1 else "blackthorne_keep"
+		"benedict_crownhall": return "blackthorne_keep"
+		"oswin_fletcher": return "wolfcross" if stage == 1 else "blackthorne_keep"
+		"brynn_calder": return "blackthorne_keep" if stage == 0 else ("frostgate" if stage == 1 else "greybridge")
+		"hadran_keld": return "rimegard"
+		"haldor_skarn": return "seawolf_cove"
 	return ""
 
 func _arc_state(arc_id: String) -> Dictionary:
@@ -133,11 +143,14 @@ func test_all_ten_arcs_complete_three_stages_and_preserve_global_invariants() ->
 	var relations_before: Dictionary = CampaignState.polity_relations.duplicate(true)
 	var elector_before: Dictionary = CampaignState.elector_standings.duplicate(true)
 	var pledges_before: int = CampaignState.electors_pledged
-	var expected: Array[String] = ["torvan_keld", "alistair_penrose", "hugh_fenmere", "edric_stoneward", "garrick_morn", "caelia_varden", "khasar_tegin", "dain_orrow", "haakon_greywake", "ilyan_serat"]
+	var expected: Array[String] = ["torvan_keld", "alistair_penrose", "hugh_fenmere", "edric_stoneward", "garrick_morn", "caelia_varden", "khasar_tegin", "dain_orrow", "haakon_greywake", "ilyan_serat", "severan_korr", "garran_veld", "malcolm_greymark", "gareth_blackthorn", "roderic_vale", "benedict_crownhall", "oswin_fletcher", "brynn_calder", "hadran_keld", "haldor_skarn"]
 	var first_days: Dictionary = {
 		"torvan_keld": 190, "alistair_penrose": 194, "hugh_fenmere": 198,
 		"edric_stoneward": 202, "garrick_morn": 206, "caelia_varden": 210,
-		"khasar_tegin": 214, "dain_orrow": 218, "haakon_greywake": 222, "ilyan_serat": 226
+		"khasar_tegin": 214, "dain_orrow": 218, "haakon_greywake": 222, "ilyan_serat": 226,
+		"severan_korr": 238, "garran_veld": 250, "malcolm_greymark": 262,
+		"gareth_blackthorn": 274, "roderic_vale": 286, "benedict_crownhall": 298,
+		"oswin_fletcher": 310, "brynn_calder": 322, "hadran_keld": 334, "haldor_skarn": 346
 	}
 	for arc_id: String in expected:
 		for stage: int in range(3):
@@ -207,6 +220,11 @@ func test_legacy_save_missing_new_state_is_not_backfilled_retroactively() -> voi
 		var state: Dictionary = arcs.get(arc_id, {}) as Dictionary
 		assert_eq(int(state.get("stage", -1)), 3)
 		assert_eq(str(state.get("status", "")), "legacy_migrated_not_retroactive")
+	var new_arc_ids: Array[String] = ["severan_korr", "garran_veld", "malcolm_greymark", "gareth_blackthorn", "roderic_vale", "benedict_crownhall", "oswin_fletcher", "brynn_calder", "hadran_keld", "haldor_skarn"]
+	for arc_id: String in new_arc_ids:
+		var new_state: Dictionary = (migrated.get("arcs", {}) as Dictionary).get(arc_id, {}) as Dictionary
+		assert_eq(int(new_state.get("stage", -1)), 0, "A legacy save on Day 230 must not backfill a future arc.")
+		assert_eq(str(new_state.get("status", "")), "not_started")
 	assert_true(CampaignState.deserialize_state(backup))
 
 func test_new_campaign_resets_ten_character_story_progress() -> void:

@@ -1,6 +1,6 @@
 # Peak Six — Original Character Expansion
 
-**Status:** Integrated character foundations, six original pre-campaign vignettes, six supplemental lived-in scenes and 18 live player-contingent event stages; Rhela Taryn's and Ilyan Serat's full-length viewpoint chapters are registered; four full-length viewpoint manuscripts remain outstanding. 
+**Status:** Integrated character foundations, six original pre-campaign vignettes, six supplemental lived-in scenes and 18 live player-contingent event stages; Rhela Taryn's, Ilyan Serat's and Haldor Skarn's full-length viewpoint chapters are registered; three full-length viewpoint manuscripts remain outstanding. 
 **Campaign horizon:** Day 1 · Late Autumn · 06:00.  
 **World boundary:** Seven empires, thirteen polities and existing settlement manifest remain unchanged.
 
@@ -71,8 +71,13 @@ The six Peak Six characters now have a second authored scene each, focused on or
 
 The five conditional arcs in [Volume XXXIX — The Crowns at the Threshold](../expanded-journeys/39-the-crowns-at-the-threshold.md) and the six Peak Six arcs are wired into the existing authored-event expansion. Together they add 33 authored stages and 99 choices, retaining existing branch flags, NPC consequences, Chronicle entries and save/load paths. No parallel quest system, new population, office, settlement, force or campaign outcome is created.
 
-Rhela's 13,346-word Chapter 26 and Ilyan's 11,305-word Chapter 27 are complete and registered. Four Peak Six long-form manuscripts remain the outstanding editorial gate.
+Rhela's 13,346-word Chapter 26, Ilyan's 11,305-word Chapter 27 and Haldor's 14,390-word Chapter 28 are complete and registered. Three Peak Six long-form manuscripts remain the outstanding editorial gate.
 
 ## Full-length viewpoint completion — Ilyan Serat
 
 [27 — The Price of a Final Word](../chapters/27-ilyan-serat-the-price-of-a-final-word.md) is an 11,305-word, pre-campaign third-person-limited chapter. It completes Ilyan's literary backlog without changing his player-contingent campaign stages, court jurisdiction, treaty status, office or political allegiance.
+
+
+## Full-length viewpoint completion — Haldor Skarn
+
+[28 — The Harbour That Remains Open](../chapters/28-haldor-skarn-the-harbour-that-remains-open.md) is a 14,390-word pre-campaign, third-person-limited chapter. It develops a harbour decision under the Articles of the Sea and preserves Haldor's local authority, variable physician-described condition and bounded delegation. It does not replace **The Chair Moved Three Inches**, create a successor or grant him command of the Cove garrison or an independent fleet.
