@@ -186,9 +186,9 @@ func test_archive_record_and_character_links_preserve_offices_and_story_boundari
 		assert_eq(str(card.get("recordKind", "")), "campaign-story-architecture")
 		assert_true((card.get("entityIds", []) as Array).has("aurelian_ix"))
 		assert_true((card.get("entityIds", []) as Array).has("halric_sorne"))
-		assert_true((card.get("locationIds", []) as Array).has("frostgate"))
+		assert_true((card.get("locationIds", []) as Array).has("frostgate_outer_hall"))
 		var entry: String = (str(card.get("entry", "")) + " " + str(card.get("keys", ""))).to_lower()
-		for required: String in ["three-stage", "where was god", "field names ledger", "no automatic relationship", "no elector vote", "no domain-scale war"]:
+		for required: String in ["three-stage", "where was god", "field names ledger", "no automatic relationship-score delta", "no elector vote", "no domain-scale war"]:
 			assert_true(entry.contains(required), "Archive record must preserve the story boundary: %s" % required)
 	assert_true(found, "The in-game Sovereign Archive must expose the new relationship arc.")
 
