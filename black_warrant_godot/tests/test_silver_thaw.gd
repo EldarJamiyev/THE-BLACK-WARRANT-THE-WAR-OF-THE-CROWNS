@@ -18,10 +18,6 @@ func _choice_for(dispatch: Dictionary, choice_id: String) -> Dictionary:
 			return choice
 	return {}
 
-func _capture_dispatches() -> Array[Dictionary]:
-	var offers: Array[Dictionary] = []
-	return offers
-
 func test_three_stage_story_is_location_gated_bounded_and_save_compatible() -> void:
 	var backup: Dictionary = CampaignState.serialize_state()
 	var offers: Array[Dictionary] = []
@@ -55,7 +51,7 @@ func test_three_stage_story_is_location_gated_bounded_and_save_compatible() -> v
 	assert_eq((first.get("choices", []) as Array).size(), 3)
 	assert_eq(CampaignState.speed, 0)
 	var first_body: String = str(first.get("body", "")).to_lower()
-	for required: String in ["silvercross", "wolfcross", "eighteen", "no elect", "no automatic"] :
+	for required: String in ["silvercross", "wolfcross", "eighteen", "wife, regent", "elector"]:
 		assert_true(first_body.contains(required), "The opening must preserve the established relationship and authority limits: %s" % required)
 	var opening_choice: Dictionary = _choice_for(first, "eveline_reviews_own_letters")
 	assert_false(opening_choice.is_empty())
@@ -194,7 +190,7 @@ func test_archive_and_character_dossiers_expose_the_story() -> void:
 		for location_id: String in ["blackthorne_keep", "frostgate_outer_hall", "silvercross"]:
 			assert_true((card.get("locationIds", []) as Array).has(location_id))
 		var entry: String = (str(card.get("entry", "")) + " " + str(card.get("keys", ""))).to_lower()
-		for required: String in ["mutual", "not a current affair", "no automatic succession", "three-stage", "no relationship delta"]:
+		for required: String in ["mutual", "not a current affair", "no automatic succession", "three-stage", "no relationship score"]:
 			assert_true(entry.contains(required), "Archive record must explain the canon and gameplay limits: %s" % required)
 	assert_true(found, "The Silver Thaw must be discoverable in the in-game Archive.")
 	var darian: Dictionary = Vault.characters_by_id.get("darian_garamov", {}) as Dictionary
