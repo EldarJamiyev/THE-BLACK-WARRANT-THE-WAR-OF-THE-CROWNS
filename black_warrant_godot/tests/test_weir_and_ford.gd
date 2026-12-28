@@ -147,6 +147,7 @@ func test_three_stage_chain_respects_day_location_evidence_cost_and_save() -> vo
 	assert_true(final_body.contains("No option changes the war declaration"))
 	var final_choice: Dictionary = _find_choice(final_dispatch, "final_request_seasonal_hearing")
 	assert_false(final_choice.is_empty())
+	var location_before_final_choice: String = CampaignState.player_location_id
 	CampaignState.resolve_dispatch_choice(final_choice)
 
 	assert_eq(int(CampaignState.weir_ford_state.get("stage", -1)), CampaignState.WEIR_FORD_STAGE_COUNT)
@@ -162,8 +163,7 @@ func test_three_stage_chain_respects_day_location_evidence_cost_and_save() -> vo
 	assert_eq(CampaignState.elector_standings, standings_before)
 	assert_eq(CampaignState.character_trust, trust_before)
 	assert_eq(CampaignState.polity_relations, relations_before)
-	assert_eq(CampaignState.player_location_id, "blackthorne_keep")
-	assert_ne(CampaignState.player_location_id, location_before, "The test itself moved the player; the story did not teleport them.")
+	assert_eq(CampaignState.player_location_id, location_before_final_choice, "The story does not teleport the player.")
 	assert_eq(CampaignState.SAVE_VERSION, 6)
 
 	var completed_save: Dictionary = CampaignState.serialize_state()
@@ -196,7 +196,7 @@ func test_legacy_and_malformed_state_migrate_without_forging_evidence() -> void:
 		"choice_history": [{"stage": 0, "day": 1, "choice_id": "invented_water_right"}],
 		"obligation_ledger": [{"stage": 0, "day": 1, "holder": "", "entry": "forged"}]
 	})
-	assert_eq(int(malformed.get("stage", -1)), CampaignState.WEIR_FORD_STAGE_COUNT)
+	assert_eq(int(malformed.get("stage", -1)), 0, "A forged completion stage without a valid choice history is discarded.")
 	assert_eq(int(malformed.get("pending_stage", 0)), -1)
 	assert_eq(int(malformed.get("evidence_quality", -1)), 0, "Evidence is derived from valid recorded choices, never injected fields.")
 	assert_eq((malformed.get("choice_history", []) as Array).size(), 0)
