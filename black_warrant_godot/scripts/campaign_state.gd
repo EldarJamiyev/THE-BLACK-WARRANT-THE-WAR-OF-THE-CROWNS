@@ -1835,7 +1835,7 @@ func _valedorn_rivalry_parley_reply(char_id: String) -> String:
 				return "Queen Isolde leaves the widow's petition open on the table: \"Her dower is not an Elector's pledge. The court must hear her as a rights-holder, not as a useful name in somebody else's argument.\""
 			4:
 				return "Queen Isolde marks five separate headings in the archive schedule: \"Custody, collation, authentication, legal effect and Recognition are not the same finding. Four of seven Electors are still required.\""
-		return "Queen Isolde speaks with the measured restraint of an incumbent: \"The palace can keep its offices working. That does not make every royal record complete, or every constitutional question settled. The Electors must decide under the law.\""
+		return "Queen Isolde speaks with the measured restraint of an incumbent: \"The palace can keep its offices working. That does not make every royal record complete, or every constitutional question settled. Four of seven Electors are required for Recognition; the elder-line charter remains unresolved until the evidence and law are examined.\""
 	if char_id == "maerwynn_solmere":
 		match dialogue_stage:
 			0:
