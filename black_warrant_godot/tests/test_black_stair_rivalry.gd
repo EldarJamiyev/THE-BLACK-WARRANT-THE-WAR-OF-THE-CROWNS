@@ -120,7 +120,7 @@ func test_black_stair_rivalry_waits_for_prior_dispatches_and_resolves_six_costed
 		assert_eq(offers.size(), 1, "Follow-through stage %d should be offered after seven days at its location." % (offset + 6))
 		var dispatch: Dictionary = offers.pop_back()
 		assert_eq(str(dispatch.get("id", "")), "black_stair_rivalry_%02d" % (offset + 6))
-		assert_eq((dispatch.get("choices", []) as Array).size(), 4 if offset == 0 else 3)
+		assert_eq((dispatch.get("choices", []) as Array).size(), 7 if offset == 0 else 3)
 		var selected_choice: Dictionary = {}
 		for option_v: Variant in dispatch.get("choices", []) as Array:
 			var option: Dictionary = option_v as Dictionary
@@ -336,3 +336,43 @@ func test_black_stair_followup_archive_links_all_twelve_existing_characters_and_
 	assert_true(found, "The twelve-character continuation must be discoverable as Archive ext_1080.")
 	for character_id: String in required_characters:
 		assert_true(Vault.characters_by_id.has(character_id), "The dossier identity must already exist: %s." % character_id)
+
+
+func test_black_stair_keep_dispatch_exposes_beatrice_ysoria_and_nella_agency_without_expanding_offices() -> void:
+	var backup: Dictionary = CampaignState.serialize_state()
+	var offers: Array[Dictionary] = []
+	var capture := func(dispatch: Dictionary) -> void:
+		offers.append(dispatch.duplicate(true))
+	CampaignState.dispatch_offered.connect(capture)
+	CampaignState.campaign_day = 112
+	CampaignState.player_location_id = "blackthorne_keep"
+	CampaignState.black_stair_rivalry = CampaignState._default_black_stair_rivalry_state()
+	CampaignState.black_stair_rivalry["stage"] = 6
+	CampaignState.black_stair_rivalry["next_offer_day"] = 112
+	CampaignState.black_stair_rivalry["last_resolved_day"] = 105
+	CampaignState.black_stair_rivalry["choice_history"] = [{"stage": 5, "day": 105, "choice_id": "gate_remain_closed"}]
+	CampaignState.halvar_reckoning["stage"] = CampaignState.HALVAR_RECKONING_STAGE_COUNT
+	CampaignState.eighth_measure["stage"] = CampaignState.EIGHTH_MEASURE_STAGE_COUNT
+	CampaignState.valedorn_rivalry["pending_stage"] = -1
+	CampaignState.four_ledgers_state["pending_stage"] = -1
+	CampaignState.offer_black_stair_rivalry_dispatch()
+	assert_eq(offers.size(), 1)
+	var dispatch: Dictionary = offers.pop_back()
+	var required_choices: Array[String] = [
+		"beatrice_recorded_hours", "ysoria_compare_copies", "nella_personal_care_note"
+	]
+	for option_v: Variant in dispatch.get("choices", []) as Array:
+		var option: Dictionary = option_v as Dictionary
+		assert_eq(int(option.get("sm", 0)), 0)
+		assert_eq(int(option.get("grain", 0)), 0)
+		for choice_id: String in required_choices:
+			if str(option.get("black_stair_rivalry_choice", "")) == choice_id:
+				required_choices.erase(choice_id)
+	assert_true(required_choices.is_empty(), "All three household women need a real player-facing choice.")
+	var body: String = str(dispatch.get("body", ""))
+	assert_true(body.contains("Garran Holt"))
+	assert_true(body.contains("Ysabet Marlowe"))
+	assert_true(body.contains("not the chancery"))
+	assert_true(body.contains("not appointed keeper of linen"))
+	assert_true(CampaignState.deserialize_state(backup))
+	CampaignState.dispatch_offered.disconnect(capture)
