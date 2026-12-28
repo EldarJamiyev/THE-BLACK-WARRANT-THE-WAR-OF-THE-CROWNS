@@ -99,8 +99,10 @@ func test_five_stages_are_location_gated_ordered_and_resource_bounded() -> void:
 	dispatch = offers.pop_back()
 	assert_eq(str(dispatch.get("id", "")), "winter_broken_measures_01")
 	assert_true(str(dispatch.get("body", "")).contains("opened bale is suspect"))
-	CampaignState.resolve_dispatch_choice(_choice(dispatch, "preserve_tracks_no_pursuit"))
-	assert_eq(CampaignState.treasury_sm, treasury_before - 16)
+	assert_false(_choice(dispatch, "preserve_tracks_no_pursuit").is_empty(), "The no-pursuit branch must remain available.")
+	assert_false(_choice(dispatch, "request_brenna_consent").is_empty(), "Brenna's consent remains a separate choice.")
+	CampaignState.resolve_dispatch_choice(_choice(dispatch, "commission_daylight_trace"))
+	assert_eq(CampaignState.treasury_sm, treasury_before - 28)
 
 	CampaignState.campaign_day = 76
 	CampaignState.player_location_id = "frostgate_outer_hall"
@@ -108,9 +110,9 @@ func test_five_stages_are_location_gated_ordered_and_resource_bounded() -> void:
 	assert_eq(offers.size(), 1)
 	dispatch = offers.pop_back()
 	assert_eq(str(dispatch.get("id", "")), "winter_broken_measures_02")
-	assert_true(str(dispatch.get("body", "")).contains("No night pursuit was sent"))
+	assert_true(str(dispatch.get("body", "")).contains("paired daylight comparison records axle width"))
 	CampaignState.resolve_dispatch_choice(_choice(dispatch, "fund_neutral_collation"))
-	assert_eq(CampaignState.treasury_sm, treasury_before - 30)
+	assert_eq(CampaignState.treasury_sm, treasury_before - 42)
 
 	CampaignState.campaign_day = 81
 	CampaignState.player_location_id = "whitebarrow"
@@ -168,6 +170,7 @@ func test_legacy_saves_do_not_receive_a_retroactive_story() -> void:
 	assert_true(CampaignState.deserialize_state(backup))
 
 func test_all_eight_characters_are_dossier_linked_and_have_distinct_parley() -> void:
+	var backup: Dictionary = CampaignState.serialize_state()
 	var ids: Array[String] = [
 		"bastian_harrow", "evelyne_marcell", "gareth_blackthorn", "halric_voss",
 		"brenna_wolfwalker", "aldous_barrowman", "roland_ashcombe", "tristan_valehart"
@@ -195,3 +198,4 @@ func test_all_eight_characters_are_dossier_linked_and_have_distinct_parley() -> 
 	assert_true((rimegard.get("presentCharacters", []) as Array).has("bastian_harrow"))
 	assert_true((wolfcross.get("presentCharacters", []) as Array).has("brenna_wolfwalker"))
 	assert_true((whitebarrow.get("presentCharacters", []) as Array).has("aldous_barrowman"))
+	assert_true(CampaignState.deserialize_state(backup))
