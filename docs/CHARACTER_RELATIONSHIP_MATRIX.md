@@ -466,3 +466,19 @@ The three recurring records are Elira Garamov's fragmentary Field Names Ledger, 
 | Sela Fen ↔ Maelin Thornhart / Garran Veld / Aurelian IX | Medical neutrality, blood-feud demands and separate sanctuary jurisdiction compete over the same records and supplies. | A truthful triage record can protect patients while disappointing every authority. | Medical care does not adjudicate a feud or create joint jurisdiction; no patient outcome is guaranteed. |
 
 These connections are carried by the single player-contingent Winter Ledger cycle. They do not create numeric relationship deltas, private NPC memories, automatic trust, new commands or completed campaign outcomes.
+
+## Volume LXIV — The Price of the Causeway: professional pressure points
+
+These edges are authorial relationship directions surfaced in the ten dossiers. They are not pre-written trust, affection, loyalty, respect or resentment changes. The relationship-state system remains event-driven; a witnessed action must justify any later score change.
+
+| Relationship | Shared work | Durable conflict | Evidence that can change the relationship |
+|---|---|---|---|
+| Brynn Calder ↔ Tavian Rusk | Signals and field continuity | A visible standard cannot prove that separated files received it. | One lowers the Raven or halts a file for a reason the other can verify. |
+| Benedict Crownhall ↔ Garrick Morn | Receipts, claims and evidence custody | A payment entry and a witness statement prove different things. | Separate records corroborate timing without either officer exceeding his remit. |
+| Corvin Steelwright ↔ Edric Stoneward | Equipment and field works | Equipment serviceability does not certify a structure; a load report does not repair an item. | Each preserves the other's inspection boundary and credits the limit. |
+| Oswin Fletcher ↔ Roderic Vale | Ranged readiness and mounted reports | Local observation can be mistaken for an enemy strength estimate. | They label observation, inference and unknown separately. |
+| Seraphine Ashford ↔ Roderic Vale | Heavy-company readiness within cavalry-arm command | Company judgement and whole-arm readiness have different scopes. | Seraphine reports an unsafe company task; Roderic protects honest reporting without giving up arm command. |
+| Gareth Blackthorn ↔ Tavian Rusk | Individual practical instruction and field accountability | A trained individual is not automatically a field-ready formation. | A training injury or missing status leads them to clarify who teaches, records and certifies. |
+
+The dossier descriptions use symmetric professional links. They do not create a hierarchy, new office or automatic reconciliation.
+
