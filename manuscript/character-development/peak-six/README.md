@@ -1,6 +1,6 @@
 # Peak Six — Original Character Expansion
 
-**Status:** Integrated character foundations, six original pre-campaign vignettes, six supplemental lived-in scenes and 18 live player-contingent event stages; Rhela's full-length viewpoint chapter is now registered; five full-length viewpoint manuscripts remain outstanding. 
+**Status:** Integrated character foundations, six original pre-campaign vignettes, six supplemental lived-in scenes and 18 live player-contingent event stages; Rhela and Haldor's full-length viewpoint chapters are now registered; four full-length viewpoint manuscripts remain outstanding. 
 **Campaign horizon:** Day 1 · Late Autumn · 06:00.  
 **World boundary:** Seven empires, thirteen polities and existing settlement manifest remain unchanged.
 
@@ -39,7 +39,7 @@ Ilyan's expertise is bounded by languages he has studied, documents he has recei
 
 ## Completion boundary
 
-These bibles, runtime profiles and six supplementary scenes do not substitute for completed viewpoint manuscripts; Rhela's chapter is now complete, while five remain outstanding. A chapter counts as complete only when its saved file exceeds 10,001 whitespace-separated words, uses one controlling third-person-limited viewpoint and passes the existing validators. No chapter count has been increased merely by adding these foundations.
+These bibles, runtime profiles and six supplementary scenes do not substitute for completed viewpoint manuscripts; Rhela's Chapter 26 and Haldor's Chapter 27 are complete, while four remain outstanding. A chapter counts as complete only when its saved file exceeds 10,001 whitespace-separated words, uses one controlling third-person-limited viewpoint and passes the existing validators. No chapter count has been increased merely by adding these foundations.
 
 No portrait path is declared in runtime data. The deterministic SVG fallback remains available until original individual 3:4 artwork is actually created, committed and validated.
 
@@ -72,3 +72,8 @@ The six Peak Six characters now have a second authored scene each, focused on or
 The five conditional arcs in [Volume XXXIX — The Crowns at the Threshold](../expanded-journeys/39-the-crowns-at-the-threshold.md) and the six Peak Six arcs are wired into the existing authored-event expansion. Together they add 33 authored stages and 99 choices, retaining existing branch flags, NPC consequences, Chronicle entries and save/load paths. No parallel quest system, new population, office, settlement, force or campaign outcome is created.
 
 Rhela's full-length viewpoint manuscript is now complete and registered at 13,346 words. Five Peak Six long-form manuscripts remain the outstanding editorial gate.
+
+
+## Jarl Haldor Skarn — completed viewpoint chapter
+
+[**27 — The Harbour That Remains Open**](../chapters/27-haldor-skarn-the-harbour-that-remains-open.md) is a 14,338-word pre-campaign, third-person-limited viewpoint chapter. It develops one damaged working vessel, one contested berth, unfinished quay repairs and the division between physical inspection and lawful harbour authority. Haldor's chronic inflammatory joint condition remains variable and physician-described, not a modern diagnosis, cure, incapacity, succession trigger or source of automatic wisdom. His jurisdiction remains local to Sea-Wolf Cove under the existing Articles; he gains no independent fleet or garrison command. The chapter does not repeat the existing scene **The Chair Moved Three Inches**.
