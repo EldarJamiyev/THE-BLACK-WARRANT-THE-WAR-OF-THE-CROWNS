@@ -22,6 +22,9 @@ jobs:
       - name: Import Godot project and validate script resources
         working-directory: black_warrant_godot
         run: godot --headless --editor --quit
+      - name: Run Unobserved Handover GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_custody_rivalry_parley.gd -gexit
       - name: Run Halvar Reckoning GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_halvar_reckoning.gd -gexit
@@ -37,6 +40,3 @@ jobs:
       - name: Run Eighth Measure GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_eighth_measure.gd -gexit
-      - name: Run Unobserved Handover GUT regression suite
-        working-directory: black_warrant_godot
-        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_custody_rivalry_parley.gd -gexit
