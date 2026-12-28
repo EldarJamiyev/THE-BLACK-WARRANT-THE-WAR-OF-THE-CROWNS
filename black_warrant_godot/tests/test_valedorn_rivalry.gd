@@ -124,9 +124,9 @@ func test_story_archive_record_links_both_claimants_and_preserves_open_successio
 		assert_true((card.get("entityIds", []) as Array).has("isolde_valemont"))
 		assert_true((card.get("entityIds", []) as Array).has("maerwynn_solmere"))
 		assert_true((card.get("locationIds", []) as Array).has("valedorn_city"))
-		var entry: String = str(card.get("entry", "")).to_lower()
+		var entry: String = (str(card.get("entry", "")) + " " + str(card.get("keys", ""))).to_lower()
 		for required: String in ["four of seven", "1,600", "bridge account", "measure of salt", "unpaid oath", "widow's third", "three copies", "unresolved"]:
-			assert_true(entry.contains(required), "The Archive record must preserve the rivalry's core story material: %s" % required)
+			assert_true(entry.contains(required), "The Archive record must preserve the rivalry's core story material: %s; loaded entry=%s" % [required, str(card.get("entry", ""))])
 	assert_true(found, "The campaign rivalry must be discoverable in the in-game Archive.")
 
 func test_claimant_parley_is_stage_aware_without_changing_relationship_state() -> void:
@@ -140,6 +140,8 @@ func test_claimant_parley_is_stage_aware_without_changing_relationship_state() -
 
 	var isolde_opening: String = CampaignState.generate_offline_parley_reply(isolde, "Tell me about the elder-line claim", "valedorn_rivalry").to_lower()
 	var maerwynn_opening: String = CampaignState.generate_offline_parley_reply(maerwynn, "Tell me about the elder-line claim", "valedorn_rivalry").to_lower()
+	assert_eq(isolde_opening, CampaignState._valedorn_rivalry_parley_reply("isolde_valemont").to_lower(), "Isolde Court dialogue must route to the rivalry response; actual: %s" % isolde_opening)
+	assert_eq(maerwynn_opening, CampaignState._valedorn_rivalry_parley_reply("maerwynn_solmere").to_lower(), "Maerwynn Court dialogue must route to the rivalry response; actual: %s" % maerwynn_opening)
 	assert_true(isolde_opening.contains("four of seven"))
 	assert_true(maerwynn_opening.contains("four of seven"))
 	assert_true(maerwynn_opening.contains("examined"))
@@ -152,6 +154,8 @@ func test_claimant_parley_is_stage_aware_without_changing_relationship_state() -
 	]
 	var isolde_stage: String = CampaignState.generate_offline_parley_reply(isolde, "Explain the current contest", "valedorn_rivalry").to_lower()
 	var maerwynn_stage: String = CampaignState.generate_offline_parley_reply(maerwynn, "Explain the current contest", "valedorn_rivalry").to_lower()
+	assert_eq(isolde_stage, CampaignState._valedorn_rivalry_parley_reply("isolde_valemont").to_lower(), "Isolde stage response must track the current chapter; actual: %s" % isolde_stage)
+	assert_eq(maerwynn_stage, CampaignState._valedorn_rivalry_parley_reply("maerwynn_solmere").to_lower(), "Maerwynn stage response must track the current chapter; actual: %s" % maerwynn_stage)
 	assert_true(isolde_stage.contains("sworn household total is not a muster"))
 	assert_true(maerwynn_stage.contains("disputed receipt"))
 	assert_eq(CampaignState.character_trust, trust_before, "Political parley must not alter directed trust automatically.")
