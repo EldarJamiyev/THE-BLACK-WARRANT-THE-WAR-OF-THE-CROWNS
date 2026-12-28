@@ -647,3 +647,16 @@ The runtime follows existing dispatch, Chronicle, parley, Archive and save-versi
 ### Rhela Taryn — completed viewpoint
 
 [**The Boundary Under Snow**](../manuscript/character-development/chapters/26-rhela-taryn-the-boundary-under-snow.md) is a 13,346-word third-person-limited chapter. It develops the Troutmarket landing dispute through witness consent, source limits, a named appeal route and an intentionally partial result. Five other Peak Six full-length viewpoint manuscripts remain outstanding.
+
+
+## Ten-character cycle — The Lines They Refuse to Cross (Volume LXI)
+
+**Character set:** Garran Veld, Ser Malcolm Greymark, Ser Gareth Blackthorn, Lord Roderic Vale, Master Benedict Crownhall, Ser Oswin Fletcher, Ser Brynn Calder, Marshal Severan Korr, Grand Constable Hadran Keld and Jarl Haldor Skarn.
+
+The ten arcs are deliberately different: Guest Right and anger; Domain/Banner jurisdiction; adapted practical martial instruction; horse readiness; payroll and receipt custody; arrow quality; standard visibility and bearer safety; Ashen engineering uncertainty; Compact frontier authority; and bounded harbour delegation. Each runs as three location-gated player decisions through the existing Godot dispatch and Chronicle. Branches persist as attributed follow-up text and an obligation ledger, not numerical relationship scores.
+
+**Invariants:** the Domain's 700 permanent security personnel, Banner's 1,000 sworn, and Garam's conventional army remain separate; the cavalry/horsemaster billets and campaign-mount pool are not double-counted; 18,000 arrows, 24 reserve bows and 6,000 shafts remain Oswin's replenishment targets; the annual 36,000–46,000 SM figure remains the whole Banner maintenance estimate and Benedict does not control treasury allocation; Gareth's three lost fingers remain missing and his practical training remit does not replace Edran's examination or Aldwin's formation authority; Brynn does not become a field commander; Hadran has no Domain entry without Eldar's express permission and mission scope; Haldor remains a local Jarl under the Articles, with variable physician-described illness and no cure, incapacity, successor or garrison/fleet command invented. Severan's 18,600 host and Day 41 Frostgate / Day 48 Greybridge milestones are not rewritten by player choices.
+
+**Runtime:** `black_warrant_godot/scripts/featured_character_story_cycle.gd`; `CampaignState.featured_character_story_cycle`; Archive `ext_1080`; regression `black_warrant_godot/tests/test_featured_character_story_cycle.gd`. Thirty choices record only player decisions, follow-up context and obligations: no resource, troop, unit, route, treaty, trust score, Elector vote, legal outcome or battle result is changed. Save version 6 is preserved; legacy saves beyond an arc's start migrate without a retroactive dispatch.
+
+**Haldor viewpoint:** Chapter 27, [The Harbour That Remains Open](../manuscript/character-development/chapters/27-haldor-skarn-the-harbour-that-remains-open.md), is a separate pre-campaign full-length viewpoint. It develops Sea-Wolf Cove's berth and Articles problem without repeating the existing "The Chair Moved Three Inches" vignette or changing Haldor's office.
