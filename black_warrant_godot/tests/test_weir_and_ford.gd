@@ -48,7 +48,6 @@ func test_three_stage_chain_respects_day_location_evidence_cost_and_save() -> vo
 	var standings_before: Dictionary = CampaignState.elector_standings.duplicate(true)
 	var trust_before: Dictionary = CampaignState.character_trust.duplicate(true)
 	var relations_before: Dictionary = CampaignState.polity_relations.duplicate(true)
-	var location_before: String = CampaignState.player_location_id
 
 	CampaignState.offer_weir_ford_dispatch()
 	assert_eq(offers.size(), 0, "The chain cannot open before the Day 107 demand.")
