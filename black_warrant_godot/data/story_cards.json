@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "total": 1073,
+  "total": 1074,
   "cards": [
     {
       "id": 1,
@@ -12803,6 +12803,24 @@
       ],
       "locationIds": [
         "blackthorne_keep"
+      ],
+      "recordKind": "campaign-story-architecture"
+    },
+    {
+      "id": "ext_1073",
+      "tier": "extended",
+      "title": "The Question Beneath the Sanctuary — Aurelian IX & Halric Sorne",
+      "type": "Campaign Story · Ecclesiastical Sanctuary and Judicial Independence",
+      "keys": "the question beneath the sanctuary; sanctuary at frostgate; where was god; aurelian ix; halric sorne; elira field names ledger; church of first light; garamov high court; personal cold war; sanctuary charter; voluntary deposition",
+      "entry": "THREE-STAGE, PLAYER-CONTINGENT CAMPAIGN STORY — THE QUESTION BENEATH THE SANCTUARY. First eligible on Campaign Day 116; each later stage waits at least fifteen campaign days after the preceding player decision. Stage 1, The Sanctuary at Frostgate: at the existing Frostgate Outer Hall, outside the Closed Frontier, a traveller requests protection in a temporary prayer-room used by visiting Lumenhold clergy and offers a damaged fragment said to derive from Elira Garamov's Field Names Ledger. The fragment contains leads about names, custody transfers and confiscated holdings, but it is incomplete and not self-authenticating. Halric's sealed High Court notice requests preservation and voluntary testimony; it is not an armed seizure order or automatic warrant to enter another polity. The room's dedication, applicable Church charter and scope of sanctuary remain to be established. Sanctuary does not authenticate the fragment or establish innocence. Halric does not decide a challenge to his own notice; the competent independent bench determines the Court's jurisdiction. Player choices: offer a voluntary witnessed deposition, request the Church charter and custodian's terms, or refer the jurisdiction challenge to an independent bench. Stage 2, The Question Beneath the Sanctuary: a physical courier carries Halric's private question, 'Where was God when the people of Garamov suffered?' Aurelian is genuinely angry; Halric answers, 'I did not say their prayers were foolish. I asked where He was. I did not claim to know.' They remain at their registered seats; the exchange is correspondence, not an invented meeting. Player choices: affirm judicial independence without directing Halric, acknowledge Aurelian's hurt without seeking retraction, or leave private correspondence untouched. Stage 3, The Courtesy of Enemies: maintain formal distance, send courtesy without retracting the question, or invite a future neutral audience subject to both men's consent and actual itineraries. No meeting, apology or reconciliation is presumed. The conflict remains a personal cold war, not a Domain-scale war or Church–Domain bloc. Invariants: no automatic guilt finding, confession, sanctuary ruling, Court verdict, Elector vote, treaty, troop movement, resource change, new location, new NPC, route, office or relationship-score delta; no supernatural sign or divine intervention. Campaign state uses the existing Godot dispatch, Chronicle, save/load and parley systems; save version remains 6. The obligation ledger records selected process and courtesy obligations only. Old saves already beyond Day 116 are not interrupted retroactively.",
+      "entityIds": [
+        "aurelian_ix",
+        "halric_sorne"
+      ],
+      "locationIds": [
+        "frostgate",
+        "blackthorne_keep",
+        "lumenhold"
       ],
       "recordKind": "campaign-story-architecture"
     }
