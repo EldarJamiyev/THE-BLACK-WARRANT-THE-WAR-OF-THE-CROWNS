@@ -1672,13 +1672,17 @@ func _sanitize_weir_ford_state(raw: Variant) -> Dictionary:
 		if event_stage == 0:
 			opening_choice = choice_id
 			match choice_id:
-				"river_paired_gauge_audit": river_evidence = 2
-				"river_timed_release_trial": river_evidence = 1
+				"river_paired_gauge_audit":
+					river_evidence = 2
+				"river_timed_release_trial":
+					river_evidence = 1
 		elif event_stage == 1:
 			ford_choice = choice_id
 			match choice_id:
-				"ford_witnessed_turn_roll": ford_evidence = 2
-				"ford_hear_remount_keepers": ford_evidence = 1
+				"ford_witnessed_turn_roll":
+					ford_evidence = 2
+				"ford_hear_remount_keepers":
+					ford_evidence = 1
 		elif event_stage == 2:
 			final_choice = choice_id
 	state["opening_choice"] = opening_choice
@@ -1732,7 +1736,7 @@ func offer_weir_ford_dispatch(force_reoffer: bool = false) -> void:
 		return
 	if int(halvar_reckoning.get("pending_stage", -1)) >= 0 or int(valedorn_rivalry.get("pending_stage", -1)) >= 0:
 		return
-	if int(black_stair_rivalry.get("stage", 0)) < BLACK_STAIR_RIVALRY_STAGE_COUNT or int(black_stair_rivalry.get("pending_stage", -1)) >= 0:
+	if int(black_stair_rivalry.get("pending_stage", -1)) >= 0:
 		return
 	if int(sanctuary_cold_war.get("pending_stage", -1)) >= 0:
 		return
@@ -1899,16 +1903,22 @@ func _resolve_weir_ford_choice(choice: Dictionary) -> void:
 	if stage == 0:
 		weir_ford_state["opening_choice"] = choice_id
 		match choice_id:
-			"river_paired_gauge_audit": weir_ford_state["river_evidence"] = 2
-			"river_timed_release_trial": weir_ford_state["river_evidence"] = 1
-			_: weir_ford_state["river_evidence"] = 0
+			"river_paired_gauge_audit":
+				weir_ford_state["river_evidence"] = 2
+			"river_timed_release_trial":
+				weir_ford_state["river_evidence"] = 1
+			_:
+				weir_ford_state["river_evidence"] = 0
 		weir_ford_state["status"] = "active"
 	elif stage == 1:
 		weir_ford_state["ford_choice"] = choice_id
 		match choice_id:
-			"ford_witnessed_turn_roll": weir_ford_state["ford_evidence"] = 2
-			"ford_hear_remount_keepers": weir_ford_state["ford_evidence"] = 1
-			_: weir_ford_state["ford_evidence"] = 0
+			"ford_witnessed_turn_roll":
+				weir_ford_state["ford_evidence"] = 2
+			"ford_hear_remount_keepers":
+				weir_ford_state["ford_evidence"] = 1
+			_:
+				weir_ford_state["ford_evidence"] = 0
 		weir_ford_state["status"] = "active"
 	else:
 		weir_ford_state["final_choice"] = choice_id
