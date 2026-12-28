@@ -48,7 +48,7 @@ A voice is not a list of favourite words. It is how a person notices the world, 
 **Marriage boundary:** The Articles of the Two Hearths remain proposed. No marriage, transfer of Blackfen or consent from Aliya is presumed.  
 **Avoid:** Making her a political prize or automatically subordinate to Aliya.
 
-### Aliya Jamiyeva
+### Aliya Garamov (born Jamiyeva)
 **Thought:** Connects human welfare to grain, time, authority, accounts and implementation.  
 **Public:** Diplomatic, precise and numerate; asks what a proposal actually permits.  
 **Private:** Warm and candid with clear boundaries.  
