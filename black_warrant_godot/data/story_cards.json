@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "total": 1072,
+  "total": 1073,
   "cards": [
     {
       "id": 1,
@@ -12786,6 +12786,22 @@
         "greybridge",
         "frostgate",
         "ashen_stair",
+        "blackthorne_keep"
+      ],
+      "recordKind": "campaign-story-architecture"
+    },
+    {
+      "id": "ext_1072",
+      "tier": "extended",
+      "title": "The Eighth Measure — The Receipt at the Door",
+      "type": "Campaign Story and Civil/Archival Friendship",
+      "keys": "the eighth measure, aliya jamiyeva, serella garamov, standing regency writ, dynastic register, recipient acknowledgement, winter grain, capped civil release, dispatch not delivered, blackthorne keep",
+      "entry": "CAMPAIGN STORY RECORD — THE EIGHTH MEASURE. A two-stage, player-contingent CampaignState story for Aliya Jamiyeva and Serella Garamov, first eligible on Day 33 after the seven-stage Halvar Reckoning. It tests the distinction between source and ownership, quality, quantity, prior commitment, loading, dispatch and route, receiving count, and the final acknowledgement that the intended household has usable provision. Aliya retains civil authority under the Standing Regency Writ; Serella remains Keeper of the Dynastic Register and preserves provenance without controlling allocation. They remain genuine friends, not rivals. The player may fund a witnessed recount (18 SM), issue one capped 8-tonne release from the existing shared winter-grain reserve, or hold for the original handover sheet. The 8 tonnes are debited once at issue; a dispatch is not a delivery and a receipt never replenishes the central reserve. A return courier costs 12 SM if selected. The story adds no grain pool, route, settlement, troop, treaty, Elector pledge or automatic relationship change. No theft, spoilage or sabotage is presumed. Old saves already beyond Day 33 are not retroactively interrupted; save version remains 6.",
+      "entityIds": [
+        "aliya_jamiyeva",
+        "serella_garamov"
+      ],
+      "locationIds": [
         "blackthorne_keep"
       ],
       "recordKind": "campaign-story-architecture"
