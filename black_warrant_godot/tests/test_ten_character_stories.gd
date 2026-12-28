@@ -178,3 +178,18 @@ func test_legacy_save_missing_new_state_is_not_backfilled_retroactively() -> voi
 		assert_eq(int(state.get("stage", -1)), 3)
 		assert_eq(str(state.get("status", "")), "legacy_migrated_not_retroactive")
 	assert_true(CampaignState.deserialize_state(backup))
+
+func test_new_campaign_resets_ten_character_story_progress() -> void:
+	var backup: Dictionary = CampaignState.serialize_state()
+	CampaignState.ten_character_story_state = CampaignState._default_ten_character_story_state()
+	var arcs: Dictionary = CampaignState.ten_character_story_state.get("arcs", {}) as Dictionary
+	var torvan: Dictionary = arcs.get("torvan_keld", {}) as Dictionary
+	torvan["stage"] = 2
+	torvan["status"] = "active"
+	arcs["torvan_keld"] = torvan
+	CampaignState.ten_character_story_state["arcs"] = arcs
+	CampaignState.start_new_campaign_mode(CampaignOriginPresets.MODE_CANONICAL, "garam")
+	assert_eq(int(_arc_state("torvan_keld").get("stage", -1)), 0, "A new campaign cannot inherit a prior character-chain stage.")
+	assert_eq(str(_arc_state("torvan_keld").get("status", "")), "not_started")
+	assert_eq(int(_arc_state("ilyan_serat").get("stage", -1)), 0)
+	assert_true(CampaignState.deserialize_state(backup), "Restore the saved campaign after testing new-campaign initialization.")
