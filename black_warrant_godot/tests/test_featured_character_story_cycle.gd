@@ -138,6 +138,10 @@ func test_campaign_dispatch_save_migration_and_no_gameplay_resource_side_effects
 	assert_eq(offers.size(), 1)
 	var dispatch: Dictionary = offers.pop_back()
 	var selected: Dictionary = _choice(dispatch, 1)
+	var pending_save: Dictionary = CampaignState.serialize_state()
+	CampaignState.featured_character_story_cycle = StoryCycle.default_state()
+	assert_true(CampaignState.deserialize_state(pending_save))
+	assert_eq(int(CampaignState.featured_character_story_cycle["arcs"]["severan_korr"]["pending_stage"]), 0)
 	var invalid: Dictionary = selected.duplicate(true)
 	invalid["grain"] = 1000
 	CampaignState.resolve_dispatch_choice(invalid)
