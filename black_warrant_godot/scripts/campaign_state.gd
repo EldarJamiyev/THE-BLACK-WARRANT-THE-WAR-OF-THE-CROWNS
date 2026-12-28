@@ -995,11 +995,11 @@ func _build_sanctuary_cold_war_dispatch(stage: int) -> Dictionary:
 	else:
 		var intervention: String = str(sanctuary_cold_war.get("intervention_choice", ""))
 		var interim_line: String = "No personal intervention was sent; the question remains between the two men."
-		if intervention == "affirm_judicial_independence":
+		if intervention == "affirm_judicial_independence" and final_choice.is_empty():
 			interim_line = "The sovereign reaffirmed judicial independence and did not direct Halric; Aurelian received no promise of a preferred ruling."
-		elif intervention == "acknowledge_aurelian_grief":
+		elif intervention == "acknowledge_aurelian_grief" and final_choice.is_empty():
 			interim_line = "Aurelian received a private courtesy that recognised his hurt without retracting Halric's question."
-		elif intervention == "leave_private_exchange_untouched":
+		elif intervention == "leave_private_exchange_untouched" and final_choice.is_empty():
 			interim_line = "The private exchange was kept outside the case file; only formal procedural correspondence continued."
 		title = "THE COURTESY OF ENEMIES · NO ANSWER ENTERED"
 		subtitle = "Campaign Day %d · Lumenhold and Blackthorne · Personal aftermath" % campaign_day
@@ -3103,11 +3103,11 @@ func _sanctuary_cold_war_parley_reply(char_id: String) -> String:
 				sanctuary_line = "Aurelian's reply is exact: \"The Church's charter and the custodian's terms will be stated in their own words. Do not mistake a request for the record as proof that the claimant is guilty.\""
 			"refer_to_independent_bench":
 				sanctuary_line = "Aurelian accepts the distinction between the Court's jurisdictions: \"An independent bench may determine the reach of its own writ. It cannot decide what the Church believes, and the Church cannot dictate its finding.\""
-		if intervention == "affirm_judicial_independence":
+		if intervention == "affirm_judicial_independence" and final_choice.is_empty():
 			return sanctuary_line + " He adds, still cold: \"The sovereign has rightly refused to direct his Justiciar. That does not make Halric's question less painful to hear.\""
-		if intervention == "acknowledge_aurelian_grief":
+		if intervention == "acknowledge_aurelian_grief" and final_choice.is_empty():
 			return sanctuary_line + " Aurelian acknowledges the courtesy but does not soften the point: \"Your note recognised my hurt. It did not answer the question, and I did not ask you to make Halric recant.\""
-		if intervention == "leave_private_exchange_untouched":
+		if intervention == "leave_private_exchange_untouched" and final_choice.is_empty():
 			return sanctuary_line + " Aurelian keeps to formal address: \"The private exchange remains unanswered by your office. I will not turn that silence into a vote or a threat.\""
 		if final_choice == "maintain_formal_distance":
 			return "Aurelian continues to answer official Church correspondence: \"The sanctuary question must be decided on its own authority. My personal disagreement with the First Justiciar is not a warrant against his Court.\""
@@ -3124,11 +3124,11 @@ func _sanctuary_cold_war_parley_reply(char_id: String) -> String:
 			court_line = "Halric waits for the written terms: \"The charter may define protection. It cannot authenticate the Field Names fragment or establish the truth of the names within it.\""
 		"refer_to_independent_bench":
 			court_line = "Halric confirms the boundary: \"I will not decide a challenge to my own notice. The competent bench must establish jurisdiction before the Court claims any remedy.\""
-	if intervention == "affirm_judicial_independence":
+	if intervention == "affirm_judicial_independence" and final_choice.is_empty():
 		return court_line + " He remains exact: \"The sovereign did not direct my office. That is as it should be. My doubt is not a judicial finding, and my question is not evidence.\""
-	if intervention == "acknowledge_aurelian_grief":
+	if intervention == "acknowledge_aurelian_grief" and final_choice.is_empty():
 		return court_line + " Halric does not retract the question: \"I can recognise that he was hurt without pretending I have found an answer. His anger is not proof that I meant to insult the dead.\""
-	if intervention == "leave_private_exchange_untouched":
+	if intervention == "leave_private_exchange_untouched" and final_choice.is_empty():
 		return court_line + " Halric keeps the exchange private: \"The sovereign did not make my question a matter of policy. I will not make it one either.\""
 	if final_choice == "maintain_formal_distance":
 		return "Halric continues to address Lumenhold through formal channels: \"Aurelian's faith is his own. The Court must still examine only what falls within its jurisdiction and what the evidence can support.\""
