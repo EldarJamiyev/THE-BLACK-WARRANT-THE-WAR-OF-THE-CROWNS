@@ -84,9 +84,9 @@ void fragment() {
 	}
 
 	float cam_dist = length(CAMERA_POSITION_WORLD - v_world_pos);
-	float dist_fade = smoothstep(32.0, 150.0, cam_dist);
-	float fog_f = smoothstep(95.0, 260.0, cam_dist) * 0.52 * (1.0 - parchment_blend);
-	sea_col = mix(sea_col, vec3(0.46, 0.54, 0.62), fog_f);
+	float dist_fade = smoothstep(28.0, 145.0, cam_dist);
+	float fog_f = smoothstep(72.0, 215.0, cam_dist) * 0.84 * (1.0 - parchment_blend);
+	sea_col = mix(sea_col, vec3(0.50, 0.58, 0.67), fog_f);
 
 	ALBEDO = sea_col;
 	float water_rough = mix(0.14, 0.36, dist_fade);

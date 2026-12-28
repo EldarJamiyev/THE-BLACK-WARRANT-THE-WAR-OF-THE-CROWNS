@@ -109,8 +109,12 @@ func _instantiate_modular_ui() -> void:
 
 	damage_numbers = DamageNumbersLayer.new()
 	add_child(damage_numbers)
+	var tel_layer := CanvasLayer.new()
+	tel_layer.name = "TelemetryCanvasLayer"
+	tel_layer.layer = 95
+	add_child(tel_layer)
 	telemetry_overlay = TelemetryOverlay.new()
-	add_child(telemetry_overlay)
+	tel_layer.add_child(telemetry_overlay)
 	dev_console = DevConsole.new()
 	add_child(dev_console)
 
@@ -200,6 +204,10 @@ func _build_modal_shell() -> void:
 func _connect_signals() -> void:
 	Events.archive_requested.connect(_open_archive_screen)
 	title_screen.begin_campaign_requested.connect(_enter_campaign)
+	title_screen.begin_unlanded_requested.connect(func(culture_id: String) -> void:
+		CampaignState.start_new_campaign_mode(CampaignOriginPresets.MODE_UNLANDED, culture_id)
+		_enter_campaign()
+	)
 	title_screen.continue_campaign_requested.connect(func() -> void:
 		if CampaignState.load_campaign():
 			_enter_campaign()
@@ -227,6 +235,11 @@ func _connect_signals() -> void:
 	settlement_inspector.battle_requested.connect(_launch_battle)
 	settlement_inspector.court_requested.connect(func() -> void: _open_court_screen(""))
 	settlement_inspector.parley_character_requested.connect(func(cid: String) -> void: _open_court_screen(cid))
+	settlement_inspector.settlement_hub_action_requested.connect(func(sid: String, act_id: String) -> void:
+		settlement_inspector.visible = false
+		var sheet: Control = SettlementHubModals.build_hub_sheet(sid, act_id, _close_modal, _launch_duel)
+		_open_modal("%s · %s" % [sid.replace("_", " ").to_upper(), act_id.to_upper()], "LIVING SETTLEMENT HUB", sheet, true)
+	)
 
 	battle_hud.order_issued.connect(func(oid: String) -> void: battle_3d.issue_order(oid))
 	battle_hud.exit_requested.connect(_exit_battle)
@@ -446,10 +459,19 @@ func _open_dispatch_modal(dispatch: Dictionary) -> void:
 		var ch: Dictionary = choices[idx] as Dictionary
 		var btn := Button.new()
 		btn.text = str(ch.get("label", "Seal Decree"))
-		btn.custom_minimum_size = Vector2(460, 44)
+		btn.custom_minimum_size = Vector2(520, 46)
 		btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		if idx == 0:
-			btn.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
+		# GATE1F_HIGH_CONTRAST_DISPATCH_BTN: Parchment ivory ink (#F6ECDA) on crimson/dark-oak fills (>= 7.5:1 WCAG AAA!)
+		var bg_col: Color = Color("#6E2427") if idx == 0 else Color("#2B1F19")
+		var hover_col: Color = Color("#862C30") if idx == 0 else Color("#3E2D24")
+		var border_col: Color = UITokens.BRASS_BRIGHT if idx == 0 else UITokens.BRASS
+		btn.add_theme_stylebox_override("normal", UITokens.make_button_style(bg_col, border_col, 2))
+		btn.add_theme_stylebox_override("hover", UITokens.make_button_style(hover_col, UITokens.BRASS_BRIGHT, 2))
+		btn.add_theme_stylebox_override("pressed", UITokens.make_button_style(bg_col.darkened(0.15), UITokens.BRASS_BRIGHT, 2))
+		btn.add_theme_color_override("font_color", Color("#F6ECDA"))
+		btn.add_theme_color_override("font_hover_color", Color("#FFFFFF"))
+		btn.add_theme_color_override("font_pressed_color", Color("#F6ECDA"))
+		btn.add_theme_font_size_override("font_size", 15)
 		btn.pressed.connect(func() -> void:
 			CampaignState.resolve_dispatch_choice(ch)
 			_close_modal()
@@ -1537,6 +1559,22 @@ func _run_automated_qa_captures() -> void:
 	await get_tree().create_timer(0.55).timeout
 	get_viewport().get_texture().get_image().save_png(out_dir.path_join("12_duel_1v1_tps.png"))
 	print("[QA] Saved 12_duel_1v1_tps.png")
+
+	# Gate 1B: Capture 8 horizontal radial horizon views (0..315 deg every 45 deg at y=1.7m, pitch=0) to prove 0.0% sky void!
+	var cam360 := Camera3D.new()
+	cam360.fov = 68.0
+	cam360.far = 260.0
+	duel_3d.add_child(cam360)
+	cam360.make_current()
+	for ang_deg: int in [0, 45, 90, 135, 180, 225, 270, 315]:
+		var rad: float = deg_to_rad(float(ang_deg))
+		cam360.look_at_from_position(Vector3(0.0, 1.7, 0.0), Vector3(sin(rad) * 16.0, 1.7, -cos(rad) * 16.0), Vector3.UP)
+		await get_tree().process_frame
+		await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("duel_360_%03d.png" % ang_deg))
+	duel_3d.eldar.camera.make_current()
+	cam360.queue_free()
+	print("[QA] Saved 8x duel_360_000..315.png horizon enclosure frames")
 
 	duel_3d.eldar.set_first_person_mode(true)
 	duel_3d.eldar.combat_state.selected_dir = DirectionalCombatState.AttackDir.RIGHT

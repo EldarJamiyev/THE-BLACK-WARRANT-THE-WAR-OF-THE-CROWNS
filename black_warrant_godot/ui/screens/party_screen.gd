@@ -111,15 +111,19 @@ func refresh() -> void:
 		info_vb.add_child(nm)
 
 		var meta := Label.new()
-		meta.text = "Tier %d · %s · %s · %d SM/day each%s" % [
+		meta.text = "Tier %d · %s · %s · %d SM/day each" % [
 			int(tdef.get("tier", 1)),
 			str(tdef.get("culture", "Northern")),
 			str(tdef.get("role", "infantry")).capitalize(),
-			int(tdef.get("wage", 4)),
-			("  ·  %d READY TO PROMOTE" % ready_up) if ready_up > 0 else ""
+			int(tdef.get("wage", 4))
 		]
 		UITokens.style_serif_label(meta, 12, Color("#3A2E24"), true)
 		info_vb.add_child(meta)
+		if ready_up > 0:
+			var promo_lbl := Label.new()
+			promo_lbl.text = "%d READY TO PROMOTE" % ready_up
+			UITokens.style_display_label(promo_lbl, 11, Color("#7A4600"))
+			info_vb.add_child(promo_lbl)
 
 		if ready_up > 0 and not upgrades.is_empty():
 			for up_v: Variant in upgrades:

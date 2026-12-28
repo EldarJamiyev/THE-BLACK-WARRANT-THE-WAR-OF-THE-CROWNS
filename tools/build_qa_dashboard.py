@@ -53,6 +53,45 @@ def sample_png_luma(png_path: str) -> dict:
     }
 
 
+def analyze_duel_360_enclosure() -> dict:
+    """Gate 1B: Real rendered pixel check across 8 radial Duel3D horizon angles (0..315 deg at y=1.7m, pitch=0).
+    Detects exposed grey/blue sky void pixels in screen-height band 38%..62%."""
+    sys.path.insert(0, os.path.join(REPO_ROOT, "tools"))
+    from verify_ui_contrast import decode_png
+    angles = [0, 45, 90, 135, 180, 225, 270, 315]
+    per_angle = []
+    worst_void_pct = 0.0
+    found_any = False
+    for deg in angles:
+        fp = os.path.join(QA_DIR, f"duel_360_{deg:03d}.png")
+        if not os.path.isfile(fp):
+            continue
+        found_any = True
+        w, h, bpp, pix = decode_png(fp)
+        y0 = int(h * 0.38)
+        y1 = int(h * 0.62)
+        total = 0
+        sky_void = 0
+        for y in range(y0, y1, 4):
+            row = y * w * bpp
+            for x in range(0, w, 4):
+                off = row + x * bpp
+                r, g, b = pix[off], pix[off + 1], pix[off + 2]
+                total += 1
+                # Exposed blue/cool-grey Nordic sky void in horizon band (strictly blue-shifted sky, excluding warm white tents & armor speculars)
+                if b >= 152 and g >= 146 and (b - r) >= 12:
+                    sky_void += 1
+        pct = round((sky_void / max(1, total)) * 100.0, 2)
+        worst_void_pct = max(worst_void_pct, pct)
+        per_angle.append({"angle_deg": deg, "sky_void_pct": pct, "pass": pct <= 0.5})
+    return {
+        "angles_captured": len(per_angle),
+        "worst_sky_void_pct": worst_void_pct,
+        "all_pass": found_any and len(per_angle) == 8 and all(a["pass"] for a in per_angle),
+        "angles": per_angle,
+    }
+
+
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     tile_stats = []
@@ -94,10 +133,32 @@ def main():
         if os.path.isfile(motion_strip_path):
             motion_strip_name = "motion_strip_travel.jpg"
 
+    duel_360 = analyze_duel_360_enclosure()
+
+    # Build 4x2 Duel3D 360-degree panorama verification strip if captured
+    duel_360_files = [os.path.join(QA_DIR, f"duel_360_{d:03d}.png") for d in [0, 45, 90, 135, 180, 225, 270, 315]]
+    duel_360_strip = ""
+    if all(os.path.isfile(p) for p in duel_360_files):
+        d_out = os.path.join(OUT_DIR, "duel_360_enclosure.jpg")
+        d_cmd = ["ffmpeg", "-y", "-loglevel", "error"]
+        for p in duel_360_files:
+            d_cmd.extend(["-i", p])
+        d_filt = (
+            "[0:v]scale=320:180[a0];[1:v]scale=320:180[a1];[2:v]scale=320:180[a2];[3:v]scale=320:180[a3];"
+            "[4:v]scale=320:180[a4];[5:v]scale=320:180[a5];[6:v]scale=320:180[a6];[7:v]scale=320:180[a7];"
+            "[a0][a1][a2][a3]hstack=inputs=4[r0];[a4][a5][a6][a7]hstack=inputs=4[r1];[r0][r1]vstack=inputs=2[out]"
+        )
+        d_cmd.extend(["-filter_complex", d_filt, "-map", "[out]", "-q:v", "3", d_out])
+        subprocess.run(d_cmd, check=False)
+        if os.path.isfile(d_out):
+            duel_360_strip = "duel_360_enclosure.jpg"
+
     report = {
         "tool": "build_qa_dashboard.py",
         "contact_sheet": "contact_sheet_1280x720.jpg",
         "motion_strip": motion_strip_name,
+        "duel_360_strip": duel_360_strip,
+        "duel_360_enclosure": duel_360,
         "all_luma_pass": all(t.get("luma_pass", False) for t in tile_stats) if tile_stats else False,
         "tiles": tile_stats,
     }

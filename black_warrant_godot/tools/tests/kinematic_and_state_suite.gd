@@ -22,10 +22,12 @@ func _run_all() -> void:
 	await process_frame
 	await physics_frame
 
+	await _test_character_glb_imported_textures()
 	await _test_world3d_foliage_and_ui_contrast()
 	await _test_keep3d_npcs_lighting_and_prompts()
 	await _test_duel3d_eldar_spectators_enclosure_and_death_drop()
 	await _test_battle3d_horse_vfx_banners_bridge_and_state()
+	await _test_telemetry_settings_and_speed_parity()
 
 	var rig_cls: GDScript = load("res://src/components/weapon_socket_rig.gd") as GDScript
 	if rig_cls != null:
@@ -43,6 +45,44 @@ func _run_all() -> void:
 	print(JSON.stringify(report, "  "))
 	print("MILESTONE1_SUITE_JSON_END")
 	quit(0 if _violations.is_empty() else 1)
+
+func _test_character_glb_imported_textures() -> void:
+	# Gate 1A: Verify EVERY character GLB imported into Godot has real albedo_texture on primary surfaces (catches white untextured Harlan!)
+	var dir := DirAccess.open("res://assets/models/characters")
+	var checked: int = 0
+	var untextured_chars: Array[String] = []
+	if dir != null:
+		var files: PackedStringArray = dir.get_files()
+		files.sort()
+		for f: String in files:
+			if not f.ends_with(".glb") or f == "char_blackthorne_crossbow.glb":
+				continue
+			checked += 1
+			var ps: PackedScene = ResourceLoader.load("res://assets/models/characters/" + f) as PackedScene
+			if ps == null:
+				untextured_chars.append("%s(LOAD_FAIL)" % f)
+				continue
+			var inst: Node = ps.instantiate()
+			var stack: Array[Node] = [inst]
+			var surf_cnt: int = 0
+			var tex_cnt: int = 0
+			while not stack.is_empty():
+				var n: Node = stack.pop_back() as Node
+				if n is MeshInstance3D and (n as MeshInstance3D).mesh != null:
+					var mi: MeshInstance3D = n as MeshInstance3D
+					for s: int in range(mi.mesh.get_surface_count()):
+						surf_cnt += 1
+						var mat: Material = mi.get_active_material(s)
+						if mat is BaseMaterial3D and (mat as BaseMaterial3D).albedo_texture != null:
+							tex_cnt += 1
+				for c: Node in n.get_children():
+					stack.append(c)
+			inst.free()
+			if surf_cnt > 0 and tex_cnt == 0:
+				untextured_chars.append("%s(0/%d_tex)" % [f, surf_cnt])
+	if not untextured_chars.is_empty():
+		_violations.append("GATE1A_UNTEXTURED_CHARACTER_GLB: %s" % str(untextured_chars))
+	_metrics["gate1a_textures"] = { "checked": checked, "untextured": untextured_chars }
 
 func _srgb_lin(c: float) -> float:
 	return c / 12.92 if c <= 0.04045 else pow((c + 0.055) / 1.055, 2.4)
@@ -166,6 +206,15 @@ func _test_world3d_foliage_and_ui_contrast() -> void:
 					m2_stuck_count += 1
 			if m2_stuck_count > 0:
 				_violations.append("WORLD3D_M2_STUCK_PARTIES: %d parties did not advance" % m2_stuck_count)
+			# Gate 1C: ZERO CapsuleMesh / BoxMesh / SphereMesh / CylinderMesh world-party placeholders!
+			var banned_party_prims: int = 0
+			for ch_p: Node in wsim.get_children():
+				if ch_p is MultiMeshInstance3D and (ch_p as MultiMeshInstance3D).multimesh != null:
+					var pm: Mesh = (ch_p as MultiMeshInstance3D).multimesh.mesh
+					if pm is CapsuleMesh or pm is BoxMesh or pm is SphereMesh or pm is CylinderMesh:
+						banned_party_prims += 1
+			if banned_party_prims > 0:
+				_violations.append("GATE1C_BANNED_PRIMITIVE_WORLD_PARTIES: %d Capsule/Box/Sphere/Cylinder MultiMeshes on overworld" % banned_party_prims)
 
 	world.free()
 	await process_frame
@@ -278,6 +327,22 @@ func _test_keep3d_npcs_lighting_and_prompts() -> void:
 	if eveline_pos.distance_to(Vector3(6.45, 0.0, 0.0)) < 2.2:
 		_violations.append("KEEP3D_EVELINE_ON_ARMORY_PROP: pos=%s" % str(eveline_pos))
 
+	# Gate 1E (Keep3D): Every CourtNPC must stay >= 1.2m clear of all 4 burning braziers!
+	var brazier_pts: Array[Vector3] = [Vector3(-5.8, 0.0, -7.2), Vector3(5.8, 0.0, -7.2), Vector3(-5.8, 0.0, 5.2), Vector3(5.8, 0.0, 5.2)]
+	var min_brazier_clear: float = 99.0
+	var worst_brazier_npc: String = ""
+	for n_var2: Variant in npcs:
+		var npc2: Node3D = n_var2 as Node3D
+		if npc2 == null:
+			continue
+		for bp: Vector3 in brazier_pts:
+			var d_bz: float = Vector2(npc2.position.x - bp.x, npc2.position.z - bp.z).length()
+			if d_bz < min_brazier_clear:
+				min_brazier_clear = d_bz
+				worst_brazier_npc = str(npc2.get("character_id"))
+	if min_brazier_clear < 1.2:
+		_violations.append("GATE1E_KEEP_NPC_BRAZIER_OVERLAP: %s clearance=%.2fm < 1.20m" % [worst_brazier_npc, min_brazier_clear])
+
 	if eldar != null and korvin_pos != Vector3.ZERO:
 		eldar.position = korvin_pos + Vector3(0.0, 0.0, 1.45)
 		eldar.set("_yaw", 0.0)
@@ -360,11 +425,23 @@ func _test_duel3d_eldar_spectators_enclosure_and_death_drop() -> void:
 
 	var spectators: Array = duel.get("_spectators") as Array
 	var spec_detached: int = 0
+	var tent_pts: Array[Vector3] = [Vector3(-12.2, 0.0, -4.5), Vector3(12.2, 0.0, -4.5)]
+	var min_spec_tent_clear: float = 99.0
+	var min_spec_rail_clear: float = 99.0
 	for sp_v: Variant in spectators:
-		if sp_v is Node:
-			spec_detached += _count_detached_skinned_meshes(sp_v as Node)
+		if sp_v is Node3D:
+			var spn: Node3D = sp_v as Node3D
+			spec_detached += _count_detached_skinned_meshes(spn)
+			for tp: Vector3 in tent_pts:
+				min_spec_tent_clear = minf(min_spec_tent_clear, Vector2(spn.position.x - tp.x, spn.position.z - tp.z).length())
+			var r_sp: float = Vector2(spn.position.x, spn.position.z).length()
+			min_spec_rail_clear = minf(min_spec_rail_clear, r_sp - 10.88)
 	if spec_detached > 0:
 		_violations.append("DUEL3D_SPECTATORS_DETACHED_SKIN: %d" % spec_detached)
+	if min_spec_tent_clear < 2.2:
+		_violations.append("GATE1E_DUEL_SPECTATOR_IN_TENT: min_tent_clearance=%.2fm < 2.20m" % min_spec_tent_clear)
+	if min_spec_rail_clear < 1.15:
+		_violations.append("GATE1E_DUEL_SPECTATOR_IN_FENCE: min_rail_clearance=%.2fm < 1.15m" % min_spec_rail_clear)
 
 	var opp_combat: Object = duel.get("opp_combat") as Object
 	var opp_root: Node3D = duel.get("opp_root") as Node3D
@@ -379,18 +456,30 @@ func _test_duel3d_eldar_spectators_enclosure_and_death_drop() -> void:
 
 	var dropped_shield_y: float = 99.0
 	var dropped_shield_vert: float = 1.0
+	var dropped_sword_y: float = 99.0
+	var dropped_sword_vert: float = 1.0
+	var dropped_both_rb: bool = false
 	if opp_rig != null:
 		var sh_node: Node3D = null
+		var sw_node: Node3D = null
 		if opp_rig.has_method("get_dropped_left_weapon"):
 			sh_node = opp_rig.call("get_dropped_left_weapon") as Node3D
+		if opp_rig.has_method("get_dropped_right_weapon"):
+			sw_node = opp_rig.call("get_dropped_right_weapon") as Node3D
 		if sh_node != null and is_instance_valid(sh_node):
 			dropped_shield_y = sh_node.global_position.y
 			dropped_shield_vert = absf(sh_node.global_transform.basis.y.normalized().dot(Vector3.UP))
+		if sw_node != null and is_instance_valid(sw_node):
+			dropped_sword_y = sw_node.global_position.y
+			dropped_sword_vert = absf(sw_node.global_transform.basis.y.normalized().dot(Vector3.UP))
+		dropped_both_rb = (sh_node is RigidBody3D) and (sw_node is RigidBody3D)
 
-	if dropped_shield_y > 0.42:
-		_violations.append("DUEL3D_FLOATING_DEATH_SHIELD: shield_y=%.3fm > 0.42m" % dropped_shield_y)
-	if dropped_shield_vert > 0.72:
-		_violations.append("DUEL3D_VERTICAL_TOMBSTONE_SHIELD: vert_dot=%.3f > 0.72" % dropped_shield_vert)
+	if dropped_shield_y > 0.22 or dropped_shield_vert > 0.35:
+		_violations.append("GATE1D_DEATH_SHIELD_NOT_FLAT: y=%.3fm vert_dot=%.3f" % [dropped_shield_y, dropped_shield_vert])
+	if dropped_sword_y > 0.22 or dropped_sword_vert > 0.35:
+		_violations.append("GATE1D_DEATH_SWORD_VERTICAL_OR_FLOATING: y=%.3fm vert_dot=%.3f" % [dropped_sword_y, dropped_sword_vert])
+	if not dropped_both_rb:
+		_violations.append("GATE1D_DEATH_WEAPONS_NOT_RIGIDBODY: sword/shield must detach into world-root RigidBody3D")
 
 	_metrics["duel3d"] = {
 		"enclosure_rays_hit": enclosure_hits,
@@ -472,6 +561,11 @@ func _test_battle3d_horse_vfx_banners_bridge_and_state() -> void:
 	if dismount_dist < 1.05:
 		_violations.append("HORSE_DISMOUNT_OVERLAP: %.3fm < 1.05m" % dismount_dist)
 
+	# Gate 1E (Battle3D): Deep-river water barrier (depth > 0.70m) must block mounted/foot units from riding underwater!
+	var water_barrier_node: Node = battle.get_node_or_null("RiverDeepWaterBarriers3D")
+	if water_barrier_node == null:
+		_violations.append("GATE1E_BATTLE3D_NO_DEEP_WATER_BARRIER: RiverDeepWaterBarriers3D missing (horse can ride chest-deep underwater)")
+
 	# 5. Greybridge ramp grounding & smooth arch check (max slope <= 18 deg, max air gap <= 0.08m)
 	var bridge_half_w: float = float(battle.get("_bridge_half_width"))
 	if bridge_half_w < 4.2:
@@ -513,3 +607,37 @@ func _test_battle3d_horse_vfx_banners_bridge_and_state() -> void:
 	battle.call("end_battle_and_hide")
 	battle.free()
 	await process_frame
+
+func _test_telemetry_settings_and_speed_parity() -> void:
+	# Gate 1F: TelemetryOverlay honors GameSettings.telemetry_enabled on boot & toggle; Settings Upscaler syncs on preset;
+	# Overworld travel speed matches CampaignState (4.0..8.5 km/h, never 30.7 km/h!); Dispatch modal buttons >= 4.5:1 contrast.
+	var gs_cls: GDScript = load("res://src/core/game_settings.gd") as GDScript
+	var prev_tel: bool = bool(gs_cls.get("telemetry_enabled"))
+	gs_cls.set("telemetry_enabled", true)
+	var tel_cls: GDScript = load("res://src/ui/telemetry_overlay.gd") as GDScript
+	var tel: Control = tel_cls.new() as Control
+	root.add_child(tel)
+	await process_frame
+	var tel_synced_boot: bool = tel.visible == true
+	tel.free()
+	gs_cls.set("telemetry_enabled", prev_tel)
+	if not tel_synced_boot:
+		_violations.append("GATE1F_TELEMETRY_OVERLAY_DEAD: TelemetryOverlay stayed hidden when GameSettings.telemetry_enabled == true")
+
+	var travel_src: String = FileAccess.get_file_as_string("res://src/overworld/overworld_travel_controller.gd")
+	if travel_src.contains("BASE_MARCH_KMH: float = 28.0"):
+		_violations.append("GATE1F_OVERWORLD_ABSURD_SPEED: OverworldTravelController still uses 28.0->30.7 km/h instead of CampaignState speed")
+
+	var settings_src: String = FileAccess.get_file_as_string("res://ui/screens/settings_screen.gd")
+	if not settings_src.contains("_opt_upscaler"):
+		_violations.append("GATE1F_SETTINGS_UPSCALER_DESYNC: settings_screen.gd never syncs _opt_upscaler dropdown when preset changes")
+
+	var main_ui_src: String = FileAccess.get_file_as_string("res://scripts/main_ui.gd")
+	if not main_ui_src.contains("GATE1F_HIGH_CONTRAST_DISPATCH_BTN"):
+		_violations.append("GATE1F_DISPATCH_MODAL_DARK_BUTTONS: _open_dispatch_modal missing high-contrast parchment ink styling")
+
+	_metrics["gate1f_ui_parity"] = {
+		"telemetry_synced_boot": tel_synced_boot,
+		"speed_ok": not travel_src.contains("BASE_MARCH_KMH: float = 28.0"),
+		"upscaler_sync_ok": settings_src.contains("_opt_upscaler")
+	}

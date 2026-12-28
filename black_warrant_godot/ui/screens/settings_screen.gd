@@ -9,6 +9,8 @@ signal saved_and_closed()
 
 var _lbl_callout: Label
 var _lbl_gpu_cap: Label = null
+var _opt_upscaler: OptionButton = null
+var _fps_refresh_timer: float = 0.0
 
 func _ready() -> void:
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -36,9 +38,10 @@ func _ready() -> void:
 		func(idx: int) -> void:
 			GameSettings.graphics_preset = idx
 			GameSettings.apply_settings()
+			_sync_upscaler_dropdown_to_active_profile()
 			_set_callout("Graphics Quality set to %s · Active profile: %s" % [AdaptiveGraphics.TIER_NAMES[idx], AdaptiveGraphics.get_summary_badge()])
 	))
-	col_l.add_child(_make_option_card(
+	var up_card: PanelContainer = _make_option_card(
 		"3D Resolution Upscaler", "Keeps 2D UI crisp at native resolution while accelerating 3D",
 		["AMD FSR 2.2 (Temporal)", "AMD FSR 1.0 (Spatial)", "Bilinear Scaling", "Native 100% (Off)"],
 		GameSettings.upscaler_mode,
@@ -46,8 +49,12 @@ func _ready() -> void:
 		func(idx: int) -> void:
 			GameSettings.upscaler_mode = idx
 			GameSettings.apply_settings()
+			_sync_upscaler_dropdown_to_active_profile()
 			_set_callout("3D Upscaler updated · Active: %s" % AdaptiveGraphics.get_summary_badge())
-	))
+	)
+	_opt_upscaler = up_card.find_child("OptionSelect", true, false) as OptionButton
+	col_l.add_child(up_card)
+	_sync_upscaler_dropdown_to_active_profile()
 	col_l.add_child(_make_toggle_card(
 		"Adaptive Resolution Scaling (DRS)", "Smoothly scales 3D render scale to lock target FPS",
 		GameSettings.adaptive_scaling_enabled,
@@ -236,6 +243,7 @@ func _make_option_card(title_text: String, sub_text: String, items: Array[String
 		vb.add_child(s)
 
 	var opt := OptionButton.new()
+	opt.name = "OptionSelect"
 	opt.custom_minimum_size = Vector2(198, 34)
 	for it: String in items:
 		opt.add_item(it)
@@ -243,6 +251,27 @@ func _make_option_card(title_text: String, sub_text: String, items: Array[String
 	opt.item_selected.connect(func(idx: int) -> void: on_select.call(idx))
 	hb.add_child(opt)
 	return card
+
+func _sync_upscaler_dropdown_to_active_profile() -> void:
+	if _opt_upscaler == null or not is_instance_valid(_opt_upscaler):
+		return
+	var active_idx: int = AdaptiveGraphics.UPSCALER_NAMES.find(AdaptiveGraphics.active_upscaler_label)
+	if active_idx >= 0 and active_idx < _opt_upscaler.item_count:
+		_opt_upscaler.selected = active_idx
+		GameSettings.upscaler_mode = active_idx
+
+func _process(delta: float) -> void:
+	if not visible or _lbl_gpu_cap == null:
+		return
+	_fps_refresh_timer += delta
+	if _fps_refresh_timer < 0.35:
+		return
+	_fps_refresh_timer = 0.0
+	var fps: float = Performance.get_monitor(Performance.TIME_FPS)
+	var vram_mb: float = float(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED)) / (1024.0 * 1024.0)
+	_lbl_gpu_cap.text = "GPU: %s  ·  %s  ·  Live: %.0f FPS (%.1fms · %.0fMB VRAM)" % [
+		AdaptiveGraphics.detected_gpu_name, AdaptiveGraphics.get_summary_badge(), fps, AdaptiveGraphics.ema_frame_ms, vram_mb
+	]
 
 func _make_toggle_card(title_text: String, sub_text: String, initial: bool, hint: String, on_change: Callable) -> PanelContainer:
 	var card := PanelContainer.new()

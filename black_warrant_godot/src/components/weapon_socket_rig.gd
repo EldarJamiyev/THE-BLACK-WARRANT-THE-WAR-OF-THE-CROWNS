@@ -241,33 +241,65 @@ func clear_dropped_weapons() -> void:
 	_dropped_left_weapon = null
 
 func drop_weapons_on_death(world_parent: Node3D = null) -> void:
-	## Detaches equipped sword & shield from bone sockets so they clatter flat on the arena floor (zero vertical tombstone shields!).
+	## Detaches equipped sword & shield from bone sockets into independent world-root RigidBody3D
+	## physics bodies that clatter flat onto the floor (max_y <= 0.18m, zero vertical tombstone weapons!).
 	var target_parent: Node3D = world_parent if (world_parent != null and is_instance_valid(world_parent)) else (get_parent() as Node3D)
 	if target_parent == null:
 		return
 	var floor_y: float = global_position.y
 	if right_weapon_mount != null and right_weapon_mount.get_child_count() > 0:
-		var r_drop := Node3D.new()
+		var r_drop := RigidBody3D.new()
 		r_drop.name = "DroppedRightWeapon"
+		r_drop.collision_layer = 0
+		r_drop.collision_mask = 1
+		r_drop.mass = 1.6
+		r_drop.linear_damp = 4.5
+		r_drop.angular_damp = 8.0
+		r_drop.lock_rotation = true
+		var r_col := CollisionShape3D.new()
+		var r_box := BoxShape3D.new()
+		# r_drop is pitched 88 deg around X so local Z becomes world Y (0.08m flat thickness -> rests at y ~= 0.05m!)
+		r_box.size = Vector3(0.18, 0.92, 0.08)
+		r_col.shape = r_box
+		r_drop.add_child(r_col)
 		target_parent.add_child(r_drop)
 		for ch: Node in right_weapon_mount.get_children():
 			ch.reparent(r_drop, false)
-		var r_pos: Vector3 = global_position + global_transform.basis.x * 0.42 + global_transform.basis.z * 0.28
-		r_pos.y = floor_y + 0.06
+			if ch is Node3D:
+				(ch as Node3D).position = Vector3.ZERO
+				(ch as Node3D).rotation = Vector3.ZERO
+		var r_pos: Vector3 = global_position + global_transform.basis.x * 0.48 + global_transform.basis.z * 0.30
+		r_pos.y = floor_y + 0.07
 		r_drop.global_position = r_pos
-		r_drop.global_rotation = Vector3(PI * 0.5, global_rotation.y + 0.45, 0.0)
+		r_drop.global_rotation = Vector3(deg_to_rad(88.0), global_rotation.y + 0.45, 0.0)
+		r_drop.linear_velocity = global_transform.basis.x * 0.35 + Vector3(0.0, -0.25, 0.0)
 		_dropped_right_weapon = r_drop
 	if left_weapon_mount != null and left_weapon_mount.get_child_count() > 0:
-		var l_drop := Node3D.new()
+		var l_drop := RigidBody3D.new()
 		l_drop.name = "DroppedLeftShield"
+		l_drop.collision_layer = 0
+		l_drop.collision_mask = 1
+		l_drop.mass = 3.2
+		l_drop.linear_damp = 4.5
+		l_drop.angular_damp = 8.0
+		l_drop.lock_rotation = true
+		var l_col := CollisionShape3D.new()
+		var l_box := BoxShape3D.new()
+		# l_drop is pitched 88 deg around X so local Z becomes world Y (0.08m flat thickness -> rests at y ~= 0.05m!)
+		l_box.size = Vector3(0.55, 0.85, 0.08)
+		l_col.shape = l_box
+		l_drop.add_child(l_col)
 		target_parent.add_child(l_drop)
 		for ch2: Node in left_weapon_mount.get_children():
 			ch2.reparent(l_drop, false)
-		var l_pos: Vector3 = global_position - global_transform.basis.x * 0.52 + global_transform.basis.z * 0.18
-		l_pos.y = floor_y + 0.08
+			if ch2 is Node3D:
+				(ch2 as Node3D).position = Vector3.ZERO
+				(ch2 as Node3D).rotation = Vector3.ZERO
+		var l_pos: Vector3 = global_position - global_transform.basis.x * 0.56 + global_transform.basis.z * 0.22
+		l_pos.y = floor_y + 0.07
 		l_drop.global_position = l_pos
-		# Lie flat on the dirt (local +Y shield vertical axis pitched 86 deg to horizontal!)
-		l_drop.global_rotation = Vector3(deg_to_rad(86.0), global_rotation.y - 0.35, 0.0)
+		l_drop.global_rotation = Vector3(deg_to_rad(88.0), global_rotation.y - 0.38, 0.0)
+		l_drop.linear_velocity = -global_transform.basis.x * 0.40 + Vector3(0.0, -0.35, 0.0)
 		_dropped_left_weapon = l_drop
 
 func setup_character(glb_path: String, require_skeleton: bool = true) -> bool:

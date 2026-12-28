@@ -195,6 +195,10 @@ func compute_strike_damage(base_weapon_dmg: float, relative_speed: float, dir: A
 func evaluate_incoming_hit(attacker_dir: AttackDir, raw_dmg: float, frontal_arc: bool = true) -> Dictionary:
 	if hp <= 0.0:
 		return { "outcome": "dead", "damage": 0.0, "stagger_attacker": 0.0, "shield_broken": false }
+	# Chamber-Parry: matching the opponent's attack direction during early CHAMBER (<= 0.18s) deflects & counters!
+	if frontal_arc and phase == CombatPhase.CHAMBER and active_dir == attacker_dir and phase_time <= 0.18:
+		stamina = minf(max_stamina, stamina + 10.0)
+		return { "outcome": "chamber_parry", "damage": 0.0, "stagger_attacker": 0.90, "shield_broken": false }
 	var shield_active: bool = has_shield and shield_hp > 0.0
 	var dir_matched: bool = (block_dir == attacker_dir) or shield_active
 	if frontal_arc and phase == CombatPhase.BLOCKING and dir_matched:

@@ -439,17 +439,18 @@ func _build_sculpted_war_table(_oak_mat: Material, _brass_mat: Material, _crimso
 	for lx: float in [-1.75, 1.75]:
 		_add_contact_shadow(Vector3(lx, 0.022, tz), Vector2(1.25, 2.65), 0.52)
 
-	# Crisp Illuminated Parchment Realm Map + Antique Brass Tactical Pins atop the War Table (y = 1.09m)
+	# Crisp Illuminated Parchment Realm Map + Antique Brass Tactical Pins atop the War Table (y = 1.095m)
 	var map_slab := MeshInstance3D.new()
 	map_slab.name = "WarTableParchmentMap3D"
 	var mbox := BoxMesh.new()
 	mbox.size = Vector3(3.15, 0.025, 1.72)
 	map_slab.mesh = mbox
 	var map_mat := StandardMaterial3D.new()
-	map_mat.albedo_color = Color(0.86, 0.78, 0.62)
+	map_mat.albedo_color = Color(0.94, 0.89, 0.78)
 	var p_tex: Texture2D = Vault.load_art_texture("assets/maps/world_parchment.png")
-	if p_tex != null:
-		map_mat.albedo_texture = p_tex
+	if p_tex == null:
+		p_tex = _generate_war_table_parchment_tex()
+	map_mat.albedo_texture = p_tex
 	map_mat.roughness = 0.88
 	map_mat.metallic = 0.02
 	map_slab.material_override = map_mat
@@ -933,12 +934,43 @@ func _build_archive_lectern(_oak_mat: Material, _brass_mat: Material) -> void:
 			_set_shadows_recursive(bs_glb, false)
 			add_child(bs_glb)
 
-	var lect_interact := _make_interact_prop("ArchiveLecternInteract", lp + Vector3(0.55, 1.0, 0.0), Vector3(1.15, 1.8, 1.25), "Consult Great Survey Archive (%d Records)" % Vault.story_cards.size(), func(_p: Node) -> void:
+	var lect_interact := _make_interact_prop("ArchiveLecternInteract", lp + Vector3(0.55, 1.0, 0.0), Vector3(0.95, 1.55, 0.95), "Consult Great Survey Archive (%d Records)" % Vault.story_cards.size(), func(_p: Node) -> void:
 		Events.keep_mode_requested.emit(false)
 		CampaignState.add_chronicle("Eldar consulted the Great Survey Archive lectern inside Blackthorne Keep.")
 		Events.archive_requested.emit()
 	)
 	add_child(lect_interact)
+
+func _generate_war_table_parchment_tex() -> ImageTexture:
+	var w: int = 512
+	var h: int = 256
+	var img: Image = Image.create(w, h, false, Image.FORMAT_RGBA8)
+	for y: int in range(h):
+		var v: float = float(y) / float(h - 1)
+		for x: int in range(w):
+			var u: float = float(x) / float(w - 1)
+			var edge: float = minf(minf(u, 1.0 - u), minf(v, 1.0 - v))
+			var vellum := Color(0.84, 0.76, 0.60, 1.0)
+			if edge < 0.045:
+				vellum = Color(0.46, 0.34, 0.18, 1.0)
+			elif edge < 0.06:
+				vellum = Color(0.24, 0.17, 0.10, 1.0)
+			else:
+				var coast: float = 0.24 + 0.08 * sin(u * 14.0) + 0.04 * cos(u * 29.0)
+				if v < coast:
+					vellum = Color(0.64, 0.68, 0.66, 1.0)
+				else:
+					var grain: float = sin(u * 62.0) * cos(v * 48.0) * 0.03
+					vellum = Color(0.83 + grain, 0.75 + grain, 0.59 + grain, 1.0)
+					# Ink frontier borders & road corridors
+					if absf(v - coast) < 0.012:
+						vellum = Color(0.26, 0.20, 0.14, 1.0)
+					elif absf((v - 0.55) - sin(u * 9.0) * 0.12) < 0.008:
+						vellum = Color(0.58, 0.18, 0.14, 1.0)
+					elif absf(u - 0.48) < 0.006 and v > 0.26 and v < 0.85:
+						vellum = Color(0.32, 0.24, 0.16, 1.0)
+			img.set_pixel(x, y, vellum)
+	return ImageTexture.create_from_image(img)
 
 func _hide_surface_by_keyword(node: Node, kw: String) -> void:
 	if node is MeshInstance3D:
@@ -1150,7 +1182,7 @@ func _spawn_eldar_and_court() -> void:
 		["hadrik_stonehand", "Master Hadrik Stonehand", "Master Armorer", Vector3(7.4, 0.0, -5.6), -54.0, Vault.get_character_glb("hadrik_stonehand"), "", &"none", Color.WHITE, &"sculpted"],
 		["odran_voss", "Master Odran Voss", "Master Quartermaster", Vector3(-8.2, 0.0, 1.4), 78.0, Vault.get_character_glb("odran_voss"), "", &"none", Color.WHITE, &"sculpted"],
 		["eveline_rosenthal", "Lady Eveline Rosenthal", "Household Envoy", Vector3(2.4, 0.0, -10.8), -18.0, Vault.get_character_glb("eveline_rosenthal"), "", &"none", Color.WHITE, &"sculpted"],
-		["mistress_elowen", "Mistress Elowen", "Court Officer", Vector3(-7.6, 0.0, 4.6), 80.0, Vault.get_character_glb("mistress_elowen"), "", &"none", Color.WHITE, &"sculpted"],
+		["mistress_elowen", "Mistress Elowen", "Court Officer", Vector3(-7.8, 0.0, 2.8), 80.0, Vault.get_character_glb("mistress_elowen"), "", &"none", Color.WHITE, &"sculpted"],
 		["ysabet_marlowe", "Mistress Ysabet Marlowe", "Court Officer", Vector3(7.4, 0.0, 4.6), -80.0, Vault.get_character_glb("ysabet_marlowe"), "", &"none", Color.WHITE, &"sculpted"],
 		["aveline_dorr", "Aveline Dorr", "Community Advocate", Vector3(-3.0, 0.0, 10.2), 145.0, Vault.get_character_glb("aveline_dorr"), "", &"none", Color.WHITE, &"sculpted"]
 	]

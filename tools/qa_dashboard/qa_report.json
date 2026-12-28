@@ -2,12 +2,60 @@
   "tool": "build_qa_dashboard.py",
   "contact_sheet": "contact_sheet_1280x720.jpg",
   "motion_strip": "motion_strip_travel.jpg",
+  "duel_360_strip": "duel_360_enclosure.jpg",
+  "duel_360_enclosure": {
+    "angles_captured": 8,
+    "worst_sky_void_pct": 0.31,
+    "all_pass": true,
+    "angles": [
+      {
+        "angle_deg": 0,
+        "sky_void_pct": 0.07,
+        "pass": true
+      },
+      {
+        "angle_deg": 45,
+        "sky_void_pct": 0.01,
+        "pass": true
+      },
+      {
+        "angle_deg": 90,
+        "sky_void_pct": 0.26,
+        "pass": true
+      },
+      {
+        "angle_deg": 135,
+        "sky_void_pct": 0.15,
+        "pass": true
+      },
+      {
+        "angle_deg": 180,
+        "sky_void_pct": 0.31,
+        "pass": true
+      },
+      {
+        "angle_deg": 225,
+        "sky_void_pct": 0.08,
+        "pass": true
+      },
+      {
+        "angle_deg": 270,
+        "sky_void_pct": 0.01,
+        "pass": true
+      },
+      {
+        "angle_deg": 315,
+        "sky_void_pct": 0.04,
+        "pass": true
+      }
+    ]
+  },
   "all_luma_pass": true,
   "tiles": [
     {
       "width": 2880,
       "height": 1659,
-      "mean_luma": 0.3249,
+      "mean_luma": 0.3258,
       "crushed_black_pct": 0.0,
       "clipped_white_pct": 0.0,
       "file": "02_campaign_map_3d.png",
@@ -17,8 +65,8 @@
     {
       "width": 2880,
       "height": 1659,
-      "mean_luma": 0.1516,
-      "crushed_black_pct": 2.56,
+      "mean_luma": 0.1537,
+      "crushed_black_pct": 2.43,
       "clipped_white_pct": 0.01,
       "file": "07_walkable_keep_3d.png",
       "title": "Keep3D Great Hall",
@@ -27,8 +75,8 @@
     {
       "width": 2880,
       "height": 1659,
-      "mean_luma": 0.1236,
-      "crushed_black_pct": 3.64,
+      "mean_luma": 0.1239,
+      "crushed_black_pct": 3.71,
       "clipped_white_pct": 0.0,
       "file": "07b_keep_side_profile.png",
       "title": "Keep3D Side Profile",
@@ -37,9 +85,9 @@
     {
       "width": 1600,
       "height": 900,
-      "mean_luma": 0.1523,
-      "crushed_black_pct": 0.31,
-      "clipped_white_pct": 0.0,
+      "mean_luma": 0.2083,
+      "crushed_black_pct": 0.03,
+      "clipped_white_pct": 0.04,
       "file": "12_duel_1v1_tps.png",
       "title": "Duel3D Courtyard TPS",
       "luma_pass": true
@@ -47,8 +95,8 @@
     {
       "width": 2880,
       "height": 1659,
-      "mean_luma": 0.2384,
-      "crushed_black_pct": 3.92,
+      "mean_luma": 0.236,
+      "crushed_black_pct": 3.97,
       "clipped_white_pct": 0.01,
       "file": "05b_battle_mid_combat.png",
       "title": "Battle3D Greybridge",
@@ -57,7 +105,7 @@
     {
       "width": 1600,
       "height": 900,
-      "mean_luma": 0.2398,
+      "mean_luma": 0.2389,
       "crushed_black_pct": 0.0,
       "clipped_white_pct": 0.0,
       "file": "18_battle_aftermath_modal.png",

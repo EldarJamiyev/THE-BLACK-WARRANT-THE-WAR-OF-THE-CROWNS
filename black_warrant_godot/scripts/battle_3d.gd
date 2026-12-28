@@ -292,6 +292,32 @@ func _build_sculpted_gorge_terrain() -> void:
 	_arena_bodies.append(t_body)
 	t_body.collision_layer = 0
 
+	# Gate 1E: Deep-river collision barriers (depth > 0.70m) flanking both banks outside the stone arch bridge
+	# so Mortuus & Eldar can wade shallow edges but NEVER ride chest-deep underwater!
+	var wb_body := StaticBody3D.new()
+	wb_body.name = "RiverDeepWaterBarriers3D"
+	wb_body.collision_layer = 1
+	for side_x: Array in [[-54.0, -5.2], [5.2, 54.0]]:
+		var x_a: float = float(side_x[0])
+		var x_b: float = float(side_x[1])
+		var segs_w: int = 8
+		for wi: int in range(segs_w):
+			var sx0: float = lerpf(x_a, x_b, float(wi) / float(segs_w))
+			var sx1: float = lerpf(x_a, x_b, float(wi + 1) / float(segs_w))
+			var smx: float = (sx0 + sx1) * 0.5
+			var rc_z: float = _river_center_z(smx)
+			var seg_len: float = absf(sx1 - sx0) + 0.6
+			for bank_sign: float in [-1.0, 1.0]:
+				var bcol := CollisionShape3D.new()
+				var bbox := BoxShape3D.new()
+				bbox.size = Vector3(seg_len, 4.2, 1.1)
+				bcol.shape = bbox
+				bcol.position = Vector3(smx, 0.55, rc_z + bank_sign * 5.2)
+				wb_body.add_child(bcol)
+	add_child(wb_body)
+	_arena_bodies.append(wb_body)
+	wb_body.collision_layer = 0
+
 func _load_organic_pine_lod_mesh() -> Mesh:
 	# Load via ResourceLoader so Godot uses BC7 VRAM-compressed imported scene textures
 	var inst: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/black-pine-lod.glb")
@@ -1209,6 +1235,9 @@ func _apply_biome_visibility(biome_id: String) -> void:
 	var gorge_col: StaticBody3D = get_node_or_null("GorgeTerrainCollider3D") as StaticBody3D
 	if gorge_col != null:
 		gorge_col.collision_layer = 1 if is_gb else 0
+	var wb_col: StaticBody3D = get_node_or_null("RiverDeepWaterBarriers3D") as StaticBody3D
+	if wb_col != null:
+		wb_col.collision_layer = 1 if is_gb else 0
 	if _forest_biome_root != null:
 		_forest_biome_root.visible = is_fr
 	if _forest_collider != null:

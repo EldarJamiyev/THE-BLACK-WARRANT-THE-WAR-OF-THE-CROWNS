@@ -94,10 +94,11 @@ func _build_duel_arena() -> void:
 	rfm.top_radius = RING_RADIUS + 0.6
 	rfm.bottom_radius = RING_RADIUS + 1.1
 	rfm.height = 0.08
-	rfm.radial_segments = 32
+	rfm.radial_segments = 48
 	ring_floor.mesh = rfm
-	var dirt_mat: StandardMaterial3D = Vault.make_pbr_material("granite_cliff", Color(0.86, 0.75, 0.58), Vector3(0.58, 0.58, 0.58), true, 0.92, 0.0, 0.55)
-	dirt_mat.metallic_specular = 0.04
+	# Fine-grained compacted tournament sand & dry earth (high-frequency UV tiling, low-contrast subtle normal)
+	var dirt_mat: StandardMaterial3D = Vault.make_pbr_material("wet_mud", Color(0.76, 0.66, 0.50), Vector3(2.4, 2.4, 2.4), true, 0.94, 0.0, 0.24)
+	dirt_mat.metallic_specular = 0.03
 	ring_floor.material_override = dirt_mat
 	ring_floor.position.y = -0.01
 	add_child(ring_floor)
@@ -185,6 +186,7 @@ func _build_duel_arena() -> void:
 	var wall_r: float = RING_RADIUS + 5.2
 	var wall_segs: int = 16
 	var dark_wall_mat: StandardMaterial3D = Vault.make_pbr_material("castle_stone", Color(0.56, 0.54, 0.52), Vector3(0.38, 0.38, 0.38), true, 0.90, 0.02, 1.05)
+	dark_wall_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	var iron_gate_mat: StandardMaterial3D = Vault.make_pbr_material("forged_steel", Color(0.24, 0.25, 0.27), Vector3(1.0, 1.0, 1.0), true, 0.48, 0.72)
 
 	var curtain_body := StaticBody3D.new()
@@ -192,45 +194,64 @@ func _build_duel_arena() -> void:
 	curtain_body.collision_layer = 1
 	var wall_st := SurfaceTool.new()
 	wall_st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var seg_len_w: float = 2.0 * wall_r * sin(PI / float(wall_segs)) + 1.25
+	var seg_len_w: float = 2.0 * wall_r * sin(PI / float(wall_segs)) + 1.65
 	for wi: int in range(wall_segs):
 		var a0: float = float(wi) * TAU / float(wall_segs)
 		var a1: float = float(wi + 1) * TAU / float(wall_segs)
 		var mid_a: float = (a0 + a1) * 0.5
 		var w_rot: float = -mid_a + PI * 0.5
-		var w_pos := Vector3(cos(mid_a) * wall_r, 3.6, sin(mid_a) * wall_r)
-		# Overlapping masonry wall slab + solid Layer-1 collider (guarantees 144/144 horizontal enclosure hits!)
+		var w_pos := Vector3(cos(mid_a) * wall_r, 3.8, sin(mid_a) * wall_r)
+		# Overlapping solid masonry wall slab (double-sided + thick 1.4m) + Layer-1 collider (0% void across 360 deg!)
 		var wb := BoxMesh.new()
-		wb.size = Vector3(seg_len_w, 7.2, 1.35)
+		wb.size = Vector3(seg_len_w, 7.6, 1.45)
 		wall_st.append_from(wb, 0, Transform3D(Basis(Vector3.UP, w_rot), w_pos))
 		# Crenelated battlement merlons atop every curtain segment
 		for m_off: float in [-2.2, 0.0, 2.2]:
 			var merl := BoxMesh.new()
-			merl.size = Vector3(1.15, 1.15, 1.45)
-			var m_local := Basis(Vector3.UP, w_rot) * Vector3(m_off, 4.15, 0.0)
+			merl.size = Vector3(1.15, 1.25, 1.50)
+			var m_local := Basis(Vector3.UP, w_rot) * Vector3(m_off, 4.35, 0.0)
 			wall_st.append_from(merl, 0, Transform3D(Basis(Vector3.UP, w_rot), w_pos + m_local))
 		var w_col := CollisionShape3D.new()
 		var w_cs := BoxShape3D.new()
-		w_cs.size = Vector3(seg_len_w + 0.5, 8.0, 1.5)
+		w_cs.size = Vector3(seg_len_w + 0.5, 8.2, 1.55)
 		w_col.shape = w_cs
 		w_col.position = w_pos
 		w_col.rotation.y = w_rot
 		curtain_body.add_child(w_col)
 		# Cylindrical stone corner bastion turret sealing every wall seam cleanly!
 		var tur := CylinderMesh.new()
-		tur.top_radius = 1.12
-		tur.bottom_radius = 1.24
-		tur.height = 8.4
+		tur.top_radius = 1.18
+		tur.bottom_radius = 1.32
+		tur.height = 8.8
 		tur.radial_segments = 12
-		wall_st.append_from(tur, 0, Transform3D(Basis.IDENTITY, Vector3(cos(a0) * wall_r, 4.2, sin(a0) * wall_r)))
+		wall_st.append_from(tur, 0, Transform3D(Basis.IDENTITY, Vector3(cos(a0) * wall_r, 4.4, sin(a0) * wall_r)))
 	var curtain_mi := MeshInstance3D.new()
 	curtain_mi.name = "DuelCurtainWallMesh3D"
 	curtain_mi.mesh = wall_st.commit()
+	curtain_mi.custom_aabb = AABB(Vector3(-34.0, -4.0, -34.0), Vector3(68.0, 24.0, 68.0))
 	curtain_mi.material_override = dark_wall_mat
 	curtain_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	curtain_body.add_child(curtain_mi)
 	add_child(curtain_body)
 	_arena_bodies.append(curtain_body)
+
+	# Continuous 360-degree outer hillside horizon enclosure outside the walls (guarantees zero grey sky void at any elevation)
+	var outer_hills := MeshInstance3D.new()
+	outer_hills.name = "DuelOuterHillsideBackdrop3D"
+	var oh_m := CylinderMesh.new()
+	oh_m.top_radius = 48.0
+	oh_m.bottom_radius = 44.0
+	oh_m.height = 18.0
+	oh_m.radial_segments = 36
+	oh_m.cap_top = false
+	oh_m.cap_bottom = false
+	outer_hills.mesh = oh_m
+	var oh_mat: StandardMaterial3D = Vault.make_pbr_material("granite_cliff", Color(0.28, 0.31, 0.30), Vector3(0.08, 0.08, 0.08), true, 0.95)
+	oh_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	outer_hills.material_override = oh_mat
+	outer_hills.position = Vector3(0.0, 5.5, 0.0)
+	outer_hills.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(outer_hills)
 
 	# North Sculpted Gatehouse Arch + Closed Timber-and-Iron Portcullis Grille mounted flush into North Curtain Wall
 	var gate_inst: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/duel/castle_gatehouse.glb")
@@ -257,12 +278,15 @@ func _build_duel_arena() -> void:
 		pbar.position = Vector3(bar_x, 2.5, -(wall_r - 0.36))
 		add_child(pbar)
 
-	# Blackthorne Keep Silhouette rising proudly above the North Battlements
+	# Blackthorne Keep Silhouette rising cleanly BEHIND the North Battlements (strictly z <= -34m, FoundationSkirt hidden so ZERO box ever protrudes into courtyard!)
 	var keep_backdrop: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/blackthorne-keep.glb")
 	if keep_backdrop != null:
 		keep_backdrop.name = "DuelBackdropKeepSilhouette"
-		keep_backdrop.position = Vector3(0.0, -0.4, -(wall_r + 12.0))
-		keep_backdrop.scale = Vector3.ONE * 2.5
+		keep_backdrop.position = Vector3(0.0, -0.4, -(wall_r + 36.0))
+		keep_backdrop.scale = Vector3.ONE * 0.65
+		var fskirt: Node = keep_backdrop.find_child("FoundationSkirt", true, false)
+		if fskirt is Node3D:
+			(fskirt as Node3D).visible = false
 		add_child(keep_backdrop)
 
 	# Northern skylight + warm courtyard bounce fill + ReflectionProbe so shaded arena walls & plate armor NEVER crush to #000!
@@ -357,12 +381,12 @@ func _build_duel_arena() -> void:
 			mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			add_child(mmi)
 
-	# 6 Named Black Banner Officers watching outside the rope ring with live distance-throttled idle & cheering animations!
+	# 6 Named Black Banner Officers watching from clear timber viewing zones (>=2.6m clear of tents & >=1.9m clear of timber rail!)
 	var spec_ids: Array[String] = ["togrul_garamov", "roderic_vale", "garrick_morn", "seraphine_ashford", "torren_reed", "kael_draven"]
-	var spec_angs: Array[float] = [20.0, 72.0, 160.0, 200.0, 288.0, 340.0]
+	var spec_angs: Array[float] = [28.0, 62.0, 118.0, 152.0, 232.0, 308.0]
 	for si: int in range(spec_angs.size()):
 		var srad: float = deg_to_rad(spec_angs[si])
-		var sp := Vector3(cos(srad) * (RING_RADIUS + 1.55), 0.0, sin(srad) * (RING_RADIUS + 1.55))
+		var sp := Vector3(cos(srad) * (RING_RADIUS + 2.30), 0.0, sin(srad) * (RING_RADIUS + 2.30))
 		var spec_rig := WeaponSocketRig.new()
 		spec_rig.position = sp
 		spec_rig.rotation.y = atan2(-sp.x, -sp.z)

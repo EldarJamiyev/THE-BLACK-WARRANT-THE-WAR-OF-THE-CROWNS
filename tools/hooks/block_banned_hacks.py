@@ -17,6 +17,8 @@ BANNED_PATTERNS = [
     (re.compile(r'eldar_data\.character_glb\s*=\s*"res://'), "BANNED_HARDCODED_ELDAR_GLB: Load Eldar strictly via Vault.get_character_glb(\"eldar_garamov\")."),
 ]
 
+WORLD_PARTY_BANNED_PRIMITIVES = re.compile(r"\b(CapsuleMesh|BoxMesh|SphereMesh|CylinderMesh)\.new\s*\(")
+
 
 def main():
     raw = sys.stdin.read().strip()
@@ -45,6 +47,12 @@ def main():
         if pat.search(combined):
             print(json.dumps({"decision": "block", "reason": msg}))
             sys.exit(2)
+    if "world_party_sim.gd" in path and WORLD_PARTY_BANNED_PRIMITIVES.search(combined):
+        print(json.dumps({
+            "decision": "block",
+            "reason": "BANNED_PRIMITIVE_WORLD_PARTY: Never spawn CapsuleMesh/BoxMesh/SphereMesh/CylinderMesh placeholders on the overworld; use sculpted GLB meshes."
+        }))
+        sys.exit(2)
     sys.exit(0)
 
 

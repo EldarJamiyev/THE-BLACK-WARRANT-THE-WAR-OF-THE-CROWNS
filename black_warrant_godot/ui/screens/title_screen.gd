@@ -3,11 +3,13 @@ extends Control
 ## TitleScreen — Cinematic Live-3D Opening Over Blackthorne Keep (Packaged Cinzel Display + 4 Calm Actions).
 
 signal begin_campaign_requested()
+signal begin_unlanded_requested(culture_id: String)
 signal continue_campaign_requested()
 signal open_archive_requested()
 signal exit_requested()
 
 var _btn_continue: Button
+var _culture_opt: OptionButton = null
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -90,13 +92,38 @@ func _build_ui() -> void:
 	vb.add_child(spacer)
 
 	var b_new := Button.new()
-	b_new.text = "Begin Day 1 Campaign"
-	b_new.custom_minimum_size = Vector2(360, 50)
+	b_new.text = "Begin Day 1 Chronicle (House Garamov)"
+	b_new.custom_minimum_size = Vector2(360, 48)
 	UITokens.apply_gold_cta_style(b_new)
 	b_new.add_theme_font_override("font", UITokens.font_display())
-	b_new.add_theme_font_size_override("font_size", 16)
+	b_new.add_theme_font_size_override("font_size", 15)
 	b_new.pressed.connect(func() -> void: begin_campaign_requested.emit())
 	vb.add_child(b_new)
+
+	# Dual Start: Unlanded Founder Sandbox (Clan Tier 0 -> Sovereign Kingdom across 8 Cultures)
+	var unlanded_hb := HBoxContainer.new()
+	unlanded_hb.add_theme_constant_override("separation", 8)
+	vb.add_child(unlanded_hb)
+
+	var b_unlanded := Button.new()
+	b_unlanded.text = "Unlanded Founder"
+	b_unlanded.custom_minimum_size = Vector2(185, 42)
+	b_unlanded.add_theme_stylebox_override("normal", UITokens.make_button_style(UITokens.IRON_OAK_DARK, UITokens.BRASS, 1))
+	b_unlanded.add_theme_color_override("font_color", UITokens.IVORY)
+	b_unlanded.pressed.connect(func() -> void:
+		var cid: String = "garam"
+		if _culture_opt != null and _culture_opt.selected >= 0 and _culture_opt.selected < CampaignOriginPresets.CULTURES.size():
+			cid = str(CampaignOriginPresets.CULTURES[_culture_opt.selected]["id"])
+		begin_unlanded_requested.emit(cid)
+	)
+	unlanded_hb.add_child(b_unlanded)
+
+	_culture_opt = OptionButton.new()
+	_culture_opt.custom_minimum_size = Vector2(167, 42)
+	for c_spec: Dictionary in CampaignOriginPresets.CULTURES:
+		_culture_opt.add_item(str(c_spec["name"]))
+	_culture_opt.selected = 0
+	unlanded_hb.add_child(_culture_opt)
 
 	_btn_continue = Button.new()
 	_btn_continue.text = "Continue Sealed Chronicle" if CampaignState.has_save() else "Continue Sealed Chronicle (No Save Yet)"

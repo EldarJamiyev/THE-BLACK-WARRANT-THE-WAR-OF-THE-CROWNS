@@ -8,7 +8,8 @@ signal travel_status_changed(speed_kmh: float, target_name: String, paused: bool
 
 const WORLD_W: float = 320.0
 const WORLD_H: float = 160.0
-const BASE_MARCH_KMH: float = 28.0
+const MIN_MARCH_KMH: float = 3.2
+const MAX_MARCH_KMH: float = 7.8
 
 var army_node: Node3D = null
 var _party_lod_close: Node3D = null
@@ -60,10 +61,10 @@ func _build_march_path_mesh() -> void:
 	_march_line_mi.mesh = _march_line_mesh
 	var mat := StandardMaterial3D.new()
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.albedo_color = Color(0.88, 0.72, 0.38, 0.85)
+	mat.albedo_color = Color(0.88, 0.72, 0.38, 0.90)
 	mat.vertex_color_use_as_albedo = true
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.no_depth_test = true
+	mat.no_depth_test = false
 	mat.render_priority = 4
 	_march_line_mi.material_override = mat
 	_march_line_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -252,7 +253,8 @@ func capture_travel_motion_frame(step_frac: float) -> void:
 		_party_lod_ship.visible = false
 	_update_multi_hop_march_path_visual(start_id, end_id, f)
 	_current_terrain_tag = "Road"
-	_current_speed_kmh = BASE_MARCH_KMH * 1.30
+	var spd_info_qa: Dictionary = CampaignState.compute_party_speed_breakdown()
+	_current_speed_kmh = clampf(float(spd_info_qa.get("total_kmh", 4.8)) * 1.12, MIN_MARCH_KMH, MAX_MARCH_KMH)
 	_emit_travel_status(true)
 
 func update_travel(delta: float, title_orbit_mode: bool, cam_dist: float) -> void:
@@ -286,7 +288,8 @@ func update_travel(delta: float, title_orbit_mode: bool, cam_dist: float) -> voi
 		_current_terrain_tag = str(mod_info["tag"])
 		var spd_mult: float = float(mod_info["mult"])
 		var time_scale: float = float(maxi(0, CampaignState.speed))
-		_current_speed_kmh = BASE_MARCH_KMH * spd_mult * (1.0 if time_scale > 0.0 else 0.0)
+		var base_party_kmh: float = float(CampaignState.compute_party_speed_breakdown().get("total_kmh", 4.8))
+		_current_speed_kmh = clampf(base_party_kmh * spd_mult, MIN_MARCH_KMH, MAX_MARCH_KMH) if time_scale > 0.0 else 0.0
 
 		if time_scale > 0.0 and not title_orbit_mode:
 			_day_grain_wage_accum += delta * time_scale
@@ -363,7 +366,9 @@ func _update_multi_hop_march_path_visual(cur_a: String, cur_b: String, cur_prog:
 		var ha: String = str(hop[0])
 		var hb: String = str(hop[1])
 		var start_t: float = float(hop[2])
-		var segs: int = 20
+		var p_start: Vector3 = _settlement_positions.get(ha, Vector3.ZERO) as Vector3
+		var p_end: Vector3 = _settlement_positions.get(hb, Vector3.ZERO) as Vector3
+		var segs: int = clampi(int(ceilf(p_start.distance_to(p_end) / 0.75)), 24, 96)
 		for i: int in range(segs + 1):
 			if i == 0 and not raw_pts.is_empty():
 				continue
@@ -380,16 +385,16 @@ func _update_multi_hop_march_path_visual(cur_a: String, cur_b: String, cur_prog:
 	if raw_pts.size() < 2:
 		return
 
-	var w: float = 0.056
-	var land_col := Color(0.86, 0.72, 0.38, 0.80)
-	var sea_col := Color(0.36, 0.64, 0.88, 0.78)
+	var w: float = 0.064
+	var land_col := Color(0.86, 0.72, 0.38, 0.86)
+	var sea_col := Color(0.36, 0.64, 0.88, 0.82)
 	var surface_started: bool = false
 	for i: int in range(raw_pts.size() - 1):
 		# Dotted brass/parchment cadence on land, dashed blue on sea lanes
 		if (i % 3) == 2:
 			continue
-		var p0: Vector3 = raw_pts[i] + Vector3(0.0, 0.07, 0.0)
-		var p1: Vector3 = raw_pts[i + 1] + Vector3(0.0, 0.07, 0.0)
+		var p0: Vector3 = raw_pts[i] + Vector3(0.0, 0.12, 0.0)
+		var p1: Vector3 = raw_pts[i + 1] + Vector3(0.0, 0.12, 0.0)
 		var is_sea_seg: bool = _is_ocean(p0.lerp(p1, 0.5))
 		var fwd: Vector3 = p1 - p0
 		fwd.y = 0.0

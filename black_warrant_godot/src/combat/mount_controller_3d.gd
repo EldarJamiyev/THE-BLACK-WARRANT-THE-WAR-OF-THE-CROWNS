@@ -41,8 +41,12 @@ var _last_s_tap_ms: int = -1000
 var _couch_cd: float = 0.0
 var _trample_cd: float = 0.0
 var _visual_base_y: float = 0.0
+var is_wading: bool = false
+var _water_splash_fx: GPUParticles3D = null
 
 const RIDER_PELVIS_OFFSET_Y: float = 0.88
+const SHALLOW_WATER_Y: float = -0.35
+const DEEP_WATER_Y: float = -0.70
 
 func _ready() -> void:
 	# Layer 1 while unmounted so Eldar on foot CANNOT clip into Mortuus's torso/belly; switches to Layer 2 while mounted!
@@ -65,6 +69,49 @@ func _ready() -> void:
 	add_child(saddle_seat)
 
 	_build_destrier_visual()
+	_build_water_splash_fx()
+
+func _build_water_splash_fx() -> void:
+	_water_splash_fx = GPUParticles3D.new()
+	_water_splash_fx.name = "MortuusWaterSplashFX"
+	_water_splash_fx.amount = 24
+	_water_splash_fx.lifetime = 0.55
+	_water_splash_fx.emitting = false
+	var pm := ParticleProcessMaterial.new()
+	pm.direction = Vector3(0.0, 1.0, 0.35)
+	pm.spread = 48.0
+	pm.initial_velocity_min = 1.2
+	pm.initial_velocity_max = 3.0
+	pm.gravity = Vector3(0.0, -9.8, 0.0)
+	pm.scale_min = 0.12
+	pm.scale_max = 0.28
+	_water_splash_fx.process_material = pm
+	var q := QuadMesh.new()
+	q.size = Vector2(0.22, 0.22)
+	var qm := StandardMaterial3D.new()
+	qm.albedo_color = Color(0.76, 0.84, 0.90, 0.65)
+	qm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	qm.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	qm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	q.material = qm
+	_water_splash_fx.draw_pass_1 = q
+	_water_splash_fx.position = Vector3(0.0, 0.22, 0.0)
+	add_child(_water_splash_fx)
+
+func _set_rider_cloak_mounted_clamp(val: float) -> void:
+	if rider == null or not is_instance_valid(rider) or rider.rig == null:
+		return
+	var stack: Array[Node] = [rider.rig]
+	while not stack.is_empty():
+		var n: Node = stack.pop_back() as Node
+		if n is MeshInstance3D:
+			var mi: MeshInstance3D = n as MeshInstance3D
+			if mi.material_override is ShaderMaterial:
+				var sm: ShaderMaterial = mi.material_override as ShaderMaterial
+				if sm.shader != null and sm.shader.resource_path.contains("cape_cloth"):
+					sm.set_shader_parameter("mounted_clamp", val)
+		for c: Node in n.get_children():
+			stack.append(c)
 
 func _build_destrier_visual() -> void:
 	var root := Node3D.new()
@@ -138,6 +185,7 @@ func mount_rider(eldar_ctrl: EldarController) -> bool:
 	collision_layer = (1 << 1) # Switch off Layer 1 while mounted so rider SpringArm never collides with own horse
 	current_gait = Gait.WALK
 	rider.set_mounted_on(self)
+	_set_rider_cloak_mounted_clamp(1.0)
 	_sync_rider_to_saddle()
 	AudioManager.play_sfx("war-horn")
 	return true
@@ -151,6 +199,7 @@ func _sync_rider_to_saddle() -> void:
 func dismount_rider() -> bool:
 	if not is_mounted():
 		return false
+	_set_rider_cloak_mounted_clamp(0.0)
 	var old_rider: EldarController = rider
 	rider = null
 	collision_layer = 1 # Solid obstacle again while unmounted so rider never walks inside horse belly
@@ -245,6 +294,11 @@ func _physics_process(delta: float) -> void:
 		current_gait = Gait.HALT
 
 	var target_spd: float = compute_gear_target_speed(current_gait)
+	is_wading = global_position.y <= SHALLOW_WATER_Y
+	if is_wading:
+		target_spd *= 0.65
+	if _water_splash_fx != null:
+		_water_splash_fx.emitting = is_wading and absf(current_speed) > 0.6
 	var accel: float = 8.5 if target_spd > current_speed else 12.0
 	current_speed = move_toward(current_speed, target_spd, accel * delta)
 

@@ -7,25 +7,26 @@ uniform vec4 gold_hem : source_color = vec4(0.74, 0.58, 0.27, 1.0);
 uniform sampler2D fabric_normal : hint_normal, filter_linear_mipmap, repeat_enable;
 uniform sampler2D fabric_rough : filter_linear_mipmap, repeat_enable;
 uniform bool use_fabric_maps = false;
-uniform float wind_strength : hint_range(0.0, 0.25) = 0.035;
-uniform float wind_speed : hint_range(0.5, 6.0) = 1.65;
+uniform float wind_strength : hint_range(0.0, 0.35) = 0.14;
+uniform float wind_speed : hint_range(0.5, 6.0) = 2.15;
 uniform float move_sway : hint_range(0.0, 1.0) = 0.0;
+uniform float mounted_clamp : hint_range(0.0, 1.0) = 0.0;
 
 varying vec2 v_uv;
 
 void vertex() {
 	v_uv = UV;
-	// Bounded wool drape sway + speed-gated idle gravity sag (pulls lower hem cleanly down toward heels when standing still!)
-	float pin = pow(smoothstep(0.06, 0.96, UV.y), 1.55);
+	// Multi-octave banner/cape cloth billowing + saddle-height clamp when mounted (zero horse-belly clipping!)
+	float pin = pow(smoothstep(0.06, 0.96, UV.y), 1.45);
 	float idle_grav = (1.0 - smoothstep(0.02, 0.28, move_sway)) * pin;
-	float walk_trail = clamp(pin * move_sway * 0.11, 0.0, 0.12);
-	float ph1 = TIME * (wind_speed + move_sway * 2.0) + UV.x * 3.2 + UV.y * 3.4;
-	float ph2 = TIME * (wind_speed * 1.28) - UV.x * 2.1 + UV.y * 4.2;
-	float amp = min(wind_strength * (1.0 + move_sway * 1.15), 0.065);
-	float disp_z = clamp((sin(ph1) * 0.65 + cos(ph2) * 0.35) * amp * pin - walk_trail + idle_grav * 0.06, -0.14, 0.08);
-	float disp_x = clamp(sin(TIME * (wind_speed * 0.85 + move_sway * 1.5) + UV.y * 3.0) * amp * 0.30 * pin, -0.05, 0.05);
+	float walk_trail = clamp(pin * (move_sway * 0.14 + mounted_clamp * 0.26), 0.0, 0.32);
+	float ph1 = TIME * (wind_speed + move_sway * 2.2) + UV.x * 3.8 + UV.y * 4.2;
+	float ph2 = TIME * (wind_speed * 1.42) - UV.x * 2.6 + UV.y * 5.1;
+	float amp = min(wind_strength * (1.0 + move_sway * 1.15), 0.22);
+	float disp_z = clamp((sin(ph1) * 0.65 + cos(ph2) * 0.35) * amp * pin - walk_trail + idle_grav * 0.04, -0.34, 0.22);
+	float disp_x = clamp(sin(TIME * (wind_speed * 0.95 + move_sway * 1.5) + UV.y * 3.4) * amp * 0.38 * pin, -0.10, 0.10);
 	VERTEX.z += disp_z;
-	VERTEX.y -= idle_grav * 0.03;
+	VERTEX.y += mounted_clamp * pin * 0.38 - idle_grav * 0.02 * (1.0 - mounted_clamp);
 	VERTEX.x += disp_x;
 
 	float pleat_dx = cos(UV.x * 15.7079) * 0.22 * pin;

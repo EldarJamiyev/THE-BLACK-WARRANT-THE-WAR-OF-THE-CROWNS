@@ -113,7 +113,7 @@ def strip_pedestal(glb_path: str):
         arm.data.pose_position = "POSE"
     bpy.context.view_layer.update()
 
-    # Export uncompressed +Y Up GLB preserving all 28 bones (including non-deforming sockets) and original textures!
+    # Export uncompressed +Y Up GLB preserving all 28 bones (including non-deforming sockets) and original PNG textures!
     bpy.ops.export_scene.gltf(
         filepath=abs_path,
         export_format="GLB",
@@ -124,7 +124,7 @@ def strip_pedestal(glb_path: str):
         export_def_bones=False,
         export_animations=True,
         export_draco_mesh_compression_enable=False,
-        export_image_format="JPEG",
+        export_image_format="AUTO",
     )
     print(f"[strip_character_pedestals] Removed {removed_faces_total} pedestal faces from {abs_path}")
 

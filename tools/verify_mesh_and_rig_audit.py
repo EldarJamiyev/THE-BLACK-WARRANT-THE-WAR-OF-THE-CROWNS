@@ -371,10 +371,15 @@ def audit_character_glb(glb_path: str, strict_materials: bool = False) -> dict:
     if bad_weight_sums > max(5, int(total_weighted_verts * 0.005)):
         violations.append(f"UNNORMALIZED_WEIGHTS: {bad_weight_sums}/{total_weighted_verts}")
 
-    # Material checks (emissive / dark-metallic) — reported as warnings unless --strict,
-    # because Godot runtime material calibration enforces PBR bounds without mutating original GLB textures!
+    # Material checks (emissive / dark-metallic / texture integrity)
+    # Gate 1A: Primary character body/armor materials MUST have valid baseColorTexture + embedded image data
+    # (prevents pure-white untextured mannequin regressions like char_harlan_wycliffe.glb!)
     emissive_mats = []
     dark_glossy_mats = []
+    untextured_white_mats = []
+    images = gltf.get("images", [])
+    textures = gltf.get("textures", [])
+    textured_mat_count = 0
     for m_i, m in enumerate(materials):
         mname = m.get("name", f"mat_{m_i}")
         ef = m.get("emissiveFactor", [0.0, 0.0, 0.0])
@@ -385,9 +390,31 @@ def audit_character_glb(glb_path: str, strict_materials: bool = False) -> dict:
         bc = pbr.get("baseColorFactor", [1.0, 1.0, 1.0, 1.0])
         met = pbr.get("metallicFactor", 1.0)
         rgh = pbr.get("roughnessFactor", 1.0)
-        luma = 0.2126 * bc[0] + 0.7152 * bc[1] + 0.0722 * bc[2]
+        luma = 0.2126 * bc[0] + 0.7152 * bc[1] + 0.722 * 0.0 + 0.0722 * bc[2]
+        bct = pbr.get("baseColorTexture")
+        if bct is not None and "index" in bct:
+            t_idx = bct["index"]
+            if 0 <= t_idx < len(textures):
+                src_idx = textures[t_idx].get("source")
+                if src_idx is not None and 0 <= src_idx < len(images):
+                    textured_mat_count += 1
+                    im_mime = images[src_idx].get("mimeType", "")
+                    if im_mime == "image/webp":
+                        violations.append(f"UNSUPPORTED_WEBP_TEXTURE: mat={mname} img={src_idx}")
+                else:
+                    untextured_white_mats.append(f"{mname}(broken_source)")
+            else:
+                untextured_white_mats.append(f"{mname}(bad_tex_idx)")
+        else:
+            if luma > 0.85 and mname.lower() not in ("teeth", "mouth", "dagger_weapons_0_001_2"):
+                untextured_white_mats.append(f"{mname}(white_no_tex)")
         if (met > 0.75 and rgh < 0.28) or (met > 0.75 and luma < 0.06):
             dark_glossy_mats.append({"name": mname, "metallic": met, "roughness": rgh, "luma": round(luma, 4)})
+
+    if untextured_white_mats:
+        violations.append(f"UNTEXTURED_WHITE_MATERIAL: {untextured_white_mats}")
+    if len(materials) > 0 and textured_mat_count == 0 and fname != "char_blackthorne_crossbow.glb":
+        violations.append(f"ZERO_TEXTURED_MATERIALS: 0/{len(materials)} materials have valid baseColorTexture")
 
     if emissive_mats:
         msg = f"EMISSIVE_MATERIAL_IN_GLB: {emissive_mats}"

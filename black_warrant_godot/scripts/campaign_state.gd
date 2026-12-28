@@ -60,6 +60,13 @@ var chronicle: Array = [
 
 var strategy_engine: GrandStrategyEngine = GrandStrategyEngine.new()
 var party_manager: CampaignPartyManager = CampaignPartyManager.new()
+var economy_sim: EconomySim = EconomySim.new()
+var smithing_sys: SmithingSystem = SmithingSystem.new()
+var activities_sim: SettlementActivitiesSim = SettlementActivitiesSim.new()
+var kingdom_sim: KingdomSim = KingdomSim.new()
+var dynasty_mgr: DynastyManager = DynastyManager.new()
+var siege_sim: SiegeEngineSim = SiegeEngineSim.new()
+var player_culture_id: String = "garam"
 var active_march_path: Array[String] = []
 var party_fatigue: float = 0.0
 var party_follow_active: bool = false
@@ -86,6 +93,10 @@ func _ready() -> void:
 func _init_strategy_state() -> void:
 	if strategy_engine == null:
 		strategy_engine = GrandStrategyEngine.new()
+	if economy_sim != null and economy_sim.markets.is_empty():
+		economy_sim.initialize_markets(Vault.settlements)
+	if kingdom_sim != null and kingdom_sim.fief_ledgers.is_empty():
+		kingdom_sim.init_from_origin(CampaignOriginPresets.build_start_spec(CampaignOriginPresets.MODE_CANONICAL, "garam"))
 	if polity_relations.is_empty():
 		polity_relations = strategy_engine.create_initial_polity_relations(Vault.polities)
 	if character_trust.is_empty():
@@ -110,6 +121,56 @@ func _init_strategy_state() -> void:
 		party_prisoners = [
 			{ "id": "ashen_conscript", "name": "Ashen Border Raider", "count": 3, "ransom_sm": 75 }
 		]
+
+func start_new_campaign_mode(mode: String, culture_id: String = "garam") -> void:
+	var spec: Dictionary = CampaignOriginPresets.build_start_spec(mode, culture_id)
+	campaign_mode = str(spec["mode"])
+	player_culture_id = str(spec["culture_id"])
+	treasury_sm = int(spec["treasury_sm"])
+	winter_grain_t = int(spec["winter_grain_t"])
+	black_banner_active = int(spec["black_banner_active"])
+	black_banner_sworn = int(spec["black_banner_sworn"])
+	electors_pledged = int(spec["electors_pledged"])
+	var start_sid: String = str(spec["start_settlement"])
+	if Vault.settlements_by_id.has(start_sid):
+		player_location_id = start_sid
+		selected_settlement_id = start_sid
+	else:
+		player_location_id = "blackthorne_keep"
+		selected_settlement_id = "blackthorne_keep"
+	march_target_id = ""
+	march_progress = 0.0
+	active_march_path.clear()
+	if kingdom_sim != null:
+		kingdom_sim.init_from_origin(spec)
+	if dynasty_mgr != null:
+		dynasty_mgr.reset_canonical()
+	if economy_sim != null:
+		economy_sim.initialize_markets(Vault.settlements)
+	add_chronicle("Campaign Started (%s · %s)." % [
+		"Unlanded Founder" if mode == CampaignOriginPresets.MODE_UNLANDED else "Canonical Chronicle",
+		str(spec["culture_name"])
+	])
+	state_changed.emit()
+
+func step_sandbox_daily_ledgers() -> Dictionary:
+	var econ_res: Dictionary = economy_sim.step_daily_economy() if economy_sim != null else {}
+	var king_res: Dictionary = kingdom_sim.step_daily_kingdom() if kingdom_sim != null else {}
+	var alley_sm: int = activities_sim.step_daily_alley_income() if activities_sim != null else 0
+	if smithing_sys != null:
+		smithing_sys.rest_daily_stamina()
+	var dyn_res: Dictionary = dynasty_mgr.step_calendar_days(1) if dynasty_mgr != null else {}
+	var siege_res: Dictionary = siege_sim.step_siege_day() if (siege_sim != null and siege_sim.active) else {}
+	var net_sm: int = int(econ_res.get("total_net_sm", 0)) + int(king_res.get("tax_income_sm", 0)) + int(king_res.get("mercenary_pay_sm", 0)) + alley_sm
+	treasury_sm = maxi(0, treasury_sm + net_sm)
+	return {
+		"economy": econ_res,
+		"kingdom": king_res,
+		"alley_sm": alley_sm,
+		"dynasty": dyn_res,
+		"siege": siege_res,
+		"net_sm": net_sm
+	}
 
 func _load_optional_env_keys() -> void:
 	var env_path: String = Vault.resolve_repo_asset(".env")
@@ -1266,6 +1327,12 @@ func serialize_state() -> Dictionary:
 		"party_troops": party_troops.duplicate(true),
 		"party_prisoners": party_prisoners.duplicate(true),
 		"campaign_mode": campaign_mode,
+		"player_culture_id": player_culture_id,
+		"economy_sim": economy_sim.serialize() if economy_sim != null else {},
+		"smithing_sys": smithing_sys.serialize() if smithing_sys != null else {},
+		"activities_sim": activities_sim.serialize() if activities_sim != null else {},
+		"kingdom_sim": kingdom_sim.serialize() if kingdom_sim != null else {},
+		"dynasty_mgr": dynasty_mgr.serialize() if dynasty_mgr != null else {},
 		"world_parties_state": world_parties_state.duplicate(true),
 		"world_parties": party_manager.serialize() if party_manager != null else {}
 	}
@@ -1368,6 +1435,19 @@ func deserialize_state(parsed: Dictionary) -> bool:
 	else:
 		party_troops = TroopTreeData.create_default_black_banner_roster()
 		party_prisoners = [{ "id": "ashen_conscript", "name": "Ashen Border Raider", "count": 3, "ransom_sm": 75 }]
+
+	if parsed.has("player_culture_id"):
+		player_culture_id = str(parsed.get("player_culture_id", "garam"))
+	if economy_sim != null and typeof(parsed.get("economy_sim")) == TYPE_DICTIONARY:
+		economy_sim.deserialize(parsed["economy_sim"] as Dictionary)
+	if smithing_sys != null and typeof(parsed.get("smithing_sys")) == TYPE_DICTIONARY:
+		smithing_sys.deserialize(parsed["smithing_sys"] as Dictionary)
+	if activities_sim != null and typeof(parsed.get("activities_sim")) == TYPE_DICTIONARY:
+		activities_sim.deserialize(parsed["activities_sim"] as Dictionary)
+	if kingdom_sim != null and typeof(parsed.get("kingdom_sim")) == TYPE_DICTIONARY:
+		kingdom_sim.deserialize(parsed["kingdom_sim"] as Dictionary)
+	if dynasty_mgr != null and typeof(parsed.get("dynasty_mgr")) == TYPE_DICTIONARY:
+		dynasty_mgr.deserialize(parsed["dynasty_mgr"] as Dictionary)
 	if party_manager == null:
 		party_manager = CampaignPartyManager.new()
 	campaign_mode = str(parsed.get("campaign_mode", "war_of_crowns_day1"))

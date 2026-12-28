@@ -23,6 +23,7 @@ var _settlement_positions: Dictionary = {}
 var _height_sampler: Callable
 var _warband_mmi: MultiMeshInstance3D = null
 var _caravan_mmi: MultiMeshInstance3D = null
+var _banner_mmi: MultiMeshInstance3D = null
 var _warband_indices: Array[int] = []
 var _caravan_indices: Array[int] = []
 var _settlement_ids: Array[String] = []
@@ -42,40 +43,82 @@ func setup(settlement_positions: Dictionary, height_sampler: Callable) -> void:
 		_spawn_deterministic_parties()
 	_sync_multimesh_transforms()
 
+func _extract_sculpted_mesh(glb_path: String) -> Mesh:
+	var inst: Node3D = WeaponSocketRig.load_glb_instance(glb_path)
+	if inst == null:
+		return null
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var added: bool = false
+	var stack: Array[Array] = [[inst, Transform3D.IDENTITY]]
+	while not stack.is_empty():
+		var item: Array = stack.pop_back() as Array
+		var cur: Node = item[0] as Node
+		var pxf: Transform3D = item[1] as Transform3D
+		var cxf: Transform3D = pxf * (cur as Node3D).transform if cur is Node3D else pxf
+		if cur is MeshInstance3D and (cur as MeshInstance3D).mesh != null:
+			var m: Mesh = (cur as MeshInstance3D).mesh
+			for s_i: int in range(m.get_surface_count()):
+				st.append_from(m, s_i, cxf)
+				added = true
+		for ch: Node in cur.get_children():
+			stack.append([ch, cxf])
+	inst.free()
+	if not added:
+		return null
+	return st.commit()
+
 func _build_multimesh_renderers() -> void:
+	# Zero coded primitives! Render every AI warband & caravan using real sculpted GLB meshes + faction heraldic banners!
+	var rider_mesh: Mesh = _extract_sculpted_mesh("res://assets_3d/parties/mounted_eldar_mortuus.glb")
+	var cart_mesh: Mesh = _extract_sculpted_mesh("res://assets_3d/props/medieval_cart.glb")
+	var banner_mesh: Mesh = _extract_sculpted_mesh("res://assets_3d/settlements/tabletop_war_banner.glb")
+	if rider_mesh == null:
+		rider_mesh = banner_mesh
+	if cart_mesh == null:
+		cart_mesh = rider_mesh
+
 	var wb_mm := MultiMesh.new()
 	wb_mm.transform_format = MultiMesh.TRANSFORM_3D
 	wb_mm.use_colors = true
-	var wb_mesh := CapsuleMesh.new()
-	wb_mesh.radius = 0.22
-	wb_mesh.height = 0.72
-	wb_mm.mesh = wb_mesh
+	wb_mm.mesh = rider_mesh
 	_warband_mmi = MultiMeshInstance3D.new()
 	_warband_mmi.name = "WorldPartiesWarbandMMI"
 	_warband_mmi.multimesh = wb_mm
 	_warband_mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var wb_mat := StandardMaterial3D.new()
+	var wb_mat: StandardMaterial3D = Vault.make_pbr_material("forged_steel", Color(0.86, 0.84, 0.80), Vector3(1.0, 1.0, 1.0), false, 0.62, 0.28)
 	wb_mat.vertex_color_use_as_albedo = true
-	wb_mat.roughness = 0.78
-	wb_mat.metallic = 0.18
 	_warband_mmi.material_override = wb_mat
 	add_child(_warband_mmi)
 
 	var cv_mm := MultiMesh.new()
 	cv_mm.transform_format = MultiMesh.TRANSFORM_3D
 	cv_mm.use_colors = true
-	var cv_mesh := BoxMesh.new()
-	cv_mesh.size = Vector3(0.42, 0.34, 0.62)
-	cv_mm.mesh = cv_mesh
+	cv_mm.mesh = cart_mesh
 	_caravan_mmi = MultiMeshInstance3D.new()
 	_caravan_mmi.name = "WorldPartiesCaravanMMI"
 	_caravan_mmi.multimesh = cv_mm
 	_caravan_mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var cv_mat := StandardMaterial3D.new()
+	var cv_mat: StandardMaterial3D = Vault.make_pbr_material("dark_oak", Color(0.84, 0.74, 0.56), Vector3(1.0, 1.0, 1.0), false, 0.86, 0.05)
 	cv_mat.vertex_color_use_as_albedo = true
-	cv_mat.roughness = 0.88
 	_caravan_mmi.material_override = cv_mat
 	add_child(_caravan_mmi)
+
+	if banner_mesh != null:
+		var bn_mm := MultiMesh.new()
+		bn_mm.transform_format = MultiMesh.TRANSFORM_3D
+		bn_mm.use_colors = true
+		bn_mm.mesh = banner_mesh
+		_banner_mmi = MultiMeshInstance3D.new()
+		_banner_mmi.name = "WorldPartiesBannerMMI"
+		_banner_mmi.multimesh = bn_mm
+		_banner_mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var bn_mat := StandardMaterial3D.new()
+		bn_mat.vertex_color_use_as_albedo = true
+		bn_mat.roughness = 0.76
+		bn_mat.metallic = 0.12
+		_banner_mmi.material_override = bn_mat
+		add_child(_banner_mmi)
 
 func _pick_settlement(seed_idx: int) -> String:
 	if _settlement_ids.is_empty():
@@ -201,6 +244,8 @@ func _rebuild_batch_indices() -> void:
 		_warband_mmi.multimesh.instance_count = _warband_indices.size()
 	if _caravan_mmi != null and _caravan_mmi.multimesh != null:
 		_caravan_mmi.multimesh.instance_count = _caravan_indices.size()
+	if _banner_mmi != null and _banner_mmi.multimesh != null:
+		_banner_mmi.multimesh.instance_count = parties.size()
 	_dirty_batches = true
 
 func _sample_y(wx: float, wz: float) -> float:
@@ -278,6 +323,15 @@ func step_simulation(delta: float, player_pos: Vector3 = Vector3.ZERO, player_ac
 	_dirty_batches = true
 	_sync_multimesh_transforms()
 
+func _party_heading_yaw(p: Dictionary) -> float:
+	var fp: Vector3 = _settlement_positions.get(str(p.get("from_id", "")), Vector3.ZERO) as Vector3
+	var tp: Vector3 = _settlement_positions.get(str(p.get("to_id", "")), Vector3.FORWARD) as Vector3
+	var d: Vector3 = tp - fp
+	d.y = 0.0
+	if d.length_squared() < 0.001:
+		return 0.0
+	return atan2(-d.x, -d.z)
+
 func _sync_multimesh_transforms() -> void:
 	if not _dirty_batches:
 		return
@@ -287,16 +341,31 @@ func _sync_multimesh_transforms() -> void:
 		for bi: int in range(_warband_indices.size()):
 			var p: Dictionary = parties[_warband_indices[bi]] as Dictionary
 			var wp: Vector3 = p.get("world_pos", Vector3.ZERO) as Vector3
-			mm.set_instance_transform(bi, Transform3D(Basis.IDENTITY, wp + Vector3(0.0, 0.36, 0.0)))
-			var col: Color = Color(0.68, 0.16, 0.14) if bool(p.get("is_hostile", false)) else Vault.get_polity_color(str(p.get("faction", "garamov_domain")))
+			var yaw: float = _party_heading_yaw(p)
+			var b: Basis = Basis(Vector3.UP, yaw).scaled(Vector3.ONE * 0.14)
+			mm.set_instance_transform(bi, Transform3D(b, wp + Vector3(0.0, 0.04, 0.0)))
+			var col: Color = Color(0.76, 0.24, 0.20) if bool(p.get("is_hostile", false)) else Vault.get_polity_color(str(p.get("faction", "garamov_domain"))).lerp(Color(0.85, 0.82, 0.76), 0.35)
 			mm.set_instance_color(bi, col)
 	if _caravan_mmi != null and _caravan_mmi.multimesh != null:
 		var cmm: MultiMesh = _caravan_mmi.multimesh
 		for ci: int in range(_caravan_indices.size()):
 			var p: Dictionary = parties[_caravan_indices[ci]] as Dictionary
 			var wp: Vector3 = p.get("world_pos", Vector3.ZERO) as Vector3
-			cmm.set_instance_transform(ci, Transform3D(Basis.IDENTITY, wp + Vector3(0.0, 0.20, 0.0)))
-			cmm.set_instance_color(ci, Color(0.76, 0.62, 0.30))
+			var yaw: float = _party_heading_yaw(p)
+			var b: Basis = Basis(Vector3.UP, yaw).scaled(Vector3.ONE * 0.26)
+			cmm.set_instance_transform(ci, Transform3D(b, wp + Vector3(0.0, 0.03, 0.0)))
+			cmm.set_instance_color(ci, Color(0.84, 0.72, 0.44))
+	if _banner_mmi != null and _banner_mmi.multimesh != null:
+		var bmm: MultiMesh = _banner_mmi.multimesh
+		for pi: int in range(parties.size()):
+			var p: Dictionary = parties[pi] as Dictionary
+			var wp: Vector3 = p.get("world_pos", Vector3.ZERO) as Vector3
+			var yaw: float = _party_heading_yaw(p)
+			var right_off: Vector3 = Basis(Vector3.UP, yaw).x * 0.26
+			var b: Basis = Basis(Vector3.UP, yaw).scaled(Vector3.ONE * 0.18)
+			bmm.set_instance_transform(pi, Transform3D(b, wp + right_off + Vector3(0.0, 0.06, 0.0)))
+			var bcol: Color = Color(0.82, 0.18, 0.16) if bool(p.get("is_hostile", false)) else Vault.get_polity_color(str(p.get("faction", "garamov_domain")))
+			bmm.set_instance_color(pi, bcol)
 
 func remove_party_by_id(pid: String) -> bool:
 	for i: int in range(parties.size()):
