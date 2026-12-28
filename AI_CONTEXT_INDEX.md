@@ -60,6 +60,15 @@ The chain tests ecclesiastical sanctuary against the independent High Court thro
 
 The formal Avarra–Skeld war lasted five years and seven months during King Aldric III's reign. Hundreds of Avarrans and hundreds of Skelders were killed; Aldric's armistice, commonly called Aldric's Peace, ended the general armed contest several months before his death on Campaign Day 1. The later Hakon Strom–Elsbeth of Goldmere cold conflict is its commercial aftershock, not the same declared war. Keep Avarran pass tariffs tied to road services actually used and Skeld inspection limited by jurisdiction. The playable aftermath is the existing four-ledger sequence: Day 82 manifest, Day 88 Kraken's Reach inspection and Day 95 Frostgate settlement. Preserve all four source records, the 640-tonne cargo, the existing convoy, location gates, physical receipt, save version 6 and branch choices. Do not add a fifth ledger, new route, separate quest/state, automatic relationship delta, military deployment or posthumous Aldric action.
 
+## Talia Ordel–Arslan Temur / The Weir and the Ford
+- **Authoritative campaign story:** manuscript/character-development/expanded-journeys/55-the-weir-and-the-ford.md
+- **Three-stage CampaignState dispatch, evidence-quality state, bounded costs, Chronicle, save/load and migration:** black_warrant_godot/scripts/campaign_state.gd (weir_ford_state)
+- **In-game Archive record:** black_warrant_godot/data/story_cards.json (ext_1074)
+- **Existing character dossier links:** black_warrant_godot/data/characters.json (talia_ordel, jorin_vass, cassander_ordel, arslan_temur, saran_temur, tumar_bek)
+- **Regression coverage:** black_warrant_godot/tests/test_weir_and_ford.gd
+
+The sequence begins after the Day 107 Northern Pastures demand: Tiravel (Day 108), Ordu-Tengir (at least four days after the first decision), then Blackthorne Keep (at least four days after the second). It treats the Ordel River and Steppe wells/fords as separate watersheds. Branches record paired gauge evidence, observed trough turns, partial testimony or a hold; the final decision transmits non-binding records, requests a future seasonal hearing or files a jurisdictional reservation. Evidence quality is derived from the player's first two choices and is not a water-volume simulation. Keep the Day 107 war cause and Day 114/121 battle sequence under the existing war engine. Do not add a water pool, allocation, route, location, NPC, office, treaty, troop, territorial transfer, battle result, relationship delta or save-schema bump. Legacy saves beyond Day 108 migrate without a retroactive dispatch.
+
 ## Task-to-File Navigation
 | Domain | Primary Files |
 |---|---|
