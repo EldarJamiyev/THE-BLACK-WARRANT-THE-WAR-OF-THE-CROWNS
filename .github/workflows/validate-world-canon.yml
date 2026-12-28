@@ -37,3 +37,6 @@ jobs:
       - name: Run Eighth Measure GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_eighth_measure.gd -gexit
+      - name: Run Sanctuary Cold War GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_sanctuary_cold_war.gd -gexit
