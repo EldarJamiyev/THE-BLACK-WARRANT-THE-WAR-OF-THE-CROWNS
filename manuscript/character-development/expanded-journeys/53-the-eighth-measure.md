@@ -14,7 +14,7 @@
 
 Aliya and Serella are not rivals. They are friends whose responsibilities intersect because both care about the people and institutions of Blackthorne Keep. Their professional methods differ, and the difference matters precisely because neither woman is indifferent.
 
-Aliya is Grand Duchess and First Civil Regent under the Standing Regency Writ. She is accountable for lawful civil continuity, household provision, petitions and decisions that must be made while the sovereign is occupied elsewhere. Her authority is real but bounded: it does not make her a second commander of the Black Banner, a substitute for Cedric's military continuity role, or an owner of every household office.
+Aliya is Grand Duchess and the named First Civil Regent under the Standing Regency Writ. The Writ's regency activation is conditional: confirmed incapacity or imprisonment, or fourteen consecutive days away and unreachable under the instrument's terms. This scenario does not assume that trigger has occurred. The player therefore makes any sovereign reserve decision; Aliya supplies the civil recommendation and delivery terms and implements the approved distribution within her remit. The Writ does not make her a second commander of the Black Banner, a substitute for Cedric's military continuity role, or an owner of every household office.
 
 Serella is Eldar's elder sister and Keeper of the Dynastic Register. Her work protects source, custody, legal identity, continuity and the distinction between a document and the conclusion someone wishes it to prove. She can preserve a civil instrument and identify what its evidence supports. She does not allocate grain, command civil officers or veto an authorised decision simply because the record is incomplete.
 
@@ -44,15 +44,15 @@ There is no automatic theft, spoilage, sabotage, missing convoy or dishonest cle
 
 ### Scene I — The copy without a period
 
-Aliya reads the petition beside the current reserve return. The petitioner has described an urgent need, but the copied sheet does not say whether its figure is forecast, counted, committed or received. She can ask for a source check, issue a small and explicitly limited civil warrant from the existing reserve, or refuse to promise what the office cannot yet establish.
+Aliya reads the petition beside the current reserve return. The petitioner has described an urgent need, but the copied sheet does not say whether its figure is forecast, counted, committed or received. She can ask for a source check, recommend a small and explicitly limited release from the existing reserve for the player's sovereign approval, or refuse to promise what the office cannot yet establish.
 
-Serella arrives with the source docket. She does not tell Aliya to stop acting. She points out that the copy cannot be entered as a final receipt. Aliya asks whether Serella can preserve the provisional entry while the civil office makes a limited decision. Serella agrees, provided that the register records the authority, scope and missing condition honestly.
+Serella arrives with the source docket. She does not tell Aliya to stop acting. She points out that the copy cannot be entered as a final receipt. Aliya asks whether Serella can preserve the provisional entry while the sovereign considers a limited decision. Serella agrees, provided that the register records the issuing authority, scope and missing condition honestly.
 
-> “I can authorise what the Writ permits,” Aliya said. “I cannot tell a household that a paper has fed it.”
+> “I can put a bounded civil recommendation before Eldar,” Aliya said. “I cannot tell a household that a paper has fed it.”
 >
 > Serella kept one finger on the empty receipt line. “Then I will not write that it has.”
 >
-> “You are not refusing the warrant?”
+> “You are not refusing the recommendation?”
 >
 > “No. I am refusing to give the warrant a result it has not yet earned.”
 
@@ -60,8 +60,8 @@ Neither seeks the other's jurisdiction. No public reprimand or private betrayal 
 
 **Player decision — CampaignState stage 0:**
 
-- **Commission a witnessed recount and recipient-roll check:** spends 18 SM from the existing treasury; does not change grain stock.
-- **Issue a capped 8-tonne civil release:** debits exactly 8 tonnes from the existing shared winter-grain reserve at the point of issue. The dispatch is not counted as delivered.
+- **Commission a witnessed recount and recipient-roll check:** spends 18 SM from the existing treasury under Ysabet Marlowe's established spending remit; does not change grain stock.
+- **Approve a capped 8-tonne civil release:** the player authorizes the sovereign outflow on Aliya's recommendation. Exactly 8 tonnes are debited from the existing shared winter-grain reserve at issue; the dispatch is not counted as delivered. Existing store officers retain physical custody and loading records.
 - **Hold the promise and request the original handover sheet:** no grain is released, no inventory is adjusted and no person is accused.
 
 The 8-tonne figure is a limited player-authorised outflow, not a claim about total hamlet demand or an additional shipment hidden in the world.
@@ -70,11 +70,11 @@ The 8-tonne figure is a limited player-authorised outflow, not a claim about tot
 
 The follow-up arrives no earlier than two campaign days later and takes its language from the actual first choice.
 
-If the player funded a recount, the inspected store count can be recorded. That still does not prove that the same grain reached the receiving household. The player may issue a separately numbered 8-tonne release, close the count without claiming a distribution, or fund a return courier for the missing period and handover source.
+If the player funded a recount, the inspected store count can be recorded. That still does not prove that the same grain reached the receiving household. Aliya may recommend a separately numbered 8-tonne release for sovereign approval, close the count without claiming a distribution, or use treasury funds for a return courier for the missing period and handover source.
 
 If the player issued the capped release immediately, the central reserve has already been debited. The dispatch copy proves that the load left the store. The recipient's signed acknowledgement has not yet returned. The player may fund the return courier (12 SM), enter the record as dispatched with the receipt outstanding, or suspend further releases until the first one is reconciled. The courier's returned acknowledgement applies only to this one 8-tonne load; it does not prove that the hamlet's entire winter need has been met.
 
-If the player held the promise, no grain has left the shared reserve. The player may commission an independent recount (18 SM), issue one capped 8-tonne release on a clearly provisional civil account, or maintain the hold and keep the source request open.
+If the player held the promise, no grain has left the shared reserve. The player may commission an independent recount (18 SM), approve one capped 8-tonne release on a clearly provisional civil account at Aliya's recommendation, or maintain the hold and keep the source request open.
 
 The choice records a real cost or a deliberate absence of one. It does not grant a free replenishment, change the Banner's strength, create a route, change a treaty, pledge an Elector or award relationship points.
 
@@ -101,7 +101,7 @@ The runtime is a two-stage, player-contingent chain:
 
 The first stage waits until the seven-stage Halvar Reckoning is complete. The second waits at least two days after the first decision. Valedorn's Isolde–Maerwynn chain, the Four Ledgers chain and the Black Stair chain wait while this decision is pending, preventing competing dispatches from replacing the player's open choice.
 
-The optional recount and return-courier decisions spend silver from the existing treasury. An 8-tonne release subtracts from `CampaignState.winter_grain_t` exactly once, at issue. A recount, order, dispatch copy or courier payment never credits grain. Only the returning recipient acknowledgement changes the record status to acknowledged; it does not return grain to the sovereign reserve.
+The optional recount and return-courier decisions spend silver from the existing treasury under Ysabet Marlowe's established spending remit. The player authorizes any sovereign reserve release; Aliya sets its civil purpose and terms, while existing store officers retain physical custody. An 8-tonne release subtracts from `CampaignState.winter_grain_t` exactly once, at issue. A recount, order, dispatch copy or courier payment never credits grain. Only the returning recipient acknowledgement changes the record status to acknowledged; it does not return grain to the sovereign reserve.
 
 The saved `eighth_measure` state contains the stage, pending offer, first and final choice, released tonnage, final status and choice history. It is additive to save version 6. A pre-feature save before Day 33 receives the new chain. An older save already at or beyond Day 33 is not interrupted retroactively by an event it never had an opportunity to play.
 
