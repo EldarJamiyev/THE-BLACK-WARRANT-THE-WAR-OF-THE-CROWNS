@@ -124,7 +124,7 @@ func test_three_stage_cold_war_is_player_contingent_and_save_compatible() -> voi
 	var aurelian_reply: String = CampaignState.generate_offline_parley_reply(aurelian, "Discuss the sanctuary", "sanctuary_cold_war").to_lower()
 	var halric_reply: String = CampaignState.generate_offline_parley_reply(halric, "Where was God?", "sanctuary_cold_war").to_lower()
 	assert_true(aurelian_reply.contains("conditional invitation"))
-	assert_true(aurelian_reply.contains("not forgiveness"))
+	assert_true(aurelian_reply.contains("forgiveness by letter"))
 	assert_true(halric_reply.contains("conversation is not a hearing"))
 
 	var final_save: Dictionary = CampaignState.serialize_state()
