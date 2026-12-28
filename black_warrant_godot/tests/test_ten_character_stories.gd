@@ -48,6 +48,7 @@ func _location_for(arc_id: String, stage: int) -> String:
 		"brynn_calder": return "blackthorne_keep" if stage == 0 else ("frostgate" if stage == 1 else "greybridge")
 		"hadran_keld": return "rimegard"
 		"haldor_skarn": return "seawolf_cove"
+		"causeway_price": return "grimwater" if stage == 0 else ("greybridge" if stage == 1 else "blackthorne_keep")
 	return ""
 
 func _arc_state(arc_id: String) -> Dictionary:
@@ -143,14 +144,14 @@ func test_all_ten_arcs_complete_three_stages_and_preserve_global_invariants() ->
 	var relations_before: Dictionary = CampaignState.polity_relations.duplicate(true)
 	var elector_before: Dictionary = CampaignState.elector_standings.duplicate(true)
 	var pledges_before: int = CampaignState.electors_pledged
-	var expected: Array[String] = ["torvan_keld", "alistair_penrose", "hugh_fenmere", "edric_stoneward", "garrick_morn", "caelia_varden", "khasar_tegin", "dain_orrow", "haakon_greywake", "ilyan_serat", "severan_korr", "garran_veld", "malcolm_greymark", "gareth_blackthorn", "roderic_vale", "benedict_crownhall", "oswin_fletcher", "brynn_calder", "hadran_keld", "haldor_skarn"]
+	var expected: Array[String] = ["torvan_keld", "alistair_penrose", "hugh_fenmere", "edric_stoneward", "garrick_morn", "caelia_varden", "khasar_tegin", "dain_orrow", "haakon_greywake", "ilyan_serat", "severan_korr", "garran_veld", "malcolm_greymark", "gareth_blackthorn", "roderic_vale", "benedict_crownhall", "oswin_fletcher", "brynn_calder", "hadran_keld", "haldor_skarn", "causeway_price"]
 	var first_days: Dictionary = {
 		"torvan_keld": 190, "alistair_penrose": 194, "hugh_fenmere": 198,
 		"edric_stoneward": 202, "garrick_morn": 206, "caelia_varden": 210,
 		"khasar_tegin": 214, "dain_orrow": 218, "haakon_greywake": 222, "ilyan_serat": 226,
 		"severan_korr": 238, "garran_veld": 250, "malcolm_greymark": 262,
 		"gareth_blackthorn": 274, "roderic_vale": 286, "benedict_crownhall": 298,
-		"oswin_fletcher": 310, "brynn_calder": 322, "hadran_keld": 334, "haldor_skarn": 346
+		"oswin_fletcher": 310, "brynn_calder": 322, "hadran_keld": 334, "haldor_skarn": 346, "causeway_price": 358
 	}
 	for arc_id: String in expected:
 		for stage: int in range(3):
@@ -211,6 +212,65 @@ func test_all_ten_arcs_complete_three_stages_and_preserve_global_invariants() ->
 	CampaignState.dispatch_offered.disconnect(capture)
 	assert_true(CampaignState.deserialize_state(backup), "Restore the live campaign after test.")
 
+
+func test_price_of_the_causeway_uses_existing_locations_and_preserves_authority_boundaries() -> void:
+	var backup: Dictionary = CampaignState.serialize_state()
+	var offers: Array[Dictionary] = []
+	var capture: Callable = func(dispatch: Dictionary) -> void:
+		offers.append(dispatch.duplicate(true))
+	_reset_dispatches()
+	CampaignState.ten_character_story_state = CampaignState._default_ten_character_story_state()
+	_complete_all_character_arcs_except("causeway_price")
+	CampaignState.campaign_day = 358
+	CampaignState.player_location_id = "grimwater"
+	CampaignState.speed = 2
+	var treasury_before: int = CampaignState.treasury_sm
+	var grain_before: int = CampaignState.winter_grain_t
+	var active_before: int = CampaignState.black_banner_active
+	var troops_before: Array[Dictionary] = CampaignState.party_troops.duplicate(true)
+	var trust_before: Dictionary = CampaignState.character_trust.duplicate(true)
+	var relations_before: Dictionary = CampaignState.polity_relations.duplicate(true)
+	CampaignState.dispatch_offered.connect(capture)
+	CampaignState.offer_ten_character_story_dispatch()
+	assert_eq(offers.size(), 1)
+	var first: Dictionary = offers.pop_back()
+	assert_eq(str(first.get("id", "")), "ten_character_story_causeway_price_00")
+	assert_eq((first.get("choices", []) as Array).size(), 3)
+	assert_true(str(first.get("body", "")).contains("Grimwater Causeway"))
+	var first_choice: Dictionary = (first.get("choices", []) as Array)[1] as Dictionary
+	assert_true(CampaignState._can_resolve_ten_character_story_choice(first_choice))
+	CampaignState.resolve_dispatch_choice(first_choice)
+	assert_eq(str(CampaignState.player_location_id), "grimwater")
+	assert_eq(int(_arc_state("causeway_price").get("stage", -1)), 1)
+	CampaignState.campaign_day = 362
+	CampaignState.player_location_id = "greybridge"
+	CampaignState.offer_ten_character_story_dispatch()
+	assert_eq(offers.size(), 1)
+	var second: Dictionary = offers.pop_back()
+	assert_eq(str(second.get("id", "")), "ten_character_story_causeway_price_01")
+	assert_true(str(second.get("body", "")).contains("not assumed to be the same convoy"))
+	var second_choice: Dictionary = (second.get("choices", []) as Array)[2] as Dictionary
+	CampaignState.resolve_dispatch_choice(second_choice)
+	CampaignState.campaign_day = 366
+	CampaignState.player_location_id = "blackthorne_keep"
+	CampaignState.offer_ten_character_story_dispatch()
+	assert_eq(offers.size(), 1)
+	var third: Dictionary = offers.pop_back()
+	assert_eq(str(third.get("id", "")), "ten_character_story_causeway_price_02")
+	assert_true(str(third.get("body", "")).contains("Halric Sorne"))
+	var third_choice: Dictionary = (third.get("choices", []) as Array)[1] as Dictionary
+	CampaignState.resolve_dispatch_choice(third_choice)
+	assert_eq(int(_arc_state("causeway_price").get("stage", -1)), 3)
+	assert_eq(str(_arc_state("causeway_price").get("status", "")), "complete")
+	assert_eq(CampaignState.treasury_sm, treasury_before)
+	assert_eq(CampaignState.winter_grain_t, grain_before)
+	assert_eq(CampaignState.black_banner_active, active_before)
+	assert_eq(CampaignState.party_troops, troops_before)
+	assert_eq(CampaignState.character_trust, trust_before)
+	assert_eq(CampaignState.polity_relations, relations_before)
+	CampaignState.dispatch_offered.disconnect(capture)
+	assert_true(CampaignState.deserialize_state(backup))
+
 func test_legacy_save_missing_new_state_is_not_backfilled_retroactively() -> void:
 	var backup: Dictionary = CampaignState.serialize_state()
 	CampaignState.campaign_day = 230
@@ -220,7 +280,7 @@ func test_legacy_save_missing_new_state_is_not_backfilled_retroactively() -> voi
 		var state: Dictionary = arcs.get(arc_id, {}) as Dictionary
 		assert_eq(int(state.get("stage", -1)), 3)
 		assert_eq(str(state.get("status", "")), "legacy_migrated_not_retroactive")
-	var new_arc_ids: Array[String] = ["severan_korr", "garran_veld", "malcolm_greymark", "gareth_blackthorn", "roderic_vale", "benedict_crownhall", "oswin_fletcher", "brynn_calder", "hadran_keld", "haldor_skarn"]
+	var new_arc_ids: Array[String] = ["severan_korr", "garran_veld", "malcolm_greymark", "gareth_blackthorn", "roderic_vale", "benedict_crownhall", "oswin_fletcher", "brynn_calder", "hadran_keld", "haldor_skarn", "causeway_price"]
 	for arc_id: String in new_arc_ids:
 		var new_state: Dictionary = (migrated.get("arcs", {}) as Dictionary).get(arc_id, {}) as Dictionary
 		assert_eq(int(new_state.get("stage", -1)), 0, "A legacy save on Day 230 must not backfill a future arc.")
