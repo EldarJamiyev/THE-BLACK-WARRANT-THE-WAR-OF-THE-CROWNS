@@ -41,6 +41,12 @@ func test_three_stage_chain_respects_time_location_cost_and_physical_receipt() -
 
 	var initial_grain: int = CampaignState.winter_grain_t
 	var first_choice: Dictionary = (manifest.get("choices", []) as Array)[0] as Dictionary
+	var forged_choice: Dictionary = first_choice.duplicate(true)
+	forged_choice["required_sm"] = 0
+	forged_choice["sm"] = 0
+	CampaignState.resolve_dispatch_choice(forged_choice)
+	assert_eq(CampaignState.treasury_sm, 1000, "A caller cannot falsify a branch cost.")
+	assert_eq(int(CampaignState.four_ledgers_state.get("stage", -1)), 0, "A forged choice cannot advance the stage.")
 	CampaignState.resolve_dispatch_choice(first_choice)
 	assert_eq(CampaignState.treasury_sm, 920)
 	assert_eq(CampaignState.winter_grain_t, initial_grain, "A manifest or warrant is not a physical delivery.")
@@ -151,3 +157,38 @@ func test_four_ledgers_archive_card_is_linked_to_the_existing_cast() -> void:
 	for character_id: String in ["hakon_strom", "elsbeth_goldmere", "talia_ordel", "ysra_hald", "verena_bargewell", "mina_pell", "jorin_vass", "eira_hald", "freya_skarsdottir"]:
 		var character: Dictionary = Vault.characters_by_id.get(character_id, {}) as Dictionary
 		assert_true((character.get("archiveRecordIds", []) as Array).has("ext_1061"), "The campaign story must be linked to %s." % character_id)
+
+
+func test_skeld_suspension_keeps_the_640_tonnes_undelivered() -> void:
+	var backup: Dictionary = CampaignState.serialize_state()
+	var offers: Array[Dictionary] = []
+	var capture := func(dispatch: Dictionary) -> void:
+		offers.append(dispatch.duplicate(true))
+	CampaignState.dispatch_offered.connect(capture)
+
+	CampaignState.campaign_day = 95
+	CampaignState.player_location_id = "frostgate"
+	CampaignState.treasury_sm = 0
+	CampaignState.winter_grain_t = 1234
+	CampaignState.halvar_reckoning["pending_stage"] = -1
+	CampaignState.valedorn_rivalry["pending_stage"] = -1
+	CampaignState.four_ledgers_state = CampaignState._default_four_ledgers_state()
+	CampaignState.four_ledgers_state["stage"] = 2
+	CampaignState.four_ledgers_state["next_offer_day"] = 95
+	CampaignState.four_ledgers_state["harbour_path"] = "suspended"
+	CampaignState.four_ledgers_state["route_flow"] = 20
+	CampaignState.offer_four_ledgers_dispatch()
+	assert_eq(offers.size(), 1)
+	var settlement: Dictionary = offers.pop_back()
+	var choices: Array = settlement.get("choices", []) as Array
+	CampaignState.resolve_dispatch_choice(choices[2] as Dictionary)
+
+	assert_eq(CampaignState.winter_grain_t, 1234, "A suspension cannot credit unreceived grain.")
+	assert_eq(int(CampaignState.four_ledgers_state.get("delivered_tonnes", -1)), 0)
+	assert_eq(int(CampaignState.four_ledgers_state.get("cargo_pending_t", 0)), 640)
+	assert_eq(int(CampaignState.four_ledgers_state.get("route_flow", -1)), 0)
+	assert_eq(str(CampaignState.four_ledgers_state.get("status", "")), "held")
+	assert_eq(int(CampaignState.four_ledgers_state.get("stage", 0)), 3)
+	assert_eq(CampaignState.treasury_sm, 0, "The no-settlement option must not invent a cost or a payment.")
+	CampaignState.dispatch_offered.disconnect(capture)
+	assert_true(CampaignState.deserialize_state(backup), "Restore the live campaign state after the test.")
