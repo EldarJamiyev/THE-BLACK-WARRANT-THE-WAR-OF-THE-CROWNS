@@ -646,4 +646,32 @@ The runtime follows existing dispatch, Chronicle, parley, Archive and save-versi
 
 ### Rhela Taryn — completed viewpoint
 
-[**The Boundary Under Snow**](../manuscript/character-development/chapters/26-rhela-taryn-the-boundary-under-snow.md) is a 13,346-word third-person-limited chapter. It develops the Troutmarket landing dispute through witness consent, source limits, a named appeal route and an intentionally partial result. Five other Peak Six full-length viewpoint manuscripts remain outstanding.
+[**The Boundary Under Snow**](../manuscript/character-development/chapters/26-rhela-taryn-the-boundary-under-snow.md) is a 13,346-word third-person-limited chapter. It develops the Troutmarket landing dispute through witness consent, source limits, a named appeal route and an intentionally partial result. Four other Peak Six full-length viewpoint manuscripts remain outstanding.
+
+---
+
+## The Ten Witnesses — Volume LXI behavioural and systems architecture
+
+[**LXI — The Ten Witnesses**](../manuscript/character-development/expanded-journeys/61-the-ten-witnesses.md) adds three player-contingent stages each for Torvan Keld, Alistair Penrose, Hugh Fenmere, Edric Stoneward, Garrick Morn, Caelia Varden, Khasar Tegin, Dain Orrow, Haakon Greywake and Ilyan Serat. This is an additive expansion of established people, not a new faction or parallel quest system.
+
+| Character | Behavioural contradiction | Unspoken debt / status pressure | Material ripple to preserve |
+|---|---|---|---|
+| Torvan Keld | Endurance can become a substitute for measurement. | Frontier survivors expect him to hold; he owes them honest capacity reports. | Load class → transport and feed → frontier confidence. |
+| Alistair Penrose | Procedural precision can hide from the human cost of refusal. | Serella trusts his documentary custody; Lucien needs a sound instrument after negotiation. | Written scope → entry rights and guest obligations → diplomacy. |
+| Hugh Fenmere | A comforting gross total can conceal an unsafe reserve. | Tenants bear the harvest burden; Ysabet needs truthful figures. | Sample → drying and seed → food reserve and next harvest. |
+| Edric Stoneward | A completed plan can be mistaken for completed work. | Crews need safe materials and honest work certification. | Diagnosis → materials and labour → structural availability. |
+| Garrick Morn | Distance can become an excuse not to see a captive as a person. | His experience of a rigged trial makes the Banner Oath personally binding. | Custody → evidence → Banner discipline and Court jurisdiction. |
+| Caelia Varden | Lawful orders can still impose unrecorded civilian costs. | Defenders and highland households both rely on her judgment. | Requisition → usable carts → civilian and military transport. |
+| Khasar Tegin | Mobility can become impatience with recovery. | Remount keepers' skill is easy for a champion to overlook. | Mount condition → rotation and forage → mounted readiness. |
+| Dain Orrow | Holding a crossing can become a refusal to let it move. | His family's ferry and accounts taught him who disappears behind totals. | Sounding → landing queue → wages and freight timing. |
+| Haakon Greywake | Accountability can collapse into retaliation. | His crew's risk must remain visible even when merchants control the account. | Order and testimony → claim record → convoy liquidity. |
+| Ilyan Serat | Qualification can become shelter from responsibility. | The person whose future depends on the wording may never enter the hearing. | Translation → hearing scope → liability and legal confidence. |
+
+**Seven-axis guidance:** For each character, separately track desire, fear, self-deception, pressure reflex, social mask, moral boundary and growth vector. Do not flatten the seven axes into a numeric trait or a single speech. Their explicit story-specific definitions and failure states are registered in Volume LXI.
+
+**Hard gameplay boundary:** CampaignState records each selected option, its named counterparty and an outstanding obligation, then carries the actual prior choice into the next scene. Only the expressly funded comparison/sample/diagnostic options debit 12, 20 or 24 SM respectively. No automatic grain, troop, horse, ship, route, relationship, office, treaty, Elector or verdict change is implied. The existing SAVE_VERSION 6 and the prerequisite gates for Weir and Ford / Four Ledgers remain intact.
+
+### Ilyan Serat — completed viewpoint
+[**Chapter 27 — The Price of a Final Word**](../manuscript/character-development/chapters/27-ilyan-serat-the-price-of-a-final-word.md) is an 11,305-word pre-campaign, third-person-limited viewpoint manuscript. It completes the existing Peak Six literary deliverable without pre-deciding Ilyan's later campaign translation dilemma. Four other Peak Six full-length viewpoint manuscripts remain outstanding.
+
+**Archive and state identity:** Ten Witnesses is Archive `ext_1080`; the Black Stair follow-through remains `ext_1079`. Both use the existing save-version-6 state and must remain separately linked.

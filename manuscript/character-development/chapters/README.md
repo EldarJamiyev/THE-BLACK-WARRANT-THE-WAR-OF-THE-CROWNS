@@ -36,8 +36,9 @@ A chapter is registered as complete only when its current file exists on main, e
 | [24 — Serella Garamov — The Hours the Register Cannot Hold](./24-serella-the-hours-the-register-cannot-hold.md) | Serella Garamov | 13,465 | complete |
 | [25 — Ser Kael Draven — The Measure Before the Charge](./25-kael-draven-the-measure-before-the-charge.md) | Kael Draven | 16,999 | complete |
 | [26 — Rhela Taryn — The Boundary Under Snow](./26-rhela-taryn-the-boundary-under-snow.md) | Rhela Taryn | 13,346 | complete |
+| [27 — Ilyan Serat — The Price of a Final Word](./27-ilyan-serat-the-price-of-a-final-word.md) | Ilyan Serat | 11,305 | complete |
 
-**Current register total:** 28/28 files meet the 10,001-word minimum; **367,885** whitespace-delimited words across the 28 registered chapter files; 0 missing and 0 below threshold. Counts are recorded from the post-expansion UTF-8 Markdown files.
+**Current register total:** 29/29 files meet the 10,001-word minimum; **379,190** whitespace-delimited words across the 29 registered chapter files; 0 missing and 0 below threshold. Counts are recorded from the post-expansion UTF-8 Markdown files.
 
 **Aldwin companion note:** Chapter 15B is a separate personal-life viewpoint expansion. It complements, and does not replace or rewrite, Chapter 15's established founding, recruitment and institutional-memory account.
 
@@ -97,4 +98,8 @@ Counts use whitespace-separated tokens in the current Markdown files, including 
 
 [26 — The Boundary Under Snow](./26-rhela-taryn-the-boundary-under-snow.md) is a 13,346-word third-person-limited campaign-period viewpoint chapter for Rhela Taryn. It develops the Troutmarket landing dispute through attributed household mandates, imperfect seasonal records, a withdrawn witness statement, a real but bounded former bond with Edran Sarven, an unnamed appeal authority, a limited hearing and a partial procedural result. It does not resolve the full customary-use claim, restore a particular receiving hour, turn Rhela into a judge or commander, extend her Ordel mandate beyond Troutmarket, or establish a current romance. The chapter adds no new NPC, office, force, treaty, land transfer, road, casualty, relationship score or fixed campaign outcome.
 
-**Peak Six manuscript status:** Rhela's full-length viewpoint chapter is now complete and registered. Five Peak Six full-length viewpoint manuscripts remain outstanding; their existing vignettes and bibles are not counted as chapters.
+**Peak Six manuscript status:** Rhela's Chapter 26 and Ilyan's Chapter 27 are both complete and registered. Four Peak Six full-length viewpoint manuscripts remain outstanding; their existing vignettes and bibles are not counted as chapters.
+
+## Ilyan Serat — The Price of a Final Word
+
+[27 — The Price of a Final Word](./27-ilyan-serat-the-price-of-a-final-word.md) is an 11,305-word, pre-campaign, third-person-limited viewpoint chapter. It develops Ilyan's family formation, documentary method, professional error, source correction and acceptance of the limits of interpretation. It adds no court ruling, treaty, new office, hidden patron, language mastery, political allegiance or campaign outcome. The chapter is registered in the 10,001-word completion register; its authorial interior remains separate from live NPC memory.

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "total": 1080,
+  "total": 1081,
   "cards": [
     {
       "id": 1,
@@ -12982,6 +12982,38 @@
         "thornhall",
         "aurevannis",
         "frostgate_outer_hall"
+      ],
+      "recordKind": "campaign-arc"
+    },
+    {
+      "id": "ext_1080",
+      "tier": "extended",
+      "title": "The Ten Witnesses — Roads, Seals and the Cost of a Promise",
+      "type": "Ten-Character Campaign Saga",
+      "keys": "The Ten Witnesses; Torvan Keld; Alistair Penrose; Hugh Fenmere; Edric Stoneward; Garrick Morn; Caelia Varden; Khasar Tegin; Dain Orrow; Haakon Greywake; Ilyan Serat; frontier road capacity; sealed instruments; wet grain; masonry moisture; prisoner custody; civilian requisition; remount fitness; river soundings; maritime general average; legal translation",
+      "entry": "THE TEN WITNESSES is a ten-character, three-stage, player-contingent campaign cycle using the existing Godot dispatch, Chronicle, Archive and save-version-6 paths. Torvan Keld reports load-specific frontier road capacity to Rimegard without rewriting King Rovan III's order. Alistair Penrose distinguishes seal authenticity from the written scope of an instrument. Hugh Fenmere separates sampled damp grain, seed and safe reserves without declaring uninspected stores spoiled or adding stock. Edric Stoneward diagnoses moisture and repairs only inspected masonry using existing engineering billets. Garrick Morn preserves a Banner custody inquiry without substituting investigation for Halric Sorne's independent judicial authority. Caelia Varden records the civilian cost and custody of a genuine Avarran requisition without inventing new requisition powers. Khasar Tegin's Second Saddle follow-up is gated behind the existing Weir and Ford chain and adds no horses, riders or campaign force. Dain Orrow's landing sounding and Haakon Greywake's crew-account follow-ups are gated behind the existing Four Ledgers chain; neither duplicates the 640-tonne manifest, creates a new cargo claim or gives Haakon Hakon Strom's admiralty command. Ilyan Serat preserves ambiguity between two legal terms without deciding the case. Each arc uses three location-gated decisions, four-day minimum intervals, a saved choice history and a counterparty/obligation ledger. Only explicit funded options debit existing silver: Alistair's comparison 12 SM, Hugh's sample 20 SM and Edric's diagnostic 24 SM. No grain, troops, horses, ships, routes, offices, treaties, Elector votes, relationship scores, legal findings or predetermined campaign outcomes are created. Old saves missing the new state are migrated without retroactive dispatch; SAVE_VERSION remains 6.",
+      "entityIds": [
+        "torvan_keld",
+        "alistair_penrose",
+        "hugh_fenmere",
+        "edric_stoneward",
+        "garrick_morn",
+        "caelia_varden",
+        "khasar_tegin",
+        "dain_orrow",
+        "haakon_greywake",
+        "ilyan_serat"
+      ],
+      "locationIds": [
+        "rimegard",
+        "blackthorne_keep",
+        "whitebarrow",
+        "greybridge",
+        "falcrest",
+        "ordu_tengir",
+        "tiravel",
+        "krakens_reach",
+        "silvercross"
       ],
       "recordKind": "campaign-arc"
     }

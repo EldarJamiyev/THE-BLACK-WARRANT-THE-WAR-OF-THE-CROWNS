@@ -349,10 +349,19 @@ The current authoring and gameplay standard is consolidated in [Character Realis
 [**LVII — The Silver Thaw: A Name in the Margin**](./expanded-journeys/57-the-silver-thaw.md) clarifies Eldar and Eveline's mutual adult love and freely chosen intimacy, the respectful end of their romance, and their enduring affection and cooperative co-parenting. It gives Eveline an independent correspondence dispute and Darian a supervised coming-of-age choice without changing the Dynastic Register. The playable three-stage sequence is integrated in Godot `CampaignState`, Archive record `ext_1076`, and regression test `test_silver_thaw.gd`; it records branch choices without automatic relationship, resource, troop, Elector or succession changes.
 
 
+## Ilyan Serat — full-length viewpoint completion
+
+[27 — The Price of a Final Word](./chapters/27-ilyan-serat-the-price-of-a-final-word.md) is an 11,305-word, single-viewpoint pre-campaign chapter. It develops Ilyan's established family, comparative legal method, professional error and bounded correction without creating a court result, treaty, office, hidden patron or new language mastery. His later campaign dilemma remains player-contingent and separate.
+
+
 ## Twelve-character Black Stair follow-through — Volume LX
 
 [**LX — The Weight of One More Cart**](./expanded-journeys/60-the-weight-of-one-more-cart.md) interlocks the household, Ordel, Avarran, Thornwald and Ashen perspectives around the physical meaning of the Day 35 Black Stair ultimatum. It extends the existing six-stage campaign with six later location-gated decisions rather than creating a parallel campaign. Corvin, Tristan, Isolde, Mathias, Seraphine, Nadir, Orren, Corin, Beatrice, Ysoria, Nella and Rhela retain their canonical roles and information boundaries. The follow-through records choices without inventing resources, troops, routes, treaties, medical outcomes, legal judgments or campaign victory. The new in-game Archive record is ext_1079; the existing SAVE_VERSION 6 remains unchanged.
 
 ## Rhela Taryn — completed viewpoint chapter
 
-[**26 — The Boundary Under Snow**](./chapters/26-rhela-taryn-the-boundary-under-snow.md) is a 13,346-word third-person-limited campaign-period viewpoint chapter. It expands Rhela's Troutmarket rights dispute and former bond with Edran without turning either into a predetermined legal or romantic outcome. The canonical chapter register now records 28 completed chapters. Five other Peak Six full-length viewpoint manuscripts remain outstanding.
+[**26 — The Boundary Under Snow**](./chapters/26-rhela-taryn-the-boundary-under-snow.md) is a 13,346-word third-person-limited campaign-period viewpoint chapter. It expands Rhela's Troutmarket rights dispute and former bond with Edran without turning either into a predetermined legal or romantic outcome. The canonical chapter register now records 29 completed chapters. Four other Peak Six full-length viewpoint manuscripts remain outstanding.
+
+## Ten-character campaign story — Volume LXI
+
+[**LXI — The Ten Witnesses**](./expanded-journeys/61-the-ten-witnesses.md) integrates three location-gated decisions for each of ten established characters into the existing Godot campaign. Khasar's follow-up requires the Weir and Ford record; Dain and Haakon follow the Four Ledgers chain. The cycle uses the existing dispatch, Chronicle, Archive and v6 save paths without creating a parallel quest or relationship system. Ten Witnesses is Archive ext_1080; the preceding Black Stair continuation retains ext_1079.

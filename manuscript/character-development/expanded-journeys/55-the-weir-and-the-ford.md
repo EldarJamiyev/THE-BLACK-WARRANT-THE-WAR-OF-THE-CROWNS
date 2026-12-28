@@ -109,3 +109,8 @@ Old v6 saves already past Day 108 are marked as migrated without a retroactive d
 Do not make Talia negligent to create conflict, or Arslan irrational to make a treaty attractive. Do not let Tumar's refusal prove that every Steppe demand is false. Do not convert Saran's administrative competence into omniscience. Do not treat Jorin's numbers as truth merely because he is a marshal. Do not let Eldar settle another sovereign's water rights by decree.
 
 The weir and the ford remain separate places. Their records can be compared as examples of careful governance, but neither watercourse feeds the other. The final image is not a handshake: two copies lie side by side on the Blackthorne table, each marked with the office that owns the original and the witness who can explain the entry. The paper is more useful than it was. The dispute is still alive.
+
+
+### Champion follow-through — Khasar Tegin's Second Saddle
+
+The existing Ordu-Tengir stage identifies Khasar Tegin as forward commander and makes his inspection of gait, tack, rest and individual readiness visible without adding horses or riders. His separate three-stage Second Saddle follow-up unlocks only after the Weir and Ford evidence chain completes. It does not change the Steppe water sites, the 8,400-rider expedition or the Day 114 / Day 121 chronology.
