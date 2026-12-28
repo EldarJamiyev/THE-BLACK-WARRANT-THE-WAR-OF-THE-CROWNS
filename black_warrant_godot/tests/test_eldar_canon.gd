@@ -5,7 +5,7 @@ func test_eldar_garamov_99_peak_human_canon() -> void:
 	assert_eq(Vault.characters.size(), 128, "Exactly 128 registered characters required, including Korvin Varga")
 	assert_eq(Vault.settlements.size(), 120, "Exactly 120 canonical settlements required")
 	assert_eq(Vault.polities.size(), 13, "Exactly 13 canonical polities required")
-	assert_eq(Vault.story_cards.size(), 1070, "Exactly 1,070 Archive records required")
+	assert_eq(Vault.story_cards.size(), 1075, "Exactly 1,075 Archive records required")
 	assert_eq(Vault.songs.size(), 40, "Exactly 40 canonical MP3 songs required")
 
 	var eldar: Dictionary = {}

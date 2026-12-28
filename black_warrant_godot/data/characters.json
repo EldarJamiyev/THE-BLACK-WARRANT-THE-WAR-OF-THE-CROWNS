@@ -3040,7 +3040,8 @@
       "archiveRecordIds": [
         "ext_382",
         "ext_556",
-        "ext_1061"
+        "ext_1061",
+        "ext_1074"
       ],
       "dossierStats": {
         "honour": 80,
@@ -3232,7 +3233,8 @@
       "biographyStatus": "identity-and-office-only",
       "primaryArchiveRecordId": "ext_1031",
       "archiveRecordIds": [
-        "ext_1031"
+        "ext_1031",
+        "ext_1074"
       ],
       "dossierStats": {
         "honour": 81,
@@ -3568,7 +3570,8 @@
       "biographyStatus": "identity-and-office-only",
       "primaryArchiveRecordId": "ext_1035",
       "archiveRecordIds": [
-        "ext_1035"
+        "ext_1035",
+        "ext_1074"
       ],
       "dossierStats": {
         "honour": 81,
@@ -3758,7 +3761,8 @@
       "archiveRecordIds": [
         "ext_381",
         "ext_555",
-        "ext_1061"
+        "ext_1061",
+        "ext_1074"
       ],
       "dossierStats": {
         "honour": 76,
@@ -5640,7 +5644,8 @@
       "primaryArchiveRecordId": "ext_386",
       "archiveRecordIds": [
         "ext_386",
-        "ext_560"
+        "ext_560",
+        "ext_1074"
       ],
       "dossierStats": {
         "honour": 78,
@@ -6073,7 +6078,8 @@
       "archiveRecordIds": [
         "ext_385",
         "ext_559",
-        "ext_691"
+        "ext_691",
+        "ext_1074"
       ],
       "dossierStats": {
         "honour": 69,

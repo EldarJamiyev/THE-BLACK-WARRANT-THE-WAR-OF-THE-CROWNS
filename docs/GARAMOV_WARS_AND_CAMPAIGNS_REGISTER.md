@@ -255,6 +255,8 @@ On Campaign Day 107, a sealed demand from Great Khan Arslan Temur reaches Blackt
   
 The formal declaration is Eastern Steppe Empire against Garamov Domain, under the frontier-violation cause. The territorial war engine tracks its battle score, occupation and settlement. The objective is the eastern frontier and grazing compact, not conquest of the Steppe Empire.
 
+**Post-Day-107 evidence sequence — The Weir and the Ford:** A separate three-stage CampaignState chain becomes eligible from Day 108 at Tiravel, Ordu-Tengir and Blackthorne Keep. It compares Ordel sluice-gauge records with Steppe ford/cistern queue records as separate watersheds, then records the player's choice to transmit non-binding evidence, request a seasonal hearing or preserve a jurisdictional reservation. It does not revise the formal war cause, Day 114/121 battle schedule, troop deployment, territorial ownership, treaty state or either polity's water allocation. See Volume LV at manuscript/character-development/expanded-journeys/55-the-weir-and-the-ford.md, Archive record ext_1074, and the weir_ford_state CampaignState regression suite.
+
 ## 8. What is mechanically connected
 
 These campaigns are playable state transitions, not prose-only lore.
