@@ -24,18 +24,18 @@ The in-game sequence is deliberately serial. It offers the first unfinished arc 
 
 | Order | Character | First eligible day | Existing location sequence |
 |---:|---|---:|---|
-| 1 | Severan Korr | 41 | Frostgate → Greybridge → Greybridge |
-| 2 | Garran Veld | 154 | Thornhall → Stag's Leap → Thornhall |
-| 3 | Malcolm Greymark | 161 | Blackthorne Keep → Wolfcross → Blackthorne Keep |
-| 4 | Gareth Blackthorn | 168 | Blackthorne Keep → Blackthorne Keep → Blackthorne Keep |
-| 5 | Roderic Vale | 175 | Blackthorne Keep → Frostgate → Blackthorne Keep |
-| 6 | Benedict Crownhall | 182 | Blackthorne Keep → Blackthorne Keep → Blackthorne Keep |
-| 7 | Oswin Fletcher | 189 | Blackthorne Keep → Wolfcross → Blackthorne Keep |
-| 8 | Brynn Calder | 196 | Blackthorne Keep → Frostgate → Greybridge |
-| 9 | Hadran Keld | 203 | Rimegard → Rimegard → Rimegard |
-| 10 | Haldor Skarn | 210 | Sea-Wolf Cove → Sea-Wolf Cove → Sea-Wolf Cove |
+| 1 | Severan Korr | 238 | Frostgate → Greybridge → Greybridge |
+| 2 | Garran Veld | 250 | Thornhall → Stag's Leap → Thornhall |
+| 3 | Malcolm Greymark | 262 | Blackthorne Keep → Wolfcross → Blackthorne Keep |
+| 4 | Gareth Blackthorn | 274 | Blackthorne Keep → Blackthorne Keep → Blackthorne Keep |
+| 5 | Roderic Vale | 286 | Blackthorne Keep → Frostgate → Blackthorne Keep |
+| 6 | Benedict Crownhall | 298 | Blackthorne Keep → Blackthorne Keep → Blackthorne Keep |
+| 7 | Oswin Fletcher | 310 | Blackthorne Keep → Wolfcross → Blackthorne Keep |
+| 8 | Brynn Calder | 322 | Blackthorne Keep → Frostgate → Greybridge |
+| 9 | Hadran Keld | 334 | Rimegard → Rimegard → Rimegard |
+| 10 | Haldor Skarn | 346 | Sea-Wolf Cove → Sea-Wolf Cove → Sea-Wolf Cove |
 
-For Severan, Day 41 at Frostgate and Day 48 at Greybridge remain the established campaign milestones. The third report becomes eligible no earlier than Day 55 and is not a new battle. If an earlier choice is delayed, the next stage remains at least seven days after its resolution. Other character stages remain at least six days apart and cannot replace an already pending dispatch.
+Severan's arc is offered later as a retrospective review of the established Day 41 Frostgate and Day 48 Greybridge records; neither historical event is replayed, moved or given a new outcome. Its three decisions are still location-gated, with the first report at Frostgate and the next two at Greybridge. For every arc, the next stage is eligible no earlier than four days after the previous decision is resolved, and a pending dispatch remains exclusive. These are follow-on story records within the existing Ten Witnesses controller, not retroactive campaign events.
 
 The sequence uses existing settlements. It adds no location, route, garrison, unit, resource stockpile or travel shortcut.
 
@@ -46,15 +46,15 @@ The sequence uses existing settlements. It adds no location, route, garrison, un
 **Dramatic engine:** Military ambition versus verified capacity.  
 **Existing anchor:** The Ashen Northern Expeditionary Host is recorded at 18,600. Frostgate is Day 41; Greybridge is Day 48. Those dates and the established campaign result are not rewritten.
 
-### Stage I — The Road Report · Frostgate · Day 41
+### Stage I — The Road Report · Frostgate · Retrospective review
 
-An attributed Ashen field account describes three reports about the same movement corridor. One predates an inspection, one describes rider passage, and one assumes the siege train can follow. Severan asks the staff to distinguish what was observed, what was estimated and what remains unknown. The total host figure is not a claim that all personnel are simultaneously available at a single crossing.
+The campaign archive brings the existing Day 41 Frostgate record back before Severan Korr for review. Three reports about the same movement corridor remain in the file. One predates an inspection, one describes rider passage, and one assumes the siege train can follow. Korr asks the staff to distinguish what was observed, what was estimated and what remains unknown. This is a later review of the archived record, not a second Frostgate event.
 
 The player may separate observation from estimate, request a load-specific engineer recheck, or transmit the existing estimate with its caveat. The choice determines what the Greybridge report must verify. It does not create intelligence access to every Ashen order.
 
-### Stage II — The Timber That Is Not There · Greybridge · Day 48
+### Stage II — The Timber That Is Not There · Greybridge · Retrospective review
 
-The next account concerns siege timber, draught teams and the bridge's actual load. A request for timber is not a delivery. A roster is not a moving column. A sound report can still be late.
+The second archived report concerns the established Day 48 Greybridge operation and its siege timber, draught teams and bridge load. A request for timber is not a delivery. A roster is not a moving column. A sound report can still be late.
 
 The player may record timber as the unresolved constraint, preserve the condition report for draught teams, or keep competing engineering estimates side by side. No timber, transport animal, road capacity or extra troop is created.
 
