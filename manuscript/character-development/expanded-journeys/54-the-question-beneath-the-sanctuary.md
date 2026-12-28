@@ -9,7 +9,7 @@
 
 ## 1. Core conflict
 
-A traveller requests ecclesiastical sanctuary in a temporary prayer-room used by visiting Lumenhold clergy at the existing Frostgate Outer Hall, outside the surveyed Garamov Closed Frontier. The claimant offers a damaged fragment said to derive from Elira Garamov's Field Names Ledger. It contains leads concerning names, custody transfers and confiscated holdings. The surviving leaves are incomplete and not self-authenticating. A name or custody reference is not proof of an offence.
+A traveller requests ecclesiastical sanctuary in a temporary prayer-room used by visiting Lumenhold clergy at the existing Frostgate Outer Hall, a crossing node outside the surveyed Domain boundary. Wet wool hangs near the door; a bowl of barley bread and a fresh basket of kindling have been set aside for the extra guest from the hall's finite overnight stores. The claimant offers a damaged fragment said to derive from Elira Garamov's Field Names Ledger. Two old binding holes and two spellings of one settlement invite comparison, but neither establishes the writing hand or custody. It contains leads concerning names, custody transfers and confiscated holdings. The surviving leaves are incomplete and not self-authenticating. A name or custody reference is not proof of an offence.
 
 Halric's sealed High Court notice requests preservation of the record and voluntary testimony from its custodian. It is not an order for armed seizure at an ecclesiastical door or an automatic warrant to enter another polity. Aurelian asserts the Church's sanctuary duty, but the room's dedication, the applicable charter and the scope of protection must be established from the actual instrument and competent Church authority. Sanctuary may protect a person to the extent its charter provides; it does not authenticate the fragment, establish innocence or erase every lawful process.
 
@@ -27,7 +27,7 @@ Halric's answer remains exact:
 
 > "I did not say their prayers were foolish. I asked where He was. I did not claim to know."
 
-The exchange changes the two men personally. It does not change the standing of their peoples, the Church's electoral position, the Compact, the Court's jurisdiction or the claimant's legal status. Aurelian remains at Lumenhold; Halric remains at Blackthorne Keep. The exchange arrives through an ordinary courier route and cannot be treated as instantaneous communication.
+The exchange is sealed private correspondence, not a public rebuke, disciplinary order or ecclesiastical sanction. Aurelian's anger is real; it does not change the standing of their peoples, the Church's electoral position, the Compact, the Court's jurisdiction or the claimant's legal status. Aurelian remains at Lumenhold; Halric remains at Blackthorne Keep. The exchange arrives through an ordinary courier route and cannot be treated as instantaneous communication.
 
 ## 3. Three-stage playable structure
 
