@@ -66,6 +66,11 @@ func test_archive_contains_a_registered_record_for_every_character() -> void:
 				break
 		assert_true(found, "Character %s must link to a correctly associated Archive entry" % str(ch.get("id", "")))
 
+func test_evidence_gated_warden_name_is_not_in_public_archive_content() -> void:
+	for card_v: Variant in Vault.story_cards:
+		var card: Dictionary = card_v as Dictionary
+		assert_false(str(card.get("entry", "")).contains("Zarek Shivergaol"), "The hidden Warden's personal name must not leak through public Archive text.")
+
 func test_archive_character_and_place_links_are_valid() -> void:
 	for card_v: Variant in Vault.story_cards:
 		var card: Dictionary = card_v as Dictionary

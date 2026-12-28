@@ -123,6 +123,13 @@ func test_warden_name_is_hidden_without_two_source_verification() -> void:
 	assert_false(CampaignState._can_resolve_six_character_cycle_choice(invalid))
 	assert_true(CampaignState.deserialize_state(backup))
 
+func test_public_archive_does_not_disclose_zarek_before_the_identity_gate() -> void:
+	var story: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/story_cards.json")) as Dictionary
+	assert_false(story.is_empty())
+	for card_v: Variant in story.get("cards", []) as Array:
+		var card: Dictionary = card_v as Dictionary
+		assert_false(str(card.get("entry", "")).contains("Zarek Shivergaol"), "Public Archive text must not expose Zarek's personal name.")
+
 func test_old_saves_do_not_receive_a_retroactive_chain() -> void:
 	var backup: Dictionary = CampaignState.serialize_state()
 	var legacy: Dictionary = backup.duplicate(true)
