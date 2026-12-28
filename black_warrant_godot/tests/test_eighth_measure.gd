@@ -169,3 +169,57 @@ func test_eighth_measure_preserves_friendship_jurisdiction_and_old_save_compatib
 	assert_eq(int(CampaignState.eighth_measure.get("next_offer_day", 0)), 33)
 
 	assert_true(CampaignState.deserialize_state(backup))
+
+func test_archive_record_links_the_existing_friends_and_preserves_their_authority() -> void:
+	var found: bool = false
+	for card_v: Variant in Vault.story_cards:
+		var card: Dictionary = card_v as Dictionary
+		if str(card.get("id", "")) != "ext_1072":
+			continue
+		found = true
+		assert_eq(str(card.get("recordKind", "")), "campaign-story-architecture")
+		assert_true((card.get("entityIds", []) as Array).has("aliya_jamiyeva"))
+		assert_true((card.get("entityIds", []) as Array).has("serella_garamov"))
+		assert_true((card.get("locationIds", []) as Array).has("blackthorne_keep"))
+		var entry: String = (str(card.get("entry", "")) + " " + str(card.get("keys", ""))).to_lower()
+		for required: String in ["standing regency writ", "dynastic register", "genuine friends", "8-tonne", "recipient acknowledgement", "save version remains 6"]:
+			assert_true(entry.contains(required), "Archive record must preserve the canon boundary: %s" % required)
+	assert_true(found, "The Eighth Measure must be discoverable from the in-game Sovereign Archive.")
+
+
+func test_later_dispatch_chains_wait_for_the_eighth_measure_without_losing_their_offer() -> void:
+	var backup: Dictionary = CampaignState.serialize_state()
+	var offers: Array[Dictionary] = []
+	var capture: Callable = func(dispatch: Dictionary) -> void:
+		offers.append(dispatch.duplicate(true))
+	CampaignState.dispatch_offered.connect(capture)
+	CampaignState.halvar_reckoning = CampaignState._default_halvar_reckoning_state()
+	CampaignState.halvar_reckoning["stage"] = 7
+	CampaignState.halvar_reckoning["pending_stage"] = -1
+	CampaignState.eighth_measure = CampaignState._default_eighth_measure_state()
+
+	CampaignState.campaign_day = 36
+	CampaignState.valedorn_rivalry = CampaignState._default_valedorn_rivalry_state()
+	CampaignState.offer_valedorn_rivalry_dispatch()
+	assert_eq(offers.size(), 0, "Valedorn must wait while the Eighth Measure is unresolved.")
+
+	CampaignState.campaign_day = 60
+	CampaignState.black_stair_rivalry = CampaignState._default_black_stair_rivalry_state()
+	CampaignState.offer_black_stair_rivalry_dispatch()
+	assert_eq(offers.size(), 0, "Black Stair must not overwrite the pending civil/archival decision.")
+
+	CampaignState.campaign_day = 82
+	CampaignState.four_ledgers_state = CampaignState._default_four_ledgers_state()
+	CampaignState.player_location_id = "blackthorne_keep"
+	CampaignState.offer_four_ledgers_dispatch()
+	assert_eq(offers.size(), 0, "Four Ledgers must not overwrite the pending civil/archival decision.")
+
+	CampaignState.eighth_measure["stage"] = 2
+	CampaignState.eighth_measure["pending_stage"] = -1
+	CampaignState.campaign_day = 36
+	CampaignState.offer_valedorn_rivalry_dispatch()
+	assert_eq(offers.size(), 1, "The existing Valedorn chain becomes eligible once the new decision is complete.")
+	assert_eq(str(offers[0].get("id", "")), "valedorn_rivalry_00")
+
+	CampaignState.dispatch_offered.disconnect(capture)
+	assert_true(CampaignState.deserialize_state(backup))
