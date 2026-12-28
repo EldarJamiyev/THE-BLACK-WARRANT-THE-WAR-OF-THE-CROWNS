@@ -340,3 +340,8 @@ The three-stage Godot campaign chain uses the existing CampaignState dispatch, C
 ## Eight-character winter campaign — Volume LIX
 
 [**LIX — The Winter of Broken Measures**](./59-the-winter-of-broken-measures.md) connects Bastian Harrow, Evelyne Marcell, Gareth Blackthorn, Halric Voss, Brenna Wolfwalker, Aldous Barrowman, Roland Ashcombe and Tristan Valehart through one disputed civilian restitution consignment. The five location-gated stages begin no earlier than Day 66 after the existing six-stage Winter Ledger and advance in five-day intervals through Blackthorne Keep, Wolfcross, Frostgate Outer Hall, Whitebarrow and back to the Keep. It distinguishes gross weight from usable forage or grain, a dispatch from a delivery and a request from an intrusion. CampaignState uses the existing shared dispatch, Chronicle, parley, Archive and save-version-6 paths; costs are bounded at 16 SM, 12 SM, 14 SM and a player-authorized 8-tonne debit from the existing shared reserve. No new stockpile, force, road, title, treaty, trust delta, verdict or predetermined outcome is created. Harrow remains in Rimegard, stripped of command; the tracker tally remains an absence record; and the household/Banner stable remits remain separate.
+
+
+## Ten-character campaign story — Volume LX
+
+[**LX — The Ten Witnesses**](./60-the-ten-witnesses.md) adds three location-gated player decisions for Torvan Keld, Alistair Penrose, Hugh Fenmere, Edric Stoneward, Garrick Morn, Caelia Varden, Khasar Tegin, Dain Orrow, Haakon Greywake and Ilyan Serat. The champion follow-ups are gated behind the existing Weir and Ford and Four Ledgers chains; no troop, grain, horse, ship, route, office, treaty, relationship score or legal outcome is created. The state is additive to save version 6.
