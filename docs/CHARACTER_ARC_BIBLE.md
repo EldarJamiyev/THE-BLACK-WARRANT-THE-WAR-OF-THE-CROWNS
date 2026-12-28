@@ -451,7 +451,7 @@ The histories are pre-campaign and do not establish an Elector vote, authenticat
 
 ### Kerran Vale — The Iron Writ
 
-**Established anchors:** Common-born Valedorn Crown Custody Examiner from a household of bookbinding and petition copying. A prior review relied on an unobserved handover; Kerran retained a private working copy that he has not entered into the official custody chain.
+**Established anchors:** Common-born Valedorn Crown Custody Examiner from a household of bookbinding and petition copying. A prior review relied on an unobserved handover; Kerran retained a private working copy that he has not entered into the official custody chain. Before King Aldric III's death, this becomes a multi-year professional stalemate with Master Odran Voss: Kerran refuses to certify an unobserved handover, while Odran protects human-source identities and permits purpose-limited examination. Serella Garamov publicly supports Odran and helps within her established register and House Adviser remit. Kerran's copy remains private to him until a credible disclosure; neither Odran nor Serella knows it by intuition.
 
 **Central question:** Can he uphold the standard he enforces when the most difficult record to account for is the one he kept himself?
 
