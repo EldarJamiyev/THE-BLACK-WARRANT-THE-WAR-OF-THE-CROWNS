@@ -349,3 +349,8 @@ The three-stage Godot campaign chain uses the existing CampaignState dispatch, C
 ## Ten-character campaign story — Volume LXI
 
 [**LXI — The Ten Witnesses**](./61-the-ten-witnesses.md) adds three location-gated player decisions for Torvan Keld, Alistair Penrose, Hugh Fenmere, Edric Stoneward, Garrick Morn, Caelia Varden, Khasar Tegin, Dain Orrow, Haakon Greywake and Ilyan Serat. The champion follow-ups are gated behind the existing Weir and Ford and Four Ledgers chains; no troop, grain, horse, ship, route, office, treaty, relationship score or legal outcome is created. The state is additive to save version 6, using the existing CampaignState dispatch, Chronicle, Archive, location and save/load paths. The new Archive record is ext_1080; the preceding Black Stair follow-through remains Volume LX and Archive ext_1079.
+
+
+## Ten requested characters — Volume LXII
+
+[**LXII — The Lines They Refuse to Cross**](./62-the-lines-they-refuse-to-cross.md) appends ten player-contingent character arcs to the existing Ten Witnesses controller: Severan Korr, Garran Veld, Malcolm Greymark, Gareth Blackthorn, Roderic Vale, Benedict Crownhall, Oswin Fletcher, Brynn Calder, Hadran Keld and Haldor Skarn. Thirty stages and ninety choices reuse `CampaignState.ten_character_story_state`, its location/interval/pending validation, Chronicle, Archive and save-version-6 paths. The original Ten Witnesses chain remains intact. Severan's Day 41 Frostgate and Day 48 Greybridge milestones are retrospective report anchors, not new campaign events. The Haldor long-form viewpoint is registered separately as Chapter 28 (14,390 words); **The Chair Moved Three Inches** remains intact. Archive `ext_1081` is distinct from Ten Witnesses `ext_1080`.
