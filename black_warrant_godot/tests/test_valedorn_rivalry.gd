@@ -128,3 +128,31 @@ func test_story_archive_record_links_both_claimants_and_preserves_open_successio
 		for required: String in ["four of seven", "1,600", "bridge account", "measure of salt", "unpaid oath", "widow's third", "three copies", "unresolved"]:
 			assert_true(entry.contains(required), "The Archive record must preserve the rivalry's core story material: %s" % required)
 	assert_true(found, "The campaign rivalry must be discoverable in the in-game Archive.")
+
+func test_claimant_parley_is_stage_aware_without_changing_relationship_state() -> void:
+	var backup: Dictionary = CampaignState.serialize_state()
+	var isolde: Dictionary = Vault.characters_by_id.get("isolde_valemont", {}) as Dictionary
+	var maerwynn: Dictionary = Vault.characters_by_id.get("maerwynn_solmere", {}) as Dictionary
+	assert_false(isolde.is_empty())
+	assert_false(maerwynn.is_empty())
+	CampaignState.valedorn_rivalry = CampaignState._default_valedorn_rivalry_state()
+	var trust_before: Dictionary = CampaignState.character_trust.duplicate(true)
+
+	var isolde_opening: String = CampaignState.generate_offline_parley_reply(isolde, "Tell me about the elder-line claim", "valedorn_rivalry").to_lower()
+	var maerwynn_opening: String = CampaignState.generate_offline_parley_reply(maerwynn, "Tell me about the elder-line claim", "valedorn_rivalry").to_lower()
+	assert_true(isolde_opening.contains("four of seven"))
+	assert_true(maerwynn_opening.contains("four of seven"))
+	assert_true(maerwynn_opening.contains("examined"))
+
+	CampaignState.valedorn_rivalry["stage"] = 3
+	CampaignState.valedorn_rivalry["choice_history"] = [
+		{"stage": 0, "day": 36, "choice_id": "bridge_audit"},
+		{"stage": 1, "day": 306, "choice_id": "salt_conversion"},
+		{"stage": 2, "day": 576, "choice_id": "oath_dependant_relief"}
+	]
+	var isolde_stage: String = CampaignState.generate_offline_parley_reply(isolde, "Explain the current contest", "valedorn_rivalry").to_lower()
+	var maerwynn_stage: String = CampaignState.generate_offline_parley_reply(maerwynn, "Explain the current contest", "valedorn_rivalry").to_lower()
+	assert_true(isolde_stage.contains("sworn household total is not a muster"))
+	assert_true(maerwynn_stage.contains("disputed receipt"))
+	assert_eq(CampaignState.character_trust, trust_before, "Political parley must not alter directed trust automatically.")
+	assert_true(CampaignState.deserialize_state(backup))
