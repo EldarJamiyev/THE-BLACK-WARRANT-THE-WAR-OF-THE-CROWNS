@@ -1268,11 +1268,11 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 **Role:** companion spouse · **Polity:** Garamov Domain · **Recorded location:** Blackthorne Keep
 **At a glance**
 
-Aliya Jamiyeva is Eldar Garamov's wife and the Grand Duchess of House Garamov by marriage. She keeps her name and identity. She has long blonde hair, crystal-blue eyes, fair skin, delicate features, and a graceful, elegant bearing.
+Aliya Garamov (born Jamiyeva) is Eldar Garamov's wife and the Grand Duchess of House Garamov by marriage. She keeps her name and identity. She has long blonde hair, crystal-blue eyes, fair skin, delicate features, and a graceful, elegant bearing.
 [View portrait / artwork](<./assets/art/characters/aliya-jamiyeva.jpg>)
 ### Biography
 
-Aliya Jamiyeva is Eldar Garamov's wife and the Grand Duchess of House Garamov by marriage. She keeps her name and identity. She has long blonde hair, crystal-blue eyes, fair skin, delicate features, and a graceful, elegant bearing. Gentle, intelligent, affectionate, patient, loyal, compassionate, emotionally mature, and quietly confident, she is well-mannered without being passive. Aliya understands the man beneath Eldar's fearsome reputation and offers honesty and tenderness while retaining her own opinions and boundaries. As Grand Duchess, she may take part in household administration, diplomacy, charitable obligations, and the protection of the domain's people. Her judgment matters in public and private; her title does not make her a prop, a possession, or someone whose reactions the narrator may decide without cause.
+Aliya Garamov (born Jamiyeva) is Eldar Garamov's wife and the Grand Duchess of House Garamov by marriage. She keeps her name and identity. She has long blonde hair, crystal-blue eyes, fair skin, delicate features, and a graceful, elegant bearing. Gentle, intelligent, affectionate, patient, loyal, compassionate, emotionally mature, and quietly confident, she is well-mannered without being passive. Aliya understands the man beneath Eldar's fearsome reputation and offers honesty and tenderness while retaining her own opinions and boundaries. As Grand Duchess, she may take part in household administration, diplomacy, charitable obligations, and the protection of the domain's people. Her judgment matters in public and private; her title does not make her a prop, a possession, or someone whose reactions the narrator may decide without cause.
 
 QUICK REFERENCE SUMMARY: Aliya Jamiyeva is Eldar’s established wife and Grand Duchess by marriage. Graceful, compassionate, intelligent, and emotionally strong, she contributes to household affairs and diplomacy while retaining her own voice, boundaries, and independent judgment.
 
