@@ -140,7 +140,7 @@ His death months later leaves the armistice without its strongest political spon
 
 ## 8. Campaign Day 82 — The eleven-barge manifest
 
-The sealed papers reach Blackthorne Keep. The cargo is exact:
+The sealed papers reach Blackthorne Keep. The Domain's established annual grain need is 5,800–6,800 tonnes; normal imports are 2,000–3,100 tonnes (35–45 percent), while a poor harvest can push imports to 2,900–4,100 tonnes (50–60 percent). Existing stores stand at 1,700–2,100 tonnes, roughly 14–18 full-ration weeks. This 640-tonne convoy is about 20.6–32 percent of the normal annual import stream before inspection or quality loss—not a third of total annual consumption. The cargo is exact:
 
 - Ashen Bell — 60 tonnes, Captain Hareth Venn.
 - Measure's Due — 58 tonnes, Captain Selka Oris.
