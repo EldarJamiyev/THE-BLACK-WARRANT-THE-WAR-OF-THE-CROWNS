@@ -25,6 +25,14 @@ The chain starts no earlier than Day 15, after the existing Day 14 Counter-Watch
 
 Five stages are first eligible on Days 36, 306, 576, 846 and 1,116, and wait until the seven-stage Halvar Reckoning is resolved. The obligation ledger records only selected, bounded commitments. Do not add a parallel quest or relationship system, infer a vote from support or expenditure, deploy the full 1,600 Solmere sworn household, or treat the three archival records as independent witnesses. Charter provenance, legal effect and High Throne Recognition remain unresolved; four of seven Electors are still required.
 
+## Mahir–Lucien / The War of the Black Stair
+- **Authoritative conditional story:** manuscript/character-development/expanded-journeys/52-the-war-of-the-black-stair.md
+- **Six-stage CampaignState dispatches, physical stock costs, obligation ledger and save-compatible state:** black_warrant_godot/scripts/campaign_state.gd (black_stair_rivalry)
+- **In-game Archive record:** black_warrant_godot/data/story_cards.json (ext_1071)
+- **Regression coverage:** black_warrant_godot/tests/test_black_stair_rivalry.gd
+
+The chain first becomes eligible on Day 60 after the seven-stage Halvar Reckoning; each subsequent stage waits at least nine campaign days after the player's previous choice and does not stack over open Halvar, Valedorn or Four Ledgers decisions. The dispatches cover Greybridge engineering, civilian manifests, live grain accounting, Lucien's private Vane Garamov mentorship, the human costs of Mahir's operational model and Eldar's final sovereign gate decision. Keep the opening 1,900-tonne/sixteen-week figure as historical planning context, subtract only explicitly selected physical grain issues, preserve private mentorship knowledge until the player asks, and do not alter relationship scores, troops, command, Elector votes, treaties or automatic passage rights. A final civilian writ is named, time-limited, excludes armed units and cannot override physical closure or unsafe weather. The war's outcome remains open.
+
 ## Task-to-File Navigation
 | Domain | Primary Files |
 |---|---|
