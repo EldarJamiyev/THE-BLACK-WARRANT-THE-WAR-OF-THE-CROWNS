@@ -344,7 +344,9 @@ static func sanitize_state(raw: Variant, campaign_day: int) -> Dictionary:
 	var state: Dictionary = default_state()
 	var source_arcs: Dictionary = {}
 	if typeof(raw) == TYPE_DICTIONARY:
-		source_arcs = (raw as Dictionary).get("arcs", {}) as Dictionary
+		var raw_arcs: Variant = (raw as Dictionary).get("arcs", {})
+		if typeof(raw_arcs) == TYPE_DICTIONARY:
+			source_arcs = raw_arcs as Dictionary
 	var arcs: Dictionary = state["arcs"] as Dictionary
 	for arc_id: String in ARC_ORDER:
 		var data: Dictionary = ARC_DATA[arc_id] as Dictionary
