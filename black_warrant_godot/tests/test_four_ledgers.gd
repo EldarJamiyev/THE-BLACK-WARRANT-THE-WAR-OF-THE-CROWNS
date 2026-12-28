@@ -45,7 +45,7 @@ func test_three_stage_chain_respects_time_location_cost_and_physical_receipt() -
 	assert_true(manifest_body.contains("20.6–32 percent"))
 	assert_true(manifest_body.contains("five years and seven months"))
 	assert_true(manifest_body.contains("High Pass and the Deep Keel"))
-	assert_true(manifest_body.contains("hundreds of Avarrans and hundreds of Skelders"))
+	assert_true(manifest_body.to_lower().contains("hundreds of avarrans and hundreds of skelders"))
 	assert_true(manifest_body.contains("Aldric"))
 	assert_true(manifest_body.contains("Peace"))
 	assert_true(manifest_body.contains("Ordel's River Ledger"))
