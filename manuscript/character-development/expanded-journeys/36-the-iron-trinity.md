@@ -171,16 +171,11 @@ Their cruelty must be distinct. Darius can use administrative pressure while cal
 
 ## VII. Voice, subtext and the public contest
 
-**Darius to Roderic:** "You have built a wall around your authority and called it a realm."
-
-**Roderic to Darius:** "You have drawn a line around your authority and called it the continent."
-
-**Roderic to Eldar:** "How long can you keep that gate manned?"
-
-**Eldar:** "Longer than you can keep asking the question with an army."
-
-**Darius to Eldar:** "A fortress without a road is an expensive grave."
-
+**Darius to Roderic:** "You have built a wall around your authority and called it a realm."  
+**Roderic to Darius:** "You have drawn a line around your authority and called it the continent."  
+**Roderic to Eldar:** "How long can you keep that gate manned?"  
+**Eldar:** "Longer than you can keep asking the question with an army."  
+**Darius to Eldar:** "A fortress without a road is an expensive grave."  
 **Eldar:** "Then you understand why the road has an owner."
 
 Their public boasts are not interchangeable. Darius talks about depots, continuity, trained officers and the ability to move resources. Roderic talks about formation, obedience, reserves and the authority to make a decision stick. Eldar talks about jurisdiction, readiness, terrain, the people who maintain the road and the difference between a request and a right.
