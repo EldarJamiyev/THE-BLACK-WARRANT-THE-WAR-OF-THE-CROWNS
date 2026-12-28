@@ -165,6 +165,58 @@ That was as far as the record could go while King Aldric still lived.
 
 ---
 
+## Behavioral pressure — seven axes, three different men and women
+
+This is a writer-facing pressure map, not a public diagnosis and not a new in-game relationship score. Each tendency can be tested by a scene; none makes a character incapable of changing their mind when new evidence arrives.
+
+| Axis | Kerran Vale | Odran Voss | Serella Garamov |
+|---|---|---|---|
+| Trust | Gives greatest weight to what a person actually witnessed and recorded. | Trusts tested relationships while still separating a source's observation from the source's interpretation. | Gives loyalty deliberately, while requiring the Register to preserve distinctions even when the person involved is close to her. |
+| Control | Controls the wording and limits of the official custody finding. | Controls access to source identities and the circulation of sensitive assessments. | Controls her own sponsorship, clerical requests and Register entries; does not control guards or the treasury. |
+| Risk | Accepts delay and public criticism rather than certify an unseen transfer. | Accepts an incomplete public record rather than expose a person without necessity. | Accepts visible political responsibility for backing Odran, while refusing to promise that every result will vindicate him. |
+| Shame | His unregistered working copy makes his standard personally uncomfortable. | Knows that justified secrecy can look like obstruction and can be misused as a shield. | Knows that her support can impose costs on people who did not choose the dispute. |
+| Status | His standing depends on not selling certification for convenience. | His effectiveness depends on source confidence and on providing enough accountability to responsible offices. | Her public standing is attached to both her support and the boundaries she keeps around her own office. |
+| Loyalty | To the integrity of the public record, even when the delay hurts. | To protected people and to the lawful decisions his assessments are meant to inform. | To Odran as an ally, and to the Dynastic Register as an independent record. |
+| Time horizon | A future reviewer must be able to repeat the examination. | A source must remain safe after today's decision; a report must remain useful when circumstances change. | Today's assistance must not compromise the House's records or make a future reviewer inherit an invented certainty. |
+
+No axis is an absolute. Kerran can recognise that an incomplete record may still justify a limited precaution. Odran can provide a redacted account when it is enough for the decision. Serella can disagree with Odran without withdrawing her support for source protection. Their disagreement becomes credible when one of them pays a cost for a decision that another considers necessary.
+
+## The unspoken debt and status ledger
+
+They do not keep a common ledger of favours. They remember the obligations separately, and they do not all interpret them in the same way.
+
+- **Odran to Serella:** Her public sponsorship and the clerical hours she helps make available are not free political cover. He owes her a candid account of what the examination established, what it did not establish and which costs remain outstanding. He does not owe her a source's name merely because she backed him.
+- **Serella to the displaced clerks:** When she redirects work toward a restricted comparison, she owes the responsible office a clear explanation of the task and its duration. She cannot call the delay harmless because the subject is important to her.
+- **Odran to Kerran:** He must provide enough non-identifying information for Kerran to describe the document, the receipt and the restrictions relevant to a custody finding. He does not have to expose a source to make that explanation meaningful.
+- **Kerran to the future reviewer:** A new witnessed receipt must be recorded from the time it actually occurs. Kerran cannot turn that improvement into a retrospective witness for an earlier transfer.
+- **Kerran to his own standard:** His private working copy remains an unresolved obligation. If he discloses it, the review begins with the first observed handover from that point; neither Odran nor Serella may be made to discover it by narrative convenience.
+- **Serella to the House:** Her support is attributable to her. She cannot later describe herself as uninvolved if an office she sponsored imposed costs or caused a delay.
+- **Both men to one another:** Kerran owes Odran an accurate description rather than a public insinuation; Odran owes Kerran an honest separation of restriction from evidence. Neither owes the other agreement.
+
+The ledger changes the weight of later choices, not anyone's authority. No favour purchases a signature, a source identity, a legal finding or an automatic change in trust.
+
+## Adversarial tests the process does not pass cleanly
+
+1. **The perfect packet with a false first statement.** Every transfer after receipt is witnessed and every seal is described. The original assertion was mistaken before the first recorded handover. Kerran can certify the observed chain; Odran marks the claim unreliable. Neither can use a perfect chain as proof of truth.
+2. **The honest witness with a damaged memory.** A clerk sincerely remembers the messenger and the seal but cannot remember whether the packet was opened before or after the receiving entry. The clerk is not accused of lying. His recollection cannot fill the interval.
+3. **The source who withdraws consent.** A source initially offers to appear, then learns what a public statement would expose and withdraws. Odran respects the withdrawal. Kerran records that the witness did not testify. The absence is not a confession.
+4. **The copy that acquires a misleading heading.** A junior clerk makes a comparison copy of a Field Names fragment and shortens its heading for space. The new heading reads as though a field name were a verified identity. The clerk acknowledges the shortening; the copy is corrected and retained beside the original. No one is declared a traitor, and the corrected heading does not repair the missing provenance.
+5. **The absent witness and the waiting household.** A witness is unavailable when a hearing is called. The reason is unknown. A household waits another day for an answer, a courier must be retained, and another office's work slips. The record remains incomplete. No convenient death or confession is invented to close the file.
+
+Each test damages something real: time, confidence, a person's willingness to speak, or the usefulness of a document. None grants either side a complete victory.
+
+## Subtext and recurring physical language
+
+Keep the dialogue shorter than the explanation that a clerk might write afterward.
+
+- Kerran: **"The seal was present when it reached me."** He is refusing to certify what happened before receipt.
+- Odran: **"I can give you the restriction and the reason for it."** He is offering accountability without the source's identity.
+- Serella: **"Charge the hours to the office that used them."** She is accepting responsibility rather than making the cost disappear.
+- Kerran: **"Enter the uncertainty."** He is stopping a missing fact from becoming a convenient conclusion.
+- Odran: **"That is a report, not a second witness."** He is refusing to turn repetition into corroboration.
+
+Let their habits carry the emotion: Kerran squares the edges of a sheet before writing a qualification; Odran keeps the source cover closed while leaving the assessment open; Serella puts her seal beside the submission, never over the evidence. A clerk rubs dried glue from a thumb. A horse waits in the yard after its water has been brought. The lamp burns down while the same line is compared again. The room grows quiet because the work is still unfinished, not because a speech has won it.
+
 ## Authorial and gameplay invariants
 
 - The conflict lasts several years, entirely before King Aldric III's death. Do not add post-death hearings, a vacancy, Elector vote or succession outcome to this storyline.
