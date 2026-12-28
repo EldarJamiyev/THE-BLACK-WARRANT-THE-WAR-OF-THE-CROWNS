@@ -439,6 +439,8 @@ func _check_frontier_dispatches() -> void:
 
 		13:
 			_offer_iron_trinity_dispatch()
+		14:
+			_offer_odran_nhal_dispatch()
 
 func _offer_iron_trinity_dispatch() -> void:
 	if not str(rivalry_state.get("response", "")).is_empty():
@@ -453,6 +455,43 @@ func _offer_iron_trinity_dispatch() -> void:
 			{ "label": "Open a Sealed Joint Evidence Review (-150 SM)", "sm": -150, "rivalry_choice": "joint_inquiry", "note": "The Iron Trinity: Eldar funded a bounded joint evidence review (-150 SM), preserving the original Ashen, Vael and Garamov copies. The inquiry does not identify a killer, decide a jurisdictional claim or settle the future campaigns." },
 			{ "label": "Secure Existing Frontier Watch Rotations (-260 SM · +4 Readiness)", "sm": -260, "readiness_delta": 4, "rivalry_choice": "secure_frontier", "note": "The Iron Trinity: Eldar funded inspection, stores and a limited rotation across existing watch stations (-260 SM · +4 readiness). No new soldiers were recruited, no foreign force admitted and no campaign outcome selected." },
 			{ "label": "Reject Both Unilateral Command Claims", "rivalry_choice": "compact_refusal", "note": "The Iron Trinity: Eldar rejected both unilateral command claims and restated the Compact boundary. No silver was spent, no troop movement authorized and no High Throne or war outcome decided." }
+		]
+	})
+
+func _offer_odran_nhal_dispatch() -> void:
+	var response: String = str(rivalry_state.get("odran_nhal_response", ""))
+	if not response.is_empty():
+		return
+	speed = 0
+	dispatch_offered.emit({
+		"id": "odran_nhal_counterwatch",
+		"title": "COUNTER-WATCH · THE SAME SOURCE TWICE",
+		"subtitle": "Campaign Day 14 · Blackthorne Keep · Master Odran Voss",
+		"body": "Odran lays two reports beside a creased carrier copy. Their phrasing and sequence may indicate a common origin rather than independent corroboration. The papers are not necessarily false, but copies of one account cannot become two witnesses by being carried through different hands. A narrow review can compare the originals, dates and custody marks; it cannot name an unseen source or establish a legal finding. Odran recommends preserving the originals while the proper authority decides whether the record is sufficient.",
+		"choices": [
+			{
+				"label": "Fund a Sealed Original-and-Custody Comparison (-60 SM)",
+				"sm": -60,
+				"odran_nhal_choice": "sealed_audit",
+				"trust_character": "odran_voss",
+				"trust_delta": 2,
+				"trust_reason": "Funded an independent provenance check without demanding a premature source accusation.",
+				"note": "Counter-Watch: an independent comparison of the surviving originals, dates and custody marks was funded (-60 SM). The reports' common-origin risk was recorded; no source was named and no legal finding was made."
+			},
+			{
+				"label": "Refer the Custody Question to the Competent Court (-25 SM)",
+				"sm": -25,
+				"odran_nhal_choice": "court_review",
+				"trust_character": "odran_voss",
+				"trust_delta": 1,
+				"trust_reason": "Kept intelligence assessment separate from judicial authority and requested a narrow lawful review.",
+				"note": "Counter-Watch: the narrow custody question was referred for lawful review (-25 SM). The court's authority was respected; no verdict, source identity or guilt finding was entered."
+			},
+			{
+				"label": "Preserve the Warning Provisionally (No Expenditure)",
+				"odran_nhal_choice": "hold_provisional",
+				"note": "Counter-Watch: both report versions were preserved and the warning remained provisional. No accusation, source identification, expenditure or judicial finding was made."
+			}
 		]
 	})
 
@@ -594,6 +633,9 @@ func resolve_dispatch_choice(choice: Dictionary) -> void:
 	var rivalry_choice: String = str(choice.get("rivalry_choice", ""))
 	if rivalry_choice in ["joint_inquiry", "secure_frontier", "compact_refusal"]:
 		rivalry_state["response"] = rivalry_choice
+	var odran_nhal_choice: String = str(choice.get("odran_nhal_choice", ""))
+	if odran_nhal_choice in ["sealed_audit", "court_review", "hold_provisional"]:
+		rivalry_state["odran_nhal_response"] = odran_nhal_choice
 	var readiness_delta: int = int(choice.get("readiness_delta", 0))
 	if rivalry_choice == "secure_frontier" and readiness_delta > 0:
 		watch_station_readiness = clampi(watch_station_readiness + readiness_delta, 0, 100)
@@ -1040,6 +1082,9 @@ func generate_offline_parley_reply(character: Dictionary, player_line: String, t
 	if cid in ["darius_varkhan", "roderic_vael"] and (key == "iron_trinity" or q.contains("iron trinity") or q.contains("road mandate") or q.contains("rivalry")):
 		return _iron_trinity_parley_reply(cid)
 
+	if cid == "odran_voss" and (key == "odran_nhal_rivalry" or q.contains("severic nhal") or q.contains("same source twice") or q.contains("ledger war")):
+		return _odran_nhal_parley_reply()
+
 	if cid == "cassian_garamov" and (key == "cassian_inquiry" or q.contains("severic") or q.contains("veiled court") or q.contains("promissory") or q.contains("4,200") or q.contains("surety") or q.contains("secret debt")):
 		if has_cassian_inquiry_access():
 			return get_cassian_confidential_summary()
@@ -1168,6 +1213,17 @@ func _iron_trinity_parley_reply(character_id: String) -> String:
 	if response == "compact_refusal":
 		return "Roderic looks at the returned articles: \"You have made your refusal public. Now the Compact must show how it protects the people who still depend on that road.\""
 	return "Roderic places the draft order flat: \"The road cannot be governed by two contradictory commands. Show me the authority, the funding and the expiry clause.\""
+
+func _odran_nhal_parley_reply() -> String:
+	var response: String = str(rivalry_state.get("odran_nhal_response", ""))
+	match response:
+		"sealed_audit":
+			return "Odran keeps one finger on the sealed comparison: \"We paid to compare originals and custody, not to purchase a name. The reports may share an origin. Until an independent source is established, I will not call repetition corroboration.\""
+		"court_review":
+			return "Odran folds the referral copy along its old crease: \"The custody question belongs before the competent court. My office can preserve provenance and assess sources; it cannot turn an intelligence report into a judgment.\""
+		"hold_provisional":
+			return "Odran leaves the two reports separate: \"The warning remains provisional. Delay has a cost, but an accusation made from one voice repeated twice can cost an innocent person far more.\""
+	return "Odran studies the damp edge of the carrier copy: \"Nhal and I have tested each other's methods for more than a decade. He divides obligations and information; I follow provenance until the separate records either meet or fail to meet. I have outmanoeuvred him in direct evidentiary contests, but a warning is not a verdict and I will not name a source without proof.\""
 
 func get_character_jurisdiction(char_id: String) -> String:
 	match char_id:
@@ -1348,6 +1404,9 @@ func deserialize_state(parsed: Dictionary) -> bool:
 		var saved_response: String = str(loaded_rivalry.get("response", ""))
 		if saved_response in ["joint_inquiry", "secure_frontier", "compact_refusal"]:
 			rivalry_state["response"] = saved_response
+		var saved_odran_nhal_response: String = str(loaded_rivalry.get("odran_nhal_response", ""))
+		if saved_odran_nhal_response in ["sealed_audit", "court_review", "hold_provisional"]:
+			rivalry_state["odran_nhal_response"] = saved_odran_nhal_response
 	campaign_day = int(parsed.get("campaign_day", 1))
 	hour_of_day = int(parsed.get("hour_of_day", 6))
 	season = str(parsed.get("season", "Late Autumn"))
