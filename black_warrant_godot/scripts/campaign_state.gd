@@ -462,37 +462,39 @@ func _offer_odran_nhal_dispatch() -> void:
 	var response: String = str(rivalry_state.get("odran_nhal_response", ""))
 	if not response.is_empty():
 		return
+	var choices: Array = []
+	if treasury_sm >= 60:
+		choices.append({
+			"label": "Fund a Sealed Original-and-Custody Comparison (-60 SM)",
+			"sm": -60,
+			"odran_nhal_choice": "sealed_audit",
+			"trust_character": "odran_voss",
+			"trust_delta": 2,
+			"trust_reason": "Funded an independent provenance check without demanding a premature source accusation.",
+			"note": "Counter-Watch: an independent comparison of the surviving originals, dates and custody marks was funded (-60 SM). The reports' common-origin risk was recorded; no source was named and no legal finding was made."
+		})
+	if treasury_sm >= 25:
+		choices.append({
+			"label": "Refer the Custody Question to the Competent Court (-25 SM)",
+			"sm": -25,
+			"odran_nhal_choice": "court_review",
+			"trust_character": "odran_voss",
+			"trust_delta": 1,
+			"trust_reason": "Kept intelligence assessment separate from judicial authority and requested a narrow lawful review.",
+			"note": "Counter-Watch: the narrow custody question was referred for lawful review (-25 SM). The court's authority was respected; no verdict, source identity or guilt finding was entered."
+		})
+	choices.append({
+		"label": "Preserve the Warning Provisionally (No Expenditure)",
+		"odran_nhal_choice": "hold_provisional",
+		"note": "Counter-Watch: both report versions were preserved and the warning remained provisional. No accusation, source identification, expenditure or judicial finding was made."
+	})
 	speed = 0
 	dispatch_offered.emit({
 		"id": "odran_nhal_counterwatch",
 		"title": "COUNTER-WATCH · THE SAME SOURCE TWICE",
 		"subtitle": "Campaign Day 14 · Blackthorne Keep · Master Odran Voss",
 		"body": "Odran lays two reports beside a creased carrier copy. Their phrasing and sequence may indicate a common origin rather than independent corroboration. The papers are not necessarily false, but copies of one account cannot become two witnesses by being carried through different hands. A narrow review can compare the originals, dates and custody marks; it cannot name an unseen source or establish a legal finding. Odran recommends preserving the originals while the proper authority decides whether the record is sufficient.",
-		"choices": [
-			{
-				"label": "Fund a Sealed Original-and-Custody Comparison (-60 SM)",
-				"sm": -60,
-				"odran_nhal_choice": "sealed_audit",
-				"trust_character": "odran_voss",
-				"trust_delta": 2,
-				"trust_reason": "Funded an independent provenance check without demanding a premature source accusation.",
-				"note": "Counter-Watch: an independent comparison of the surviving originals, dates and custody marks was funded (-60 SM). The reports' common-origin risk was recorded; no source was named and no legal finding was made."
-			},
-			{
-				"label": "Refer the Custody Question to the Competent Court (-25 SM)",
-				"sm": -25,
-				"odran_nhal_choice": "court_review",
-				"trust_character": "odran_voss",
-				"trust_delta": 1,
-				"trust_reason": "Kept intelligence assessment separate from judicial authority and requested a narrow lawful review.",
-				"note": "Counter-Watch: the narrow custody question was referred for lawful review (-25 SM). The court's authority was respected; no verdict, source identity or guilt finding was entered."
-			},
-			{
-				"label": "Preserve the Warning Provisionally (No Expenditure)",
-				"odran_nhal_choice": "hold_provisional",
-				"note": "Counter-Watch: both report versions were preserved and the warning remained provisional. No accusation, source identification, expenditure or judicial finding was made."
-			}
-		]
+		"choices": choices
 	})
 
 func _offer_cassian_inquiry_dispatch() -> void:
