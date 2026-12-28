@@ -90,6 +90,16 @@ The choices above are player-facing dilemmas. Neither branch should be silently 
 9. Preserve established names and identifiers. Odran Voss is not Odran Vaust; Halric Voss is not Halric Sorne; Korvin Varga is not Corvin Steelwright; Eveline Rosenthal is not Evelyne Marcell; Roderic Vale is not Roderic Vael.
 10. No future campaign, war, succession or diplomatic outcome is predetermined by this historical register.
 
+
+
+## The Winter of Broken Measures — eight-character restitution and supply arc
+
+The new five-stage campaign arc begins no earlier than Day 66, after the existing six-character Winter Ledger. It uses existing locations only: Blackthorne Keep, Wolfcross, Frostgate Outer Hall, Whitebarrow and Blackthorne Keep. A civilian restitution consignment has an intact seal and a gross-weight record, but one opened bale is damp and warmer at its centre. The bale is suspect; the shipment is not condemned wholesale and no culprit is presumed. The account distinguishes declared weight, inspected condition, dispatch, handover, usable stock and recipient acknowledgement.
+
+Tristan Valehart may assess forage for House Garamov's private stables; Harlan Wycliffe retains Banner transport and field remount logistics. Gareth Blackthorn can compare known road capacity, axle width and wheel marks; he cannot name an unseen carrier. Brenna Wolfwalker's carved tally records scouts who did not return, not their deaths or causes. Halric Voss may advise against an unverified night pursuit but does not acquire command of local patrols. Evelyne Marcell identifies obligations concealed by diplomatic wording without becoming a sovereign envoy, proxy or romantic reward. Aldous Barrowman preserves Whitebarrow's public restitution claim and the existing First-Sack Tithe and Ash-Grain Cellar. Roland Ashcombe records household requests and refers gate/archive access to the existing officers; his close-protection remit does not become Keep administration. Bastian Harrow remains alive in Rimegard, stripped of command and under old noble protection; a patron's letter does not prove he arranged the cargo discrepancy.
+
+The Godot chain uses the existing shared dispatch, Chronicle, parley, Archive and save-version-6 systems. The bounded paid options cost 16 SM, 12 SM and 14 SM. A player may issue a capped 8-tonne load only by debiting the existing shared winter reserve once; it remains dispatched, not delivered, until a receiving acknowledgement arrives. Recording the discounted-silver offer does not credit treasury or discharge the families' claim. The arc creates no new stockpile, unit, route, settlement, office, title, treaty, trust score, Elector vote, legal verdict or predetermined outcome. The named Bitterglass Custody Warden's evidence and identity are not expanded or altered by this separate story.
+
 ## Related authoritative records
 
 - [Binding Second Founding chronology and runtime constants](../game/garamov-second-founding-canon.js)
