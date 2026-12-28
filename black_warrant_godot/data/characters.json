@@ -147,7 +147,7 @@
     },
     {
       "id": "aliya_jamiyeva",
-      "name": "Aliya Jamiyeva",
+      "name": "Aliya Garamov",
       "title": "Grand Duchess of House Garamov · First Civil Regent",
       "epithet": "",
       "polityId": "garamov_domain",
@@ -157,7 +157,7 @@
       "atBlackthorneDay1": true,
       "isEldar": false,
       "artPath": "assets/art/characters/aliya-jamiyeva.jpg",
-      "summary": "Aliya Jamiyeva is Eldar Garamov's wife and the Grand Duchess of House Garamov by marriage. She keeps her name and identity. She has long blonde hair, crystal-blue eyes, fair skin, delicate features, and a graceful, elegant bearing.",
+      "summary": "Aliya Garamov, born Jamiyeva, is Eldar's wife and independent civil partner. Their marriage is grounded in mutual love, not political convenience; she retains her own judgement, civil authority and right to disagree.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -170,12 +170,13 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Aliya Jamiyeva is Eldar Garamov's wife and the Grand Duchess of House Garamov by marriage. She keeps her name and identity. She has long blonde hair, crystal-blue eyes, fair skin, delicate features, and a graceful, elegant bearing. Gentle, intelligent, affectionate, patient, loyal, compassionate, emotionally mature, and quietly confident, she is well-mannered without being passive. Aliya understands the man beneath Eldar's fearsome reputation and offers honesty and tenderness while retaining her own opinions and boundaries. As Grand Duchess, she may take part in household administration, diplomacy, charitable obligations, and the protection of the domain's people. Her judgment matters in public and private; her title does not make her a prop, a possession, or someone whose reactions the narrator may decide without cause.\n\nQUICK REFERENCE SUMMARY: Aliya Jamiyeva is Eldar’s established wife and Grand Duchess by marriage. Graceful, compassionate, intelligent, and emotionally strong, she contributes to household affairs and diplomacy while retaining her own voice, boundaries, and independent judgment.\n\nREGENCY STATUS: Under Eldar's Standing Regency Writ, Aliya is first civil Regent if Eldar is confirmed incapacitated or imprisoned, or if he is away and unreachable for fourteen consecutive days. She may keep routine courts, accounts, stores, household matters, budgeted defence and diplomacy functioning. She is not sovereign by marriage and cannot change the heir order, revise the Compact, cede territory or issue a new offensive Black Warrant in Eldar's name. Her civil authority never places the Black Banner under her command.\n\nPOSTHUMOUS RULE: After Eldar's confirmed death, the Regency Council chaired by Serella maintains routine civil administration for up to sixty days pending High Court confirmation. Aliya does not automatically become sovereign or sole Regent; the Banner's military custody remains separate.",
+      "biography": "Aliya Garamov, born Jamiyeva, is Eldar Garamov's wife and the Grand Duchess of House Garamov by marriage. The Jamiyeva name remains part of her birth identity and historical record; her present House style is Aliya Garamov. She has long blonde hair, crystal-blue eyes, fair skin, delicate features and a graceful, composed bearing. Gentle, intelligent, affectionate, patient, loyal, compassionate, emotionally mature and quietly confident, she is never passive.\n\nAliya and Eldar are genuinely and deeply in love. Their marriage is not a bargain for territory, rank, succession or political convenience; each chooses the other as a person, and their affection does not erase disagreement or private boundaries. Their bond includes humour, trust, physical affection and ordinary care of a shared household. Eldar's strength does not make her lesser, and her civil office does not make him her owner. They can be tender, desire one another, disagree, reconcile and choose each other again without changing their established chronology.\n\nAs Grand Duchess and First Civil Regent, Aliya may take part in household administration, diplomacy, charitable obligations and the protection of the Domain's people. Under Eldar's Standing Regency Writ, she is first civil Regent if Eldar is confirmed incapacitated or imprisoned, or if he is away and unreachable for fourteen consecutive days. She may keep routine courts, accounts, stores, household matters, budgeted defence and diplomacy functioning. She is not sovereign by marriage and cannot change the heir order, revise the Compact, cede territory or issue a new offensive Black Warrant in Eldar's name. Her civil authority never places the Black Banner under her command.\n\nAfter Eldar's confirmed death, the Regency Council chaired by Serella maintains routine civil administration for up to sixty days pending High Court confirmation. Aliya does not automatically become sovereign or sole Regent; the Banner's military custody remains separate.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_494",
       "archiveRecordIds": [
         "ext_494",
-        "ext_611"
+        "ext_611",
+        "ext_1082"
       ],
       "dossierStats": {
         "honour": 67,
