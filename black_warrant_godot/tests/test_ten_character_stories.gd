@@ -8,11 +8,21 @@ func _reset_dispatches() -> void:
 	CampaignState.four_ledgers_state = CampaignState._default_four_ledgers_state()
 	CampaignState.four_ledgers_state["stage"] = CampaignState.FOUR_LEDGERS_STAGE_COUNT
 	CampaignState.four_ledgers_state["pending_stage"] = -1
+	CampaignState.four_ledgers_state["choice_history"] = [
+		{"stage": 0, "day": 82, "choice_id": "manifest_hold"},
+		{"stage": 1, "day": 88, "choice_id": "harbour_suspend_sailing"},
+		{"stage": 2, "day": 95, "choice_id": "settlement_suspend_skeld"}
+	]
 	CampaignState.black_stair_rivalry["pending_stage"] = -1
 	CampaignState.sanctuary_cold_war["pending_stage"] = -1
 	CampaignState.weir_ford_state = CampaignState._default_weir_ford_state()
 	CampaignState.weir_ford_state["stage"] = CampaignState.WEIR_FORD_STAGE_COUNT
 	CampaignState.weir_ford_state["pending_stage"] = -1
+	CampaignState.weir_ford_state["choice_history"] = [
+		{"stage": 0, "day": 108, "choice_id": "river_preserve_schedule"},
+		{"stage": 1, "day": 112, "choice_id": "ford_request_original_rolls"},
+		{"stage": 2, "day": 116, "choice_id": "final_file_jurisdictional_reservation"}
+	]
 	CampaignState.three_seal_crisis["pending_stage"] = -1
 	CampaignState.silver_thaw_state["pending_stage"] = -1
 	CampaignState.six_character_cycle["pending_stage"] = -1
@@ -34,6 +44,19 @@ func _arc_state(arc_id: String) -> Dictionary:
 	var arcs: Dictionary = CampaignState.ten_character_story_state.get("arcs", {}) as Dictionary
 	return arcs.get(arc_id, {}) as Dictionary
 
+func _complete_all_character_arcs_except(only_arc_id: String) -> void:
+	var arcs: Dictionary = CampaignState.ten_character_story_state.get("arcs", {}) as Dictionary
+	for arc_id: String in CampaignState._ten_character_story_arc_ids():
+		if arc_id == only_arc_id:
+			continue
+		var state: Dictionary = arcs.get(arc_id, {}) as Dictionary
+		state["stage"] = 3
+		state["next_offer_day"] = 0
+		state["pending_stage"] = -1
+		state["status"] = "complete"
+		arcs[arc_id] = state
+	CampaignState.ten_character_story_state["arcs"] = arcs
+
 func test_three_champion_followups_require_their_existing_campaign_records() -> void:
 	var backup: Dictionary = CampaignState.serialize_state()
 	var offers: Array[Dictionary] = []
@@ -42,6 +65,7 @@ func test_three_champion_followups_require_their_existing_campaign_records() -> 
 	CampaignState.dispatch_offered.connect(capture)
 	_reset_dispatches()
 	CampaignState.ten_character_story_state = CampaignState._default_ten_character_story_state()
+	_complete_all_character_arcs_except("khasar_tegin")
 
 	# Khasar: the Weir and Ford predecessor must be complete, then the player must reach Ordu-Tengir.
 	CampaignState.campaign_day = 214
@@ -60,6 +84,7 @@ func test_three_champion_followups_require_their_existing_campaign_records() -> 
 
 	# Dain: Four Ledgers must be complete; a manifest alone is not enough.
 	CampaignState.ten_character_story_state = CampaignState._default_ten_character_story_state()
+	_complete_all_character_arcs_except("dain_orrow")
 	CampaignState.campaign_day = 218
 	CampaignState.player_location_id = "tiravel"
 	CampaignState.four_ledgers_state["stage"] = CampaignState.FOUR_LEDGERS_STAGE_COUNT - 1
@@ -76,6 +101,7 @@ func test_three_champion_followups_require_their_existing_campaign_records() -> 
 
 	# Haakon: the same predecessor is required, but his stage belongs at Kraken's Reach.
 	CampaignState.ten_character_story_state = CampaignState._default_ten_character_story_state()
+	_complete_all_character_arcs_except("haakon_greywake")
 	CampaignState.campaign_day = 222
 	CampaignState.player_location_id = "krakens_reach"
 	CampaignState.four_ledgers_state["stage"] = CampaignState.FOUR_LEDGERS_STAGE_COUNT - 1
