@@ -1053,7 +1053,12 @@ func _can_resolve_sanctuary_cold_war_choice(choice: Dictionary) -> bool:
 	# votes, trust, units, readiness, evidence or jurisdiction by injected fields.
 	if int(choice.get("sm", 0)) != 0 or int(choice.get("grain", 0)) != 0:
 		return false
-	for forbidden: String in ["elector", "trust_character", "trust_delta", "stratum", "readiness_delta", "cassian_evidence"]:
+	for forbidden: String in [
+		"elector", "trust_character", "trust_delta", "stratum", "readiness_delta", "cassian_evidence",
+		"halvar_stage", "valedorn_rivalry_stage", "four_ledgers_stage", "black_stair_rivalry_stage",
+		"eighth_measure_stage", "rivalry_choice", "odran_nhal_choice", "winter_ledger_choice",
+		"winter_ledger_followup_resolved"
+	]:
 		if choice.has(forbidden):
 			return false
 	if choice.has("sanctuary_cold_war_counterparty") != choice.has("sanctuary_cold_war_obligation"):
