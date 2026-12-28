@@ -1,6 +1,6 @@
 ---
 name: narrative-lore-consistency
-description: Eldar Garamov 99/100 peak-human canon, 1,076 Story Cards, literary voice, and manuscript continuity.
+description: Eldar Garamov 99/100 peak-human canon, 1,077 Story Cards, literary voice, and manuscript continuity.
 ---
 
 # Narrative, Lore & Canon Consistency
