@@ -1631,11 +1631,9 @@ func _sanitize_weir_ford_state(raw: Variant) -> Dictionary:
 	var source: Dictionary = raw as Dictionary
 	var stage: int = clampi(int(source.get("stage", 0)), 0, WEIR_FORD_STAGE_COUNT)
 	state["stage"] = stage
-	state["next_offer_day"] = maxi(int(WEIR_FORD_STAGE_DAYS[stage]), int(source.get("next_offer_day", WEIR_FORD_FIRST_DAY))) if stage < WEIR_FORD_STAGE_COUNT else 0
 	state["last_offer_day"] = clampi(int(source.get("last_offer_day", 0)), 0, campaign_day)
 	state["last_resolved_day"] = clampi(int(source.get("last_resolved_day", 0)), 0, campaign_day)
-	var pending: int = int(source.get("pending_stage", -1))
-	state["pending_stage"] = pending if pending == stage and stage < WEIR_FORD_STAGE_COUNT else -1
+	var saved_pending: int = int(source.get("pending_stage", -1))
 
 	var history: Array = []
 	var seen_stages: Dictionary = {}
@@ -1650,7 +1648,7 @@ func _sanitize_weir_ford_state(raw: Variant) -> Dictionary:
 			var choice_id: String = str(record.get("choice_id", ""))
 			if event_stage < 0 or event_stage >= stage or event_stage >= WEIR_FORD_STAGE_COUNT:
 				continue
-			if seen_stages.has(event_stage) or event_day < int(WEIR_FORD_STAGE_DAYS[event_stage]) or event_day > campaign_day:
+			if event_stage != history.size() or seen_stages.has(event_stage) or event_day < int(WEIR_FORD_STAGE_DAYS[event_stage]) or event_day > campaign_day:
 				continue
 			var allowed_choices: Array = WEIR_FORD_STAGE_CHOICE_IDS[event_stage] as Array
 			if not allowed_choices.has(choice_id):
@@ -1658,6 +1656,10 @@ func _sanitize_weir_ford_state(raw: Variant) -> Dictionary:
 			seen_stages[event_stage] = true
 			history.append({"stage": event_stage, "day": event_day, "choice_id": choice_id})
 	history.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a.get("stage", 0)) < int(b.get("stage", 0)))
+	stage = mini(stage, history.size())
+	state["stage"] = stage
+	state["pending_stage"] = saved_pending if saved_pending == stage and stage < WEIR_FORD_STAGE_COUNT else -1
+	state["next_offer_day"] = maxi(int(WEIR_FORD_STAGE_DAYS[stage]), int(source.get("next_offer_day", WEIR_FORD_FIRST_DAY))) if stage < WEIR_FORD_STAGE_COUNT else 0
 	state["choice_history"] = history.slice(maxi(0, history.size() - WEIR_FORD_STAGE_COUNT), history.size())
 
 	var opening_choice: String = ""
@@ -1712,13 +1714,19 @@ func _sanitize_weir_ford_state(raw: Variant) -> Dictionary:
 			obligations.append({"stage": obligation_stage, "day": obligation_day, "holder": holder.substr(0, 72), "entry": entry.substr(0, 240)})
 	state["obligation_ledger"] = obligations.slice(maxi(0, obligations.size() - WEIR_FORD_STAGE_COUNT), obligations.size())
 
-	var status: String = str(source.get("status", "not_started"))
-	var allowed_statuses: Array = [
-		"not_started", "active", "evidence_transmitted",
-		"seasonal_hearing_requested", "jurisdiction_reserved",
-		"legacy_migrated_not_retroactive"
-	]
-	state["status"] = status if allowed_statuses.has(status) else ("active" if stage > 0 else "not_started")
+	state["last_resolved_day"] = int(history[-1].get("day", 0)) if not history.is_empty() else 0
+	if stage == 0:
+		state["status"] = "not_started"
+	elif stage < WEIR_FORD_STAGE_COUNT:
+		state["status"] = "active"
+	else:
+		match final_choice:
+			"final_transmit_paired_record":
+				state["status"] = "evidence_transmitted"
+			"final_request_seasonal_hearing":
+				state["status"] = "seasonal_hearing_requested"
+			"final_file_jurisdictional_reservation":
+				state["status"] = "jurisdiction_reserved"
 	return state
 
 func offer_weir_ford_dispatch(force_reoffer: bool = false) -> void:
