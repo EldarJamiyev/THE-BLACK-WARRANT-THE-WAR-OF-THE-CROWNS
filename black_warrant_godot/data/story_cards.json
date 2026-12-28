@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "total": 1078,
+  "total": 1079,
   "cards": [
     {
       "id": 1,
@@ -12927,6 +12927,32 @@
         "thornhall"
       ],
       "recordKind": "campaign-story-architecture"
+    },
+    {
+      "id": "ext_1078",
+      "tier": "extended",
+      "title": "The Winter of Broken Measures — Eight Lives Under One Ledger",
+      "type": "Five-Stage Character Campaign Saga",
+      "keys": "The Winter of Broken Measures; Bastian Harrow; Evelyne Marcell; Gareth Blackthorn; Halric Voss; Brenna Wolfwalker; Aldous Barrowman; Roland Ashcombe; Tristan Valehart; damp hay; forage condition; Whitebarrow restitution; winter scarcity; usable delivery",
+      "entry": "THE WINTER OF BROKEN MEASURES is a five-stage player-contingent campaign arc for eight underdeveloped characters. It begins no earlier than Campaign Day 66, after the existing six-stage Winter Ledger, and advances in five-day intervals only when the player reaches the required existing location: Blackthorne Keep, Wolfcross, Frostgate Outer Hall, Whitebarrow, then Blackthorne Keep. A returned civilian restitution consignment has an intact outer seal and a correct gross-weight entry, but one opened bale is damp and warmer inside than outside. This establishes a suspect bale, not shipment-wide spoilage or fraud. Hay moisture can support mold growth and biological heating; a wet bale can weigh more without containing more usable dry matter. Stored grain has a separate problem: temperature differences can move moisture and cause condensation in cold pockets. These are writer-research mechanics, not numerical game thresholds. The characters use ordinary sensory inspection, separate weighings, dated papers and witnessed handovers.\n\nTRISTAN VALEHART judges forage only for House Garamov's private riding mounts; Harlan Wycliffe retains Banner campaign transport and field-remount logistics. GARETH BLACKTHORN compares physical road capacity, axle width and load marks; he cannot identify a carrier by a rut. BRENNA WOLFWALKER controls access to local tracking knowledge through consent. Her carved tally records scouts who did not return, not their deaths or causes. HALRIC VOSS advises against a night pursuit on uncertain tracks; his recommendation does not create a new patrol or command office. EVELYNE MARCELL identifies how a courteous restitution release confuses gross delivery with usable receipt; her rescue-created gratitude is not romantic or political obedience. ALDOUS BARROWMAN insists on public testimony and usable village provision; the First-Sack Tithe and Ash-Grain Cellar retain their existing meaning. ROLAND ASHCOMBE records a petitioner's request without calling it an intrusion and refers access to the proper Keep officers. BASTIAN HARROW remains alive in Rimegard, stripped of command and sheltered by old noble patrons; a patron's letter does not prove he arranged the cargo discrepancy, restore military command or authorize entry into the Domain.\n\nPLAYER BRANCHES: fund a witnessed forage/load audit for 16 SM, dispute the inspected lot without inventing storage, or request the origin rolls; fund a paired daylight comparison for 12 SM, preserve tracks without pursuit, or request Brenna's consent; fund neutral copy collation for 14 SM, request separate legal terms, or decline a private release; issue a capped 8-tonne dispatch only by debiting the existing shared winter reserve once (dispatch is not delivery), maintain the public restitution claim, or record the discounted-silver offer without accepting or crediting it; finally publish verified findings with limits, request a lawful Rimegard witness channel, or seal the unverified letter. The existing shared dispatch modal, Chronicle, parley and save-version-6 state are used. No new stockpile, troop, road, route, office, treaty, legal verdict, relationship score, trust delta, Elector vote or predetermined outcome is created.\n\nPSYCHOLOGICAL LEDGER: Harrow wants influence after command and fears ordinary accountability; Evelyne wants respect without indebted obedience; Gareth protects local competence despite physical loss; Halric serves reluctantly and resists wasteful courage; Brenna protects knowledge through consent; Aldous balances justice against the living village's immediate need; Roland must protect without owning Darian's choices; Tristan defines discipline without cruelty. Their debts and status pressures are not interchangeable. No character is omniscient and no one is protected from consequence.",
+      "entityIds": [
+        "bastian_harrow",
+        "evelyne_marcell",
+        "gareth_blackthorn",
+        "halric_voss",
+        "brenna_wolfwalker",
+        "aldous_barrowman",
+        "roland_ashcombe",
+        "tristan_valehart"
+      ],
+      "locationIds": [
+        "blackthorne_keep",
+        "wolfcross",
+        "frostgate_outer_hall",
+        "whitebarrow",
+        "rimegard"
+      ],
+      "recordKind": "campaign-arc"
     }
   ]
 }
