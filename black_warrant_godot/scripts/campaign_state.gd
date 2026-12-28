@@ -44,6 +44,7 @@ var deep_reach_survey_pct: Array = [78, 62, 44, 26, 12]
 var winter_ledger_choice: String = "" # reweigh, reserve_order or hold; persisted Day 3 story branch.
 var winter_ledger_followup_resolved: bool = false # Day 7 report/receipt has been processed.
 var cassian_inquiry: Dictionary = { "evidence": [], "offered_days": [] } # Private, player-saved two-source inquiry; no default knowledge.
+var rivalry_state: Dictionary = { "response": "" } # Additive, save-compatible result of the Day 13 Iron Trinity dispatch.
 const CASSIAN_EVIDENCE_PROVENANCE: Dictionary = {
 	"factor_account_ledger": "Merchant-factor original account ledger cross-checked against a separately retained notarial duplicate; four promissory notes and their 4,200 SM total match.",
 	"carrier_correspondence_copy": "A carrier's separately retained dispatch copy was matched to the independent gate-stamp register and the dated receipt sequence."
@@ -435,6 +436,26 @@ func _check_frontier_dispatches() -> void:
 				]
 			})
 
+
+		13:
+			_offer_iron_trinity_dispatch()
+
+func _offer_iron_trinity_dispatch() -> void:
+	if not str(rivalry_state.get("response", "")).is_empty():
+		return
+	speed = 0
+	dispatch_offered.emit({
+		"id": "iron_trinity_road_dossier",
+		"title": "THE IRON TRINITY · THE SEALED ROAD DOSSIER",
+		"subtitle": "Campaign Day 13 · Blackthorne Keep · Odran Voss's Intelligence Ledger",
+		"body": "Odran Voss submits a sealed account of six winters of rivalry between Emperor Darius Varkhan and Duke Roderic Vael, with Eldar Garamov repeatedly refusing to let either man's authority cross the Compact boundary. The file separates the Winter Axle dispute, rival military musters, a fatal but incompletely documented frontier clash, the disputed Broken Standards reports and the established Frostgate standoff. One death is confirmed in the old crossing return; the wider casualty accounts do not reconcile. No responsible commander, sponsor or secret order is proved. The 10,000-person Frostgate coalition and House Vael's 5,500-veteran core remain distinct. The later Ashen campaign (Day 35) and Vael claimant campaign (Day 58) remain ahead. You must decide how Blackthorne answers the road dispute now.",
+		"choices": [
+			{ "label": "Open a Sealed Joint Evidence Review (-150 SM)", "sm": -150, "rivalry_choice": "joint_inquiry", "note": "The Iron Trinity: Eldar funded a bounded joint evidence review (-150 SM), preserving the original Ashen, Vael and Garamov copies. The inquiry does not identify a killer, decide a jurisdictional claim or settle the future campaigns." },
+			{ "label": "Secure Existing Frontier Watch Rotations (-260 SM · +4 Readiness)", "sm": -260, "readiness_delta": 4, "rivalry_choice": "secure_frontier", "note": "The Iron Trinity: Eldar funded inspection, stores and a limited rotation across existing watch stations (-260 SM · +4 readiness). No new soldiers were recruited, no foreign force admitted and no campaign outcome selected." },
+			{ "label": "Reject Both Unilateral Command Claims", "rivalry_choice": "compact_refusal", "note": "The Iron Trinity: Eldar rejected both unilateral command claims and restated the Compact boundary. No silver was spent, no troop movement authorized and no High Throne or war outcome decided." }
+		]
+	})
+
 func _offer_cassian_inquiry_dispatch() -> void:
 	if has_cassian_inquiry_access():
 		return
@@ -570,6 +591,13 @@ func resolve_dispatch_choice(choice: Dictionary) -> void:
 		adjust_character_trust(str(choice["trust_character"]), int(choice["trust_delta"]), str(choice.get("trust_reason", "Story decision recorded.")))
 	if bool(choice.get("winter_ledger_followup_resolved", false)):
 		winter_ledger_followup_resolved = true
+	var rivalry_choice: String = str(choice.get("rivalry_choice", ""))
+	if rivalry_choice in ["joint_inquiry", "secure_frontier", "compact_refusal"]:
+		rivalry_state["response"] = rivalry_choice
+	var readiness_delta: int = int(choice.get("readiness_delta", 0))
+	if rivalry_choice == "secure_frontier" and readiness_delta > 0:
+		watch_station_readiness = clampi(watch_station_readiness + readiness_delta, 0, 100)
+		strategy_engine.watch_station_readiness = watch_station_readiness
 	var evidence_v: Variant = choice.get("cassian_evidence", {})
 	if typeof(evidence_v) == TYPE_DICTIONARY:
 		var evidence: Dictionary = evidence_v as Dictionary
@@ -1009,6 +1037,9 @@ func generate_offline_parley_reply(character: Dictionary, player_line: String, t
 	var q: String = player_line.strip_edges().to_lower()
 	var key: String = topic_key.strip_edges().to_lower()
 
+	if cid in ["darius_varkhan", "roderic_vael"] and (key == "iron_trinity" or q.contains("iron trinity") or q.contains("road mandate") or q.contains("rivalry")):
+		return _iron_trinity_parley_reply(cid)
+
 	if cid == "cassian_garamov" and (key == "cassian_inquiry" or q.contains("severic") or q.contains("veiled court") or q.contains("promissory") or q.contains("4,200") or q.contains("surety") or q.contains("secret debt")):
 		if has_cassian_inquiry_access():
 			return get_cassian_confidential_summary()
@@ -1117,6 +1148,26 @@ func generate_offline_parley_reply(character: Dictionary, player_line: String, t
 	return "%s inclines their head %s over the parchment ledger: \"Your meaning on '%s' is unclear, Your Sovereign Highness—ask of winter grain, the Seven Electors, the Black Banner, treaties, or Korvin Varga's Deep Reach.\"" % [
 		cname, tone_phrase, player_line.strip_edges().substr(0, 42)
 	]
+
+
+func _iron_trinity_parley_reply(character_id: String) -> String:
+	var response: String = str(rivalry_state.get("response", ""))
+	if character_id == "darius_varkhan":
+		match response:
+			"joint_inquiry":
+				return "Darius studies the sealed road file: \"You have ordered the records preserved. Good. A review must answer a question, not become a permanent veto over every movement the Empire is required to make.\""
+			"secure_frontier":
+				return "Darius regards the watch report without surprise: \"You have strengthened your boundary. That is your right; it does not settle the authority required for a common road.\""
+			"compact_refusal":
+				return "Darius closes the copy of the Compact: \"You have refused both articles. The Empire will record the refusal and measure the next request against the same boundary.\""
+		return "Darius keeps one hand on the movement schedule: \"The road still requires an answer. I will not call an unverified accusation evidence, nor call a closed route an open one.\""
+	if response == "joint_inquiry":
+		return "Roderic taps the sealed copy: \"A hearing is useful only if the centre answers the same questions as every local commander: who pays, who inspects, who may challenge the order and when the authority expires.\""
+	if response == "secure_frontier":
+		return "Roderic studies the watch rotation: \"A guarded road is harder to seize, but a line of sentries is not a settlement. The command question remains.\""
+	if response == "compact_refusal":
+		return "Roderic looks at the returned articles: \"You have made your refusal public. Now the Compact must show how it protects the people who still depend on that road.\""
+	return "Roderic places the draft order flat: \"The road cannot be governed by two contradictory commands. Show me the authority, the funding and the expiry clause.\""
 
 func get_character_jurisdiction(char_id: String) -> String:
 	match char_id:
@@ -1236,6 +1287,7 @@ func serialize_state() -> Dictionary:
 		"winter_ledger_choice": winter_ledger_choice,
 		"winter_ledger_followup_resolved": winter_ledger_followup_resolved,
 		"cassian_inquiry": cassian_inquiry.duplicate(true),
+		"rivalry_state": rivalry_state.duplicate(true),
 		"campaign_day": campaign_day,
 		"hour_of_day": hour_of_day,
 		"season": season,
@@ -1290,6 +1342,12 @@ func deserialize_state(parsed: Dictionary) -> bool:
 		}
 	else:
 		cassian_inquiry = { "evidence": [], "offered_days": [] }
+	rivalry_state = { "response": "" }
+	if typeof(parsed.get("rivalry_state")) == TYPE_DICTIONARY:
+		var loaded_rivalry: Dictionary = parsed["rivalry_state"] as Dictionary
+		var saved_response: String = str(loaded_rivalry.get("response", ""))
+		if saved_response in ["joint_inquiry", "secure_frontier", "compact_refusal"]:
+			rivalry_state["response"] = saved_response
 	campaign_day = int(parsed.get("campaign_day", 1))
 	hour_of_day = int(parsed.get("hour_of_day", 6))
 	season = str(parsed.get("season", "Late Autumn"))
