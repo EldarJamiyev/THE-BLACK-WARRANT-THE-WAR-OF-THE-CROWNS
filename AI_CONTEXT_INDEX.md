@@ -170,3 +170,15 @@ The chapter is pre-campaign, third-person-limited, and does not decide the later
 - **Regression:** `black_warrant_godot/tests/test_black_stair_rivalry.gd`
 
 The six original stage days remain Day 60, 69, 78, 87, 96 and 105. The six location-gated follow-through stages begin no earlier than Day 112 and proceed every seven days through Blackthorne Keep, Troutmarket, Falcrest, Thornhall, Aurevannis and Frostgate Outer Hall. Existing v6 saves that had completed the original six stages receive a seven-day follow-up interval; the save schema stays at version 6. The new stages use zero additional SM and grain and do not create troops, routes, rights, treaties, medical capacity, trust changes or a predetermined campaign outcome. Corvin's private age-22 crisis remains undisclosed; all household, military, medical, legal and regional authority boundaries remain explicit.
+
+
+## Ten-character follow-on — Volume LXII
+
+- **Story architecture:** `manuscript/character-development/expanded-journeys/62-the-lines-they-refuse-to-cross.md`
+- **Runtime:** `black_warrant_godot/scripts/campaign_state.gd` (`ten_character_story_state` appends Severan Korr, Garran Veld, Malcolm Greymark, Gareth Blackthorn, Roderic Vale, Benedict Crownhall, Oswin Fletcher, Brynn Calder, Hadran Keld and Haldor Skarn after the original Ten Witnesses)
+- **Archive:** `black_warrant_godot/data/story_cards.json` (`ext_1081`; Ten Witnesses remains `ext_1080`)
+- **Dossiers:** `black_warrant_godot/data/characters.json` (ten existing character IDs linked to ext_1081; Haldor biography completed)
+- **Regression:** `black_warrant_godot/tests/test_ten_character_stories.gd` (20 total arcs; 60 stages; 180 options across the combined controller)
+- **Haldor viewpoint:** `manuscript/character-development/chapters/28-haldor-skarn-the-harbour-that-remains-open.md` (14,390 words; registered Chapter 28)
+
+The ten follow-on arcs are gated Day 238–346 and use existing settlements and save-version-6 state. Severan's Day 41 Frostgate / Day 48 Greybridge milestones remain historical anchors. All 90 new choices have zero SM cost and no resource, unit, route, relationship, treaty, office, legal or battle-result side effects. Existing 700 Domain security, 1,000 Banner, conventional imperial army, treasury and institutional authority boundaries remain unchanged. Legacy saves do not receive retroactive dispatches.

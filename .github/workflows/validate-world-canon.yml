@@ -51,7 +51,7 @@ jobs:
       - name: Run Winter of Broken Measures GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_winter_broken_measures.gd -gexit
-      - name: Run Ten Witnesses GUT regression suite
+      - name: Run Ten Witnesses and Lines They Refuse to Cross GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_ten_character_stories.gd -gexit
       - name: Run Eldar Canon GUT regression suite
