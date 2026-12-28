@@ -4,7 +4,7 @@
  * Verifies:
  *  1. Zero runtime npm dependencies
  *  2. Single-game hygiene (zero legacy browser game files)
- *  3. Standalone Godot Vault canon (128 chars, Eldar 99/100, 120 locations, 1,070 Story Cards, 40 MP3s)
+ *  3. Standalone Godot Vault canon (128 chars, Eldar 99/100, 120 locations, 1,075 Story Cards, 40 MP3s)
  *  4. 240+ canonical JPG artworks protected in assets/art/
  *  5. 8/8 8K Blender models verified & Nano Banana 3 design-ref manifest intact
  *  6. Zero tracked .env secrets or leaked API key patterns
