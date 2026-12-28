@@ -78,3 +78,45 @@ func test_living_ai_parties_epistemic_rumors_and_save_persistence() -> void:
 	assert_eq(CampaignState.party_manager.parties.size(), pm.parties.size(), "All living AI parties must survive save/reload")
 
 	CampaignState.deserialize_state(backup)
+
+
+func test_iron_trinity_day_13_dispatch_and_saved_response() -> void:
+	var backup: Dictionary = CampaignState.serialize_state()
+	CampaignState.campaign_day = 13
+	CampaignState.speed = 0
+	CampaignState.rivalry_state = { "response": "" }
+	CampaignState.treasury_sm = 1000
+	CampaignState.watch_station_readiness = 92
+	var offers: Array[Dictionary] = []
+	var capture_offer: Callable = func(payload: Dictionary) -> void:
+		offers.append(payload)
+	CampaignState.dispatch_offered.connect(capture_offer)
+	CampaignState._check_frontier_dispatches()
+	assert_eq(offers.size(), 1, "Day 13 must offer the Iron Trinity dossier exactly once per unresolved response")
+	assert_eq(str(offers[0].get("id", "")), "iron_trinity_road_dossier")
+	assert_eq((offers[0].get("choices", []) as Array).size(), 3, "All three responses must be presented")
+	CampaignState.dispatch_offered.disconnect(capture_offer)
+
+	var secure_choice: Dictionary = (offers[0]["choices"] as Array)[1] as Dictionary
+	CampaignState.resolve_dispatch_choice(secure_choice)
+	assert_eq(CampaignState.treasury_sm, 740, "Frontier readiness must consume the stated silver cost")
+	assert_eq(CampaignState.watch_station_readiness, 96, "The chosen rotation must improve existing readiness by four")
+	assert_eq(str(CampaignState.rivalry_state.get("response", "")), "secure_frontier")
+
+	var saved: Dictionary = CampaignState.serialize_state()
+	CampaignState.rivalry_state = { "response": "" }
+	assert_true(CampaignState.deserialize_state(saved), "The rivalry response must survive save/load")
+	assert_eq(str(CampaignState.rivalry_state.get("response", "")), "secure_frontier")
+	CampaignState.dispatch_offered.connect(capture_offer)
+	CampaignState._check_frontier_dispatches()
+	CampaignState.dispatch_offered.disconnect(capture_offer)
+	assert_eq(offers.size(), 1, "A resolved Day 13 dispatch must not reappear after save/load")
+
+	var darius: Dictionary = Vault.characters_by_id.get("darius_varkhan", {}) as Dictionary
+	var darius_reply: String = CampaignState.generate_offline_parley_reply(darius, "Explain the road mandate rivalry", "iron_trinity")
+	assert_true(darius_reply.contains("strengthened your boundary"), "Darius's parley must reflect the selected defensive response")
+	var roderic: Dictionary = Vault.characters_by_id.get("roderic_vael", {}) as Dictionary
+	var roderic_reply: String = CampaignState.generate_offline_parley_reply(roderic, "Explain the road mandate rivalry", "iron_trinity")
+	assert_true(roderic_reply.contains("line of sentries"), "Roderic's parley must retain his distinct response")
+	assert_eq(Vault.search_story_cards("iron trinity", 5).size(), 1, "The rivalry dossier must be searchable in the in-game archive")
+	CampaignState.deserialize_state(backup)
