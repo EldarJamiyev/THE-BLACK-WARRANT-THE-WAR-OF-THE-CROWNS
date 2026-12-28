@@ -72,7 +72,7 @@ func test_price_of_the_causeway_archive_record_links_the_ten_existing_banner_off
 	var found: bool = false
 	for card_v: Variant in Vault.story_cards:
 		var card: Dictionary = card_v as Dictionary
-		if str(card.get("id", "")) == "ext_1082":
+		if str(card.get("id", "")) == "ext_1083":
 			found = true
 			assert_eq(str(card.get("recordKind", "")), "campaign-arc")
 			assert_eq((card.get("entityIds", []) as Array).size(), expected.size())
@@ -81,8 +81,8 @@ func test_price_of_the_causeway_archive_record_links_the_ten_existing_banner_off
 	assert_true(found, "The Price of the Causeway must have a player-facing Archive record.")
 	for character_id: String in expected:
 		var character: Dictionary = Vault.characters_by_id.get(character_id, {}) as Dictionary
-		assert_true((character.get("archiveRecordIds", []) as Array).has("ext_1082"), "%s must expose the ensemble story in its dossier." % character_id)
-		assert_true(str(character.get("biography", "")).contains("VOLUME LXIII"), "%s must carry the new biography direction." % character_id)
+		assert_true((character.get("archiveRecordIds", []) as Array).has("ext_1083"), "%s must expose the ensemble story in its dossier." % character_id)
+		assert_true(str(character.get("biography", "")).contains("VOLUME LXIV"), "%s must carry the new biography direction." % character_id)
 
 func test_evidence_gated_warden_name_is_not_in_public_archive_content() -> void:
 	for card_v: Variant in Vault.story_cards:
