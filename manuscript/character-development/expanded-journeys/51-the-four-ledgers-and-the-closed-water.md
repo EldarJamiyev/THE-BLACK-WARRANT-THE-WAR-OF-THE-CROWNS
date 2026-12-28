@@ -158,7 +158,7 @@ Total: 60 + (10 × 58) = 640 tonnes.
 
 The captain's signature is not a token of Eldar's virtue. It is a commercial risk shared by the people who signed the cargo papers. A captain cannot be ordered to call wet grain dry. Elsbeth cannot release stock that does not exist. Hakon cannot turn a certificate into a safe tide.
 
-Player choices fund a four-record audit, establish a limited Goldmere release/carrier escrow, or keep the manifest open without accusation. Each has a price or a delay. None adds grain to the Domain.
+Player choices fund a four-record audit, establish a limited Goldmere release/carrier escrow, or keep the manifest open without accusation. Each has a price or a delay. The bounded corridor-flow index scales the existing Goldmere Winter Grain Convoy party's speed on its Goldmere–Greybridge–Frostgate land leg; at zero flow the carrier stops. It creates no route edge and does not simulate ships. None of these first-stage choices adds grain to the Domain.
 
 ## 9. Campaign Day 88 — The Iron Boom Convoy Engagement
 
