@@ -106,3 +106,7 @@ The source audit has identified 98 Part I files with 96 distinct legacy numeric 
 ## Supplemental three-jurisdiction campaign story
 
 - [Volume LVI — The Three-Seal Crisis](./character-development/expanded-journeys/56-the-three-seal-crisis.md): a three-stage, player-contingent crisis linking existing Thornwald Guest Right, Veyrmark safe-conduct and Lumenhold sanctuary instruments. The composite cover sheet is not a shared legal instrument; each authority retains its own jurisdiction and the courier's intent remains unresolved.
+
+## Supplemental Darian–Eveline family and correspondence story
+
+- [**Volume LVII — The Silver Thaw: A Name in the Margin**](./character-development/expanded-journeys/57-the-silver-thaw.md): expands Eldar and Eveline's mutual adult relationship, its respectful ending and enduring co-parenting, then connects Eveline's independent envoy authority to Darian's age-appropriate coming-of-age arc. The three-stage Godot story uses the existing dispatch, Chronicle, Archive and save paths; it does not alter succession, relationships, resources, troops or Elector standing.

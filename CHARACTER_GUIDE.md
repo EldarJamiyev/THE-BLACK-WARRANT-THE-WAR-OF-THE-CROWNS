@@ -1668,7 +1668,7 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 - Campaign Day 1 responsibilities
 - Exclusive status: Eldar's acknowledged son and family member, not an office-holder; no automatic succession claim, with Serella remaining the established heir.
 **Primary Story Card:** #ext_1022
-**Related Story Cards:** #ext_1022, #ext_1056
+**Related Story Cards:** #ext_1022, #ext_1056, #ext_1076
 **Record ID:** `darian_garamov`
 </details>
 
@@ -2174,7 +2174,7 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 - Garamov Domain service
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_411
-**Related Story Cards:** #ext_411, #ext_573
+**Related Story Cards:** #ext_411, #ext_573, #ext_1076
 **Record ID:** `eveline_rosenthal`
 </details>
 

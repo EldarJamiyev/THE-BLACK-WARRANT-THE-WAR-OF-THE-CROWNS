@@ -343,3 +343,7 @@ The current authoring and gameplay standard is consolidated in [Character Realis
 ## Empress Maelin Thornhart, Grand Duke Othmar and Pontiff-King Aurelian IX — Volume LVI
 
 [**LVI — The Three-Seal Crisis**](./expanded-journeys/56-the-three-seal-crisis.md) develops a modern courier packet that combines three separate instruments beneath one disputed cover sheet. The three-stage campaign uses the existing Godot dispatch, Chronicle, Archive, parley and v6 save paths. It preserves Thornwald Guest Right, Veyrmark safe-conduct and Lumenhold sanctuary as separate authorities; it does not reinterpret the First Garamov Compact's historical three seals, establish a common treaty, grant safe passage or decide the courier's guilt.
+
+## Darian Garamov and Lady Eveline Rosenthal — Volume LVII
+
+[**LVII — The Silver Thaw: A Name in the Margin**](./expanded-journeys/57-the-silver-thaw.md) clarifies Eldar and Eveline's mutual adult love and freely chosen intimacy, the respectful end of their romance, and their enduring affection and cooperative co-parenting. It gives Eveline an independent correspondence dispute and Darian a supervised coming-of-age choice without changing the Dynastic Register. The playable three-stage sequence is integrated in Godot `CampaignState`, Archive record `ext_1076`, and regression test `test_silver_thaw.gd`; it records branch choices without automatic relationship, resource, troop, Elector or succession changes.

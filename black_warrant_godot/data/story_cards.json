@@ -12871,6 +12871,31 @@
         "lumenhold"
       ],
       "recordKind": "campaign-story-architecture"
+    },
+    {
+      "id": "ext_1076",
+      "tier": "extended",
+      "title": "The Silver Thaw — A Name in the Margin",
+      "type": "Three-Stage Campaign Story · Family, Envoy Authority and Dynastic Identity",
+      "keys": "the silver thaw; a name in the margin; darian garamov; eveline rosenthal; eldar garamov; silvercross; wolfcross; bellwether; missing enclosure; silver envoy; acknowledged natural son; dynastic register; mirena vaust; othric pell; unsent dispatch",
+      "entry": "THREE-STAGE, PLAYER-CONTINGENT GODOT CAMPAIGN STORY — THE SILVER THAW. First eligible on Campaign Day 18 at Blackthorne Keep; stage two follows at least seven days later at Frostgate Outer Hall; stage three follows at least seven further days later at Blackthorne Keep. The historical relationship is clear: Eldar (19) and Eveline (18) repeatedly crossed paths through Silvercross trade, safe-passage correspondence and diplomatic visits. Their attraction was mutual and adult; their relationship became physically intimate by free choice, not as payment for protection or a political bargain. They loved each other; the romantic relationship later ended respectfully because their desired lives and Eldar's obligations could not honestly be reconciled through marriage. It is not a current affair or marriage; affection and cooperative co-parenting endured. Darian was born while Eldar was 19 and Eveline 18, acknowledged openly and brought to Blackthorne as an infant at Eldar 20. The winter pass closure near Wolfcross/Bellwether stranded Eveline's diplomatic/merchant escort but was not their first meeting; exact calendar date, conception night and medical details remain unassigned. Present-day stages: (1) a Veyrmark packet's listed enclosure is missing, with its origin and custody gap unresolved; (2) Eveline's bounded envoy remit meets a Valedorn protocol note from Othric Pell and a caveated intelligence assessment from Mirena Vaust, both still in Valedorn and communicating by courier; (3) a circular flatters Darian as a future sovereign, prompting a supervised choice between Serella's Register explanation, Darian's personal unsent draft, or an adult reply. Edric Aldricson's Valedorn claim, Corvin Garamov's collateral place and Darian's acknowledged-son status are three distinct legal positions, not one contest. Eveline is neither Eldar's wife nor Regent and has no Veyrmark Elector vote. Serella remains the established House heir; Darian has no automatic succession right and remains a thirteen-year-old supervised student, not an officer, spy or Banner recruit. Uses the existing CampaignState dispatch modal, Chronicle and save/load path; choice history and a three-entry obligation ledger are persisted. Choices change only the recorded narrative branch: no treasury, grain, troops, Elector standing, polity relation, relationship score, succession, office, route or treaty change. The Outer Hall is an external diplomatic threshold; no foreign official is relocated there. No second market-day attack or assassin identity is invented. Save version remains 6; older saves already beyond Day 18 migrate without a retroactive interruption.",
+      "entityIds": [
+        "eldar_garamov",
+        "eveline_rosenthal",
+        "darian_garamov",
+        "aliya_jamiyeva",
+        "serella_garamov",
+        "odran_voss",
+        "mirena_vaust",
+        "othric_pell",
+        "edric_aldricson"
+      ],
+      "locationIds": [
+        "blackthorne_keep",
+        "frostgate_outer_hall",
+        "silvercross"
+      ],
+      "recordKind": "campaign-story-architecture"
     }
   ]
 }
