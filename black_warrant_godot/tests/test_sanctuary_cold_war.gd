@@ -42,6 +42,8 @@ func test_three_stage_cold_war_is_player_contingent_and_save_compatible() -> voi
 	assert_eq(CampaignState.speed, 0, "The story uses the existing smart-pause dispatch path.")
 	assert_true(str(first.get("body", "")).contains("not self-authenticating"))
 	assert_true(str(first.get("body", "")).contains("not an order for armed seizure"))
+	assert_true(str(first.get("body", "")).contains("finite overnight stores"))
+	assert_true(str(first.get("body", "")).contains("two spellings of one settlement"))
 
 	var charter_choice: Dictionary = {}
 	for choice_v: Variant in first.get("choices", []) as Array:
