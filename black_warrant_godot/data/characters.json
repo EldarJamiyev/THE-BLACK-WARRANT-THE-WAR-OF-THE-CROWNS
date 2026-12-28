@@ -983,7 +983,8 @@
       "primaryArchiveRecordId": "ext_426",
       "archiveRecordIds": [
         "ext_426",
-        "ext_588"
+        "ext_588",
+        "ext_1081"
       ],
       "dossierStats": {
         "honour": 78,
@@ -1032,7 +1033,8 @@
       "primaryArchiveRecordId": "ext_420",
       "archiveRecordIds": [
         "ext_420",
-        "ext_582"
+        "ext_582",
+        "ext_1081"
       ],
       "dossierStats": {
         "honour": 80,
@@ -1528,7 +1530,8 @@
       "primaryArchiveRecordId": "ext_469",
       "archiveRecordIds": [
         "ext_469",
-        "ext_594"
+        "ext_594",
+        "ext_1081"
       ],
       "dossierStats": {
         "honour": 81,
@@ -1577,7 +1580,8 @@
       "archiveRecordIds": [
         "ext_427",
         "ext_589",
-        "ext_1078"
+        "ext_1078",
+        "ext_1081"
       ],
       "dossierStats": {
         "honour": 77,
@@ -1684,7 +1688,8 @@
       "primaryArchiveRecordId": "ext_412",
       "archiveRecordIds": [
         "ext_412",
-        "ext_574"
+        "ext_574",
+        "ext_1081"
       ],
       "dossierStats": {
         "honour": 76,
@@ -1733,7 +1738,8 @@
       "primaryArchiveRecordId": "ext_423",
       "archiveRecordIds": [
         "ext_423",
-        "ext_585"
+        "ext_585",
+        "ext_1081"
       ],
       "dossierStats": {
         "honour": 77,
@@ -3158,7 +3164,8 @@
       "primaryArchiveRecordId": "ext_392",
       "archiveRecordIds": [
         "ext_392",
-        "ext_564"
+        "ext_564",
+        "ext_1081"
       ],
       "dossierStats": {
         "honour": 69,
@@ -3400,7 +3407,8 @@
       "primaryArchiveRecordId": "ext_388",
       "archiveRecordIds": [
         "ext_388",
-        "ext_562"
+        "ext_562",
+        "ext_1081"
       ],
       "dossierStats": {
         "honour": 81,
@@ -3667,11 +3675,11 @@
       "polityId": "skeld",
       "locationId": "seawolf_cove",
       "role": "local_sovereign",
-      "age": null,
+      "age": 49,
       "atBlackthorneDay1": false,
       "isEldar": false,
       "artPath": "assets/art/extended/steward-skeld.jpg",
-      "summary": "Harbour Jarl of Sea-Wolf Cove · Keeper of the Articles is recorded as local sovereign within Skeld Maritime Empire; current seat: Sea-Wolf Cove. The in-game register does not yet contain a longer verified biography.",
+      "summary": "Harbour Jarl of Sea-Wolf Cove and Keeper of the Articles. Haldor's local authority is bounded by the Articles of the Sea; he does not command the village garrison or an independent fleet. He lives with a variable chronic inflammatory joint condition described through observable pain, stiffness, swelling and fatigue, without modern diagnostic certainty. He adapts routines and delegates physical inspection without automatically transferring acceptance, hearing or berth-allocation authority.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -3684,11 +3692,12 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
-      "biographyStatus": "identity-and-office-only",
+      "biography": "Jarl Haldor Skarn is forty-nine at Campaign Day 1 and serves as Harbour Jarl of Sea-Wolf Cove and Keeper of the Articles. He presides over local harbour custom and hearings assigned to his office under the Articles of the Sea. His authority remains local and bounded; he does not command the village garrison or an independent fleet. Haldor lives with a variable chronic inflammatory joint condition. Physicians can describe pain, swelling, stiffness, fatigue and changes in movement without modern diagnostic certainty. He adapts routines, uses a rail or staff when useful, schedules demanding hearings when more able, and delegates physical inspection without automatically transferring acceptance, hearing or berth-allocation authority. He wants Sea-Wolf Cove to remain a functioning community under its existing law. His illness does not make him a saint, an invalid, a succession problem or a guaranteed source of wisdom.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1037",
       "archiveRecordIds": [
-        "ext_1037"
+        "ext_1037",
+        "ext_1081"
       ],
       "dossierStats": {
         "honour": 72,
@@ -4756,7 +4765,8 @@
       "primaryArchiveRecordId": "ext_525",
       "archiveRecordIds": [
         "ext_525",
-        "ext_627"
+        "ext_627",
+        "ext_1081"
       ],
       "dossierStats": {
         "honour": 77,
