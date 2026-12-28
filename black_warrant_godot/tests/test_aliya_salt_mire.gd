@@ -126,9 +126,12 @@ func test_location_pending_dispatch_and_forged_payload_are_rejected() -> void:
 	assert_eq(int(CampaignState.aliya_salt_mire.get("stage", -1)), 0)
 	assert_eq(int(CampaignState.aliya_salt_mire.get("pending_stage", -1)), 0)
 	var real_choice: Dictionary = _find_choice(offers[0], "commission_chain_audit")
-	CampaignState.campaign_day = 184
+	CampaignState.player_location_id = "redmill_market"
 	CampaignState.resolve_dispatch_choice(real_choice)
-	assert_eq(int(CampaignState.aliya_salt_mire.get("stage", -1)), 0, "A stale choice cannot resolve after its offer day.")
+	assert_eq(int(CampaignState.aliya_salt_mire.get("stage", -1)), 0, "A choice cannot resolve after the player leaves its location gate.")
+	CampaignState.player_location_id = "blackthorne_keep"
+	CampaignState.resolve_dispatch_choice(real_choice)
+	assert_eq(int(CampaignState.aliya_salt_mire.get("stage", -1)), 1)
 	CampaignState.dispatch_offered.disconnect(capture)
 	assert_true(CampaignState.deserialize_state(backup))
 
@@ -158,3 +161,46 @@ func test_save_load_and_legacy_migration_preserve_v6_without_retroactive_offer()
 	assert_eq(str(CampaignState.aliya_salt_mire.get("status", "")), "legacy_migrated_not_retroactive")
 
 	assert_true(CampaignState.deserialize_state(backup))
+
+
+func test_all_nine_choices_are_valid_and_cost_only_their_listed_silver() -> void:
+	var backup: Dictionary = CampaignState.serialize_state()
+	_clear_competing_dispatches()
+	CampaignState.treasury_sm = 1000
+	var expected: Dictionary = {
+		"commission_chain_audit": -18,
+		"protect_witness_names": -12,
+		"hold_for_origin": 0,
+		"match_three_columns": -20,
+		"witness_mara_tally": -14,
+		"preserve_conflict": 0,
+		"refer_limited_record": -24,
+		"seal_private_archive": 0,
+		"invite_voluntary_testimony": -18
+	}
+	var locations: Array[String] = ["blackthorne_keep", "redmill_market", "blackthorne_keep"]
+	for stage: int in range(3):
+		CampaignState.campaign_day = 183 + (stage * 42)
+		CampaignState.player_location_id = locations[stage]
+		CampaignState.aliya_salt_mire = CampaignState._default_aliya_salt_mire_state()
+		CampaignState.aliya_salt_mire["stage"] = stage
+		CampaignState.aliya_salt_mire["pending_stage"] = stage
+		CampaignState.aliya_salt_mire["next_offer_day"] = CampaignState.campaign_day
+		if stage >= 1:
+			CampaignState.aliya_salt_mire["opening_choice"] = "commission_chain_audit"
+			CampaignState.aliya_salt_mire["source_quality"] = 2
+		if stage >= 2:
+			CampaignState.aliya_salt_mire["red_ford_choice"] = "witness_mara_tally"
+			CampaignState.aliya_salt_mire["tally_quality"] = 1
+		var dispatch: Dictionary = CampaignState._build_aliya_salt_mire_dispatch(stage)
+		assert_eq((dispatch.get("choices", []) as Array).size(), 3)
+		for choice_v: Variant in dispatch.get("choices", []) as Array:
+			var choice: Dictionary = choice_v as Dictionary
+			var choice_id: String = str(choice.get("aliya_salt_mire_choice", ""))
+			assert_true(expected.has(choice_id), "Every authored choice must be in the approved choice register.")
+			assert_eq(int(choice.get("sm", 0)), int(expected.get(choice_id, 999)))
+			assert_eq(int(choice.get("required_sm", 0)), absi(int(expected.get(choice_id, 0))))
+			assert_eq(int(choice.get("grain", 0)), 0)
+			assert_true(CampaignState._can_resolve_aliya_salt_mire_choice(choice))
+	assert_eq(expected.size(), 9)
+	assert_true(CampaignState.deserialize_state(backup), "Restore live campaign state after test.")
