@@ -461,8 +461,14 @@ func _open_dispatch_modal(dispatch: Dictionary) -> void:
 		btn.text = str(ch.get("label", "Seal Decree"))
 		btn.custom_minimum_size = Vector2(520, 46)
 		btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-<<<<<<< HEAD
-		# GATE1F_HIGH_CONTRAST_DISPATCH_BTN: Parchment ivory ink (#F6ECDA) on crimson/dark-oak fills (>= 7.5:1 WCAG AAA!)
+		var required_sm: int = int(ch.get("required_sm", 0))
+		var required_grain: int = int(ch.get("required_grain", 0))
+		var required_evidence: int = int(ch.get("required_evidence", 0))
+		var current_evidence: int = int(CampaignState.halvar_reckoning.get("evidence_fragments", 0))
+		btn.disabled = CampaignState.treasury_sm < required_sm or CampaignState.winter_grain_t < required_grain or current_evidence < required_evidence
+		if btn.disabled:
+			btn.tooltip_text = "Insufficient resources or verified evidence for this choice."
+		# Parchment-ivory text on crimson / dark-oak fills; preserve the dispatch's high-contrast treatment.
 		var bg_col: Color = Color("#6E2427") if idx == 0 else Color("#2B1F19")
 		var hover_col: Color = Color("#862C30") if idx == 0 else Color("#3E2D24")
 		var border_col: Color = UITokens.BRASS_BRIGHT if idx == 0 else UITokens.BRASS
@@ -473,17 +479,6 @@ func _open_dispatch_modal(dispatch: Dictionary) -> void:
 		btn.add_theme_color_override("font_hover_color", Color("#FFFFFF"))
 		btn.add_theme_color_override("font_pressed_color", Color("#F6ECDA"))
 		btn.add_theme_font_size_override("font_size", 15)
-=======
-		var required_sm: int = int(ch.get("required_sm", 0))
-		var required_grain: int = int(ch.get("required_grain", 0))
-		var required_evidence: int = int(ch.get("required_evidence", 0))
-		var current_evidence: int = int(CampaignState.halvar_reckoning.get("evidence_fragments", 0))
-		btn.disabled = CampaignState.treasury_sm < required_sm or CampaignState.winter_grain_t < required_grain or current_evidence < required_evidence
-		if btn.disabled:
-			btn.tooltip_text = "Insufficient resources or verified evidence for this choice."
-		if idx == 0:
-			btn.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
->>>>>>> 03e19c02ba8a3ebbb7a6ec2d28058d5107fe10c0
 		btn.pressed.connect(func() -> void:
 			CampaignState.resolve_dispatch_choice(ch)
 			_close_modal()
