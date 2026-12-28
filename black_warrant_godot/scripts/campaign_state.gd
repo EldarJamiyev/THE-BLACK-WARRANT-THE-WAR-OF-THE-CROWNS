@@ -169,6 +169,7 @@ func _init_strategy_state() -> void:
 	_apply_four_ledgers_route_flow()
 
 func start_new_campaign_mode(mode: String, culture_id: String = "garam") -> void:
+	ten_character_story_state = _default_ten_character_story_state()
 	var spec: Dictionary = CampaignOriginPresets.build_start_spec(mode, culture_id)
 	campaign_mode = str(spec["mode"])
 	player_culture_id = str(spec["culture_id"])
@@ -5755,7 +5756,7 @@ func _build_ten_character_story_dispatch(arc_id: String, stage: int) -> Dictiona
 	}
 
 func offer_ten_character_story_dispatch() -> void:
-	if _ten_character_story_other_dispatch_pending():
+	if _has_pending_ten_character_story() or _ten_character_story_other_dispatch_pending():
 		return
 	var arcs: Dictionary = ten_character_story_state.get("arcs", {}) as Dictionary
 	for arc_id: String in _ten_character_story_arc_ids():
