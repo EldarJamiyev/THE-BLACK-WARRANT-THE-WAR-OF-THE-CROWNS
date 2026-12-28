@@ -995,11 +995,11 @@ func _build_sanctuary_cold_war_dispatch(stage: int) -> Dictionary:
 	else:
 		var intervention: String = str(sanctuary_cold_war.get("intervention_choice", ""))
 		var interim_line: String = "No personal intervention was sent; the question remains between the two men."
-		if intervention == "affirm_judicial_independence" and final_choice.is_empty():
+		if intervention == "affirm_judicial_independence":
 			interim_line = "The sovereign reaffirmed judicial independence and did not direct Halric; Aurelian received no promise of a preferred ruling."
-		elif intervention == "acknowledge_aurelian_grief" and final_choice.is_empty():
+		elif intervention == "acknowledge_aurelian_grief":
 			interim_line = "Aurelian received a private courtesy that recognised his hurt without retracting Halric's question."
-		elif intervention == "leave_private_exchange_untouched" and final_choice.is_empty():
+		elif intervention == "leave_private_exchange_untouched":
 			interim_line = "The private exchange was kept outside the case file; only formal procedural correspondence continued."
 		title = "THE COURTESY OF ENEMIES · NO ANSWER ENTERED"
 		subtitle = "Campaign Day %d · Lumenhold and Blackthorne · Personal aftermath" % campaign_day
