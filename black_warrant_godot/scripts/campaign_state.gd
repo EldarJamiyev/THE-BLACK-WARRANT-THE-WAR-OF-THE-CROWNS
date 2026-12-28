@@ -2532,6 +2532,14 @@ func generate_offline_parley_reply(character: Dictionary, player_line: String, t
 
 	if cid == "odran_voss" and (key == "odran_nhal_rivalry" or q.contains("severic nhal") or q.contains("same source twice") or q.contains("ledger war")):
 		return _odran_nhal_parley_reply()
+	if cid in ["kerran_vale", "odran_voss", "serella_garamov"] and (
+		key in ["custody_rivalry", "unobserved_handover"] or
+		q.contains("unobserved handover") or q.contains("kerran vale") or
+		q.contains("the iron writ") or q.contains("field names ledger") or
+		q.contains("erased compact") or q.contains("dormant succession writ") or
+		q.contains("why do you support odran") or q.contains("support odran")
+	):
+		return _custody_rivalry_parley_reply(cid, q)
 	if cid in ["mahir_qadren", "lucien_veyne"] and (key == "black_stair_rivalry" or q.contains("black stair") or q.contains("greybridge") or q.contains("ashen stair") or q.contains("frostgate") or q.contains("the sword that reads")):
 		return _black_stair_rivalry_parley_reply(cid)
 	if cid in ["aliya_jamiyeva", "serella_garamov"] and (key == "eighth_measure" or q.contains("the eighth measure") or q.contains("recipient receipt") or q.contains("hamlet provision")):
@@ -2649,6 +2657,32 @@ func generate_offline_parley_reply(character: Dictionary, player_line: String, t
 	return "%s inclines their head %s over the parchment ledger: \"Your meaning on '%s' is unclear, Your Sovereign Highness—ask of winter grain, the Seven Electors, the Black Banner, treaties, or Korvin Varga's Deep Reach.\"" % [
 		cname, tone_phrase, player_line.strip_edges().substr(0, 42)
 	]
+
+
+func _custody_rivalry_parley_reply(character_id: String, question: String) -> String:
+	if character_id == "kerran_vale":
+		if question.contains("field names") or question.contains("elira"):
+			return "The Field Names fragment may be examined for its surviving entries, material condition and comparison with independent records. Its missing pages cannot be reconstructed by confidence, and a custody gap is not proof that the contents are false."
+		if question.contains("compact") or question.contains("erased clause"):
+			return "Scraping shows that writing was removed; it does not restore every missing word or establish which version was sealed. I can record the copy, the physical marks and the handovers actually observed. I will not certify the interval no witness saw."
+		if question.contains("succession") or question.contains("writ"):
+			return "While King Aldric lives, a contingency writ is not an active succession claim. I can record its receipt, seal and observed custody. I cannot certify an earlier handover that nobody witnessed, and the gap is not proof of forgery or guilt."
+		if question.contains("private copy"):
+			return "A copy does not acquire an original's authority because it is useful. Bring the item through a recorded submission and I can state what is observable from that point. I will not claim an earlier custody history I did not witness."
+		return "I will certify what I observed: the item received, its condition, the seal present and each handover witnessed. The unobserved interval stays unobserved. I record it in the unresolved-custody schedule within my existing docket; it is not proof of forgery, treason or guilt."
+	if character_id == "odran_voss":
+		if question.contains("field names") or question.contains("elira"):
+			return "The Field Names fragment is incomplete. I can explain what the surviving entries record and what they do not establish. I will not identify the human source or reconstruct a route from details that could expose that person; independent corroboration remains necessary."
+		if question.contains("compact") or question.contains("erased clause"):
+			return "The scraped Compact clause can be compared by its surviving text, material, folds, ruling and copies. A transcript may preserve a genuine phrase without proving which wording was sealed. Repeating one account through another copy does not create corroboration."
+		if question.contains("succession") or question.contains("writ"):
+			return "Aldric still holds the throne in the period you are asking about. These are dormant contingency papers, not an active succession case. I can assess provenance and source reliability; I cannot give a court's legal ruling or expose a protected source."
+		return "I protect sources from unnecessary exposure, not evidence from scrutiny. I separate what is known, inferred and unresolved. Serella has supported that boundary openly and helped make restricted comparison possible; her support does not turn an unobserved handover into a witnessed one."
+	if question.contains("field names") or question.contains("elira"):
+		return "My mother's Field Names Ledger survives only in fragments. I will help compare what falls within my lawful register remit, but I will not call an incomplete record a complete proof or ask Odran to expose a source merely to make the room more comfortable."
+	if question.contains("compact") or question.contains("erased clause"):
+		return "The Compact copy deserves examination, not reverence. I support Odran's refusal to expose a protected source, and I support Kerran's right to state exactly what he did not observe. Neither position makes the scraped wording complete."
+	return "I support Odran openly. I have made clerical time and a restricted comparison room available through the offices responsible for them, and I have asked the proper security officers to assess any protection needed. I do not command their guards or authorize treasury spending. I will not enter an unverified claim in the Dynastic Register."
 
 
 func _iron_trinity_parley_reply(character_id: String) -> String:

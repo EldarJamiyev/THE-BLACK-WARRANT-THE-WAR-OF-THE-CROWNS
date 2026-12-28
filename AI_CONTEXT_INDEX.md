@@ -55,3 +55,10 @@ The chain is first eligible on Day 33 after the seven-stage Halvar Reckoning; it
 | **Audio & 40 MP3 Soundtrack** | `black_warrant_godot/scripts/audio_manager.gd`, `assets/songs/`, `assets/audio/` |
 | **Verification Gates & Hooks** | `.agents/hooks.json`, `tools/verify_mesh_and_rig_audit.py`, `tools/lint_hotpaths.py`, `tools/verify_ui_contrast.py`, `tools/verify_kinematics.gd`, `black_warrant_godot/tools/tests/kinematic_and_state_suite.gd` |
 | **GUT Tests & Release CI** | `black_warrant_godot/tests/`, `scripts/release-preflight.mjs`, `scripts/export-godot-release.mjs` |
+
+## Kerran–Odran–Serella / The Unobserved Handover
+- **Authoritative pre-death story:** `manuscript/eldar-garamov/companion-scenes/kerran-odran-the-unobserved-handover.md`
+- **Existing in-game interaction:** `black_warrant_godot/scripts/campaign_state.gd` (`custody_rivalry` / `unobserved_handover` character-parley topic)
+- **Regression coverage:** `black_warrant_godot/tests/test_custody_rivalry_parley.gd`
+
+The multi-year Kerran Vale–Odran Voss dispute, and Serella Garamov's open support for Odran, take place entirely before King Aldric III's death. Day-1 parley only discusses this established history; it does not create a post-death hearing, new dispatch, save field, resource debit, relationship score, trust change, Elector vote or succession outcome. The three document groups are Elira's fragmentary Field Names Ledger, erased Compact clauses and dormant contingency writs prepared while Aldric is alive. Kerran's private working copy remains known only to Kerran until a credible disclosure. A custody gap is not proof of forgery; a complete chain does not prove the contents true. Serella helps through her existing register and House Adviser remit, without taking guard command, intelligence authority or treasury control.
