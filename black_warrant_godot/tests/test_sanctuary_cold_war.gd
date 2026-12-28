@@ -49,6 +49,12 @@ func test_three_stage_cold_war_is_player_contingent_and_save_compatible() -> voi
 		if str(choice.get("sanctuary_cold_war_choice", "")) == "request_sanctuary_charter":
 			charter_choice = choice
 	assert_false(charter_choice.is_empty())
+	var injected_vote: Dictionary = charter_choice.duplicate(true)
+	injected_vote["elector"] = "lumenhold"
+	assert_false(CampaignState._can_resolve_sanctuary_cold_war_choice(injected_vote), "A sanctuary choice cannot smuggle an Elector pledge.")
+	var injected_chain: Dictionary = charter_choice.duplicate(true)
+	injected_chain["eighth_measure_stage"] = 0
+	assert_false(CampaignState._can_resolve_sanctuary_cold_war_choice(injected_chain), "A sanctuary choice cannot resolve another story chain.")
 	CampaignState.resolve_dispatch_choice(charter_choice)
 	assert_eq(int(CampaignState.sanctuary_cold_war.get("stage", -1)), 1)
 	assert_eq(str(CampaignState.sanctuary_cold_war.get("opening_choice", "")), "request_sanctuary_charter")
