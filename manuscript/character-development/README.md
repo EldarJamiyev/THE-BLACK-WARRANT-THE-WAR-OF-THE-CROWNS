@@ -351,7 +351,7 @@ The current authoring and gameplay standard is consolidated in [Character Realis
 
 ## Twelve-character Black Stair follow-through — Volume LX
 
-[**LX — The Weight of One More Cart**](./expanded-journeys/60-the-weight-of-one-more-cart.md) interlocks the household, Ordel, Avarran, Thornwald and Ashen perspectives around the physical meaning of the Day 35 Black Stair ultimatum. It extends the existing six-stage campaign with six later location-gated decisions rather than creating a parallel campaign. Corvin, Tristan, Isolde, Mathias, Seraphine, Nadir, Orren, Corin, Beatrice, Ysoria, Nella and Rhela retain their canonical roles and information boundaries. The follow-through records choices without inventing resources, troops, routes, treaties, medical outcomes, legal judgments or campaign victory. The new in-game Archive record is ext_1080; the existing SAVE_VERSION 6 remains unchanged.
+[**LX — The Weight of One More Cart**](./expanded-journeys/60-the-weight-of-one-more-cart.md) interlocks the household, Ordel, Avarran, Thornwald and Ashen perspectives around the physical meaning of the Day 35 Black Stair ultimatum. It extends the existing six-stage campaign with six later location-gated decisions rather than creating a parallel campaign. Corvin, Tristan, Isolde, Mathias, Seraphine, Nadir, Orren, Corin, Beatrice, Ysoria, Nella and Rhela retain their canonical roles and information boundaries. The follow-through records choices without inventing resources, troops, routes, treaties, medical outcomes, legal judgments or campaign victory. The new in-game Archive record is ext_1079; the existing SAVE_VERSION 6 remains unchanged.
 
 ## Rhela Taryn — completed viewpoint chapter
 

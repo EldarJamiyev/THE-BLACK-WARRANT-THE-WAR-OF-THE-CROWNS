@@ -146,8 +146,8 @@ The five-stage chain starts no earlier than Day 66 after the six-stage Winter Le
 - **Story architecture:** `manuscript/character-development/expanded-journeys/60-the-weight-of-one-more-cart.md`
 - **Rhela viewpoint:** `manuscript/character-development/chapters/26-rhela-taryn-the-boundary-under-snow.md` (13,346 words; registered chapter 26)
 - **Runtime state and dispatch:** `black_warrant_godot/scripts/campaign_state.gd` (`black_stair_rivalry`, 12 stages; original six unchanged; follow-through Day 112–147)
-- **Archive:** `black_warrant_godot/data/story_cards.json` (`ext_1080`)
-- **Dossier references:** `black_warrant_godot/data/characters.json` (12 existing characters linked to ext_1080)
+- **Archive:** `black_warrant_godot/data/story_cards.json` (`ext_1079`)
+- **Dossier references:** `black_warrant_godot/data/characters.json` (12 existing characters linked to ext_1079)
 - **Regression:** `black_warrant_godot/tests/test_black_stair_rivalry.gd`
 
 The six original stage days remain Day 60, 69, 78, 87, 96 and 105. The six location-gated follow-through stages begin no earlier than Day 112 and proceed every seven days through Blackthorne Keep, Troutmarket, Falcrest, Thornhall, Aurevannis and Frostgate Outer Hall. Existing v6 saves that had completed the original six stages receive a seven-day follow-up interval; the save schema stays at version 6. The new stages use zero additional SM and grain and do not create troops, routes, rights, treaties, medical capacity, trust changes or a predetermined campaign outcome. Corvin's private age-22 crisis remains undisclosed; all household, military, medical, legal and regional authority boundaries remain explicit.

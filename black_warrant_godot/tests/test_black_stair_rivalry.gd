@@ -328,14 +328,14 @@ func test_black_stair_followup_archive_links_all_twelve_existing_characters_and_
 		if typeof(card_v) != TYPE_DICTIONARY:
 			continue
 		var card: Dictionary = card_v as Dictionary
-		if str(card.get("id", "")) != "ext_1080":
+		if str(card.get("id", "")) != "ext_1079":
 			continue
 		found = true
 		for character_id: String in required_characters:
 			assert_true((card.get("entityIds", []) as Array).has(character_id), "Archive must link %s." % character_id)
 		for location_id: String in required_locations:
 			assert_true((card.get("locationIds", []) as Array).has(location_id), "Archive must link %s." % location_id)
-	assert_true(found, "The twelve-character continuation must be discoverable as Archive ext_1080.")
+	assert_true(found, "The twelve-character continuation must be discoverable as Archive ext_1079.")
 	for character_id: String in required_characters:
 		assert_true(Vault.characters_by_id.has(character_id), "The dossier identity must already exist: %s." % character_id)
 
