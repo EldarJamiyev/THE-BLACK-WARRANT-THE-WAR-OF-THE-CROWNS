@@ -17,7 +17,7 @@ This household-office consolidation creates no new named staff office, military 
 | Existing character | Existing office retained | Related work integrated without replacing the office |
 |---|---|---|
 | Eldar Garamov | Sovereign Grand Duke and Commander of the Black Banner | Final household authority; direct command remains his alone. |
-| Aliya Jamiyeva | Grand Duchess and Standing Civil Regent | Civil continuity, household petitions, court hospitality, family observances and direction of her own attendants. |
+| Aliya Garamov (born Jamiyeva) | Grand Duchess and Standing Civil Regent | Civil continuity, household petitions, court hospitality, family observances and direction of her own attendants. |
 | Serella Garamov | Keeper of the Dynastic Register and House Adviser; established House heir | Lineage, succession records, family documents, constitutional memory and the documentary side of formal House occasions. |
 | Master Garran Holt | Castellan of Blackthorne Keep and Chief Steward | Coordinates domestic staff, chamberlain functions, guest rooms, audience schedules, kitchens, cellars, pantry, stables, access control, watches and Keep repair crews. |
 | Mistress Ysabet Marlowe | Lord Treasurer | Audits household payroll, procurement, pantry and cellar valuations, repairs, supplier agreements and expenditure; does not take physical custody of stores. |
