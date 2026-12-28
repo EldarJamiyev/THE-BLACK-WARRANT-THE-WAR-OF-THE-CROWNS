@@ -15,6 +15,14 @@ func test_three_stage_chain_respects_time_location_cost_and_physical_receipt() -
 	CampaignState.black_banner_active = 200
 	CampaignState.electors_pledged = 1
 	CampaignState.four_ledgers_state = CampaignState._default_four_ledgers_state()
+	CampaignState._apply_four_ledgers_route_flow()
+	var convoy_party: Dictionary = {}
+	for party: Dictionary in CampaignState.party_manager.parties:
+		if str(party.get("id", "")) == "caravan_goldmere_grain":
+			convoy_party = party
+			break
+	assert_false(convoy_party.is_empty(), "The existing Goldmere grain convoy must remain in the living world-party simulation.")
+	assert_true(absf(float(convoy_party.get("speed", 0.0)) - 0.065 * 0.35) < 0.0001)
 	CampaignState.halvar_reckoning["pending_stage"] = -1
 	CampaignState.valedorn_rivalry["pending_stage"] = -1
 	CampaignState.offer_four_ledgers_dispatch()
@@ -55,6 +63,7 @@ func test_three_stage_chain_respects_time_location_cost_and_physical_receipt() -
 	assert_eq(CampaignState.winter_grain_t, initial_grain, "A manifest or warrant is not a physical delivery.")
 	assert_eq(int(CampaignState.four_ledgers_state.get("cargo_pending_t", 0)), 640)
 	assert_eq(int(CampaignState.four_ledgers_state.get("route_flow", 0)), 43)
+	assert_true(absf(float(convoy_party.get("speed", 0.0)) - 0.065 * 0.43) < 0.0001, "Manifest audit must improve the existing Goldmere convoy road-leg throughput.")
 	assert_eq(int(CampaignState.four_ledgers_state.get("stage", 0)), 1)
 	assert_eq(int(CampaignState.four_ledgers_state.get("next_offer_day", 0)), 88)
 	var paid_once: int = CampaignState.treasury_sm
@@ -82,6 +91,7 @@ func test_three_stage_chain_respects_time_location_cost_and_physical_receipt() -
 	assert_eq(CampaignState.black_banner_active, troop_total, "A commercial escort does not silently transfer Domain troops.")
 	assert_eq(int(CampaignState.four_ledgers_state.get("stage", 0)), 2)
 	assert_eq(int(CampaignState.four_ledgers_state.get("next_offer_day", 0)), 95)
+	assert_true(absf(float(convoy_party.get("speed", 0.0)) - 0.065 * 0.58) < 0.0001, "Independent harbour inspection must improve the existing grain convoy route.")
 
 	CampaignState.campaign_day = 95
 	CampaignState.player_location_id = "krakens_reach"
@@ -101,6 +111,7 @@ func test_three_stage_chain_respects_time_location_cost_and_physical_receipt() -
 	CampaignState.resolve_dispatch_choice((settlement.get("choices", []) as Array)[0] as Dictionary)
 	assert_eq(CampaignState.treasury_sm, 680)
 	assert_eq(CampaignState.winter_grain_t, grain_before_receipt + 640)
+	assert_true(absf(float(convoy_party.get("speed", 0.0)) - 0.065 * 0.83) < 0.0001, "The completed charter must restore the existing grain corridor's movement throughput.")
 	assert_eq(int(CampaignState.four_ledgers_state.get("delivered_tonnes", 0)), 640)
 	assert_eq(int(CampaignState.four_ledgers_state.get("cargo_pending_t", -1)), 0)
 	assert_eq(str(CampaignState.four_ledgers_state.get("status", "")), "delivered")
@@ -118,6 +129,7 @@ func test_three_stage_chain_respects_time_location_cost_and_physical_receipt() -
 	assert_true(CampaignState.deserialize_state(completed_save))
 	assert_eq(int(CampaignState.four_ledgers_state.get("delivered_tonnes", 0)), 640)
 	assert_eq(CampaignState.winter_grain_t, completed_grain)
+	assert_true(absf(float(convoy_party.get("speed", 0.0)) - 0.065 * 0.83) < 0.0001, "Loading a save must reapply the persisted convoy flow to the living party.")
 	var legacy_save: Dictionary = completed_save.duplicate(true)
 	legacy_save.erase("four_ledgers_state")
 	assert_true(CampaignState.deserialize_state(legacy_save), "A legacy v6 save without this optional state must still load.")
@@ -180,6 +192,7 @@ func test_skeld_suspension_keeps_the_640_tonnes_undelivered() -> void:
 	CampaignState.four_ledgers_state["next_offer_day"] = 95
 	CampaignState.four_ledgers_state["harbour_path"] = "suspended"
 	CampaignState.four_ledgers_state["route_flow"] = 20
+	CampaignState._apply_four_ledgers_route_flow()
 	CampaignState.offer_four_ledgers_dispatch()
 	assert_eq(offers.size(), 1)
 	var settlement: Dictionary = offers.pop_back()
@@ -190,6 +203,12 @@ func test_skeld_suspension_keeps_the_640_tonnes_undelivered() -> void:
 	assert_eq(int(CampaignState.four_ledgers_state.get("delivered_tonnes", -1)), 0)
 	assert_eq(int(CampaignState.four_ledgers_state.get("cargo_pending_t", 0)), 640)
 	assert_eq(int(CampaignState.four_ledgers_state.get("route_flow", -1)), 0)
+	var convoy_speed_after_suspension: float = -1.0
+	for party: Dictionary in CampaignState.party_manager.parties:
+		if str(party.get("id", "")) == "caravan_goldmere_grain":
+			convoy_speed_after_suspension = float(party.get("speed", -1.0))
+			break
+	assert_eq(convoy_speed_after_suspension, 0.0, "Suspending Skeld convoy privileges must stop the linked grain corridor party.")
 	assert_eq(str(CampaignState.four_ledgers_state.get("status", "")), "held")
 	assert_eq(int(CampaignState.four_ledgers_state.get("stage", 0)), 3)
 	assert_eq(CampaignState.treasury_sm, 0, "The no-settlement option must not invent a cost or a payment.")
