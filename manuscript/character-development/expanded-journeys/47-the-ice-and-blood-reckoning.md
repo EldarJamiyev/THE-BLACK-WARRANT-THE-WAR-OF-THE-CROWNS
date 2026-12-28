@@ -6,7 +6,7 @@
 **Theatre:** Existing Wolfhaven–Rimegard road corridor and Rimegard's already established private households, freight properties and public institutions. No new settlement, fort, road, polity, registered entrance or population centre is created.  
 **Runtime:** `CampaignState.halvar_reckoning`, the existing dispatch/Chronicle/save system, the existing `CampaignPartyManager` and `WorldPartySim`. This volume adds no parallel quest, memory, relationship or secret-knowledge engine.
 
-> **Opening condition:** Harrow is alive, stripped of formal command and protected by old-regime patrons. The unnamed Bitterglass Custody Warden is alive, concealed in Harrow's retinue and not identified or precisely located. Halvar is outside the Domain with fifteen members of the Unpardoned. Eldar is furious and secretly helps his uncle; he does not betray, manipulate or deliberately sacrifice him.
+> **Opening condition:** Harrow is alive, stripped of formal command and protected by old-regime patrons. The Bitterglass Custody Warden (author-known as Zarek Shivergaol but still unidentified to Halvar and the player) is alive, concealed in Harrow's retinue and not identified or precisely located. Halvar is outside the Domain with fifteen members of the Unpardoned. Eldar is furious and secretly helps his uncle; he does not betray, manipulate or deliberately sacrifice him.
 
 ## I. The wrong horseshoe — BLUF in motion
 
@@ -67,7 +67,7 @@ His help is narrow, voluntary and traceable if investigated:
 
 The private relationship is carried by small acts rather than a false betrayal scene. Halvar recognizes the handwriting on a report. Eldar recognizes the way Halvar leaves a blank line where a name cannot yet be verified. A provision shipment reaches the outer road without a sovereign seal on its wrapping.
 
-Eldar's goals are not identical to Halvar's. Halvar's oath is personal: Harrow must die before he crosses the Domain boundary. Eldar also wants evidence that can expose the custody system and recover the unnamed Warden alive if circumstances permit. Those goals may conflict later, but the current chain does not force a rupture between uncle and nephew.
+Eldar's goals are not identical to Halvar's. Halvar's oath is personal: Harrow must die before he crosses the Domain boundary. Eldar also wants evidence that can expose the custody system and recover the Warden, author-known as Zarek Shivergaol but unidentified in-world alive if circumstances permit. Those goals may conflict later, but the current chain does not force a rupture between uncle and nephew.
 
 ## V. Seven campaign movements
 
@@ -99,13 +99,13 @@ Reports describe lanterns, an abandoned freight stop and a retinue apparently tr
 
 ### 4. The Frozen Storehouse — earliest Day 24
 
-Halvar finally reaches Bastian Harrow at a freight storehouse. Harrow's small retinue relies on concealed weapons, prepared exits and confusion rather than a fair duel. Halvar's old injuries limit him; he takes a new wound during the close struggle. He cuts away Harrow's testicles. The injury is severe but not immediately fatal. The act is brief, brutal and consequential, not an extended spectacle. Harrow survives and is carried away by his remaining guards. The unnamed Bitterglass Warden disappears in the confusion.
+Halvar finally reaches Bastian Harrow at a freight storehouse. Harrow's small retinue relies on concealed weapons, prepared exits and confusion rather than a fair duel. Halvar's old injuries limit him; he takes a new wound during the close struggle. He cuts away Harrow's testicles. The injury is severe but not immediately fatal. The act is brief, brutal and consequential, not an extended spectacle. Harrow survives and is carried away by his remaining guards. The Bitterglass Warden (author-known as Zarek Shivergaol, still unidentified in-world) disappears in the confusion.
 
 A member of the Unpardoned is trapped beneath fallen material. Halvar frees him rather than pursue Harrow into the yard. This is not mercy for Harrow and does not weaken the oath: it is the command responsibility Halvar still accepts for the living people who trusted him.
 
 Three materially different choices follow: Eldar can pay for a quiet extraction and treatment; fund recovery of freight books at the cost of one wounded and one separated member; or keep the covert purse closed, leaving Halvar to withdraw unaided, with one additional Unpardoned death covering the withdrawal.
 
-**Invariant:** Harrow survives the scene. The Warden remains unnamed and unlocated. Halvar and the band do not return to full condition immediately. The total remains fifteen when casualties, injuries and separation are counted. Halvar is one of those fifteen: when he and one companion are wounded, the count is thirteen fit and two wounded; a separated or dead member is never silently counted as fit.
+**Invariant:** Harrow survives the scene. The Warden remains unnamed to Halvar and the player, and unlocated. Halvar and the band do not return to full condition immediately. The total remains fifteen when casualties, injuries and separation are counted. Halvar is one of those fifteen: when he and one companion are wounded, the count is thirteen fit and two wounded; a separated or dead member is never silently counted as fit.
 
 ### 5. The Physician's Night — earliest Day 26
 
@@ -124,7 +124,7 @@ Harrow's patrons circulate an account that presents Halvar as the only aggressor
 
 ### 7. The Last Track — earliest Day 32
 
-Harrow remains alive, seriously injured and increasingly expensive for his patrons to shelter. The Warden remains unlocated. Eldar has not betrayed Halvar; Halvar has not crossed the Domain boundary. The player chooses the next direction: continue the personal hunt while preserving Halvar's independent command, prepare a custody-evidence reckoning that requires at least two evidence fragments, or prepare a personal confrontation while leaving the final choice to Halvar.
+Harrow remains alive, seriously injured and increasingly expensive for his patrons to shelter. The Warden remains author-known as Zarek Shivergaol but unidentified to Halvar and the player, and unlocated. Eldar has not betrayed Halvar; Halvar has not crossed the Domain boundary. The player chooses the next direction: continue the personal hunt while preserving Halvar's independent command, prepare a custody-evidence reckoning that requires at least two evidence fragments, or prepare a personal confrontation while leaving the final choice to Halvar.
 
 This selection is a campaign branch, not a written ending. It does not kill Harrow, identify the Warden, produce a confession or decide the legal result. Those outcomes require later events, real information and player agency.
 

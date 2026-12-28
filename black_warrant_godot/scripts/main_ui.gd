@@ -741,6 +741,8 @@ func _open_court_screen(focus_char_id: String) -> void:
 	_active_court_screen = scr
 
 func _open_dossier_book_screen(ch: Dictionary, back_context: Dictionary = {}) -> void:
+	if bool(ch.get("hiddenUntilEvidence", false)) and not bool(CampaignState.six_character_cycle.get("warden_identity_known", false)):
+		return
 	var context_copy: Dictionary = back_context.duplicate(true)
 	if context_copy.is_empty():
 		context_copy = {"kind": "court", "character_id": str(ch.get("id", ""))}

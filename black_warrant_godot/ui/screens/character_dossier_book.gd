@@ -25,11 +25,9 @@ func populate(ch: Dictionary) -> void:
 		ctitle = role_label
 	var pol_id: String = str(ch.get("polityId", ""))
 	var pol_name: String = Vault.get_polity_name(pol_id)
-	var loc_id: String = str(ch.get("locationId", "blackthorne_keep")).strip_edges()
-	if loc_id.is_empty():
-		loc_id = "blackthorne_keep"
-	var seat_dict: Dictionary = Vault.settlements_by_id.get(loc_id, {}) as Dictionary
-	var seat_name: String = str(seat_dict.get("name", loc_id.replace("_", " ").capitalize()))
+	var loc_id: String = str(ch.get("locationId", "")).strip_edges()
+	var seat_dict: Dictionary = Vault.settlements_by_id.get(loc_id, {}) as Dictionary if not loc_id.is_empty() else {}
+	var seat_name: String = str(seat_dict.get("name", "Location Not Recorded"))
 	var matching_cards: Array = _find_character_archive_cards(ch)
 
 	# =========================================================================
@@ -242,7 +240,8 @@ func populate(ch: Dictionary) -> void:
 	footer_hb.add_child(b_back)
 
 	var b_locate := Button.new()
-	b_locate.text = "Locate on Atlas"
+	b_locate.text = "Locate on Atlas" if not loc_id.is_empty() else "Location Not Recorded"
+	b_locate.disabled = loc_id.is_empty()
 	b_locate.custom_minimum_size = Vector2(168, 36)
 	b_locate.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	UITokens.apply_gold_cta_style(b_locate)

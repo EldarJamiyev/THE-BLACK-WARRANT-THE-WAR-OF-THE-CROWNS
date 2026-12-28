@@ -1,7 +1,7 @@
 class_name RoyalCourtScreen
 extends HBoxContainer
 ## RoyalCourtScreen — Aristocratic 3-Column Sovereign Court matching dossiers.jpeg:
-## Left: Faction Filter Pills + Full 128-Person Searchable Roster (with Ellipsis Clamping)
+## Left: Faction Filter Pills + Full Canonical Searchable Roster (with Ellipsis Clamping)
 ## Center: Gold-Framed 3:4 Portrait + Status Pill + Eagle Crest + 2-Page Dossier Book CTA
 ## Right: Tactile Watermarked Aged Vellum Parley Chamber + Traits/Loyalty/Hooks Grid (Zero Dead Space!).
 
@@ -54,7 +54,7 @@ func _ready() -> void:
 		select_character(Vault.characters[0] as Dictionary)
 
 func _build_columns() -> void:
-	# 1. Left Column (292px): Faction Filter Pills + Search + 128-Person Roster
+	# 1. Left Column (292px): Faction Filter Pills + Search + Canonical Roster
 	var col_l := VBoxContainer.new()
 	col_l.custom_minimum_size = Vector2(292, 0)
 	col_l.add_theme_constant_override("separation", 7)
@@ -74,7 +74,7 @@ func _build_columns() -> void:
 		_filter_buttons[fid] = fb
 
 	_search = LineEdit.new()
-	_search.placeholder_text = "Search 128 persons..."
+	_search.placeholder_text = "Search canonical persons..."
 	_search.text_changed.connect(_populate_list)
 	col_l.add_child(_search)
 
@@ -347,6 +347,8 @@ func _populate_list(query: String) -> void:
 	var q: String = query.strip_edges().to_lower()
 	for ch_v: Variant in Vault.characters:
 		var ch: Dictionary = ch_v as Dictionary
+		if bool(ch.get("hiddenUntilEvidence", false)) and not bool(CampaignState.six_character_cycle.get("warden_identity_known", false)):
+			continue
 		var cid: String = str(ch.get("id", ""))
 		var cname: String = str(ch.get("name", ""))
 		var pid: String = str(ch.get("polityId", ""))
@@ -406,14 +408,16 @@ func _refresh_active_row_highlight() -> void:
 	_highlighted_cid = active_id
 
 func select_character(ch: Dictionary) -> void:
+	if bool(ch.get("hiddenUntilEvidence", false)) and not bool(CampaignState.six_character_cycle.get("warden_identity_known", false)):
+		return
 	_active_char = ch
 	_refresh_active_row_highlight()
 
 	var cid: String = str(ch.get("id", ""))
 	var cname: String = str(ch.get("name", ""))
-	var loc_id: String = str(ch.get("locationId", "blackthorne_keep"))
-	var loc_rec: Dictionary = Vault.settlements_by_id.get(loc_id, {}) as Dictionary
-	var loc_name: String = str(loc_rec.get("name", "Blackthorne Keep"))
+	var loc_id: String = str(ch.get("locationId", "")).strip_edges()
+	var loc_rec: Dictionary = Vault.settlements_by_id.get(loc_id, {}) as Dictionary if not loc_id.is_empty() else {}
+	var loc_name: String = str(loc_rec.get("name", "Location Not Recorded"))
 	var trust_val: int = int(CampaignState.call("get_character_trust", cid)) if CampaignState.has_method("get_character_trust") else (100 if cid == "eldar_garamov" else 72)
 
 	_lbl_name.text = cname.to_upper()

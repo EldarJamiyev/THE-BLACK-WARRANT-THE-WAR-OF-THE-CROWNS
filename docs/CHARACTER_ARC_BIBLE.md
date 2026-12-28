@@ -593,3 +593,26 @@ The seven sovereign tracks remain distinct: Garam's northern watch and levies; A
 The Elector tracks remain distinct: Aurelian's sanctuary and independent Church process; Cedric Ashbourne's house mandates and shield obligations; Valric Thornwall's village and patrol mandate; Elsbeth Goldmere's grain stock, contracts and convoy access; Othmar's enforceable neutrality; Oswin Ironholt's fuel, labour and foundry deliveries; Lysa Quill's municipal mandates and charter enforcement.
 
 **Authorial and runtime boundaries:** the new viewpoint prose is routed as author-only supplemental history. It does not enter NPC memory, dialogue prompts or starting relationships. The campaign arc choices create attributed decision-ledger entries only; they do not automatically cast a vote, ratify a treaty, transfer authority, change a border, create a unit, promise a delivery or settle the High Throne. Existing seven-axis directed relationships and evidence/knowledge rules remain authoritative. Existing profiles, roles, canon anchors, chronology and all player-dependent outcomes remain unchanged.
+
+
+## Supplemental Character Story Cycle LVII — The Winter Ledger
+
+### Dame Seraphine Ashford — the readiness of the Iron Hoof
+Seraphine's winter arc tests the difference between an elite heavy-cavalry roster and mounts actually fit for a march. She may order a horse-by-horse audit, negotiate bounded Steppe water/grazing access through Tumar Bek, or hold lancers back from Severan Korr's prepared ground. Roderic Vale retains cavalry-arm command; Aldwin Crowe retains field deployment. The 360–420 campaign-mount and 3–4 tonne/day fodder figures remain planning assumptions to reconcile, never a new establishment or a debit from human grain.
+
+### Princess Amara Garam — the granary with two doors
+Amara distinguishes stored, pledged, seed, spoiled and physically deliverable grain while Rimegard patrons, Arcten Varr and Darius Varkhan press competing views of northern security and the Second Garamov Compact. Her arc offers audited records and contracts, not a magical harvest, automatic Domain supply or prewritten treaty.
+
+### Zarek Shivergaol — the Bitterglass Custody Warden
+Zarek is the author-known name of the concealed former Bitterglass Warden. He knowingly signed an irregular transfer and certified a corrected custody register, making him complicit in the concealment; he did not kill or witness the killing of Elira and cannot testify beyond his own observation. The player sees no name until two existing evidence fragments are matched against an independent Rimegard duty return by choice. His dossier, parley and testimony remain evidence-gated; survival does not establish innocence or conviction.
+
+### Lord Corvin Garamov — the collateral name
+Corvin's private crisis at Eldar's age twenty-two remains private. He is behind Serella in the Dynastic Register, not a rival heir by default. Pell and Nhal exploit small credit arrangements and wounded status; the actual account must be authenticated without invented amounts, parentage or treason.
+
+### Captain Torren Reed — the blind fog
+Torren investigates patrol buckles deliberately stacked at a cairn and competing forest blazes. He distinguishes paid diversion from lawful or necessary local timber, charcoal and salt access. Scouting remains inside existing billets; the buckles do not prove death, desertion or a new route.
+
+### Sela Fen — seven lengths of clean linen
+Sela's triage depends on clean linen, water, fuel, time and labour for collection, washing, boiling, drying and inspection. Maelin, Garran and Aurelian retain separate jurisdictions. A medical ledger records injury and treatment; it does not promise survival, settle a feud or grant sanctuary.
+
+**Runtime boundary:** one six-stage player-choice chain begins Day 36 after the Halvar chain and advances in five-day intervals. It uses the existing CampaignState dispatch, Chronicle, Archive, parley and v6 save paths. It creates no stock, troop, road, tariff change, trust delta, treaty, legal ruling or predetermined end.
