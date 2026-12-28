@@ -1,7 +1,7 @@
 extends GutTest
 ## Regression coverage for the six-stage Mahir Qadren–Lucien Veyne Black Stair rivalry.
 
-func test_black_stair_rivalry_waits_for_prior_dispatches_and_resolves_six_costed_stages() -> void:
+func test_black_stair_rivalry_preserves_six_original_costed_stages_and_resolves_six_followup_stages() -> void:
 	var backup: Dictionary = CampaignState.serialize_state()
 	var offers: Array[Dictionary] = []
 	var capture := func(dispatch: Dictionary) -> void:
@@ -266,9 +266,11 @@ func test_black_stair_followup_dialogue_preserves_role_and_privacy_boundaries() 
 	assert_true(tristan.contains("Harlan"))
 	var isolde: String = CampaignState.generate_offline_parley_reply(Vault.characters_by_id.get("isolde_fenwick", {}), "Discuss the Black Stair campaign", "black_stair_rivalry")
 	assert_true(isolde.contains("Elowen"))
+	assert_true(isolde.contains("Red Thaw"))
 	var mathias: String = CampaignState.generate_offline_parley_reply(Vault.characters_by_id.get("mathias_wrenford", {}), "Discuss the Black Stair campaign", "black_stair_rivalry")
 	assert_true(mathias.contains("Garran"))
 	assert_true(mathias.contains("Ysabet"))
+	assert_true(mathias.contains("Arveth II"))
 	var rhela: String = CampaignState.generate_offline_parley_reply(Vault.characters_by_id.get("rhela_taryn", {}), "Discuss the Black Stair campaign", "black_stair_rivalry")
 	assert_true(rhela.contains("Troutmarket"))
 	assert_true(rhela.contains("jurisdiction"))
