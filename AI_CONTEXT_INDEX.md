@@ -42,6 +42,16 @@ The chain first becomes eligible on Day 60 after the seven-stage Halvar Reckonin
 
 The chain is first eligible on Day 33 after the seven-stage Halvar Reckoning; its follow-up is no earlier than two days after the first decision. It gates the later Valedorn, Four Ledgers and Black Stair dispatches so the open choice is not overwritten. Aliya remains the named First Civil Regent under the Standing Regency Writ, but its incapacity/imprisonment or fourteen-day absence-and-unreachability trigger is not presumed active in this story. The player makes any sovereign reserve decision; Aliya sets civil terms, Serella preserves the record, existing store officers retain physical custody and Ysabet retains treasury spending authority. They are genuine friends, not rivals. Only a selected 8-tonne release debits the existing shared reserve; a dispatch is not a delivery, and an acknowledgement never replenishes stock. Save version stays 6; saves already at or beyond Day 33 migrate without retroactive interruption. Do not add a second grain pool, route, unit, treaty, vote, relationship score or accusation.
 
+## Aurelian IX–Halric Sorne / The Question Beneath the Sanctuary
+- **Authoritative conditional story architecture:** `manuscript/character-development/expanded-journeys/54-the-question-beneath-the-sanctuary.md`
+- **Three-stage CampaignState dispatch, obligation/choice memory, v6 save migration and offline parley:** `black_warrant_godot/scripts/campaign_state.gd` (`sanctuary_cold_war`)
+- **In-game Archive record:** `black_warrant_godot/data/story_cards.json` (`ext_1073`)
+- **Character dossier links:** `black_warrant_godot/data/characters.json` (`aurelian_ix`, `halric_sorne`); `CHARACTER_GUIDE.md`
+- **Relationship and voice guidance:** `docs/CHARACTER_ARC_BIBLE.md`, `docs/CHARACTER_RELATIONSHIP_MATRIX.md`, `docs/CHARACTER_VOICE_BIBLE.md`, `docs/CHARACTER_VOICE_GUIDE.md`
+- **Regression coverage:** `black_warrant_godot/tests/test_sanctuary_cold_war.gd`
+
+The chain tests ecclesiastical sanctuary against the independent High Court through the existing Frostgate Outer Hall, a non-self-authenticating Field Names fragment and a private courier exchange. Halric's question about where God was during Garamov's suffering genuinely angers Aurelian, but their cold war remains personal. The claimant's guilt, sanctuary charter, document provenance and Court jurisdiction remain separate and unresolved. Do not add a Domain-scale war, Church–Domain bloc, Elector vote, automatic relationship delta, forced verdict or reconciliation, new NPC, location, route, office or save schema.
+
 ## Task-to-File Navigation
 | Domain | Primary Files |
 |---|---|
