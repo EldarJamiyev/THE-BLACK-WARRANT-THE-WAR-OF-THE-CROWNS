@@ -1,6 +1,12 @@
 extends GutTest
 ## Regression coverage for the location-gated, save-compatible War of the Four Ledgers.
 
+func _find_goldmere_convoy() -> Dictionary:
+	for party: Dictionary in CampaignState.party_manager.parties:
+		if str(party.get("id", "")) == "caravan_goldmere_grain":
+			return party
+	return {}
+
 func test_three_stage_chain_respects_time_location_cost_and_physical_receipt() -> void:
 	var backup: Dictionary = CampaignState.serialize_state()
 	var offers: Array[Dictionary] = []
@@ -16,11 +22,7 @@ func test_three_stage_chain_respects_time_location_cost_and_physical_receipt() -
 	CampaignState.electors_pledged = 1
 	CampaignState.four_ledgers_state = CampaignState._default_four_ledgers_state()
 	CampaignState._apply_four_ledgers_route_flow()
-	var convoy_party: Dictionary = {}
-	for party: Dictionary in CampaignState.party_manager.parties:
-		if str(party.get("id", "")) == "caravan_goldmere_grain":
-			convoy_party = party
-			break
+	var convoy_party: Dictionary = _find_goldmere_convoy()
 	assert_false(convoy_party.is_empty(), "The existing Goldmere grain convoy must remain in the living world-party simulation.")
 	assert_true(absf(float(convoy_party.get("speed", 0.0)) - 0.065 * 0.35) < 0.0001)
 	CampaignState.halvar_reckoning["pending_stage"] = -1
@@ -47,6 +49,8 @@ func test_three_stage_chain_respects_time_location_cost_and_physical_receipt() -
 	CampaignState.four_ledgers_state = CampaignState._default_four_ledgers_state()
 	assert_true(CampaignState.deserialize_state(pending_save))
 	assert_eq(int(CampaignState.four_ledgers_state.get("pending_stage", -1)), 0)
+	convoy_party = _find_goldmere_convoy()
+	assert_false(convoy_party.is_empty(), "The loaded campaign must restore the existing convoy record.")
 	CampaignState.offer_four_ledgers_dispatch()
 	assert_eq(offers.size(), 0, "A pending dispatch must not duplicate after save/load.")
 
@@ -129,6 +133,9 @@ func test_three_stage_chain_respects_time_location_cost_and_physical_receipt() -
 	assert_true(CampaignState.deserialize_state(completed_save))
 	assert_eq(int(CampaignState.four_ledgers_state.get("delivered_tonnes", 0)), 640)
 	assert_eq(CampaignState.winter_grain_t, completed_grain)
+	convoy_party = _find_goldmere_convoy()
+	assert_false(convoy_party.is_empty(), "The completed save must retain the existing convoy.")
+	assert_true(absf(float(convoy_party.get("speed", 0.0)) - 0.065 * 0.83) < 0.0001, "Save loading must reapply the recorded corridor flow to the living grain convoy.")
 	var restored_convoy_speed: float = -1.0
 	for party: Dictionary in CampaignState.party_manager.parties:
 		if str(party.get("id", "")) == "caravan_goldmere_grain":
