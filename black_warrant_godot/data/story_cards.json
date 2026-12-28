@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "total": 1067,
+  "total": 1068,
   "cards": [
     {
       "id": 1,
@@ -12696,6 +12696,24 @@
       ],
       "recordKind": "confidential-campaign-inquiry",
       "visibility": "confidential"
+    },
+    {
+      "id": "ext_1058",
+      "tier": "extended",
+      "title": "The Iron Trinity — Six Winters of Blood Debt",
+      "type": "Pre-Campaign Rivalry and Playable Campaign Dispatch",
+      "keys": "iron_trinity, darius_varkhan, roderic_vael, eldar_garamov, six winters, blood debt, Winter Axle, Broken Standards, Frostgate, Map Within the Order, road mandate, Campaign Day 13",
+      "entry": "PRE-CAMPAIGN HISTORICAL DOSSIER — THE IRON TRINITY. Darius Varkhan and Roderic Vael have contested continental command and military authority for six winters before Campaign Day 1; Eldar Garamov is the third sovereign, not either man's subordinate. The sequence includes the Winter Axle dispute, rival military displays, one confirmed death at an unnamed frontier crossing with no established responsible commander or wider casualty total, the disputed Broken Standards reports, the established 10,000-person Frostgate coalition with House Vael's 5,500-veteran core, and the succession-era consultation in The Map Within the Order. Darius's empire, Roderic's claimant force and Eldar's Black Banner retain their distinct strengths and limits. No unproved attribution is made to Veyr/Salk, Vhalzareth, the Severed Legions or the Veiled Court. Playable consequence: Campaign Day 13 presents Odran Voss's sealed road dossier; the player may fund a joint evidence review, improve existing frontier readiness or reject both unilateral command claims. The choice is saved and informs subsequent parley but does not predetermine the Day 35 Ashen war, Day 58 Vael campaign, any casualty, treaty or Elector vote.",
+      "entityIds": [
+        "darius_varkhan",
+        "roderic_vael",
+        "eldar_garamov",
+        "odran_voss"
+      ],
+      "locationIds": [
+        "blackthorne_keep"
+      ],
+      "recordKind": "campaign-story-architecture"
     }
   ]
 }
