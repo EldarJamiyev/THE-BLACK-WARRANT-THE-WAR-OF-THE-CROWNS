@@ -39,7 +39,7 @@ A chapter is registered as complete only when its current file exists on main, e
 | [27 — Ilyan Serat — The Price of a Final Word](./27-ilyan-serat-the-price-of-a-final-word.md) | Ilyan Serat | 11,305 | complete |
 | [28 — Jarl Haldor Skarn — The Harbour That Remains Open](./28-haldor-skarn-the-harbour-that-remains-open.md) | Jarl Haldor Skarn | 14,390 | complete |
 
-**Current register total:** 30/30 files meet the 10,001-word minimum; **393,580** whitespace-delimited words across the 30 registered chapter files; 0 missing and 0 below threshold. Counts are recorded from the post-expansion UTF-8 Markdown files.
+**Current register total:** 30/30 files meet the 10,001-word minimum; **393,589** whitespace-delimited words across the 30 registered chapter files; 0 missing and 0 below threshold. Counts are recorded from the post-expansion UTF-8 Markdown files.
 
 **Aldwin companion note:** Chapter 15B is a separate personal-life viewpoint expansion. It complements, and does not replace or rewrite, Chapter 15's established founding, recruitment and institutional-memory account.
 
