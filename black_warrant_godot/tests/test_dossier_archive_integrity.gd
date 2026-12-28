@@ -566,7 +566,6 @@ func test_odran_severic_counter_watch_dispatch_records_choices_and_save_state() 
 		var elector_before: int = CampaignState.electors_pledged
 		var readiness_before: int = CampaignState.watch_station_readiness
 		var trust_before: int = CampaignState.get_character_trust("odran_voss")
-		var chronicle_start: int = CampaignState.chronicle.size()
 		CampaignState.resolve_dispatch_choice(chosen)
 		assert_eq(str(CampaignState.rivalry_state.get("odran_nhal_response", "")), str(case_v["response"]))
 		assert_eq(CampaignState.treasury_sm, treasury_before - int(case_v["cost"]))
