@@ -522,25 +522,25 @@ func _open_halvar_reckoning_screen() -> void:
 	var started: bool = bool(reckoning.get("started", false))
 	var status_label := Label.new()
 	if started and stage < 7:
-		status_label.text = "STAGE %02d / 07 · %s" % [stage + 1, str(reckoning.get("status", "active")).to_upper()]
+		status_label.text = "PRE-OPENING STORY ARCHIVE · CLOSED AT CAMPAIGN DAY 1"
 	elif stage >= 7:
-		status_label.text = "ROUTE SELECTED · THE HUNT REMAINS OPEN"
+		status_label.text = "PRE-OPENING STORY ARCHIVE · OUTCOME DEPENDS ON ESTABLISHED CANON"
 	else:
-		status_label.text = "AWAITING THE DAY-15 OUTER-ROAD REPORT"
+		status_label.text = "PRE-OPENING STORY ARCHIVE · UNRESOLVED BRANCHES REMAIN UNRESOLVED"
 	UITokens.style_serif_label(status_label, 13, UITokens.PROMO_AMBER, true)
 	identity.add_child(status_label)
 	var overview := Label.new()
-	overview.text = "The Unpardoned are fifteen independent people, including Halvar. Their oath keeps them outside the surveyed Domain until Harrow is dead. Eldar's assistance is covert, voluntary and never a command over his uncle."
+	overview.text = "The Ice-and-Blood Reckoning is pre-Campaign Day 1 story material. Halvar and the fifteen-person Unpardoned remain independent outside the surveyed Domain; Eldar's assistance is covert, voluntary and never a command over his uncle. No authored dispatch follows Aldric's death."
 	overview.autowrap_mode = TextServer.AUTOWRAP_WORD
 	UITokens.style_serif_label(overview, 15, UITokens.INK_MUTED)
 	identity.add_child(overview)
 	var next_event := Label.new()
 	if stage < 7 and started:
-		next_event.text = "NEXT: %s · earliest campaign day %d" % [CampaignState.get_halvar_reckoning_stage_name(stage), int(reckoning.get("next_offer_day", 0))]
+		next_event.text = "TIMELINE: Seven movements before Campaign Day 1; exact historical dates remain unassigned."
 	elif stage < 7:
-		next_event.text = "NEXT: The White Toll · earliest campaign day 14"
+		next_event.text = "TIMELINE: Seven movements before Campaign Day 1; no post-opening dispatch."
 	else:
-		next_event.text = "DIRECTION: %s" % str(reckoning.get("path", ""))
+		next_event.text = "BRANCH RECORD: %s · HISTORICAL CHOICE ONLY" % str(reckoning.get("path", "unresolved")).replace("_", " ").to_upper()
 	UITokens.style_serif_label(next_event, 13, UITokens.INK_DARK, true)
 	identity.add_child(next_event)
 
@@ -616,7 +616,7 @@ func _open_halvar_reckoning_screen() -> void:
 	var history: Array = reckoning.get("resolved_events", []) as Array
 	if history.is_empty():
 		var empty_label := Label.new()
-		empty_label.text = "No decision has been made. The Day-1 campaign state remains unchanged until the external report reaches Blackthorne."
+		empty_label.text = "The authored branches remain conditional. No post-opening report or dispatch occurs; the playable campaign begins at this boundary."
 		empty_label.autowrap_mode = TextServer.AUTOWRAP_WORD
 		UITokens.style_serif_label(empty_label, 13, UITokens.INK_MUTED)
 		root.add_child(empty_label)
@@ -626,8 +626,7 @@ func _open_halvar_reckoning_screen() -> void:
 				continue
 			var event: Dictionary = event_v as Dictionary
 			var event_line := Label.new()
-			event_line.text = "DAY %02d · %s · %s" % [
-				int(event.get("day", 0)),
+			event_line.text = "PRE-OPENING · %s · %s" % [
 				CampaignState.get_halvar_reckoning_stage_name(int(event.get("stage", 0))).to_upper(),
 				str(event.get("choice", "")).replace("_", " ").to_upper()
 			]
@@ -651,7 +650,6 @@ func _enter_campaign() -> void:
 	world_3d.focus_settlement(CampaignState.player_location_id, false)
 	AudioManager.play_mood("campaign")
 	_sync_world_labels_visibility()
-	CampaignState.offer_halvar_reckoning_dispatch(true)
 
 func _on_nav_selected(tab_id: String) -> void:
 	campaign_hud.set_active_nav(tab_id)
