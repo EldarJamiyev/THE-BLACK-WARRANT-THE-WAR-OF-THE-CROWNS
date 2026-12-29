@@ -1,10 +1,13 @@
 # LV — The Weir and the Ford
 
+> **Timeline boundary:** This volume is pre-Campaign Day 1 narrative material. Former post-opening Campaign Day numbers, first-eligible dates and runtime intervals are retired editorial staging labels, not in-world dates or future dispatches. Preserve every scene, choice branch, material detail and unresolved outcome in its existing order; no unchosen branch becomes canon, and nothing is narrated or dispatched after the game opens.
+
+
 **Story type:** Three-stage, player-contingent campaign narrative and evidence chain  
 **Characters:** Empress Talia Ordel; River Marshal Jorin Vass; High Steward Cassander Ordel; Great Khan Arslan Temur; Saran Temur; Tumar Bek. Hesper Vane's previously established lock-and-gauge observations remain technical testimony only.  
-**Runtime:** Three location-gated Godot dispatches; first eligible on Campaign Day 108, with later offers at least four campaign days after the preceding decision  
+**Former runtime:** Three location-gated Godot dispatches; the former Day-108 and four-day unlocks are retired. The three stages remain pre-opening conditional narrative in the existing location order.  
 **Archive:** `ext_1074`  
-**Chronology:** Campaign Day 108 onward, after the Day 107 demand that begins the War of the Northern Pastures  
+**Chronology:** Before Campaign Day 1; exact dates unassigned. The former Day-107/108+ chronology and runtime intervals are retired staging labels.  
 **Status:** Conditional campaign architecture. No event is a fixed outcome until the player receives and resolves its dispatch.
 
 ## 1. The two records
@@ -19,7 +22,7 @@ The comparison is institutional, not geographical. The Crown Sluice-Gates do not
 
 ## 2. The pressure after Day 107
 
-The sealed demand from Great Khan Arslan Temur reaches Blackthorne Keep on Campaign Day 107 through Saran Temur and Tumar Bek. It claims Red Grass Reach, Horsewind Plain and Saltpan Run, along with water rights at Eastwind Spring, Greyglass Well, Tumar's Ford and Saran's Cistern. Tumar refuses to certify the demand as a lawful shared-use compact. Khasar Tegin is ordered to secure Eastwind Ridge, the Steppe's forward relay fort and courier road.
+In the conditional pre-opening sequence, the sealed demand from Great Khan Arslan Temur reaches Blackthorne Keep before Campaign Day 1 (exact date unassigned) through Saran Temur and Tumar Bek. It claims Red Grass Reach, Horsewind Plain and Saltpan Run, along with water rights at Eastwind Spring, Greyglass Well, Tumar's Ford and Saran's Cistern. Tumar refuses to certify the demand as a lawful shared-use compact. Khasar Tegin is ordered to secure Eastwind Ridge, the Steppe's forward relay fort and courier road.
 
 The formal cause and military sequence of the War of the Northern Pastures remain governed by the existing campaign register and war systems. This story does not replace the Day 107 cause, revise the Day 114 or Day 121 battle schedule, or decide the result of a battle. It asks what the rulers and the player can know about water access while the territorial and military dispute continues.
 
@@ -29,7 +32,7 @@ A claim to a water source is not the same as a measured queue. A measured queue 
 
 ### Stage 0 — The Gauge at Tiravel
 
-**Earliest offer:** Campaign Day 108  
+**Former trigger:** Day 108 (retired; pre-opening scene order retained)  
 **Required player location:** Tiravel
 
 Jorin places two river-staff readings beside a barge-draft copy and the Crown Sluice-Gates release book. The marks may be accurate, but they were taken at different bends and hours. The copied depth has no named witness. Cassander Ordel wants the works paid and the next convoy dispatched; Talia refuses to make a release promise that could leave a downstream ferry landing short. Hesper Vane's existing lock-house knowledge can explain how the apparatus works, but technical familiarity does not make her a sovereign water authority.
@@ -85,7 +88,7 @@ These pressures do not force a scripted reconciliation. Talia can accept a measu
 The Godot chain uses the existing CampaignState dispatch, smart pause, treasury, Chronicle and save/load pathways. It adds one bounded state object, one Archive record and a short obligation ledger. The evidence-quality value is derived from the two recorded player choices: a paired audit or witnessed queue roll provides stronger evidence than a limited trial or partial hearing. It is a measure of record quality, not a measurement of tonnes or water volume.
 
 The live sequence is location-gated:
-- Campaign Day 108 onward at the existing settlement `tiravel`.
+- Pre-opening scene at the existing settlement `tiravel`; no campaign-day unlock remains.
 - At least four days after the first decision at the existing settlement `ordu_tengir`.
 - At least four days after the second decision at the existing settlement `blackthorne_keep`.
 
