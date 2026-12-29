@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "total": 1100,
+  "total": 1101,
   "cards": [
     {
       "id": 1,
@@ -13384,6 +13384,22 @@
         "mira_solen",
         "edwyn_marr",
         "gideon_marches"
+      ],
+      "locationIds": [],
+      "recordKind": "historical-biography",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1100",
+      "tier": "extended",
+      "title": "The Left Hand and the Second Signature — The Garamov Reckoning",
+      "type": "Historical Biography · Three Garamov Dossiers · Pre-Campaign Past-History Collection",
+      "keys": "The Left Hand and the Second Signature; The Garamov Reckoning; Provost Serad Veyl; Serella Garamov; Eldar Garamov; Toğrul Garamov; Bitterglass Custody Warden; the wrist that remained; public sentence; second signature; custody register; Elira Garamov; Bastian Harrow; historical biography; family injury; judicial punishment; private revenge; evidence gate; no campaign event",
+      "entry": "THE LEFT HAND AND THE SECOND SIGNATURE\nTHE GARAMOV RECKONING · THREE EXISTING FAMILY DOSSIERS · PRE-CAMPAIGN HISTORY\n\nThis retrospective record connects the occupation-era injury to Serella Garamov, the reopened High Court's sentence against Provost Serad Veyl, Elira Garamov's death in Bitterglass custody, and Toğrul Garamov's later private revenge against the Bitterglass Custody Warden. It is a historical account, not a new campaign event.\n\nI. THE WRIST THAT REMAINED — Serad Veyl fractured Serella's left wrist during occupation-era interrogation. The injury left lasting stiffness and practical costs in prolonged writing and cold-weather work. Serella adapted her methods without surrendering her independence, judgement or role in the House. Punishment did not restore the wrist, and neither brother may claim her forgiveness or approval on her behalf.\n\nII. THE PUBLIC SENTENCE — At Eldar's age twenty, after the recovery of Blackthorne Keep, Serad was captured alive, tried publicly in the reopened High Court and lawfully sentenced under the First Compact. The established method is now fixed: Serad's left hand was severed at the wrist, followed by beheading. Eldar personally carried out the court's sentence. The punishment was far more final than the injury that had prompted it; the exact calendar date and any further ritual remain unassigned. This judgment did not make Serad responsible for Elira's later death or for the separate Bitterglass custody chain.\n\nIII. THE SECOND SIGNATURE — Elira was killed by remaining Arveth loyalists during a Bitterglass custody transfer ordered by Bastian Harrow. The Custody Warden knowingly signed an irregular transfer and later certified a correction that made the sequence appear continuous. He did not physically kill Elira and did not witness her killing. His responsibility is the act of signing and certifying; his evidence cannot establish the final physical act, the exact transfer site or every link in the chain.\n\nIV. THE BLACK THORN'S REPRISAL — After Elira's death and before Campaign Day 1, Toğrul encountered the officer known in the surviving account as the Bitterglass Custody Warden. Toğrul inflicted a deliberate, sadistic and non-fatal assault, targeting the hand used for the custody signatures. The injury permanently impaired fine grip and reliable handwriting. The Warden survived and escaped back into Harrow's remaining protection. Toğrul's violence was private revenge, not a court sentence and not a reliable method of obtaining testimony. It does not prove that the Warden killed Elira.\n\nV. THE SEALED IDENTITY — The Warden's personal name remains withheld in this public Archive record. Player identification still requires the existing two-source check: two existing evidence fragments, an independently held Rimegard duty return and the player's authorization. The assault does not satisfy that gate, create a murder verdict or authenticate the fragmentary Field Names Ledger. The Warden remains alive in Rimegard at Campaign Day 1 and unresolved at the end of the Day-32 Ice-and-Blood Reckoning.\n\nThe histories distinguish public justice from private violence, physical injury from administrative complicity, command authority from a subordinate's signature, and a surviving record from proof of an unseen act. No present-day encounter, quest, mission, standalone campaign event, dispatch, player choice, relationship change, NPC memory or save-state mutation is created. The existing dossier and Royal Archive renderers expose this read-only history.",
+      "entityIds": [
+        "eldar_garamov",
+        "serella_garamov",
+        "togrul_garamov"
       ],
       "locationIds": [],
       "recordKind": "historical-biography",
