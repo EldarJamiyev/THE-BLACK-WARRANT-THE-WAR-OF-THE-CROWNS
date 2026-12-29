@@ -1,8 +1,11 @@
 # LXI — The Ten Witnesses
+
+> **Timeline boundary:** This volume is pre-Campaign Day 1 narrative material. Former post-opening Campaign Day numbers, first-eligible dates and runtime intervals are retired editorial staging labels, not in-world dates or future dispatches. Preserve every scene, choice branch, material detail and unresolved outcome in its existing order; no unchosen branch becomes canon, and nothing is narrated or dispatched after the game opens.
+
 ## Ten lives measured against ten obligations
 
 **Manuscript type:** Conditional campaign character cycle; ten independent three-stage arcs, linked only where the existing campaign already supplies an evidentiary predecessor.  
-**Chronology:** Player-contingent after Campaign Day 190; opening dates are staggered across Days 190–226. A stage becomes history only after the player reaches its location and selects a choice.  
+**Chronology:** Pre-Campaign Day 1 conditional story sequence. Former Campaign Day 190 and Days 190–226 are retired runtime staging labels; each branch remains unresolved until independently fixed by pre-opening evidence.  
 **Runtime:** Existing Godot sovereign dispatch, Chronicle, Archive and save-version-6 state.  
 **Status:** New story architecture and gameplay integration. The save format is extended additively; no version bump or retroactive old-save event is created.
 
