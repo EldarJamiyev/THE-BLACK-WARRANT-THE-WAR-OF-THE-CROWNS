@@ -26,7 +26,18 @@ const IVORY_MUTED := Color(0.722, 0.675, 0.608, 1.0)     # #B8AC9B Secondary Gol
 # 5% Restraint & Authority (Wax Crimson & Status Tones)
 const WAX_CRIMSON := Color(0.475, 0.184, 0.196, 1.0)     # #792F32
 const WAX_CRIMSON_HOV := Color(0.580, 0.224, 0.239, 1.0)
-const STATUS_READY := Color(0.357, 0.522, 0.369, 1.0)
+const STATUS_READY := Color(0.416, 0.761, 0.455, 1.0)    # #6AC274 (>= 8.1:1 on dark oak/slate)
+const STATUS_READY_VELLUM := Color(0.118, 0.337, 0.149, 1.0) # #1E5626 (>= 5.4:1 on vellum well)
+const ALERT_CORAL := Color(0.957, 0.541, 0.510, 1.0)     # #F48A82 (>= 7.8:1 on dark oak chips)
+
+# High-Contrast Semantic Tokens (WCAG AA/AAA Verified)
+const PROMO_AMBER := Color(0.478, 0.275, 0.0, 1.0)       # #7A4600 (>= 6.6:1 on parchment pill)
+const PARCHMENT_PILL := Color(0.957, 0.929, 0.878, 1.0)  # #F4EDE0 crisp parchment badge backing
+const DILEMMA_INK := Color(0.949, 0.906, 0.827, 1.0)     # #F2E7D3 (>= 8.8:1 crimson, 13.0:1 dark oak)
+const DILEMMA_BG_DARK := Color(0.169, 0.122, 0.098, 1.0) # #2B1F19
+const DILEMMA_BG_CRIMSON := Color(0.431, 0.141, 0.153, 1.0) # #6E2427
+const TELEMETRY_BG := Color(0.051, 0.043, 0.035, 0.92)   # #0D0B09 dark oak/obsidian translucent backing
+const TELEMETRY_INK := Color(0.969, 0.933, 0.859, 1.0)   # #F7EEDB (>= 17.0:1 on obsidian backing)
 
 static var _font_display: FontFile = null
 static var _font_display_tracked: FontVariation = null
@@ -199,6 +210,23 @@ static func build_global_theme() -> Theme:
 	th.set_stylebox("focus", "LineEdit", make_button_style(BLACK_IRON, BRASS_BRIGHT, 2))
 	th.set_color("font_color", "LineEdit", IVORY)
 	th.set_color("font_placeholder_color", "LineEdit", IVORY_MUTED)
+
+	# High-Contrast OptionButton & PopupMenu Dropdown Styling (>= 7.7:1 WCAG)
+	var pm_panel: StyleBoxFlat = make_button_style(IRON_OAK_DARK, BRASS, 1)
+	pm_panel.content_margin_left = 6
+	pm_panel.content_margin_right = 6
+	pm_panel.content_margin_top = 4
+	pm_panel.content_margin_bottom = 4
+	var pm_hov: StyleBoxFlat = make_button_style(WAX_CRIMSON, BRASS_BRIGHT, 1)
+	th.set_stylebox("panel", "PopupMenu", pm_panel)
+	th.set_stylebox("hover", "PopupMenu", pm_hov)
+	th.set_color("font_color", "PopupMenu", IVORY)
+	th.set_color("font_hover_color", "PopupMenu", Color("#FFFFFF"))
+	th.set_color("font_disabled_color", "PopupMenu", IVORY_MUTED)
+	th.set_color("font_color", "OptionButton", IVORY)
+	th.set_color("font_hover_color", "OptionButton", BRASS_BRIGHT)
+	th.set_color("font_pressed_color", "OptionButton", IVORY)
+	th.set_color("font_focus_color", "OptionButton", IVORY)
 
 	# Hammered-Brass HSlider Styling matching settings.jpeg
 	var sl_bg := StyleBoxFlat.new()
@@ -409,6 +437,60 @@ static func style_mono_label(lbl: Label, size_px: int, col: Color = IVORY) -> vo
 	lbl.add_theme_font_override("font", font_mono_tnum())
 	lbl.add_theme_font_size_override("font_size", size_px)
 	lbl.add_theme_color_override("font_color", col)
+
+static func make_parchment_pill_style() -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = PARCHMENT_PILL
+	sb.border_color = BRASS
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(3)
+	sb.content_margin_left = 8
+	sb.content_margin_right = 8
+	sb.content_margin_top = 2
+	sb.content_margin_bottom = 2
+	return sb
+
+static func make_dilemma_button_style(is_primary: bool, is_hover: bool = false, is_disabled: bool = false) -> StyleBoxFlat:
+	var bg_col: Color = DILEMMA_BG_CRIMSON if is_primary else DILEMMA_BG_DARK
+	if is_disabled:
+		bg_col = Color("#231A15")
+	elif is_hover:
+		bg_col = Color("#862C30") if is_primary else Color("#3E2D24")
+	var border_col: Color = BRASS_MUTED if is_disabled else (BRASS_BRIGHT if (is_primary or is_hover) else BRASS)
+	return make_button_style(bg_col, border_col, 2)
+
+static func apply_dilemma_button_style(btn: Button, is_primary: bool) -> void:
+	## Enforces WCAG >= 7.5:1 (#F2E7D3 ink on #2B1F19 / #6E2427 with brass border) across all dilemma button states.
+	if btn == null:
+		return
+	var bg_col: Color = DILEMMA_BG_CRIMSON if is_primary else DILEMMA_BG_DARK
+	btn.add_theme_stylebox_override("normal", make_dilemma_button_style(is_primary, false, false))
+	btn.add_theme_stylebox_override("hover", make_dilemma_button_style(is_primary, true, false))
+	btn.add_theme_stylebox_override("pressed", make_button_style(bg_col.darkened(0.15), BRASS_BRIGHT, 2))
+	btn.add_theme_stylebox_override("focus", make_dilemma_button_style(is_primary, true, false))
+	btn.add_theme_stylebox_override("disabled", make_dilemma_button_style(is_primary, false, true))
+	btn.add_theme_color_override("font_color", DILEMMA_INK)
+	btn.add_theme_color_override("font_hover_color", Color("#FFFFFF"))
+	btn.add_theme_color_override("font_pressed_color", DILEMMA_INK)
+	btn.add_theme_color_override("font_focus_color", DILEMMA_INK)
+	btn.add_theme_color_override("font_disabled_color", Color("#D8CCB8"))
+
+static func _srgb_channel_to_linear(c: float) -> float:
+	return c / 12.92 if c <= 0.04045 else pow((c + 0.055) / 1.055, 2.4)
+
+static func relative_luminance(col: Color) -> float:
+	return (
+		0.2126 * _srgb_channel_to_linear(clampf(col.r, 0.0, 1.0))
+		+ 0.7152 * _srgb_channel_to_linear(clampf(col.g, 0.0, 1.0))
+		+ 0.0722 * _srgb_channel_to_linear(clampf(col.b, 0.0, 1.0))
+	)
+
+static func wcag_contrast_ratio(fg: Color, bg: Color) -> float:
+	var l1: float = relative_luminance(fg)
+	var l2: float = relative_luminance(bg)
+	var hi: float = maxf(l1, l2)
+	var lo: float = minf(l1, l2)
+	return (hi + 0.05) / (lo + 0.05)
 
 static func format_int(n: int) -> String:
 	var s: String = str(abs(n))

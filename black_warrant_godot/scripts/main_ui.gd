@@ -114,24 +114,31 @@ func _instantiate_modular_ui() -> void:
 	tel_layer.layer = 95
 	add_child(tel_layer)
 	telemetry_overlay = TelemetryOverlay.new()
+	telemetry_overlay.bind_scene_roots([world_3d, keep_3d, battle_3d, duel_3d])
 	tel_layer.add_child(telemetry_overlay)
 	dev_console = DevConsole.new()
 	add_child(dev_console)
 
 	_fade_veil = ColorRect.new()
+	_fade_veil.z_index = 90
 	_fade_veil.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_fade_veil.color = Color(0.04, 0.03, 0.02, 0.0)
 	_fade_veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_fade_veil)
+
+func _exit_tree() -> void:
+	if _fade_tween != null and _fade_tween.is_valid():
+		_fade_tween.kill()
+		_fade_tween = null
 
 func _pulse_scene_fade() -> void:
 	if _automated_run or _fade_veil == null:
 		return
 	if _fade_tween != null and _fade_tween.is_valid():
 		_fade_tween.kill()
-	_fade_veil.color.a = 0.82
+	_fade_veil.color.a = 0.86
 	_fade_tween = create_tween()
-	_fade_tween.tween_property(_fade_veil, "color:a", 0.0, 0.34).set_trans(Tween.TRANS_SINE)
+	_fade_tween.tween_property(_fade_veil, "color:a", 0.0, 0.25).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 func _build_modal_shell() -> void:
 	modal_backdrop = ColorRect.new()
@@ -184,6 +191,9 @@ func _build_modal_shell() -> void:
 	var b_close := Button.new()
 	b_close.text = "Close (Esc)"
 	b_close.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
+	b_close.add_theme_stylebox_override("hover", UITokens.make_button_style(UITokens.WAX_CRIMSON_HOV, UITokens.BRASS_BRIGHT, 1))
+	b_close.add_theme_color_override("font_color", UITokens.DILEMMA_INK)
+	b_close.add_theme_color_override("font_hover_color", Color("#FFFFFF"))
 	b_close.pressed.connect(_close_modal)
 	hdr.add_child(b_close)
 
@@ -468,16 +478,8 @@ func _open_dispatch_modal(dispatch: Dictionary) -> void:
 		btn.disabled = CampaignState.treasury_sm < required_sm or CampaignState.winter_grain_t < required_grain or current_evidence < required_evidence
 		if btn.disabled:
 			btn.tooltip_text = "Insufficient resources or verified evidence for this choice."
-		# Parchment-ivory text on crimson / dark-oak fills; preserve the dispatch's high-contrast treatment.
-		var bg_col: Color = Color("#6E2427") if idx == 0 else Color("#2B1F19")
-		var hover_col: Color = Color("#862C30") if idx == 0 else Color("#3E2D24")
-		var border_col: Color = UITokens.BRASS_BRIGHT if idx == 0 else UITokens.BRASS
-		btn.add_theme_stylebox_override("normal", UITokens.make_button_style(bg_col, border_col, 2))
-		btn.add_theme_stylebox_override("hover", UITokens.make_button_style(hover_col, UITokens.BRASS_BRIGHT, 2))
-		btn.add_theme_stylebox_override("pressed", UITokens.make_button_style(bg_col.darkened(0.15), UITokens.BRASS_BRIGHT, 2))
-		btn.add_theme_color_override("font_color", Color("#F6ECDA"))
-		btn.add_theme_color_override("font_hover_color", Color("#FFFFFF"))
-		btn.add_theme_color_override("font_pressed_color", Color("#F6ECDA"))
+		# GATE1F_HIGH_CONTRAST_DISPATCH_BTN: Enforce WCAG >= 7.5:1 (#F2E7D3 ink on #2B1F19 / #6E2427 with brass border).
+		UITokens.apply_dilemma_button_style(btn, idx == 0)
 		btn.add_theme_font_size_override("font_size", 15)
 		btn.pressed.connect(func() -> void:
 			CampaignState.resolve_dispatch_choice(ch)
@@ -525,7 +527,7 @@ func _open_halvar_reckoning_screen() -> void:
 		status_label.text = "ROUTE SELECTED · THE HUNT REMAINS OPEN"
 	else:
 		status_label.text = "AWAITING THE DAY-15 OUTER-ROAD REPORT"
-	UITokens.style_serif_label(status_label, 13, UITokens.BRASS, true)
+	UITokens.style_serif_label(status_label, 13, UITokens.PROMO_AMBER, true)
 	identity.add_child(status_label)
 	var overview := Label.new()
 	overview.text = "The Unpardoned are fifteen independent people, including Halvar. Their oath keeps them outside the surveyed Domain until Harrow is dead. Eldar's assistance is covert, voluntary and never a command over his uncle."
@@ -641,6 +643,7 @@ func _sync_world_labels_visibility() -> void:
 		labels_layer.visible = campaign_hud.visible and not modal_backdrop.visible and not keep_hud.visible and not battle_hud.visible and not title_screen.visible and not in_duel
 
 func _enter_campaign() -> void:
+	_pulse_scene_fade()
 	title_screen.visible = false
 	campaign_hud.visible = true
 	campaign_hud.set_active_nav("war_table")
@@ -855,6 +858,7 @@ func _launch_battle(enemy_name: String, biome_id: String = "") -> void:
 	_sync_world_labels_visibility()
 
 func _exit_battle() -> void:
+	_pulse_scene_fade()
 	if toast != null:
 		toast.dismiss_immediately()
 	battle_3d.end_battle_and_hide()
@@ -960,6 +964,7 @@ func _launch_duel(spec: Dictionary) -> void:
 	_sync_world_labels_visibility()
 
 func _exit_duel() -> void:
+	_pulse_scene_fade()
 	if toast != null:
 		toast.dismiss_immediately()
 	duel_3d.end_duel_and_hide()
@@ -1280,7 +1285,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed:
 		if event.keycode == KEY_QUOTELEFT:
 			Events.dev_console_toggled.emit(not dev_console.visible)
-		elif event.keycode == KEY_F12 or event.keycode == KEY_F3:
+		elif event.keycode == KEY_F12:
 			Events.telemetry_toggled.emit(not telemetry_overlay.visible)
 		elif event.keycode == KEY_ESCAPE:
 			if dev_console.visible: Events.dev_console_toggled.emit(false)

@@ -377,7 +377,7 @@ func refresh_state() -> void:
 		return
 	chip_treasury.set_value("%s SM" % UITokens.format_int(CampaignState.treasury_sm))
 	chip_treasury.tooltip_text = "Sovereign Treasury (Silver Marks)\nDaily Tax & Trade Yield: +185 SM/day\nUsed for grain convoys, Deep Reach surveys, levies & envoys."
-	var grain_col: Color = UITokens.WAX_CRIMSON_HOV if CampaignState.winter_grain_t < 600 else UITokens.IVORY
+	var grain_col: Color = UITokens.ALERT_CORAL if CampaignState.winter_grain_t < 600 else UITokens.IVORY
 	var daily_drain: int = 18 if CampaignState.is_winter else 11
 	var days_left: int = int(CampaignState.winter_grain_t / max(1, daily_drain))
 	chip_grain.set_value("%s t" % UITokens.format_int(CampaignState.winter_grain_t), grain_col)
