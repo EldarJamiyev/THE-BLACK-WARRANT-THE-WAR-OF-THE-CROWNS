@@ -252,3 +252,12 @@ The six histories connect independent records by their evidentiary limits, not b
 - **Regression:** `black_warrant_godot/tests/test_dossier_archive_integrity.gd` verifies the public Archive record, all ten dossier back-links, the five history cycles, protected Cassian-evidence exclusion and Rhela's source-backed biography.
 
 Volume LXVIII is retrospective biography and interconnected past-history only. It does not add scenes, present-day encounters, quests, missions, campaign dispatches, locations, campaign-state fields or Chronicle mutations. The dossier book already renders linked Archive records through `archiveRecordIds`; no parallel UI or story controller is introduced. Cassian's specific protected inquiry remains under its existing confidential evidence gate. Save version remains 6.
+
+## Volume LXX — The Things the Ledger Could Not Carry
+
+- **Authoritative retrospective collection:** `manuscript/character-development/expanded-journeys/70-the-things-the-ledger-could-not-carry.md`
+- **Existing runtime biographies:** `black_warrant_godot/data/characters.json` — Berric Kest, Deren Kaust, Albrecht Silvermint, Zahra al-Khalid, Freya Skarsdottir and Arven Talm.
+- **Player-facing Archive:** `black_warrant_godot/data/story_cards.json` — `ext_1094` through `ext_1097`, linked through existing `archiveRecordIds`.
+- **Regression:** `black_warrant_godot/tests/test_volume_lxx_historical_biographies.gd`, plus dossier, canon and cumulative Archive-count tests.
+
+Volume LXX is retrospective biography and past-history analysis only. The four public-safe Archive cards use the existing dossier-book renderer. No present-day scene, dispatch, quest, mission, campaign event, Chronicle mutation, relationship delta, NPC-memory injection, resource, character, location or save field is added. Berric retains Grey Pennon's final contract authority; Deren remains verifier and recommender. Edran and Tavren's completed Volume LXVII histories and Volume LXIX remain authoritative and are not duplicated. Save version remains 6.
