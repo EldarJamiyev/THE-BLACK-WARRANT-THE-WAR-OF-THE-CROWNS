@@ -1440,9 +1440,8 @@ func _spawn_eldar_and_court() -> void:
 
 	# Canonical Blackthorne Royal Court arranged in living conversational groups with strict >= 1.5m brazier & prop clearance!
 	var npcs: Array = [
-<<<<<<< HEAD
 		# Inner Sovereign Council & Paired Micro-Routines
-		["aliya_jamiyeva", "Aliya Jamiyeva", "Sovereign Consort", Vector3(-3.0, 0.0, -3.5), 24.0, Vault.get_character_glb("aliya_jamiyeva"), "", &"none", Color.WHITE, &"sculpted"],
+		["aliya_jamiyeva", "Aliya Garamov", "Grand Duchess · First Civil Regent", Vector3(-3.0, 0.0, -3.5), 24.0, Vault.get_character_glb("aliya_jamiyeva"), "", &"none", Color.WHITE, &"sculpted"],
 		["cedric_ravenshield", "Cedric Ravenshield", "Black Banner Marshal", Vector3(3.05, 0.0, -4.15), -40.0, Vault.get_character_glb("cedric_ravenshield"), "", &"none", Color.WHITE, &"sculpted"],
 		["kael_draven", "Ser Kael Draven", "Black Banner Officer", Vector3(4.35, 0.0, -4.95), 140.0, Vault.get_character_glb("kael_draven"), "", &"none", Color.WHITE, &"sculpted"],
 		["korvin_varga", "Korvin Varga", "Deep Reach Master Engineer", Vector3(-3.3, 0.0, -0.4), 48.0, Vault.get_character_glb("korvin_varga"), "", &"none", Color.WHITE, &"sculpted"],
@@ -1460,22 +1459,6 @@ func _spawn_eldar_and_court() -> void:
 		["seraphine_ashford", "Dame Seraphine Ashford", "Black Banner Officer", Vector3(-3.75, 0.0, 4.55), 72.0, Vault.get_character_glb("seraphine_ashford"), "", &"none", Color.WHITE, &"sculpted"],
 		["torren_reed", "Captain Torren Reed", "Banner Scoutmaster", Vector3(3.75, 0.0, 4.55), -72.0, Vault.get_character_glb("torren_reed"), "", &"none", Color.WHITE, &"sculpted"],
 		["aldwin_crowe", "Ser Aldwin Crowe", "Black Banner Officer", Vector3(8.15, 0.0, 7.65), -84.0, Vault.get_character_glb("aldwin_crowe"), "", &"none", Color.WHITE, &"sculpted"],
-=======
-		# Inner Sovereign Council flanking the War Table & Hearth
-		["aliya_jamiyeva", "Aliya Garamov", "Grand Duchess · First Civil Regent", Vector3(-3.0, 0.0, -3.5), 24.0, Vault.get_character_glb("aliya_jamiyeva"), "", &"none", Color.WHITE, &"sculpted"],
-		["cedric_ravenshield", "Cedric Ravenshield", "Black Banner Marshal", Vector3(3.0, 0.0, -3.5), -24.0, Vault.get_character_glb("cedric_ravenshield"), "", &"none", Color.WHITE, &"sculpted"],
-		["korvin_varga", "Korvin Varga", "Deep Reach Master Engineer", Vector3(-3.4, 0.0, -0.4), 48.0, Vault.get_character_glb("korvin_varga"), "", &"none", Color.WHITE, &"sculpted"],
-		["alistair_penrose", "Lord Alistair Penrose", "House Chancellor", Vector3(3.4, 0.0, -0.4), -48.0, Vault.get_character_glb("alistair_penrose"), "", &"none", Color.WHITE, &"sculpted"],
-		["serella_garamov", "Serella Garamov", "House Advisor", Vector3(-3.3, 0.0, -6.6), 18.0, Vault.get_character_glb("serella_garamov"), "", &"none", Color.WHITE, &"sculpted"],
-		["togrul_garamov", "Toğrul Garamov", "Personal Champion", Vector3(3.3, 0.0, -6.6), -18.0, Vault.get_character_glb("togrul_garamov"), "", &"none", Color.WHITE, &"sculpted"],
-		# Black Banner Senior Commanders & Officers along East/West Nave (>=2.3m separation)
-		["roderic_vale", "Lord Roderic Vale", "Banner Cavalry Commander", Vector3(-4.4, 0.0, 2.2), 64.0, Vault.get_character_glb("roderic_vale"), "", &"none", Color.WHITE, &"sculpted"],
-		["garrick_morn", "Lord Garrick Morn", "Banner Provost Marshal", Vector3(4.4, 0.0, 2.2), -64.0, Vault.get_character_glb("garrick_morn"), "", &"none", Color.WHITE, &"sculpted"],
-		["seraphine_ashford", "Dame Seraphine Ashford", "Black Banner Officer", Vector3(-4.4, 0.0, 4.8), 72.0, Vault.get_character_glb("seraphine_ashford"), "", &"none", Color.WHITE, &"sculpted"],
-		["torren_reed", "Captain Torren Reed", "Banner Scoutmaster", Vector3(4.4, 0.0, 4.8), -72.0, Vault.get_character_glb("torren_reed"), "", &"none", Color.WHITE, &"sculpted"],
-		["kael_draven", "Ser Kael Draven", "Black Banner Officer", Vector3(-4.4, 0.0, 7.4), 82.0, Vault.get_character_glb("kael_draven"), "", &"none", Color.WHITE, &"sculpted"],
-		["aldwin_crowe", "Ser Aldwin Crowe", "Black Banner Officer", Vector3(4.4, 0.0, 7.4), -82.0, Vault.get_character_glb("aldwin_crowe"), "", &"none", Color.WHITE, &"sculpted"],
->>>>>>> fb4337cc9fd6a7b1d48e6fa92eb887c86e45c408
 		["lucien_veyne", "Lord Lucien Veyne", "Senior Officer", Vector3(-4.6, 0.0, -9.4), 28.0, Vault.get_character_glb("lucien_veyne"), "", &"none", Color.WHITE, &"sculpted"],
 		["harlan_wycliffe", "Harlan Wycliffe", "Black Banner Officer", Vector3(4.6, 0.0, -9.4), -28.0, Vault.get_character_glb("harlan_wycliffe"), "", &"none", Color.WHITE, &"sculpted"],
 		["edric_stoneward", "Master Edric Stoneward", "Banner Engineering Chief", Vector3(-4.15, 0.0, -6.55), 62.0, Vault.get_character_glb("edric_stoneward"), "", &"none", Color.WHITE, &"sculpted"],
