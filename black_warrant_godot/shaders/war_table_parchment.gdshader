@@ -35,13 +35,13 @@ void fragment() {
 	float edge_y = min(uv.y, 1.0 - uv.y);
 	float edge = min(edge_x, edge_y);
 
-	// Base aged calfskin vellum with subtle fiber grain & warm corner patina
+	// Base aged calfskin vellum with warm parchment contrast so inked continents & rivers read clearly from afar
 	float fiber = vnoise(uv * vec2(240.0, 130.0)) * 0.5 + vnoise(uv * vec2(70.0, 38.0)) * 0.5;
 	float patina = smoothstep(0.0, 0.16, edge);
-	vec3 vellum = mix(vec3(0.56, 0.44, 0.28), vec3(0.86, 0.78, 0.62), patina) * (0.92 + fiber * 0.14);
-	vec3 ink_dark = vec3(0.14, 0.09, 0.05);
+	vec3 vellum = mix(vec3(0.46, 0.34, 0.20), vec3(0.76, 0.67, 0.50), patina) * (0.92 + fiber * 0.14);
+	vec3 ink_dark = vec3(0.09, 0.055, 0.028);
 	vec3 gold_leaf = vec3(0.74, 0.56, 0.22);
-	vec3 crimson_ink = vec3(0.50, 0.12, 0.10);
+	vec3 crimson_ink = vec3(0.54, 0.10, 0.08);
 
 	// Map field inside double illuminated cartographic border
 	vec2 map_uv = clamp((uv - vec2(0.055, 0.075)) / vec2(0.89, 0.85), vec2(0.0), vec2(1.0));

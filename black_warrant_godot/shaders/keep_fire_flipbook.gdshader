@@ -1,13 +1,13 @@
 shader_type spatial;
-render_mode blend_add, depth_draw_never, cull_disabled, unshaded;
+render_mode blend_mix, depth_draw_never, cull_disabled, unshaded;
 
-// 4x4 animated fire flipbook billboard for Keep3D hearths, watch braziers, torches & candles.
+// 4x4 animated tapered fire-tongue billboard (blend_mix prevents additive peach/white blowout under AgX).
 uniform sampler2D flipbook_tex : source_color, filter_linear_mipmap, repeat_disable;
 uniform int h_frames = 4;
 uniform int v_frames = 4;
-uniform float anim_fps : hint_range(4.0, 32.0) = 16.0;
-uniform float intensity : hint_range(0.4, 3.5) = 1.65;
-uniform float shimmer_amp : hint_range(0.0, 0.08) = 0.025;
+uniform float anim_fps : hint_range(4.0, 32.0) = 15.0;
+uniform float intensity : hint_range(0.4, 2.5) = 1.25;
+uniform float shimmer_amp : hint_range(0.0, 0.08) = 0.028;
 
 varying vec4 v_col;
 varying float v_seed;
@@ -41,22 +41,25 @@ void fragment() {
 	float blend_t = fract(frame_f);
 
 	vec2 uv_wobble = UV;
-	uv_wobble.x += sin(UV.y * 9.0 - TIME * 11.0 + v_seed) * shimmer_amp * (1.0 - UV.y);
-	uv_wobble = clamp(uv_wobble, vec2(0.01), vec2(0.99));
+	uv_wobble.x += sin(UV.y * 10.0 - TIME * 12.0 + v_seed) * shimmer_amp * (1.0 - UV.y);
+	uv_wobble = clamp(uv_wobble, vec2(0.02), vec2(0.98));
 
 	vec2 cell = vec2(1.0 / float(h_frames), 1.0 / float(v_frames));
 	vec2 uv0 = (vec2(float(f0 % h_frames), float(f0 / h_frames)) + uv_wobble) * cell;
 	vec2 uv1 = (vec2(float(f1 % h_frames), float(f1 / h_frames)) + uv_wobble) * cell;
+	vec4 sample_col = mix(texture(flipbook_tex, uv0), texture(flipbook_tex, uv1), blend_t);
 
-	vec4 s0 = texture(flipbook_tex, uv0);
-	vec4 s1 = texture(flipbook_tex, uv1);
-	vec4 sample_col = mix(s0, s1, blend_t);
+	// Analytic tapered teardrop silhouette + radial feather so quad borders NEVER show!
+	float v_up = 1.0 - UV.y; // 0=base, 1=tip
+	float taper_w = max(0.04, sin(pow(clamp(v_up, 0.0, 1.0), 0.72) * 3.14159) * 0.44 * (1.0 - v_up * 0.35));
+	float dx = abs(UV.x - 0.5) / taper_w;
+	float tear_mask = clamp(1.0 - dx * dx, 0.0, 1.0) * smoothstep(0.0, 0.16, v_up) * smoothstep(1.0, 0.74, v_up);
+	float core_hot = clamp((1.0 - dx * 1.4) * smoothstep(0.08, 0.45, v_up) * (1.0 - smoothstep(0.45, 0.88, v_up)), 0.0, 1.0);
 
-	// Soft radial edge feather to eliminate any quad clipping
-	vec2 centered = UV - vec2(0.5, 0.56);
-	float edge_fade = smoothstep(0.52, 0.18, length(centered * vec2(1.15, 0.92)));
-	float alpha = sample_col.a * v_col.a * edge_fade;
+	vec3 fire_rgb = mix(vec3(0.92, 0.24, 0.03), vec3(1.0, 0.82, 0.36), core_hot);
+	vec3 final_col = mix(sample_col.rgb, fire_rgb, 0.55) * v_col.rgb * intensity;
+	float alpha = sample_col.a * v_col.a * tear_mask;
 
-	ALBEDO = sample_col.rgb * v_col.rgb * intensity;
-	ALPHA = clamp(alpha, 0.0, 1.0);
+	ALBEDO = final_col;
+	ALPHA = clamp(alpha, 0.0, 0.92);
 }

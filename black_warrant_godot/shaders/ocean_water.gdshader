@@ -3,7 +3,6 @@ render_mode blend_mix, depth_draw_opaque, cull_back, specular_schlick_ggx;
 
 uniform sampler2D river_tex : filter_linear, repeat_disable;
 uniform sampler2D heightmap_tex : filter_linear, repeat_disable;
-uniform sampler2D depth_tex : hint_depth_texture, filter_linear_mipmap;
 uniform float parchment_blend : hint_range(0.0, 1.0) = 0.0;
 
 varying vec3 v_world_pos;
@@ -37,16 +36,10 @@ void fragment() {
 	vec4 hm = texture(heightmap_tex, UV);
 	vec4 rv = texture(river_tex, UV);
 	float depth_raw = clamp((0.25 - (hm.r * 255.0 * 256.0 + hm.g * 255.0) / 65535.0) * 5.2, 0.0, 1.0);
-	// DEPTH_TEXTURE shallow-water absorption blended with baked coastal mask
-	float scene_depth_raw = texture(depth_tex, SCREEN_UV).r;
-	vec3 ndc = vec3(SCREEN_UV * 2.0 - 1.0, scene_depth_raw);
-	vec4 view_pos = INV_PROJECTION_MATRIX * vec4(ndc, 1.0);
-	view_pos.xyz /= max(view_pos.w, 0.0001);
-	float water_depth_m = max(0.0, -view_pos.z - (-VERTEX.z));
-	float beer_absorb = 1.0 - exp(-water_depth_m * 0.42);
-	// Clamp non-island open-sea depth strictly deep (>= 0.30) so seabed noise NEVER produces white circular donut rings in open sea!
+	// Bathymetric coastal absorption using baked heightmap + shore mask (zero full-screen DEPTH_TEXTURE copy stall!)
 	float shore_mask = smoothstep(0.28, 0.76, rv.b);
-	depth_raw = mix(max(depth_raw, 0.32), min(depth_raw, beer_absorb), shore_mask);
+	float shallow_absorb = clamp(1.0 - shore_mask * 0.78, 0.06, 1.0);
+	depth_raw = mix(max(depth_raw, 0.32), min(depth_raw, shallow_absorb), shore_mask);
 
 	vec2 uv1 = UV * vec2(130.0, 65.0) + vec2(TIME * 0.052, TIME * 0.026);
 	vec2 uv2 = UV * vec2(220.0, 110.0) - vec2(TIME * 0.038, -TIME * 0.044);
