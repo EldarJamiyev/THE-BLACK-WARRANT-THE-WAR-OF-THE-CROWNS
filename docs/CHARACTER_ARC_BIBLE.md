@@ -649,7 +649,7 @@ The former runtime followed dispatch, Chronicle, parley, Archive and save-versio
 
 ### Rhela Taryn — completed viewpoint
 
-[**The Boundary Under Snow**](../manuscript/character-development/chapters/26-rhela-taryn-the-boundary-under-snow.md) is a 13,346-word third-person-limited chapter. It develops the Troutmarket landing dispute through witness consent, source limits, a named appeal route and an intentionally partial result. Four other Peak Six full-length viewpoint manuscripts remain outstanding.
+[**The Boundary Under Snow**](../manuscript/character-development/chapters/26-rhela-taryn-the-boundary-under-snow.md) is a 13,408-word third-person-limited chapter. It develops the Troutmarket landing dispute through witness consent, source limits, a named appeal route and an intentionally partial result. Four other Peak Six full-length viewpoint manuscripts remain outstanding.
 
 ---
 
