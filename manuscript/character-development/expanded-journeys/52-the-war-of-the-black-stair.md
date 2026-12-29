@@ -1,10 +1,13 @@
 # LII — THE WAR OF THE BLACK STAIR
+
+> **Timeline boundary:** This volume is pre-Campaign Day 1 narrative material. Former post-opening Campaign Day numbers, first-eligible dates and runtime intervals are retired editorial staging labels, not in-world dates or future dispatches. Preserve every scene, choice branch, material detail and unresolved outcome in its existing order; no unchosen branch becomes canon, and nothing is narrated or dispatched after the game opens.
+
 ## Mahir Qadren and Lord Lucien Veyne — The Battle of Minds
 
 **Manuscript type:** Six-stage, player-contingent imperial–constitutional campaign rivalry and Godot gameplay companion  
-**Chronology:** First dispatch earliest Campaign Day 60, after the seven-stage Halvar Reckoning is resolved; later stages become eligible no earlier than nine campaign days after the player's preceding choice  
+**Chronology:** All six stages are pre-Campaign Day 1 story material. The former Day-60 unlock and nine-campaign-day intervals are retired runtime labels; preserve their authored order, costs and unresolved war outcome.  
 **Viewpoint:** Alternating third-person limited scenes; Darius and Eldar are understood through their words, orders and observable decisions, never private thoughts unavailable to the current viewpoint  
-**Runtime integration:** CampaignState.black_stair_rivalry, six standard campaign dispatches, Chronicle, existing Archive and v6 save system  
+**Former runtime integration:** CampaignState.black_stair_rivalry and its save state remain migration-compatible but this authored chain is no longer dispatched after the Campaign Day 1 opening.  
 **Status:** Conditional architecture. A stage becomes campaign history only when its dispatch is offered and the player resolves a valid choice. No final battle, treaty, military victory, surrender or peace is prewritten.
 
 ---
