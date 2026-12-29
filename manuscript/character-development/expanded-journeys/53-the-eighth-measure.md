@@ -1,8 +1,6 @@
 # Volume LIII — The Eighth Measure: The Receipt at the Door
 
-> **Timeline boundary:** This volume is pre-Campaign Day 1 narrative material. Former post-opening Campaign Day numbers, first-eligible dates and runtime intervals are retired editorial staging labels, not in-world dates or future dispatches. Preserve every scene, choice branch, material detail and unresolved outcome in its existing order; no unchosen branch becomes canon, and nothing is narrated or dispatched after the game opens.
-
-
+> **Campaign Day 1 boundary:** The historical story ends at Campaign Day 1 · Late Autumn · 06:00, when King Aldric III dies and the game begins. This conditional story/design material is preserved in full as an authorial archive, not established in-world history. Former post-opening Campaign Day numbers and runtime intervals are retired; no scene, branch or choice from this volume is narrated, unlocked or resolved as authored story after Day 1. Do not invent a pre-opening occurrence or make an unchosen branch canon. The game continues through player-directed simulation.
 **Status:** Author-only, player-contingent campaign architecture for the existing Godot dispatch system. It is not a completed 10,001-word viewpoint chapter, a prewritten campaign memory or a fixed delivery outcome.
 
 **Viewpoints:** Aliya Jamiyeva and Serella Garamov, in alternating close third-person scenes. Any player-facing dialogue remains limited to what the speaker can know.
