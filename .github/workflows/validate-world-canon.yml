@@ -63,6 +63,9 @@ jobs:
       - name: Run Volume LXXIII Garamov Reckoning GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_volume_lxxiii_garamov_reckoning.gd -gexit
+      - name: Run Volumes LXXIV–LXXIX Relationship History GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_relationship_history_volumes_lxxiv_lxxix.gd -gexit
       - name: Run Six-Character Winter Ledger GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_six_character_winter_ledger.gd -gexit
