@@ -68,6 +68,8 @@ var _is_dead_anim: bool = false
 var _anim_tree: AnimationTree = null
 var _anim_tick_interval: float = 0.0
 var _anim_tick_accum: float = 0.0
+var _lod_bucket_mod: int = 1
+var _lod_bucket_id: int = 0
 var _dropped_right_weapon: Node3D = null
 var _dropped_left_weapon: Node3D = null
 var _lower_anim_node: AnimationNodeAnimation = null
@@ -103,6 +105,7 @@ static func clear_template_cache() -> void:
 	_glb_template_cache.clear()
 	_mixamo_raw_anims.clear()
 	_mixamo_loaded = false
+	SkeletonLODManager.clear_proxy_cache()
 
 static func load_glb_instance(res_path: String) -> Node3D:
 	if ResourceLoader.exists(res_path):
@@ -162,12 +165,21 @@ static func _find_anim_player_recursive(n: Node) -> AnimationPlayer:
 func has_mixamo_library() -> bool:
 	return _has_mixamo
 
+func _exit_tree() -> void:
+	SkeletonLODManager.unregister_rig(self)
+
 func set_anim_paused(paused: bool) -> void:
+	## Keeps AnimationTree active (never freezes/detaches GPU skinning) while switching to manual tick when paused.
 	set_process(not paused)
-	if anim_player != null:
-		anim_player.active = not paused
 	if _anim_tree != null:
-		_anim_tree.active = not paused
+		_anim_tree.callback_mode_process = AnimationTree.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL if paused else (
+			AnimationTree.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL if (_anim_tick_interval > 0.0 or court_adduction_stance >= 0) else AnimationTree.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
+		)
+
+func set_lod_schedule(hz: float, bucket_mod: int = 1, bucket_id: int = 0) -> void:
+	_lod_bucket_mod = maxi(1, bucket_mod)
+	_lod_bucket_id = clampi(bucket_id, 0, _lod_bucket_mod - 1)
+	set_anim_tick_hz(hz)
 
 func set_anim_tick_hz(hz: float) -> void:
 	## Distance-based animation throttling (60 Hz near, 15-20 Hz far) — keeps full GPU skinning active with zero A-pose freezing!
@@ -348,6 +360,8 @@ func setup_character(glb_path: String, require_skeleton: bool = true) -> bool:
 		right_socket.on_skeleton_update()
 	if left_socket != null:
 		left_socket.on_skeleton_update()
+	SkeletonLODManager.attach_shadow_proxy_to_rig(self)
+	SkeletonLODManager.register_rig(self)
 	return true
 
 func _attach_mixamo_animation_tree(char_root: Node3D) -> void:
@@ -431,17 +445,21 @@ func set_mixamo_layers(lower_anim: StringName, upper_anim: StringName = &"", upp
 	_anim_tree.set("parameters/upper_blend/blend_amount", _upper_weight)
 
 func sample_mixamo_pose(clip_name: String, norm_t: float) -> bool:
-	## Deterministic headless QA / turntable sampler: evaluates exact Mixamo clip at normalized time t in [0..1].
+	## Deterministic headless QA / turntable sampler: evaluates exact Mixamo clip at normalized time t in [0..1]
+	## without ever deactivating AnimationTree.
 	if not _has_mixamo or anim_player == null or skeleton == null:
 		return false
 	var full_name: StringName = StringName("mixamo/" + clip_name) if not clip_name.begins_with("mixamo/") else StringName(clip_name)
 	if not anim_player.has_animation(full_name):
 		return false
-	if _anim_tree != null:
-		_anim_tree.active = false
 	var a: Animation = anim_player.get_animation(full_name)
 	if a == null:
 		return false
+	if _anim_tree != null:
+		_anim_tree.callback_mode_process = AnimationTree.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+		if _lower_anim_node != null:
+			_lower_anim_node.animation = full_name
+		_anim_tree.set("parameters/upper_blend/blend_amount", 0.0)
 	anim_player.stop()
 	anim_player.play(full_name, 0.0)
 	var seek_t: float = clampf(norm_t, 0.0, 1.0) * maxf(0.001, a.length)
@@ -489,10 +507,17 @@ func play_mixamo_death() -> void:
 	stance_mode = &"none"
 	_sync_cape_to_chest(true)
 	if _has_mixamo and anim_player != null:
-		if _anim_tree != null:
-			_anim_tree.active = false
-		anim_player.speed_scale = 2.0
-		anim_player.play(ANIM_DEATH, 0.08)
+		if _anim_tree != null and _lower_anim_node != null:
+			_anim_tick_interval = 0.0
+			_anim_tree.callback_mode_process = AnimationTree.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
+			_lower_anim_node.animation = ANIM_DEATH
+			if _upper_anim_node != null:
+				_upper_anim_node.animation = ANIM_DEATH
+			_anim_tree.set("parameters/upper_blend/blend_amount", 0.0)
+			_anim_tree.advance(0.0)
+		else:
+			anim_player.speed_scale = 2.0
+			anim_player.play(ANIM_DEATH, 0.08)
 		_current_anim = ANIM_DEATH
 
 func _add_ground_contact_shadow() -> void:
@@ -1178,7 +1203,8 @@ func _physics_process(delta: float) -> void:
 	if _has_mixamo:
 		if _anim_tick_interval > 0.0 and _anim_tree != null and _anim_tree.active:
 			_anim_tick_accum += delta
-			if _anim_tick_accum >= _anim_tick_interval:
+			var bucket_due: bool = (_lod_bucket_mod <= 1) or ((SkeletonLODManager.get_global_frame_counter() % _lod_bucket_mod) == _lod_bucket_id)
+			if _anim_tick_accum >= _anim_tick_interval and bucket_due:
 				_anim_tree.advance(_anim_tick_accum)
 				_anim_tick_accum = 0.0
 		if court_adduction_stance >= 0 and not _is_dead_anim:

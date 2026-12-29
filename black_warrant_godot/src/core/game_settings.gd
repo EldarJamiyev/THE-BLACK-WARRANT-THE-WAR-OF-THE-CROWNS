@@ -24,15 +24,54 @@ static var voice_vol: float = 0.90
 static var camera_shake_scale: float = 0.85
 static var subtitles_enabled: bool = true
 static var toggle_crouch: bool = true
-static var telemetry_enabled: bool = false
+static var show_telemetry: bool = false:
+	set(v):
+		if show_telemetry == v:
+			return
+		show_telemetry = v
+		telemetry_enabled = v
+static var telemetry_enabled: bool = false:
+	set(v):
+		if telemetry_enabled == v:
+			return
+		telemetry_enabled = v
+		show_telemetry = v
 
 static func _is_automated_cli() -> bool:
 	if DisplayServer.get_name() == "headless":
 		return true
 	var args: PackedStringArray = OS.get_cmdline_user_args()
-	return args.has("--smoke-test") or args.has("--capture-qa")
+	return args.has("--smoke-test") or args.has("--capture-qa") or args.has("--qa-isolation")
+
+static func apply_preset(preset_idx: int) -> Dictionary:
+	## Bidirectionally syncs graphics preset, upscaler, shadows, fog, VSync, and DRS scale.
+	graphics_preset = clampi(preset_idx, 0, 4)
+	var eff_tier: int = AdaptiveGraphics.detected_tier if graphics_preset == 0 else graphics_preset
+	var prof: Dictionary = AdaptiveGraphics.get_profile_for_tier(eff_tier)
+	upscaler_mode = clampi(int(prof.get("default_upscaler", 1)), 0, 3)
+	shadow_quality = clampi(int(prof.get("shadow_tier", 1)), 0, 2)
+	fog_quality = clampi(int(prof.get("fog_tier", 1)), 0, 2)
+	resolution_scale = clampf(float(prof.get("base_scale", 0.72)), 0.50, 1.00)
+	adaptive_scaling_enabled = (graphics_preset == 0) or (eff_tier <= AdaptiveGraphics.TIER_HIGH)
+	vsync_enabled = true
+	apply_settings()
+	save_settings()
+	return {
+		"graphics_preset": graphics_preset,
+		"effective_tier": eff_tier,
+		"upscaler_mode": upscaler_mode,
+		"shadow_quality": shadow_quality,
+		"fog_quality": fog_quality,
+		"vsync_enabled": vsync_enabled,
+		"adaptive_scaling_enabled": adaptive_scaling_enabled,
+		"resolution_scale": resolution_scale
+	}
 
 static func load_settings() -> void:
+	# QA isolation: never allow local user://settings.cfg overrides to taint headless/automated QA runs
+	if _is_automated_cli():
+		apply_settings()
+		return
 	var cfg := ConfigFile.new()
 	if cfg.load(CFG_PATH) == OK:
 		var ver: int = int(cfg.get_value("meta", "version", 1))
@@ -67,7 +106,9 @@ static func load_settings() -> void:
 		camera_shake_scale = clampf(float(cfg.get_value("access", "camera_shake", 0.85)), 0.0, 1.0)
 		subtitles_enabled = bool(cfg.get_value("access", "subtitles", true))
 		toggle_crouch = bool(cfg.get_value("access", "toggle_crouch", true))
-		telemetry_enabled = bool(cfg.get_value("access", "telemetry_enabled", false))
+		var saved_tel: bool = bool(cfg.get_value("access", "show_telemetry", cfg.get_value("access", "telemetry_enabled", false)))
+		show_telemetry = saved_tel
+		telemetry_enabled = saved_tel
 	apply_settings()
 
 static func save_settings() -> void:
@@ -94,6 +135,7 @@ static func save_settings() -> void:
 	cfg.set_value("access", "camera_shake", camera_shake_scale)
 	cfg.set_value("access", "subtitles", subtitles_enabled)
 	cfg.set_value("access", "toggle_crouch", toggle_crouch)
+	cfg.set_value("access", "show_telemetry", show_telemetry)
 	cfg.set_value("access", "telemetry_enabled", telemetry_enabled)
 	cfg.save(CFG_PATH)
 

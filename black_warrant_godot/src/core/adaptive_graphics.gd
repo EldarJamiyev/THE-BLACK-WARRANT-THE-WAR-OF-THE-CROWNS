@@ -104,14 +104,15 @@ static func get_profile_for_tier(tier: int) -> Dictionary:
 		TIER_LOW:
 			return {
 				"tier": TIER_LOW,
-				"base_scale": 0.75,
+				"base_scale": 0.67,
 				"min_scale": 0.55,
-				"max_scale": 0.90,
+				"max_scale": 0.85,
 				"default_upscaler": 1, # FSR 1.0 (zero temporal overhead on low-end GPUs)
 				"msaa": Viewport.MSAA_DISABLED,
 				"fxaa": Viewport.SCREEN_SPACE_AA_FXAA,
 				"mesh_lod": 2.2,
 				"dir_shadow_size": 1024,
+				"dir_shadow_splits": 2,
 				"pos_shadow_size": 1024,
 				"soft_shadow_q": RenderingServer.SHADOW_QUALITY_SOFT_LOW,
 				"ssao": false,
@@ -128,14 +129,15 @@ static func get_profile_for_tier(tier: int) -> Dictionary:
 		TIER_MEDIUM:
 			return {
 				"tier": TIER_MEDIUM,
-				"base_scale": 0.80,
-				"min_scale": 0.55,
-				"max_scale": 1.00,
-				"default_upscaler": 1, # FSR 1.0 + RCAS (zero 12-pass temporal compute overhead, crisp & ghost-free!)
+				"base_scale": 0.72, # Balanced FSR 0.67-0.75 render scale tuned for Intel Arc 2880x1800
+				"min_scale": 0.60,
+				"max_scale": 0.90,
+				"default_upscaler": 1, # FSR 1.0 + RCAS (crisp 60+ FPS on Intel Arc 3K)
 				"msaa": Viewport.MSAA_DISABLED,
 				"fxaa": Viewport.SCREEN_SPACE_AA_FXAA,
 				"mesh_lod": 1.65,
 				"dir_shadow_size": 2048,
+				"dir_shadow_splits": 3, # 3-split 2048px directional shadow atlas
 				"pos_shadow_size": 1024,
 				"soft_shadow_q": RenderingServer.SHADOW_QUALITY_SOFT_LOW,
 				"ssao": false,
@@ -152,14 +154,15 @@ static func get_profile_for_tier(tier: int) -> Dictionary:
 		TIER_HIGH:
 			return {
 				"tier": TIER_HIGH,
-				"base_scale": 0.90,
-				"min_scale": 0.55,
+				"base_scale": 0.85,
+				"min_scale": 0.65,
 				"max_scale": 1.00,
-				"default_upscaler": 1, # Crisp FSR 1.0 + RCAS + FXAA (avoids 12-pass FSR2 stall on HiDPI laptops)
+				"default_upscaler": 0, # FSR 2.2 Temporal on dedicated High GPUs
 				"msaa": Viewport.MSAA_DISABLED,
 				"fxaa": Viewport.SCREEN_SPACE_AA_FXAA,
 				"mesh_lod": 1.0,
 				"dir_shadow_size": 2048,
+				"dir_shadow_splits": 3,
 				"pos_shadow_size": 1024,
 				"soft_shadow_q": RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM,
 				"ssao": true,
@@ -177,13 +180,14 @@ static func get_profile_for_tier(tier: int) -> Dictionary:
 			return {
 				"tier": TIER_ULTRA,
 				"base_scale": 1.00,
-				"min_scale": 0.65,
+				"min_scale": 0.67,
 				"max_scale": 1.00,
-				"default_upscaler": 3, # Native 100% + 4x MSAA (DRS can still rescue down to 65% if enabled)
+				"default_upscaler": 3, # Native 100% + 4x MSAA (DRS can still rescue down to 67% if enabled)
 				"msaa": Viewport.MSAA_4X,
 				"fxaa": Viewport.SCREEN_SPACE_AA_FXAA,
 				"mesh_lod": 0.7,
 				"dir_shadow_size": 4096,
+				"dir_shadow_splits": 4,
 				"pos_shadow_size": 4096,
 				"soft_shadow_q": RenderingServer.SHADOW_QUALITY_SOFT_ULTRA,
 				"ssao": true,
@@ -194,7 +198,7 @@ static func get_profile_for_tier(tier: int) -> Dictionary:
 				"vol_fog_scale": 1.25,
 				"dof": true,
 				"particle_ratio": 1.0,
-				"shadow_tier": 3,
+				"shadow_tier": 2,
 				"fog_tier": 2
 			}
 
@@ -260,7 +264,9 @@ func _ready() -> void:
 	var vendor: String = RenderingServer.get_video_adapter_vendor()
 	detected_gpu_name = adapter if not adapter.is_empty() else "Generic Vulkan GPU"
 	detected_tier = classify_hardware_tier(adapter, vendor, OS.get_processor_count())
-	Events.settings_changed.connect(apply_active_profile)
+	var ev_node: Node = get_tree().root.get_node_or_null("Events") if get_tree() != null else null
+	if ev_node != null and ev_node.has_signal("settings_changed"):
+		ev_node.connect("settings_changed", apply_active_profile)
 	call_deferred("apply_active_profile")
 
 func _exit_tree() -> void:
@@ -297,11 +303,9 @@ func apply_active_profile() -> void:
 		current_scale = 1.0
 	else:
 		current_scale = clampf(float(prof["base_scale"]), float(prof["min_scale"]), float(prof["max_scale"]))
-		# HiDPI-aware pixel budget: on 2.8K-4K notebook screens (>=2560px), render full 1080p vertical height (1728x1080)
-		# and reconstruct crisply to full native resolution via AMD FSR 1.0 + RCAS (100% PBR/lighting quality at 60-119 FPS!)
+		# HiDPI-aware pixel budget: on 2.8K-4K screens (>=2560px), keep balanced FSR render scale in [0.67, 0.75]
 		if vp_sz.x >= 2560 and (effective_tier <= TIER_MEDIUM or detected_tier <= TIER_MEDIUM) and GameSettings.adaptive_scaling_enabled:
-			var hidpi_cap: float = clampf(1728.0 / float(vp_sz.x), 0.55, current_scale)
-			current_scale = minf(current_scale, snappedf(hidpi_cap, 0.05))
+			current_scale = clampf(current_scale, 0.67, 0.75)
 		if GameSettings.upscaler_mode == 3 and not GameSettings.adaptive_scaling_enabled:
 			current_scale = clampf(GameSettings.resolution_scale, 0.5, 1.0)
 
