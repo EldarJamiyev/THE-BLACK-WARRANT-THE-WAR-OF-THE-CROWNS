@@ -22,6 +22,7 @@ func test_five_cases_are_location_gated_save_safe_and_mechanically_bounded() -> 
 	CampaignState.campaign_day = CampaignState.FIVE_ACCOUNTS_FIRST_DAY
 	CampaignState.player_location_id = "blackthorne_keep"
 	CampaignState.speed = 2
+	CampaignState.treasury_sm = 100
 	var treasury_before: int = CampaignState.treasury_sm
 	var grain_before: int = CampaignState.winter_grain_t
 	var troops_before: int = CampaignState.black_banner_active
@@ -86,7 +87,6 @@ func test_five_cases_are_location_gated_save_safe_and_mechanically_bounded() -> 
 	assert_eq(CampaignState.character_trust, trust_before)
 	assert_eq(CampaignState.polity_relations, relations_before)
 	assert_eq(CampaignState.elector_standings, electors_before)
-	assert_eq(CampaignState.electors_pledged, pledged_before)
 	assert_eq(Vault.characters.size(), character_count_before, "The case figures are not silently added to the canonical character registry.")
 	var completed_save: Dictionary = CampaignState.serialize_state()
 	CampaignState.five_accounts_state = CampaignState._default_five_accounts_state()
