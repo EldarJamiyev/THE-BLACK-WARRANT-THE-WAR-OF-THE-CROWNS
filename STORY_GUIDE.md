@@ -9,7 +9,8 @@
 
 ## Absolute story boundary
 
-The historical story ends at **Campaign Day 1 · Late Autumn · 06:00**, when King Aldric III dies. The playable game begins at that exact boundary. All authored histories, companion scenes and conditional story material belong before it. No authored story continues on later campaign days; events that arise afterward belong to player-driven gameplay, not a prewritten continuation of the book.
+The historical story ends at **Campaign Day 1 · Late Autumn · 06:00**, when King Aldric III dies. The playable game begins at that exact boundary. No authored chapter, companion scene, scripted continuation or prewritten story dispatch continues after it. Existing campaign-scenario drafts whose premises require the vacant throne or other post-opening conditions remain preserved as non-canonical archive/design references only; they are not retimed into contradictory pre-death history and are not activated as post-opening story content. The player-driven game and its general simulation continue.
+
 
 ## The premise
 
