@@ -133,3 +133,8 @@ The source audit has identified 98 Part I files with 96 distinct legacy numeric 
 ## Newly completed Peak Six viewpoint manuscript
 
 - [**Chapter 27 — Ilyan Serat — The Price of a Final Word**](./character-development/chapters/27-ilyan-serat-the-price-of-a-final-word.md): 11,305-word pre-campaign, third-person-limited chapter, registered alongside Rhela Taryn's Chapter 26. Four Peak Six full-length viewpoint manuscripts remain outstanding.
+
+
+## Supplemental nine-character campaign story — Volume LXV
+
+- [**Volume LXV — The Things a Title Cannot Decide**](./character-development/expanded-journeys/65-the-things-a-title-cannot-decide.md): nine three-stage, location-gated stories for Torsten Frostmane, Hakon Strom, Verena Bargewell, Brennan Oakhart, Rowena Briar, Edwyn Marr, Helena of Veyrmark, Mira Solen and Gideon of the River Ford. The stories turn their existing professional roles into distinct personal dilemmas through material scarcity, adversarial evidence, specialist practice, seven-axis psychology, unspoken debt and persistent player-selected aftermath. They reuse the existing Godot ten-character story controller, Archive ext_1084 and save version 6. No new NPC, route, settlement, office, resource, treaty, legal result, relationship score or predetermined outcome is created.

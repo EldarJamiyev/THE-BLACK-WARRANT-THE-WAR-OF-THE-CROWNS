@@ -482,3 +482,20 @@ These edges are authorial relationship directions surfaced in the ten dossiers. 
 
 The dossier descriptions use symmetric professional links. They do not create a hierarchy, new office or automatic reconciliation.
 
+
+
+## Volume LXV — Nine professional relationships under material pressure
+
+These are conditional scene pairings, not preset friendship, hostility or numerical relationship deltas. Each person's interpretation remains individual; the existing seven axes and information rules remain authoritative.
+
+| Pairing | New dramatic pressure | Boundary retained |
+|---|---|---|
+| Torsten Frostmane ↔ King Rovan III | Northern local legitimacy and a disputed pasture record meet the Crown's need for a defensible account. | Torsten does not decide title or command the Garam Imperial Army; Rovan's order is not rewritten by a boundary dispute. |
+| Hakon Strom ↔ Freya Skarsdottir | Admiralty expectations meet hull design, draft and the actual water under a vessel. | Freya's shipwright expertise is not a pilot's sounding or a naval command. |
+| Verena Bargewell ↔ the Five-Mouths rope-makers | The guild's public reputation meets the labour and skill behind a repaired splice. | One successful test does not certify a batch or create a worker's qualification. |
+| Brennan Oakhart ↔ Rowena Briar | Stewardship and production meet the practical limits of a changing bank and access to existing land. | No timber contract, property boundary or permanent right is changed by this story. |
+| Rowena Briar ↔ the existing Thornwald medical service | Production pressure meets worker reports and the limits of a clinical conclusion. | Symptoms do not establish diagnosis; the Factor-General cannot issue medical clearance. |
+| Edwyn Marr ↔ Kerran Vale | A witness's travel constraints meet custody and hearing requirements. | A custody examiner supplies facts; Edwyn retains independent judicial authority. |
+| Helena of Veyrmark ↔ Ilyan Serat | Translation accuracy meets the social force of diplomatic language. | Neither person may claim an absent author's private intention or decide acceptance for the recipient. |
+| Mira Solen ↔ Empress Yseld Avarenne | Chancellery precision meets the public cost of an ambiguous instruction. | A prospective clarification does not decide a past legal claim or transfer Pass Council authority. |
+| Gideon of the River Ford ↔ Dragomir Vuković | Local communication, frontier river knowledge and the League's need for reliable warnings. | No town's consent is inferred from attendance; no common time standard is compulsory without a valid mandate. |
