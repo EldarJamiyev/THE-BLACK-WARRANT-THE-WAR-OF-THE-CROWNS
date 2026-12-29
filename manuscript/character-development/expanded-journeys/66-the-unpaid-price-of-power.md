@@ -1,8 +1,11 @@
 # LXVI — The Unpaid Price of Power
+
+> **Timeline boundary:** This volume is pre-Campaign Day 1 narrative material. Former post-opening Campaign Day numbers, first-eligible dates and runtime intervals are retired editorial staging labels, not in-world dates or future dispatches. Preserve every scene, choice branch, material detail and unresolved outcome in its existing order; no unchosen branch becomes canon, and nothing is narrated or dispatched after the game opens.
+
 ## Ten lives beneath ten institutions
 
 **Manuscript type:** Conditional, player-contingent campaign story cycle; ten existing characters, three decisions each.
-**Chronology:** First eligible on Campaign Days 478–586, after the existing Volume LXV window. Each later decision waits at least four campaign days after the player's previous choice.
+**Chronology:** Pre-Campaign Day 1 conditional story material, following the Volume LXV sequence. Former Campaign Days 478–586 and four-day runtime intervals are retired staging labels; exact historical dates remain unassigned.
 **Status:** New development material. No scene is a pre-campaign memory, completed historical event, finding, payment, delivery or predetermined outcome.
 **Runtime:** Existing Godot `CampaignState.ten_character_story_state`, location-gated dispatch, Chronicle, Archive, pending-choice validation and save-version-6 path.
 **Archive:** `ext_1085`.
