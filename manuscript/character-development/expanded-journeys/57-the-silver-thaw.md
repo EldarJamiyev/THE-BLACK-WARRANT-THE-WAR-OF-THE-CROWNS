@@ -1,8 +1,6 @@
 # LVII — The Silver Thaw
 
-> **Timeline boundary:** This volume is pre-Campaign Day 1 narrative material. Former post-opening Campaign Day numbers, first-eligible dates and runtime intervals are retired editorial staging labels, not in-world dates or future dispatches. Preserve every scene, choice branch, material detail and unresolved outcome in its existing order; no unchosen branch becomes canon, and nothing is narrated or dispatched after the game opens.
-
-## A Name in the Margin
+> **Campaign Day 1 boundary:** The historical story ends at Campaign Day 1 · Late Autumn · 06:00, when King Aldric III dies and the game begins. This conditional story/design material is preserved in full as an authorial archive, not established in-world history. Former post-opening Campaign Day numbers and runtime intervals are retired; no scene, branch or choice from this volume is narrated, unlocked or resolved as authored story after Day 1. Do not invent a pre-opening occurrence or make an unchosen branch canon. The game continues through player-directed simulation.## A Name in the Margin
 **Participants:** Eldar Garamov, Lady Eveline Rosenthal, Darian Garamov, Aliya Jamiyeva, Serella Garamov, Master Edran Thalen, Master Odran Voss, Lady Mirena Vaust, Lord Chamberlain Othric Pell, Prince Edric Aldricson and Lord Corvin Garamov.  
 **Chronology:** The Silvercross relationship and winter borderland episode occur when Eldar is nineteen and Eveline eighteen; Darian is thirteen on Campaign Day 1. No calendar year, exact birthday, private medical circumstance or exact night of conception is supplied.  
 **Status:** Authoritative, canon-bounded pre-opening story expansion and conditional narrative architecture. The three present-day story stages remain alternatives, not established history, unless fixed by independent pre-opening canon.
