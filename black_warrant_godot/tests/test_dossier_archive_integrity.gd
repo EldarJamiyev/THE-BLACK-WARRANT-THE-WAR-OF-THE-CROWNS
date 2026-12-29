@@ -580,6 +580,7 @@ func test_cassian_inquiry_requires_two_independent_verified_evidence_kinds_and_s
 func test_cassian_story_is_preserved_but_not_dispatched_after_opening() -> void:
 	var backup: Dictionary = CampaignState.serialize_state()
 	var backup_speed: int = CampaignState.speed
+	CampaignState.cassian_inquiry = { "evidence": [], "offered_days": [] }
 	for day: int in [5, 8, 11]:
 		CampaignState.campaign_day = day
 		CampaignState.speed = 1
