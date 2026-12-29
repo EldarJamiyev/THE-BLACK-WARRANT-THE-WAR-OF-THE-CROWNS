@@ -583,6 +583,7 @@ func test_cassian_evidence_gate_is_preserved_without_postopening_dispatch() -> v
 	CampaignState.campaign_day = 1
 	CampaignState.speed = 1
 	CampaignState.cassian_inquiry = {"evidence": [], "offered_days": []}
+	var chronicle_start: int = CampaignState.chronicle.size()
 	for day: int in [5, 8, 11]:
 		CampaignState.campaign_day = day
 		var captured: Array[Dictionary] = []
@@ -623,9 +624,11 @@ func test_cassian_evidence_gate_is_preserved_without_postopening_dispatch() -> v
 	var summary: String = CampaignState.get_cassian_confidential_summary()
 	assert_true(summary.contains("4,200 SM"))
 	assert_false(summary.is_empty())
-	var public_chronicle: String = str(CampaignState.chronicle.front()).to_lower()
-	for forbidden: String in ["cassian", "severic", "veiled court", "4,200"]:
-		assert_false(public_chronicle.contains(forbidden), "The private inquiry must not enter the public Chronicle: %s" % forbidden)
+	var new_chronicle_entries: Array = CampaignState.chronicle.slice(chronicle_start)
+	for entry_v: Variant in new_chronicle_entries:
+		var public_chronicle: String = str(entry_v).to_lower()
+		for forbidden: String in ["cassian", "severic", "veiled court", "4,200"]:
+			assert_false(public_chronicle.contains(forbidden), "The private inquiry must not enter the public Chronicle: %s" % forbidden)
 	var snapshot: Dictionary = CampaignState.serialize_state()
 	assert_eq(int(snapshot.get("save_version", 0)), 6)
 	assert_true(CampaignState.deserialize_state(snapshot))
