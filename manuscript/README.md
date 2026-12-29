@@ -242,7 +242,8 @@ Keep the full theme inventory in the biographical register active across the com
 
 ## Absolute narrative cutoff
 
-The complete authored story ends at Campaign Day 1 · Late Autumn · 06:00, with King Aldric III's death; the game starts immediately afterward. Every manuscript and companion story is pre-opening history. No authored story chapter, scheduled story chain or prewritten narrative dispatch may continue after Campaign Day 1. Preserve all existing prose and branches; retire later campaign-day trigger labels without deleting scenes or making unresolved choices canonical.
+The historical story ends at Campaign Day 1 · Late Autumn · 06:00, with King Aldric III's death; the game starts immediately afterward. No authored historical scene or narrative continuation occurs after this boundary. Preserve every manuscript, companion scene, character, branch and unresolved detail. Reclassify runtime day labels where a pre-opening chronology is supported; where a scenario depends on Aldric's death or the post-opening game state, retain the complete material as non-canonical authorial reference only rather than inventing a contradictory earlier event. Nothing is deleted or forced into a fixed outcome.
+
 
 ## Mandatory continuity guardrails
 
