@@ -1,8 +1,11 @@
 # LX — The Weight of One More Cart
+
+> **Timeline boundary:** This volume is pre-Campaign Day 1 narrative material. Former post-opening Campaign Day numbers, first-eligible dates and runtime intervals are retired editorial staging labels, not in-world dates or future dispatches. Preserve every scene, choice branch, material detail and unresolved outcome in its existing order; no unchosen branch becomes canon, and nothing is narrated or dispatched after the game opens.
+
 ## The Black Stair after the ultimatum: twelve people, one chain of costs
 
 **Form:** Interlocking campaign architecture and author-facing continuity manuscript.  
-**Chronology:** The Day 35 Ashen ultimatum is an established historical anchor. The original six-stage Black Stair campaign remains Day 60–105. This continuation begins no earlier than Day 112 and is offered through the existing campaign clock and location gates.  
+**Chronology:** The Ashen ultimatum and all twelve Black Stair stages are retained as pre-Campaign Day 1 narrative material. Former Day-35, Day-60–105 and Day-112–147 labels are retired staging dates; preserve sequence and choice dependencies without assigning exact historical dates.  
 **Viewpoint policy:** The campaign uses the existing player-facing dispatch and each character's bounded parley. This volume does not claim that one character witnesses every event or possesses the private knowledge of another.  
 **Status:** New, conditional story material. No branch outcome is canonically fixed.
 
