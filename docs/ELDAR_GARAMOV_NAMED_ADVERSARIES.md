@@ -65,7 +65,7 @@ Most additional names in this register are supporting identities introduced to i
 8. Eldar's paranoia and cynicism remain zero. Vigilance is evidence-based, not universal suspicion.
 9. The setting remains non-supernatural; no magic, resurrection, immortality or supernatural identity revelation is introduced.
 
-This register is authoritative for the names and roles above. Further biographies, motives beyond the conduct stated, family connections and later fates remain open for future canon decisions.
+This register remains authoritative for the named conduct and identity boundaries above. Volume LXIX adds bounded psychological interpretations for Soren Halvek, Master Othren Malrec and Captain-Major Dacien Rhyve; those interpretations do not add conduct or a shared conspiracy. Other unrecorded family connections, further biographies, and later fates remain open.
 
 
 ## Bitterglass and occupation-era reckoning identities
