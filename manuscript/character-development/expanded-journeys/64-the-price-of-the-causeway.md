@@ -1,10 +1,8 @@
 # LXIV — The Price of the Causeway
 
-> **Timeline boundary:** This volume is pre-Campaign Day 1 narrative material. Former post-opening Campaign Day numbers, first-eligible dates and runtime intervals are retired editorial staging labels, not in-world dates or future dispatches. Preserve every scene, choice branch, material detail and unresolved outcome in its existing order; no unchosen branch becomes canon, and nothing is narrated or dispatched after the game opens.
+> **Campaign Day 1 boundary:** The historical story ends at Campaign Day 1 · Late Autumn · 06:00, when King Aldric III dies and the game begins. This conditional story/design material is preserved in full as an authorial archive, not established in-world history. Former post-opening Campaign Day numbers and runtime intervals are retired; no scene, branch or choice from this volume is narrated, unlocked or resolved as authored story after Day 1. Do not invent a pre-opening occurrence or make an unchosen branch canon. The game continues through player-directed simulation.## Ten Lives Under One Winter Measure
 
-## Ten Lives Under One Winter Measure
-
-**Status:** New authored character development and a conditional campaign story. It does not rewrite pre-campaign history. Its choices become campaign history only when the player reaches the existing locations and resolves the existing Godot dispatch.
+**Status:** Conditional authorial story archive, not established history. Former Godot dispatch choices are not offered after Campaign Day 1; no branch outcome is fixed.
 
 **Runtime:** `black_warrant_godot/scripts/campaign_state.gd`, existing `ten_character_story_state` controller, arc `causeway_price`; Archive `ext_1083`; save version 6.
 
