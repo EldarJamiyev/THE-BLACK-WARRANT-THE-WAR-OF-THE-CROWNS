@@ -29,7 +29,6 @@ func test_five_cases_are_location_gated_save_safe_and_mechanically_bounded() -> 
 	var trust_before: Dictionary = CampaignState.character_trust.duplicate(true)
 	var relations_before: Dictionary = CampaignState.polity_relations.duplicate(true)
 	var electors_before: Dictionary = CampaignState.elector_standings.duplicate(true)
-	var pledged_before: int = CampaignState.electors_pledged
 	var character_count_before: int = Vault.characters.size()
 	var locations: Array[String] = ["rimegard", "valedorn_city", "krakens_reach", "tiravel", "silvercross"]
 	var ids: Array[String] = ["five_accounts_00", "five_accounts_01", "five_accounts_02", "five_accounts_03", "five_accounts_04"]
