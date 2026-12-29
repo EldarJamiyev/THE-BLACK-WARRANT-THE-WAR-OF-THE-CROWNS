@@ -243,7 +243,8 @@
       "primaryArchiveRecordId": "ext_476",
       "archiveRecordIds": [
         "ext_476",
-        "ext_599"
+        "ext_599",
+        "ext_1103"
       ],
       "dossierStats": {
         "honour": 76,
@@ -260,6 +261,16 @@
         "Frontier awareness",
         "Route reporting",
         "Exclusive scope: field scouts, route security, physical courier escort and direct observations; Odran owns human informants, source provenance and operational counterintelligence; Lucien synthesizes reports."
+      ],
+      "relationships": [
+        {
+          "targetId": "oswin_fletcher",
+          "description": "Ranged assessment and field observation; likely identification is not verified observation."
+        },
+        {
+          "targetId": "brynn_calder",
+          "description": "Reconnaissance and signal transmission; observation, transmission and receipt are separate."
+        }
       ]
     },
     {
@@ -346,7 +357,8 @@
         "ext_419",
         "ext_581",
         "ext_647",
-        "ext_708"
+        "ext_708",
+        "ext_1103"
       ],
       "dossierStats": {
         "honour": 78,
@@ -363,6 +375,16 @@
         "Force readiness",
         "Military continuity",
         "Exclusive scope: senior command continuity and designated second-in-command authority under valid delegation; Aldwin retains Field Marshal control of field formations and deployment."
+      ],
+      "relationships": [
+        {
+          "targetId": "oswin_fletcher",
+          "description": "Command assessment and specialist ranged reporting retain distinct evidence limits."
+        },
+        {
+          "targetId": "garrick_morn",
+          "description": "Command accountability and provost-marshal discipline; neither office absorbs the other."
+        }
       ]
     },
     {
@@ -824,6 +846,14 @@
         {
           "targetId": "benedict_crownhall",
           "description": "Professional tension: Benedict distinguishes paid, unpaid and merely promised amounts; Garrick distinguishes allegation, evidence and finding. Their ledgers may corroborate process but neither can substitute for the other's authority."
+        },
+        {
+          "targetId": "gareth_blackthorn",
+          "description": "Discipline and martial instruction distinguish enforcement from individual training."
+        },
+        {
+          "targetId": "cedric_ravenshield",
+          "description": "Command accountability and provost-marshal discipline; neither office absorbs the other."
         }
       ]
     },
@@ -957,7 +987,8 @@
       "archiveRecordIds": [
         "ext_418",
         "ext_580",
-        "ext_1079"
+        "ext_1079",
+        "ext_1102"
       ],
       "dossierStats": {
         "honour": 80,
@@ -975,6 +1006,20 @@
         "Garamov Domain household service",
         "Campaign Day 1 responsibilities",
         "Exclusive scope: service-roll, attendance, shift/handover and requisition records; no current Seneschal office, staff command, stock custody or expenditure authority."
+      ],
+      "relationships": [
+        {
+          "targetId": "nella_reed",
+          "description": "Practical household knowledge and written continuity; use, repair and recorded assignment differ."
+        },
+        {
+          "targetId": "serella_garamov",
+          "description": "Household records and dynastic documentation; neither substitutes for the other."
+        },
+        {
+          "targetId": "ysabet_marlowe",
+          "description": "Administrative records and financial audit; a coherent entry does not prove every physical fact."
+        }
       ]
     },
     {
@@ -1009,7 +1054,8 @@
         "ext_426",
         "ext_588",
         "ext_1081",
-        "ext_1083"
+        "ext_1083",
+        "ext_1103"
       ],
       "dossierStats": {
         "honour": 78,
@@ -1035,6 +1081,10 @@
         {
           "targetId": "seraphine_ashford",
           "description": "Mutual professional check: Roderic coordinates the cavalry arm and mounted readiness; Seraphine commands her assigned heavy company internally after deployment. Neither can silently replace the other's remit."
+        },
+        {
+          "targetId": "tavian_rusk",
+          "description": "Formation continuity and cavalry movement; mobility must preserve actual cohesion."
         }
       ]
     },
@@ -1070,7 +1120,8 @@
         "ext_420",
         "ext_582",
         "ext_1081",
-        "ext_1083"
+        "ext_1083",
+        "ext_1101"
       ],
       "dossierStats": {
         "honour": 80,
@@ -1092,6 +1143,14 @@
         {
           "targetId": "garrick_morn",
           "description": "Professional tension: Benedict needs an auditable pay or receipt record; Garrick needs evidence that can survive a disciplined inquiry. Neither may use the other's register to decide a matter outside his remit."
+        },
+        {
+          "targetId": "harlan_wycliffe",
+          "description": "Movement records and payment records; an order, payment and physical receipt are separate."
+        },
+        {
+          "targetId": "ysabet_marlowe",
+          "description": "Payment documentation and financial audit; neither certifies the other's remit."
         }
       ]
     },
@@ -1183,7 +1242,8 @@
         "ext_425",
         "ext_587",
         "ext_1080",
-        "ext_1083"
+        "ext_1083",
+        "ext_1101"
       ],
       "dossierStats": {
         "honour": 76,
@@ -1205,6 +1265,18 @@
         {
           "targetId": "corvin_steelwright",
           "description": "Complementary specialists: Edric assesses military works and load paths; Corvin controls the serviceability record of issued Banner equipment. Their reports meet at the decision point but do not merge their offices."
+        },
+        {
+          "targetId": "korvin_varga",
+          "description": "Survey assumptions and structural inspection; measured conditions are distinct from physical certification."
+        },
+        {
+          "targetId": "hadrik_stonehand",
+          "description": "Structural inspection and specialist workmanship; drawings, specifications and finished repairs remain distinct."
+        },
+        {
+          "targetId": "harlan_wycliffe",
+          "description": "Structural and transport constraints require independent verification."
         }
       ]
     },
@@ -1390,7 +1462,8 @@
       "archiveRecordIds": [
         "ext_414",
         "ext_576",
-        "ext_1079"
+        "ext_1079",
+        "ext_1102"
       ],
       "dossierStats": {
         "honour": 80,
@@ -1407,6 +1480,16 @@
         "Garamov Domain service",
         "Campaign Day 1 responsibilities",
         "Exclusive scope: House Garamov Resident Physician for routine, preventive and continuing family/household care; Elowen owns Banner institutional medicine and battlefield triage."
+      ],
+      "relationships": [
+        {
+          "targetId": "nella_reed",
+          "description": "Household care and medical handling; domestic availability does not replace clinical judgement."
+        },
+        {
+          "targetId": "serella_garamov",
+          "description": "Dynastic recordkeeping and household medicine; legal status and clinical need remain distinct."
+        }
       ]
     },
     {
@@ -1440,7 +1523,8 @@
       "archiveRecordIds": [
         "ext_1025",
         "ext_1055",
-        "ext_1079"
+        "ext_1079",
+        "ext_1102"
       ],
       "dossierStats": {
         "honour": 85,
@@ -1457,6 +1541,16 @@
         "Garamov Domain service",
         "Campaign Day 1 responsibilities",
         "Exclusive scope: assigned practical personal attendance, daily routine and belongings; not clinical decisions, formal protocol or literary companionship."
+      ],
+      "relationships": [
+        {
+          "targetId": "mathias_wrenford",
+          "description": "Practical household knowledge and written continuity; use, repair and recorded assignment differ."
+        },
+        {
+          "targetId": "isolde_fenwick",
+          "description": "Household care and medical handling; domestic availability does not replace clinical judgement."
+        }
       ]
     },
     {
@@ -1491,7 +1585,9 @@
         "ext_491",
         "ext_609",
         "ext_1092",
-        "ext_1093"
+        "ext_1093",
+        "ext_1101",
+        "ext_1102"
       ],
       "dossierStats": {
         "honour": 79,
@@ -1508,6 +1604,16 @@
         "Garamov Domain service",
         "Campaign Day 1 responsibilities",
         "Exclusive scope: House treasury, allocations, reserves and expenditure authorization; physical custodians verify stock, while Benedict executes individual Banner payroll."
+      ],
+      "relationships": [
+        {
+          "targetId": "benedict_crownhall",
+          "description": "Payment documentation and financial audit; neither certifies the other's remit."
+        },
+        {
+          "targetId": "mathias_wrenford",
+          "description": "Administrative records and financial audit; a coherent entry does not prove every physical fact."
+        }
       ]
     },
     {
@@ -1591,7 +1697,8 @@
         "ext_469",
         "ext_594",
         "ext_1081",
-        "ext_1083"
+        "ext_1083",
+        "ext_1103"
       ],
       "dossierStats": {
         "honour": 81,
@@ -1612,6 +1719,10 @@
         {
           "targetId": "tavian_rusk",
           "description": "Professional counterweight: Brynn protects the signal's meaning; Tavian verifies the people and files the signal is meant to connect. Their trust is earned when either is willing to lower the symbol or halt the line."
+        },
+        {
+          "targetId": "torren_reed",
+          "description": "Reconnaissance and signal transmission; observation, transmission and receipt are separate."
         }
       ]
     },
@@ -1670,6 +1781,10 @@
         {
           "targetId": "tavian_rusk",
           "description": "Complementary instructors: Gareth evaluates how one soldier handles a weapon or confined approach; Tavian verifies the file and individual status in the field. Their training priorities can compete for time without either becoming the other's superior."
+        },
+        {
+          "targetId": "garrick_morn",
+          "description": "Discipline and martial instruction distinguish enforcement from individual training."
         }
       ]
     },
@@ -1813,7 +1928,8 @@
         "ext_423",
         "ext_585",
         "ext_1081",
-        "ext_1083"
+        "ext_1083",
+        "ext_1103"
       ],
       "dossierStats": {
         "honour": 77,
@@ -1834,6 +1950,14 @@
         {
           "targetId": "roderic_vale",
           "description": "Professional friction: Oswin trusts close observation of terrain and equipment; Roderic insists that an observation is not a force estimate. They learn to label what is seen, inferred and unknown before it reaches command."
+        },
+        {
+          "targetId": "torren_reed",
+          "description": "Ranged assessment and field observation; likely identification is not verified observation."
+        },
+        {
+          "targetId": "cedric_ravenshield",
+          "description": "Command assessment and specialist ranged reporting retain distinct evidence limits."
         }
       ]
     },
@@ -1971,7 +2095,8 @@
         "ext_604",
         "ext_1092",
         "ext_1093",
-        "ext_1100"
+        "ext_1100",
+        "ext_1102"
       ],
       "dossierStats": {
         "honour": 73,
@@ -1988,6 +2113,16 @@
         "Garamov Domain service",
         "Campaign Day 1 responsibilities",
         "Exclusive scope: Dynastic Register, lineage, succession evidence and House constitutional memory; Alistair authenticates seals and Lucien advises/negotiates terms."
+      ],
+      "relationships": [
+        {
+          "targetId": "mathias_wrenford",
+          "description": "Household records and dynastic documentation; neither substitutes for the other."
+        },
+        {
+          "targetId": "isolde_fenwick",
+          "description": "Dynastic recordkeeping and household medicine; legal status and clinical need remain distinct."
+        }
       ]
     },
     {
@@ -2021,7 +2156,8 @@
       "archiveRecordIds": [
         "ext_1010",
         "ext_1011",
-        "ext_1083"
+        "ext_1083",
+        "ext_1103"
       ],
       "dossierStats": {
         "honour": 82,
@@ -2065,6 +2201,10 @@
         {
           "targetId": "gareth_blackthorn",
           "description": "Complementary instructors: Gareth develops individual martial competence; Tavian keeps non-commissioned officers and field files accountable. Neither replaces Aldwin's collective deployment."
+        },
+        {
+          "targetId": "roderic_vale",
+          "description": "Formation continuity and cavalry movement; mobility must preserve actual cohesion."
         }
       ]
     },
@@ -2535,7 +2675,8 @@
       "archiveRecordIds": [
         "ext_541",
         "ext_636",
-        "ext_1061"
+        "ext_1061",
+        "ext_1105"
       ],
       "dossierStats": {
         "honour": 79,
@@ -2551,6 +2692,16 @@
         "Electoral authority",
         "Succession deliberation",
         "Territorial interests"
+      ],
+      "relationships": [
+        {
+          "targetId": "othmar_veyrmark",
+          "description": "Commercial obligations and diplomatic wording; courtesy is not financial or political endorsement."
+        },
+        {
+          "targetId": "lysa_quill",
+          "description": "Commercial confidence and city accountability require accurate representation."
+        }
       ]
     },
     {
@@ -2729,7 +2880,8 @@
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_1020",
       "archiveRecordIds": [
-        "ext_1020"
+        "ext_1020",
+        "ext_1106"
       ],
       "dossierStats": {
         "honour": 70,
@@ -2747,6 +2899,16 @@
         "Foundry production",
         "Workplace safety",
         "Exclusive scope: Ironvein mining, smelting, foundry production and safe guild labour; not treasury, finished weapon/armour fabrication or Keep maintenance."
+      ],
+      "relationships": [
+        {
+          "targetId": "verena_bargewell",
+          "description": "Guild production and transport handling preserve separate inspections."
+        },
+        {
+          "targetId": "rellan_quist",
+          "description": "Brokerage and guild production require contract language that does not erase the labour."
+        }
       ]
     },
     {
@@ -2975,7 +3137,8 @@
         "ext_378",
         "ext_552",
         "ext_1061",
-        "ext_1098"
+        "ext_1098",
+        "ext_1104"
       ],
       "dossierStats": {
         "honour": 80,
@@ -2991,6 +3154,16 @@
         "Navigator Beyond the Chart office",
         "Skeld Maritime Empire service",
         "Campaign Day 1 responsibilities"
+      ],
+      "relationships": [
+        {
+          "targetId": "amara_garam",
+          "description": "Reform and maritime inheritance share welfare concerns under different political constraints."
+        },
+        {
+          "targetId": "saran_temur",
+          "description": "Seasonal movement and maritime readiness distinguish practical passage from a permanent guarantee."
+        }
       ]
     },
     {
@@ -3320,7 +3493,8 @@
       "archiveRecordIds": [
         "ext_540",
         "ext_635",
-        "ext_1075"
+        "ext_1075",
+        "ext_1105"
       ],
       "dossierStats": {
         "honour": 77,
@@ -3336,6 +3510,16 @@
         "Electoral authority",
         "Succession deliberation",
         "Territorial interests"
+      ],
+      "relationships": [
+        {
+          "targetId": "elsbeth_goldmere",
+          "description": "Commercial obligations and diplomatic wording; courtesy is not financial or political endorsement."
+        },
+        {
+          "targetId": "cedric_ashbourne",
+          "description": "Diplomatic recognition and regional consent preserve the limits of represented authority."
+        }
       ]
     },
     {
@@ -3418,7 +3602,8 @@
       "archiveRecordIds": [
         "ext_1032",
         "ext_1061",
-        "ext_1084"
+        "ext_1084",
+        "ext_1106"
       ],
       "dossierStats": {
         "honour": 75,
@@ -3434,6 +3619,20 @@
         "Guild governance",
         "Labour interests",
         "Production oversight"
+      ],
+      "relationships": [
+        {
+          "targetId": "rellan_quist",
+          "description": "Carrier acknowledgement and brokerage terms distinguish movement from condition and acceptance."
+        },
+        {
+          "targetId": "dorrik_vask",
+          "description": "Guild production and transport handling preserve separate inspections."
+        },
+        {
+          "targetId": "mina_pell",
+          "description": "Commercial receipt and carrier evidence distinguish usable goods from proof of movement."
+        }
       ]
     },
     {
@@ -3567,7 +3766,8 @@
         "ext_607",
         "ext_653",
         "ext_1092",
-        "ext_1093"
+        "ext_1093",
+        "ext_1101"
       ],
       "dossierStats": {
         "honour": 75,
@@ -3584,6 +3784,20 @@
         "Garamov Domain service",
         "Campaign Day 1 responsibilities",
         "Exclusive scope: Banner quartermaster, field provisions, transport, pack capacity, campaign remount logistics and Great Survey custody; not private stables or Deep Reach engineering."
+      ],
+      "relationships": [
+        {
+          "targetId": "korvin_varga",
+          "description": "Engineering conditions and transport capacity; a measured route or load does not prove delivery."
+        },
+        {
+          "targetId": "benedict_crownhall",
+          "description": "Movement records and payment records; an order, payment and physical receipt are separate."
+        },
+        {
+          "targetId": "edric_stoneward",
+          "description": "Structural and transport constraints require independent verification."
+        }
       ]
     },
     {
@@ -4606,7 +4820,8 @@
       "archiveRecordIds": [
         "ext_473",
         "ext_596",
-        "ext_1085"
+        "ext_1085",
+        "ext_1105"
       ],
       "dossierStats": {
         "honour": 75,
@@ -4622,6 +4837,16 @@
         "Electoral authority",
         "Succession deliberation",
         "Territorial interests"
+      ],
+      "relationships": [
+        {
+          "targetId": "lysa_quill",
+          "description": "Industrial capacity and chartered-city representation require separate evidence."
+        },
+        {
+          "targetId": "valric_thornwall",
+          "description": "Northern sustainability and industrial capacity resist promises that ignore material costs."
+        }
       ]
     },
     {
@@ -4655,7 +4880,8 @@
       "archiveRecordIds": [
         "ext_542",
         "ext_637",
-        "ext_1085"
+        "ext_1085",
+        "ext_1105"
       ],
       "dossierStats": {
         "honour": 74,
@@ -4671,6 +4897,16 @@
         "Electoral authority",
         "Succession deliberation",
         "Territorial interests"
+      ],
+      "relationships": [
+        {
+          "targetId": "valric_thornwall",
+          "description": "Northern obligations and Western Houses' consent cannot be compressed into one mandate."
+        },
+        {
+          "targetId": "othmar_veyrmark",
+          "description": "Diplomatic recognition and regional consent preserve the limits of represented authority."
+        }
       ]
     },
     {
@@ -4704,7 +4940,8 @@
       "archiveRecordIds": [
         "ext_472",
         "ext_595",
-        "ext_1085"
+        "ext_1085",
+        "ext_1105"
       ],
       "dossierStats": {
         "honour": 76,
@@ -4720,6 +4957,20 @@
         "Electoral authority",
         "Succession deliberation",
         "Territorial interests"
+      ],
+      "relationships": [
+        {
+          "targetId": "oswin_ironholt",
+          "description": "Industrial capacity and chartered-city representation require separate evidence."
+        },
+        {
+          "targetId": "aurelian_ix",
+          "description": "Ecclesiastical authority and civic representation distinguish moral position from a city mandate or legal finding."
+        },
+        {
+          "targetId": "elsbeth_goldmere",
+          "description": "Commercial confidence and city accountability require accurate representation."
+        }
       ]
     },
     {
@@ -4850,7 +5101,8 @@
       "archiveRecordIds": [
         "ext_539",
         "ext_634",
-        "ext_1085"
+        "ext_1085",
+        "ext_1105"
       ],
       "dossierStats": {
         "honour": 75,
@@ -4866,6 +5118,16 @@
         "Electoral authority",
         "Succession deliberation",
         "Territorial interests"
+      ],
+      "relationships": [
+        {
+          "targetId": "cedric_ashbourne",
+          "description": "Northern obligations and Western Houses' consent cannot be compressed into one mandate."
+        },
+        {
+          "targetId": "oswin_ironholt",
+          "description": "Northern sustainability and industrial capacity resist promises that ignore material costs."
+        }
       ]
     },
     {
@@ -4948,7 +5210,8 @@
       "archiveRecordIds": [
         "ext_1043",
         "ext_1085",
-        "ext_1095"
+        "ext_1095",
+        "ext_1106"
       ],
       "dossierStats": {
         "honour": 73,
@@ -4964,6 +5227,16 @@
         "Credit administration",
         "Accounts",
         "Commercial risk"
+      ],
+      "relationships": [
+        {
+          "targetId": "rellan_quist",
+          "description": "Brokerage language and financial instruments distinguish accepted instrument from final settlement."
+        },
+        {
+          "targetId": "mina_pell",
+          "description": "Banking records and merchant receipt separate cleared funds from usable goods."
+        }
       ]
     },
     {
@@ -5093,7 +5366,8 @@
       "primaryArchiveRecordId": "ext_490",
       "archiveRecordIds": [
         "ext_490",
-        "ext_608"
+        "ext_608",
+        "ext_1101"
       ],
       "dossierStats": {
         "honour": 81,
@@ -5110,6 +5384,12 @@
         "Garamov Domain service",
         "Campaign Day 1 responsibilities",
         "Exclusive scope: specialist forging, fabrication and metal repair; Corvin owns central armoury custody, inspection, issue/return and serviceability records."
+      ],
+      "relationships": [
+        {
+          "targetId": "edric_stoneward",
+          "description": "Structural inspection and specialist workmanship; drawings, specifications and finished repairs remain distinct."
+        }
       ]
     },
     {
@@ -5194,7 +5474,8 @@
       "archiveRecordIds": [
         "ext_380",
         "ext_554",
-        "ext_1061"
+        "ext_1061",
+        "ext_1106"
       ],
       "dossierStats": {
         "honour": 70,
@@ -5210,6 +5491,16 @@
         "Trade",
         "Contracts",
         "Transport and supply"
+      ],
+      "relationships": [
+        {
+          "targetId": "albrecht_silvermint",
+          "description": "Banking records and merchant receipt separate cleared funds from usable goods."
+        },
+        {
+          "targetId": "verena_bargewell",
+          "description": "Commercial receipt and carrier evidence distinguish usable goods from proof of movement."
+        }
       ]
     },
     {
@@ -5292,7 +5583,8 @@
         "ext_311",
         "ext_1046",
         "ext_1073",
-        "ext_1075"
+        "ext_1075",
+        "ext_1105"
       ],
       "dossierStats": {
         "honour": 74,
@@ -5308,6 +5600,12 @@
         "Electoral authority",
         "Succession deliberation",
         "Territorial interests"
+      ],
+      "relationships": [
+        {
+          "targetId": "lysa_quill",
+          "description": "Ecclesiastical authority and civic representation distinguish moral position from a city mandate or legal finding."
+        }
       ]
     },
     {
@@ -5341,7 +5639,8 @@
       "archiveRecordIds": [
         "ext_1047",
         "ext_1079",
-        "ext_1087"
+        "ext_1087",
+        "ext_1104"
       ],
       "dossierStats": {
         "honour": 81,
@@ -5357,6 +5656,16 @@
         "Highland Heir of Falcrest office",
         "Avarran High Empire service",
         "Campaign Day 1 responsibilities"
+      ],
+      "relationships": [
+        {
+          "targetId": "saran_temur",
+          "description": "Technical route qualification and seasonal mobility challenge assumptions about usable access."
+        },
+        {
+          "targetId": "orren_thornhart",
+          "description": "Engineering qualification and land stewardship distinguish technical possibility from sustainable obligation."
+        }
       ]
     },
     {
@@ -5439,7 +5748,8 @@
       "archiveRecordIds": [
         "ext_387",
         "ext_561",
-        "ext_1079"
+        "ext_1079",
+        "ext_1104"
       ],
       "dossierStats": {
         "honour": 79,
@@ -5455,6 +5765,16 @@
         "The Heir Who Counts the Cost office",
         "Ashen Empire service",
         "Campaign Day 1 responsibilities"
+      ],
+      "relationships": [
+        {
+          "targetId": "orren_thornhart",
+          "description": "Dynastic continuity and stewardship expose different expectations inherited with a title."
+        },
+        {
+          "targetId": "amara_garam",
+          "description": "Reform and imperial continuity permit respect and political disagreement to coexist."
+        }
       ]
     },
     {
@@ -5488,7 +5808,8 @@
       "archiveRecordIds": [
         "ext_376",
         "ext_550",
-        "ext_1079"
+        "ext_1079",
+        "ext_1104"
       ],
       "dossierStats": {
         "honour": 76,
@@ -5504,6 +5825,16 @@
         "The Funeral Singer office",
         "Thornwald Empire service",
         "Campaign Day 1 responsibilities"
+      ],
+      "relationships": [
+        {
+          "targetId": "nadir_varkhan",
+          "description": "Dynastic continuity and stewardship expose different expectations inherited with a title."
+        },
+        {
+          "targetId": "corin_avarenne",
+          "description": "Engineering qualification and land stewardship distinguish technical possibility from sustainable obligation."
+        }
       ]
     },
     {
@@ -5584,7 +5915,8 @@
       "primaryArchiveRecordId": "ext_389",
       "archiveRecordIds": [
         "ext_389",
-        "ext_563"
+        "ext_563",
+        "ext_1104"
       ],
       "dossierStats": {
         "honour": 78,
@@ -5600,6 +5932,16 @@
         "The Winter Reformer office",
         "Garam Empire service",
         "Campaign Day 1 responsibilities"
+      ],
+      "relationships": [
+        {
+          "targetId": "eira_hald",
+          "description": "Reform and maritime inheritance share welfare concerns under different political constraints."
+        },
+        {
+          "targetId": "nadir_varkhan",
+          "description": "Reform and imperial continuity permit respect and political disagreement to coexist."
+        }
       ]
     },
     {
@@ -5681,7 +6023,8 @@
       "primaryArchiveRecordId": "ext_1002",
       "archiveRecordIds": [
         "ext_1002",
-        "ext_1006"
+        "ext_1006",
+        "ext_1106"
       ],
       "dossierStats": {
         "honour": 74,
@@ -5697,6 +6040,20 @@
         "Freight brokerage",
         "Carrier relations",
         "Commercial risk"
+      ],
+      "relationships": [
+        {
+          "targetId": "albrecht_silvermint",
+          "description": "Brokerage language and financial instruments distinguish accepted instrument from final settlement."
+        },
+        {
+          "targetId": "verena_bargewell",
+          "description": "Carrier acknowledgement and brokerage terms distinguish movement from condition and acceptance."
+        },
+        {
+          "targetId": "dorrik_vask",
+          "description": "Brokerage and guild production require contract language that does not erase the labour."
+        }
       ]
     },
     {
@@ -5827,7 +6184,8 @@
       "archiveRecordIds": [
         "ext_386",
         "ext_560",
-        "ext_1074"
+        "ext_1074",
+        "ext_1104"
       ],
       "dossierStats": {
         "honour": 78,
@@ -5843,6 +6201,16 @@
         "The Keeper of the Clans office",
         "Eastern Steppe Empire service",
         "Campaign Day 1 responsibilities"
+      ],
+      "relationships": [
+        {
+          "targetId": "corin_avarenne",
+          "description": "Technical route qualification and seasonal mobility challenge assumptions about usable access."
+        },
+        {
+          "targetId": "eira_hald",
+          "description": "Seasonal movement and maritime readiness distinguish practical passage from a permanent guarantee."
+        }
       ]
     },
     {
@@ -6549,7 +6917,8 @@
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_1016",
       "archiveRecordIds": [
-        "ext_1016"
+        "ext_1016",
+        "ext_1101"
       ],
       "quote": "Five strata of lawful stone beneath Blackthorne — zero Domain surface entrances, and Widow's Notch stays sealed.",
       "stats": {
@@ -6592,6 +6961,14 @@
         {
           "targetId": "eldar_garamov",
           "description": "Sovereign authority over the lawful Deep Reach"
+        },
+        {
+          "targetId": "edric_stoneward",
+          "description": "Survey assumptions and structural inspection; measured conditions are distinct from physical certification."
+        },
+        {
+          "targetId": "harlan_wycliffe",
+          "description": "Engineering conditions and transport capacity; a measured route or load does not prove delivery."
         }
       ],
       "peakCanon": null
