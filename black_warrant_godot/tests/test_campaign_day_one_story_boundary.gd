@@ -13,6 +13,18 @@ func test_authored_story_dispatches_and_stale_choices_stop_at_campaign_opening()
 		CampaignState._offer_pre_campaign_story_dispatches()
 		assert_eq(offers.size(), 0, "No authored story chain may be offered on or after Campaign Day 1.")
 
+	# Former Day-5/8/11 Cassian inquiry and Day-13/14 rivalry/counter-watch
+	# narrative triggers are also retired; ordinary gameplay dispatches remain separate.
+	for day: int in [5, 8, 11, 13, 14]:
+		CampaignState.campaign_day = day
+		var legacy_offers: Array[Dictionary] = []
+		var legacy_capture: Callable = func(payload: Dictionary) -> void:
+			legacy_offers.append(payload)
+		CampaignState.dispatch_offered.connect(legacy_capture)
+		CampaignState._check_frontier_dispatches()
+		CampaignState.dispatch_offered.disconnect(legacy_capture)
+		assert_eq(legacy_offers.size(), 0, "No authored narrative dispatch may be scheduled after Campaign Day 1.")
+
 	CampaignState.campaign_day = 1
 	CampaignState.treasury_sm = 1000
 	CampaignState.winter_grain_t = 100
@@ -21,7 +33,8 @@ func test_authored_story_dispatches_and_stale_choices_stop_at_campaign_opening()
 		"four_ledgers_stage", "black_stair_rivalry_stage", "sanctuary_cold_war_stage",
 		"weir_ford_stage", "three_seal_crisis_stage", "silver_thaw_stage",
 		"six_character_cycle_stage", "winter_broken_measures_stage",
-		"ten_character_story_stage", "aliya_salt_mire_stage", "five_accounts_stage"
+		"ten_character_story_stage", "aliya_salt_mire_stage", "five_accounts_stage",
+		"cassian_evidence", "rivalry_choice", "odran_nhal_choice"
 	]
 	for key: String in story_choice_keys:
 		var stale_choice: Dictionary = {"sm": -50, "grain": -5}
