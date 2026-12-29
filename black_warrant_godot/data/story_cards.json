@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "total": 1098,
+  "total": 1099,
   "cards": [
     {
       "id": 1,
@@ -13347,6 +13347,24 @@
       "entry": "THE VOICE AT THE MARGIN — ARVEN TALM\n\nThis retrospective biography deepens Arven Talm's private relationship with public speech and recognition. His bakehouse and parish-kitchen upbringing, the East Lantern Steps misunderstanding and his public correction remain the single established formative speech incident. The history does not repeat that incident as a second disturbance.\n\nArven's talent for reading aloud brought sincere satisfaction in helping overlooked requests be heard. It also gave him a private appetite for being the person who made a room listen. His development concerns the difference between a truthful statement and an assumed mandate: a household is not every household, a petition is not consent from a crowd, a lay reading is not doctrine and a public appeal cannot create relief stock.\n\nHis relationships with Abbess Celeste Morn and Arch-Prelate Solon Vane remain principled disagreements about finite relief capacity and ecclesiastical authority. Arven is not ordained, does not command a crowd or militia and does not speak for every parishioner. The record creates no Church law, uprising, doctrine, relief allocation or campaign event.",
       "entityIds": [
         "arven_talm"
+      ],
+      "locationIds": [],
+      "recordKind": "historical-biography",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1098",
+      "tier": "extended",
+      "title": "The Sea Does Not Read the Register — Seven Lives Beneath the Maritime Crown",
+      "type": "Historical Biography · Seven Existing Lives · Pre-Campaign Past-History Collection",
+      "keys": "The Sea Does Not Read the Register; Seven Lives Beneath the Maritime Crown; The Sounding That Acquired Two Witnesses; The Margin Kept by Two Hands; The Hull That Passed One Test; The Empty Berth Already in the Ledger; The Seal Above the Water; Sea-Empress Ysra Hald; High Admiral Hakon Strom; Eira Hald; Astrid Kelp-Eye; Freya Skarsdottir; Torbjorn Saltbeard; Jarl Haldor Skarn; hydrographic sounding; chart datum; tide; vessel draft; berth capacity; shipwright inspection; source provenance; maritime jurisdiction; historical biography; no campaign event",
+      "entry": "THE SEA DOES NOT READ THE REGISTER\nSEVEN LIVES BENEATH THE MARITIME CROWN · FIVE INTERLOCKING PAST-HISTORY CYCLES\n\nThis retrospective biographical collection extends existing Skeld histories without replacing Volume XXI, Volume XXIII, Freya's Volume LXX history, Haldor's Chapter 28, or Hakon's conditional campaign arcs. Its central question is how a truthful measurement can acquire a misleading meaning when copied without its conditions.\n\nThe five dossier-linked lives are Sea-Empress Ysra Hald, High Admiral Hakon Strom, Eira Hald, Shipwright-Matron Freya Skarsdottir and Jarl Haldor Skarn. Astrid Kelp-Eye and Torbjorn Saltbeard are included as historical supporting figures whose existing biographies remain in Volume XXIII; they are not new active runtime NPCs.\n\nI. THE SOUNDING THAT ACQUIRED TWO WITNESSES — A depth observation belongs to a particular position and water condition. A later copy of the same sounding is not an independent measurement. The history distinguishes an authentic source from the confidence added by repetition. It establishes no permanent channel change, safe route or ship loss.\n\nII. THE MARGIN KEPT BY TWO HANDS — Eira Hald and Astrid Kelp-Eye share a narrow documentary understanding: a copied observation must retain its provenance and must not be presented as fresh corroboration. This is a bounded professional pact, not a faction, command relationship or authority to alter the Admiralty's charts.\n\nIII. THE HULL THAT PASSED ONE TEST — Freya Skarsdottir's existing disagreement with Hakon Strom is read through the difference between a repair inspection and a promise about sailing readiness. The established vessel remains on the stocks until the next examination; no new launch, ship design or naval result is added.\n\nIV. THE EMPTY BERTH ALREADY IN THE LEDGER — Torbjorn Saltbeard's existing provisional-manifest error and the crew's lost paid day remain separate from the sounding record. Its connection is thematic: a complete ledger can still omit the condition that explains who paid for a decision.\n\nV. THE SEAL ABOVE THE WATER — Ysra Hald's historical responsibility is to distinguish original observations, copied records and later conclusions without converting correction into a spectacle of punishment. Haldor Skarn provides a constitutional parallel: local authority under the Articles is not silently absorbed into Admiralty command.\n\nThe histories are interconnected through professional obligations, record provenance and the unequal cost of institutional decisions. They do not imply that every character met, shared private documents or possessed the same information.\n\nRECORD STATUS\nRetrospective, pre-campaign biography and historical analysis only. No present-day scene, encounter, quest, mission, campaign event, dispatch, player choice, Chronicle mutation, relationship delta, NPC-memory injection, location, route, resource, office, fleet, troop, legal result, treaty or save-state change is created. No new runtime character is added. Save version remains 6.",
+      "entityIds": [
+        "ysra_hald",
+        "hakon_strom",
+        "eira_hald",
+        "freya_skarsdottir",
+        "haldor_skarn"
       ],
       "locationIds": [],
       "recordKind": "historical-biography",

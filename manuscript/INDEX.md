@@ -151,3 +151,10 @@ The source audit has identified 98 Part I files with 96 distinct legacy numeric 
 
 - [**Volume LXX — The Things the Ledger Could Not Carry**](./character-development/expanded-journeys/70-the-things-the-ledger-could-not-carry.md): retrospective biographies and four interwoven pre-campaign history cycles for Berric Kest, Deren Kaust, Albrecht Silvermint, Zahra al-Khalid, Freya Skarsdottir and Arven Talm. It expands existing people only and preserves established roles, family history, age boundaries and the already-merged Volume LXIX.
 - **Godot presentation:** four public-safe Archive records, ext_1094–ext_1097, linked from the six existing character dossiers through archiveRecordIds. No scenes, present-day encounters, quests, missions, campaign events, choices, NPC memories, relationship deltas or save-state changes are added. Save version 6 is unchanged.
+
+
+## Volume LXXI — The Sea Does Not Read the Register
+
+[**LXXI — The Sea Does Not Read the Register**](./character-development/expanded-journeys/71-the-sea-does-not-read-the-register.md) adds seven retrospective lives and five interlocking pre-campaign histories around Skeld's chart, sounding, shipyard, harbour and jurisdiction records. It deepens five existing Godot dossier characters—Ysra Hald, Hakon Strom, Eira Hald, Freya Skarsdottir and Haldor Skarn—while retaining Astrid Kelp-Eye and Torbjorn Saltbeard as historical supporting figures already established in Volume XXIII. Existing character histories and campaign arcs remain separate and intact.
+
+The in-game Royal Archive exposes public record ext_1098 from the five existing dossier pages. No new runtime character, present-day scene, encounter, quest, mission, campaign event, dispatch, choice, Chronicle mutation, relationship delta, NPC-memory entry, resource or save field is introduced; save version remains 6.
