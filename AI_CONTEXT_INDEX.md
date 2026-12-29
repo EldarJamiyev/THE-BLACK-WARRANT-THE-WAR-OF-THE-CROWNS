@@ -261,3 +261,15 @@ Volume LXVIII is retrospective biography and interconnected past-history only. I
 - **Regression:** `black_warrant_godot/tests/test_volume_lxx_historical_biographies.gd`, plus dossier, canon and cumulative Archive-count tests.
 
 Volume LXX is retrospective biography and past-history analysis only. The four public-safe Archive cards use the existing dossier-book renderer. No present-day scene, dispatch, quest, mission, campaign event, Chronicle mutation, relationship delta, NPC-memory injection, resource, character, location or save field is added. Berric retains Grey Pennon's final contract authority; Deren remains verifier and recommender. Edran and Tavren's completed Volume LXVII histories and Volume LXIX remain authoritative and are not duplicated. Save version remains 6.
+
+
+ 
+## Volume LXXI — The Sea Does Not Read the Register
+
+- **Authoritative retrospective collection:** `manuscript/character-development/expanded-journeys/71-the-sea-does-not-read-the-register.md`
+- **Existing runtime dossiers:** `black_warrant_godot/data/characters.json` — `ysra_hald`, `hakon_strom`, `eira_hald`, `freya_skarsdottir`, and `haldor_skarn`.
+- **Player-facing Royal Archive record:** `black_warrant_godot/data/story_cards.json` — `ext_1098`.
+- **Dossier integration:** `archiveRecordIds` on the five existing characters; the existing character dossier book and Royal Archive renderer are reused.
+- **Regression:** `black_warrant_godot/tests/test_volume_lxxi_maritime_history.gd`, included in `validate-world-canon.yml`; cumulative Archive counts are updated in the dossier and Volume LXX tests.
+
+Volume LXXI is retrospective biography and interconnected pre-campaign history only. Astrid Kelp-Eye and Torbjorn Saltbeard remain historical supporting figures from Volume XXIII and are not added to the active roster. The volume preserves the separate Eira and Astrid chart histories, Torbjorn's provisional-manifest error, Freya's existing shipwright history, Hakon's independent Volume LXV/LXVI campaign arcs, and Haldor's Chapter 28 authority and health boundaries. No campaign state, event, dispatch, Chronicle, relationship score, NPC memory, location, route, resource, office or save field is added. Save version remains 6.
