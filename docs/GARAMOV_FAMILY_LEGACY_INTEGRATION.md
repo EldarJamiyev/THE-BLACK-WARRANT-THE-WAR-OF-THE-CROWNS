@@ -55,7 +55,7 @@ The companion scene [The Names at the Hearth](../manuscript/eldar-garamov/compan
 
 The family-tree inspector now carries fuller, evidence-bounded service and legacy summaries for Roderan and Elira. Their official uploaded portraits appear in the genealogy thumbnails and read-only historical dossiers; live-parley remains disabled because neither parent is a living Campaign Day 1 NPC. Literary profiles and journey references make both parents available as historical characters for authoring and reference without creating autonomous Day-1 NPCs. Maelor’s official portrait is attached to his existing historical archive dossier in the lore library; he is not inserted into the later family tree because the Maelor-to-Vane genealogy remains unproven.
 
-The optional three-stage **The Names at the Hearth** campaign arc uses the existing authored dynastic-event system and Serella's registered character identity:
+The optional three-stage **The Names at the Hearth** story remains conditional pre-opening material and uses Serella's registered character identity; its former authored dynastic-event runtime trigger is retired after Campaign Day 1:
 
 1. Separate family memory, military service and public constitutional record.
 2. Review the existing Field Names Ledger fragments with provenance boundaries intact.
