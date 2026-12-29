@@ -1,4 +1,7 @@
 # LVII — The Silver Thaw
+
+> **Timeline boundary:** This volume is pre-Campaign Day 1 narrative material. Former post-opening Campaign Day numbers, first-eligible dates and runtime intervals are retired editorial staging labels, not in-world dates or future dispatches. Preserve every scene, choice branch, material detail and unresolved outcome in its existing order; no unchosen branch becomes canon, and nothing is narrated or dispatched after the game opens.
+
 ## A Name in the Margin
 **Participants:** Eldar Garamov, Lady Eveline Rosenthal, Darian Garamov, Aliya Jamiyeva, Serella Garamov, Master Edran Thalen, Master Odran Voss, Lady Mirena Vaust, Lord Chamberlain Othric Pell, Prince Edric Aldricson and Lord Corvin Garamov.  
 **Chronology:** The Silvercross relationship and winter borderland episode occur when Eldar is nineteen and Eveline eighteen; Darian is thirteen on Campaign Day 1. No calendar year, exact birthday, private medical circumstance or exact night of conception is supplied.  
@@ -119,22 +122,22 @@ Their common condition is human, not constitutional: each is spoken about as if 
 
 ## VIII. Three Player-Contingent Campaign Stages
 
-The Godot campaign uses the existing dispatch modal, Chronicle and save system. Each stage offers three bounded choices. The player's selected choice is recorded with its campaign day, counterparty and obligation. No choice in this chain changes money, grain, troop totals, Elector standing, polity relations, character trust, the Dynastic Register or succession.
+The former Godot dispatch, Chronicle and save integration is retained only as historical reference; no stage is offered after Campaign Day 1. Each stage's three bounded branches remain preserved as conditional pre-opening story alternatives. No choice in this chain changes money, grain, troop totals, Elector standing, polity relations, character trust, the Dynastic Register or succession.
 
 ### Stage 1 — The Missing Enclosure
-**First eligible:** Campaign Day 18 onward.  
+**Former trigger:** Campaign Day 18 onward (retired; sequence retained before Campaign Day 1).  
 **Required location:** Blackthorne Keep.
 
 The player can let Eveline compare the received letter with correspondence already in her possession; request a narrow, independent dispatch-receipt check from Odran Voss; or hold the reply until Silvercross supplies a certified copy and receipt. No source is exposed and no one is accused.
 
 ### Stage 2 — The Corridor of Copies
-**Earliest:** Seven campaign days after the first choice.  
+**Former interval:** Seven campaign days after the first choice (retired runtime interval; scene order retained).  
 **Required location:** Frostgate Outer Hall.
 
 The player can let Eveline reply under her existing House commission; request that Othric identify the exact protocol rule and intended recipient; or ask Mirena to distinguish observation, inference and confidence without compelling source disclosure. The Grand Duke's Elector office remains separate from Eveline's envoy role. The Outer Hall remains outside the Closed Frontier.
 
 ### Stage 3 — The Name in the Margin
-**Earliest:** Seven campaign days after the second choice.  
+**Former interval:** Seven campaign days after the second choice (retired runtime interval; scene order retained).  
 **Required location:** Blackthorne Keep.
 
 The player can let Serella explain acknowledgement and the Register privately to Darian; let Darian write a personal, unsent draft under parental and preceptor supervision; or have Eldar and Eveline answer official correspondence while keeping Darian outside it. The draft is never an official dispatch, appointment, command or succession instrument. The chain closes with the selected family response, not a predetermined political victory.
