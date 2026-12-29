@@ -615,7 +615,7 @@ Torren investigates patrol buckles deliberately stacked at a cairn and competing
 ### Sela Fen — seven lengths of clean linen
 Sela's triage depends on clean linen, water, fuel, time and labour for collection, washing, boiling, drying and inspection. Maelin, Garran and Aurelian retain separate jurisdictions. A medical ledger records injury and treatment; it does not promise survival, settle a feud or grant sanctuary.
 
-**Runtime boundary:** one six-stage player-choice chain begins Day 36 after the Halvar chain and advances in five-day intervals. It uses the existing CampaignState dispatch, Chronicle, Archive, parley and v6 save paths. It creates no stock, troop, road, tariff change, trust delta, treaty, legal ruling or predetermined end.
+**Former runtime boundary:** the six-stage chain was assigned a Day-36 start and five-day intervals. Those post-opening triggers are retired; retain all six stages as pre-opening story alternatives without dispatching them after Campaign Day 1.
 
 
 ## The Winter of Broken Measures — eight-person pressure and status ledger
@@ -638,7 +638,7 @@ For every character, scenes should reveal drive, fear, wound, moral boundary, pu
 
 ## The Black Stair follow-through — Volume LX
 
-[**LX — The Weight of One More Cart**](../manuscript/character-development/expanded-journeys/60-the-weight-of-one-more-cart.md) continues the established Black Stair rivalry after its original six decisions. The original Day 60–105 stages and Day 35 imperial ultimatum remain unchanged. The added Day 112–147 follow-through uses existing locations and offices and is conditional on the player's choices.
+[**LX — The Weight of One More Cart**](../manuscript/character-development/expanded-journeys/60-the-weight-of-one-more-cart.md) continues the established Black Stair rivalry after its original six decisions. The original six stages and follow-through remain pre-opening story architecture in their authored order. Former Day 35, Day 60–105 and Day 112–147 labels are retired staging dates; no post-opening continuation or outcome is fixed.
 
 **Character boundaries:** Corvin's Pell and Nhal files remain independent and his age-22 crisis stays private. Tristan controls House Garamov's private mounts, not Harlan Wycliffe's Banner transport. Isolde remains the household physician; Elowen retains the established Banner infirmary. Mathias records and prepares options; Garran assigns; Ysabet approves expenditure. Beatrice retains household precedence duties, Ysoria remains a literate companion, and Nella receives no new linen or medical office. Rhela's mandate remains Ordel/Troutmarket only; her former bond with Edran is genuine history, not a current relationship or legal instrument. Corin's work is modest Avarran engineering and maintenance; Orren audits rather than commanding the Thornwald levy; Seraphine and Nadir distinguish imperial wording from real capacity without pre-deciding Darius's strategic choice.
 
@@ -681,7 +681,7 @@ The runtime follows existing dispatch, Chronicle, parley, Archive and save-versi
 
 **Roster:** Marshal Severan Korr, Garran Veld, Ser Malcolm Greymark, Ser Gareth Blackthorn, Lord Roderic Vale, Master Benedict Crownhall, Ser Oswin Fletcher, Ser Brynn Calder, Grand Constable Hadran Keld and Jarl Haldor Skarn.
 
-The follow-on story cycle uses the existing Ten Witnesses `CampaignState` machinery: three stages per character, three choices per stage, four-day minimum intervals, existing settlement gates, serialized choice history, named counterparties and obligation records. The first eligibility days run from Day 238 through Day 346. Severan's already-established Day 41 Frostgate and Day 48 Greybridge milestones are referenced retrospectively and are not rewritten.
+The follow-on stories retain three stages per character, three choices per stage, their existing settlement order, choice history, named counterparties and obligation records as pre-opening material. Former Day-238–346 eligibility dates and four-day intervals are retired. Severan's former Day-41 Frostgate and Day-48 Greybridge labels remain retrospective only.
 
 **Seven-axis direction:** Garran's temper is tested by Guest Right; Malcolm's pride by jurisdictional limits; Gareth's standards by the difference between a body and a technique; Roderic's command by actual horse readiness; Benedict's accuracy by incomplete proof of payment; Oswin's confidence by untested stock; Brynn's symbolic duty by signal visibility and bearer safety; Severan's professional identity by incomplete operational information; Hadran's duty by a legal frontier; and Haldor's authority by bounded delegation. Each story has a legitimate opposing position and an outcome that can remain partial.
 
@@ -693,7 +693,7 @@ The follow-on story cycle uses the existing Ten Witnesses `CampaignState` machin
 
 ## Volume LXIV — The Price of the Causeway
 
-[**LXIV — The Price of the Causeway**](../manuscript/character-development/expanded-journeys/64-the-price-of-the-causeway.md) deepens ten existing Black Banner officers through a three-stage, player-contingent winter ensemble arc. The story uses the existing Grimwater Causeway, Greybridge crossing and Blackthorne Keep as separate assessment sites; it does not invent a continuous route between them. Seven-axis direction, private behavioral tells, unspoken status/debt pressures and six professional relationships distinguish the officers without adding unsupported pre-campaign events. The existing dossier records carry conditional authored direction and signature dialogue; the Archive links all ten to ext_1083. The runtime uses the existing save-version-6 Ten Witnesses controller, first eligible Day 358, four-day minimum stage spacing, location gates and saved obligation ledger. All nine choices cost zero SM and create no resource, unit, route, relationship-score, office, treaty, legal verdict or predetermined campaign outcome.
+[**LXIV — The Price of the Causeway**](../manuscript/character-development/expanded-journeys/64-the-price-of-the-causeway.md) deepens ten existing Black Banner officers through a three-stage, player-contingent winter ensemble arc. The story uses the existing Grimwater Causeway, Greybridge crossing and Blackthorne Keep as separate assessment sites; it does not invent a continuous route between them. Seven-axis direction, private behavioral tells, unspoken status/debt pressures and six professional relationships distinguish the officers without adding unsupported pre-campaign events. The existing dossier records carry conditional authored direction and signature dialogue; the Archive links all ten to ext_1083. The runtime uses the existing save-version-6 Ten Witnesses controller, former Day-358 eligibility and four-day stage spacing are retired; preserve location order and saved obligation design as historical reference only. All nine choices cost zero SM and create no resource, unit, route, relationship-score, office, treaty, legal verdict or predetermined campaign outcome.
 
 ### Ten character engines
 
