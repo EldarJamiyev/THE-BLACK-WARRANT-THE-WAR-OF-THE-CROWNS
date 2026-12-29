@@ -1,13 +1,11 @@
 # LXIII — The Ledger Beneath the Salt
 
-> **Timeline boundary:** This volume is pre-Campaign Day 1 narrative material. Former post-opening Campaign Day numbers, first-eligible dates and runtime intervals are retired editorial staging labels, not in-world dates or future dispatches. Preserve every scene, choice branch, material detail and unresolved outcome in its existing order; no unchosen branch becomes canon, and nothing is narrated or dispatched after the game opens.
-
-## Aliya Garamov and the Red Ford
+> **Campaign Day 1 boundary:** The historical story ends at Campaign Day 1 · Late Autumn · 06:00, when King Aldric III dies and the game begins. This conditional story/design material is preserved in full as an authorial archive, not established in-world history. Former post-opening Campaign Day numbers and runtime intervals are retired; no scene, branch or choice from this volume is narrated, unlocked or resolved as authored story after Day 1. Do not invent a pre-opening occurrence or make an unchosen branch canon. The game continues through player-directed simulation.## Aliya Garamov and the Red Ford
 ### Campaign-contingent story architecture and authored scene sequence
 
 **Viewpoint:** Aliya-limited scenes. Eldar's private response is shown through words and observable action, never interior access.
-**Chronology:** Pre-Campaign Day 1, after the established age-31 marriage and before Eldar's age-32 opening. The former Day-183 trigger is retired; exact dates remain unassigned.
-**Former runtime:** Three location-gated player decisions with forty-two-campaign-day intervals; these are retired runtime gates, while the three-scene pre-opening order and all branches are preserved.
+**Chronology:** The established marriage precedes Campaign Day 1; the three-stage inquiry remains a non-canonical conditional design archive. The former Day-183 trigger is retired; no inquiry event or branch is established history.
+**Former runtime:** Three location-gated player decisions with forty-two-campaign-day intervals; these gates are retired. Preserve the three-scene order and all branches as archive material only.
 **Status:** Conditional campaign story. Choices record player decisions; no branch presumes a completed transfer, identified captive, legal verdict, public exoneration, or private testimony.
 **Canon authority:** \`ELDAR_GARAMOV_CANON.md\`, \`docs/CHARACTER_RELATIONSHIP_MATRIX.md\`, \`docs/CHARACTER_VOICE_BIBLE.md\`, the existing Aliya and Eldar character records, and the current Godot CampaignState.
 
