@@ -280,7 +280,7 @@ func test_legacy_save_missing_new_state_is_not_backfilled_retroactively() -> voi
 		var state: Dictionary = arcs.get(arc_id, {}) as Dictionary
 		assert_eq(int(state.get("stage", -1)), 3)
 		assert_eq(str(state.get("status", "")), "legacy_migrated_not_retroactive")
-	var new_arc_ids: Array[String] = ["severan_korr", "garran_veld", "malcolm_greymark", "gareth_blackthorn", "roderic_vale", "benedict_crownhall", "oswin_fletcher", "brynn_calder", "hadran_keld", "haldor_skarn", "causeway_price"]
+	var new_arc_ids: Array[String] = ["severan_korr", "garran_veld", "malcolm_greymark", "gareth_blackthorn", "roderic_vale", "benedict_crownhall", "oswin_fletcher", "brynn_calder", "hadran_keld", "haldor_skarn", "causeway_price", "mirena_vaust", "edric_aldricson", "zahra_khalid", "albrecht_silvermint", "valric_thornwall", "oswin_ironholt", "cedric_ashbourne", "lysa_quill", "hakon_beacon", "seraphine_varkhan"]
 	for arc_id: String in new_arc_ids:
 		var new_state: Dictionary = (migrated.get("arcs", {}) as Dictionary).get(arc_id, {}) as Dictionary
 		assert_eq(int(new_state.get("stage", -1)), 0, "A legacy save on Day 230 must not backfill a future arc.")

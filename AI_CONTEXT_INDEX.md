@@ -214,3 +214,13 @@ The chain begins no earlier than Day 183 at Blackthorne Keep, compares an indepe
 - **Regression:** `black_warrant_godot/tests/test_nine_lives_stories.gd`, called by `.github/workflows/validate-world-canon.yml`.
 
 First eligible days are 370–466 at 12-day intervals; every later stage is location-gated and waits at least four additional campaign days. The nine existing seats are reused: Frostspire Bastion, Kraken's Reach, Five-Mouths Port, Stag's Leap Keep, Thornhall, Valedorn, Silvercross, Falcrest and Thornwall Keep. All 27 choices cost zero SM and persist only the selected branch, attributed counterparty and obligation through the existing Chronicle, Archive and v6 save paths. The exact prior choice is shown in the next stage. Existing v6 saves that passed a new arc's first day without its state migrate to `legacy_migrated_not_retroactive`; no backdated dispatch appears. No new NPC, family history, route, settlement, stock, unit, office, jurisdiction, law, treaty, relationship score, legal finding, diagnosis, flood loss or predetermined outcome is introduced.
+
+
+## Volume LXVI — The Unpaid Price of Power
+- **Authoritative conditional story:** `manuscript/character-development/expanded-journeys/66-the-unpaid-price-of-power.md`
+- **Runtime:** `black_warrant_godot/scripts/campaign_state.gd` (`ten_character_story_state`; ten appended arc IDs including the separate `hakon_beacon` key)
+- **In-game Archive:** `black_warrant_godot/data/story_cards.json` (`ext_1085`)
+- **Regression:** `black_warrant_godot/tests/test_nine_lives_stories.gd` (nineteen character arcs in the extended suite) and `black_warrant_godot/tests/test_ten_character_stories.gd` (legacy v6 migration coverage)
+
+Ten existing characters receive three location-gated decisions each at their existing seats, first eligible Days 478–586. The shared controller preserves four-day spacing, pending-choice validation, prior-branch carry-forward, Chronicle entries, obligation ledgers and save version 6. All 90 choices cost zero SM and do not create resource, relationship, troop, route, jurisdiction, legal or campaign-result side effects. Hakon's beacon chain is separate from and does not overwrite his earlier sounding arc. Old saves do not receive retroactive dispatches.
+- **Dossier links:** `black_warrant_godot/data/characters.json` — the ten existing character records expose `ext_1085` through `archiveRecordIds`; regression verifies each back-link and all six existing location links.
