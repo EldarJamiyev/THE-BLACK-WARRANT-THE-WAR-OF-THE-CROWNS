@@ -1,7 +1,10 @@
 # Volume LVIII — The Winter Ledger: Six Offices Under Material Pressure
 
+> **Timeline boundary:** This volume is pre-Campaign Day 1 narrative material. Former post-opening Campaign Day numbers, first-eligible dates and runtime intervals are retired editorial staging labels, not in-world dates or future dispatches. Preserve every scene, choice branch, material detail and unresolved outcome in its existing order; no unchosen branch becomes canon, and nothing is narrated or dispatched after the game opens.
+
+
 **Format:** six-stage, player-contingent campaign cycle with six linked viewpoint arcs  
-**First eligible day:** Campaign Day 36, after the seven-stage Ice-and-Blood Reckoning is complete  
+**Pre-opening placement:** Before Campaign Day 1, after the authored Ice-and-Blood Reckoning sequence. The former Day-36 unlock is retired; exact historical dates remain unassigned.  
 **Runtime:** native Godot dispatch, Chronicle, character dossier and v6 save state  
 **Status:** authored development and conditional campaign design; no ending, verdict, capture, supply delivery or battle result is prewritten
 
