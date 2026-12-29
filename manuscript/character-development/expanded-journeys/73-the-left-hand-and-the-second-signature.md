@@ -199,4 +199,4 @@ The Godot integration is intentionally narrow. Royal Archive record `ext_1100` i
 
 The public record names Serad and describes the Warden by office only. It may state the Warden's prior non-fatal hand injury, but it must not contain the author-known personal name Zarek Shivergaol. The Archive is a reader's reference, not NPC memory: reading it does not reveal the name to Halvar, Eldar or Toğrul inside the fiction, satisfy the evidence gate, update relationships or start a campaign event.
 
-The new record contains no stages, choices, dispatch data or campaign-state key. The existing UI is reused. The 134-character roster remains unchanged; the Archive grows from 1,101 to 1,101 records; all existing primary Archive IDs remain unchanged; and `SAVE_VERSION = 6` remains unchanged.
+The new record contains no stages, choices, dispatch data or campaign-state key. The existing UI is reused. The 134-character roster remains unchanged; the Archive grows from 1,100 to 1,101 records; all existing primary Archive IDs remain unchanged; and `SAVE_VERSION = 6` remains unchanged.
