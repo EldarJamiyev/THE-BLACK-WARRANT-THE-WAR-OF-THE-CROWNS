@@ -1,5 +1,8 @@
 # Character Arc Bible — The Black Warrant
 
+
+> **Campaign Day 1 boundary:** King Aldric III's death at Campaign Day 1 · Late Autumn · 06:00 ends authored historical story and begins play. All campaign-arc timelines and runtime notes below are legacy implementation/design references unless an event is independently established before the opening. Preserve all arcs and branches; no authored story or stale choice is dispatched/resolved after Day 1. The live player-directed simulation continues.
+
 **Status:** Living narrative architecture. Established anchors are separated from development targets. A proposed arc beat is not a canon event until written, source-reconciled and accepted into the chronology.
 
 ## Shared character contract
