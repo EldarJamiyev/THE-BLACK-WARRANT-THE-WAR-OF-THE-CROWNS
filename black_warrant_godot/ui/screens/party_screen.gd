@@ -120,10 +120,14 @@ func refresh() -> void:
 		UITokens.style_serif_label(meta, 12, Color("#3A2E24"), true)
 		info_vb.add_child(meta)
 		if ready_up > 0:
+			var promo_pill := PanelContainer.new()
+			promo_pill.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+			promo_pill.add_theme_stylebox_override("panel", UITokens.make_parchment_pill_style())
 			var promo_lbl := Label.new()
 			promo_lbl.text = "%d READY TO PROMOTE" % ready_up
-			UITokens.style_display_label(promo_lbl, 11, Color("#7A4600"))
-			info_vb.add_child(promo_lbl)
+			UITokens.style_display_label(promo_lbl, 11, UITokens.PROMO_AMBER)
+			promo_pill.add_child(promo_lbl)
+			info_vb.add_child(promo_pill)
 
 		if ready_up > 0 and not upgrades.is_empty():
 			for up_v: Variant in upgrades:

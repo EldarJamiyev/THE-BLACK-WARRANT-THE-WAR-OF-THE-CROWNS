@@ -367,7 +367,7 @@ func _build_electors_view(vb: VBoxContainer) -> void:
 		var st_lbl := Label.new()
 		st_lbl.text = "%d/100 · %s" % [standing, "PLEDGED" if pledged else "UNDECIDED"]
 		st_lbl.custom_minimum_size = Vector2(162, 0)
-		UITokens.style_mono_label(st_lbl, 13, UITokens.STATUS_READY if pledged else UITokens.WAX_CRIMSON)
+		UITokens.style_mono_label(st_lbl, 13, UITokens.STATUS_READY_VELLUM if pledged else UITokens.WAX_CRIMSON)
 		row.add_child(st_lbl)
 
 		if not pledged:

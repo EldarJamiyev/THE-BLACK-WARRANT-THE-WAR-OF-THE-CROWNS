@@ -212,7 +212,7 @@ func _build_columns() -> void:
 	var stats_note := Label.new()
 	stats_note.text = "PROVISIONAL ROLE PROFILE · EDITORIAL ESTIMATE · NOT CANON ABILITY OR A CAMPAIGN STAT"
 	stats_note.autowrap_mode = TextServer.AUTOWRAP_WORD
-	UITokens.style_mono_label(stats_note, 10, UITokens.BRASS)
+	UITokens.style_mono_label(stats_note, 10, UITokens.INK_MUTED)
 	rv.add_child(stats_note)
 
 	_stats_hb = HBoxContainer.new()

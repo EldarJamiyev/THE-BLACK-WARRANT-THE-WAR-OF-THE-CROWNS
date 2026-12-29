@@ -360,8 +360,10 @@ func _show_chronicle_entry(index: int) -> void:
 		if item != null:
 			if int(item.get_meta("chronicle_index", -1)) == index:
 				item.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
+				item.add_theme_color_override("font_color", UITokens.IVORY)
 			else:
 				item.add_theme_stylebox_override("normal", UITokens.make_vellum_well_style())
+				item.add_theme_color_override("font_color", UITokens.INK_DARK)
 
 func _matches_category(card: Dictionary, category: String) -> bool:
 	var kind: String = str(card.get("type", "")).to_lower()
