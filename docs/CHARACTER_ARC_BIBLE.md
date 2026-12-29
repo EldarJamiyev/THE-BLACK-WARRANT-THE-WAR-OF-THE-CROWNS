@@ -714,3 +714,16 @@ The six relationship edges are Brynn–Tavian, Benedict–Garrick, Corvin–Edri
 
 **Office invariants:** Benedict remains inside Ysabet's authorized Banner allocation; Garrick preserves Banner evidence while Halric adjudicates High Court matters; Corvin owns armoury custody while Hadrik performs specialist forge work; Tavian does not displace Cedric, Aldwin or Kael; Gareth does not replace Aldwin's formations or Edran's Academy; Edric does not own Domain civil roads, Keep maintenance or Deep Reach; Seraphine commands only her assigned heavy company; Roderic commands the cavalry arm while Aldwin deploys and Torren scouts; Brynn is not a commander. The 1,000 Banner, 700 Domain security and conventional Garam Imperial Army remain distinct.
 
+
+
+## Supplemental Character History LXVII — The Six Ledgers Beneath the Crown
+
+The six-character histories give full literary and runtime biography coverage to Mirelle Ashcombe, Corin Avarenne, Cassander Ordel, Arslan Temur, Edran Sarven and Tavren Sarven. The material is pre-campaign and evidence-bounded. It extends existing story rather than duplicating its scenes:
+
+- **Mirelle Ashcombe:** a copied toll movement was counted twice; her signed summary and the collector's exposure create an accountability problem. Her limited prior cooperation with Veyra concerned preserving the record, not a secret alliance or shared political programme. The toll remains; no general fraud finding or toll repeal follows.
+- **Corin Avarenne:** an earlier word OPEN described limited foot access, not load certification. The stop occurred before a loaded cart entered the unverified section; the cost was waiting time, not a disaster. The later gallery remains unbuilt and its charter review remains separate.
+- **Cassander Ordel:** authorization, dispatch, acknowledgement and receipt are distinct. A duplicate payment was alleged but not proved. His caution delayed workers' wages, which remains a real cost; the later Talia low-water encounter remains the existing Volume XXI/XXII story.
+- **Arslan Temur:** a narrow oral seasonal accommodation with Tumar ended with its season and created no permanent right, compact or border. The separate Saran/Khasar cistern histories are not rewritten.
+- **Edran and Tavren Sarven:** Edran's lawful fosterage began at nine while Tavren was five. Edran's household contribution was not a purchase of inheritance; Tavren's general accounting entry reflects both a defensible concern and a private status fear. Only the author knows Tavren's motive at the opening; the public Archive does not disclose it.
+
+The dossier biographies and Archive records expose public-safe background only. The authorial history does not initialize private NPC knowledge, change directed relationships, or prewrite a Day 1/campaign event. Edran's Campaign Day 1 age remains 31 and Tavren's 28; other exact ages remain unspecified. The world remains strictly non-supernatural and all offices, jurisdictions, forces and unresolved political outcomes remain intact.
