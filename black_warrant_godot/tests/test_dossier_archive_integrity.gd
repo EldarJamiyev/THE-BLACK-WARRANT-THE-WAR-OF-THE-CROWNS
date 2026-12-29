@@ -56,6 +56,36 @@ func test_korvin_is_a_normal_roster_entry_with_his_approved_portrait() -> void:
 	assert_eq(str(korvin.get("artPath", "")), "assets/art/characters/KORVIN VARGA — “THE FROST-LEDGER”.jpg")
 	assert_eq(str(korvin.get("primaryArchiveRecordId", "")), "ext_1016")
 
+func test_requested_character_portraits_are_integrated_into_existing_gameplay() -> void:
+	var expected: Dictionary = {
+		"corvin_garamov": {"artPath": "assets/art/characters/Lord Corvin Garamov, a collateral noble of House Garamov and private political petitioner who holds no formal office, epithet, or military command.jpg", "locationId": "rimegard"},
+		"bastian_harrow": {"artPath": "assets/art/characters/Bastian Harrow.jpg", "locationId": "rimegard"},
+		"brenna_wolfwalker": {"artPath": "assets/art/characters/Matriarch Brenna Wolfwalker.jpg", "locationId": "wolfcross"},
+		"aldous_barrowman": {"artPath": "assets/art/characters/Reeve Aldous Barrowman.jpg", "locationId": "whitebarrow"}
+	}
+	for id_v: Variant in expected.keys():
+		var character_id: String = str(id_v)
+		var spec: Dictionary = expected[id_v] as Dictionary
+		var character: Dictionary = Vault.characters_by_id.get(character_id, {}) as Dictionary
+		assert_false(character.is_empty(), "The portrait subject must exist in the canonical roster: %s" % character_id)
+		var art_path: String = str(spec.get("artPath", ""))
+		assert_eq(str(character.get("artPath", "")), art_path, "The dossier must use the supplied canonical portrait: %s" % character_id)
+		assert_true(FileAccess.file_exists(Vault.resolve_repo_asset(art_path)), "The canonical portrait file must be present: %s" % art_path)
+		var portrait: Texture2D = Vault.load_art_texture(art_path)
+		assert_true(portrait != null and portrait.get_width() > 0, "The existing gameplay portrait loader must load the image: %s" % character_id)
+		var location_id: String = str(spec.get("locationId", ""))
+		assert_eq(str(character.get("locationId", "")), location_id, "The character must remain accessible at the established location: %s" % character_id)
+		var settlement: Dictionary = Vault.settlements_by_id.get(location_id, {}) as Dictionary
+		assert_true((settlement.get("presentCharacters", []) as Array).has(character_id), "The location's present-notables registry must include %s." % character_id)
+		var physically_present: bool = false
+		for present_v: Variant in Vault.get_characters_at(location_id):
+			if str((present_v as Dictionary).get("id", "")) == character_id:
+				physically_present = true
+				break
+		assert_true(physically_present, "The in-game settlement inspector must be able to find %s." % character_id)
+	assert_false(bool(Vault.characters_by_id["corvin_garamov"].get("atBlackthorneDay1", false)), "Corvin must remain outside the Blackthorne Day-1 court-facing roster.")
+
+
 func test_repaired_character_records_match_their_named_subjects() -> void:
 	var expected: Dictionary = {
 		"ext_1010": "TAVIAN RUSK — THE IRON THREAD.",
