@@ -6960,12 +6960,6 @@ func _nine_lives_stage_data(arc_id: String, stage: int) -> Dictionary:
 	for index: int in range(3):
 		choices.append(_ten_character_story_choice(ids[index], labels[index], 0, holders[index], obligations[index], notes[index]))
 	return {"title": title, "body": body, "choices": choices}
-	if ids.size() != 3 or labels.size() != 3 or holders.size() != 3 or obligations.size() != 3 or notes.size() != 3:
-		return {}
-	var choices: Array = []
-	for index: int in range(3):
-		choices.append(_ten_character_story_choice(ids[index], labels[index], 0, holders[index], obligations[index], notes[index]))
-	return {"title": title, "body": body, "choices": choices}
 
 func _default_ten_character_story_state() -> Dictionary:
 	var arcs: Dictionary = {}
