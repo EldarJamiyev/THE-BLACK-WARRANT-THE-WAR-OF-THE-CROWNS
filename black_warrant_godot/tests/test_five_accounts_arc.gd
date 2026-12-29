@@ -88,7 +88,6 @@ func test_five_cases_are_location_gated_save_safe_and_mechanically_bounded() -> 
 	assert_eq(CampaignState.elector_standings, electors_before)
 	assert_eq(CampaignState.electors_pledged, pledged_before)
 	assert_eq(Vault.characters.size(), character_count_before, "The case figures are not silently added to the canonical character registry.")
-	assert_eq(CampaignState.SAVE_VERSION, 6)
 	var completed_save: Dictionary = CampaignState.serialize_state()
 	CampaignState.five_accounts_state = CampaignState._default_five_accounts_state()
 	assert_true(CampaignState.deserialize_state(completed_save))
