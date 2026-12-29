@@ -127,6 +127,12 @@ Veyra Sorn's movement contains different grievances and different desired future
 
 Garam, Ashen, the Steppe, Avarra, Ordel, Skeld and Thornwald each have their own rulers, economies, geography, institutions and strategic constraints. Their conflicts intersect; none exists merely to serve one protagonist or one master plot.
 
+### Five Accounts, Five Jurisdictions
+
+A later, optional campaign chain presents five independent foreign cases: Rimegard's disputed grain accounts after Governor Rovan Kest's execution of assessor Osric Vale; Valedorn's politically contested forfeiture of the Marr estate after Lord Edric Marr's treason sentence; the unpaid Skeld mercenary company and Captain Harvek Sorn's execution of Toman Elt; Ordel's disputed river boundary after Prince-Marshal Karsen Vey's execution of scout Orrel Dane; and the coerced succession confession obtained by Savel Drusk from archivist Enna Meret in Veyrmark. These are separate jurisdictions and separate incentives, not the work of one hidden mastermind. The provincial oath-lord Edric Marr is not the High Throne claimant Edric.
+
+The player encounters the cases only after the later-campaign gate and at their existing settlements. Each decision records an obligation, costs only the selected treasury expenditure, and leaves local verdicts, property, military strength, territorial borders, succession claims and diplomatic standings unchanged unless a separate established system later supplies evidence and authority. Split wooden tallies, charters, pay accounts, river markers, seals and custody registers provide material evidence, never omniscient answers. Earlier saves are not retroactively assigned the chain. The fixed eighteen-chapter book chronology and Campaign Day 1 opening remain unchanged.
+
 ## The campaign conflicts
 
 The military register defines four distinct fronts. Their presence in the story architecture does **not** predetermine their victories, casualties, occupations or peace terms.
