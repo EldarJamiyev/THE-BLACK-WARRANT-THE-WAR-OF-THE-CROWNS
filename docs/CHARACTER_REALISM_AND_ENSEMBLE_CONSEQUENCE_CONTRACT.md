@@ -65,7 +65,7 @@ Structural tests prove wiring and state integrity, not literary excellence. Huma
 
 ## 10. Current execution priorities
 
-The six Peak Six characters now have individual three-stage gameplay arcs and a supplementary ordinary-life viewpoint cycle in Volume XL. Their six full-length 10,001-word manuscripts remain separate, outstanding editorial work; the new scenes do not masquerade as completed biographies.
+The six Peak Six characters now have individual three-stage gameplay arcs and a supplementary ordinary-life viewpoint cycle in Volume XL. Three full-length 10,001-word manuscripts remain outstanding: Berric Kest, Tavren Sarven and Edran Sarven. Rhela Taryn, Ilyan Serat and Haldor Skarn have completed registered chapters; the supplementary scenes do not masquerade as completed biographies.
 
 The five Volume XXXIX campaign arcs are wired into the existing authored event pipeline. Existing Domain-supporting arcs from Volumes XXIX–XXXVIII remain intact. Continue with scene-level consequence and gameplay review for Aveline Dorr, Halric Sorne, Dorrik Vask, Tavian Rusk, Mara Venn, Rellan Quist, Savin Merrow, Deren Kaust, Garran Holt, Mistress Elowen, Odran Voss, Torren Reed and underused household and continental counterparts. Do not add another large character wave.
 
