@@ -13,6 +13,17 @@ func test_authored_story_dispatches_and_stale_choices_stop_at_campaign_opening()
 		CampaignState._offer_pre_campaign_story_dispatches()
 		assert_eq(offers.size(), 0, "No authored story chain may be offered on or after Campaign Day 1.")
 
+	# The cutoff must not disable ordinary campaign simulation decisions.
+	CampaignState.campaign_day = 2
+	var gameplay_offers: Array[Dictionary] = []
+	var gameplay_capture: Callable = func(payload: Dictionary) -> void:
+		gameplay_offers.append(payload.duplicate(true))
+	CampaignState.dispatch_offered.connect(gameplay_capture)
+	CampaignState._check_frontier_dispatches()
+	CampaignState.dispatch_offered.disconnect(gameplay_capture)
+	assert_eq(gameplay_offers.size(), 1, "The ordinary Day-2 frontier/economy dispatch remains playable.")
+	assert_eq(str(gameplay_offers[0].get("id", "")), "frostgate_grain_audit")
+
 	# Former Day-5/8/11 Cassian inquiry and Day-13/14 rivalry/counter-watch
 	# narrative triggers are also retired; ordinary gameplay dispatches remain separate.
 	for day: int in [5, 8, 11, 13, 14]:
