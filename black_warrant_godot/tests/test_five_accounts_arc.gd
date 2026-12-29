@@ -1,19 +1,16 @@
 extends GutTest
 ## Five independent jurisdiction cases; exercises the live CampaignState dispatch and v6 save path.
-
 func _clear_pending_dispatches() -> void:
 	for state_v: Variant in [CampaignState.halvar_reckoning, CampaignState.eighth_measure, CampaignState.valedorn_rivalry, CampaignState.four_ledgers_state, CampaignState.black_stair_rivalry, CampaignState.sanctuary_cold_war, CampaignState.weir_ford_state, CampaignState.three_seal_crisis, CampaignState.silver_thaw_state, CampaignState.six_character_cycle, CampaignState.winter_broken_measures, CampaignState.aliya_salt_mire]:
 		var state: Dictionary = state_v as Dictionary
 		state["pending_stage"] = -1
 	CampaignState.ten_character_story_state = CampaignState._default_ten_character_story_state()
-
 func _choice(dispatch: Dictionary, choice_id: String) -> Dictionary:
 	for item_v: Variant in dispatch.get("choices", []) as Array:
 		var item: Dictionary = item_v as Dictionary
 		if str(item.get("five_accounts_choice", "")) == choice_id:
 			return item
 	return {}
-
 func test_five_cases_are_location_gated_save_safe_and_mechanically_bounded() -> void:
 	var backup: Dictionary = CampaignState.serialize_state()
 	var offers: Array[Dictionary] = []
