@@ -26,18 +26,14 @@
    - Aurevannis is the Ashen Empire capital (never `Ashenspire`). Campaign opens on `Campaign Day 1 · Late Autumn · 06:00 (Dawn Watch)` at `blackthorne_keep` (`200` active Black Banner central cadre, `1,000` sworn total; Garamov Domain `18,240 km²`, `565 km` frontier, `31,600` residents, `121` pillars, `387` cairns, `31` watch stations; `4` of `7` Electors for High Throne; lawful 5-stratum Deep Reach under Eldar & Korvin Varga with `0` Domain entrances; Blackthorne Academy under Master Edran Thalen).
 
 ## Absolute Narrative Boundary — Campaign Day 1
-- Authored history ends at Campaign Day 1 · Late Autumn · 06:00, when King Aldric III dies; the playable campaign begins immediately afterward.
-- No authored chapter, companion scene, scripted story chain, scheduled narrative dispatch, or prewritten story outcome may continue after that opening boundary.
-- Preserve every existing story, scene, character, branch, choice, fact and unresolved question. Reclassify old post-Day-1 unlock numbers as retired editorial staging labels; do not delete content, invent dates, or force an unchosen branch into canon.
-- Godot's ordinary player-driven campaign simulation and gameplay dispatches continue. Only authored pre-game story-chain dispatches and their stale saved choices are blocked from Campaign Day 1 onward.
-- Keep old story-state fields readable for save compatibility; do not bump the save version solely for this cutoff.
+- The authored historical story ends at Campaign Day 1 · Late Autumn · 06:00, when King Aldric III dies; the playable game begins immediately afterward.
+- No authored chapter, companion scene, scripted story chain or prewritten narrative dispatch may be narrated, unlocked or resolved after that boundary.
+- Preserve every existing story, character, scene, branch, alternative and unresolved question. Do not delete content or force an unchosen branch into canon.
+- Where a later Campaign Day is only a runtime staging label for material that can coherently fit the pre-opening chronology, retire that label and retain the material in its existing order without inventing exact dates.
+- Where a scenario intrinsically depends on Aldric's death or the post-opening succession/game state, preserve it as non-canonical authorial design/archive reference only; do not pretend it happened before Day 1 and do not activate it as a post-opening authored story.
+- Godot's ordinary player-directed campaign simulation and general gameplay dispatches continue. Only authored story-chain dispatches and stale saved story choices are closed from Campaign Day 1 onward.
+- Keep legacy story-state fields readable for save compatibility; do not bump the save version solely for this boundary.
 
-# Eldar Garamov — Near-Ceiling Peak-Human Canon
-
-This is a binding, project-wide character invariant across narrative, Godot gameplay, AI dialogue, UI, save data, GUT tests, and generated assets.
-
-- Eldar Garamov is the setting's singular near-mythic human standard: `99/100` peak-human across Honour, Command, Martial, Diplomacy, Resolve, analytical intelligence, strength, speed, endurance, composure, and leadership. Honour, mercy, loyalty, discipline, and resolve are near-maximal; greed, cowardice, and needless cruelty are zero.
-- **Grounded-World Boundary:** Never supernatural, magical, immortal, omniscient, or consequence-free. Challenges come from worthy opposition, scale, logistics, incomplete information, and moral cost — never from weakening Eldar.
 
 ## Verification Gates & Auto-Sync Workflow
 - Run `npm run lint`, `npm run verify:3d`, `npm run verify:canon`, `npm run release:check`, Godot headless `--check-only` + GUT tests + `--smoke-test` (`< 0.05m` grip, `0` orphans, `< 1500` draw calls), and visually inspect QA screenshots via `read_file`.
