@@ -1,14 +1,12 @@
 # LV — The Weir and the Ford
 
-> **Timeline boundary:** This volume is pre-Campaign Day 1 narrative material. Former post-opening Campaign Day numbers, first-eligible dates and runtime intervals are retired editorial staging labels, not in-world dates or future dispatches. Preserve every scene, choice branch, material detail and unresolved outcome in its existing order; no unchosen branch becomes canon, and nothing is narrated or dispatched after the game opens.
-
-
+> **Campaign Day 1 boundary:** The historical story ends at Campaign Day 1 · Late Autumn · 06:00, when King Aldric III dies and the game begins. This conditional story/design material is preserved in full as an authorial archive, not established in-world history. Former post-opening Campaign Day numbers and runtime intervals are retired; no scene, branch or choice from this volume is narrated, unlocked or resolved as authored story after Day 1. Do not invent a pre-opening occurrence or make an unchosen branch canon. The game continues through player-directed simulation.
 **Story type:** Three-stage, player-contingent campaign narrative and evidence chain  
 **Characters:** Empress Talia Ordel; River Marshal Jorin Vass; High Steward Cassander Ordel; Great Khan Arslan Temur; Saran Temur; Tumar Bek. Hesper Vane's previously established lock-and-gauge observations remain technical testimony only.  
 **Former runtime:** Three location-gated Godot dispatches; the former Day-108 and four-day unlocks are retired. The three stages remain pre-opening conditional narrative in the existing location order.  
 **Archive:** `ext_1074`  
 **Chronology:** Before Campaign Day 1; exact dates unassigned. The former Day-107/108+ chronology and runtime intervals are retired staging labels.  
-**Status:** Conditional campaign architecture. No event is a fixed outcome until the player receives and resolves its dispatch.
+**Status:** Conditional authorial scenario archive only. The former dispatch is retired; no event, outcome or branch is established history.
 
 ## 1. The two records
 
