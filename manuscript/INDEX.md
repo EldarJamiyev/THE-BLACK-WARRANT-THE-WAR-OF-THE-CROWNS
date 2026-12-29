@@ -132,7 +132,7 @@ The source audit has identified 98 Part I files with 96 distinct legacy numeric 
 
 ## Newly completed Peak Six viewpoint manuscript
 
-- [**Chapter 27 — Ilyan Serat — The Price of a Final Word**](./character-development/chapters/27-ilyan-serat-the-price-of-a-final-word.md): 11,305-word pre-campaign, third-person-limited chapter, registered alongside Rhela Taryn's Chapter 26. Four Peak Six full-length viewpoint manuscripts remain outstanding.
+- [**Chapter 27 — Ilyan Serat — The Price of a Final Word**](./character-development/chapters/27-ilyan-serat-the-price-of-a-final-word.md): 11,305-word pre-campaign, third-person-limited chapter, registered alongside Rhela Taryn's Chapter 26. Three Peak Six full-length viewpoint manuscripts remain outstanding: Berric Kest, Tavren Sarven and Edran Sarven. Haldor Skarn's Chapter 28 is complete and registered.
 
 
 ## Supplemental nine-character campaign story — Volume LXV
@@ -143,3 +143,8 @@ The source audit has identified 98 Part I files with 96 distinct legacy numeric 
 ## Supplementary six-character history
 
 - [**Volume LXVII — The Six Ledgers Beneath the Crown**](./character-development/expanded-journeys/67-the-six-ledgers-beneath-the-crown.md): six existing-character backgrounds and interconnected pre-campaign histories for Mirelle Ashcombe, Corin Avarenne, Cassander Ordel, Arslan Temur, Edran Sarven and Tavren Sarven. It deepens Blackfen toll accounting, route qualification, freight-payment provenance, seasonal Steppe access and Sarven household obligations while preserving the existing Volume XXI/XXII, Peak Six and Veyra viewpoint scenes. Runtime integration is limited to six public-safe Godot biographies and six linked Archive records; private motives remain authorial-only, and no campaign state or save version changes.
+
+
+## Supplemental eight-character historical biography — Volume LXIX
+
+- [**Volume LXIX — The Oaths They Carry**](./character-development/expanded-journeys/69-the-oaths-they-carry.md): retrospective histories for Bastian Harrow, the evidence-gated Bitterglass Warden, Corvin Garamov, King Rovan III, Princess Amara Garam, Berric Kest, Tavren Sarven and Edran Sarven. The biographies connect command responsibility, custody records, family obligation, Compact sovereignty, grain deliverability, contract return terms and the two Sarven households without a master conspiracy. Public Archive ext_1093 links seven visible dossiers; the Warden's name remains excluded pending the existing evidence gate. This is historical biography only, with no new scenes, present-day encounters, quests, missions, campaign state or save-version change.
