@@ -376,3 +376,10 @@ The current authoring and gameplay standard is consolidated in [Character Realis
 [**LXX — The Things the Ledger Could Not Carry**](./expanded-journeys/70-the-things-the-ledger-could-not-carry.md) deepens six existing characters whose personal identities remained less developed than their professional roles: Berric Kest, Deren Kaust, Albrecht Silvermint, Zahra al-Khalid, Freya Skarsdottir and Arven Talm. The collection adds retrospective biography and four interwoven pre-campaign history cycles, not newly staged scenes. It preserves the already-merged Volume LXIX and the paired Edran/Tavren histories in Volume LXVII.
 
 The Godot dossier integration uses four public-safe Archive records (ext_1094–ext_1097) and the existing archiveRecordIds navigation. These are reading/discovery records only, not character memories or campaign events. No new NPC, office, location, quest, mission, dispatch, relationship delta, resource or save-schema field is introduced.
+
+
+## Volume LXXI — The Sea Does Not Read the Register
+
+[**LXXI — The Sea Does Not Read the Register**](./expanded-journeys/71-the-sea-does-not-read-the-register.md) adds seven retrospective lives and five interlocking pre-campaign histories around Skeld's chart, sounding, shipyard, harbour and jurisdiction records. It deepens five existing Godot dossier characters—Ysra Hald, Hakon Strom, Eira Hald, Freya Skarsdottir and Haldor Skarn—while retaining Astrid Kelp-Eye and Torbjorn Saltbeard as historical supporting figures already established in Volume XXIII. The cycle preserves prior biographies and separates original observations from copied records, repair inspection from sailing readiness, and local Articles from Admiralty authority.
+
+Godot exposes the retrospective collection through public Archive record ext_1098 and the existing dossier renderer. No new NPC, present-day scene, quest, mission, campaign event, dispatch, choice, Chronicle mutation, relationship delta, NPC-memory injection, location, route, resource or save field is created. Save version remains 6.
