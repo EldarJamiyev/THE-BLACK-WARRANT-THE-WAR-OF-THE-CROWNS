@@ -20,14 +20,18 @@ func _record(pillar: String, check_id: String, passed: bool, detail: String, met
 func _cleanup_audio_before_quit() -> void:
 	var am: Node = root.get_node_or_null("AudioManager")
 	if am == null: return
-	for ch: Node in am.get_children():
-		if ch is AudioStreamPlayer:
-			(ch as AudioStreamPlayer).stop(); (ch as AudioStreamPlayer).stream = null
-	am.set("_ui_click_stream", null)
 	for tw_name: String in ["_fade_tween", "_ambient_fade_tween"]:
 		var tw: Variant = am.get(tw_name)
 		if tw is Tween and (tw as Tween).is_valid(): (tw as Tween).kill()
 		am.set(tw_name, null)
+	var sfx_cache: Variant = am.get("_sfx_cache")
+	if sfx_cache is Dictionary: (sfx_cache as Dictionary).clear()
+	am.set("_ui_click_stream", null)
+	for ch: Node in am.get_children():
+		if ch is AudioStreamPlayer:
+			var asp: AudioStreamPlayer = ch as AudioStreamPlayer
+			asp.stop(); asp.stream = null
+			am.remove_child(asp); asp.free()
 
 func _count_box_meshes(node: Node) -> int:
 	var cnt: int = 1 if (node is MeshInstance3D and (node as MeshInstance3D).mesh is BoxMesh) else 0

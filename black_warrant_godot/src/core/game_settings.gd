@@ -9,14 +9,14 @@ static var vsync_enabled: bool = true
 static var display_mode: int = 1 # 0=Windowed, 1=Borderless Fullscreen, 2=Exclusive Fullscreen
 static var resolution_preset: int = 0 # 0=Native, 1=1920x1080, 2=1600x900, 3=1366x768
 static var graphics_preset: int = 0 # 0=Auto (Adaptive), 1=Low, 2=Medium, 3=High, 4=Ultra
-static var upscaler_mode: int = 0 # 0=FSR 2.2 Temporal, 1=FSR 1.0 Spatial, 2=Bilinear, 3=Native
+static var upscaler_mode: int = 1 # 0=FSR 2.2 Temporal, 1=FSR 1.0 Spatial, 2=Bilinear, 3=Native
 static var adaptive_scaling_enabled: bool = true # Live Dynamic Resolution Scaling (DRS)
 static var target_fps: int = 60 # 30, 60, 90, 120, 0=Uncapped
-static var fog_quality: int = 1 # 0=Low, 1=Medium, 2=High
+static var fog_quality: int = 0 # 0=Low, 1=Medium, 2=High
 static var camera_sensitivity: float = 1.0
 static var fps_cap: int = 120
-static var resolution_scale: float = 1.0
-static var shadow_quality: int = 2
+static var resolution_scale: float = 0.67
+static var shadow_quality: int = 1 # 0=Low (1024px), 1=Medium (2048px 3-split), 2=High (4096px)
 static var master_vol: float = 0.85
 static var music_vol: float = 0.65
 static var sfx_vol: float = 0.85
@@ -94,11 +94,11 @@ static func load_settings() -> void:
 				adaptive_scaling_enabled = true
 				save_settings()
 		target_fps = clampi(int(cfg.get_value("video", "target_fps", 60)), 0, 240)
-		fog_quality = clampi(int(cfg.get_value("video", "fog_quality", 1)), 0, 2)
+		fog_quality = clampi(int(cfg.get_value("video", "fog_quality", 0)), 0, 2)
 		camera_sensitivity = clampf(float(cfg.get_value("access", "camera_sensitivity", 1.0)), 0.5, 2.0)
 		fps_cap = int(cfg.get_value("video", "fps_cap", 120))
-		resolution_scale = clampf(float(cfg.get_value("video", "resolution_scale", 1.0)), 0.5, 1.0)
-		shadow_quality = clampi(int(cfg.get_value("video", "shadow_quality", 2)), 0, 2)
+		resolution_scale = clampf(float(cfg.get_value("video", "resolution_scale", 0.67)), 0.5, 1.0)
+		shadow_quality = clampi(int(cfg.get_value("video", "shadow_quality", 1)), 0, 2)
 		master_vol = clampf(float(cfg.get_value("audio", "master", 0.85)), 0.0, 1.0)
 		music_vol = clampf(float(cfg.get_value("audio", "music", 0.65)), 0.0, 1.0)
 		sfx_vol = clampf(float(cfg.get_value("audio", "sfx", 0.85)), 0.0, 1.0)
