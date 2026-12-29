@@ -27,7 +27,7 @@ Volume XLV is authorial scene architecture. Proposed encounters are not silently
 | Eldar ↔ Mirelle / Aliya | Mutual adult affection with Mirelle; existing marriage and independent civil partnership with Aliya. | Distinguish private affection, local jurisdiction, civil cost and consent. | Articles of the Two Hearths remain unratified. No second marriage or consent is presumed. |
 | Eldar ↔ formative companions | Soren Halvek, Othren Malrec, Dacien Rhyve, Tavian Merrow and Ilyan Sorell are distinct actors in separate episodes. | Differentiate betrayal, institutional misconduct, cowardice, leverage and abandonment. | Do not merge people/events, invent later fates or disclose Ilyan's protected secret. |
 
-## 3. The seven new campaign arcs
+## 3. The seven new pre-opening conditional story arcs
 
 | Arc ID | Core relationship | Existing participants | Main mechanism |
 |---|---|---|---|
@@ -39,7 +39,7 @@ Volume XLV is authorial scene architecture. Proposed encounters are not silently
 | `eldar_two_hearths_causeway` | Eldar ↔ Mirelle / Aliya | Mirelle, Aliya | Existing causeway condition, Warden authority, civil remit and consent. |
 | `eldar_darian_dispatch_lesson` | Eldar ↔ Darian / Eveline | Darian | Supervised education, non-operative draft and age-appropriate parental boundaries. |
 
-Rovan III and Darius Varkhan remain covered by their existing Volume XLIII viewpoint cycle and established campaign chains; this integration does not duplicate those arcs. Each new arc has three stages and three choices per stage. Every later stage requires the exact previous choice flag. Events use the existing authored-event builder; there is no parallel quest or relationship engine.
+Rovan III and Darius Varkhan remain covered by their existing Volume XLIII viewpoint cycle and established campaign chains; this integration does not duplicate those arcs. Each story retains three stages and three branch alternatives per stage, with exact previous-choice prerequisites preserved in the manuscript. The former authored-event runtime is not dispatched after Campaign Day 1; there is no parallel quest or relationship engine.
 
 ## 4. State, chronology and knowledge invariants
 
