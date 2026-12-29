@@ -149,8 +149,8 @@ func test_all_profiles_are_explicitly_classified_by_biography_depth() -> void:
 		var ch: Dictionary = ch_v as Dictionary
 		if str(ch.get("biographyStatus", "")) == "authored-development":
 			authored_development += 1
-	assert_eq(source_backed, 88)
-	assert_eq(identity_only, 10)
+	assert_eq(source_backed, 89)
+	assert_eq(identity_only, 9)
 	assert_eq(authored_development, 36)
 
 func test_dossier_back_navigation_preserves_origin_context() -> void:
