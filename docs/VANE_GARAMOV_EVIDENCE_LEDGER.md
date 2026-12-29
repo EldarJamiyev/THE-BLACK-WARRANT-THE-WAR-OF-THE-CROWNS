@@ -118,3 +118,8 @@ The following remain open and must not be invented:
 - [Biography canon ledger](./ELDAR_GARAMOV_BIOGRAPHY_CANON_LEDGER.md)
 - [First Generations of House Garamov](./FIRST_GENERATIONS_HOUSE_GARAMOV.md)
 - [Founding of the Garamov Domain](./GARAMOV_DOMAIN_FOUNDING_HISTORY.md)
+
+
+## Supplementary historical biography — Volume LXIX
+
+[The Histories Beneath the Seal](../manuscript/character-development/expanded-journeys/69-the-histories-beneath-the-seal.md) uses Vane's established methodological influence as a family connection between Roderan's practical responsibility, Elira's documentary ethic and Eldar's later evidence discipline. It does not add a third Vane-led lesson with Eldar, a new quotation, office, title, command, genealogy or historical achievement. His exact age, birth date, spouse and the descent from Maelor remain unresolved.

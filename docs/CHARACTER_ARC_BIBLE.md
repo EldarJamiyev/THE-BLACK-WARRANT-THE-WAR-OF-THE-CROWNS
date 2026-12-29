@@ -727,3 +727,8 @@ The six-character histories give full literary and runtime biography coverage to
 - **Edran and Tavren Sarven:** Edran's lawful fosterage began at nine while Tavren was five. Edran's household contribution was not a purchase of inheritance; Tavren's general accounting entry reflects both a defensible concern and a private status fear. Only the author knows Tavren's motive at the opening; the public Archive does not disclose it.
 
 The dossier biographies and Archive records expose public-safe background only. The authorial history does not initialize private NPC knowledge, change directed relationships, or prewrite a Day 1/campaign event. Edran's Campaign Day 1 age remains 31 and Tavren's 28; other exact ages remain unspecified. The world remains strictly non-supernatural and all offices, jurisdictions, forces and unresolved political outcomes remain intact.
+
+
+## Volume LXIX — Historical biography integration
+
+[The Histories Beneath the Seal](../manuscript/character-development/expanded-journeys/69-the-histories-beneath-the-seal.md) adds retrospective causal depth to existing character histories without creating present-day scenes or campaign arcs. Preserve the distinctions it establishes: Roderan's military inheritance, Elira's field-record ethic and Vane's historical method remain separate; Odran's old professional conflict with Severic does not reveal Cassian's protected inquiry; the Isolde–Maerwynn comparison concerns an unrelated estate-obligation register and changes no succession question; Soren, Othren and Dacien acted independently. The volume adds no third Vane-led lesson, no new betrayal by protected household figures, no automatic relationship changes and no new NPCs. Godot Archive entry `ext_1093` is read-only.

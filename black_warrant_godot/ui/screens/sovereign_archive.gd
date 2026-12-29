@@ -1,7 +1,7 @@
 class_name SovereignArchiveScreen
 extends HBoxContainer
 ## SovereignArchiveScreen — Scholarly 2-Column Royal Institution (The Grand Archive & Realm Almanac):
-## Full 1,067-Record Pagination, Clickable Cross-Reference Links, 13-Polity Almanac, and Chronicle Export (.md).
+## Full Archive-Record Pagination, Clickable Cross-Reference Links, 13-Polity Almanac, and Chronicle Export (.md).
 
 signal locate_settlement_requested(settlement_id: String)
 signal open_character_requested(character_id: String)

@@ -10,9 +10,9 @@ Most additional names in this register are supporting identities introduced to i
 
 | Name | Event and age | Established conduct | Continuity notes |
 |---|---|---|---|
-| **Soren Halvek** | Trusted Friend, 15–16 | Close friend Eldar publicly defended; later spread deliberate private lies claiming Eldar's defence was self-serving. | Eldar established the contradiction through corroborated statements and correspondence. |
-| **Master Othren Malrec** | Mentor's Betrayal, 16 | Appointed instructor whose envy led him to alter recommendations and quietly obstruct Eldar's opportunity. | Distinct from Ser Tristan Valehart, Master Hadrik Stonehand and unresolved Thorgar references. |
-| **Captain-Major Dacien Rhyve** | Stolen Achievement, 17 | Older officer who claimed Eldar's logistical route plan, altered it and left Eldar answering for the altered version. | Eldar corrected the record through original calculations, altered copy and dated instructions. |
+| **Soren Halvek** | Trusted Friend, 15–16 | Close friend Eldar publicly defended; later spread deliberate private lies claiming Eldar's defence was self-serving. | Eldar established the contradiction through corroborated statements and correspondence. The expanded psychological history interprets the motive as status insecurity: Soren recast the imbalance of being defended as evidence of Eldar's self-interest. The earlier friendship remains genuine. |
+| **Master Othren Malrec** | Mentor's Betrayal, 16 | Appointed instructor whose envy led him to alter recommendations and quietly obstruct Eldar's opportunity. | The expanded psychological history interprets the envy as fear that a pupil's independent recognition would diminish the instructor's professional standing. No patron or additional obstruction is established. Distinct from Ser Tristan Valehart, Master Hadrik Stonehand and unresolved Thorgar references. |
+| **Captain-Major Dacien Rhyve** | Stolen Achievement, 17 | Older officer who claimed Eldar's logistical route plan, altered it and left Eldar answering for the altered version. | The expanded psychological history interprets the motive as seeking credit while separating authorship from responsibility for the altered plan. Eldar corrected the record through original calculations, altered copy and dated instructions. No second route, campaign or conspiracy is added. |
 | **Tavian Merrow** | Abandoned Promise, 18 | Companion who promised to stand beside Eldar during the Frostgate Relief inquiry, then disappeared when support and testimony were needed. | Does not change casualties or relieve Eldar of command responsibility. |
 | **Ilyan Sorell** | Loyalty Test, 19 | Friend whose confidence Eldar protected; later exposed Eldar's private vulnerabilities to gain leverage. | Eldar does not reveal Sorell's protected secret in retaliation. |
 | **Steward Pellor Dain** | False Accusation, 20 | Administrator responsible for an unauthorised requisition allowed to be attributed to Eldar. | Dated orders and store ledgers clear Eldar of issuing it. |
@@ -65,7 +65,7 @@ Most additional names in this register are supporting identities introduced to i
 8. Eldar's paranoia and cynicism remain zero. Vigilance is evidence-based, not universal suspicion.
 9. The setting remains non-supernatural; no magic, resurrection, immortality or supernatural identity revelation is introduced.
 
-This register is authoritative for the names and roles above. Further biographies, motives beyond the conduct stated, family connections and later fates remain open for future canon decisions.
+This register remains authoritative for the named conduct and identity boundaries above. Volume LXIX adds bounded psychological interpretations for Soren Halvek, Master Othren Malrec and Captain-Major Dacien Rhyve; those interpretations do not add conduct or a shared conspiracy. Other unrecorded family connections, further biographies, and later fates remain open.
 
 
 ## Bitterglass and occupation-era reckoning identities
@@ -88,3 +88,8 @@ The five-person Cold, Absolute Dominance reckoning is fixed at **three dead befo
 - Korvin Varga (external Deep Reach administrator) is not Master Corvin Steelwright (Black Banner armoury custodian).
 
 Preserve all existing JS and Story Card identifiers. Do not rename a person or record to make similar names appear unique.
+
+
+## Approved psychological expansions — Volume LXIX
+
+[The Histories Beneath the Seal](../manuscript/character-development/expanded-journeys/69-the-histories-beneath-the-seal.md) deepens the motives of Soren Halvek, Master Othren Malrec and Captain-Major Dacien Rhyve without adding new conduct or connecting them into a conspiracy. Their betrayals remain independent and their established ages and evidence paths remain fixed. Soren's status insecurity does not make the early friendship false; Othren's professional envy does not create a hidden patron; Dacien's appetite for credit does not add a second route or operational loss. No later fate, confession, punishment or reconciliation is established.

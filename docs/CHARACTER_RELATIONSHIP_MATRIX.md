@@ -515,3 +515,20 @@ The supplementary histories add background context without changing current rela
 | Edran ↔ Rhela | Their genuine former bond remains distinct from their disagreement over hereditary restoration and customary access. | Rhela's political argument is not a romantic betrayal, and her former relationship gives her no automatic community mandate. |
 
 The reader may compare the separate records; no character owns the full six-ledger pattern. A later in-game disclosure must come from a credible witness, document or direct conversation. Authorial biography is not an NPC's starting knowledge.
+
+
+## Historical biography connections — Volume LXIX
+
+The following are retrospective relationship lenses, not new runtime relationship values. Trust, standing, deterrence, respect, loyalty, affection and resentment remain separate axes; this volume records no numeric change.
+
+| Historical connection | Established or authored historical basis | Relationship and knowledge boundary |
+|---|---|---|
+| Roderan ↔ Elira | Their common-born professional partnership joins Roderan's frontier, readiness and logistics discipline with Elira's medical, supply and Field Names record discipline. | Mutual competence and candid correction; neither spouse is subordinate to the other's professional judgement. |
+| Elira → Odran Voss | Fragmentary Field Names Ledger material and copied Compact/payroll records reached Odran through an unknown salt-and-provision wagoner. | A bounded evidentiary connection, not a complete custody chain, private friendship or proof of every allegation. Wagoner and route remain unknown. |
+| Vane → Garamov family | Vane's influence is historical judgement and family counsel; his two established teaching episodes with Eldar remain the only Vane-led lessons. | Do not invent a third lesson, a new office, a sovereign role or perfect memory. |
+| Odran ↔ Severic | Their earlier professional cooperation fractured after financial leverage made a witness unsafe; direct evidentiary rivalry continued for more than a decade. | Does not give Odran access to Cassian's protected inquiry or disclose Severic's upper patrons. |
+| Isolde ↔ Maerwynn | New bounded pre-campaign cooperation compared two surviving versions of an unrelated Crownland estate-obligation register. | No treaty, elder-branch charter authentication, friendship score, Elector promise, legal precedent or succession consequence. |
+| Soren / Othren / Dacien → Eldar | Three independent established betrayals: friendship lies, altered instructional recommendations, and appropriation/alteration of a route plan. | No shared conspiracy, handler, payment or common faction. Eldar's evidence discipline is not paranoia. |
+| Darius ↔ Roderic | Contrasting political philosophies about central coordination and jurisdictional responsibility. | No secret meeting, treaty, alliance or shared campaign; disagreement can coexist with agreement about material facts. |
+
+The full historical treatment is in [Volume LXIX](../manuscript/character-development/expanded-journeys/69-the-histories-beneath-the-seal.md). These are authorial biographical histories; they do not grant NPCs knowledge without an existing credible path.

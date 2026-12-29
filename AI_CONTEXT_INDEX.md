@@ -1,5 +1,13 @@
 # AI Context Index — *The Black Warrant* (Godot 4.8-Only Edition)
 
+## Volume LXIX — The Histories Beneath the Seal
+- **Authoritative retrospective biography:** `manuscript/character-development/expanded-journeys/69-the-histories-beneath-the-seal.md`
+- **Royal Archive record:** `black_warrant_godot/data/story_cards.json` (`ext_1093`)
+- **Existing dossier links:** `black_warrant_godot/data/characters.json` (`archiveRecordIds` on sixteen existing characters)
+- **Regression coverage:** `black_warrant_godot/tests/test_dossier_archive_integrity.gd`
+
+Four past-history cycles cover the Ledger of the Missing; Odran, Severic and Cassian's different relationships to information and leverage; a limited pre-campaign Isolde–Maerwynn archival comparison concerning a register unrelated to the elder-branch charter; and the independent betrayals by Soren Halvek, Othren Malrec and Dacien Rhyve. A comparative coda covers Darius, Roderic, Veyra, Haldor and Ilyan. This is read-only historical biography, not a campaign chain: no CampaignState field, dispatch, choice, Chronicle event, relationship delta, player outcome, or save migration is added. Keep Cassian's protected inquiry, Vane's two-lesson limit, all family chronology, offices, forces, legal boundaries and player agency intact. Roderan, Elira, Vane, Soren, Othren and Dacien do not become new active NPCs.
+
 Consult this map after `AGENTS.md` and `GEMINI.md` to jump directly to authoritative files without scanning the whole repo.
 
 ## Authoritative Engine & Launch
