@@ -2,11 +2,8 @@
 
 ## Absolute narrative boundary — Campaign Day 1
 
-All authored histories, character chapters, companion scenes and conditional story arcs end before Campaign Day 1 · Late Autumn · 06:00, when King Aldric III dies and the game begins. Former post-opening story dates and runtime triggers are retired, not canonical future events. Preserve all existing stories, branches and unresolved outcomes; ordinary player-driven campaign simulation remains available after the opening.
+All authored historical chapters and companion scenes end before Campaign Day 1 · Late Autumn · 06:00, when King Aldric III dies and the game begins. Conditional scenario drafts whose premises depend on his death or the post-opening game remain preserved as non-canonical authorial reference, not in-world history and not live authored story. Former post-opening story triggers are retired; preserve all existing content, branches and unresolved outcomes. General player-directed gameplay continues.
 
-**Purpose:** develop the people of *The Black Warrant: The War of the Crowns* into a memorable, psychologically credible ensemble whose literary quality stands on its own. The programme uses *A Song of Ice and Fire* and *Game of Thrones* as comparison benchmarks, never as source material, templates or a ceiling.
-
-This directory is an authoring and continuity framework. It is not a claim that proposed scenes have already happened. The binding canon remains binding; an item marked **development target** is not a new historical fact until it is deliberately written, approved within the project and reconciled with the authoritative sources.
 
 ## What “better written” means
 
