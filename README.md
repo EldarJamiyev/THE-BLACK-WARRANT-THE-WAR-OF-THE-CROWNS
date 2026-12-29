@@ -32,7 +32,7 @@
 <table>
 <tr>
 <td align="center" width="16.66%"><h2>134</h2><strong>Character records</strong><br /><sub>Godot data vault</sub></td>
-<td align="center" width="16.66%"><h2>1,084</h2><strong>Story cards</strong><br /><sub>Archive data</sub></td>
+<td align="center" width="16.66%"><h2>1,097</h2><strong>Story cards</strong><br /><sub>Archive data</sub></td>
 <td align="center" width="16.66%"><h2>120</h2><strong>Settlements</strong><br /><sub>Registered nodes</sub></td>
 <td align="center" width="16.66%"><h2>190</h2><strong>Routes</strong><br /><sub>Mapped connections</sub></td>
 <td align="center" width="16.66%"><h2>13</h2><strong>Political entities</strong><br /><sub>Continental register</sub></td>
