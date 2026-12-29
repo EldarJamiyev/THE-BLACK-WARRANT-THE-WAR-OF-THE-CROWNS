@@ -36,6 +36,8 @@ var _is_fading: bool = false
 var _is_far_throttled: bool = false
 var _court_stance_idx: int = 0
 var _sway_phase: float = 0.0
+var _pose_accum: float = 0.0
+var _slot_stagger: float = 0.0
 
 func setup_npc(cid: String, dname: String, rtitle: String, glb: String, wid: String = "", stance: StringName = &"councilor_formal", armor_tint: Color = Color(0.28, 0.27, 0.29), archetype: StringName = &"cedric") -> void:
 	character_id = cid
@@ -45,6 +47,8 @@ func setup_npc(cid: String, dname: String, rtitle: String, glb: String, wid: Str
 	weapon_id = wid
 	_base_yaw = rotation.y
 	_sway_phase = float(abs(cid.hash()) % 100) * 0.0628
+	_slot_stagger = float(abs(cid.hash()) % 4) * 0.024
+	_pose_accum = _slot_stagger
 	# Layer 3 (Ally/NPC solid body blocks Eldar walking through councilors without collapsing Layer 1 SpringArm3D!) + Layer 6 Interactable
 	collision_layer = (1 << 2) | (1 << 5)
 	collision_mask = 0
@@ -198,34 +202,42 @@ func _process(delta: float) -> void:
 
 	rotation.y = lerp_angle(rotation.y, target_yaw, 1.0 - exp(-delta * 3.4))
 
-	# Subtle organic chest breathing + torso weight-shift + smooth head/neck LookAt (zero static pose stiffness!)
-	var breath: float = sin(_sway_phase * 1.65)
-	var shift: float = sin(_sway_phase * 0.52 + _routine_phase * 0.5)
-	rig.rotation.z = shift * 0.014
-	if rig.skeleton != null:
-		if _spine_bone_idx >= 0:
-			var q_spine: Quaternion = _spine_bone_rest * Quaternion.from_euler(Vector3(breath * 0.016, shift * 0.032, shift * 0.015))
-			rig.skeleton.set_bone_pose_rotation(_spine_bone_idx, q_spine)
-		if _chest_bone_idx >= 0:
-			var q_chest: Quaternion = _chest_bone_rest * Quaternion.from_euler(Vector3(breath * 0.022, shift * 0.024, 0.0))
-			rig.skeleton.set_bone_pose_rotation(_chest_bone_idx, q_chest)
+	# Distance-tiered bone pose updates so distant skeletons do NOT force 60Hz GPU compute re-skinning!
+	var pose_interval: float = 0.0 if dist < 6.5 else (0.065 if dist < 12.5 else 0.14)
+	_pose_accum += delta
+	if _pose_accum >= pose_interval:
+		var dt_eff: float = _pose_accum
+		_pose_accum = 0.0
+		var breath: float = sin(_sway_phase * 1.65)
+		var shift: float = sin(_sway_phase * 0.52 + _routine_phase * 0.5)
+		rig.rotation.z = shift * 0.014
+		if rig.skeleton != null:
+			if dist < 9.5:
+				if _spine_bone_idx >= 0:
+					var q_spine: Quaternion = _spine_bone_rest * Quaternion.from_euler(Vector3(breath * 0.016, shift * 0.032, shift * 0.015))
+					rig.skeleton.set_bone_pose_rotation(_spine_bone_idx, q_spine)
+				if _chest_bone_idx >= 0:
+					var q_chest: Quaternion = _chest_bone_rest * Quaternion.from_euler(Vector3(breath * 0.022, shift * 0.024, 0.0))
+					rig.skeleton.set_bone_pose_rotation(_chest_bone_idx, q_chest)
+			var h_damp: float = 1.0 - exp(-dt_eff * 5.8)
+			_head_yaw_cur = lerpf(_head_yaw_cur, want_head_yaw, h_damp)
+			_head_pitch_cur = lerpf(_head_pitch_cur, want_head_pitch, h_damp)
+			if _neck_bone_idx >= 0 and dist < 10.5:
+				var q_neck: Quaternion = _neck_bone_rest * Quaternion.from_euler(Vector3(_head_pitch_cur * 0.35, _head_yaw_cur * 0.38, 0.0))
+				rig.skeleton.set_bone_pose_rotation(_neck_bone_idx, q_neck)
+			if _head_bone_idx >= 0:
+				var q_head: Quaternion = _head_bone_rest * Quaternion.from_euler(Vector3(_head_pitch_cur * 0.65, _head_yaw_cur * 0.62, 0.0))
+				rig.skeleton.set_bone_pose_rotation(_head_bone_idx, q_head)
 
-		var h_damp: float = 1.0 - exp(-delta * 5.8)
-		_head_yaw_cur = lerpf(_head_yaw_cur, want_head_yaw, h_damp)
-		_head_pitch_cur = lerpf(_head_pitch_cur, want_head_pitch, h_damp)
-		if _neck_bone_idx >= 0:
-			var q_neck: Quaternion = _neck_bone_rest * Quaternion.from_euler(Vector3(_head_pitch_cur * 0.35, _head_yaw_cur * 0.38, 0.0))
-			rig.skeleton.set_bone_pose_rotation(_neck_bone_idx, q_neck)
-		if _head_bone_idx >= 0:
-			var q_head: Quaternion = _head_bone_rest * Quaternion.from_euler(Vector3(_head_pitch_cur * 0.65, _head_yaw_cur * 0.62, 0.0))
-			rig.skeleton.set_bone_pose_rotation(_head_bone_idx, q_head)
-
-	# Soft alpha camera-distance fade (eliminates black Bayer checkerboard shatter completely!)
-	var cam: Camera3D = get_viewport().get_camera_3d()
-	if cam != null:
-		var cam_d: float = cam.global_position.distance_to(global_position + Vector3(0.0, 1.45, 0.0))
-		var alpha: float = clampf((cam_d - 0.52) / 0.68, 0.0, 1.0)
-		_apply_soft_camera_fade(alpha)
+	# Soft alpha camera-distance fade gated to near NPCs (zero Bayer checkerboard, zero distant camera queries!)
+	if dist < 3.6:
+		var cam: Camera3D = get_viewport().get_camera_3d()
+		if cam != null:
+			var cam_d: float = cam.global_position.distance_to(global_position + Vector3(0.0, 1.45, 0.0))
+			var alpha: float = clampf((cam_d - 0.52) / 0.68, 0.0, 1.0)
+			_apply_soft_camera_fade(alpha)
+	elif _is_fading:
+		_apply_soft_camera_fade(1.0)
 
 func _apply_soft_camera_fade(alpha: float) -> void:
 	var want_fade: bool = alpha < 0.995

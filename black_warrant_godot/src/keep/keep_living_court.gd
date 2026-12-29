@@ -2,7 +2,9 @@ class_name KeepLivingCourt
 extends Node
 ## KeepLivingCourt — Living Blackthorne Keep Sovereign Court Director.
 ## Drives Dawn/Noon/Dusk/Candlelit-Night lighting, noise-modulated firelight, paired conversational NPC routines,
-## Vargan quadruped hearth-rug/trot/heel companion behavior, War Table camera dive, and cinematic OTS parley framing.
+## SkeletonLODManager observer updates, Vargan quadruped companion, War Table dive, and OTS parley framing.
+
+const _SkeletonLOD := preload("res://src/rigging/skeleton_lod_manager.gd")
 
 enum VarganState { RESTING, ALERT_STANDING, GREETING_TROT, HEEL_FOLLOW }
 
@@ -45,15 +47,17 @@ var _parley_end_xf: Transform3D = Transform3D.IDENTITY
 var _campaign_state: Node = null
 var _events_bus: Node = null
 var _audio_mgr: Node = null
+var _lod_mgr: Node = null
+var _lod_rebalance_accum: float = 0.0
 
 func _init() -> void:
-	_fire_noise = FastNoiseLite.new()
-	_fire_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
-	_fire_noise.frequency = 1.8
-	_fire_noise.fractal_octaves = 2
+	_fire_noise = FastNoiseLite.new(); _fire_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	_fire_noise.frequency = 1.8; _fire_noise.fractal_octaves = 2
 
 func _ready() -> void:
 	_cache_autoloads()
+	if _SkeletonLOD.active_instance == null:
+		_lod_mgr = _SkeletonLOD.new(); _lod_mgr.name = "SkeletonLODManager"; add_child(_lod_mgr)
 
 func _cache_autoloads() -> void:
 	if not is_inside_tree(): return
@@ -64,11 +68,8 @@ func _cache_autoloads() -> void:
 
 func setup_camera(parent_node: Node3D, keep_env: Environment) -> void:
 	_keep_env = keep_env
-	_cine_cam = Camera3D.new()
-	_cine_cam.name = "KeepCinematicCamera3D"
-	_cine_cam.fov = 42.0
-	_cine_cam.far = 220.0
-	_cine_cam.environment = keep_env
+	_cine_cam = Camera3D.new(); _cine_cam.name = "KeepCinematicCamera3D"
+	_cine_cam.fov = 42.0; _cine_cam.far = 220.0; _cine_cam.environment = keep_env
 	parent_node.add_child(_cine_cam)
 
 func bind_lighting(
@@ -240,6 +241,11 @@ func step_living_court(delta: float, eldar: Node3D) -> void:
 	_step_time_of_day_and_firelight(delta, t)
 	_step_vargan(delta, t, eldar)
 	_step_cinematic_cameras(delta)
+	_lod_rebalance_accum += delta
+	if _lod_rebalance_accum >= 0.15:
+		_lod_rebalance_accum = 0.0
+		var obs_pos: Vector3 = eldar.global_position if (eldar != null and is_instance_valid(eldar)) else Vector3.ZERO
+		_SkeletonLOD.update_all_rigs_for_observer(obs_pos)
 
 func _step_time_of_day_and_firelight(delta: float, t: float) -> void:
 	var cs_hr: float = float(_campaign_state.get("hour_of_day")) if _campaign_state != null else 6.0
@@ -374,15 +380,16 @@ func _step_cinematic_cameras(delta: float) -> void:
 		var pq1: Quaternion = _parley_end_xf.basis.orthonormalized().get_rotation_quaternion()
 		_cine_cam.global_transform = Transform3D(Basis(pq0.slerp(pq1, pe)).orthonormalized(), _parley_start_xf.origin.lerp(_parley_end_xf.origin, pe))
 
-func _try_register_skeleton_lod(skel: Skeleton3D, owner_node: Node3D) -> void:
-	if skel == null or not is_inside_tree():
+func refresh_skeleton_lod_now(eldar: Node3D) -> void:
+	if _lod_mgr != null and is_instance_valid(_lod_mgr) and _lod_mgr.has_method("set_observer") and eldar != null:
+		_lod_mgr.call("set_observer", eldar)
+	var obs_pos: Vector3 = eldar.global_position if (eldar != null and is_instance_valid(eldar)) else Vector3.ZERO
+	_SkeletonLOD.update_all_rigs_for_observer(obs_pos)
+
+func _try_register_skeleton_lod(_skel: Skeleton3D, owner_node: Node3D) -> void:
+	if owner_node == null or not is_instance_valid(owner_node):
 		return
-	var mgr: Object = Engine.get_singleton("SkeletonLODManager") if Engine.has_singleton("SkeletonLODManager") else get_tree().root.get_node_or_null("SkeletonLODManager")
-	if mgr == null:
-		return
-	if mgr.has_method("register_skeleton"):
-		mgr.call("register_skeleton", skel, owner_node)
-	elif mgr.has_method("register_rig"):
-		var r_obj: Object = owner_node.get("rig") as Object
-		if r_obj != null:
-			mgr.call("register_rig", r_obj)
+	var rig_obj: Node3D = owner_node.get("rig") as Node3D
+	if rig_obj != null:
+		_SkeletonLOD.register_rig(rig_obj)
+		_SkeletonLOD.attach_shadow_proxy_to_rig(rig_obj)

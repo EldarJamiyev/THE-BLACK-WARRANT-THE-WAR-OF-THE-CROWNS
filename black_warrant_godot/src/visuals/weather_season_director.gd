@@ -21,6 +21,8 @@ var _winter_snow: GPUParticles3D = null
 var _spring_rain: GPUParticles3D = null
 var _breath_emitters: Array[GPUParticles3D] = []
 var _overlay_mat: ShaderMaterial = null
+var _overlay_meshes: Array[MeshInstance3D] = []
+var _overlay_active: bool = false
 var _shader_mats: Array[ShaderMaterial] = []
 var _std_mats: Array[Dictionary] = []
 var _soft_radial_tex: GradientTexture2D = null
@@ -58,10 +60,10 @@ static func configure_agx_environment(env: Environment, is_interior: bool = fals
 	env.adjustment_contrast = 1.04 if is_interior else 1.03
 	env.adjustment_saturation = 1.04 if is_interior else 1.02
 	env.adjustment_color_correction = lut
-	env.glow_enabled = true
-	env.glow_hdr_threshold = 1.18
-	env.glow_intensity = 0.24 if is_interior else 0.22
-	env.glow_bloom = 0.07
+	env.glow_enabled = false
+	env.glow_hdr_threshold = 1.22
+	env.glow_intensity = 0.22 if is_interior else 0.20
+	env.glow_bloom = 0.06
 
 func setup(
 	env: Environment,
@@ -88,22 +90,22 @@ func setup(
 
 	if _anchor != null:
 		_autumn_mist = _build_weather_emitter(
-			"AutumnDriftingMist3D", Vector3(0.0, 4.2, 0.0), 64, 8.5, Vector3(26.0, 2.2, 26.0),
-			Vector3(0.85, 0.04, 0.25), 16.0, 0.65, 1.35, Vector3.ZERO, 2.8, 5.4,
-			Vector2(3.4, 1.15), Color(0.72, 0.79, 0.88, 0.10), BaseMaterial3D.BILLBOARD_FIXED_Y, true
+			"AutumnDriftingMist3D", Vector3(0.0, 3.2, 0.0), 14, 8.0, Vector3(22.0, 1.4, 22.0),
+			Vector3(0.85, 0.03, 0.22), 16.0, 0.55, 1.15, Vector3.ZERO, 1.2, 2.2,
+			Vector2(2.0, 0.65), Color(0.72, 0.79, 0.88, 0.085), BaseMaterial3D.BILLBOARD_FIXED_Y, true
 		)
 		_anchor.add_child(_autumn_mist)
 		_spring_rain = _build_weather_emitter(
-			"SpringRain3D", Vector3(0.0, 15.0, 0.0), 720, 1.65, Vector3(22.0, 1.0, 22.0),
-			Vector3(0.16, -1.0, 0.08), 3.0, 12.5, 16.5, Vector3(0.2, -9.0, 0.1), 0.85, 1.25,
-			Vector2(0.018, 0.48), Color(0.76, 0.85, 0.94, 0.34), BaseMaterial3D.BILLBOARD_FIXED_Y, false
+			"SpringRain3D", Vector3(0.0, 15.0, 0.0), 260, 1.55, Vector3(20.0, 1.0, 20.0),
+			Vector3(0.16, -1.0, 0.08), 3.0, 12.5, 16.5, Vector3(0.2, -9.0, 0.1), 0.85, 1.20,
+			Vector2(0.018, 0.44), Color(0.76, 0.85, 0.94, 0.34), BaseMaterial3D.BILLBOARD_FIXED_Y, false
 		)
 		_anchor.add_child(_spring_rain)
 		if _winter_snow == null:
 			_winter_snow = _build_weather_emitter(
-				"WinterSnowfall3D", Vector3(0.0, 14.0, 0.0), 650, 5.5, Vector3(24.0, 1.0, 24.0),
-				Vector3(0.25, -1.0, 0.15), 14.0, 2.4, 4.2, Vector3(0.4, -0.8, 0.2), 0.025, 0.055,
-				Vector2(0.06, 0.06), Color(0.92, 0.95, 1.0, 0.85), BaseMaterial3D.BILLBOARD_ENABLED, false
+				"WinterSnowfall3D", Vector3(0.0, 14.0, 0.0), 240, 5.2, Vector3(22.0, 1.0, 22.0),
+				Vector3(0.25, -1.0, 0.15), 14.0, 2.4, 4.2, Vector3(0.4, -0.8, 0.2), 0.025, 0.052,
+				Vector2(0.055, 0.055), Color(0.92, 0.95, 1.0, 0.85), BaseMaterial3D.BILLBOARD_ENABLED, false
 			)
 			_anchor.add_child(_winter_snow)
 
@@ -152,8 +154,8 @@ func register_exterior_meshes(root_node: Node, apply_roof_overlay: bool = true) 
 		if cur is MeshInstance3D:
 			var mi: MeshInstance3D = cur as MeshInstance3D
 			if mi.mesh != null:
-				if apply_roof_overlay and _overlay_mat != null and mi.material_overlay == null:
-					mi.material_overlay = _overlay_mat
+				if apply_roof_overlay and _overlay_mat != null and not _overlay_meshes.has(mi):
+					_overlay_meshes.append(mi)
 				for si: int in range(mi.mesh.get_surface_count()):
 					var m: Material = mi.get_active_material(si)
 					if m is ShaderMaterial:
@@ -300,9 +302,9 @@ func update_weather(delta: float, cam_dist: float, cam_target_z: float, is_activ
 	if _sky_mat != null:
 		_sky_mat.sky_horizon_color = _sky_mat.sky_horizon_color.lerp(fog_col.lightened(0.12), damp)
 
-	var near_cam: bool = cam_dist < 62.0
+	var near_cam: bool = cam_dist < 42.0
 	if _autumn_mist != null and is_instance_valid(_autumn_mist):
-		_autumn_mist.emitting = near_cam and (current_season == SeasonId.LATE_AUTUMN)
+		_autumn_mist.emitting = (cam_dist < 36.0) and (current_season == SeasonId.LATE_AUTUMN)
 	if _winter_snow != null and is_instance_valid(_winter_snow):
 		var north_snow: bool = (cam_target_z < 12.0 and current_season == SeasonId.LATE_AUTUMN and cs_is_w)
 		_winter_snow.emitting = near_cam and (current_season == SeasonId.WINTER or north_snow)
@@ -318,6 +320,12 @@ func update_weather(delta: float, cam_dist: float, cam_target_z: float, is_activ
 
 func _push_material_weather() -> void:
 	var cs_wb: float = float(_campaign_state.get("winter_blend")) if _campaign_state != null else 0.34
+	var want_ov: bool = (snow_accumulation > 0.18) or (wetness_amount > 0.30)
+	if want_ov != _overlay_active and _overlay_mat != null:
+		_overlay_active = want_ov
+		for mi: MeshInstance3D in _overlay_meshes:
+			if is_instance_valid(mi):
+				mi.material_overlay = _overlay_mat if want_ov else null
 	for smat: ShaderMaterial in _shader_mats:
 		if is_instance_valid(smat):
 			smat.set_shader_parameter("snow_accumulation", snow_accumulation)

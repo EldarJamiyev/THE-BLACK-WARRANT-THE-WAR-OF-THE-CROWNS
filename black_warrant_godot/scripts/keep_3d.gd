@@ -1,13 +1,16 @@
 extends Node3D
 ## Keep3D — Walkable 3D Blackthorne Keep Great Hall (Native Godot 4.8 Vulkan Forward+, AgX Filmic Grading).
 ## Procedural sculpted masonry & fluted Gothic columns (zero BoxMesh/CylinderMesh/SphereMesh primitives),
-## LightmapGI + 4 interior ReflectionProbes, 4x4 animated fire flipbooks + embers + noise-modulated firelight,
+## static ReflectionProbe cubemap, 4x4 animated fire flipbooks + embers + noise-modulated firelight,
 ## 2048px heraldic parchment War Table with 3D brass faction pins/wax seals + camera dive,
 ## paired conversational court micro-routines, living quadruped Vargan, and cinematic over-the-shoulder parley framing.
 
+const _WeatherDirectorScript := preload("res://src/visuals/weather_season_director.gd")
+const _LivingCourtScript := preload("res://src/keep/keep_living_court.gd")
+
 var eldar: EldarController
 var active: bool = false
-var living_court: KeepLivingCourt = null
+var living_court: Node = null
 
 var _keep_env: Environment = null
 var _hearth_light: OmniLight3D = null
@@ -26,7 +29,6 @@ var _contact_shadow_tex: GradientTexture2D = null
 var _decor_batches: Dictionary = {}
 var _dawn_fill: DirectionalLight3D = null
 var _keep_probes: Array[ReflectionProbe] = []
-var _lightmap_gi: LightmapGI = null
 var _keep_particles: Array[GPUParticles3D] = []
 var _brazier_positions: Array[Vector3] = [
 	Vector3(-5.8, 0.0, -7.2),
@@ -38,10 +40,10 @@ var _brazier_positions: Array[Vector3] = [
 func _ready() -> void:
 	visible = false
 	_keep_env = _build_keep_environment()
-	living_court = KeepLivingCourt.new()
+	living_court = _LivingCourtScript.new()
 	living_court.name = "KeepLivingCourt"
 	add_child(living_court)
-	living_court.setup_camera(self, _keep_env)
+	living_court.call("setup_camera", self, _keep_env)
 
 	_build_great_hall()
 	_spawn_eldar_and_court()
@@ -52,7 +54,8 @@ func _ready() -> void:
 	if not Events.parley_requested.is_connected(_on_parley_requested):
 		Events.parley_requested.connect(_on_parley_requested)
 
-	living_court.bind_lighting(
+	living_court.call(
+		"bind_lighting",
 		_keep_env,
 		_dawn_fill,
 		_window_spots,
@@ -62,8 +65,8 @@ func _ready() -> void:
 		_candle_lights,
 		_keep_probes
 	)
-	living_court.configure_court_routines(_court_npcs, _brazier_positions)
-	living_court.bind_vargan(_vargan_node, _vargan_solid, _vargan_interact, Vector3(-3.95, 0.0, -4.45))
+	living_court.call("configure_court_routines", _court_npcs, _brazier_positions)
+	living_court.call("bind_vargan", _vargan_node, _vargan_solid, _vargan_interact, Vector3(-3.95, 0.0, -4.45))
 
 	_collect_keep_particles(self)
 	_set_keep_particles_emitting(false)
@@ -72,29 +75,30 @@ func _ready() -> void:
 func _build_keep_environment() -> Environment:
 	var env := Environment.new()
 	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color(0.055, 0.068, 0.090)
+	env.background_color = Color(0.060, 0.072, 0.094)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.20, 0.24, 0.30)
-	env.ambient_light_energy = 0.62
-	WeatherSeasonDirector.configure_agx_environment(env, true)
-	env.ssao_enabled = true
-	env.ssao_radius = 1.4
-	env.ssao_intensity = 1.15
-	env.volumetric_fog_enabled = true
-	env.volumetric_fog_density = 0.0075
+	env.ambient_light_color = Color(0.24, 0.27, 0.32)
+	env.ambient_light_energy = 0.72
+	_WeatherDirectorScript.configure_agx_environment(env, true)
+	# Default Medium-tier fast post-FX (ssao/ssil/glow/vol_fog enabled only on High/Ultra via apply_graphics_profile!)
+	env.ssao_enabled = false
+	env.ssil_enabled = false
+	env.glow_enabled = false
+	env.volumetric_fog_enabled = false
+	env.volumetric_fog_density = 0.0065
 	env.volumetric_fog_albedo = Color(0.68, 0.74, 0.84)
-	env.volumetric_fog_emission = Color(0.025, 0.020, 0.014)
-	env.volumetric_fog_anisotropy = 0.52
-	env.volumetric_fog_length = 42.0
+	env.volumetric_fog_emission = Color(0.020, 0.016, 0.012)
+	env.volumetric_fog_anisotropy = 0.50
+	env.volumetric_fog_length = 38.0
 	return env
 
 func _on_parley_requested(character_id: String) -> void:
 	if active and living_court != null and eldar != null:
-		living_court.frame_parley_npc(character_id, eldar)
+		living_court.call("frame_parley_npc", character_id, eldar)
 
 func _on_eldar_mouse_capture_changed(captured: bool) -> void:
 	if active and captured and living_court != null and eldar != null:
-		living_court.end_parley_framing(eldar)
+		living_court.call("end_parley_framing", eldar)
 
 func _collect_keep_particles(n: Node) -> void:
 	if n is GPUParticles3D:
@@ -108,16 +112,23 @@ func _set_keep_particles_emitting(on: bool) -> void:
 			gp.emitting = on
 
 func apply_graphics_profile(prof: Dictionary) -> void:
+	var tier: int = int(prof.get("tier", 2))
 	var shadow_tier: int = int(prof.get("shadow_tier", 1))
-	var p_ratio: float = clampf(float(prof.get("particle_ratio", 1.0)), 0.30, 1.0)
+	var p_ratio: float = clampf(float(prof.get("particle_ratio", 0.65)), 0.25, 1.0)
 	if _hearth_light != null:
 		_hearth_light.shadow_enabled = false
 	if _dawn_fill != null:
 		_dawn_fill.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
-		_dawn_fill.directional_shadow_max_distance = 36.0
+		_dawn_fill.directional_shadow_max_distance = 24.0 if tier <= 2 else 36.0
+	for s_idx: int in range(_window_spots.size()):
+		var wsp: SpotLight3D = _window_spots[s_idx]
+		if is_instance_valid(wsp):
+			wsp.visible = (tier >= 3) or (s_idx == 1)
 	if _keep_env != null:
-		_keep_env.ssao_enabled = bool(prof.get("ssao", true))
-		_keep_env.volumetric_fog_enabled = bool(prof.get("vol_fog", true))
+		_keep_env.ssao_enabled = (tier >= 3) and bool(prof.get("ssao", false))
+		_keep_env.ssil_enabled = (tier >= 4) and bool(prof.get("ssil", false))
+		_keep_env.glow_enabled = (tier >= 3)
+		_keep_env.volumetric_fog_enabled = (tier >= 3) and bool(prof.get("vol_fog", false))
 	for pr: ReflectionProbe in _keep_probes:
 		if is_instance_valid(pr):
 			pr.enable_shadows = (shadow_tier >= 3)
@@ -201,7 +212,8 @@ func _build_great_hall() -> void:
 				wtorch.rotation_degrees.y = 90.0 if x_p < 0.0 else -90.0
 				_set_shadows_recursive(wtorch, false)
 				add_child(wtorch)
-			add_child(_make_fire_flipbook_assembly(Vector3(torch_x + (0.14 if x_p < 0.0 else -0.14), 3.62, z_p + 0.48), 0.56, 10, false))
+			if absf(z_p) < 5.0:
+				add_child(_make_fire_flipbook_assembly(Vector3(torch_x + (0.14 if x_p < 0.0 else -0.14), 3.62, z_p + 0.48), 0.50, 6, false))
 
 		for arch_seg: int in range(7):
 			var frac: float = float(arch_seg) / 6.0
@@ -258,8 +270,9 @@ func _build_great_hall() -> void:
 
 	_build_roaring_hearth(stone_mat, pillar_mat, brass_mat, crimson_mat, oak_mat)
 
-	# Sculpted Medieval Watch Braziers with animated 4x4 fire flipbook + rising embers + consolidated noise-modulated lights
-	for sp: Vector3 in _brazier_positions:
+	# Sculpted Medieval Watch Braziers with compact animated 4x4 fire flipbook + north rising embers
+	for b_idx: int in range(_brazier_positions.size()):
+		var sp: Vector3 = _brazier_positions[b_idx]
 		var brazier: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/watch-brazier-heather.glb")
 		if brazier != null:
 			brazier.position = sp
@@ -267,16 +280,19 @@ func _build_great_hall() -> void:
 			_set_shadows_recursive(brazier, false)
 			add_child(brazier)
 		_add_contact_shadow(sp, Vector2(1.25, 1.25), 0.55)
-		add_child(_make_fire_flipbook_assembly(sp + Vector3(0.0, 1.08, 0.0), 0.82, 14, true))
+		add_child(_make_fire_flipbook_assembly(sp + Vector3(0.0, 1.08, 0.0), 0.72, 8, b_idx < 2))
 
-	# Two consolidated warm colonnade/brazier bounce lights (replaces 8 scattered dynamic omni lights; LightmapGI + 4 ReflectionProbes light outer colonnades cleanly!)
-	for bl_pos: Vector3 in [Vector3(7.6, 3.1, -1.8), Vector3(7.6, 3.1, 6.2)]:
+	# Balanced non-shadow warm bounce fills lighting East colonnade (Hadrik & Aldwin) AND West/foreground colonnade (Seraphine/Archive)!
+	for bl_spec: Array in [
+		[Vector3(7.5, 3.2, 2.0), Color(1.0, 0.80, 0.54), 1.48, 15.0],
+		[Vector3(-4.6, 2.8, 5.2), Color(0.95, 0.86, 0.74), 1.65, 13.5]
+	]:
 		var bl := OmniLight3D.new()
-		bl.light_color = Color(1.0, 0.78, 0.48)
-		bl.light_energy = 1.32
-		bl.omni_range = 16.5
+		bl.light_color = bl_spec[1] as Color
+		bl.light_energy = float(bl_spec[2])
+		bl.omni_range = float(bl_spec[3])
 		bl.shadow_enabled = false
-		bl.position = bl_pos
+		bl.position = bl_spec[0] as Vector3
 		add_child(bl)
 		_brazier_lights.append(bl)
 
@@ -335,39 +351,21 @@ func _build_great_hall() -> void:
 	_dawn_fill = dawn_fill
 	_flush_decor_batches()
 
-	# Real LightmapGI + 4 Targeted Box-Projected Interior ReflectionProbe Cubemaps
-	# Naturally brightens outer colonnade knights (Hadrik Stonehand & Sir Aldwin Crowe) without heavy omni shadow lights!
-	_lightmap_gi = LightmapGI.new()
-	_lightmap_gi.name = "KeepLightmapGI"
-	_lightmap_gi.quality = LightmapGI.BAKE_QUALITY_MEDIUM
-	_lightmap_gi.bounces = 2
-	_lightmap_gi.use_denoiser = true
-	_lightmap_gi.interior = true
-	_lightmap_gi.environment_mode = LightmapGI.ENVIRONMENT_MODE_CUSTOM_COLOR
-	_lightmap_gi.environment_custom_color = Color(0.24, 0.27, 0.34)
-	_lightmap_gi.environment_custom_energy = 0.72
-	add_child(_lightmap_gi)
-
+	# Single static UPDATE_ONCE interior ReflectionProbe covering the Great Hall (zero overlapping probe fragment cost!)
 	_keep_probes.clear()
-	for rp_spec: Array in [
-		["KeepReflectionProbeNorth", Vector3(0.0, 5.2, -6.5), Vector3(17.0, 11.2, 17.0), Color(0.32, 0.24, 0.17), 1.20],
-		["KeepReflectionProbeSouth", Vector3(0.0, 5.2, 6.5), Vector3(17.0, 11.2, 17.0), Color(0.23, 0.27, 0.34), 1.14],
-		["KeepReflectionProbeWestColonnade", Vector3(-8.8, 3.6, 0.0), Vector3(6.8, 9.0, 27.0), Color(0.30, 0.36, 0.44), 1.24],
-		["KeepReflectionProbeEastColonnade", Vector3(8.8, 3.6, 0.0), Vector3(6.8, 9.0, 27.0), Color(0.40, 0.33, 0.24), 1.28]
-	]:
-		var probe := ReflectionProbe.new()
-		probe.name = str(rp_spec[0])
-		probe.update_mode = ReflectionProbe.UPDATE_ONCE
-		probe.interior = true
-		probe.box_projection = true
-		probe.position = rp_spec[1] as Vector3
-		probe.size = rp_spec[2] as Vector3
-		probe.ambient_mode = ReflectionProbe.AMBIENT_COLOR
-		probe.ambient_color = rp_spec[3] as Color
-		probe.ambient_color_energy = 0.92
-		probe.intensity = float(rp_spec[4])
-		add_child(probe)
-		_keep_probes.append(probe)
+	var probe := ReflectionProbe.new()
+	probe.name = "KeepReflectionProbeHall"
+	probe.update_mode = ReflectionProbe.UPDATE_ONCE
+	probe.interior = true
+	probe.box_projection = true
+	probe.position = Vector3(0.0, 5.2, 0.0)
+	probe.size = Vector3(24.0, 11.2, 32.0)
+	probe.ambient_mode = ReflectionProbe.AMBIENT_COLOR
+	probe.ambient_color = Color(0.28, 0.27, 0.29)
+	probe.ambient_color_energy = 0.98
+	probe.intensity = 1.15
+	add_child(probe)
+	_keep_probes.append(probe)
 
 	# Great Hall Acoustic Reverb Zone
 	var rev_area := Area3D.new()
@@ -458,7 +456,7 @@ func _build_iron_chandelier(pos: Vector3, _iron_mat: Material, _brass_mat: Mater
 	var cl := OmniLight3D.new()
 	cl.light_color = Color(1.0, 0.74, 0.38)
 	cl.light_energy = 1.72
-	cl.omni_range = 19.0
+	cl.omni_range = 15.0
 	cl.shadow_enabled = false
 	cl.position = pos + Vector3(0.0, -3.05, 0.0)
 	add_child(cl)
@@ -519,19 +517,19 @@ func _build_sculpted_war_table(_oak_mat: Material, brass_mat: Material, _crimson
 			_set_shadows_recursive(hc, false)
 			add_child(hc)
 
-	# Brass Candleholders with animated flipbook flame particles (zero static orange SphereMesh balls!)
+	# Brass Candleholders with tiny 2-particle flipbook flames (zero static orange SphereMesh balls, minimal overdraw!)
 	for cpos: Vector3 in [Vector3(-1.95, 1.08, tz + 0.85), Vector3(1.92, 1.08, tz - 0.82), Vector3(-1.92, 1.08, tz - 0.82)]:
 		var candle_prop: Node3D = _load_glb_grounded("res://assets_3d/props/brass_candle_lod.glb", 1.12, 0.004)
 		if candle_prop != null:
 			candle_prop.position = cpos
 			_set_shadows_recursive(candle_prop, false)
 			add_child(candle_prop)
-		add_child(_make_fire_flipbook_assembly(cpos + Vector3(0.0, 0.36, 0.0), 0.14, 4, false))
+		add_child(_make_fire_flipbook_assembly(cpos + Vector3(0.0, 0.36, 0.0), 0.13, 2, false))
 
 	# Interactive [E] Command Map trigger with smooth camera dive transition into World3D!
 	var wt_interact := _make_interact_prop("WarTableInteract", Vector3(0.0, 1.1, tz), Vector3(5.0, 1.8, 3.2), "Command Map — Survey Seven Empires 3D Atlas", func(_p: Node) -> void:
 		if living_court != null and eldar != null:
-			living_court.begin_war_table_dive(eldar, Vector3(0.0, 0.0, tz))
+			living_court.call("begin_war_table_dive", eldar, Vector3(0.0, 0.0, tz))
 		else:
 			Events.keep_mode_requested.emit(false)
 	)
@@ -703,12 +701,41 @@ func _build_war_table_pins_and_seals(tz: float, brass_mat: Material) -> void:
 	seal_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(seal_mi)
 
+func _clean_hearth_static_fire_surfaces(node: Node) -> void:
+	# Strip baked blocky orange/peach 'flames'/'flames2'/'particle' slabs inside hearth_fireplace.glb
+	# and darken 'burning_logs' into charred timber with subtle ember crevices so real animated flames shine cleanly!
+	if node is MeshInstance3D:
+		var mi: MeshInstance3D = node as MeshInstance3D
+		if mi.mesh != null:
+			for s_i: int in range(mi.mesh.get_surface_count()):
+				var smat: Material = mi.get_active_material(s_i)
+				if smat == null:
+					continue
+				var mn: String = smat.resource_name.to_lower()
+				if mn == "flames" or mn == "flames2" or mn == "particle":
+					var hide_m := StandardMaterial3D.new()
+					hide_m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+					hide_m.albedo_color = Color(0.0, 0.0, 0.0, 0.0)
+					hide_m.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+					mi.set_surface_override_material(s_i, hide_m)
+				elif mn == "burning_logs" and smat is BaseMaterial3D:
+					var charred: BaseMaterial3D = smat.duplicate() as BaseMaterial3D
+					charred.albedo_color = Color(0.14, 0.09, 0.07)
+					charred.emission_enabled = true
+					charred.emission = Color(0.32, 0.07, 0.015)
+					charred.emission_energy_multiplier = 0.65
+					charred.roughness = 0.92
+					mi.set_surface_override_material(s_i, charred)
+	for c: Node in node.get_children():
+		_clean_hearth_static_fire_surfaces(c)
+
 func _build_roaring_hearth(_stone_mat: Material, _pillar_mat: Material, brass_mat: Material, crimson_mat: Material, _oak_mat: Material) -> void:
 	var hearth_glb: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/keep/hearth_fireplace.glb")
 	if hearth_glb != null:
 		hearth_glb.name = "SculptedHearthFireplace3D"
 		hearth_glb.position = Vector3(0.0, 0.0, -14.15)
 		hearth_glb.scale = Vector3(1.05, 1.05, 0.62)
+		_clean_hearth_static_fire_surfaces(hearth_glb)
 		_set_shadows_recursive(hearth_glb, false)
 		add_child(hearth_glb)
 
@@ -734,14 +761,14 @@ func _build_roaring_hearth(_stone_mat: Material, _pillar_mat: Material, brass_ma
 	hearth_body.add_child(hcol)
 	add_child(hearth_body)
 
-	# Layered animated 4x4 fire flipbooks + rising glowing embers above the hearth logs
-	for hx: float in [-0.78, 0.0, 0.78]:
-		add_child(_make_fire_flipbook_assembly(Vector3(hx, 0.62, -14.15), 1.68 if is_zero_approx(hx) else 1.32, 22, true))
+	# Single unified wide hearth fire flipbook + rising embers rising warmly above the hearth logs & throne sightline!
+	var hearth_fire: Node3D = _make_fire_flipbook_assembly(Vector3(0.0, 1.42, -14.05), 1.95, 16, true, 0.85)
+	add_child(hearth_fire)
 
 	_hearth_light = OmniLight3D.new()
 	_hearth_light.light_color = Color(1.0, 0.56, 0.22)
 	_hearth_light.light_energy = 4.2
-	_hearth_light.omni_range = 24.0
+	_hearth_light.omni_range = 18.0
 	_hearth_light.shadow_enabled = false
 	_hearth_light.position = Vector3(0.0, 2.0, -13.1)
 	add_child(_hearth_light)
@@ -939,18 +966,22 @@ func _get_soft_ember_texture() -> GradientTexture2D:
 	_ember_soft_tex.height = 24
 	return _ember_soft_tex
 
-func _make_fire_flipbook_assembly(pos: Vector3, scale_mult: float, count: int, with_sparks: bool = true) -> Node3D:
+func _make_fire_flipbook_assembly(pos: Vector3, scale_mult: float, count: int, with_sparks: bool = true, spread_x: float = 0.0) -> Node3D:
 	var root := Node3D.new()
 	root.position = pos
 
 	var flame := GPUParticles3D.new()
 	flame.amount = count
-	flame.lifetime = 0.66
+	flame.lifetime = 0.68
 	var pmat := ParticleProcessMaterial.new()
-	pmat.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_RING
-	pmat.emission_ring_radius = 0.08 * scale_mult
-	pmat.emission_ring_inner_radius = 0.0
-	pmat.emission_ring_height = 0.03
+	if spread_x > 0.01:
+		pmat.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+		pmat.emission_box_extents = Vector3(spread_x, 0.06, 0.14)
+	else:
+		pmat.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_RING
+		pmat.emission_ring_radius = 0.07 * scale_mult
+		pmat.emission_ring_inner_radius = 0.0
+		pmat.emission_ring_height = 0.03
 	pmat.direction = Vector3(0.0, 1.0, 0.0)
 	pmat.spread = 8.0
 	pmat.initial_velocity_min = 0.36 * scale_mult
@@ -1026,7 +1057,10 @@ func _make_fire_flipbook_assembly(pos: Vector3, scale_mult: float, count: int, w
 
 func _set_shadows_recursive(node: Node, enabled: bool) -> void:
 	if node is MeshInstance3D:
-		(node as MeshInstance3D).cast_shadow = (
+		var mi: MeshInstance3D = node as MeshInstance3D
+		if mi.name == "SplitShadowProxy3D":
+			return
+		mi.cast_shadow = (
 			GeometryInstance3D.SHADOW_CASTING_SETTING_ON if enabled
 			else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		)
@@ -1285,7 +1319,7 @@ func _build_vargan_companion(rug_mat: Material) -> void:
 
 	_vargan_interact = _make_interact_prop("VarganInteract", home_pos + Vector3(0.0, 0.65, 0.0), Vector3(1.8, 1.5, 1.8), "Pet / Command Heel — Vargan (Highland Wolf)", func(_p: Node) -> void:
 		if living_court != null:
-			living_court.on_vargan_interact()
+			living_court.call("on_vargan_interact")
 	)
 	add_child(_vargan_interact)
 
@@ -1474,6 +1508,8 @@ func enter_keep() -> void:
 	eldar.active_control = true
 	eldar.set_keep_mouse_captured(true)
 	eldar.camera.make_current()
+	if living_court != null:
+		living_court.call("refresh_skeleton_lod_now", eldar)
 	AudioManager.play_mood("court")
 
 func does_eldar_intersect_throne_chair() -> bool:
@@ -1522,7 +1558,7 @@ func verify_keep_locked_e_target_aliya() -> Dictionary:
 	eldar.trigger_focused_interact()
 	Events.parley_requested.disconnect(cb)
 	if living_court != null:
-		living_court.end_parley_framing(eldar)
+		living_court.call("end_parley_framing", eldar)
 	eldar.position = saved_pos
 	eldar._yaw = saved_yaw
 	eldar._pitch = saved_pitch
@@ -1540,7 +1576,7 @@ func exit_keep() -> void:
 	_set_keep_particles_emitting(false)
 	_set_keep_collision_enabled(false)
 	if living_court != null:
-		living_court.reset_on_exit(eldar)
+		living_court.call("reset_on_exit", eldar)
 	eldar.active_control = false
 	eldar.set_keep_mouse_captured(false)
 	Events.interact_prompt_changed.emit("", false)
@@ -1560,4 +1596,4 @@ func _process(delta: float) -> void:
 	if not active:
 		return
 	if living_court != null:
-		living_court.step_living_court(delta, eldar)
+		living_court.call("step_living_court", delta, eldar)
