@@ -1,9 +1,9 @@
 # Expanded Character Journeys II — Valedorn, the Crown Crisis and the Electors
 
-> **Timeline boundary:** This material belongs before Campaign Day 1 · Late Autumn · 06:00, when King Aldric III dies and the game begins. Former post-opening Campaign Day numbers and runtime intervals are retired staging labels, not in-world dates. Preserve all scenes, alternatives, branches, material details and unresolved outcomes; do not invent dates or make a conditional branch established history.
+> **Timeline boundary:** The historical story ends at Campaign Day 1 · Late Autumn · 06:00. This Valedorn succession-crisis outline is retained in full as non-canonical authorial design/archive material because its premise depends on Aldric III's death. Its branches are not pre-Day-1 historical events and must never be delivered as authored post-opening story.
 
 
-**Status:** Pre-opening development targets and conditional story alternatives, not settled historical events or outcomes. No claimant is guaranteed the throne, no vote is pre-decided and no character receives information without a credible route. All proposed scenes belong before Campaign Day 1; no post-opening story continuation is scheduled.
+**Status:** Non-canonical authorial scenario design retained for reference, not historical events or outcomes. No claimant is guaranteed the throne, no vote is pre-decided and no character receives information without a credible route. Because the premise is a vacant throne, none of these proposed scenes is moved into pre-death history or scheduled after the game begins.
 
 ## 1. Queen Isolde Valemont — The woman beneath the Lion Seat
 **Registry:** isolde_valemont · **Viewpoint:** completed, registered.
