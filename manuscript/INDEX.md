@@ -143,3 +143,8 @@ The source audit has identified 98 Part I files with 96 distinct legacy numeric 
 ## Supplementary six-character history
 
 - [**Volume LXVII — The Six Ledgers Beneath the Crown**](./character-development/expanded-journeys/67-the-six-ledgers-beneath-the-crown.md): six existing-character backgrounds and interconnected pre-campaign histories for Mirelle Ashcombe, Corin Avarenne, Cassander Ordel, Arslan Temur, Edran Sarven and Tavren Sarven. It deepens Blackfen toll accounting, route qualification, freight-payment provenance, seasonal Steppe access and Sarven household obligations while preserving the existing Volume XXI/XXII, Peak Six and Veyra viewpoint scenes. Runtime integration is limited to six public-safe Godot biographies and six linked Archive records; private motives remain authorial-only, and no campaign state or save version changes.
+
+## Volume LXIX — The Things the Ledger Could Not Carry
+
+- [**Volume LXIX — The Things the Ledger Could Not Carry**](./character-development/expanded-journeys/69-the-things-the-ledger-could-not-carry.md): retrospective biographies and four interwoven pre-campaign history cycles for Berric Kest, Deren Kaust, Albrecht Silvermint, Zahra al-Khalid, Freya Skarsdottir and Arven Talm. It expands existing people only, preserves their established roles and relationships, and keeps the connections documentary and thematic rather than a common conspiracy.
+- **Godot presentation:** four public-safe Archive records, ext_1093–ext_1096, linked from the six existing character dossiers through archiveRecordIds. No scenes, present-day encounters, quests, missions, campaign events, choices, NPC memories, relationship deltas or save-state changes are added. Save version 6 is unchanged.
