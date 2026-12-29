@@ -47,7 +47,8 @@ STUB_COMMENT_RE = re.compile(r"#.*\b(TODO|FIXME|STUB|placeholder)\b", re.IGNOREC
 # Rule (b) patterns
 BUTTON_DECL_RE = re.compile(
     r"\b(?:var\s+)?([A-Za-z_]\w*)\s*(?::\s*[A-Za-z_]\w*\s*)?:?=\s*"
-    r"(Button|TextureButton|CheckButton|MenuButton|OptionButton|LinkButton|NavRailButton)\.new\s*\("
+    r"(?:(Button|TextureButton|CheckButton|MenuButton|OptionButton|LinkButton|NavRailButton)\.new|"
+    r"(_make_action_btn|_make_btn|_make_button|_create_btn|_create_button|_build_button|_add_button))\s*\("
 )
 PRESSED_CONNECT_RE = re.compile(
     r"\b([A-Za-z_]\w*)\.(?:pressed|toggled|item_selected)\.connect\s*\((.+)\)"
@@ -84,20 +85,24 @@ PRIMITIVE_TARGET_FILES = {
     "keep_3d.gd",
     "duel_3d.gd",
     "world_3d.gd",
+    "siege_3d.gd",
+    "fps_viewmodel_rig.gd",
 }
 PRIMITIVE_ALWAYS_BANNED_FILES = {
     "world_party_sim.gd",
     "overworld_travel_controller.gd",
+    "siege_3d.gd",
+    "fps_viewmodel_rig.gd",
 }
 PRIMITIVE_NEW_RE = re.compile(
     r"\b(CapsuleMesh|BoxMesh|SphereMesh|CylinderMesh)\.new\s*\("
 )
 PRIMITIVE_FORBIDDEN_CTX_RE = re.compile(
-    r"\b(char|character|soldier|npc|courtier|spectator|guard|horse|mount|rider|party|caravan|"
+    r"(char|character|soldier|npc|courtier|spectator|guard|horse|mount|rider|party|caravan|"
     r"patrol|raider|retinue|unit|human|actor|wall|curtain|merlon|battlement|turret|tower|"
     r"bastion|gate|portcullis|door|keep|castle|fort|citadel|house|building|hall|pillar|"
     r"column|shaft|roof|tent|pavilion|settlement|village|town|city|arch|bridge_pier|"
-    r"_add_static_box|add_box|batch_box|box_wall)\b",
+    r"gauntlet|forearm|rubble|_ram|_add_static_box|add_box|batch_box|box_wall)",
     re.IGNORECASE,
 )
 PRIMITIVE_EXEMPT_CTX_RE = re.compile(
@@ -358,7 +363,7 @@ def audit_gd_content(
                 if not mb:
                     continue
                 var_name = mb.group(1)
-                btn_cls = mb.group(2)
+                btn_cls = mb.group(2) or mb.group(3) or "Button"
                 if var_name in file_connected_vars:
                     continue
                 # Ephemeral style-probe button freed in the same function without being added to scene tree

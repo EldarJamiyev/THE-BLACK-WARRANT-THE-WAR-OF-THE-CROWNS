@@ -47,9 +47,9 @@ from typing import Dict, List, Optional, Tuple
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 CHAR_DIR = os.path.join(REPO_ROOT, "black_warrant_godot", "assets", "models", "characters")
+WEAPON_DIR = os.path.join(REPO_ROOT, "black_warrant_godot", "assets", "models", "weapons")
 
 QUADRUPED_FILES = {"char_vargan_wolf.glb"}
-STATIC_STATUE_FILES = {"char_champion_duelist.glb", "char_strong_knight_guard.glb"}
 REQUIRED_COMBAT_BONES = {
     "pelvis", "spine", "chest", "head",
     "upper_arm.L", "lower_arm.L", "hand.L",
@@ -81,10 +81,9 @@ EXPECTED_COMBAT_BONE_COUNT = 28
 MIN_ALBEDO_STD_DEV = 0.035
 GROUND_PIVOT_TOL_M = 0.015
 
-# Small anatomical/minor non-body materials allowed without a baseColorTexture
+# Small anatomical inner-mouth/eye micro-materials allowed without a baseColorTexture
 NON_PRIMARY_MAT_NAMES = {
     "teeth", "mouth", "tongue", "teeth__nor2_tga", "eyelash", "cornea",
-    "dagger_weapons_0_001_2", "cristal.001", "edges.001",
 }
 STRAY_PEDESTAL_NAME_RE = re.compile(
     r"(?:^|[\s._-])(mat_circle|icosphere|plane|pedestal|plinth|diorama_base|floor_disc)(?:$|[\s._\d-])",
@@ -345,6 +344,180 @@ def decode_png_downsampled(raw: bytes, max_dim: int = 128) -> Optional[Tuple[int
     return out_w, out_h, out_rgb
 
 
+def _huff_build(bits_counts: bytes, symbols: bytes) -> Dict[Tuple[int, int], int]:
+    table: Dict[Tuple[int, int], int] = {}
+    code = 0
+    idx = 0
+    for length in range(1, 17):
+        cnt = bits_counts[length - 1]
+        for _ in range(cnt):
+            table[(length, code)] = symbols[idx]
+            idx += 1
+            code += 1
+        code <<= 1
+    return table
+
+
+def decode_jpeg_dc_rgb(raw: bytes) -> Optional[Tuple[int, int, bytearray]]:
+    """Pure-Python baseline JPEG (SOF0) 1/8-scale DC RGB decoder (exact 8x8 block means)."""
+    if len(raw) < 32 or raw[:2] != b"\xff\xd8":
+        return None
+    pos = 2
+    n = len(raw)
+    dqt: Dict[int, int] = {}
+    dc_huff: Dict[int, Dict[Tuple[int, int], int]] = {}
+    ac_huff: Dict[int, Dict[Tuple[int, int], int]] = {}
+    width = height = 0
+    comps = []
+    scan_comp_huff = {}
+    ecs_start = -1
+
+    while pos + 4 <= n:
+        if raw[pos] != 0xFF:
+            pos += 1
+            continue
+        while pos < n and raw[pos] == 0xFF:
+            pos += 1
+        if pos >= n:
+            break
+        marker = raw[pos]
+        pos += 1
+        if marker in (0xD8, 0xD9, 0x01) or (0xD0 <= marker <= 0xD7):
+            continue
+        if pos + 2 > n:
+            break
+        seg_len = struct.unpack_from(">H", raw, pos)[0]
+        seg = raw[pos + 2 : pos + seg_len]
+        pos += seg_len
+        if marker == 0xDB:  # DQT
+            sp = 0
+            while sp < len(seg):
+                pq_tq = seg[sp]; sp += 1
+                prec = (pq_tq >> 4) & 0xF; tq = pq_tq & 0xF
+                if prec == 0 and sp + 64 <= len(seg):
+                    dqt[tq] = seg[sp]; sp += 64
+                elif prec == 1 and sp + 128 <= len(seg):
+                    dqt[tq] = struct.unpack_from(">H", seg, sp)[0]; sp += 128
+                else:
+                    break
+        elif marker == 0xC4:  # DHT
+            sp = 0
+            while sp + 17 <= len(seg):
+                tc_th = seg[sp]; sp += 1
+                tc = (tc_th >> 4) & 0xF; th = tc_th & 0xF
+                counts = seg[sp : sp + 16]; sp += 16
+                total = sum(counts)
+                syms = seg[sp : sp + total]; sp += total
+                if tc == 0:
+                    dc_huff[th] = _huff_build(counts, syms)
+                else:
+                    ac_huff[th] = _huff_build(counts, syms)
+        elif marker == 0xC0:  # SOF0 baseline
+            height, width, nf = struct.unpack_from(">HHB", seg, 1)
+            comps = []
+            for ci in range(nf):
+                cid, hv, tq = struct.unpack_from("BBB", seg, 6 + ci * 3)
+                comps.append((cid, hv >> 4, hv & 0xF, tq))
+        elif marker == 0xDA:  # SOS
+            ns = seg[0]
+            for si in range(ns):
+                cid, td_ta = struct.unpack_from("BB", seg, 1 + si * 2)
+                scan_comp_huff[cid] = (td_ta >> 4, td_ta & 0xF)
+            ecs_start = pos
+            break
+
+    if ecs_start < 0 or width <= 0 or height <= 0 or not comps:
+        return None
+    max_h = max(c[1] for c in comps)
+    max_v = max(c[2] for c in comps)
+    mcu_w = (width + max_h * 8 - 1) // (max_h * 8)
+    mcu_h = (height + max_v * 8 - 1) // (max_v * 8)
+    # Strip byte-stuffing (0xFF 0x00 -> 0xFF) up to EOI/marker
+    ecs = bytearray()
+    i = ecs_start
+    while i < n:
+        b = raw[i]
+        if b == 0xFF:
+            if i + 1 < n and raw[i + 1] == 0x00:
+                ecs.append(0xFF); i += 2; continue
+            if i + 1 < n and (0xD0 <= raw[i + 1] <= 0xD7):
+                i += 2; continue
+            break
+        ecs.append(b); i += 1
+
+    bit_buf = 0
+    bit_cnt = 0
+    byte_pos = 0
+    ecs_len = len(ecs)
+
+    def read_bits(k: int) -> int:
+        nonlocal bit_buf, bit_cnt, byte_pos
+        while bit_cnt < k:
+            bit_buf = (bit_buf << 8) | (ecs[byte_pos] if byte_pos < ecs_len else 0)
+            byte_pos += 1
+            bit_cnt += 8
+        bit_cnt -= k
+        val = (bit_buf >> bit_cnt) & ((1 << k) - 1)
+        return val
+
+    def decode_huff(ht: Dict[Tuple[int, int], int]) -> int:
+        code = 0
+        for length in range(1, 17):
+            code = (code << 1) | read_bits(1)
+            sym = ht.get((length, code))
+            if sym is not None:
+                return sym
+        return 0
+
+    def extend(val: int, bits: int) -> int:
+        if bits == 0:
+            return 0
+        if val < (1 << (bits - 1)):
+            return val - ((1 << bits) - 1)
+        return val
+
+    out_rgb = bytearray(mcu_w * mcu_h * 3)
+    dc_pred = [0] * len(comps)
+    for my in range(mcu_h):
+        for mx in range(mcu_w):
+            comp_vals = [128.0, 128.0, 128.0]
+            for ci, (cid, h_sf, v_sf, tq) in enumerate(comps):
+                td, ta = scan_comp_huff.get(cid, (0, 0))
+                ht_dc = dc_huff.get(td, {})
+                ht_ac = ac_huff.get(ta, {})
+                q0 = dqt.get(tq, 16)
+                acc_dc = 0.0
+                n_blk = h_sf * v_sf
+                for _ in range(n_blk):
+                    s = decode_huff(ht_dc)
+                    diff = extend(read_bits(s), s)
+                    dc_pred[ci] += diff
+                    acc_dc += dc_pred[ci] * q0 * 0.125 + 128.0
+                    k = 1
+                    while k < 64:
+                        rs = decode_huff(ht_ac)
+                        if rs == 0:
+                            break
+                        r = rs >> 4; sz = rs & 0xF
+                        if sz == 0:
+                            k += 16 if r == 15 else 64
+                        else:
+                            read_bits(sz)
+                            k += r + 1
+                if ci < 3:
+                    comp_vals[ci] = acc_dc / max(1, n_blk)
+            if len(comps) == 1:
+                r = g = b = int(max(0, min(255, comp_vals[0])))
+            else:
+                yv, cb, cr = comp_vals[0], comp_vals[1] - 128.0, comp_vals[2] - 128.0
+                r = int(max(0, min(255, yv + 1.402 * cr)))
+                g = int(max(0, min(255, yv - 0.344136 * cb - 0.714136 * cr)))
+                b = int(max(0, min(255, yv + 1.772 * cb)))
+            di = (my * mcu_w + mx) * 3
+            out_rgb[di] = r; out_rgb[di + 1] = g; out_rgb[di + 2] = b
+    return mcu_w, mcu_h, out_rgb
+
+
 def render_ortho_256_albedo_metrics(
     prim_batches: List[dict],
     min_x: float,
@@ -589,8 +762,8 @@ def find_loose_islands(positions, indices):
 
 def audit_character_glb(glb_path: str, strict_materials: bool = False) -> dict:
     fname = os.path.basename(glb_path)
+    is_weapon = fname.startswith("wpn_")
     is_quadruped = fname in QUADRUPED_FILES
-    is_static_statue = fname in STATIC_STATUE_FILES
     gltf, bin_chunk = load_glb(glb_path)
     world_mats, node_parents = compute_node_world_matrices(gltf)
     nodes = gltf.get("nodes", [])
@@ -656,6 +829,10 @@ def audit_character_glb(glb_path: str, strict_materials: bool = False) -> dict:
             raw_img = bin_chunk[boff : boff + blen]
             if im.get("mimeType") == "image/png" or raw_img[:8] == b"\x89PNG\r\n\x1a\n":
                 dec = decode_png_downsampled(raw_img, max_dim=128)
+                if dec is not None:
+                    decoded_images[img_idx] = dec
+            elif im.get("mimeType") == "image/jpeg" or raw_img[:2] == b"\xff\xd8":
+                dec = decode_jpeg_dc_rgb(raw_img)
                 if dec is not None:
                     decoded_images[img_idx] = dec
 
@@ -760,26 +937,26 @@ def audit_character_glb(glb_path: str, strict_materials: bool = False) -> dict:
     if stray_pedestal_names:
         violations.append(f"STRAY_PEDESTAL_OBJECT_OR_MATERIAL: {stray_pedestal_names}")
 
-    if not is_quadruped:
+    if not is_quadruped and not is_weapon:
         if pedestal_islands:
             violations.append(
                 f"LOOSE_PEDESTAL_ISLAND: {len(pedestal_islands)} low-Z floor plinth(s) span_xz={max(i['span_x'] for i in pedestal_islands):.3f}x{max(i['span_z'] for i in pedestal_islands):.3f}m"
             )
         foot_to_ankle_ratio = r_foot / max(0.12, r_ankle)
-        if r_foot > 0.46 and foot_to_ankle_ratio > 1.45:
+        if (r_foot > 0.46 and foot_to_ankle_ratio > 1.45) or r_foot > 0.90:
             violations.append(
                 f"FUSED_FLOOR_PEDESTAL: r_foot={r_foot:.3f}m (span={foot_sx:.3f}x{foot_sz:.3f}m, r_ankle={r_ankle:.3f}m, ratio={foot_to_ankle_ratio:.2f})"
             )
 
-    # Tightened ground-pivot check: soles must sit in [-0.015, +0.015]
-    if min_y < -GROUND_PIVOT_TOL_M or min_y > GROUND_PIVOT_TOL_M:
+    # Tightened ground-pivot check for characters: soles must sit in [-0.015, +0.015]
+    if not is_weapon and (min_y < -GROUND_PIVOT_TOL_M or min_y > GROUND_PIVOT_TOL_M):
         violations.append(
             f"BAD_GROUND_PIVOT: min_y={min_y:+.4f}m (expected [{-GROUND_PIVOT_TOL_M:+.3f}, {GROUND_PIVOT_TOL_M:+.3f}])"
         )
 
-    # 28-bone combat rig hierarchy & weights checks
+    # 28-bone combat rig hierarchy & weights checks (enforced on ALL humanoids; zero silent statue exemptions!)
     broken_hierarchy = []
-    if not is_quadruped and not is_static_statue:
+    if not is_quadruped and not is_weapon:
         missing_bones = sorted(REQUIRED_COMBAT_BONES - bone_names)
         if missing_bones:
             violations.append(f"MISSING_BONES: {missing_bones}")
@@ -931,12 +1108,13 @@ def main():
             i += 1
 
     if not paths:
-        if os.path.isdir(CHAR_DIR):
-            paths = [
-                os.path.join(CHAR_DIR, f)
-                for f in sorted(os.listdir(CHAR_DIR))
-                if f.lower().endswith(".glb")
-            ]
+        for scan_dir in (CHAR_DIR, WEAPON_DIR):
+            if os.path.isdir(scan_dir):
+                paths.extend(
+                    os.path.join(scan_dir, f)
+                    for f in sorted(os.listdir(scan_dir))
+                    if f.lower().endswith(".glb")
+                )
 
     results = [audit_character_glb(p, strict_materials=strict_mat) for p in paths]
     passed = sum(1 for r in results if r["pass"])
