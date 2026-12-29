@@ -1,5 +1,9 @@
 # Manuscript Index
 
+## Absolute narrative boundary — Campaign Day 1
+
+All authored histories, character chapters, companion scenes and conditional story arcs end before Campaign Day 1 · Late Autumn · 06:00, when King Aldric III dies and the game begins. Former post-opening story dates and runtime triggers are retired, not canonical future events. Preserve all existing stories, branches and unresolved outcomes; ordinary player-driven campaign simulation remains available after the opening.
+
 **Book I — THE BLACK WARRANT: THE WAR OF THE CROWNS**
 
 This repository contains two deliberately separate narrative tracks. They must not be blended merely to simplify folder structure.
