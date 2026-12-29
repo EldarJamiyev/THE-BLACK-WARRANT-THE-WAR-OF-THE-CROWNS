@@ -3,7 +3,7 @@ extends GutTest
 
 func test_roster_has_minimum_player_facing_identity() -> void:
 	assert_eq(Vault.characters.size(), 134)
-	assert_eq(Vault.story_cards.size(), 1084)
+	assert_eq(Vault.story_cards.size(), 1085)
 	var seen: Dictionary = {}
 	for ch_v: Variant in Vault.characters:
 		var ch: Dictionary = ch_v as Dictionary
@@ -84,6 +84,24 @@ func test_price_of_the_causeway_archive_record_links_the_ten_existing_banner_off
 		assert_true((character.get("archiveRecordIds", []) as Array).has("ext_1083"), "%s must expose the ensemble story in its dossier." % character_id)
 		assert_true(str(character.get("biography", "")).contains("VOLUME LXIV"), "%s must carry the new biography direction." % character_id)
 
+func test_nine_lives_archive_record_links_all_nine_existing_characters() -> void:
+	var expected: Array[String] = ["torsten_frostmane", "hakon_strom", "verena_bargewell", "brennan_oakhart", "rowena_briar", "edwyn_marr", "helena_veyrmark", "mira_solen", "gideon_marches"]
+	var found: bool = false
+	for card_v: Variant in Vault.story_cards:
+		var card: Dictionary = card_v as Dictionary
+		if str(card.get("id", "")) == "ext_1084":
+			found = true
+			assert_eq(str(card.get("recordKind", "")), "campaign-arc")
+			assert_eq((card.get("entityIds", []) as Array).size(), expected.size())
+			for character_id: String in expected:
+				assert_true((card.get("entityIds", []) as Array).has(character_id), "Volume LXV must link %s" % character_id)
+	assert_true(found, "Volume LXV must have a player-facing Archive record.")
+	for character_id: String in expected:
+		var character: Dictionary = Vault.characters_by_id.get(character_id, {}) as Dictionary
+		assert_eq(str(character.get("biographyStatus", "")), "authored-development")
+		assert_true((character.get("archiveRecordIds", []) as Array).has("ext_1084"))
+		assert_true(str(character.get("biography", "")).contains("VOLUME LXV"), "%s must expose its conditional story direction." % character_id)
+
 func test_evidence_gated_warden_name_is_not_in_public_archive_content() -> void:
 	for card_v: Variant in Vault.story_cards:
 		var card: Dictionary = card_v as Dictionary
@@ -132,8 +150,8 @@ func test_all_profiles_are_explicitly_classified_by_biography_depth() -> void:
 		if str(ch.get("biographyStatus", "")) == "authored-development":
 			authored_development += 1
 	assert_eq(source_backed, 88)
-	assert_eq(identity_only, 25)
-	assert_eq(authored_development, 21)
+	assert_eq(identity_only, 16)
+	assert_eq(authored_development, 30)
 
 func test_dossier_back_navigation_preserves_origin_context() -> void:
 	var main_source: String = FileAccess.get_file_as_string("res://scripts/main_ui.gd")
