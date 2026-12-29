@@ -1,21 +1,31 @@
 extends GutTest
-## Nine new three-stage character stories reuse the existing v6 ten-character CampaignState controller.
+## Nineteen new three-stage character stories reuse the existing v6 ten-character CampaignState controller.
 
-const NINE_ARCS: Array[String] = [
+const NINETEEN_ARCS: Array[String] = [
 	"torsten_frostmane", "hakon_strom", "verena_bargewell", "brennan_oakhart", "rowena_briar",
-	"edwyn_marr", "helena_veyrmark", "mira_solen", "gideon_marches"
+	"edwyn_marr", "helena_veyrmark", "mira_solen", "gideon_marches",
+	"mirena_vaust", "edric_aldricson", "zahra_khalid", "albrecht_silvermint", "valric_thornwall",
+	"oswin_ironholt", "cedric_ashbourne", "lysa_quill", "hakon_beacon", "seraphine_varkhan"
 ]
 const FIRST_DAYS: Dictionary = {
 	"torsten_frostmane": 370, "hakon_strom": 382, "verena_bargewell": 394,
 	"brennan_oakhart": 406, "rowena_briar": 418, "edwyn_marr": 430,
-	"helena_veyrmark": 442, "mira_solen": 454, "gideon_marches": 466
+	"helena_veyrmark": 442, "mira_solen": 454, "gideon_marches": 466,
+	"mirena_vaust": 478, "edric_aldricson": 490, "zahra_khalid": 502, "albrecht_silvermint": 514,
+	"valric_thornwall": 526, "oswin_ironholt": 538, "cedric_ashbourne": 550, "lysa_quill": 562,
+	"hakon_beacon": 574, "seraphine_varkhan": 586
 }
 const LOCATIONS: Dictionary = {
 	"torsten_frostmane": "frostspire_bastion", "hakon_strom": "krakens_reach",
 	"verena_bargewell": "five_mouths", "brennan_oakhart": "stags_leap",
 	"rowena_briar": "thornhall", "edwyn_marr": "valedorn_city",
 	"helena_veyrmark": "silvercross", "mira_solen": "falcrest",
-	"gideon_marches": "thornwall_keep"
+	"gideon_marches": "thornwall_keep",
+	"mirena_vaust": "valedorn_city", "edric_aldricson": "valedorn_city",
+	"zahra_khalid": "aurevannis", "albrecht_silvermint": "silvercross",
+	"valric_thornwall": "the_monolith", "oswin_ironholt": "ironvale",
+	"cedric_ashbourne": "valedorn_city", "lysa_quill": "valedorn_city",
+	"hakon_beacon": "krakens_reach", "seraphine_varkhan": "aurevannis"
 }
 
 func _clear_other_pending_dispatches() -> void:
@@ -61,7 +71,7 @@ func _prepare_arcs(target_id: String) -> void:
 		if arc_id == target_id:
 			continue
 		var first_day: int = CampaignState._ten_character_story_first_day(arc_id)
-		if NINE_ARCS.has(arc_id) and first_day > target_day:
+		if NINETEEN_ARCS.has(arc_id) and first_day > target_day:
 			continue
 		arcs[arc_id] = _completed_arc(arc_id)
 	CampaignState.ten_character_story_state = {"arcs": arcs}
@@ -69,7 +79,7 @@ func _prepare_arcs(target_id: String) -> void:
 func _arc_state(arc_id: String) -> Dictionary:
 	return (CampaignState.ten_character_story_state.get("arcs", {}) as Dictionary).get(arc_id, {}) as Dictionary
 
-func test_all_nine_stories_run_three_location_gated_stages() -> void:
+func test_all_nineteen_stories_run_three_location_gated_stages() -> void:
 	var backup: Dictionary = CampaignState.serialize_state()
 	var offers: Array[Dictionary] = []
 	var capture: Callable = func(dispatch: Dictionary) -> void:
@@ -85,7 +95,7 @@ func test_all_nine_stories_run_three_location_gated_stages() -> void:
 	var pledges_before: int = CampaignState.electors_pledged
 	var speed_before: int = CampaignState.speed
 
-	for arc_id: String in NINE_ARCS:
+	for arc_id: String in NINETEEN_ARCS:
 		_prepare_arcs(arc_id)
 		var first_day: int = int(FIRST_DAYS[arc_id])
 		var location: String = str(LOCATIONS[arc_id])
@@ -112,7 +122,7 @@ func test_all_nine_stories_run_three_location_gated_stages() -> void:
 				assert_true(str(dispatch.get("body", "")).contains(str((previous[-1] as Dictionary).get("choice_id", ""))), "Later stages must carry the exact prior player choice.")
 
 			var options: Array = dispatch.get("choices", []) as Array
-			var selected: Dictionary = (options[(stage + NINE_ARCS.find(arc_id)) % 3] as Dictionary).duplicate(true)
+			var selected: Dictionary = (options[(stage + NINETEEN_ARCS.find(arc_id)) % 3] as Dictionary).duplicate(true)
 			assert_true(CampaignState._can_resolve_ten_character_story_choice(selected))
 			var forged: Dictionary = selected.duplicate(true)
 			forged["grain"] = 1
@@ -151,10 +161,10 @@ func test_all_nine_stories_run_three_location_gated_stages() -> void:
 
 func test_legacy_v6_saves_past_new_arc_days_do_not_get_retroactive_dispatches() -> void:
 	var backup: Dictionary = CampaignState.serialize_state()
-	CampaignState.campaign_day = 480
+	CampaignState.campaign_day = 700
 	var migrated: Dictionary = CampaignState._sanitize_ten_character_story_state({"arcs": {}})
 	var arcs: Dictionary = migrated.get("arcs", {}) as Dictionary
-	for arc_id: String in NINE_ARCS:
+	for arc_id: String in NINETEEN_ARCS:
 		var item: Dictionary = arcs.get(arc_id, {}) as Dictionary
 		assert_eq(int(item.get("stage", -1)), 3)
 		assert_eq(int(item.get("next_offer_day", -1)), 0)

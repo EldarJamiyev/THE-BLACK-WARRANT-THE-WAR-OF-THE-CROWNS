@@ -365,3 +365,8 @@ The current authoring and gameplay standard is consolidated in [Character Realis
 ## Ten-character campaign story — Volume LXI
 
 [**LXI — The Ten Witnesses**](./expanded-journeys/61-the-ten-witnesses.md) integrates three location-gated decisions for each of ten established characters into the existing Godot campaign. Khasar's follow-up requires the Weir and Ford record; Dain and Haakon follow the Four Ledgers chain. The cycle uses the existing dispatch, Chronicle, Archive and v6 save paths without creating a parallel quest or relationship system. Ten Witnesses is Archive ext_1080; the preceding Black Stair continuation retains ext_1079.
+
+
+## Volume LXVI — The Unpaid Price of Power · 29 December 2026
+
+[**The Unpaid Price of Power**](./expanded-journeys/66-the-unpaid-price-of-power.md) adds ten new, independent campaign stories for Mirena Vaust, Edric Aldricson, Zahra al-Khalid, Albrecht Silvermint, Valric Thornwall, Oswin Ironholt, Cedric Ashbourne, Lysa Quill, Hakon Strom and Seraphine Varkhan. Each receives a distinct material hinge, interior contradiction, three consequential decisions, unspoken debt ledger, voice and adversarial failure conditions. Their choices reuse the existing Godot Ten Witnesses controller and remain player-contingent; no parallel quest, relationship, memory or resource system is added. Hakon's new beacon chain is distinct from his existing hydrographic-sounding arc. See the [master journey index](./expanded-journeys/README.md) and [runtime navigation](../../AI_CONTEXT_INDEX.md).
