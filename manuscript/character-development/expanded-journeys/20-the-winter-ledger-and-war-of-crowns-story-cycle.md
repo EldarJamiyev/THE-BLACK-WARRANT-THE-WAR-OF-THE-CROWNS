@@ -1,5 +1,8 @@
 # Expanded Main Story Cycle XX — The Winter Ledger and the War of the Crowns
 
+> **Campaign Day 1 boundary:** This file's conditional post-opening campaign scenarios are preserved verbatim as non-canonical authorial archive/design reference only. King Aldric III's death at Campaign Day 1 ends the authored historical story and begins the game. None of these draft branches is treated as pre-Day-1 history, delivered as a post-opening authored scene, or dispatched by the live game. No content or possible branch is deleted; outcomes remain unresolved.
+
+
 **Scope:** The campaign's interlocking main story, faction dynamics, character collisions, decision branches and endings.  
 **Status:** Original campaign narrative architecture and scene drafts. No branch is selected as canon until the existing game records the player's choice and the actual consequences. The pre-campaign manuscript remains bounded by its established endpoint.
 
@@ -244,7 +247,7 @@ The full story does not need all these people to share a scene. It needs each pe
 
 ## 13. Campaign implementation and editorial gate
 
-This volume is an authoring source, not a new runtime engine. Its playable branches must be implemented through the existing campaign event, courier, logistics, directed relationship, NPC memory, political and chronicle systems. Do not create a parallel quest store, relationship engine, secret store or source of player state.
+This volume remains an authoring/archive source, not a live post-opening story engine. Preserve the proposed branch mechanics and consequences as reference only; do not implement them as authored story dispatches after Campaign Day 1 or create a parallel quest, relationship, secret or player-state system.
 
 Before a story branch is considered complete:
 1. Its trigger must be reproducible and valid for the current campaign date and state.
