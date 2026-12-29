@@ -107,3 +107,8 @@ Do not surface these as historical achievements, give them exact dates or casual
 - The dossier links to the new companion scene through the existing manuscript reader.
 - No changes are made to the campaign’s forces, casualties, treasury, populations, world map or event calendar.
 - The project’s lint, release preflight, tests and build checks must be run in a local checkout before merge. This environment cannot resolve GitHub for local checkout execution, so remote CI status must be checked separately and no unrun test is represented as passed.
+
+
+## Volume LXIX retrospective biography link
+
+[The Histories Beneath the Seal](../manuscript/character-development/expanded-journeys/69-the-histories-beneath-the-seal.md) deepens the distinct historical inheritance of Roderan, Elira, Vane and their three children and explains the bounded documentary connection between Elira's surviving fragments and Odran Voss. It adds no new parent-child relationship, battle, office, casualty or active parent NPC. Vane's only two established Vane-led teaching episodes with Eldar remain the ninth-year source-of-account lesson and the fourteenth-year revisable-judgement lesson. Elira's ledger remains fragmentary; the wagoner and route remain unknown. The Godot Archive exposes the collection through existing characters only under read-only record `ext_1093`.
