@@ -8,6 +8,7 @@ signal combat_swing_tick(blade_base: Vector3, blade_tip: Vector3, attack_dir: in
 signal combat_bash_triggered(origin: Vector3, forward_dir: Vector3)
 signal ranged_bolt_fired(origin: Vector3, velocity: Vector3, damage: float)
 signal mount_toggle_requested()
+signal mouse_capture_changed(captured: bool)
 
 const MOVE_SPEED: float = 4.8
 const SPRINT_SPEED: float = 7.4
@@ -52,6 +53,11 @@ var _armory_preview_timer: float = 0.0
 var _lmb_held: bool = false
 var _rmb_held: bool = false
 var _hit_shake: float = 0.0
+var _cam_obstacle_lift: float = 0.0
+var _smooth_hit_len: float = 4.2
+var _eldar_fade_mats: Array[BaseMaterial3D] = []
+var _eldar_fade_meshes: Array[MeshInstance3D] = []
+var _eldar_is_fading: bool = false
 var _interact_sphere: SphereShape3D = null
 var _interact_query: PhysicsShapeQueryParameters3D = null
 
@@ -115,13 +121,14 @@ func _ready() -> void:
 
 	spring_arm = SpringArm3D.new()
 	var cam_sphere := SphereShape3D.new()
-	cam_sphere.radius = 0.28
+	cam_sphere.radius = 0.24
 	spring_arm.shape = cam_sphere
 	spring_arm.spring_length = 4.2
-	spring_arm.margin = 0.30
+	spring_arm.margin = 0.22
 	spring_arm.collision_mask = 1
 	spring_arm.add_excluded_object(get_rid())
 	pitch_pivot.add_child(spring_arm)
+	_cache_eldar_soft_fade_materials(rig)
 
 	camera = Camera3D.new()
 	camera.fov = BASE_FOV
@@ -215,9 +222,11 @@ var _mouse_captured_in_keep: bool = false
 func set_keep_mouse_captured(captured: bool) -> void:
 	if GameSettings._is_automated_cli():
 		_mouse_captured_in_keep = false
+		mouse_capture_changed.emit(false)
 		return
 	_mouse_captured_in_keep = captured
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if captured else Input.MOUSE_MODE_VISIBLE
+	mouse_capture_changed.emit(captured)
 
 func equip_weapon_id(wid: String) -> void:
 	if wid.is_empty() or rig == null:
@@ -397,15 +406,21 @@ func _physics_process(delta: float) -> void:
 		_jump_buffer = 0.0
 		_coyote_timer = 0.0
 
-	# Smooth camera clearance & zero-clipping guard (guard against uninitialized 0.0 spring length on frame 0!)
+	# Smooth SpringArm3D obstacle slide-over on benches/low furniture + soft alpha camera-distance fade (no Bayer dither!)
 	var raw_hit: float = spring_arm.get_hit_length()
-	var hit_len: float = 0.0 if first_person_mode else (raw_hit if raw_hit > 0.01 else spring_arm.spring_length)
-	var shoulder_shift: float = 0.0 if first_person_mode else (0.42 if combat_enabled else lerpf(0.32, 0.0, clampf((hit_len - 0.65) / 0.70, 0.0, 1.0)))
+	var target_hit: float = 0.0 if first_person_mode else (raw_hit if raw_hit > 0.01 else spring_arm.spring_length)
+	_smooth_hit_len = lerpf(_smooth_hit_len, target_hit, 1.0 - exp(-14.0 * delta))
+	var obstructed: bool = (not first_person_mode) and (target_hit < spring_arm.spring_length - 0.35)
+	var desired_lift: float = clampf((spring_arm.spring_length - target_hit) * 0.22, 0.0, 0.58) if obstructed else 0.0
+	_cam_obstacle_lift = lerpf(_cam_obstacle_lift, desired_lift, 1.0 - exp(-8.5 * delta))
+	var shoulder_shift: float = 0.0 if first_person_mode else (0.42 if combat_enabled else lerpf(0.32, 0.0, clampf((_smooth_hit_len - 0.72) / 0.75, 0.0, 1.0)))
 	pitch_pivot.position.x = lerpf(pitch_pivot.position.x, shoulder_shift, 1.0 - exp(-12.0 * delta)) + shake_off.x
-	pitch_pivot.position.y = shake_off.y
-	var show_fps: bool = first_person_mode or hit_len < 0.92
+	pitch_pivot.position.y = _cam_obstacle_lift + shake_off.y
+	var show_fps: bool = first_person_mode or _smooth_hit_len < 0.78
 	if rig != null:
 		rig.set_first_person_culled(show_fps)
+		var eldar_alpha: float = 1.0 if show_fps else clampf((_smooth_hit_len - 0.78) / 0.52, 0.0, 1.0)
+		_apply_eldar_soft_fade(eldar_alpha)
 	if fps_viewmodel != null:
 		fps_viewmodel.visible = show_fps
 
@@ -514,10 +529,17 @@ func _update_interaction_ray() -> void:
 		var delta_v: Vector3 = n3.global_position - global_position
 		delta_v.y = 0.0
 		var dist: float = delta_v.length()
-		if dist > 2.75:
+		var max_dist: float = 2.75
+		if n3 is KeepInteractable:
+			max_dist = (n3 as KeepInteractable).max_interact_distance
+		if n3.name == "ArchiveLecternInteract":
+			max_dist = minf(max_dist, 1.40)
+		if dist > max_dist:
 			continue
-		var facing_dot: float = 1.0 if dist < 0.55 else cam_fwd.dot(delta_v / dist)
-		var min_dot: float = 0.65 if dist < 1.25 else 0.78
+		var facing_dot: float = 1.0 if (dist < 0.55 and n3.name != "ArchiveLecternInteract") else cam_fwd.dot(delta_v / maxf(dist, 0.001))
+		var min_dot: float = 0.78 if n3.name == "ArchiveLecternInteract" else (0.65 if dist < 1.25 else 0.78)
+		if n3 is KeepInteractable:
+			min_dot = maxf(min_dot, (n3 as KeepInteractable).min_facing_dot) if n3.name == "ArchiveLecternInteract" else min_dot
 		if facing_dot <= min_dot:
 			continue
 		# Line-of-sight check against solid architecture (Layer 1) without letting a prop's own solid body occlude its trigger!
@@ -556,3 +578,34 @@ func _update_interaction_ray() -> void:
 		_locked_prompt_target = null
 		_locked_prompt_label = ""
 		Events.interact_prompt_changed.emit("", false)
+
+func _cache_eldar_soft_fade_materials(node: Node) -> void:
+	if node == null:
+		return
+	if node is MeshInstance3D:
+		var mi: MeshInstance3D = node as MeshInstance3D
+		_eldar_fade_meshes.append(mi)
+		if mi.mesh != null:
+			for s_i: int in range(mi.mesh.get_surface_count()):
+				var smat: Material = mi.get_active_material(s_i)
+				if smat is BaseMaterial3D:
+					var dup: BaseMaterial3D = smat.duplicate() as BaseMaterial3D
+					mi.set_surface_override_material(s_i, dup)
+					_eldar_fade_mats.append(dup)
+	for c: Node in node.get_children():
+		_cache_eldar_soft_fade_materials(c)
+
+func _apply_eldar_soft_fade(alpha: float) -> void:
+	var want_fade: bool = alpha < 0.995
+	if not want_fade and not _eldar_is_fading:
+		return
+	_eldar_is_fading = want_fade
+	for mi: MeshInstance3D in _eldar_fade_meshes:
+		if is_instance_valid(mi):
+			mi.transparency = 0.0
+	for bm: BaseMaterial3D in _eldar_fade_mats:
+		if is_instance_valid(bm):
+			bm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA if want_fade else BaseMaterial3D.TRANSPARENCY_DISABLED
+			var c: Color = bm.albedo_color
+			c.a = alpha if want_fade else 1.0
+			bm.albedo_color = c

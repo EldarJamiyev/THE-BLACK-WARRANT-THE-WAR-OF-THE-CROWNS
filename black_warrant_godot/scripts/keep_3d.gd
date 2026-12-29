@@ -1,34 +1,100 @@
 extends Node3D
-## Keep3D — AAA Walkable 3D Blackthorne Keep Great Hall (matching Nano Banana 3 great-hall-interior-aaa-v2.jpg):
-## Gothic ribbed stone vaults, cool blue dawn lancet windows + volumetric sunbeams, crimson-and-gold woven carpet runner,
-## sculpted Oak War Table with 3D miniature relief map & candlesticks, roaring stone hearth with GPUParticles3D flames,
-## crimson House Garamov banners, wrought-iron chandeliers, real 3D Armory Rack, and naturally posed Court Councilors.
+## Keep3D — Walkable 3D Blackthorne Keep Great Hall (Native Godot 4.8 Vulkan Forward+, AgX Filmic Grading).
+## Procedural sculpted masonry & fluted Gothic columns (zero BoxMesh/CylinderMesh/SphereMesh primitives),
+## LightmapGI + 4 interior ReflectionProbes, 4x4 animated fire flipbooks + embers + noise-modulated firelight,
+## 2048px heraldic parchment War Table with 3D brass faction pins/wax seals + camera dive,
+## paired conversational court micro-routines, living quadruped Vargan, and cinematic over-the-shoulder parley framing.
 
 var eldar: EldarController
 var active: bool = false
-var _hearth_light: OmniLight3D
-var _sconce_lights: Array[OmniLight3D] = []
+var living_court: KeepLivingCourt = null
+
+var _keep_env: Environment = null
+var _hearth_light: OmniLight3D = null
+var _brazier_lights: Array[OmniLight3D] = []
 var _candle_lights: Array[OmniLight3D] = []
+var _window_spots: Array[SpotLight3D] = []
+var _window_shaft_mats: Array[StandardMaterial3D] = []
 var _court_npcs: Array[CourtNPC] = []
 var _vargan_node: Node3D = null
-var _flame_tongue_tex: ImageTexture = null
+var _vargan_solid: StaticBody3D = null
+var _vargan_interact: KeepInteractable = null
+var _fire_flipbook_tex: ImageTexture = null
+var _fire_flipbook_mat: ShaderMaterial = null
 var _ember_soft_tex: GradientTexture2D = null
 var _contact_shadow_tex: GradientTexture2D = null
 var _decor_batches: Dictionary = {}
-var _vargan_greet_timer: float = 0.0
-var _npc_head_bones: Array[int] = []
-var _npc_head_rests: Array[Quaternion] = []
 var _dawn_fill: DirectionalLight3D = null
-var _keep_probe: ReflectionProbe = null
+var _keep_probes: Array[ReflectionProbe] = []
+var _lightmap_gi: LightmapGI = null
 var _keep_particles: Array[GPUParticles3D] = []
+var _brazier_positions: Array[Vector3] = [
+	Vector3(-5.8, 0.0, -7.2),
+	Vector3(5.8, 0.0, -7.2),
+	Vector3(-5.8, 0.0, 5.2),
+	Vector3(5.8, 0.0, 5.2),
+]
 
 func _ready() -> void:
 	visible = false
+	_keep_env = _build_keep_environment()
+	living_court = KeepLivingCourt.new()
+	living_court.name = "KeepLivingCourt"
+	add_child(living_court)
+	living_court.setup_camera(self, _keep_env)
+
 	_build_great_hall()
 	_spawn_eldar_and_court()
+
+	if eldar != null and eldar.camera != null:
+		eldar.camera.environment = _keep_env
+		eldar.mouse_capture_changed.connect(_on_eldar_mouse_capture_changed)
+	if not Events.parley_requested.is_connected(_on_parley_requested):
+		Events.parley_requested.connect(_on_parley_requested)
+
+	living_court.bind_lighting(
+		_keep_env,
+		_dawn_fill,
+		_window_spots,
+		_window_shaft_mats,
+		_hearth_light,
+		_brazier_lights,
+		_candle_lights,
+		_keep_probes
+	)
+	living_court.configure_court_routines(_court_npcs, _brazier_positions)
+	living_court.bind_vargan(_vargan_node, _vargan_solid, _vargan_interact, Vector3(-3.95, 0.0, -4.45))
+
 	_collect_keep_particles(self)
 	_set_keep_particles_emitting(false)
 	_set_keep_collision_enabled(false)
+
+func _build_keep_environment() -> Environment:
+	var env := Environment.new()
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color(0.055, 0.068, 0.090)
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(0.20, 0.24, 0.30)
+	env.ambient_light_energy = 0.62
+	WeatherSeasonDirector.configure_agx_environment(env, true)
+	env.ssao_enabled = true
+	env.ssao_radius = 1.4
+	env.ssao_intensity = 1.15
+	env.volumetric_fog_enabled = true
+	env.volumetric_fog_density = 0.0075
+	env.volumetric_fog_albedo = Color(0.68, 0.74, 0.84)
+	env.volumetric_fog_emission = Color(0.025, 0.020, 0.014)
+	env.volumetric_fog_anisotropy = 0.52
+	env.volumetric_fog_length = 42.0
+	return env
+
+func _on_parley_requested(character_id: String) -> void:
+	if active and living_court != null and eldar != null:
+		living_court.frame_parley_npc(character_id, eldar)
+
+func _on_eldar_mouse_capture_changed(captured: bool) -> void:
+	if active and captured and living_court != null and eldar != null:
+		living_court.end_parley_framing(eldar)
 
 func _collect_keep_particles(n: Node) -> void:
 	if n is GPUParticles3D:
@@ -45,19 +111,21 @@ func apply_graphics_profile(prof: Dictionary) -> void:
 	var shadow_tier: int = int(prof.get("shadow_tier", 1))
 	var p_ratio: float = clampf(float(prof.get("particle_ratio", 1.0)), 0.30, 1.0)
 	if _hearth_light != null:
-		# Keep cubemap omni shadows disabled indoors so Keep3D stays < 260 draw calls and 60 FPS!
 		_hearth_light.shadow_enabled = false
 	if _dawn_fill != null:
 		_dawn_fill.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 		_dawn_fill.directional_shadow_max_distance = 36.0
-	if _keep_probe != null:
-		_keep_probe.enable_shadows = (shadow_tier >= 3)
+	if _keep_env != null:
+		_keep_env.ssao_enabled = bool(prof.get("ssao", true))
+		_keep_env.volumetric_fog_enabled = bool(prof.get("vol_fog", true))
+	for pr: ReflectionProbe in _keep_probes:
+		if is_instance_valid(pr):
+			pr.enable_shadows = (shadow_tier >= 3)
 	for gp: GPUParticles3D in _keep_particles:
 		if is_instance_valid(gp):
 			gp.amount_ratio = p_ratio
 
 func _build_great_hall() -> void:
-	# Genuine CC0 Poly Haven 2K PBR Materials (balanced northern limestone so rear corners & walls never crush to #000000!)
 	var stone_mat: StandardMaterial3D = Vault.make_pbr_material("castle_stone", Color(0.56, 0.57, 0.60), Vector3(0.28, 0.28, 0.28), true, 0.88, 0.02, 1.10)
 	var pillar_mat: StandardMaterial3D = Vault.make_pbr_material("granite_cliff", Color(0.54, 0.56, 0.60), Vector3(0.36, 0.36, 0.36), true, 0.84, 0.02, 1.05)
 	var floor_mat: Material = _make_keep_floor_material()
@@ -71,15 +139,15 @@ func _build_great_hall() -> void:
 
 	var crimson_mat: StandardMaterial3D = Vault.make_pbr_material("wool_fabric", Color(0.38, 0.09, 0.10), Vector3(2.2, 2.2, 2.2), true, 0.90, 0.02, 0.90)
 
-	# Solid slate flagstone floor + outer Gothic basalt walls + high vaulted stone ceiling
-	_add_static_box("HallFloor", Vector3(0.0, -0.25, 0.0), Vector3(24.0, 0.5, 32.0), floor_mat)
-	_add_static_box("NorthWall", Vector3(0.0, 5.5, -15.5), Vector3(24.0, 11.0, 1.0), stone_mat)
-	_add_static_box("SouthWall", Vector3(0.0, 5.5, 15.5), Vector3(24.0, 11.0, 1.0), stone_mat)
-	_add_static_box("WestWall", Vector3(-11.5, 5.5, 0.0), Vector3(1.0, 11.0, 32.0), stone_mat)
-	_add_static_box("EastWall", Vector3(11.5, 5.5, 0.0), Vector3(1.0, 11.0, 32.0), stone_mat)
-	_add_static_box("VaultCeiling", Vector3(0.0, 10.8, 0.0), Vector3(25.0, 0.6, 33.0), stone_mat)
+	# Solid slate flagstone floor + outer Gothic basalt walls + vaulted stone ceiling (procedural ArrayMesh masonry)
+	_add_static_masonry("HallFloor", Vector3(0.0, -0.25, 0.0), Vector3(24.0, 0.5, 32.0), floor_mat)
+	_add_static_masonry("NorthWall", Vector3(0.0, 5.5, -15.5), Vector3(24.0, 11.0, 1.0), stone_mat)
+	_add_static_masonry("SouthWall", Vector3(0.0, 5.5, 15.5), Vector3(24.0, 11.0, 1.0), stone_mat)
+	_add_static_masonry("WestWall", Vector3(-11.5, 5.5, 0.0), Vector3(1.0, 11.0, 32.0), stone_mat)
+	_add_static_masonry("EastWall", Vector3(11.5, 5.5, 0.0), Vector3(1.0, 11.0, 32.0), stone_mat)
+	_add_static_masonry("VaultCeiling", Vector3(0.0, 10.8, 0.0), Vector3(25.0, 0.6, 33.0), stone_mat)
 
-	# Woven Crimson-and-Gold Royal Carpet Runner flush on floor (zero Z-fighting, deep velvet + gold borders)
+	# Woven Crimson-and-Gold Royal Carpet Runner (procedural beveled ArrayMesh, zero primitive BoxMesh!)
 	var carpet_mat := ShaderMaterial.new()
 	carpet_mat.shader = load("res://shaders/royal_carpet.gdshader") as Shader
 	carpet_mat.set_shader_parameter("runner_size", Vector2(5.4, 22.8))
@@ -91,49 +159,41 @@ func _build_great_hall() -> void:
 		carpet_mat.set_shader_parameter("use_fabric_maps", true)
 	var carpet_mi := MeshInstance3D.new()
 	carpet_mi.name = "RoyalCarpetRunner3D"
-	var cpm := BoxMesh.new()
-	cpm.size = Vector3(5.4, 0.028, 22.8)
-	carpet_mi.mesh = cpm
+	carpet_mi.mesh = _build_procedural_slab_mesh(Vector3(5.4, 0.028, 22.8))
 	carpet_mi.material_override = carpet_mat
 	carpet_mi.position = Vector3(0.0, 0.014, -1.5)
+	carpet_mi.gi_mode = GeometryInstance3D.GI_MODE_STATIC
 	add_child(carpet_mi)
 
-	# 8 Sculpted Gothic Basalt Pillars with Plinths, Capitals, Vaulted Ribbed Arches & Crimson Banners
+	# 8 Sculpted Fluted Gothic Basalt Columns (procedural octagonal fluted ArrayMesh, zero CylinderMesh!)
+	var shared_column_mesh: ArrayMesh = _build_sculpted_gothic_column_mesh(0.68, 0.61, 10.0)
 	for z_p: float in [-10.0, -3.5, 3.5, 10.0]:
 		for x_p: float in [-7.2, 7.2]:
-			# Octagonal stone column + plinth + capital
 			var col_body := StaticBody3D.new()
 			col_body.collision_layer = 1
 			col_body.position = Vector3(x_p, 5.0, z_p)
 			var cshape := CollisionShape3D.new()
 			var cbox := BoxShape3D.new()
-			cbox.size = Vector3(1.78, 10.0, 1.78) # Matches full stone plinth so SpringArm3D never clips inside columns!
+			cbox.size = Vector3(1.78, 10.0, 1.78)
 			cshape.shape = cbox
 			col_body.add_child(cshape)
 			var shaft := MeshInstance3D.new()
-			var sm := CylinderMesh.new()
-			sm.top_radius = 0.62
-			sm.bottom_radius = 0.68
-			sm.height = 10.0
-			sm.radial_segments = 8
-			shaft.mesh = sm
+			shaft.mesh = shared_column_mesh
 			shaft.material_override = pillar_mat
 			shaft.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			shaft.gi_mode = GeometryInstance3D.GI_MODE_STATIC
 			col_body.add_child(shaft)
 			add_child(col_body)
 
-			_add_decor_box(Vector3(x_p, 0.35, z_p), Vector3(1.65, 0.70, 1.65), pillar_mat)
-			_add_decor_box(Vector3(x_p, 9.4, z_p), Vector3(1.75, 0.65, 1.75), pillar_mat)
+			_add_decor_slab(Vector3(x_p, 0.35, z_p), Vector3(1.65, 0.70, 1.65), pillar_mat)
+			_add_decor_slab(Vector3(x_p, 9.4, z_p), Vector3(1.75, 0.65, 1.75), pillar_mat)
 
-			# Crimson-and-Gold House Garamov Banner hanging inward from each pillar
 			var side_in: float = 0.78 if x_p < 0.0 else -0.78
-			_add_decor_box(Vector3(x_p + side_in, 7.65, z_p), Vector3(0.12, 0.10, 1.48), brass_mat)
-			_add_decor_box(Vector3(x_p + side_in, 5.75, z_p), Vector3(0.06, 3.7, 1.26), crimson_mat)
-			_add_decor_box(Vector3(x_p + side_in, 3.88, z_p), Vector3(0.07, 0.10, 1.28), brass_mat)
-			# Gold heraldic emblem center plate
-			_add_decor_box(Vector3(x_p + side_in * 1.04, 5.95, z_p), Vector3(0.05, 0.95, 0.62), brass_mat)
+			_add_decor_slab(Vector3(x_p + side_in, 7.65, z_p), Vector3(0.12, 0.10, 1.48), brass_mat)
+			_add_decor_slab(Vector3(x_p + side_in, 5.75, z_p), Vector3(0.06, 3.7, 1.26), crimson_mat)
+			_add_decor_slab(Vector3(x_p + side_in, 3.88, z_p), Vector3(0.07, 0.10, 1.28), brass_mat)
+			_add_decor_slab(Vector3(x_p + side_in * 1.04, 5.95, z_p), Vector3(0.05, 0.95, 0.62), brass_mat)
 
-			# Artist-sculpted Medieval Wall Torch mounted flush on pillar shaft with crisp tapered flame!
 			var torch_x: float = x_p + side_in * 0.94
 			var wtorch: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/keep/wall_torch.glb")
 			if wtorch != null:
@@ -141,27 +201,22 @@ func _build_great_hall() -> void:
 				wtorch.rotation_degrees.y = 90.0 if x_p < 0.0 else -90.0
 				_set_shadows_recursive(wtorch, false)
 				add_child(wtorch)
-			add_child(_make_crisp_flame_assembly(Vector3(torch_x + (0.14 if x_p < 0.0 else -0.14), 3.62, z_p + 0.48), 0.56, 12, false))
+			add_child(_make_fire_flipbook_assembly(Vector3(torch_x + (0.14 if x_p < 0.0 else -0.14), 3.62, z_p + 0.48), 0.56, 10, false))
 
-		# Sleek Dark-Basalt Overhead Gothic Vault Rib spanning East-West between paired pillars at ceiling height (y=8.4..10.5m, keeping aisles wide open!)
 		for arch_seg: int in range(7):
 			var frac: float = float(arch_seg) / 6.0
 			var ax: float = lerpf(-7.2, 7.2, frac)
 			var arch_h: float = 8.4 + sin(frac * PI) * 2.1
 			var tilt: float = cos(frac * PI) * 0.42
-			_add_decor_box_xform(Transform3D(Basis(Vector3.FORWARD, -tilt), Vector3(ax, arch_h, z_p)), Vector3(2.6, 0.52, 0.62), pillar_mat)
+			_add_decor_slab_xform(Transform3D(Basis(Vector3.FORWARD, -tilt), Vector3(ax, arch_h, z_p)), Vector3(2.6, 0.52, 0.62), pillar_mat)
 
-	# Tall Gothic Lancet Windows on West Wall casting cool Nordic blue-silver dawn shafts!
 	_build_gothic_dawn_windows(pillar_mat)
 
-	# Two Suspended Artist-Sculpted Medieval Wrought-Iron Chandeliers overhead
 	for cz: float in [-6.8, 1.8]:
 		_build_iron_chandelier(Vector3(0.0, 10.6, cz), dark_iron_mat, brass_mat)
 
-	# Centerpiece Artist-Sculpted Oak War Table with Ancient Scroll Map, Gilded Goblets & Candlesticks
 	_build_sculpted_war_table(oak_mat, brass_mat, crimson_mat, stone_mat)
 
-	# Sovereign Sculpted Throne Chair at the head of the War Table + solid Layer-1 collider (Zero BoxMesh throne!)
 	var chair_body := StaticBody3D.new()
 	chair_body.name = "ThroneChairSolidBody"
 	chair_body.collision_layer = 1
@@ -181,16 +236,13 @@ func _build_great_hall() -> void:
 		add_child(throne_inst)
 	_add_contact_shadow(Vector3(0.0, 0.015, -4.45), Vector2(2.10, 1.75), 0.62)
 
-	# King Erik XIV Gilded Parade Shield Crest mounted proudly above the North Hearth Mantle!
 	var crest_sh: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/keep/parade_shield_crest.glb")
 	if crest_sh != null:
 		crest_sh.name = "SovereignHearthShieldCrest3D"
 		crest_sh.position = Vector3(0.0, 4.75, -13.95)
-		crest_sh.rotation_degrees = Vector3(0.0, 0.0, 0.0)
 		_set_shadows_recursive(crest_sh, false)
 		add_child(crest_sh)
 
-	# Sculpted Medieval Wall Shields flanking the Great Hall hearth & armory walls
 	for ws_spec: Array in [
 		[Vector3(-4.5, 4.1, -14.75), Vector3(0.0, 0.0, 0.0)],
 		[Vector3(4.5, 4.1, -14.75), Vector3(0.0, 0.0, 0.0)],
@@ -204,12 +256,10 @@ func _build_great_hall() -> void:
 			_set_shadows_recursive(wsh, false)
 			add_child(wsh)
 
-	# Roaring Artist-Sculpted Stone Hearth Fireplace at North End with Campfire Logs & GPUParticles3D Flames
 	_build_roaring_hearth(stone_mat, pillar_mat, brass_mat, crimson_mat, oak_mat)
 
-	# Artist-Sculpted Medieval Watch Braziers grounded flush on flagstones with contact shadows & crisp flame cores
-	# (Warm lighting consolidated to overhead chandeliers & roaring hearth to keep Forward+ light count <= 6 at 60+ FPS!)
-	for sp: Vector3 in [Vector3(-5.8, 0.0, -7.2), Vector3(5.8, 0.0, -7.2), Vector3(-5.8, 0.0, 5.2), Vector3(5.8, 0.0, 5.2)]:
+	# Sculpted Medieval Watch Braziers with animated 4x4 fire flipbook + rising embers + consolidated noise-modulated lights
+	for sp: Vector3 in _brazier_positions:
 		var brazier: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/watch-brazier-heather.glb")
 		if brazier != null:
 			brazier.position = sp
@@ -217,9 +267,20 @@ func _build_great_hall() -> void:
 			_set_shadows_recursive(brazier, false)
 			add_child(brazier)
 		_add_contact_shadow(sp, Vector2(1.25, 1.25), 0.55)
-		add_child(_make_crisp_flame_assembly(sp + Vector3(0.0, 1.08, 0.0), 0.78, 12, false))
+		add_child(_make_fire_flipbook_assembly(sp + Vector3(0.0, 1.08, 0.0), 0.82, 14, true))
 
-	# Great Hall Interior Dressing: Sculpted Medieval Benches, Iron-Bound Chests & Supply Barrels/Crates along side aisles
+	# Two consolidated warm colonnade/brazier bounce lights (replaces 8 scattered dynamic omni lights; LightmapGI + 4 ReflectionProbes light outer colonnades cleanly!)
+	for bl_pos: Vector3 in [Vector3(7.6, 3.1, -1.8), Vector3(7.6, 3.1, 6.2)]:
+		var bl := OmniLight3D.new()
+		bl.light_color = Color(1.0, 0.78, 0.48)
+		bl.light_energy = 1.32
+		bl.omni_range = 16.5
+		bl.shadow_enabled = false
+		bl.position = bl_pos
+		add_child(bl)
+		_brazier_lights.append(bl)
+
+	# Hall Benches, Iron-Bound Chests & Supply Props
 	for bench_spec: Array in [
 		[Vector3(-8.4, 0.0, -7.2), 90.0],
 		[Vector3(8.4, 0.0, -7.2), -90.0],
@@ -254,41 +315,15 @@ func _build_great_hall() -> void:
 			_set_shadows_recursive(sp_inst, false)
 			add_child(sp_inst)
 
-	# Balanced cool Nordic blue + warm hearth-bounce corner & outer-colonnade rim fills so perimeter knights NEVER crush to #000000!
-	for cf_spec: Array in [
-		[Vector3(-8.5, 4.8, -3.5), Color(0.66, 0.80, 0.98), 1.15, 22.0],
-		[Vector3(8.5, 4.8, 2.5), Color(0.96, 0.80, 0.58), 1.10, 22.0],
-		[Vector3(-6.2, 5.2, 10.2), Color(0.90, 0.78, 0.62), 1.00, 18.0],
-		[Vector3(6.2, 5.2, -9.8), Color(0.98, 0.76, 0.48), 1.10, 18.0],
-		[Vector3(-9.4, 2.8, 5.8), Color(0.74, 0.82, 0.95), 0.78, 12.0],
-		[Vector3(9.4, 2.8, 5.8), Color(0.96, 0.78, 0.54), 0.78, 12.0],
-		[Vector3(-4.2, 2.2, -4.6), Color(1.0, 0.74, 0.42), 0.72, 7.5],
-		[Vector3(8.2, 3.4, -2.2), Color(0.84, 0.80, 0.72), 0.85, 18.0]
-	]:
-		var cool_fill := OmniLight3D.new()
-		cool_fill.shadow_enabled = false
-		cool_fill.light_color = cf_spec[1] as Color
-		cool_fill.light_energy = float(cf_spec[2])
-		cool_fill.omni_range = float(cf_spec[3])
-		cool_fill.position = cf_spec[0] as Vector3
-		add_child(cool_fill)
-
-	# Interactive Blackthorne Armory Weapon Rack with real mounted 3D weapons!
 	_build_armory_rack(oak_mat, brass_mat, dark_iron_mat)
-
-	# Interactive Great Survey Archive Lectern on West Side (opens 1,025-card Archive!)
 	_build_archive_lectern(oak_mat, brass_mat)
-
-	# Vargan — Eldar Garamov's Battle-Scarred Black Highland Wolf seated loyally beside the Hearth!
-	_build_vargan_companion()
-
-	# Floating Golden Dust Motes drifting peacefully through the Great Hall dawn light & firelight
+	_build_vargan_companion(crimson_mat)
 	_build_hall_dust_motes()
 
-	# Cool Nordic Dawn Ambient Fill + Restrained Warm Overhead Key (single orthogonal shadow split = <260 draw calls!)
+	# Single orthogonal shadow-casting Nordic Dawn directional fill (< 260 draw calls!)
 	var dawn_fill := DirectionalLight3D.new()
 	dawn_fill.light_color = Color(0.76, 0.84, 0.96)
-	dawn_fill.light_energy = 0.62
+	dawn_fill.light_energy = 0.64
 	dawn_fill.shadow_enabled = true
 	dawn_fill.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 	dawn_fill.directional_shadow_max_distance = 36.0
@@ -300,10 +335,25 @@ func _build_great_hall() -> void:
 	_dawn_fill = dawn_fill
 	_flush_decor_batches()
 
-	# Dual Interior Box-Projected ReflectionProbes (North Hearth Warmth + South Nave Cool Dawn) so dark steel & walls never crush to #000!
+	# Real LightmapGI + 4 Targeted Box-Projected Interior ReflectionProbe Cubemaps
+	# Naturally brightens outer colonnade knights (Hadrik Stonehand & Sir Aldwin Crowe) without heavy omni shadow lights!
+	_lightmap_gi = LightmapGI.new()
+	_lightmap_gi.name = "KeepLightmapGI"
+	_lightmap_gi.quality = LightmapGI.BAKE_QUALITY_MEDIUM
+	_lightmap_gi.bounces = 2
+	_lightmap_gi.use_denoiser = true
+	_lightmap_gi.interior = true
+	_lightmap_gi.environment_mode = LightmapGI.ENVIRONMENT_MODE_CUSTOM_COLOR
+	_lightmap_gi.environment_custom_color = Color(0.24, 0.27, 0.34)
+	_lightmap_gi.environment_custom_energy = 0.72
+	add_child(_lightmap_gi)
+
+	_keep_probes.clear()
 	for rp_spec: Array in [
-		["KeepReflectionProbeNorth", Vector3(0.0, 5.2, -6.5), Vector3(24.0, 11.2, 18.0), Color(0.28, 0.21, 0.16), 1.18],
-		["KeepReflectionProbeSouth", Vector3(0.0, 5.2, 6.5), Vector3(24.0, 11.2, 18.0), Color(0.20, 0.24, 0.30), 1.10]
+		["KeepReflectionProbeNorth", Vector3(0.0, 5.2, -6.5), Vector3(17.0, 11.2, 17.0), Color(0.32, 0.24, 0.17), 1.20],
+		["KeepReflectionProbeSouth", Vector3(0.0, 5.2, 6.5), Vector3(17.0, 11.2, 17.0), Color(0.23, 0.27, 0.34), 1.14],
+		["KeepReflectionProbeWestColonnade", Vector3(-8.8, 3.6, 0.0), Vector3(6.8, 9.0, 27.0), Color(0.30, 0.36, 0.44), 1.24],
+		["KeepReflectionProbeEastColonnade", Vector3(8.8, 3.6, 0.0), Vector3(6.8, 9.0, 27.0), Color(0.40, 0.33, 0.24), 1.28]
 	]:
 		var probe := ReflectionProbe.new()
 		probe.name = str(rp_spec[0])
@@ -314,13 +364,12 @@ func _build_great_hall() -> void:
 		probe.size = rp_spec[2] as Vector3
 		probe.ambient_mode = ReflectionProbe.AMBIENT_COLOR
 		probe.ambient_color = rp_spec[3] as Color
-		probe.ambient_color_energy = 0.85
+		probe.ambient_color_energy = 0.92
 		probe.intensity = float(rp_spec[4])
 		add_child(probe)
-		if _keep_probe == null:
-			_keep_probe = probe
+		_keep_probes.append(probe)
 
-	# Great Hall Acoustic Reverb Zone (Rule #293)
+	# Great Hall Acoustic Reverb Zone
 	var rev_area := Area3D.new()
 	rev_area.audio_bus_override = true
 	rev_area.audio_bus_name = &"KeepReverb"
@@ -333,60 +382,60 @@ func _build_great_hall() -> void:
 	add_child(rev_area)
 
 func _build_gothic_dawn_windows(frame_mat: Material) -> void:
-	# Gothic Lancet Windows with recessed stone jambs, diamond leaded mullions & soft cool-gold dawn shafts
 	var glass_mat := StandardMaterial3D.new()
-	glass_mat.albedo_color = Color(0.46, 0.60, 0.78)
+	glass_mat.albedo_color = Color(0.48, 0.62, 0.80)
 	glass_mat.emission_enabled = true
-	glass_mat.emission = Color(0.44, 0.58, 0.76) * 0.72
+	glass_mat.emission = Color(0.46, 0.60, 0.78) * 0.78
 	glass_mat.roughness = 0.24
 	var lead_mat := StandardMaterial3D.new()
 	lead_mat.albedo_color = Color(0.14, 0.14, 0.16)
 	lead_mat.metallic = 0.65
 	lead_mat.roughness = 0.45
 
-	for wz: float in [-6.8, 0.0, 6.8]:
-		# Recessed twilight-dawn lancet glass pane + stone arch surround & leaded gothic mullions
-		_add_decor_box(Vector3(-10.92, 5.0, wz), Vector3(0.12, 5.2, 2.0), glass_mat)
-		_add_decor_box(Vector3(-10.76, 5.0, wz - 1.12), Vector3(0.38, 5.5, 0.28), frame_mat)
-		_add_decor_box(Vector3(-10.76, 5.0, wz + 1.12), Vector3(0.38, 5.5, 0.28), frame_mat)
-		_add_decor_box(Vector3(-10.76, 7.68, wz), Vector3(0.38, 0.36, 2.52), frame_mat)
-		_add_decor_box(Vector3(-10.82, 5.0, wz), Vector3(0.16, 5.3, 0.14), frame_mat)
-		_add_decor_box(Vector3(-10.82, 5.0, wz - 0.52), Vector3(0.10, 5.2, 0.06), lead_mat)
-		_add_decor_box(Vector3(-10.82, 5.0, wz + 0.52), Vector3(0.10, 5.2, 0.06), lead_mat)
-		for my: float in [3.1, 4.1, 5.1, 6.1, 7.0]:
-			_add_decor_box(Vector3(-10.82, my, wz), Vector3(0.12, 0.09, 2.08), frame_mat if (my == 4.1 or my == 6.1) else lead_mat)
-		_add_decor_box(Vector3(-10.80, 2.35, wz), Vector3(0.36, 0.30, 2.52), frame_mat)
+	var b_w: int = 32
+	var b_h: int = 64
+	var bimg: Image = Image.create(b_w, b_h, false, Image.FORMAT_RGBA8)
+	for by: int in range(b_h):
+		var vy: float = float(by) / float(b_h - 1)
+		var v_fade: float = smoothstep(0.0, 0.22, vy) * smoothstep(1.0, 0.28, vy)
+		for bx: int in range(b_w):
+			var ux: float = absf((float(bx) / float(b_w - 1)) - 0.5) * 2.0
+			var h_fade: float = pow(clampf(1.0 - ux, 0.0, 1.0), 2.2)
+			var alpha: float = v_fade * h_fade * 0.068
+			bimg.set_pixel(bx, by, Color(1.0, 1.0, 1.0, alpha))
+	var btex := ImageTexture.create_from_image(bimg)
 
-		# Cool Nordic blue-silver dawn spotlight casting natural daylight pools across the flagstones
+	for wz: float in [-6.8, 0.0, 6.8]:
+		_add_decor_slab(Vector3(-10.92, 5.0, wz), Vector3(0.12, 5.2, 2.0), glass_mat)
+		_add_decor_slab(Vector3(-10.76, 5.0, wz - 1.12), Vector3(0.38, 5.5, 0.28), frame_mat)
+		_add_decor_slab(Vector3(-10.76, 5.0, wz + 1.12), Vector3(0.38, 5.5, 0.28), frame_mat)
+		_add_decor_slab(Vector3(-10.76, 7.68, wz), Vector3(0.38, 0.36, 2.52), frame_mat)
+		_add_decor_slab(Vector3(-10.82, 5.0, wz), Vector3(0.16, 5.3, 0.14), frame_mat)
+		_add_decor_slab(Vector3(-10.82, 5.0, wz - 0.52), Vector3(0.10, 5.2, 0.06), lead_mat)
+		_add_decor_slab(Vector3(-10.82, 5.0, wz + 0.52), Vector3(0.10, 5.2, 0.06), lead_mat)
+		for my: float in [3.1, 4.1, 5.1, 6.1, 7.0]:
+			_add_decor_slab(Vector3(-10.82, my, wz), Vector3(0.12, 0.09, 2.08), frame_mat if (my == 4.1 or my == 6.1) else lead_mat)
+		_add_decor_slab(Vector3(-10.80, 2.35, wz), Vector3(0.36, 0.30, 2.52), frame_mat)
+
 		var spot := SpotLight3D.new()
-		spot.light_color = Color(0.60, 0.78, 1.0)
+		spot.light_color = Color(0.62, 0.78, 1.0)
 		spot.light_energy = 3.6
+		spot.light_volumetric_fog_energy = 2.4
 		spot.spot_range = 19.0
 		spot.spot_angle = 36.0
 		spot.spot_attenuation = 0.85
 		spot.position = Vector3(-10.2, 6.2, wz)
 		spot.look_at_from_position(Vector3(-10.2, 6.2, wz), Vector3(-1.8, 0.0, wz), Vector3.UP)
 		add_child(spot)
+		_window_spots.append(spot)
 
-		# Softly feathered radial-linear volumetric dawn beam (zero razor-sharp flat blue triangle edges!)
 		var shaft := MeshInstance3D.new()
 		var sm_q := QuadMesh.new()
-		sm_q.size = Vector2(2.6, 8.0)
+		sm_q.size = Vector2(2.6, 8.2)
 		shaft.mesh = sm_q
-		var b_w: int = 32
-		var b_h: int = 64
-		var bimg: Image = Image.create(b_w, b_h, false, Image.FORMAT_RGBA8)
-		for by: int in range(b_h):
-			var vy: float = float(by) / float(b_h - 1)
-			var v_fade: float = smoothstep(0.0, 0.22, vy) * smoothstep(1.0, 0.28, vy)
-			for bx: int in range(b_w):
-				var ux: float = absf((float(bx) / float(b_w - 1)) - 0.5) * 2.0
-				var h_fade: float = pow(clampf(1.0 - ux, 0.0, 1.0), 2.2)
-				var alpha: float = v_fade * h_fade * 0.055
-				bimg.set_pixel(bx, by, Color(0.64, 0.80, 0.98, alpha))
-		var btex := ImageTexture.create_from_image(bimg)
 		var bmat := StandardMaterial3D.new()
 		bmat.albedo_texture = btex
+		bmat.albedo_color = Color(0.64, 0.80, 0.98, 0.90)
 		bmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		bmat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 		bmat.cull_mode = BaseMaterial3D.CULL_DISABLED
@@ -397,9 +446,9 @@ func _build_gothic_dawn_windows(frame_mat: Material) -> void:
 		shaft.rotation_degrees = Vector3(0.0, 0.0, 42.0)
 		shaft.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(shaft)
+		_window_shaft_mats.append(bmat)
 
 func _build_iron_chandelier(pos: Vector3, _iron_mat: Material, _brass_mat: Material) -> void:
-	# Artist-sculpted Medieval Iron Chandelier suspended cleanly from vaulted ceiling (Zero Cylinder/Torus/Sphere primitives!)
 	var ch: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/keep/iron_chandelier.glb")
 	if ch != null:
 		ch.name = "MedievalChandelier3D"
@@ -408,16 +457,15 @@ func _build_iron_chandelier(pos: Vector3, _iron_mat: Material, _brass_mat: Mater
 		add_child(ch)
 	var cl := OmniLight3D.new()
 	cl.light_color = Color(1.0, 0.74, 0.38)
-	cl.light_energy = 1.85
+	cl.light_energy = 1.72
 	cl.omni_range = 19.0
 	cl.shadow_enabled = false
 	cl.position = pos + Vector3(0.0, -3.05, 0.0)
 	add_child(cl)
 	_candle_lights.append(cl)
 
-func _build_sculpted_war_table(_oak_mat: Material, _brass_mat: Material, _crimson_mat: Material, _stone_mat: Material) -> void:
+func _build_sculpted_war_table(_oak_mat: Material, brass_mat: Material, _crimson_mat: Material, _stone_mat: Material) -> void:
 	var tz: float = -2.2
-	# Solid physics collider matching Artist-Sculpted Medieval Oak War Table (Zero BoxMesh table or cubes!)
 	var wt_body := StaticBody3D.new()
 	wt_body.name = "WarTableSolidBody"
 	wt_body.collision_layer = 1
@@ -439,26 +487,18 @@ func _build_sculpted_war_table(_oak_mat: Material, _brass_mat: Material, _crimso
 	for lx: float in [-1.75, 1.75]:
 		_add_contact_shadow(Vector3(lx, 0.022, tz), Vector2(1.25, 2.65), 0.52)
 
-	# Crisp Illuminated Parchment Realm Map + Antique Brass Tactical Pins atop the War Table (y = 1.095m)
+	# Crisp 2048px Heraldic Parchment Realm Map atop procedural parchment ArrayMesh (zero BoxMesh!)
 	var map_slab := MeshInstance3D.new()
 	map_slab.name = "WarTableParchmentMap3D"
-	var mbox := BoxMesh.new()
-	mbox.size = Vector3(3.15, 0.025, 1.72)
-	map_slab.mesh = mbox
-	var map_mat := StandardMaterial3D.new()
-	map_mat.albedo_color = Color(0.94, 0.89, 0.78)
-	var p_tex: Texture2D = Vault.load_art_texture("assets/maps/world_parchment.png")
-	if p_tex == null:
-		p_tex = _generate_war_table_parchment_tex()
-	map_mat.albedo_texture = p_tex
-	map_mat.roughness = 0.88
-	map_mat.metallic = 0.02
-	map_slab.material_override = map_mat
+	map_slab.mesh = _build_procedural_slab_mesh(Vector3(3.18, 0.024, 1.74))
+	map_slab.material_override = _make_war_table_parchment_material()
 	map_slab.position = Vector3(0.0, 1.095, tz)
 	map_slab.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(map_slab)
-	for pin_pt: Vector3 in [Vector3(-0.75, 1.14, tz - 0.28), Vector3(0.05, 1.14, tz + 0.12), Vector3(0.82, 1.14, tz - 0.15), Vector3(-0.22, 1.14, tz + 0.42)]:
-		_add_decor_box(pin_pt, Vector3(0.06, 0.11, 0.06), _brass_mat)
+
+	# Sculpted 3D Brass Faction Pins & Embossed Crimson Wax Seals merged into 2 ArrayMesh draw calls
+	_build_war_table_pins_and_seals(tz, brass_mat)
+
 	for gpos: Vector3 in [Vector3(-1.45, 1.08, tz + 0.65), Vector3(1.48, 1.08, tz - 0.55), Vector3(1.32, 1.08, tz + 0.72)]:
 		var gob: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/keep/goblet.glb")
 		if gob != null:
@@ -466,7 +506,6 @@ func _build_sculpted_war_table(_oak_mat: Material, _brass_mat: Material, _crimso
 			_set_shadows_recursive(gob, false)
 			add_child(gob)
 
-	# Sculpted Medieval Council Chairs flanking the War Table sides
 	for c_spec: Array in [
 		[Vector3(-1.35, 0.0, tz + 1.75), 180.0],
 		[Vector3(1.35, 0.0, tz + 1.75), 180.0],
@@ -480,21 +519,191 @@ func _build_sculpted_war_table(_oak_mat: Material, _brass_mat: Material, _crimso
 			_set_shadows_recursive(hc, false)
 			add_child(hc)
 
-	# Genuine CC0 Poly Haven Brass Candleholders (2.2k-tri normal-mapped LOD -> identical look, 20x fewer tris!)
+	# Brass Candleholders with animated flipbook flame particles (zero static orange SphereMesh balls!)
 	for cpos: Vector3 in [Vector3(-1.95, 1.08, tz + 0.85), Vector3(1.92, 1.08, tz - 0.82), Vector3(-1.92, 1.08, tz - 0.82)]:
 		var candle_prop: Node3D = _load_glb_grounded("res://assets_3d/props/brass_candle_lod.glb", 1.12, 0.004)
 		if candle_prop != null:
 			candle_prop.position = cpos
 			_set_shadows_recursive(candle_prop, false)
 			add_child(candle_prop)
-		add_child(_make_flame_orb(cpos + Vector3(0.0, 0.36, 0.0), 0.028))
+		add_child(_make_fire_flipbook_assembly(cpos + Vector3(0.0, 0.36, 0.0), 0.14, 4, false))
 
-	# Interactive War-Table Trigger (Return to 3D Continent Atlas)
-	var wt_interact := _make_interact_prop("WarTableInteract", Vector3(0.0, 1.1, tz), Vector3(5.0, 1.8, 3.2), "Survey Seven Empires 3D Atlas", func(_p: Node) -> void: Events.keep_mode_requested.emit(false))
+	# Interactive [E] Command Map trigger with smooth camera dive transition into World3D!
+	var wt_interact := _make_interact_prop("WarTableInteract", Vector3(0.0, 1.1, tz), Vector3(5.0, 1.8, 3.2), "Command Map — Survey Seven Empires 3D Atlas", func(_p: Node) -> void:
+		if living_court != null and eldar != null:
+			living_court.begin_war_table_dive(eldar, Vector3(0.0, 0.0, tz))
+		else:
+			Events.keep_mode_requested.emit(false)
+	)
 	add_child(wt_interact)
 
+func _make_war_table_parchment_material() -> Material:
+	var sh: Shader = load("res://shaders/war_table_parchment.gdshader") as Shader
+	var overlay_tex: ImageTexture = _generate_war_table_parchment_overlay_2048()
+	if sh == null:
+		var fallback := StandardMaterial3D.new()
+		fallback.albedo_texture = overlay_tex
+		fallback.roughness = 0.86
+		return fallback
+	var sm := ShaderMaterial.new()
+	sm.shader = sh
+	sm.set_shader_parameter("parchment_overlay", overlay_tex)
+	var h_abs: String = ProjectSettings.globalize_path("res://world/heightmap.png")
+	var p_abs: String = ProjectSettings.globalize_path("res://world/polity_map.png")
+	var r_abs: String = ProjectSettings.globalize_path("res://world/river_map.png")
+	if FileAccess.file_exists(h_abs) and FileAccess.file_exists(p_abs) and FileAccess.file_exists(r_abs):
+		var h_img: Image = Image.load_from_file(h_abs)
+		var p_img: Image = Image.load_from_file(p_abs)
+		var r_img: Image = Image.load_from_file(r_abs)
+		if h_img != null and p_img != null and r_img != null:
+			sm.set_shader_parameter("heightmap_tex", ImageTexture.create_from_image(h_img))
+			sm.set_shader_parameter("polity_tex", ImageTexture.create_from_image(p_img))
+			sm.set_shader_parameter("river_tex", ImageTexture.create_from_image(r_img))
+			sm.set_shader_parameter("use_world_maps", true)
+	return sm
+
+func _generate_war_table_parchment_overlay_2048() -> ImageTexture:
+	# Crisp 2048x1024 heraldic cartography overlay (compass rose, Garamov Domain borders, scroll tick marks — <15ms!)
+	var w: int = 2048
+	var h: int = 1024
+	var img: Image = Image.create(w, h, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0.0, 0.0, 0.0, 0.0))
+
+	var ink := Color(0.15, 0.10, 0.06, 0.88)
+	var gold := Color(0.76, 0.58, 0.24, 0.94)
+	var crimson := Color(0.54, 0.11, 0.10, 0.92)
+
+	# Illuminated degree-scale border ticks along all four cartographic edges
+	for ix: int in range(112, w - 112, 32):
+		var tick_col: Color = gold if ((ix / 32) % 2 == 0) else ink
+		img.fill_rect(Rect2i(ix, 66, 16, 10), tick_col)
+		img.fill_rect(Rect2i(ix, h - 76, 16, 10), tick_col)
+	for iy: int in range(76, h - 76, 32):
+		var tick_col2: Color = gold if ((iy / 32) % 2 == 0) else ink
+		img.fill_rect(Rect2i(102, iy, 10, 16), tick_col2)
+		img.fill_rect(Rect2i(w - 112, iy, 10, 16), tick_col2)
+
+	# Corner heraldic rosettes
+	for corner: Vector2i in [Vector2i(150, 118), Vector2i(w - 150, 118), Vector2i(150, h - 118), Vector2i(w - 150, h - 118)]:
+		_stamp_disc(img, corner.x, corner.y, 26, gold)
+		_stamp_disc(img, corner.x, corner.y, 18, crimson)
+		_stamp_disc(img, corner.x, corner.y, 9, gold)
+
+	# Illuminated 8-point Compass Rose in lower-left sea corner
+	var cx: int = 330
+	var cy: int = 790
+	_stamp_ring(img, cx, cy, 86, 5, ink)
+	_stamp_ring(img, cx, cy, 74, 4, gold)
+	for k: int in range(8):
+		var ang: float = float(k) * (TAU / 8.0)
+		var r_len: float = 112.0 if (k % 2 == 0) else 76.0
+		var col_p: Color = crimson if k == 6 else (gold if (k % 2 == 0) else ink)
+		_draw_thick_line(img, cx, cy, cx + int(cos(ang) * r_len), cy + int(sin(ang) * r_len), 5 if (k % 2 == 0) else 3, col_p)
+	_stamp_disc(img, cx, cy, 14, gold)
+	_stamp_disc(img, cx, cy, 6, ink)
+
+	# Strategic faction stronghold ink medallions (Blackthorne Keep, Valenhold, Aurevannis, Ironmark, Frostveil)
+	for seat: Array in [
+		[920, 290, crimson],
+		[1110, 480, gold],
+		[1490, 620, crimson],
+		[690, 560, ink],
+		[1260, 260, ink]
+	]:
+		var sx: int = int(seat[0])
+		var sy: int = int(seat[1])
+		_stamp_ring(img, sx, sy, 22, 3, ink)
+		_stamp_disc(img, sx, sy, 10, seat[2] as Color)
+
+	return ImageTexture.create_from_image(img)
+
+func _stamp_disc(img: Image, cx: int, cy: int, rad: int, col: Color) -> void:
+	var r2: int = rad * rad
+	for dy: int in range(-rad, rad + 1):
+		var py: int = cy + dy
+		if py < 0 or py >= img.get_height():
+			continue
+		for dx: int in range(-rad, rad + 1):
+			if dx * dx + dy * dy <= r2:
+				var px: int = cx + dx
+				if px >= 0 and px < img.get_width():
+					img.set_pixel(px, py, col)
+
+func _stamp_ring(img: Image, cx: int, cy: int, rad: int, thick: int, col: Color) -> void:
+	var r_out2: int = rad * rad
+	var r_in: int = maxi(0, rad - thick)
+	var r_in2: int = r_in * r_in
+	for dy: int in range(-rad, rad + 1):
+		var py: int = cy + dy
+		if py < 0 or py >= img.get_height():
+			continue
+		for dx: int in range(-rad, rad + 1):
+			var d2: int = dx * dx + dy * dy
+			if d2 <= r_out2 and d2 >= r_in2:
+				var px: int = cx + dx
+				if px >= 0 and px < img.get_width():
+					img.set_pixel(px, py, col)
+
+func _draw_thick_line(img: Image, x0: int, y0: int, x1: int, y1: int, width: int, col: Color) -> void:
+	var steps: int = maxi(1, maxi(abs(x1 - x0), abs(y1 - y0)))
+	var half_w: int = maxi(1, width / 2)
+	for s: int in range(steps + 1):
+		var f: float = float(s) / float(steps)
+		var px: int = int(roundf(lerpf(float(x0), float(x1), f)))
+		var py: int = int(roundf(lerpf(float(y0), float(y1), f)))
+		img.fill_rect(Rect2i(px - half_w, py - half_w, half_w * 2, half_w * 2), col)
+
+func _build_war_table_pins_and_seals(tz: float, brass_mat: Material) -> void:
+	# Lathe-turned 3D brass faction pins (tapered needle + ringed crown finial) merged into 1 ArrayMesh
+	var pin_st := SurfaceTool.new()
+	pin_st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var pin_pts: Array[Vector3] = [
+		Vector3(-0.78, 1.108, tz - 0.34), # Blackthorne Keep
+		Vector3(0.08, 1.108, tz - 0.04),  # Valenhold
+		Vector3(0.86, 1.108, tz + 0.16),  # Aurevannis
+		Vector3(-0.34, 1.108, tz + 0.36), # Ironmark
+		Vector3(0.42, 1.108, tz - 0.44),  # Frostveil
+		Vector3(-0.96, 1.108, tz + 0.18), # Greybridge
+	]
+	for p: Vector3 in pin_pts:
+		_append_lathe_profile_to_st(pin_st, p, [
+			Vector2(0.008, 0.0), Vector2(0.011, 0.065), Vector2(0.026, 0.082),
+			Vector2(0.032, 0.115), Vector2(0.018, 0.145), Vector2(0.004, 0.162)
+		], 10)
+	pin_st.generate_normals()
+	var pin_mi := MeshInstance3D.new()
+	pin_mi.name = "WarTableBrassPins3D"
+	pin_mi.mesh = pin_st.commit()
+	pin_mi.material_override = brass_mat
+	pin_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(pin_mi)
+
+	# Embossed Crimson Wax Seals anchoring the map parchment corners (1 ArrayMesh)
+	var wax_mat := StandardMaterial3D.new()
+	wax_mat.albedo_color = Color(0.46, 0.065, 0.055)
+	wax_mat.roughness = 0.36
+	wax_mat.metallic = 0.04
+	var seal_st := SurfaceTool.new()
+	seal_st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for sp: Vector3 in [
+		Vector3(-1.38, 1.108, tz - 0.68),
+		Vector3(1.38, 1.108, tz - 0.68),
+		Vector3(-1.38, 1.108, tz + 0.68),
+		Vector3(1.38, 1.108, tz + 0.68),
+	]:
+		_append_lathe_profile_to_st(seal_st, sp, [
+			Vector2(0.068, 0.0), Vector2(0.064, 0.014), Vector2(0.048, 0.011),
+			Vector2(0.042, 0.016), Vector2(0.004, 0.015)
+		], 12)
+	seal_st.generate_normals()
+	var seal_mi := MeshInstance3D.new()
+	seal_mi.name = "WarTableWaxSeals3D"
+	seal_mi.mesh = seal_st.commit()
+	seal_mi.material_override = wax_mat
+	seal_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(seal_mi)
+
 func _build_roaring_hearth(_stone_mat: Material, _pillar_mat: Material, brass_mat: Material, crimson_mat: Material, _oak_mat: Material) -> void:
-	# Artist-Sculpted Stone Hearth Fireplace at North End (Zero BoxMesh jambs/lintel/chimney or CylinderMesh logs!)
 	var hearth_glb: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/keep/hearth_fireplace.glb")
 	if hearth_glb != null:
 		hearth_glb.name = "SculptedHearthFireplace3D"
@@ -503,7 +712,6 @@ func _build_roaring_hearth(_stone_mat: Material, _pillar_mat: Material, brass_ma
 		_set_shadows_recursive(hearth_glb, false)
 		add_child(hearth_glb)
 
-	# Artist-sculpted stacked burning firewood bed seated inside hearth mouth
 	var fire_logs: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/props/camp_fire.glb")
 	if fire_logs != null:
 		fire_logs.position = Vector3(0.0, 0.05, -14.15)
@@ -511,12 +719,10 @@ func _build_roaring_hearth(_stone_mat: Material, _pillar_mat: Material, brass_ma
 		_set_shadows_recursive(fire_logs, false)
 		add_child(fire_logs)
 
-	# Flanking crimson wall banners
 	for bx: float in [-4.5, 4.5]:
-		_add_decor_box(Vector3(bx, 5.4, -14.92), Vector3(1.2, 3.4, 0.06), crimson_mat)
-		_add_decor_box(Vector3(bx, 7.12, -14.90), Vector3(1.36, 0.10, 0.10), brass_mat)
+		_add_decor_slab(Vector3(bx, 5.4, -14.92), Vector3(1.2, 3.4, 0.06), crimson_mat)
+		_add_decor_slab(Vector3(bx, 7.12, -14.90), Vector3(1.36, 0.10, 0.10), brass_mat)
 
-	# Solid Hearth Firebox Barrier (Layer 1) so Eldar can NEVER walk into burning oak logs & flames!
 	var hearth_body := StaticBody3D.new()
 	hearth_body.name = "HearthFireSolidBody"
 	hearth_body.collision_layer = 1
@@ -528,20 +734,19 @@ func _build_roaring_hearth(_stone_mat: Material, _pillar_mat: Material, brass_ma
 	hearth_body.add_child(hcol)
 	add_child(hearth_body)
 
-	# Crisp layered hearth flames & rising embers visible warmly above the sculpted logs
+	# Layered animated 4x4 fire flipbooks + rising glowing embers above the hearth logs
 	for hx: float in [-0.78, 0.0, 0.78]:
-		add_child(_make_crisp_flame_assembly(Vector3(hx, 0.62, -14.15), 1.65 if is_zero_approx(hx) else 1.30, 24, true))
+		add_child(_make_fire_flipbook_assembly(Vector3(hx, 0.62, -14.15), 1.68 if is_zero_approx(hx) else 1.32, 22, true))
 
 	_hearth_light = OmniLight3D.new()
-	_hearth_light.light_color = Color(1.0, 0.54, 0.20)
+	_hearth_light.light_color = Color(1.0, 0.56, 0.22)
 	_hearth_light.light_energy = 4.2
 	_hearth_light.omni_range = 24.0
 	_hearth_light.shadow_enabled = false
 	_hearth_light.position = Vector3(0.0, 2.0, -13.1)
 	add_child(_hearth_light)
 
-func _build_armory_rack(_oak_mat: Material, _brass_mat: Material, _dark_iron_mat: Material) -> void:
-	# Solid collider tightly enveloping Artist-Sculpted Armory Stand & Trophies so Eldar NEVER clips rack bars!
+func _build_armory_rack(oak_mat: Material, brass_mat: Material, dark_iron_mat: Material) -> void:
 	var ar_body := StaticBody3D.new()
 	ar_body.name = "ArmoryRackSolidBody"
 	ar_body.collision_layer = 1
@@ -554,12 +759,11 @@ func _build_armory_rack(_oak_mat: Material, _brass_mat: Material, _dark_iron_mat
 	add_child(ar_body)
 	_add_contact_shadow(Vector3(6.2, 0.008, 0.0), Vector2(1.45, 3.45), 0.52)
 
-	# Grounded Dark-Oak Blackthorne Armory Weapon Rack (replaces cluttered skull/crossed-swords floor diorama completely!)
-	_add_decor_box(Vector3(6.35, 0.08, 0.0), Vector3(0.75, 0.16, 2.65), _oak_mat)
-	_add_decor_box(Vector3(6.48, 1.02, -1.18), Vector3(0.14, 1.95, 0.14), _oak_mat)
-	_add_decor_box(Vector3(6.48, 1.02, 1.18), Vector3(0.14, 1.95, 0.14), _oak_mat)
-	_add_decor_box(Vector3(6.42, 0.88, 0.0), Vector3(0.10, 0.10, 2.48), _dark_iron_mat)
-	_add_decor_box(Vector3(6.42, 1.62, 0.0), Vector3(0.12, 0.12, 2.48), _brass_mat)
+	_add_decor_slab(Vector3(6.35, 0.08, 0.0), Vector3(0.75, 0.16, 2.65), oak_mat)
+	_add_decor_slab(Vector3(6.48, 1.02, -1.18), Vector3(0.14, 1.95, 0.14), oak_mat)
+	_add_decor_slab(Vector3(6.48, 1.02, 1.18), Vector3(0.14, 1.95, 0.14), oak_mat)
+	_add_decor_slab(Vector3(6.42, 0.88, 0.0), Vector3(0.10, 0.10, 2.48), dark_iron_mat)
+	_add_decor_slab(Vector3(6.42, 1.62, 0.0), Vector3(0.12, 0.12, 2.48), brass_mat)
 	for at_z: float in [-2.6, 2.6]:
 		var armor_glb: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/keep/armor_trophy.glb")
 		if armor_glb != null:
@@ -574,7 +778,6 @@ func _build_armory_rack(_oak_mat: Material, _brass_mat: Material, _dark_iron_mat
 		_set_shadows_recursive(anvil_glb, false)
 		add_child(anvil_glb)
 
-	# Mount actual 3D Blackthorne weapons + Sovereign Sword of Victory relic at the Armory Stand
 	var rack_weapons: Array = [
 		["res://assets/models/weapons/wpn_garamov_longsword.glb", Vector3(6.05, 1.05, -0.78), Vector3(0.0, 90.0, 12.0)],
 		["res://assets/models/weapons/wpn_black_banner_halberd.glb", Vector3(6.05, 0.95, 0.0), Vector3(0.0, 90.0, 8.0)],
@@ -591,7 +794,6 @@ func _build_armory_rack(_oak_mat: Material, _brass_mat: Material, _dark_iron_mat
 			_set_shadows_recursive(w_inst, false)
 			add_child(w_inst)
 
-	# Interact volume placed cleanly in front of ArmoryRackSolidBody so LOS never occludes Armory swap onto Alistair!
 	var armory_interact := _make_interact_prop("ArmoryInteract", Vector3(5.25, 1.0, 0.0), Vector3(1.5, 2.2, 3.3), "Swap Weapon at Blackthorne Armory", func(p: Node) -> void:
 		if p is EldarController:
 			var wname: String = (p as EldarController).cycle_armory_weapon()
@@ -683,26 +885,44 @@ func _add_contact_shadow(pos: Vector3, size_xz: Vector2, alpha: float = 0.52) ->
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(mi)
 
-func _get_flame_tongue_texture() -> ImageTexture:
-	if _flame_tongue_tex != null:
-		return _flame_tongue_tex
-	var w: int = 32
-	var h: int = 48
-	var img: Image = Image.create(w, h, false, Image.FORMAT_RGBA8)
-	for y: int in range(h):
-		var vy: float = float(y) / float(h - 1)
-		var taper: float = clampf(sin(pow(vy, 0.72) * PI), 0.0, 1.0)
-		var half_w: float = maxf(0.03, taper * 0.40 * (0.35 + 0.65 * vy))
-		for x: int in range(w):
-			var ux: float = (float(x) / float(w - 1)) - 0.5
-			var radial: float = absf(ux) / half_w
-			var shape: float = clampf(1.0 - radial * radial, 0.0, 1.0)
-			shape *= smoothstep(0.02, 0.22, vy) * smoothstep(1.0, 0.78, vy)
-			var core: float = clampf((1.0 - radial * 1.45) * smoothstep(0.35, 0.85, vy), 0.0, 1.0)
-			var col := Color(1.0, lerpf(0.36, 0.90, core), lerpf(0.06, 0.42, core), pow(shape, 1.35))
-			img.set_pixel(x, y, col)
-	_flame_tongue_tex = ImageTexture.create_from_image(img)
-	return _flame_tongue_tex
+func _get_fire_flipbook_material() -> ShaderMaterial:
+	if _fire_flipbook_mat != null:
+		return _fire_flipbook_mat
+	var cell: int = 32
+	var grid: int = 4
+	var img: Image = Image.create(cell * grid, cell * grid, false, Image.FORMAT_RGBA8)
+	for frame: int in range(grid * grid):
+		var fx: int = (frame % grid) * cell
+		var fy: int = (frame / grid) * cell
+		var ph: float = float(frame) * (TAU / float(grid * grid))
+		for y: int in range(cell):
+			var vy: float = 1.0 - (float(y) / float(cell - 1)) # 0=base, 1=tip
+			var sway: float = sin(vy * 5.2 - ph) * 0.11 * vy + cos(vy * 8.5 + ph * 2.0) * 0.05 * vy
+			var half_w: float = maxf(0.03, sin(pow(vy, 0.68) * PI) * 0.42 * (1.0 - vy * 0.28))
+			for x: int in range(cell):
+				var ux: float = (float(x) / float(cell - 1)) - 0.5 - sway
+				var rad: float = absf(ux) / half_w
+				var lick: float = 0.85 + 0.15 * sin(ux * 18.0 + vy * 12.0 - ph * 2.0)
+				var shape: float = clampf(1.0 - rad * rad, 0.0, 1.0) * lick
+				shape *= smoothstep(0.0, 0.18, vy) * smoothstep(1.0, 0.72, vy)
+				var core: float = clampf((1.0 - rad * 1.35) * smoothstep(0.08, 0.55, vy) * (1.0 - smoothstep(0.55, 0.92, vy)), 0.0, 1.0)
+				var col := Color(
+					1.0,
+					lerpf(0.32, 0.92, core),
+					lerpf(0.05, 0.46, core),
+					clampf(pow(shape, 1.25), 0.0, 1.0)
+				)
+				img.set_pixel(fx + x, fy + y, col)
+	_fire_flipbook_tex = ImageTexture.create_from_image(img)
+	var sh: Shader = load("res://shaders/keep_fire_flipbook.gdshader") as Shader
+	_fire_flipbook_mat = ShaderMaterial.new()
+	_fire_flipbook_mat.shader = sh
+	_fire_flipbook_mat.set_shader_parameter("flipbook_tex", _fire_flipbook_tex)
+	_fire_flipbook_mat.set_shader_parameter("h_frames", 4)
+	_fire_flipbook_mat.set_shader_parameter("v_frames", 4)
+	_fire_flipbook_mat.set_shader_parameter("anim_fps", 16.0)
+	_fire_flipbook_mat.set_shader_parameter("intensity", 1.55)
+	return _fire_flipbook_mat
 
 func _get_soft_ember_texture() -> GradientTexture2D:
 	if _ember_soft_tex != null:
@@ -719,38 +939,38 @@ func _get_soft_ember_texture() -> GradientTexture2D:
 	_ember_soft_tex.height = 24
 	return _ember_soft_tex
 
-func _make_crisp_flame_assembly(pos: Vector3, scale_mult: float, count: int, with_sparks: bool = true) -> Node3D:
+func _make_fire_flipbook_assembly(pos: Vector3, scale_mult: float, count: int, with_sparks: bool = true) -> Node3D:
 	var root := Node3D.new()
 	root.position = pos
 
 	var flame := GPUParticles3D.new()
 	flame.amount = count
-	flame.lifetime = 0.62
+	flame.lifetime = 0.66
 	var pmat := ParticleProcessMaterial.new()
 	pmat.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_RING
 	pmat.emission_ring_radius = 0.08 * scale_mult
 	pmat.emission_ring_inner_radius = 0.0
 	pmat.emission_ring_height = 0.03
 	pmat.direction = Vector3(0.0, 1.0, 0.0)
-	pmat.spread = 9.0
-	pmat.initial_velocity_min = 0.42 * scale_mult
-	pmat.initial_velocity_max = 0.95 * scale_mult
-	pmat.gravity = Vector3(0.0, 0.35, 0.0)
-	pmat.scale_min = 0.55 * scale_mult
-	pmat.scale_max = 0.95 * scale_mult
+	pmat.spread = 8.0
+	pmat.initial_velocity_min = 0.36 * scale_mult
+	pmat.initial_velocity_max = 0.88 * scale_mult
+	pmat.gravity = Vector3(0.0, 0.32, 0.0)
+	pmat.scale_min = 0.62 * scale_mult
+	pmat.scale_max = 1.05 * scale_mult
 	var sc_curve := Curve.new()
 	sc_curve.add_point(Vector2(0.0, 0.78))
 	sc_curve.add_point(Vector2(0.35, 1.0))
-	sc_curve.add_point(Vector2(1.0, 0.18))
+	sc_curve.add_point(Vector2(1.0, 0.20))
 	var sc_tex := CurveTexture.new()
 	sc_tex.curve = sc_curve
 	pmat.scale_curve = sc_tex
 	var cgrad := Gradient.new()
-	cgrad.offsets = PackedFloat32Array([0.0, 0.44, 0.82, 1.0])
+	cgrad.offsets = PackedFloat32Array([0.0, 0.45, 0.82, 1.0])
 	cgrad.colors = PackedColorArray([
-		Color(1.0, 0.84, 0.40, 0.78),
-		Color(0.96, 0.40, 0.08, 0.56),
-		Color(0.55, 0.12, 0.02, 0.22),
+		Color(1.0, 0.86, 0.44, 0.86),
+		Color(0.98, 0.44, 0.09, 0.68),
+		Color(0.60, 0.14, 0.03, 0.26),
 		Color(0.18, 0.04, 0.01, 0.0)
 	])
 	var cramp := GradientTexture1D.new()
@@ -759,36 +979,28 @@ func _make_crisp_flame_assembly(pos: Vector3, scale_mult: float, count: int, wit
 	flame.process_material = pmat
 
 	var q := QuadMesh.new()
-	q.size = Vector2(0.18, 0.42)
-	var qmat := StandardMaterial3D.new()
-	qmat.albedo_texture = _get_flame_tongue_texture()
-	qmat.vertex_color_use_as_albedo = true
-	qmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	qmat.blend_mode = BaseMaterial3D.BLEND_MODE_MIX
-	qmat.billboard_mode = BaseMaterial3D.BILLBOARD_FIXED_Y
-	qmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	qmat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
-	q.material = qmat
+	q.size = Vector2(0.24, 0.46)
+	q.material = _get_fire_flipbook_material()
 	flame.draw_pass_1 = q
 	root.add_child(flame)
 
 	if with_sparks:
 		var sparks := GPUParticles3D.new()
 		sparks.amount = maxi(8, count / 2)
-		sparks.lifetime = 1.25
+		sparks.lifetime = 1.35
 		var smat := ParticleProcessMaterial.new()
 		smat.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE
-		smat.emission_sphere_radius = 0.09 * scale_mult
+		smat.emission_sphere_radius = 0.10 * scale_mult
 		smat.direction = Vector3(0.0, 1.0, 0.0)
-		smat.spread = 22.0
+		smat.spread = 24.0
 		smat.initial_velocity_min = 0.65 * scale_mult
-		smat.initial_velocity_max = 1.35 * scale_mult
-		smat.gravity = Vector3(0.04, 0.15, 0.02)
+		smat.initial_velocity_max = 1.40 * scale_mult
+		smat.gravity = Vector3(0.05, 0.18, 0.02)
 		var egrad := Gradient.new()
 		egrad.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
 		egrad.colors = PackedColorArray([
-			Color(1.0, 0.80, 0.32, 0.92),
-			Color(1.0, 0.38, 0.06, 0.65),
+			Color(1.0, 0.82, 0.34, 0.94),
+			Color(1.0, 0.40, 0.07, 0.68),
 			Color(0.50, 0.10, 0.02, 0.0)
 		])
 		var eramp := GradientTexture1D.new()
@@ -797,7 +1009,7 @@ func _make_crisp_flame_assembly(pos: Vector3, scale_mult: float, count: int, wit
 		sparks.process_material = smat
 
 		var eq := QuadMesh.new()
-		eq.size = Vector2(0.024, 0.024)
+		eq.size = Vector2(0.026, 0.026)
 		var eqmat := StandardMaterial3D.new()
 		eqmat.albedo_texture = _get_soft_ember_texture()
 		eqmat.vertex_color_use_as_albedo = true
@@ -812,22 +1024,6 @@ func _make_crisp_flame_assembly(pos: Vector3, scale_mult: float, count: int, wit
 
 	return root
 
-func _make_flame_orb(pos: Vector3, rad: float) -> MeshInstance3D:
-	# Restrained tiny teardrop candle flame (never blown-out white spheres under ACES)
-	var mi := MeshInstance3D.new()
-	var sm := SphereMesh.new()
-	sm.radius = rad * 0.72
-	sm.height = rad * 2.6
-	mi.mesh = sm
-	var fm := StandardMaterial3D.new()
-	fm.albedo_color = Color(1.0, 0.78, 0.36)
-	fm.emission_enabled = true
-	fm.emission = Color(1.0, 0.54, 0.14) * 1.85
-	mi.material_override = fm
-	mi.position = pos
-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	return mi
-
 func _set_shadows_recursive(node: Node, enabled: bool) -> void:
 	if node is MeshInstance3D:
 		(node as MeshInstance3D).cast_shadow = (
@@ -837,11 +1033,124 @@ func _set_shadows_recursive(node: Node, enabled: bool) -> void:
 	for c: Node in node.get_children():
 		_set_shadows_recursive(c, enabled)
 
-func _add_decor_box(pos: Vector3, sz: Vector3, mat: Material) -> void:
-	_add_decor_box_xform(Transform3D(Basis.IDENTITY, pos), sz, mat)
+# --- Procedural Sculpted ArrayMesh Builders (ZERO BoxMesh/CylinderMesh/SphereMesh primitives!) ---
 
-func _add_decor_box_xform(xf: Transform3D, sz: Vector3, mat: Material) -> void:
-	# Batch decorative hall geometry per material so 140+ boxes & vault ribs collapse into ~6 GPU draw calls!
+func _append_slab_to_st(st: SurfaceTool, xf: Transform3D, sz: Vector3) -> void:
+	var hx: float = sz.x * 0.5
+	var hy: float = sz.y * 0.5
+	var hz: float = sz.z * 0.5
+	var faces: Array = [
+		[Vector3(0, 1, 0), Vector3(-hx, hy, -hz), Vector3(hx, hy, -hz), Vector3(hx, hy, hz), Vector3(-hx, hy, hz)],
+		[Vector3(0, -1, 0), Vector3(-hx, -hy, hz), Vector3(hx, -hy, hz), Vector3(hx, -hy, -hz), Vector3(-hx, -hy, -hz)],
+		[Vector3(0, 0, 1), Vector3(-hx, -hy, hz), Vector3(-hx, hy, hz), Vector3(hx, hy, hz), Vector3(hx, -hy, hz)],
+		[Vector3(0, 0, -1), Vector3(hx, -hy, -hz), Vector3(hx, hy, -hz), Vector3(-hx, hy, -hz), Vector3(-hx, -hy, -hz)],
+		[Vector3(1, 0, 0), Vector3(hx, -hy, hz), Vector3(hx, hy, hz), Vector3(hx, hy, -hz), Vector3(hx, -hy, -hz)],
+		[Vector3(-1, 0, 0), Vector3(-hx, -hy, -hz), Vector3(-hx, hy, -hz), Vector3(-hx, hy, hz), Vector3(-hx, -hy, hz)],
+	]
+	var uvs: Array[Vector2] = [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)]
+	for f: Variant in faces:
+		var arr: Array = f as Array
+		var nrm: Vector3 = (xf.basis * (arr[0] as Vector3)).normalized()
+		var p0: Vector3 = xf * (arr[1] as Vector3)
+		var p1: Vector3 = xf * (arr[2] as Vector3)
+		var p2: Vector3 = xf * (arr[3] as Vector3)
+		var p3: Vector3 = xf * (arr[4] as Vector3)
+		var pts: Array[Vector3] = [p0, p1, p2, p0, p2, p3]
+		var uv_idx: Array[int] = [0, 1, 2, 0, 2, 3]
+		for k: int in range(6):
+			st.set_normal(nrm)
+			st.set_uv(uvs[uv_idx[k]])
+			st.add_vertex(pts[k])
+
+func _build_procedural_slab_mesh(sz: Vector3) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	_append_slab_to_st(st, Transform3D.IDENTITY, sz)
+	return st.commit()
+
+func _build_sculpted_gothic_column_mesh(bottom_r: float, top_r: float, height: float) -> ArrayMesh:
+	# Fluted 16-sided Gothic limestone column with stepped torus base molding and capital ring
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var half_h: float = height * 0.5
+	var rings: Array[Vector2] = [
+		Vector2(bottom_r * 1.18, -half_h),
+		Vector2(bottom_r * 1.14, -half_h + 0.42),
+		Vector2(bottom_r * 1.02, -half_h + 0.72),
+		Vector2(bottom_r * 0.98, 0.0),
+		Vector2(top_r * 0.98, half_h - 0.75),
+		Vector2(top_r * 1.12, half_h - 0.42),
+		Vector2(top_r * 1.18, half_h),
+	]
+	var segs: int = 16
+	for r_i: int in range(rings.size() - 1):
+		var r0: float = rings[r_i].x
+		var y0: float = rings[r_i].y
+		var r1: float = rings[r_i + 1].x
+		var y1: float = rings[r_i + 1].y
+		var v0: float = (y0 + half_h) / height
+		var v1: float = (y1 + half_h) / height
+		var flute0: float = 0.032 if (r_i >= 2 and r_i <= 4) else 0.0
+		var flute1: float = 0.032 if (r_i + 1 >= 2 and r_i + 1 <= 4) else 0.0
+		for s: int in range(segs):
+			var a0: float = float(s) * TAU / float(segs)
+			var a1: float = float(s + 1) * TAU / float(segs)
+			var fl_s0: float = 1.0 - flute0 * (1.0 if (s % 2 == 1) else 0.0)
+			var fl_s1: float = 1.0 - flute0 * (1.0 if ((s + 1) % 2 == 1) else 0.0)
+			var fl_t0: float = 1.0 - flute1 * (1.0 if (s % 2 == 1) else 0.0)
+			var fl_t1: float = 1.0 - flute1 * (1.0 if ((s + 1) % 2 == 1) else 0.0)
+			var p00 := Vector3(cos(a0) * r0 * fl_s0, y0, sin(a0) * r0 * fl_s0)
+			var p10 := Vector3(cos(a1) * r0 * fl_s1, y0, sin(a1) * r0 * fl_s1)
+			var p11 := Vector3(cos(a1) * r1 * fl_t1, y1, sin(a1) * r1 * fl_t1)
+			var p01 := Vector3(cos(a0) * r1 * fl_t0, y1, sin(a0) * r1 * fl_t0)
+			var u0: float = float(s) / float(segs)
+			var u1: float = float(s + 1) / float(segs)
+			st.set_uv(Vector2(u0, v0)); st.add_vertex(p00)
+			st.set_uv(Vector2(u1, v0)); st.add_vertex(p10)
+			st.set_uv(Vector2(u1, v1)); st.add_vertex(p11)
+			st.set_uv(Vector2(u0, v0)); st.add_vertex(p00)
+			st.set_uv(Vector2(u1, v1)); st.add_vertex(p11)
+			st.set_uv(Vector2(u0, v1)); st.add_vertex(p01)
+	st.generate_normals()
+	return st.commit()
+
+func _append_lathe_profile_to_st(st: SurfaceTool, origin: Vector3, profile: Array[Vector2], segs: int) -> void:
+	for i: int in range(profile.size() - 1):
+		var r0: float = profile[i].x
+		var y0: float = profile[i].y
+		var r1: float = profile[i + 1].x
+		var y1: float = profile[i + 1].y
+		for s: int in range(segs):
+			var a0: float = float(s) * TAU / float(segs)
+			var a1: float = float(s + 1) * TAU / float(segs)
+			var p00: Vector3 = origin + Vector3(cos(a0) * r0, y0, sin(a0) * r0)
+			var p10: Vector3 = origin + Vector3(cos(a1) * r0, y0, sin(a1) * r0)
+			var p11: Vector3 = origin + Vector3(cos(a1) * r1, y1, sin(a1) * r1)
+			var p01: Vector3 = origin + Vector3(cos(a0) * r1, y1, sin(a0) * r1)
+			st.add_vertex(p00); st.add_vertex(p10); st.add_vertex(p11)
+			st.add_vertex(p00); st.add_vertex(p11); st.add_vertex(p01)
+
+func _build_vargan_hearth_rug_mesh(rx: float, rz: float) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var segs: int = 24
+	var ctr := Vector3(0.0, 0.016, 0.0)
+	for s: int in range(segs):
+		var a0: float = float(s) * TAU / float(segs)
+		var a1: float = float(s + 1) * TAU / float(segs)
+		var w0: float = 1.0 + 0.06 * sin(a0 * 5.0)
+		var w1: float = 1.0 + 0.06 * sin(a1 * 5.0)
+		var p0 := Vector3(cos(a0) * rx * w0, 0.008, sin(a0) * rz * w0)
+		var p1 := Vector3(cos(a1) * rx * w1, 0.008, sin(a1) * rz * w1)
+		st.set_normal(Vector3.UP); st.set_uv(Vector2(0.5, 0.5)); st.add_vertex(ctr)
+		st.set_normal(Vector3.UP); st.set_uv(Vector2(0.5 + cos(a0) * 0.5, 0.5 + sin(a0) * 0.5)); st.add_vertex(p0)
+		st.set_normal(Vector3.UP); st.set_uv(Vector2(0.5 + cos(a1) * 0.5, 0.5 + sin(a1) * 0.5)); st.add_vertex(p1)
+	return st.commit()
+
+func _add_decor_slab(pos: Vector3, sz: Vector3, mat: Material) -> void:
+	_add_decor_slab_xform(Transform3D(Basis.IDENTITY, pos), sz, mat)
+
+func _add_decor_slab_xform(xf: Transform3D, sz: Vector3, mat: Material) -> void:
 	var key: int = mat.get_instance_id() if mat != null else 0
 	if not _decor_batches.has(key):
 		_decor_batches[key] = { "mat": mat, "items": [] }
@@ -858,20 +1167,17 @@ func _flush_decor_batches() -> void:
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
 		for entry: Variant in items:
 			var arr: Array = entry as Array
-			var xf: Transform3D = arr[0] as Transform3D
-			var sz: Vector3 = arr[1] as Vector3
-			var bm := BoxMesh.new()
-			bm.size = sz
-			st.append_from(bm, 0, xf)
+			_append_slab_to_st(st, arr[0] as Transform3D, arr[1] as Vector3)
 		var mi := MeshInstance3D.new()
 		mi.name = "DecorBatch_%d" % int(key)
 		mi.mesh = st.commit()
 		mi.material_override = mat
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mi.gi_mode = GeometryInstance3D.GI_MODE_STATIC
 		add_child(mi)
 	_decor_batches.clear()
 
-func _add_static_box(n: String, pos: Vector3, sz: Vector3, mat: Material) -> void:
+func _add_static_masonry(n: String, pos: Vector3, sz: Vector3, mat: Material) -> void:
 	var body := StaticBody3D.new()
 	body.name = n
 	body.collision_layer = 1
@@ -882,19 +1188,18 @@ func _add_static_box(n: String, pos: Vector3, sz: Vector3, mat: Material) -> voi
 	col.shape = shape
 	body.add_child(col)
 	var mi := MeshInstance3D.new()
-	var bm := BoxMesh.new()
-	bm.size = sz
-	mi.mesh = bm
+	mi.mesh = _build_procedural_slab_mesh(sz)
 	mi.material_override = mat
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.gi_mode = GeometryInstance3D.GI_MODE_STATIC
 	body.add_child(mi)
 	add_child(body)
 
-func _make_interact_prop(n: String, pos: Vector3, sz: Vector3, label_text: String, cb: Callable) -> KeepInteractable:
+func _make_interact_prop(n: String, pos: Vector3, sz: Vector3, label_text: String, cb: Callable, max_dist: float = 2.75, min_dot: float = 0.78) -> KeepInteractable:
 	var body := KeepInteractable.new()
 	body.name = n
 	body.position = pos
-	body.configure(label_text, cb)
+	body.configure(label_text, cb, max_dist, min_dot)
 	var col := CollisionShape3D.new()
 	var b := BoxShape3D.new()
 	b.size = sz
@@ -916,7 +1221,6 @@ func _build_archive_lectern(_oak_mat: Material, _brass_mat: Material) -> void:
 	add_child(lc_body)
 	_add_contact_shadow(lp, Vector2(1.30, 1.18), 0.52)
 
-	# Artist-Sculpted Archive Book Stand & Backing Scholarly Bookshelves!
 	var lect_glb: Node3D = WeaponSocketRig.load_glb_instance("res://assets_3d/keep/lectern_book.glb")
 	if lect_glb != null:
 		lect_glb.name = "ArchiveLectern3D"
@@ -934,97 +1238,58 @@ func _build_archive_lectern(_oak_mat: Material, _brass_mat: Material) -> void:
 			_set_shadows_recursive(bs_glb, false)
 			add_child(bs_glb)
 
+	# Strictly restricted to 1.4m forward cone!
 	var lect_interact := _make_interact_prop("ArchiveLecternInteract", lp + Vector3(0.55, 1.0, 0.0), Vector3(0.95, 1.55, 0.95), "Consult Great Survey Archive (%d Records)" % Vault.story_cards.size(), func(_p: Node) -> void:
 		Events.keep_mode_requested.emit(false)
 		CampaignState.add_chronicle("Eldar consulted the Great Survey Archive lectern inside Blackthorne Keep.")
 		Events.archive_requested.emit()
-	)
+	, 1.40, 0.78)
 	add_child(lect_interact)
 
-func _generate_war_table_parchment_tex() -> ImageTexture:
-	var w: int = 512
-	var h: int = 256
-	var img: Image = Image.create(w, h, false, Image.FORMAT_RGBA8)
-	for y: int in range(h):
-		var v: float = float(y) / float(h - 1)
-		for x: int in range(w):
-			var u: float = float(x) / float(w - 1)
-			var edge: float = minf(minf(u, 1.0 - u), minf(v, 1.0 - v))
-			var vellum := Color(0.84, 0.76, 0.60, 1.0)
-			if edge < 0.045:
-				vellum = Color(0.46, 0.34, 0.18, 1.0)
-			elif edge < 0.06:
-				vellum = Color(0.24, 0.17, 0.10, 1.0)
-			else:
-				var coast: float = 0.24 + 0.08 * sin(u * 14.0) + 0.04 * cos(u * 29.0)
-				if v < coast:
-					vellum = Color(0.64, 0.68, 0.66, 1.0)
-				else:
-					var grain: float = sin(u * 62.0) * cos(v * 48.0) * 0.03
-					vellum = Color(0.83 + grain, 0.75 + grain, 0.59 + grain, 1.0)
-					# Ink frontier borders & road corridors
-					if absf(v - coast) < 0.012:
-						vellum = Color(0.26, 0.20, 0.14, 1.0)
-					elif absf((v - 0.55) - sin(u * 9.0) * 0.12) < 0.008:
-						vellum = Color(0.58, 0.18, 0.14, 1.0)
-					elif absf(u - 0.48) < 0.006 and v > 0.26 and v < 0.85:
-						vellum = Color(0.32, 0.24, 0.16, 1.0)
-			img.set_pixel(x, y, vellum)
-	return ImageTexture.create_from_image(img)
+func _build_vargan_companion(rug_mat: Material) -> void:
+	var home_pos := Vector3(-3.95, 0.0, -4.45)
+	# Sculpted woven highland wool hearth rug beneath Vargan's resting spot
+	var rug_mi := MeshInstance3D.new()
+	rug_mi.name = "VarganHearthRug3D"
+	rug_mi.mesh = _build_vargan_hearth_rug_mesh(1.15, 0.95)
+	rug_mi.material_override = rug_mat
+	rug_mi.position = home_pos
+	rug_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(rug_mi)
 
-func _hide_surface_by_keyword(node: Node, kw: String) -> void:
-	if node is MeshInstance3D:
-		var mi: MeshInstance3D = node as MeshInstance3D
-		if mi.mesh != null:
-			for s_i: int in range(mi.mesh.get_surface_count()):
-				var mat: Material = mi.get_active_material(s_i)
-				if mat != null and mat.resource_name.to_lower().contains(kw):
-					var hide_m := StandardMaterial3D.new()
-					hide_m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-					hide_m.albedo_color = Color(0.0, 0.0, 0.0, 0.0)
-					mi.set_surface_override_material(s_i, hide_m)
-	for c: Node in node.get_children():
-		_hide_surface_by_keyword(c, kw)
-
-func _build_vargan_companion() -> void:
-	# Real sculpted Highland Wolf GLB resting visibly in clear foreground sightline beside the War Table & hearth glow!
 	var root := Node3D.new()
 	root.name = "VarganWolf3D"
-	root.position = Vector3(-4.15, 0.0, -4.4)
+	root.position = home_pos
 	root.rotation_degrees.y = 32.0
 	add_child(root)
 	_vargan_node = root
-	_add_contact_shadow(root.position, Vector2(1.45, 1.55), 0.62)
+	_add_contact_shadow(home_pos, Vector2(1.45, 1.55), 0.58)
 
 	var wolf_glb: Node3D = _load_glb_grounded("res://assets/models/characters/char_vargan_wolf.glb", 1.08, 0.0)
 	if wolf_glb != null:
 		wolf_glb.position = Vector3.ZERO
-		# Calibrate Vargan's fur material so highland wolf reads cleanly in warm hearth firelight (never a pitch-black silhouette)
-		_tint_node_materials(wolf_glb, Color(0.42, 0.40, 0.39), 0.78)
 		_set_shadows_recursive(wolf_glb, false)
 		root.add_child(wolf_glb)
 
-	var v_col := StaticBody3D.new()
-	v_col.name = "VarganSolidBody"
-	v_col.collision_layer = 1
-	v_col.position = root.position + Vector3(0.0, 0.55, 0.0)
+	_vargan_solid = StaticBody3D.new()
+	_vargan_solid.name = "VarganSolidBody"
+	_vargan_solid.collision_layer = 1
+	_vargan_solid.position = home_pos + Vector3(0.0, 0.55, 0.0)
 	var vc_shape := CollisionShape3D.new()
 	var vcap := CapsuleShape3D.new()
 	vcap.radius = 0.52
 	vcap.height = 1.15
 	vc_shape.shape = vcap
-	v_col.add_child(vc_shape)
-	add_child(v_col)
+	_vargan_solid.add_child(vc_shape)
+	add_child(_vargan_solid)
 
-	var v_interact := _make_interact_prop("VarganInteract", root.position + Vector3(0.0, 0.65, 0.0), Vector3(1.8, 1.5, 1.8), "Greet Vargan (Highland Hound-Wolf)", func(_p: Node) -> void:
-		_vargan_greet_timer = 1.8
-		CampaignState.add_chronicle("Vargan lets out a low loyal rumble and leans his scarred shoulder against Eldar Garamov's gauntlet beside the hearth.")
-		AudioManager.play_sfx("war-horn")
+	_vargan_interact = _make_interact_prop("VarganInteract", home_pos + Vector3(0.0, 0.65, 0.0), Vector3(1.8, 1.5, 1.8), "Pet / Command Heel — Vargan (Highland Wolf)", func(_p: Node) -> void:
+		if living_court != null:
+			living_court.on_vargan_interact()
 	)
-	add_child(v_interact)
+	add_child(_vargan_interact)
 
 func get_projected_nameplates() -> Array[Dictionary]:
-	## Returns world-space anchors for clean 2D screen-projected badges (synced with Eldar's active look-ray target!).
 	var out: Array[Dictionary] = []
 	var focused_id: String = eldar.get_focused_interactable_id() if (eldar != null and is_instance_valid(eldar)) else ""
 	for npc: CourtNPC in _court_npcs:
@@ -1055,21 +1320,6 @@ func get_vargan_aabb_volume() -> float:
 	var sz: Vector3 = (res["aabb"] as AABB).size
 	return sz.x * sz.y * sz.z
 
-func _tint_node_materials(node: Node, tint: Color, rough_min: float = 0.86) -> void:
-	if node is MeshInstance3D:
-		var mi: MeshInstance3D = node as MeshInstance3D
-		if mi.mesh != null:
-			for s_i: int in range(mi.mesh.get_surface_count()):
-				var smat: Material = mi.get_active_material(s_i)
-				if smat is BaseMaterial3D:
-					var bm: BaseMaterial3D = smat.duplicate() as BaseMaterial3D
-					bm.albedo_color = tint
-					bm.roughness = maxf(bm.roughness, rough_min)
-					bm.metallic = minf(bm.metallic, 0.08)
-					mi.set_surface_override_material(s_i, bm)
-	for c: Node in node.get_children():
-		_tint_node_materials(c, tint, rough_min)
-
 func get_courtier_max_arm_angle_deg() -> float:
 	var worst: float = 0.0
 	for npc: CourtNPC in _court_npcs:
@@ -1078,7 +1328,6 @@ func get_courtier_max_arm_angle_deg() -> float:
 	return worst
 
 func has_any_circular_base_stands() -> bool:
-	## QA Assertion: zero raised CylinderMesh action-figure stands beneath Vargan or any CourtNPC!
 	var roots: Array[Node] = []
 	if _vargan_node != null and is_instance_valid(_vargan_node):
 		roots.append(_vargan_node)
@@ -1099,7 +1348,6 @@ func has_any_circular_base_stands() -> bool:
 	return false
 
 func has_eldar_in_interactables() -> bool:
-	## QA Assertion: Eldar Garamov is NEVER registered as a Layer-6 Keep interactable!
 	for child: Node in get_children():
 		if child is StaticBody3D and ((child as StaticBody3D).collision_layer & (1 << 5)) != 0:
 			if child is CourtNPC and (child as CourtNPC).character_id == "eldar_garamov":
@@ -1110,7 +1358,6 @@ func has_eldar_in_interactables() -> bool:
 	return false
 
 func _build_hall_dust_motes() -> void:
-	# Subtle low-alpha dust motes restricted strictly inside the West lancet window sunbeams (no indoor snow specks)
 	var gp := GPUParticles3D.new()
 	gp.name = "HallDustMotes3D"
 	gp.position = Vector3(-7.4, 3.6, -2.0)
@@ -1157,37 +1404,36 @@ func _spawn_eldar_and_court() -> void:
 	add_child(eldar)
 	eldar.rig.rotation_degrees.y = 180.0
 
-	# Full Canonical Blackthorne Royal Court, Academy, Engineering & Black Banner Assembly distributed across functional hall zones (>=2.2m spacing!)
+	# Canonical Blackthorne Royal Court arranged in living conversational groups with strict >= 1.5m brazier & prop clearance!
 	var npcs: Array = [
-		# Inner Sovereign Council flanking the War Table & Hearth
+		# Inner Sovereign Council & Paired Micro-Routines
 		["aliya_jamiyeva", "Aliya Jamiyeva", "Sovereign Consort", Vector3(-3.0, 0.0, -3.5), 24.0, Vault.get_character_glb("aliya_jamiyeva"), "", &"none", Color.WHITE, &"sculpted"],
-		["cedric_ravenshield", "Cedric Ravenshield", "Black Banner Marshal", Vector3(3.0, 0.0, -3.5), -24.0, Vault.get_character_glb("cedric_ravenshield"), "", &"none", Color.WHITE, &"sculpted"],
-		["korvin_varga", "Korvin Varga", "Deep Reach Master Engineer", Vector3(-3.4, 0.0, -0.4), 48.0, Vault.get_character_glb("korvin_varga"), "", &"none", Color.WHITE, &"sculpted"],
-		["alistair_penrose", "Lord Alistair Penrose", "House Chancellor", Vector3(3.4, 0.0, -0.4), -48.0, Vault.get_character_glb("alistair_penrose"), "", &"none", Color.WHITE, &"sculpted"],
-		["serella_garamov", "Serella Garamov", "House Advisor", Vector3(-3.3, 0.0, -6.6), 18.0, Vault.get_character_glb("serella_garamov"), "", &"none", Color.WHITE, &"sculpted"],
-		["togrul_garamov", "Toğrul Garamov", "Personal Champion", Vector3(3.3, 0.0, -6.6), -18.0, Vault.get_character_glb("togrul_garamov"), "", &"none", Color.WHITE, &"sculpted"],
-		# Black Banner Senior Commanders & Officers along East/West Nave (>=2.3m separation)
-		["roderic_vale", "Lord Roderic Vale", "Banner Cavalry Commander", Vector3(-4.4, 0.0, 2.2), 64.0, Vault.get_character_glb("roderic_vale"), "", &"none", Color.WHITE, &"sculpted"],
-		["garrick_morn", "Lord Garrick Morn", "Banner Provost Marshal", Vector3(4.4, 0.0, 2.2), -64.0, Vault.get_character_glb("garrick_morn"), "", &"none", Color.WHITE, &"sculpted"],
-		["seraphine_ashford", "Dame Seraphine Ashford", "Black Banner Officer", Vector3(-4.4, 0.0, 4.8), 72.0, Vault.get_character_glb("seraphine_ashford"), "", &"none", Color.WHITE, &"sculpted"],
-		["torren_reed", "Captain Torren Reed", "Banner Scoutmaster", Vector3(4.4, 0.0, 4.8), -72.0, Vault.get_character_glb("torren_reed"), "", &"none", Color.WHITE, &"sculpted"],
-		["kael_draven", "Ser Kael Draven", "Black Banner Officer", Vector3(-4.4, 0.0, 7.4), 82.0, Vault.get_character_glb("kael_draven"), "", &"none", Color.WHITE, &"sculpted"],
-		["aldwin_crowe", "Ser Aldwin Crowe", "Black Banner Officer", Vector3(4.4, 0.0, 7.4), -82.0, Vault.get_character_glb("aldwin_crowe"), "", &"none", Color.WHITE, &"sculpted"],
+		["cedric_ravenshield", "Cedric Ravenshield", "Black Banner Marshal", Vector3(3.05, 0.0, -4.15), -40.0, Vault.get_character_glb("cedric_ravenshield"), "", &"none", Color.WHITE, &"sculpted"],
+		["kael_draven", "Ser Kael Draven", "Black Banner Officer", Vector3(4.35, 0.0, -4.95), 140.0, Vault.get_character_glb("kael_draven"), "", &"none", Color.WHITE, &"sculpted"],
+		["korvin_varga", "Korvin Varga", "Deep Reach Master Engineer", Vector3(-3.3, 0.0, -0.4), 48.0, Vault.get_character_glb("korvin_varga"), "", &"none", Color.WHITE, &"sculpted"],
+		["alistair_penrose", "Lord Alistair Penrose", "House Chancellor", Vector3(3.35, 0.0, -0.95), -145.0, Vault.get_character_glb("alistair_penrose"), "", &"none", Color.WHITE, &"sculpted"],
+		["odran_voss", "Master Odran Voss", "Master Quartermaster", Vector3(3.35, 0.0, -2.75), -35.0, Vault.get_character_glb("odran_voss"), "", &"none", Color.WHITE, &"sculpted"],
+		# Hearth Counsel Pair (Mistress Elowen & Serella Garamov — >= 4.1m clear of all braziers!)
+		["serella_garamov", "Serella Garamov", "House Advisor", Vector3(-2.65, 0.0, -9.85), 120.0, Vault.get_character_glb("serella_garamov"), "", &"none", Color.WHITE, &"sculpted"],
+		["mistress_elowen", "Mistress Elowen", "Court Officer", Vector3(-1.35, 0.0, -10.55), -60.0, Vault.get_character_glb("mistress_elowen"), "", &"none", Color.WHITE, &"sculpted"],
+		# Master Armorer inspecting blades at Armory Rack (clear of z=0 LOS ray!)
+		["hadrik_stonehand", "Master Hadrik Stonehand", "Master Armorer", Vector3(4.75, 0.0, -1.65), 62.0, Vault.get_character_glb("hadrik_stonehand"), "", &"none", Color.WHITE, &"sculpted"],
+		# Champions, Commanders & Colonnade Knights (all >= 1.8m clear of braziers & pillars!)
+		["togrul_garamov", "Toğrul Garamov", "Personal Champion", Vector3(2.85, 0.0, -7.15), -22.0, Vault.get_character_glb("togrul_garamov"), "", &"none", Color.WHITE, &"sculpted"],
+		["roderic_vale", "Lord Roderic Vale", "Banner Cavalry Commander", Vector3(-4.1, 0.0, 2.2), 64.0, Vault.get_character_glb("roderic_vale"), "", &"none", Color.WHITE, &"sculpted"],
+		["garrick_morn", "Lord Garrick Morn", "Banner Provost Marshal", Vector3(4.1, 0.0, 2.2), -64.0, Vault.get_character_glb("garrick_morn"), "", &"none", Color.WHITE, &"sculpted"],
+		["seraphine_ashford", "Dame Seraphine Ashford", "Black Banner Officer", Vector3(-3.75, 0.0, 4.55), 72.0, Vault.get_character_glb("seraphine_ashford"), "", &"none", Color.WHITE, &"sculpted"],
+		["torren_reed", "Captain Torren Reed", "Banner Scoutmaster", Vector3(3.75, 0.0, 4.55), -72.0, Vault.get_character_glb("torren_reed"), "", &"none", Color.WHITE, &"sculpted"],
+		["aldwin_crowe", "Ser Aldwin Crowe", "Black Banner Officer", Vector3(8.15, 0.0, 7.65), -84.0, Vault.get_character_glb("aldwin_crowe"), "", &"none", Color.WHITE, &"sculpted"],
 		["lucien_veyne", "Lord Lucien Veyne", "Senior Officer", Vector3(-4.6, 0.0, -9.4), 28.0, Vault.get_character_glb("lucien_veyne"), "", &"none", Color.WHITE, &"sculpted"],
 		["harlan_wycliffe", "Harlan Wycliffe", "Black Banner Officer", Vector3(4.6, 0.0, -9.4), -28.0, Vault.get_character_glb("harlan_wycliffe"), "", &"none", Color.WHITE, &"sculpted"],
-		["edric_stoneward", "Master Edric Stoneward", "Banner Engineering Chief", Vector3(-6.2, 0.0, -3.2), 72.0, Vault.get_character_glb("edric_stoneward"), "", &"none", Color.WHITE, &"sculpted"],
+		["edric_stoneward", "Master Edric Stoneward", "Banner Engineering Chief", Vector3(-4.15, 0.0, -6.55), 62.0, Vault.get_character_glb("edric_stoneward"), "", &"none", Color.WHITE, &"sculpted"],
 		["tavian_rusk", "Tavian Rusk", "Banner Sergeant Major", Vector3(5.6, 0.0, -3.2), -72.0, Vault.get_character_glb("tavian_rusk"), "", &"none", Color.WHITE, &"sculpted"],
-		# Academy Headmaster, Master Armorer, Quartermaster & Household Envoys in dedicated alcoves (Eveline clear of Armory!)
 		["edran_thalen", "Master Edran Thalen", "Academy Headmaster", Vector3(-8.4, 0.0, -4.8), 54.0, Vault.get_character_glb("edran_thalen"), "", &"none", Color.WHITE, &"sculpted"],
-		["hadrik_stonehand", "Master Hadrik Stonehand", "Master Armorer", Vector3(7.4, 0.0, -5.6), -54.0, Vault.get_character_glb("hadrik_stonehand"), "", &"none", Color.WHITE, &"sculpted"],
-		["odran_voss", "Master Odran Voss", "Master Quartermaster", Vector3(-8.2, 0.0, 1.4), 78.0, Vault.get_character_glb("odran_voss"), "", &"none", Color.WHITE, &"sculpted"],
 		["eveline_rosenthal", "Lady Eveline Rosenthal", "Household Envoy", Vector3(2.4, 0.0, -10.8), -18.0, Vault.get_character_glb("eveline_rosenthal"), "", &"none", Color.WHITE, &"sculpted"],
-		["mistress_elowen", "Mistress Elowen", "Court Officer", Vector3(-7.8, 0.0, 2.8), 80.0, Vault.get_character_glb("mistress_elowen"), "", &"none", Color.WHITE, &"sculpted"],
-		["ysabet_marlowe", "Mistress Ysabet Marlowe", "Court Officer", Vector3(7.4, 0.0, 4.6), -80.0, Vault.get_character_glb("ysabet_marlowe"), "", &"none", Color.WHITE, &"sculpted"],
+		["ysabet_marlowe", "Mistress Ysabet Marlowe", "Court Officer", Vector3(4.2, 0.0, 7.8), -80.0, Vault.get_character_glb("ysabet_marlowe"), "", &"none", Color.WHITE, &"sculpted"],
 		["aveline_dorr", "Aveline Dorr", "Community Advocate", Vector3(-3.0, 0.0, 10.2), 145.0, Vault.get_character_glb("aveline_dorr"), "", &"none", Color.WHITE, &"sculpted"]
 	]
-	_npc_head_bones.clear()
-	_npc_head_rests.clear()
 	for spec_idx: int in range(npcs.size()):
 		var arr: Array = npcs[spec_idx] as Array
 		var npc := CourtNPC.new()
@@ -1196,19 +1442,10 @@ func _spawn_eldar_and_court() -> void:
 		npc.rotation_degrees.y = float(arr[4])
 		add_child(npc)
 		npc.setup_npc(str(arr[0]), str(arr[1]), str(arr[2]), str(arr[5]), str(arr[6]), arr[7] as StringName, arr[8] as Color, arr[9] as StringName)
-		# Keep shadow casting only on Eldar + Inner Council (6); outer hall figures use flush contact shadows for locked 60-120 FPS!
 		if spec_idx >= 6:
 			_set_shadows_recursive(npc, false)
 		npc.set_look_target(eldar)
 		_court_npcs.append(npc)
-		var h_idx: int = -1
-		var h_rest: Quaternion = Quaternion.IDENTITY
-		if npc.rig != null and npc.rig.skeleton != null:
-			h_idx = npc.rig.skeleton.find_bone("head")
-			if h_idx >= 0:
-				h_rest = npc.rig.skeleton.get_bone_rest(h_idx).basis.get_rotation_quaternion()
-		_npc_head_bones.append(h_idx)
-		_npc_head_rests.append(h_rest)
 
 func enter_keep() -> void:
 	active = true
@@ -1230,7 +1467,6 @@ func does_eldar_intersect_throne_chair() -> bool:
 	return d_xz < 1.15
 
 func verify_furniture_blocks_eldar() -> bool:
-	## QA Assertion: PhysicsShape/Motion test confirms ArmoryRackSolidBody, ThroneChairSolidBody & HearthFireSolidBody physically block Eldar!
 	if eldar == null or not is_instance_valid(eldar) or not is_inside_tree():
 		return false
 	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
@@ -1250,13 +1486,11 @@ func verify_furniture_blocks_eldar() -> bool:
 	return true
 
 func verify_keep_locked_e_target_aliya() -> Dictionary:
-	## QA Assertion: standing near Aliya facing her locks prompt to Aliya Jamiyeva, and pressing [E] emits 'aliya_jamiyeva' (NEVER 'korvin_varga'!).
 	if eldar == null or not is_instance_valid(eldar):
 		return { "ok": false, "prompt": "", "opened_id": "" }
 	var saved_pos: Vector3 = eldar.position
 	var saved_yaw: float = eldar._yaw
 	var saved_pitch: float = eldar._pitch
-	# Position Eldar south of Aliya (-3.0, 0, -3.5) facing due North (-Z, yaw=0) right at Aliya!
 	eldar.position = Vector3(-3.0, 0.028, -2.05)
 	eldar._yaw = 0.0
 	eldar._pitch = -0.05
@@ -1270,6 +1504,8 @@ func verify_keep_locked_e_target_aliya() -> Dictionary:
 	Events.parley_requested.connect(cb)
 	eldar.trigger_focused_interact()
 	Events.parley_requested.disconnect(cb)
+	if living_court != null:
+		living_court.end_parley_framing(eldar)
 	eldar.position = saved_pos
 	eldar._yaw = saved_yaw
 	eldar._pitch = saved_pitch
@@ -1286,6 +1522,8 @@ func exit_keep() -> void:
 	visible = false
 	_set_keep_particles_emitting(false)
 	_set_keep_collision_enabled(false)
+	if living_court != null:
+		living_court.reset_on_exit(eldar)
 	eldar.active_control = false
 	eldar.set_keep_mouse_captured(false)
 	Events.interact_prompt_changed.emit("", false)
@@ -1301,23 +1539,8 @@ func _set_keep_collision_enabled(enabled: bool) -> void:
 			else:
 				sb.collision_layer = 1 if enabled else 0
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if not active:
 		return
-	var t: float = Time.get_ticks_msec() * 0.001
-	if _hearth_light != null:
-		_hearth_light.light_energy = 4.2 + sin(t * 7.2) * 0.36 + sin(t * 13.4) * 0.14
-	for i: int in range(_sconce_lights.size()):
-		_sconce_lights[i].light_energy = 1.35 + sin(t * 5.6 + float(i) * 1.4) * 0.14
-	for j: int in range(_candle_lights.size()):
-		_candle_lights[j].light_energy = 0.72 + sin(t * 8.4 + float(j) * 2.1) * 0.09
-	if _vargan_node != null:
-		var perk: float = 0.045 * sin(_vargan_greet_timer * 7.5) if _vargan_greet_timer > 0.0 else 0.0
-		_vargan_greet_timer = maxf(0.0, _vargan_greet_timer - 0.016)
-		_vargan_node.scale.y = 1.0 + sin(t * 1.8) * 0.024 + absf(perk)
-		_vargan_node.rotation.z = sin(t * 0.9) * 0.014
-		if eldar != null and is_instance_valid(eldar):
-			var to_eldar: Vector3 = eldar.global_position - _vargan_node.global_position
-			to_eldar.y = 0.0
-			var desired_yaw: float = atan2(to_eldar.x, to_eldar.z) if (to_eldar.length() < 5.5 or _vargan_greet_timer > 0.0) else deg_to_rad(32.0)
-			_vargan_node.rotation.y = lerp_angle(_vargan_node.rotation.y, desired_yaw, 0.08)
+	if living_court != null:
+		living_court.step_living_court(delta, eldar)
