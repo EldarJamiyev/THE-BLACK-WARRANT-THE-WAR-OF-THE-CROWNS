@@ -5,7 +5,7 @@
 ## A Name in the Margin
 **Participants:** Eldar Garamov, Lady Eveline Rosenthal, Darian Garamov, Aliya Jamiyeva, Serella Garamov, Master Edran Thalen, Master Odran Voss, Lady Mirena Vaust, Lord Chamberlain Othric Pell, Prince Edric Aldricson and Lord Corvin Garamov.  
 **Chronology:** The Silvercross relationship and winter borderland episode occur when Eldar is nineteen and Eveline eighteen; Darian is thirteen on Campaign Day 1. No calendar year, exact birthday, private medical circumstance or exact night of conception is supplied.  
-**Status:** Authoritative, canon-bounded story expansion and conditional campaign architecture. The three present-day campaign stages remain player-contingent until triggered and selected.
+**Status:** Authoritative, canon-bounded pre-opening story expansion and conditional narrative architecture. The three present-day story stages remain alternatives, not established history, unless fixed by independent pre-opening canon.
 
 ---
 
