@@ -360,7 +360,7 @@ The current authoring and gameplay standard is consolidated in [Character Realis
 
 ## Rhela Taryn — completed viewpoint chapter
 
-[**26 — The Boundary Under Snow**](./chapters/26-rhela-taryn-the-boundary-under-snow.md) is a 13,346-word third-person-limited campaign-period viewpoint chapter. It expands Rhela's Troutmarket rights dispute and former bond with Edran without turning either into a predetermined legal or romantic outcome. The canonical chapter register now records 29 completed chapters. Four other Peak Six full-length viewpoint manuscripts remain outstanding.
+[**26 — The Boundary Under Snow**](./chapters/26-rhela-taryn-the-boundary-under-snow.md) is a 13,346-word third-person-limited campaign-period viewpoint chapter. It expands Rhela's Troutmarket rights dispute and former bond with Edran without turning either into a predetermined legal or romantic outcome. The canonical chapter register now records 29 completed chapters. Three Peak Six full-length viewpoint manuscripts remain outstanding: Berric Kest, Tavren Sarven and Edran Sarven. Haldor Skarn's Chapter 28 is complete and registered.
 
 ## Ten-character campaign story — Volume LXI
 
