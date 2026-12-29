@@ -20,8 +20,8 @@ Consult this map after `AGENTS.md` and `GEMINI.md` to jump directly to authorita
 
 ## Halvar / The Ice-and-Blood Reckoning
 - **Authoritative story:** `manuscript/character-development/expanded-journeys/47-the-ice-and-blood-reckoning.md`
-- **Campaign state, seven dispatches and save migration:** `black_warrant_godot/scripts/campaign_state.gd`
-- **In-game dossier and dispatch choices:** `black_warrant_godot/scripts/main_ui.gd`, `black_warrant_godot/ui/hud/campaign_hud.gd`
+- **Legacy CampaignState stages and save compatibility:** `black_warrant_godot/scripts/campaign_state.gd` (the seven-stage sequence is not dispatched after Campaign Day 1)
+- **In-game pre-opening story archive/dossier:** `black_warrant_godot/scripts/main_ui.gd`, `black_warrant_godot/ui/hud/campaign_hud.gd` (no post-opening story choices)
 - **Single 15-person actor and legacy migration:** `black_warrant_godot/src/strategy/campaign_party_manager.gd`, `black_warrant_godot/src/overworld/world_party_sim.gd`
 - **Regression suite:** `black_warrant_godot/tests/test_halvar_reckoning.gd`
 
@@ -29,12 +29,12 @@ The seven movements are retained as pre-opening historical story architecture; t
 
 ## Isolde–Maerwynn / The Lion and the Ledger War
 - **Authoritative conditional story cycle:** `manuscript/character-development/expanded-journeys/50-the-lion-and-the-ledger-war.md`
-- **Campaign dispatches, choice costs, obligation ledger and save-compatible state:** `black_warrant_godot/scripts/campaign_state.gd` (`valedorn_rivalry`)
+- **Legacy campaign-state branch definitions:** `black_warrant_godot/scripts/campaign_state.gd` (`valedorn_rivalry`; retained for compatibility, not dispatched after Campaign Day 1)
 - **In-game Archive record:** `black_warrant_godot/data/story_cards.json` (`ext_1060`)
 - **Regression coverage:** `black_warrant_godot/tests/test_valedorn_rivalry.gd`
 - **Existing generic presentation:** `black_warrant_godot/scripts/main_ui.gd`, `black_warrant_godot/ui/hud/campaign_hud.gd`
 
-Five ordered stages remain in the pre-opening story; the former Days 36, 306, 576, 846 and 1,116 unlocks are retired. The obligation branches and unresolved charter remain intact. The obligation ledger records only selected, bounded commitments. Do not add a parallel quest or relationship system, infer a vote from support or expenditure, deploy the full 1,600 Solmere sworn household, or treat the three archival records as independent witnesses. Charter provenance, legal effect and High Throne Recognition remain unresolved; four of seven Electors are still required.
+Five ordered stages remain in the pre-opening story; the former Days 36, 306, 576, 846 and 1,116 unlocks are retired. The obligation branches and unresolved charter remain intact. The former obligation ledger records bounded branch alternatives only; no post-opening player commitment is recorded. Do not add a parallel quest or relationship system, infer a vote from support or expenditure, deploy the full 1,600 Solmere sworn household, or treat the three archival records as independent witnesses. Charter provenance, legal effect and High Throne Recognition remain unresolved; four of seven Electors are still required.
 
 ## Mahir–Lucien / The War of the Black Stair
 - **Authoritative conditional story:** manuscript/character-development/expanded-journeys/52-the-war-of-the-black-stair.md
@@ -46,12 +46,12 @@ The six-stage Mahir–Lucien story is retained as pre-opening material; its form
 
 ## Aliya–Serella / The Eighth Measure
 - **Authoritative conditional story architecture:** `manuscript/character-development/expanded-journeys/53-the-eighth-measure.md`
-- **Campaign state, two-stage dispatch, shared-grain debit, save migration and parley:** `black_warrant_godot/scripts/campaign_state.gd` (`eighth_measure`)
+- **Legacy branch, shared-grain constraints, save compatibility and parley:** `black_warrant_godot/scripts/campaign_state.gd` (`eighth_measure`; its former post-opening dispatch is retired)
 - **In-game Archive record:** `black_warrant_godot/data/story_cards.json` (`ext_1072`)
 - **Regression coverage:** `black_warrant_godot/tests/test_eighth_measure.gd`
 - **CI:** `.github/workflows/validate-world-canon.yml`
 
-The two-stage Aliya–Serella story remains pre-opening material; its former Day-33 and two-day runtime gates are retired. It no longer gates or unlocks any post-opening story dispatch. Aliya remains the named First Civil Regent under the Standing Regency Writ, but its incapacity/imprisonment or fourteen-day absence-and-unreachability trigger is not presumed active in this story. The player makes any sovereign reserve decision; Aliya sets civil terms, Serella preserves the record, existing store officers retain physical custody and Ysabet retains treasury spending authority. They are genuine friends, not rivals. Only a selected 8-tonne release debits the existing shared reserve; a dispatch is not a delivery, and an acknowledgement never replenishes stock. Save version stays 6; saves already at or beyond Day 33 migrate without retroactive interruption. Do not add a second grain pool, route, unit, treaty, vote, relationship score or accusation.
+The two-stage Aliya–Serella story remains pre-opening material; its former Day-33 and two-day runtime gates are retired. It no longer gates or unlocks any post-opening story dispatch. Aliya remains the named First Civil Regent under the Standing Regency Writ, but its incapacity/imprisonment or fourteen-day absence-and-unreachability trigger is not presumed active in this story. The former alternatives preserve sovereign reserve authority: Aliya sets civil terms, Serella preserves the record, existing store officers retain physical custody and Ysabet retains treasury spending authority; none is offered as a post-opening story choice. They are genuine friends, not rivals. Only a selected 8-tonne release debits the existing shared reserve; a dispatch is not a delivery, and an acknowledgement never replenishes stock. Save version stays 6; saves already at or beyond Day 33 migrate without retroactive interruption. Do not add a second grain pool, route, unit, treaty, vote, relationship score or accusation.
 
 ## Aurelian IX–Halric Sorne / The Question Beneath the Sanctuary
 - **Authoritative conditional story architecture:** `manuscript/character-development/expanded-journeys/54-the-question-beneath-the-sanctuary.md`
@@ -143,13 +143,13 @@ The six-character sequence is retained as pre-opening narrative material; former
 
 ## Eight-character winter restitution saga — The Winter of Broken Measures
 - **Authoritative manuscript:** `manuscript/character-development/expanded-journeys/59-the-winter-of-broken-measures.md`
-- **Runtime chain and saved player branches:** `black_warrant_godot/scripts/campaign_state.gd` (`winter_broken_measures`)
+- **Former branch and save-compatibility definitions:** `black_warrant_godot/scripts/campaign_state.gd` (`winter_broken_measures`; not dispatched after Campaign Day 1)
 - **In-game Archive:** `black_warrant_godot/data/story_cards.json` (`ext_1078`)
 - **Character registry:** `black_warrant_godot/data/characters.json` (`bastian_harrow`, `evelyne_marcell`, `gareth_blackthorn`, `halric_voss`, `brenna_wolfwalker`, `aldous_barrowman`, `roland_ashcombe`, `tristan_valehart`)
 - **Existing location presence:** `black_warrant_godot/data/locations.json` (`blackthorne_keep`, `rimegard`, `wolfcross`, `frostgate_outer_hall`, `whitebarrow`)
 - **Regression suite:** `black_warrant_godot/tests/test_winter_broken_measures.gd`
 
-The five-stage restitution story remains pre-opening material in its established location order; former Day-66 and five-day runtime gates are retired. The exact location order is Blackthorne Keep, Wolfcross, Frostgate Outer Hall, Whitebarrow and Blackthorne Keep. Existing shared resources are debited only for funded options: 16 SM, 12 SM, 14 SM and a capped 8-tonne dispatch from existing winter grain. Dispatch is not delivery; a discounted offer is not treasury revenue. The forage check concerns one opened bale until further evidence exists. Tristan's private stables remain distinct from Harlan Wycliffe's Banner transport; Brenna's tally records non-return, not death; Harrow remains in Rimegard, stripped of command; Evelyne has no proxy or romantic obligation; Roland does not acquire Garran's Keep-access authority. No new resource pool, unit, route, office, treaty, trust score, Elector vote, verdict, Warden identity or predetermined outcome is created. Save version remains 6 and older saves beyond Day 66 do not receive a retroactive dispatch.
+The five-stage restitution story remains pre-opening material in its established location order; former Day-66 and five-day runtime gates are retired. Its cost and delivery alternatives remain conditional authoring material, not post-opening player choices. The exact location order is Blackthorne Keep, Wolfcross, Frostgate Outer Hall, Whitebarrow and Blackthorne Keep. Existing shared resources are debited only for funded options: 16 SM, 12 SM, 14 SM and a capped 8-tonne dispatch from existing winter grain. Dispatch is not delivery; a discounted offer is not treasury revenue. The forage check concerns one opened bale until further evidence exists. Tristan's private stables remain distinct from Harlan Wycliffe's Banner transport; Brenna's tally records non-return, not death; Harrow remains in Rimegard, stripped of command; Evelyne has no proxy or romantic obligation; Roland does not acquire Garran's Keep-access authority. No new resource pool, unit, route, office, treaty, trust score, Elector vote, verdict, Warden identity or predetermined outcome is created. Save version remains 6 and older saves beyond Day 66 do not receive a retroactive dispatch.
 
 
 ## Ten-character campaign story — Volume LXI: The Ten Witnesses
@@ -197,7 +197,7 @@ The ten follow-on arcs remain pre-opening story material in their authored order
 ## Volume LXIV — The Price of the Causeway (ten-officer Black Banner ensemble)
 
 - **Manuscript / seven-axis character development:** `manuscript/character-development/expanded-journeys/64-the-price-of-the-causeway.md`
-- **Runtime controller:** `black_warrant_godot/scripts/campaign_state.gd`, existing `ten_character_story_state`, arc `causeway_price`; pre-opening sequence; former Day-358 runtime gate retired; stages at `grimwater`, `greybridge`, `blackthorne_keep`; at least four campaign days between resolutions.
+- **Former runtime controller:** `black_warrant_godot/scripts/campaign_state.gd`, `ten_character_story_state`, arc `causeway_price`; Day-358/four-day gates retired, with the `grimwater` → `greybridge` → `blackthorne_keep` order retained as story architecture.
 - **Dossiers and relationship UI:** `black_warrant_godot/data/characters.json` — ten existing biographies gain conditional Volume LXIV direction, individual dialogue lines, reciprocal professional relationship links and `ext_1083` in `archiveRecordIds`. Primary Archive IDs and source-backed identity anchors remain unchanged.
 - **Archive:** `black_warrant_godot/data/story_cards.json` — `ext_1083`, linked to exactly the ten existing officer IDs; 1,083 total cards.
 - **Regression:** `black_warrant_godot/tests/test_ten_character_stories.gd` (21 arcs / 63 stages / 189 options across the shared controller) and `test_dossier_archive_integrity.gd` (ext_1083 and dossier-link checks).
@@ -208,7 +208,7 @@ The ten follow-on arcs remain pre-opening story material in their authored order
 ## Aliya Garamov–Eldar / The Ledger Beneath the Salt
 
 - **Authoritative story architecture:** `manuscript/character-development/expanded-journeys/63-the-ledger-beneath-the-salt.md`
-- **Campaign state, three location-gated choices, six-week intervals, v6 migration and parley:** `black_warrant_godot/scripts/campaign_state.gd` (`aliya_salt_mire`)
+- **Legacy branch/state constraints, save compatibility and parley:** `black_warrant_godot/scripts/campaign_state.gd` (`aliya_salt_mire`; no post-opening dispatch)
 - **In-game Archive record:** `black_warrant_godot/data/story_cards.json` (`ext_1082`)
 - **Character dossier:** `black_warrant_godot/data/characters.json` (`aliya_jamiyeva`, present House style Aliya Garamov, born Jamiyeva)
 - **Regression coverage:** `black_warrant_godot/tests/test_aliya_salt_mire.gd`
