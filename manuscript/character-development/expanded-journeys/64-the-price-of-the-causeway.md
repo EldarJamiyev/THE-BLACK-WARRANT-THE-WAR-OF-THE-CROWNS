@@ -1,4 +1,7 @@
 # LXIV — The Price of the Causeway
+
+> **Timeline boundary:** This volume is pre-Campaign Day 1 narrative material. Former post-opening Campaign Day numbers, first-eligible dates and runtime intervals are retired editorial staging labels, not in-world dates or future dispatches. Preserve every scene, choice branch, material detail and unresolved outcome in its existing order; no unchosen branch becomes canon, and nothing is narrated or dispatched after the game opens.
+
 ## Ten Lives Under One Winter Measure
 
 **Status:** New authored character development and a conditional campaign story. It does not rewrite pre-campaign history. Its choices become campaign history only when the player reaches the existing locations and resolves the existing Godot dispatch.
@@ -255,7 +258,7 @@ An intelligent opponent could exploit delayed movement or a visible standard, bu
 
 This is an ensemble arc in the existing dispatch system, not a new simulation subsystem.
 
-- **Time:** First eligible no earlier than Day 358 at Grimwater; subsequent stages require at least four campaign days after the prior player decision and the correct existing location.
+- **Time:** The three scenes remain pre-Campaign Day 1 in their existing location order. Former Day-358 and four-day eligibility gates are retired; no exact historical dates are added.
 - **Money:** All nine choices cost zero SM. Benedict does not authorize expenditure; Ysabet remains treasury authority.
 - **Material:** No grain, fodder, timber, iron, arrows, bows, horses, armour, tools or repaired equipment is added. Existing stock targets remain targets.
 - **Information:** Each report distinguishes direct observation, estimate and unknown. One crossing's inspection cannot certify another.
