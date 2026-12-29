@@ -732,3 +732,9 @@ The dossier biographies and Archive records expose public-safe background only. 
 ## Volume LXIX — Historical biography integration
 
 [The Histories Beneath the Seal](../manuscript/character-development/expanded-journeys/69-the-histories-beneath-the-seal.md) adds retrospective causal depth to existing character histories without creating present-day scenes or campaign arcs. Preserve the distinctions it establishes: Roderan's military inheritance, Elira's field-record ethic and Vane's historical method remain separate; Odran's old professional conflict with Severic does not reveal Cassian's protected inquiry; the Isolde–Maerwynn comparison concerns an unrelated estate-obligation register and changes no succession question; Soren, Othren and Dacien acted independently. The volume adds no third Vane-led lesson, no new betrayal by protected household figures, no automatic relationship changes and no new NPCs. Godot Archive entry `ext_1093` is read-only.
+
+
+ 
+## Volume LXXI — Historical maritime biographies
+
+[The Sea Does Not Read the Register](../manuscript/character-development/expanded-journeys/71-the-sea-does-not-read-the-register.md) adds retrospective interpretation to the existing Skeld maritime biographies. Its five dossier-linked lives are Ysra Hald, Hakon Strom, Eira Hald, Freya Skarsdottir and Haldor Skarn; Astrid Kelp-Eye and Torbjorn Saltbeard remain historical supporting figures already established in Volume XXIII, not new runtime NPCs. The cycle distinguishes a sounding from its copied references, a repair inspection from sailing readiness, commercial records from their human costs, and local harbour authority from Admiralty command. It creates no new campaign arc, relationship score, office, route, resource or outcome, and does not rewrite Volumes XXI, XXIII, LXV, LXVI, LXX or Haldor's Chapter 28.
