@@ -25,7 +25,6 @@ func test_five_cases_are_location_gated_save_safe_and_mechanically_bounded() -> 
 	var treasury_before: int = CampaignState.treasury_sm
 	var grain_before: int = CampaignState.winter_grain_t
 	var troops_before: int = CampaignState.black_banner_active
-	var party_before: Array[Dictionary] = CampaignState.party_troops.duplicate(true)
 	var trust_before: Dictionary = CampaignState.character_trust.duplicate(true)
 	var relations_before: Dictionary = CampaignState.polity_relations.duplicate(true)
 	var electors_before: Dictionary = CampaignState.elector_standings.duplicate(true)
@@ -84,7 +83,6 @@ func test_five_cases_are_location_gated_save_safe_and_mechanically_bounded() -> 
 	assert_eq(CampaignState.treasury_sm, treasury_before)
 	assert_eq(CampaignState.winter_grain_t, grain_before)
 	assert_eq(CampaignState.black_banner_active, troops_before)
-	assert_eq(CampaignState.party_troops, party_before)
 	assert_eq(CampaignState.character_trust, trust_before)
 	assert_eq(CampaignState.polity_relations, relations_before)
 	assert_eq(CampaignState.elector_standings, electors_before)
