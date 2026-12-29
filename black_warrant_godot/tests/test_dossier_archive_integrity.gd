@@ -3,7 +3,7 @@ extends GutTest
 
 func test_roster_has_minimum_player_facing_identity() -> void:
 	assert_eq(Vault.characters.size(), 134)
-	assert_eq(Vault.story_cards.size(), 1099)
+	assert_eq(Vault.story_cards.size(), 1100)
 	var seen: Dictionary = {}
 	for ch_v: Variant in Vault.characters:
 		var ch: Dictionary = ch_v as Dictionary
@@ -825,3 +825,34 @@ func test_unsettled_accounts_historical_collection_links_all_ten_dossiers() -> v
 	var rhela: Dictionary = Vault.characters_by_id.get("rhela_taryn", {}) as Dictionary
 	assert_eq(str(rhela.get("biographyStatus", "")), "source-backed")
 	assert_true(str(rhela.get("biography", "")).contains("Troutmarket"), "Rhela's dossier must expose her existing source-backed biography.")
+
+
+func test_ledger_of_borrowed_voices_archive_record_links_six_existing_dossiers() -> void:
+	var expected: Array[String] = [
+		"aveline_dorr", "halric_sorne", "kerran_vale", "mira_solen", "edwyn_marr", "gideon_marches"
+	]
+	var found: bool = false
+	for card_v: Variant in Vault.story_cards:
+		var card: Dictionary = card_v as Dictionary
+		if str(card.get("id", "")) != "ext_1099":
+			continue
+		found = true
+		assert_eq(str(card.get("recordKind", "")), "historical-biography")
+		assert_eq(str(card.get("visibility", "")), "public")
+		assert_true(str(card.get("type", "")).to_lower().contains("historical"))
+		assert_eq(card.get("entityIds", []), expected)
+		assert_false(card.has("stages"), "Volume LXXII must not become a campaign chain.")
+		assert_false(card.has("choices"), "Volume LXXII must not add player choices.")
+		assert_false(card.has("dispatch"), "Volume LXXII must not add dispatches.")
+		var entry: String = str(card.get("entry", ""))
+		assert_true(entry.contains("THE LEDGER OF BORROWED VOICES"))
+		assert_false(entry.to_lower().contains("private working copy"), "Private custody material must not leak into the public Archive abstract.")
+		assert_false(entry.to_lower().contains("secret alliance"), "The private Mira–Gideon history must not leak into the public Archive abstract.")
+		assert_true(entry.contains("No new character"))
+	assert_true(found, "Volume LXXII must have one public, read-only Royal Archive record.")
+	assert_eq(Vault.characters.size(), 134, "Volume LXXII must preserve the existing canonical roster.")
+	for character_id: String in expected:
+		assert_true(Vault.characters_by_id.has(character_id), "Existing dossier must remain: %s" % character_id)
+		var character: Dictionary = Vault.characters_by_id[character_id] as Dictionary
+		assert_true((character.get("archiveRecordIds", []) as Array).has("ext_1099"), "%s must expose Volume LXXII in its dossier." % character_id)
+		assert_false(str(character.get("primaryArchiveRecordId", "")).is_empty(), "Existing primary Archive identity must remain unchanged: %s" % character_id)

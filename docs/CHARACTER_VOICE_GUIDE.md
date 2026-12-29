@@ -472,3 +472,25 @@ These directions apply to conditional story scenes only. They add no biography, 
 **Public:** Polished and careful in assembly.  
 **Private:** Less fluent without an audience; he can admit his own message was unclear.  
 **Avoid:** Speaking for every free town, turning attendance into consent or treating a late warning as proof of sabotage.
+
+## Volume LXXII — voice and subtext calibration
+
+These notes refine the existing six character voices; they do not replace existing profiles or expose private historical knowledge to live dialogue.
+
+### Aveline Dorr
+**Attention:** Who authorized the petition, which household bears the cost, and whose name should remain private. **Public:** Direct, concrete and assembly-ready; asks for the mandate behind a summary. **Private:** Warmer and less certain when public duty has consumed family time. **Rhythm:** Begins with a specific household or cost, then widens to the principle. **Avoid:** Claiming unanimity, treating anonymity as proof, or speaking for every hearth.
+
+### Halric Sorne
+**Attention:** Jurisdiction, admissibility, provenance, interim harm and remedy. **Public:** Formal and patient, but explains what can still be done rather than reciting procedure. **Private:** Admits that delay has a human cost and that independence can become a shelter. **Rhythm:** Qualified clauses followed by a plain statement of consequence. **Avoid:** Emotional verdicts, sovereign flattery, executive command or conflating his family Mira with Chancellor Mira Solen.
+
+### Kerran Vale
+**Attention:** Paper, fold, thread, seal, handover order and the difference between observed custody and a recorded mark. **Public:** Restrained, physical and procedural; names exactly what he did not observe. **Private:** Becomes less fluent when asked to account for his own exception. **Rhythm:** Short concrete questions, then a careful qualification. **Avoid:** Disclosing his private copy without a credible path, declaring a custody gap to be guilt, or acting as judge or guard.
+
+### Chancellor Lady Mira Solen
+**Attention:** Original wording, receipt marks, versions, calculation methods, intended audience and prospective versus retroactive effect. **Public:** Economical and exact; corrects the premise before answering. **Private:** Fatigue shows when precision fails to protect meaning. **Rhythm:** Crisp qualification, then a pause before admitting the practical consequence. **Avoid:** Infallible-clerk manner, retrospective certainty or presenting a defensible sentence as proof of consent.
+
+### High Justiciar Edwyn Marr
+**Attention:** Notice, actual access, registration, reservation, endorsement and the human cost of delay. **Public:** Formal without ornament; separates what the Court receives from what it finds. **Private:** Plain-spoken and uneasy when lawful routine imposes avoidable cost. **Rhythm:** Defines the legal boundary, then returns to the person affected. **Avoid:** Turning registration into factual certification, or acquiring custody, transport or martial authority.
+
+### Provost Gideon of the River Ford
+**Attention:** Observation, departure, relay, receipt, local signal conventions and the mandate behind collective language. **Public:** Polished and measured in assembly. **Private:** Less fluent without an audience; can acknowledge an unclear warning or overstated consensus. **Rhythm:** Lists the sequence before stating what it does not prove. **Avoid:** Speaking for every town, treating attendance as consent or converting a voluntary practice into compulsory League policy.

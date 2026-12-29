@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "total": 1099,
+  "total": 1100,
   "cards": [
     {
       "id": 1,
@@ -13365,6 +13365,25 @@
         "eira_hald",
         "freya_skarsdottir",
         "haldor_skarn"
+      ],
+      "locationIds": [],
+      "recordKind": "historical-biography",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1099",
+      "tier": "extended",
+      "title": "The Ledger of Borrowed Voices — Six Lives Beneath Six Offices",
+      "type": "Historical Biography · Six Existing Lives · Pre-Campaign Past-History Collection",
+      "keys": "The Ledger of Borrowed Voices; Aveline Dorr; Halric Sorne; Kerran Vale; Chancellor Lady Mira Solen; High Justiciar Edwyn Marr; Provost Gideon of the River Ford; representation; petition; mandate; custody; provenance; registration; endorsement; consent; public administration; historical biography; pre-campaign",
+      "entry": "THE LEDGER OF BORROWED VOICES\nSIX LIVES BENEATH SIX OFFICES · FOUR INTERLOCKING PRE-CAMPAIGN HISTORIES\n\nThis retrospective collection indexes six existing characters through the institutional and human pressures that shape their work. It examines how a truthful record can still mislead when a qualification is lost, how a lawful process can remain difficult to access, and how representation can protect people while obscuring whether they authorized the speaker.\n\nAVELINE DORR — SPEAKER OF THE SEVEN HEARTHS\nHer history examines the difference between a petition and a mandate, anonymity and absence, and protecting a household from exposure without taking control of its account. She remains an independent community advocate, not a universal representative or rival sovereign.\n\nHALRIC SORNE — FIRST JUSTICIAR OF THE GARAMOV HIGH COURT\nHis history examines judicial independence, evidentiary limits and the material cost of delay. He retains independent jurisdiction; no sovereign may dictate his judgment, and his brother Orren's prior case remains separate.\n\nKERRAN VALE — THE IRON WRIT\nHis history examines physical custody, source dependence, copies and the limits of what a registrar can certify. He remains a custody examiner, not a judge, warrant issuer, intelligence chief or guard commander. The public account does not disclose private or unverified custody material.\n\nCHANCELLOR LADY MIRA SOLEN — IMPERIAL CHANCELLOR OF AVARRA\nHer history examines usable instructions, receipt and interpretation, documentary qualification and the danger of a technically accurate summary creating a misleading overall impression. Her existing chancery and Pass Council responsibilities remain unchanged.\n\nHIGH JUSTICIAR EDWYN MARR — SENIOR JURIST OF THE HIGH THRONE\nHis history examines registration versus endorsement, legal access and the authority a public register can lend to imperfect material. Registration does not certify every statement as true and does not predetermine a judicial result.\n\nPROVOST GIDEON OF THE RIVER FORD — SPEAKER OF THE MARCHER FREE TOWNS\nHis history examines observation, departure, relay and receipt, as well as the difference between attendance, consultation and a town's mandate. He cannot create League-wide consent or a compulsory common standard.\n\nFOUR HISTORICAL CYCLES\nI. THE NAMES UNDER THE FOLD — representation, anonymity, household consent and judicial remedy.\nII. THE COPY THAT WAS NOT A SECOND WITNESS — physical provenance, source dependence, custody and registration.\nIII. THE CONSENT THAT TRAVELLED WITHOUT ITS QUALIFICATION — chancery summaries, communication limits and local authorization.\nIV. THE SAME ERROR, SIX DIFFERENT COSTS — a comparative account of how institutional shorthand can conceal material qualifications without requiring a shared conspiracy.\n\nThe connections are thematic and institutional, not evidence that all six characters met, shared private records or possessed the same information. This player-facing abstract does not disclose private motives, sealed material or author-only interpretations from the full manuscript.\n\nRECORD STATUS\nPublic, read-only retrospective biography. No new character, present-day scene, encounter, quest, mission, dispatch, campaign event, player choice, Chronicle mutation, relationship delta, NPC-memory injection, location, route, resource, office, law, treaty, legal finding, force or save field is created. Character identities, primary Archive records, jurisdictions and player-contingent outcomes remain unchanged; save version remains 6.",
+      "entityIds": [
+        "aveline_dorr",
+        "halric_sorne",
+        "kerran_vale",
+        "mira_solen",
+        "edwyn_marr",
+        "gideon_marches"
       ],
       "locationIds": [],
       "recordKind": "historical-biography",
