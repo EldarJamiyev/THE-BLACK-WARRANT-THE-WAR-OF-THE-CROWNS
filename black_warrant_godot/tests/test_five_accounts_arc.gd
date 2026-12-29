@@ -32,7 +32,7 @@ func test_five_cases_are_location_gated_save_safe_and_mechanically_bounded() -> 
 	var character_count_before: int = Vault.characters.size()
 	var locations: Array[String] = ["rimegard", "valedorn_city", "krakens_reach", "tiravel", "silvercross"]
 	var ids: Array[String] = ["five_accounts_00", "five_accounts_01", "five_accounts_02", "five_accounts_03", "five_accounts_04"]
-	var free_choices: Array[String] = ["request_paired_tally", "withhold_forfeiture_recognition", "decline_company_contract", "reserve_border_judgment", "exclude_confession_as_proof"]
+	var selected_choices: Array[String] = ["fund_grain_audit", "withhold_forfeiture_recognition", "decline_company_contract", "reserve_border_judgment", "exclude_confession_as_proof"]
 	for location_id: String in locations:
 		assert_true(Vault.settlements_by_id.has(location_id), "Every case must use an existing settlement: %s" % location_id)
 	CampaignState.offer_five_accounts_dispatch()
@@ -64,7 +64,7 @@ func test_five_cases_are_location_gated_save_safe_and_mechanically_bounded() -> 
 			CampaignState.five_accounts_state = CampaignState._default_five_accounts_state()
 			assert_true(CampaignState.deserialize_state(pending_save), "A pending case must survive save/load.")
 			assert_eq(int(CampaignState.five_accounts_state.get("pending_stage", -1)), 0)
-		var free_choice: Dictionary = _choice(dispatch, free_choices[stage])
+		var free_choice: Dictionary = _choice(dispatch, selected_choices[stage])
 		assert_false(free_choice.is_empty())
 		var forged: Dictionary = free_choice.duplicate(true)
 		forged["grain"] = 200
@@ -80,7 +80,7 @@ func test_five_cases_are_location_gated_save_safe_and_mechanically_bounded() -> 
 	assert_eq(str(CampaignState.five_accounts_state.get("status", "")), "complete")
 	assert_eq((CampaignState.five_accounts_state.get("choice_history", []) as Array).size(), 5)
 	assert_eq((CampaignState.five_accounts_state.get("obligation_ledger", []) as Array).size(), 5)
-	assert_eq(CampaignState.treasury_sm, treasury_before)
+	assert_eq(CampaignState.treasury_sm, treasury_before - 18, "Only the selected, validated audit cost is charged.")
 	assert_eq(CampaignState.winter_grain_t, grain_before)
 	assert_eq(CampaignState.black_banner_active, troops_before)
 	assert_eq(CampaignState.character_trust, trust_before)
