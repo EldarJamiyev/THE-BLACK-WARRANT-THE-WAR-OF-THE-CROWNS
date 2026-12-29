@@ -18,7 +18,8 @@
 
 ## Absolute narrative boundary — Campaign Day 1
 
-All authored journeys and story cycles in this index are pre-opening narrative material. The historical story ends at Campaign Day 1 · Late Autumn · 06:00, when King Aldric III dies and the game begins. Any former Campaign Day 2+ trigger, first-eligible date, timed dispatch or post-opening interval mentioned in older entries is retired as a runtime schedule; it is not an event after the story's ending. Preserve every scene, branch, choice, location order, cost, character consequence and unresolved question. These branches remain conditional authoring material unless an independently established pre-Day-1 source fixes an outcome. No content is deleted or rewritten into a predetermined ending.
+The historical story ends at Campaign Day 1 · Late Autumn · 06:00, when King Aldric III dies and the game begins. Historical journeys and scenes must fit before that point. Former post-opening Campaign Day numbers, first-eligible dates and runtime intervals are retired as story triggers. Preserve every manuscript, character, branch, choice, material detail and unresolved question. A scenario that intrinsically requires the vacant throne or post-opening campaign remains in the repository as non-canonical design/archive reference only; do not move it into pre-death history by inventing facts, and do not narrate or dispatch it after the game opens. Ordinary player-driven simulation is not an authored story continuation.
+
 
 ## Purpose
 
