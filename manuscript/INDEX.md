@@ -125,7 +125,7 @@ The source audit has identified 98 Part I files with 96 distinct legacy numeric 
 ## Volume LX — The Weight of One More Cart
 
 - [**Volume LX — The Weight of One More Cart**](./character-development/expanded-journeys/60-the-weight-of-one-more-cart.md): twelve-character, six-stage follow-through to the existing Black Stair rivalry. The original six stages and follow-through remain pre-opening story material. Former Day-60–105 and Day-112+ location/timing gates are retired; no post-opening dispatch occurs. It carries material scarcity, engineering limits, horse readiness, household service, medical jurisdiction, local rights, muster overlap and Ashen fiscal authority into the actual Godot campaign without inventing resources, routes, troops, treaties or outcomes.
-- [**Rhela Taryn — The Boundary Under Snow**](./character-development/chapters/26-rhela-taryn-the-boundary-under-snow.md): 13,346-word third-person-limited viewpoint chapter. It develops her Troutmarket customary-rights advocacy and genuine former bond with Edran while preserving the limits of her mandate and leaving the full custom unresolved.
+- [**Rhela Taryn — The Boundary Under Snow**](./character-development/chapters/26-rhela-taryn-the-boundary-under-snow.md): 13,408-word third-person-limited viewpoint chapter. It develops her Troutmarket customary-rights advocacy and genuine former bond with Edran while preserving the limits of her mandate and leaving the full custom unresolved.
 
 ## Supplemental Ten Witnesses campaign story — Volume LXI
 
