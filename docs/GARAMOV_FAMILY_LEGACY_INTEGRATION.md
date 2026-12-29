@@ -61,7 +61,7 @@ The optional three-stage **The Names at the Hearth** campaign arc uses the exist
 2. Review the existing Field Names Ledger fragments with provenance boundaries intact.
 3. Decide how the family legacy is carried into the public Chronicle, the existing Academy's teaching material or a private household memorial.
 
-Each stage has three choices, branch-specific follow-up prerequisites and the existing persistent NPC-consequence and Chronicle pipeline. It creates no new character, office, settlement, map node, troop, resource pool, succession right or fixed campaign outcome. Its first stage becomes eligible on Campaign Day 180; later stages remain gated by the player's prior choice and the minimum-day schedule.
+Each stage retains three choices and branch-specific follow-up prerequisites as pre-opening conditional story architecture. It creates no new character, office, settlement, map node, troop, resource pool or succession right. The former Campaign Day-180 trigger and minimum-day schedule are retired; no post-opening story dispatch or player-choice memory is created.
 
 ## 6. Completion standard
 
