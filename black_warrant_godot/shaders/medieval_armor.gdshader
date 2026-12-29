@@ -9,10 +9,13 @@ uniform bool use_pbr_maps = false;
 uniform float metallic_val : hint_range(0.0, 1.0) = 0.74;
 uniform float roughness_val : hint_range(0.10, 1.0) = 0.40;
 uniform float wear_amount : hint_range(0.0, 1.0) = 0.46;
+uniform float snow_accumulation : hint_range(0.0, 1.0) = 0.0;
+uniform float wetness_amount : hint_range(0.0, 1.0) = 0.0;
 instance uniform float flash_amount : hint_range(0.0, 1.0) = 0.0;
 
 varying vec3 v_local_pos;
 varying vec3 v_local_nrm;
+varying vec3 v_world_nrm;
 
 float hash31(vec3 p) {
 	p = fract(p * 0.1031);
@@ -42,6 +45,7 @@ float noise3(vec3 p) {
 void vertex() {
 	v_local_pos = VERTEX;
 	v_local_nrm = NORMAL;
+	v_world_nrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 }
 
 void fragment() {
@@ -66,6 +70,11 @@ void fragment() {
 	vec3 rim_tint = mix(vec3(0.45, 0.56, 0.72), vec3(0.95, 0.80, 0.58), upward);
 	col += rim_tint * fresnel * (0.28 + 0.24 * metallic_val);
 
+	// Winter world_normal.y snow dusting on armor shoulders & Spring rain wet-armor sheen (roughness *= 0.62)
+	float shoulder_snow = smoothstep(0.52, 0.86, v_world_nrm.y) * snow_accumulation * (0.65 + 0.35 * micro);
+	col = mix(col, vec3(0.88, 0.93, 0.99), clamp(shoulder_snow * 0.82, 0.0, 0.82));
+	col *= mix(1.0, 0.84, wetness_amount * (1.0 - shoulder_snow));
+
 	// Hit-flash instance override
 	col = mix(col, vec3(1.0, 0.92, 0.78), flash_amount * 0.85);
 
@@ -73,9 +82,11 @@ void fragment() {
 		NORMAL_MAP = texture(normal_tex, pbr_uv).rgb;
 		NORMAL_MAP_DEPTH = 0.82;
 	}
+	float base_rough = clamp(roughness_val * (0.76 + map_rough * 0.56) + plate_band * 0.20 - trim_line * 0.08, 0.36, 0.92);
+	float wet_rough = base_rough * mix(1.0, 0.62, wetness_amount);
 	ALBEDO = col;
-	METALLIC = clamp(metallic_val - plate_band * 0.25 + trim_line * 0.14, 0.0, 0.78);
-	ROUGHNESS = clamp(roughness_val * (0.76 + map_rough * 0.56) + plate_band * 0.20 - trim_line * 0.08, 0.36, 0.92);
-	SPECULAR = 0.58;
+	METALLIC = clamp(metallic_val - plate_band * 0.25 + trim_line * 0.14 - shoulder_snow * 0.65, 0.0, 0.78);
+	ROUGHNESS = clamp(mix(wet_rough, 0.74, shoulder_snow), 0.18, 0.92);
+	SPECULAR = mix(0.58, 0.78, wetness_amount * (1.0 - shoulder_snow));
 	EMISSION = vec3(1.0, 0.82, 0.55) * flash_amount * 1.4;
 }

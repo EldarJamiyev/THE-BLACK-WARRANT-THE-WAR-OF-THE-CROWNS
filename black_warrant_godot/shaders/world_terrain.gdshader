@@ -22,6 +22,8 @@ uniform float height_scale = 20.0;
 uniform float political_blend : hint_range(0.0, 1.0) = 0.14;
 uniform float parchment_blend : hint_range(0.0, 1.0) = 0.0;
 uniform float winter_amount : hint_range(0.0, 1.0) = 0.34;
+uniform float snow_accumulation : hint_range(0.0, 1.0) = 0.0;
+uniform float wetness_amount : hint_range(0.0, 1.0) = 0.0;
 
 varying vec2 world_uv;
 varying float v_elev;
@@ -175,12 +177,14 @@ void fragment() {
 	terrain_col = mix(terrain_col, dark_basalt * strata, cliff_mask * 0.82);
 	terrain_col = mix(terrain_col, tri_cliff_col * strata, tri_cliff * 0.88);
 
-	// Crisp Glacier-White Alpine Snowline with eroded splatmap snowpack + windswept ridge dusting
-	float snow_thresh = mix(0.46, 0.22, winter_amount) - lat_north * 0.14 + (n_fine - 0.5) * 0.13;
+	// Crisp Glacier-White Alpine Snowline with eroded splatmap snowpack + world_normal.y seasonal snow accumulation
+	float eff_winter = clamp(max(winter_amount, snow_accumulation), 0.0, 1.0);
+	float snow_thresh = mix(0.46, 0.18, eff_winter) - lat_north * 0.14 + (n_fine - 0.5) * 0.13;
 	float ridge_snow = smoothstep(snow_thresh - 0.06, snow_thresh + 0.07, elev_land) * (1.0 - smoothstep(0.24, 0.52, slope));
 	float crevice_snow = smoothstep(snow_thresh + 0.06, snow_thresh + 0.18, elev_land) * smoothstep(0.35, 0.75, n_crag) * 0.55;
-	float splat_snow = use_splatmap ? splat.b * mix(0.65, 1.0, winter_amount) * (0.78 + 0.22 * n_fine) : 0.0;
-	float snow_mask = clamp(max(max(ridge_snow, crevice_snow), splat_snow), 0.0, 0.94);
+	float splat_snow = use_splatmap ? splat.b * mix(0.65, 1.0, eff_winter) * (0.78 + 0.22 * n_fine) : 0.0;
+	float lowland_snow = snow_accumulation * smoothstep(0.55, 0.88, 1.0 - slope) * (0.55 + 0.45 * n_fine) * v_land * 0.78;
+	float snow_mask = clamp(max(max(max(ridge_snow, crevice_snow), splat_snow), lowland_snow), 0.0, 0.94);
 	vec3 snow_lit = mix(snow_albedo * vec3(0.84, 0.90, 0.98), snow_albedo, smoothstep(0.25, 0.75, n_fine));
 	terrain_col = mix(terrain_col, snow_lit, snow_mask);
 
@@ -264,10 +268,15 @@ void fragment() {
 	vec3 horizon_fog = vec3(0.46, 0.54, 0.62);
 	terrain_col = mix(terrain_col, horizon_fog, fog_f);
 
+	// Spring rain dynamic puddle & wet terrain modulation (roughness *= 0.62)
+	float puddle_mask = smoothstep(0.54, 0.78, n_fine) * (1.0 - smoothstep(0.06, 0.20, slope)) * wetness_amount * v_land * (1.0 - snow_mask) * (1.0 - parchment_blend);
+	terrain_col *= mix(1.0, 0.76, wetness_amount * (1.0 - snow_mask) * (1.0 - parchment_blend) * 0.45 + puddle_mask * 0.35);
+
 	ALBEDO = terrain_col;
-	float base_rough = mix(0.90, 0.65, snow_mask);
+	float base_rough = mix(0.90, 0.65, snow_mask) * mix(1.0, 0.62, wetness_amount * (1.0 - snow_mask));
+	base_rough = mix(base_rough, 0.16, puddle_mask * 0.85);
 	float river_rough = mix(0.14, 0.36, dist_fade) + waterfall_m * 0.10;
 	ROUGHNESS = mix(base_rough, river_rough, river_m);
 	METALLIC = mix(0.02, 0.20 * (1.0 - waterfall_m), river_m);
-	SPECULAR = mix(0.45, 0.72 * (1.0 - dist_fade * 0.45), max(river_m, snow_mask * 0.45));
+	SPECULAR = mix(0.45, 0.76 * (1.0 - dist_fade * 0.45), max(max(river_m, snow_mask * 0.45), puddle_mask * 0.85));
 }

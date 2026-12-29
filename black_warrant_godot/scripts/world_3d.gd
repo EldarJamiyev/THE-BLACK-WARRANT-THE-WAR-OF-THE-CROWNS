@@ -60,6 +60,8 @@ var _profile_volumetric_fog: bool = true
 var _pine_forest_mmi: MultiMeshInstance3D = null
 var _cam_attr: CameraAttributesPractical = null
 var _world_particles: Array[GPUParticles3D] = []
+var _valley_mist_particles: GPUParticles3D = null
+var weather_director: WeatherSeasonDirector = null
 var travel_controller: OverworldTravelController = null
 var party_sim: WorldPartySim = null
 var settlement_markers: SettlementMarkers = null
@@ -127,19 +129,13 @@ func _setup_environment_and_sun() -> void:
 	env.ambient_light_color = Color(0.227, 0.306, 0.424) # Deep Nordic slate-blue (#3A4E6C) vs golden-hour sun
 	env.ambient_light_sky_contribution = 0.65
 	env.ambient_light_energy = 0.52
-	# ACES Filmic tonemapping + SSAO + SSIL + high-threshold soft bloom + calibrated volumetric & distance fog
-	env.tonemap_mode = Environment.TONE_MAPPER_ACES
-	env.tonemap_white = 6.0
-	env.tonemap_exposure = 1.02
+	# AgX Filmic tonemapping + northern split-toning + SSAO + SSIL + high-threshold soft bloom + calibrated fog
+	WeatherSeasonDirector.configure_agx_environment(env, false)
 	env.ssao_enabled = true
 	env.ssao_radius = 1.8
 	env.ssao_intensity = 1.35
 	env.ssil_enabled = true
 	env.ssil_intensity = 0.58
-	env.glow_enabled = true
-	env.glow_hdr_threshold = 1.15
-	env.glow_intensity = 0.26
-	env.glow_bloom = 0.08
 	env.fog_enabled = true
 	env.fog_light_color = Color(0.50, 0.58, 0.68)
 	env.fog_density = 0.0020
@@ -1319,8 +1315,63 @@ func _build_soaring_ravens() -> void:
 	add_child(_raven_mmi)
 
 func _build_alpine_valley_mist() -> void:
-	# Removed circular floating mist blob puddles (clean atmospheric horizon fog handles mountain depth!)
-	pass
+	# Real drifting alpine valley mist ribbons anchored over Blackthorne Gorge & Northern Valleys (zero primitive boxes!)
+	var bk_pos: Vector3 = _settlement_positions.get("blackthorne_keep", Vector3(0.0, 2.0, -18.0)) as Vector3
+	var mist := GPUParticles3D.new()
+	mist.name = "AlpineValleyMist3D"
+	mist.position = Vector3(bk_pos.x, maxf(1.4, bk_pos.y - 0.6), bk_pos.z + 4.0)
+	mist.amount = 48
+	mist.lifetime = 12.0
+	mist.preprocess = 4.0
+	mist.visibility_aabb = AABB(Vector3(-48.0, -6.0, -48.0), Vector3(96.0, 16.0, 96.0))
+
+	var pm := ParticleProcessMaterial.new()
+	pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	pm.emission_box_extents = Vector3(36.0, 1.4, 28.0)
+	pm.direction = Vector3(0.88, 0.03, 0.22)
+	pm.spread = 18.0
+	pm.initial_velocity_min = 0.45
+	pm.initial_velocity_max = 1.05
+	pm.gravity = Vector3(0.0, 0.015, 0.0)
+	pm.scale_min = 4.5
+	pm.scale_max = 9.2
+	var cgrad := Gradient.new()
+	cgrad.offsets = PackedFloat32Array([0.0, 0.28, 0.72, 1.0])
+	cgrad.colors = PackedColorArray([
+		Color(0.66, 0.74, 0.84, 0.0),
+		Color(0.68, 0.76, 0.86, 0.11),
+		Color(0.64, 0.72, 0.82, 0.08),
+		Color(0.60, 0.68, 0.78, 0.0)
+	])
+	var cramp := GradientTexture1D.new()
+	cramp.gradient = cgrad
+	pm.color_ramp = cramp
+	mist.process_material = pm
+
+	var mgrad := Gradient.new()
+	mgrad.offsets = PackedFloat32Array([0.0, 0.45, 1.0])
+	mgrad.colors = PackedColorArray([Color(0.92, 0.96, 1.0, 0.85), Color(0.82, 0.88, 0.96, 0.32), Color(0.75, 0.82, 0.90, 0.0)])
+	var mtex := GradientTexture2D.new()
+	mtex.gradient = mgrad
+	mtex.fill = GradientTexture2D.FILL_RADIAL
+	mtex.fill_from = Vector2(0.5, 0.5)
+	mtex.fill_to = Vector2(0.5, 0.0)
+	mtex.width = 48
+	mtex.height = 48
+
+	var ribbon := QuadMesh.new()
+	ribbon.size = Vector2(4.2, 1.25)
+	var rmat := StandardMaterial3D.new()
+	rmat.albedo_texture = mtex
+	rmat.vertex_color_use_as_albedo = true
+	rmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	rmat.billboard_mode = BaseMaterial3D.BILLBOARD_FIXED_Y
+	rmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	rmat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+	ribbon.material = rmat
+	mist.draw_pass_1 = ribbon
+	add_child(mist)
+	_valley_mist_particles = mist
 
 func get_world_party_sim() -> Node:
 	return party_sim
@@ -1398,6 +1449,21 @@ func _setup_camera_and_snow() -> void:
 	snow_particles.draw_pass_1 = flake
 	camera_rig.add_child(snow_particles)
 	snow_particles.position = Vector3(0.0, 14.0, 0.0)
+
+	# Wire 4-Season WeatherSeasonDirector driven by CampaignState calendar
+	weather_director = WeatherSeasonDirector.new()
+	weather_director.name = "WeatherSeasonDirector"
+	add_child(weather_director)
+	weather_director.setup(_world_env, sun_light, _sky_mat, camera_rig, terrain_mat, snow_particles)
+	var holder_w: Node = get_node_or_null("Settlements3D")
+	if holder_w != null:
+		for child_w: Node in holder_w.get_children():
+			var is_hero_seat: bool = child_w.name in ["Seat_blackthorne_keep", "Seat_frostgate", "Seat_greybridge", "Seat_widows_notch", "Seat_valedorn_city", "Seat_aurevannis", "Seat_krakens_reach", "Seat_rimegard"]
+			weather_director.register_exterior_meshes(child_w, is_hero_seat)
+	if army_node != null and is_instance_valid(army_node):
+		weather_director.attach_cold_breath_emitter(army_node, Vector3(0.0, 1.45, 0.25))
+		weather_director.register_exterior_meshes(army_node, false)
+
 	_collect_world_particles(self)
 
 func _collect_world_particles(n: Node) -> void:
@@ -1452,6 +1518,8 @@ func apply_graphics_profile(prof: Dictionary) -> void:
 	for gp: GPUParticles3D in _world_particles:
 		if is_instance_valid(gp):
 			gp.amount_ratio = p_ratio
+	if weather_director != null:
+		weather_director.set_particle_ratio(p_ratio)
 
 func focus_settlement(settlement_id: String, instant: bool = false) -> void:
 	if not _settlement_positions.has(settlement_id):
@@ -1652,7 +1720,9 @@ func _process(delta: float) -> void:
 		var light: OmniLight3D = _beacon_lights[i]
 		light.light_energy = (2.8 if i == 0 else 1.8) + sin(t * 5.2 + float(i)) * 0.38
 
-	if sun_light != null and _sky_mat != null and _world_env != null:
+	if weather_director != null:
+		weather_director.update_weather(delta, cam_dist, cam_target.z, visible)
+	elif sun_light != null and _sky_mat != null and _world_env != null:
 		var hr: float = float(CampaignState.hour_of_day)
 		var day_factor: float = clampf(sin(clampf((hr - 4.0) / 16.0, 0.0, 1.0) * PI), 0.12, 1.0)
 		var dusk_t: float = clampf(1.0 - absf(hr - 18.0) / 4.0, 0.0, 1.0)
@@ -1766,7 +1836,10 @@ func _process(delta: float) -> void:
 	var look_offset := Vector3(-2.35, 1.05, 0.0).rotated(Vector3.UP, cam_yaw) if title_orbit_mode else Vector3(0.0, 1.0, 0.0)
 	camera.look_at(cam_target + look_offset, Vector3.UP)
 
-	snow_particles.emitting = (cam_dist < 58.0) and (cam_target.z < 12.0 or CampaignState.is_winter)
+	if weather_director == null:
+		snow_particles.emitting = (cam_dist < 58.0) and (cam_target.z < 12.0 or CampaignState.is_winter)
+	if _valley_mist_particles != null and is_instance_valid(_valley_mist_particles):
+		_valley_mist_particles.emitting = visible and (cam_dist < 95.0)
 	_update_screen_labels()
 
 func bind_labels_layer(ctrl: Control) -> void:
