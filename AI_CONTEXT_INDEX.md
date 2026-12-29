@@ -114,7 +114,7 @@ The three-stage crisis remains pre-opening story material; the former Day-161 un
 ## Cassian Garamov — Four-Note Surety and Sealed Inquiry
 - Authoritative pre-campaign viewpoint: manuscript/character-development/chapters/04-cassian-the-price-of-a-secret.md (with the continuing relationship reckoning in Chapter 05).
 - Binding arc and role distinctions: docs/CHARACTER_ARC_BIBLE.md — Cassian's verified stages and creditor/factor continuity.
-- Live inquiry, evidence gate and parley: black_warrant_godot/scripts/campaign_state.gd (cassian_inquiry and its existing private inquiry/summary/parley path).
+- Historical evidence gate and parley: `cassian_inquiry` state and confidential parley path remain for authenticated records and legacy-save compatibility; the former Day-5/8/11 story dispatches are retired.
 - Sealed in-game Archive record: black_warrant_godot/data/story_cards.json (ext_1057); visibility remains confidential until two independent evidence kinds are verified.
 - Regression coverage: black_warrant_godot/tests/test_dossier_archive_integrity.gd.
 
