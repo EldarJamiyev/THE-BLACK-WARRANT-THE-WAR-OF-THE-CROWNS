@@ -37,11 +37,11 @@ Five ordered stages remain in the pre-opening story; the former Days 36, 306, 57
 
 ## Mahir–Lucien / The War of the Black Stair
 - **Authoritative conditional story:** manuscript/character-development/expanded-journeys/52-the-war-of-the-black-stair.md
-- **Six-stage CampaignState dispatches, physical stock costs, obligation ledger and save-compatible state:** black_warrant_godot/scripts/campaign_state.gd (black_stair_rivalry)
+- **Former six-stage branch/state definitions and save compatibility:** `black_warrant_godot/scripts/campaign_state.gd` (`black_stair_rivalry`; no authored dispatch after Campaign Day 1)
 - **In-game Archive record:** black_warrant_godot/data/story_cards.json (ext_1071)
 - **Regression coverage:** black_warrant_godot/tests/test_black_stair_rivalry.gd
 
-The six-stage Mahir–Lucien story is retained as pre-opening material; its former Day-60 and nine-day runtime gates are retired and does not stack over open Halvar, Valedorn or Four Ledgers decisions. The dispatches cover Greybridge engineering, civilian manifests, live grain accounting, Lucien's private Vane Garamov mentorship, the human costs of Mahir's operational model and Eldar's final sovereign gate decision. Keep the opening 1,900-tonne/sixteen-week figure as historical planning context, subtract only explicitly selected physical grain issues, preserve private mentorship knowledge until the player asks, and do not alter relationship scores, troops, command, Elector votes, treaties or automatic passage rights. A final civilian writ is named, time-limited, excludes armed units and cannot override physical closure or unsafe weather. The war's outcome remains open.
+The six-stage Mahir–Lucien story is retained as pre-opening material; its former Day-60 and nine-day runtime gates are retired and does not stack over open Halvar, Valedorn or Four Ledgers decisions. The archived alternatives cover Greybridge engineering, civilian manifests, grain accounting, Lucien's private Vane Garamov mentorship, Mahir's operational model and Eldar's sovereign gate decision. They are not live post-opening authored dispatches. Keep the opening 1,900-tonne/sixteen-week figure as historical planning context, subtract only explicitly selected physical grain issues, preserve private mentorship knowledge until the player asks, and do not alter relationship scores, troops, command, Elector votes, treaties or automatic passage rights. A final civilian writ is named, time-limited, excludes armed units and cannot override physical closure or unsafe weather. The war's outcome remains open.
 
 ## Aliya–Serella / The Eighth Measure
 - **Authoritative conditional story architecture:** `manuscript/character-development/expanded-journeys/53-the-eighth-measure.md`
@@ -54,13 +54,13 @@ The two-stage Aliya–Serella story remains pre-opening material; its former Day
 
 ## Aurelian IX–Halric Sorne / The Question Beneath the Sanctuary
 - **Authoritative conditional story architecture:** `manuscript/character-development/expanded-journeys/54-the-question-beneath-the-sanctuary.md`
-- **Three-stage CampaignState dispatch, obligation/choice memory, v6 save migration and offline parley:** `black_warrant_godot/scripts/campaign_state.gd` (`sanctuary_cold_war`)
+- **Former three-stage branch/state definitions, v6 compatibility and offline parley:** `black_warrant_godot/scripts/campaign_state.gd` (`sanctuary_cold_war`; no post-opening story dispatch)
 - **In-game Archive record:** `black_warrant_godot/data/story_cards.json` (`ext_1073`)
 - **Character dossier links:** `black_warrant_godot/data/characters.json` (`aurelian_ix`, `halric_sorne`); `CHARACTER_GUIDE.md`
 - **Relationship and voice guidance:** `docs/CHARACTER_ARC_BIBLE.md`, `docs/CHARACTER_RELATIONSHIP_MATRIX.md`, `docs/CHARACTER_VOICE_BIBLE.md`, `docs/CHARACTER_VOICE_GUIDE.md`
 - **Regression coverage:** `black_warrant_godot/tests/test_sanctuary_cold_war.gd`
 
-The chain tests ecclesiastical sanctuary against the independent High Court through the existing Frostgate Outer Hall, a non-self-authenticating Field Names fragment and a private courier exchange. Halric's question about where God was during Garamov's suffering genuinely angers Aurelian, but their cold war remains personal. The claimant's guilt, sanctuary charter, document provenance and Court jurisdiction remain separate and unresolved. Do not add a Domain-scale war, Church–Domain bloc, Elector vote, automatic relationship delta, forced verdict or reconciliation, new NPC, location, route, office or save schema.
+The preserved scenario tests ecclesiastical sanctuary against the independent High Court through the existing Frostgate Outer Hall, a non-self-authenticating Field Names fragment and a private courier exchange. It remains archive/design material, not a post-opening story. Halric's question about where God was during Garamov's suffering genuinely angers Aurelian, but their cold war remains personal. The claimant's guilt, sanctuary charter, document provenance and Court jurisdiction remain separate and unresolved. Do not add a Domain-scale war, Church–Domain bloc, Elector vote, automatic relationship delta, forced verdict or reconciliation, new NPC, location, route, office or save schema.
 
 ## Yseld–Ysra / The High Pass and the Deep Keel
 - Authoritative historical and campaign-story architecture: manuscript/character-development/expanded-journeys/51-the-four-ledgers-and-the-closed-water.md
@@ -72,7 +72,7 @@ The formal Avarra–Skeld war lasted five years and seven months during King Ald
 
 ## Talia Ordel–Arslan Temur / The Weir and the Ford
 - **Authoritative campaign story:** manuscript/character-development/expanded-journeys/55-the-weir-and-the-ford.md
-- **Three-stage CampaignState dispatch, evidence-quality state, bounded costs, Chronicle, save/load and migration:** black_warrant_godot/scripts/campaign_state.gd (weir_ford_state)
+- **Former three-stage branch/state definitions, evidence-quality constraints and save compatibility:** `black_warrant_godot/scripts/campaign_state.gd` (`weir_ford_state`; not dispatched after Day 1)
 - **In-game Archive record:** black_warrant_godot/data/story_cards.json (ext_1074)
 - **Existing character dossier links:** black_warrant_godot/data/characters.json (talia_ordel, jorin_vass, cassander_ordel, arslan_temur, saran_temur, tumar_bek)
 - **Regression coverage:** black_warrant_godot/tests/test_weir_and_ford.gd
@@ -132,7 +132,7 @@ The three scenes retain their Blackthorne Keep → Frostgate Outer Hall → Blac
 
 ## Seraphine, Amara, Zarek, Corvin, Torren and Sela / The Winter Ledger
 - **Authoritative six-arc manuscript:** `manuscript/character-development/expanded-journeys/58-the-winter-ledger.md`
-- **Campaign dispatches, saved player choices, obligation ledger and name-gated witness state:** `black_warrant_godot/scripts/campaign_state.gd` (`six_character_cycle`)
+- **Former branch definitions, saved legacy choices and name-gated witness-state compatibility:** `black_warrant_godot/scripts/campaign_state.gd` (`six_character_cycle`; no post-opening dispatch)
 - **In-game Archive record:** `black_warrant_godot/data/story_cards.json` (`ext_1077`)
 - **Character registry:** `black_warrant_godot/data/characters.json` (`corvin_garamov`, hidden `zarek_shivergaol`)
 - **Regression suite:** `black_warrant_godot/tests/test_six_character_winter_ledger.gd`
