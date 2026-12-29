@@ -1,13 +1,11 @@
 # LX — The Weight of One More Cart
 
-> **Timeline boundary:** This volume is pre-Campaign Day 1 narrative material. Former post-opening Campaign Day numbers, first-eligible dates and runtime intervals are retired editorial staging labels, not in-world dates or future dispatches. Preserve every scene, choice branch, material detail and unresolved outcome in its existing order; no unchosen branch becomes canon, and nothing is narrated or dispatched after the game opens.
-
-## The Black Stair after the ultimatum: twelve people, one chain of costs
+> **Campaign Day 1 boundary:** The historical story ends at Campaign Day 1 · Late Autumn · 06:00, when King Aldric III dies and the game begins. This conditional story/design material is preserved in full as an authorial archive, not established in-world history. Former post-opening Campaign Day numbers and runtime intervals are retired; no scene, branch or choice from this volume is narrated, unlocked or resolved as authored story after Day 1. Do not invent a pre-opening occurrence or make an unchosen branch canon. The game continues through player-directed simulation.## The Black Stair after the ultimatum: twelve people, one chain of costs
 
 **Form:** Interlocking campaign architecture and author-facing continuity manuscript.  
 **Chronology:** The Ashen ultimatum and all twelve Black Stair stages are retained as pre-Campaign Day 1 narrative material. Former Day-35, Day-60–105 and Day-112–147 labels are retired staging dates; preserve sequence and choice dependencies without assigning exact historical dates.  
 **Viewpoint policy:** The campaign uses the existing player-facing dispatch and each character's bounded parley. This volume does not claim that one character witnesses every event or possesses the private knowledge of another.  
-**Status:** New, conditional story material. No branch outcome is canonically fixed.
+**Status:** Preserved conditional story/design archive only. No branch outcome is fixed or delivered after Campaign Day 1.
 
 ---
 
@@ -21,7 +19,7 @@ The cart does not move.
 
 That is the opening truth of this volume: a political command can be valid while the operation imagined by its author remains physically undefined. “Open the Black Stair” is not a load rating, a bridge inspection, a weather forecast, a supply contract, a muster or a legal writ. The crisis persists because each office can answer only the question it actually owns.
 
-The established Ashen ultimatum is not rewritten, its deadline is not moved, and no invasion is presumed to have begun at this point in the sequence. The six original Black Stair stages and their branch dependencies remain intact. This volume follows the paperwork, people and material obligations after those stages, still before Campaign Day 1. No branch is selected by this reclassification.
+The established Ashen ultimatum is not rewritten, its deadline is not moved, and no invasion is presumed to have begun at this point in the sequence. The six original Black Stair stages and their branch dependencies remain intact. This volume preserves the paperwork, people and material-obligation alternatives authored around those stages. It is not converted into established pre-opening history, and no branch is selected by this reclassification.
 
 ## I. The first return — Blackthorne Keep, pre-opening follow-through
 
