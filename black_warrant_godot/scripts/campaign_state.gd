@@ -4621,23 +4621,15 @@ func _cassian_inquiry_parley_reply() -> String:
 		return "Cassian studies the wording before answering: \"A family name can be damaged by a careless inference. Bring an authenticated record, not a repeated tale, and I will answer what the evidence actually proves.\""
 	return "Cassian looks from the two authenticated records to the sealed note. \"The figures are right: four instruments, 4,200 marks. The first pair—2,100—reaches presentation within thirty days unless it is extended. I thought the wool would clear through Rimegate; Hollen's paper never became the hard silver I needed, and the forty-two bales stayed in the loft. My warning about Merrin was separate. I told the council the Blackfen house was short of liquidity; that protected twelve thousand marks and the winter grain. It does not erase the letters I sent Nhal, and I will not pretend Merrin was part of that bargain.\" He does not offer a sworn confession or ask the House to decide the remedy before the evidence is examined."
 
-func _is_authored_story_choice(choice: Dictionary) -> bool:
-	var story_choice_keys: Array[String] = [
-		"halvar_stage", "eighth_measure_stage", "valedorn_rivalry_stage",
-		"four_ledgers_stage", "black_stair_rivalry_stage", "sanctuary_cold_war_stage",
-		"weir_ford_stage", "three_seal_crisis_stage", "silver_thaw_stage",
-		"six_character_cycle_stage", "winter_broken_measures_stage",
-		"ten_character_story_stage", "aliya_salt_mire_stage", "five_accounts_stage",
-		"cassian_evidence", "rivalry_choice", "odran_nhal_choice"
-	]
-	for key: String in story_choice_keys:
-		if choice.has(key):
-			return true
-	return false
+func _is_retired_fixed_story_choice(choice: Dictionary) -> bool:
+	# These old fixed-day choices have no staged pending-state validator.
+	return choice.has("cassian_evidence") or choice.has("rivalry_choice") or choice.has("odran_nhal_choice")
 
 func resolve_dispatch_choice(choice: Dictionary) -> void:
-	# Ignore stale/pending story choices from pre-boundary saves; keep core gameplay choices active.
-	if campaign_day >= CAMPAIGN_STORY_BOUNDARY_DAY and _is_authored_story_choice(choice):
+	# Story chains are never offered by the live Day-1+ campaign dispatcher.
+	# Keep their per-arc pending-stage validators intact for archive/legacy integrity;
+	# reject stale choices from the retired fixed Day-5/8/11/13/14 story slots.
+	if campaign_day >= CAMPAIGN_STORY_BOUNDARY_DAY and _is_retired_fixed_story_choice(choice):
 		return
 	if choice.has("halvar_stage") and not _can_resolve_halvar_reckoning_choice(choice):
 		return
