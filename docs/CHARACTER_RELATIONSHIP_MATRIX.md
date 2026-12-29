@@ -499,3 +499,19 @@ These are conditional scene pairings, not preset friendship, hostility or numeri
 | Helena of Veyrmark ↔ Ilyan Serat | Translation accuracy meets the social force of diplomatic language. | Neither person may claim an absent author's private intention or decide acceptance for the recipient. |
 | Mira Solen ↔ Empress Yseld Avarenne | Chancellery precision meets the public cost of an ambiguous instruction. | A prospective clarification does not decide a past legal claim or transfer Pass Council authority. |
 | Gideon of the River Ford ↔ Dragomir Vuković | Local communication, frontier river knowledge and the League's need for reliable warnings. | No town's consent is inferred from attendance; no common time standard is compulsory without a valid mandate. |
+
+
+## Volume LXVII — Six-ledger relationship and knowledge boundaries
+
+The supplementary histories add background context without changing current relationship scores, starting trust, affection, loyalty, resentment or NPC memory.
+
+| Relationship | Added historical pressure | Knowledge and continuity boundary |
+|---|---|---|
+| Mirelle ↔ Veyra | One bounded correction of a duplicated toll entry; agreement to preserve the record did not create a shared political programme. | Veyra's completed viewpoint remains authoritative for her later petition and relief-cart dispute. No secret alliance, sabotage or general toll repeal. |
+| Corin ↔ Renna / Mira / Davin / Yseld | An earlier route summary confused foot access with load readiness, followed by the later gallery review. | Engineering certification, council jurisdiction, toll rights and sovereign approval remain distinct. No gallery is built. |
+| Cassander ↔ Talia / Verena | A payment trail taught the difference between authorization, dispatch, acknowledgement and receipt. | Cassander does not control river policy or commercial parties. No theft or actual double payment is inferred; the later low-water receipt history remains separate. |
+| Arslan ↔ Tumar | A single-season oral accommodation exposes the difference between practical passage and permanent title. | It expired with the season; no permanent compact or border. Saran and Khasar do not automatically know the private terms. |
+| Edran ↔ Tavren | Edran contributed toward a household obligation; Tavren recorded it as a general contribution, with mixed motives. | Edran knows the contribution arrived but not Tavren's private classification motive. No inheritance or relationship score is settled. |
+| Edran ↔ Rhela | Their genuine former bond remains distinct from their disagreement over hereditary restoration and customary access. | Rhela's political argument is not a romantic betrayal, and her former relationship gives her no automatic community mandate. |
+
+The reader may compare the separate records; no character owns the full six-ledger pattern. A later in-game disclosure must come from a credible witness, document or direct conversation. Authorial biography is not an NPC's starting knowledge.
