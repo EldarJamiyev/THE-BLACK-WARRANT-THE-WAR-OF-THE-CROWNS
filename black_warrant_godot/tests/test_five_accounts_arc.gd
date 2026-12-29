@@ -64,7 +64,8 @@ func test_five_cases_are_location_gated_save_safe_and_mechanically_bounded() -> 
 		var dispatch: Dictionary = offers.pop_back()
 		assert_eq(str(dispatch.get("id", "")), ids[stage])
 		assert_eq((dispatch.get("choices", []) as Array).size(), 3)
-		assert_true(str(dispatch.get("body", "")).contains("Five Accounts") or stage == 0)
+		var expected_openings: Array[String] = ["paired wooden tally", "Estate Regent Vaelor Drenn", "Harvek Sorn", "Prince-Marshal Karsen Vey", "Savel Drusk"]
+		assert_true(str(dispatch.get("body", "")).contains(expected_openings[stage]))
 		if stage == 0:
 			assert_true(str(dispatch.get("body", "")).contains("paired wooden tally"))
 			var paid: Dictionary = _choice(dispatch, "fund_grain_audit").duplicate(true)
