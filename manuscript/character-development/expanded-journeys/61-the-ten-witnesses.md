@@ -1,13 +1,11 @@
 # LXI — The Ten Witnesses
 
-> **Timeline boundary:** This volume is pre-Campaign Day 1 narrative material. Former post-opening Campaign Day numbers, first-eligible dates and runtime intervals are retired editorial staging labels, not in-world dates or future dispatches. Preserve every scene, choice branch, material detail and unresolved outcome in its existing order; no unchosen branch becomes canon, and nothing is narrated or dispatched after the game opens.
-
-## Ten lives measured against ten obligations
+> **Campaign Day 1 boundary:** The historical story ends at Campaign Day 1 · Late Autumn · 06:00, when King Aldric III dies and the game begins. This conditional story/design material is preserved in full as an authorial archive, not established in-world history. Former post-opening Campaign Day numbers and runtime intervals are retired; no scene, branch or choice from this volume is narrated, unlocked or resolved as authored story after Day 1. Do not invent a pre-opening occurrence or make an unchosen branch canon. The game continues through player-directed simulation.## Ten lives measured against ten obligations
 
 **Manuscript type:** Conditional campaign character cycle; ten independent three-stage arcs, linked only where the existing campaign already supplies an evidentiary predecessor.  
-**Chronology:** Pre-Campaign Day 1 conditional story sequence. Former Campaign Day 190 and Days 190–226 are retired runtime staging labels; each branch remains unresolved until independently fixed by pre-opening evidence.  
-**Runtime:** Existing Godot sovereign dispatch, Chronicle, Archive and save-version-6 state.  
-**Status:** New story architecture and gameplay integration. The save format is extended additively; no version bump or retroactive old-save event is created.
+**Chronology:** No in-world dates are assigned. Former Campaign Day 190 and Days 190–226 are retired runtime labels; branches remain unresolved archive alternatives and are not historical facts.  
+**Former runtime:** Existing Godot sovereign dispatch, Chronicle, Archive and save-version-6 state remain compatibility references only; no post-opening story dispatch occurs.  
+**Status:** Preserved conditional story architecture and gameplay design archive. No post-opening authored dispatch is emitted, and no version bump or retroactive old-save event is created.
 
 The ten stories are not ten chapters in one conspiracy. They share a question: **what can a person truthfully promise when the material world, an institution or another person's authority sets the limit?**
 
