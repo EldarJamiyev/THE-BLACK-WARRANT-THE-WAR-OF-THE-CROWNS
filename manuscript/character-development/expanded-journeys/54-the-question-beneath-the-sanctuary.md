@@ -1,11 +1,14 @@
 # Volume LIV — The Question Beneath the Sanctuary
 
+> **Timeline boundary:** This volume is pre-Campaign Day 1 narrative material. Former post-opening Campaign Day numbers, first-eligible dates and runtime intervals are retired editorial staging labels, not in-world dates or future dispatches. Preserve every scene, choice branch, material detail and unresolved outcome in its existing order; no unchosen branch becomes canon, and nothing is narrated or dispatched after the game opens.
+
+
 **Story type:** Conditional campaign architecture and relationship development  
 **Characters:** Pontiff-King Aurelian IX and First Justiciar Halric Sorne  
-**Runtime:** Three player-contingent Godot dispatches; first eligible on Campaign Day 116  
+**Placement:** Three conditional pre-opening scenes in the existing order; the former Campaign Day-116 dispatch trigger is retired.  
 **Archive:** `ext_1073`  
-**Chronology:** Campaign Day 116 onward, with later stages separated by at least fifteen campaign days after the preceding decision  
-**Status:** Proposed campaign history until the player receives and resolves each dispatch
+**Chronology:** Before Campaign Day 1; exact dates unassigned. The former Day-116 and fifteen-campaign-day runtime intervals are retired staging labels.  
+**Status:** Conditional pre-opening story architecture; no branch is treated as fixed history without independent pre-opening canon evidence.
 
 ## 1. Core conflict
 
