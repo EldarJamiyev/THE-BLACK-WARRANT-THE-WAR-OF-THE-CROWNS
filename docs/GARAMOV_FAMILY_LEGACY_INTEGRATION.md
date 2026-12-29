@@ -1,5 +1,8 @@
 # House Garamov — Family Legacy Integration
 
+> **Campaign Day 1 boundary:** This file's conditional post-opening campaign scenarios are preserved verbatim as non-canonical authorial archive/design reference only. King Aldric III's death at Campaign Day 1 ends the authored historical story and begins the game. None of these draft branches is treated as pre-Day-1 history, delivered as a post-opening authored scene, or dispatched by the live game. No content or possible branch is deleted; outcomes remain unresolved.
+
+
 **Status:** Canon-preserving literary and gameplay integration.  
 **Authority:** `ELDAR_GARAMOV_CANON.md`, `docs/GARAMOV_SECOND_FOUNDING_CANON.md`, the historical biography and the character records named below remain controlling.  
 **Purpose:** Give each established family member a distinct story function, private tension and playable legacy without inventing missing genealogy, offices, deaths or campaign outcomes.
