@@ -39,7 +39,7 @@ Ilyan's expertise is bounded by languages he has studied, documents he has recei
 
 ## Completion boundary
 
-These bibles, runtime profiles and six supplementary scenes do not substitute for completed viewpoint manuscripts; Rhela's and Ilyan's chapters are now complete, while four remain outstanding. A chapter counts as complete only when its saved file exceeds 10,001 whitespace-separated words, uses one controlling third-person-limited viewpoint and passes the existing validators. No chapter count has been increased merely by adding these foundations.
+These bibles, runtime profiles and six supplementary scenes do not substitute for completed viewpoint manuscripts; Rhela's and Ilyan's chapters are now complete, while three remain outstanding. A chapter counts as complete only when its saved file exceeds 10,001 whitespace-separated words, uses one controlling third-person-limited viewpoint and passes the existing validators. No chapter count has been increased merely by adding these foundations.
 
 No portrait path is declared in runtime data. The deterministic SVG fallback remains available until original individual 3:4 artwork is actually created, committed and validated.
 
@@ -56,13 +56,13 @@ The six original vignettes and six Volume XL scenes are third-person-limited, pr
 - The Peak Six integration test is included in the package test command. Event-registry expectations have been revised for 493 authored events, 23 authored arcs, 27 total arc chains and a 521-event deck.
 
 ### Remaining completion gates
-- **Four full biographical manuscripts remain incomplete.** Rhela Taryn's 13,346-word viewpoint manuscript is registered as Chapter 26, and Ilyan Serat's 11,305-word pre-campaign viewpoint manuscript is registered as Chapter 27; the other four characters still require individually authored chapters exceeding 10,001 words. The bibles, original vignettes and Volume XL remain supporting canon, not substitutes for those manuscripts.
+- **Three full biographical manuscripts remain incomplete: Berric Kest, Tavren Sarven and Edran Sarven.** Rhela Taryn's 13,346-word Chapter 26, Ilyan Serat's 11,305-word Chapter 27 and Haldor Skarn's 14,390-word Chapter 28 are complete and registered; only the three named manuscripts remain. The bibles, original vignettes and Volume XL remain supporting canon, not substitutes for those manuscripts.
 - The six individual campaign arcs are imported into the live authored-event expansion: 18 three-choice stages, six branch-dependent chains, personal consequences, directed NPC deltas and Chronicle entries. These are conditional gameplay dilemmas, not prewritten campaign memories.
 - The new portrait assets are functional original vector illustrations. A final visual-art review against the repository's cinematic semi-realistic concept-art direction remains outstanding.
 - A green, current run of lint, the full automated test suite, build and end-to-end validation has not been recorded in this ledger. Do not treat source edits or test definitions as proof that those commands passed.
 
 ### Completion rule
-This integration is not to be marked fully complete until the remaining five long-form manuscripts are registered in the character-journey system, canonical chapter register and word-count validator; the portrait review is accepted; and the full validation run succeeds on `main`.
+This integration is not to be marked fully complete until the remaining three long-form manuscripts are registered in the character-journey system, canonical chapter register and word-count validator; the portrait review is accepted; and the full validation run succeeds on `main`.
 
 
 ## 24 December 2026 — Individual lives and live consequence arcs
