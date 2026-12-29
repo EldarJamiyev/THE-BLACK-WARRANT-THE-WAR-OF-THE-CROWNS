@@ -3,6 +3,7 @@ extends GutTest
 
 func test_authored_story_dispatches_and_stale_choices_stop_at_campaign_opening() -> void:
 	var backup: Dictionary = CampaignState.serialize_state()
+	var backup_speed: int = CampaignState.speed
 	var offers: Array[Dictionary] = []
 	var capture: Callable = func(payload: Dictionary) -> void:
 		offers.append(payload)
@@ -60,3 +61,4 @@ func test_authored_story_dispatches_and_stale_choices_stop_at_campaign_opening()
 
 	CampaignState.dispatch_offered.disconnect(capture)
 	assert_true(CampaignState.deserialize_state(backup), "Restore the autoload state after the boundary regression test.")
+	CampaignState.speed = backup_speed
