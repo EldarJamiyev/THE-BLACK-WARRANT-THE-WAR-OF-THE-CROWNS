@@ -515,3 +515,16 @@ The supplementary histories add background context without changing current rela
 | Edran ↔ Rhela | Their genuine former bond remains distinct from their disagreement over hereditary restoration and customary access. | Rhela's political argument is not a romantic betrayal, and her former relationship gives her no automatic community mandate. |
 
 The reader may compare the separate records; no character owns the full six-ledger pattern. A later in-game disclosure must come from a credible witness, document or direct conversation. Authorial biography is not an NPC's starting knowledge.
+
+## Volume LXIX — Historical pressure and knowledge boundaries
+
+The new biographies add authorial context only. They do not seed starting trust, standing, deterrence, respect, loyalty, affection or resentment, and they do not give one character automatic knowledge of another's private history.
+
+| Relationship | Historical pressure added | Boundary retained |
+|---|---|---|
+| Berric Kest ↔ Deren Kaust | A residual company balance tests the difference between a protected operating reserve and an unresolved liability; professional caution can become personal pride. | Berric retains final contract and deployment authority; Deren verifies and recommends. No fixed Grey Pennon strength, contract or payment is created. |
+| Albrecht Silvermint ↔ Zahra al-Khalid | A historical instrument carried a Silvercross assay reference and an Ashen fiscal guarantee, forcing each office to preserve the scope of its own record. | Documentary connection only; no face-to-face meeting, treaty, alliance, shared political plan or private knowledge is assumed. |
+| Freya Skarsdottir ↔ Eirik | Reclaimed timber and craft-credit questions expose the difference between final inspection authority and the skilled work that makes a result possible. | No family rupture, succession decision, new ship, launch or current relationship is created. |
+| Arven Talm ↔ Celeste Morn / Solon Vane | Public advocacy meets finite almonry capacity and the boundary between lay speech and ecclesiastical authority. | No ordination, doctrine, militia, universal parish mandate or automatic Church finding. The East Lantern Steps history remains a single established incident. |
+
+The four connections remain retrospective and player-readable through public-safe Archive records. Authorial interiority is not copied into NPC memory; a later in-world disclosure still requires a credible witness, document or direct conversation.
