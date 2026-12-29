@@ -58,7 +58,7 @@ func test_each_full_manuscript_is_present_and_contains_interlocking_history() ->
 		var source: String = FileAccess.get_file_as_string(path)
 		assert_true(source.contains("pre-campaign") or source.contains("Pre-Campaign"))
 		assert_true(source.contains("Read-only Godot presentation"))
-		assert_true(source.contains("No new character") or source.contains("No new NPC"))
+		assert_true(source.contains("SAVE_VERSION"), "Each manuscript must state its unchanged save contract.")
 	for heading: String in REQUIRED_HEADINGS:
 		var found: bool = false
 		for file_name: String in MANUSCRIPTS:
