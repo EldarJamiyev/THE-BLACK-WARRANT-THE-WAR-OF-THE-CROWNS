@@ -1,9 +1,12 @@
 # LXV — The Things a Title Cannot Decide
+
+> **Timeline boundary:** This volume is pre-Campaign Day 1 narrative material. Former post-opening Campaign Day numbers, first-eligible dates and runtime intervals are retired editorial staging labels, not in-world dates or future dispatches. Preserve every scene, choice branch, material detail and unresolved outcome in its existing order; no unchosen branch becomes canon, and nothing is narrated or dispatched after the game opens.
+
 ## Nine lives beneath the authority of an office
 
 **Status:** Nine conditional, three-stage character stories for existing characters. Nothing here becomes established history until its Godot dispatch is resolved by the player.
 
-**Runtime:** Existing `CampaignState.ten_character_story_state`, sovereign dispatch, Chronicle, Archive and save-version-6 paths. First eligible days: 370, 382, 394, 406, 418, 430, 442, 454 and 466. Each subsequent stage requires the player's presence at the character's existing seat and at least four more campaign days.
+**Runtime:** Existing `CampaignState.ten_character_story_state`, sovereign dispatch, Chronicle, Archive and save-version-6 paths. The nine story sequences are pre-Campaign Day 1 material at the characters' existing seats. Former first-eligible days 370–466 and four-day runtime intervals are retired; stage order and branch content remain unchanged.
 
 **Archive:** `ext_1084`.
 
