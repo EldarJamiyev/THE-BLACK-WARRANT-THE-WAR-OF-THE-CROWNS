@@ -281,12 +281,23 @@ func apply_preset(preset_idx: int) -> void:
 	sync_controls_from_settings(false)
 	_set_callout("Graphics Quality set to %s · Active profile: %s" % [AdaptiveGraphics.TIER_NAMES[clamped], AdaptiveGraphics.get_summary_badge()])
 
-func sync_controls_from_settings(align_runtime_upscaler: bool = false) -> void:
+func sync_controls_from_settings(align_runtime_profile: bool = false) -> void:
 	_syncing_ui = true
-	if align_runtime_upscaler and AdaptiveGraphics.active_instance != null and is_instance_valid(AdaptiveGraphics.active_instance):
-		var active_up: int = AdaptiveGraphics.UPSCALER_NAMES.find(AdaptiveGraphics.active_upscaler_label)
-		if active_up >= 0 and active_up <= 3 and GameSettings.upscaler_mode == 0:
-			GameSettings.upscaler_mode = active_up
+	if align_runtime_profile:
+		var eff_tier: int = AdaptiveGraphics.detected_tier if GameSettings.graphics_preset == 0 else GameSettings.graphics_preset
+		var prof: Dictionary = AdaptiveGraphics.get_profile_for_tier(eff_tier)
+		if GameSettings.graphics_preset == 0:
+			GameSettings.shadow_quality = clampi(int(prof.get("shadow_tier", 1)), 0, 2)
+			var resolved_up: int = clampi(int(prof.get("default_upscaler", 1)), 0, 3)
+			if AdaptiveGraphics.active_instance != null and is_instance_valid(AdaptiveGraphics.active_instance):
+				var active_up: int = AdaptiveGraphics.UPSCALER_NAMES.find(AdaptiveGraphics.active_upscaler_label)
+				if active_up >= 0 and active_up <= 3:
+					resolved_up = active_up
+			GameSettings.upscaler_mode = resolved_up
+		elif AdaptiveGraphics.active_instance != null and is_instance_valid(AdaptiveGraphics.active_instance) and GameSettings.upscaler_mode == 0:
+			var active_up2: int = AdaptiveGraphics.UPSCALER_NAMES.find(AdaptiveGraphics.active_upscaler_label)
+			if active_up2 >= 0 and active_up2 <= 3:
+				GameSettings.upscaler_mode = active_up2
 	if _opt_preset != null and is_instance_valid(_opt_preset):
 		_opt_preset.selected = clampi(GameSettings.graphics_preset, 0, _opt_preset.item_count - 1)
 	if _opt_upscaler != null and is_instance_valid(_opt_upscaler):

@@ -71,9 +71,25 @@ func test_settings_screen_bidirectional_preset_sync_and_live_fps_footer() -> voi
 	var prev_sh: int = GameSettings.shadow_quality
 	var prev_vsync: bool = GameSettings.vsync_enabled
 	var prev_drs: bool = GameSettings.adaptive_scaling_enabled
+	var prev_tier: int = AdaptiveGraphics.detected_tier
+
+	# Regression test (#24): Booting Settings in Auto (0) on Medium tier with stale shadow_quality=2 & upscaler=3
+	# must immediately align Shadow Quality, Upscaler, VSync & GameSettings to Auto->Medium (Medium 2048px / FSR 1.0).
+	AdaptiveGraphics.detected_tier = AdaptiveGraphics.TIER_MEDIUM
+	GameSettings.graphics_preset = 0
+	GameSettings.shadow_quality = 2
+	GameSettings.upscaler_mode = 3
 
 	var screen := SettingsScreen.new()
 	add_child(screen)
+
+	var boot_state: Dictionary = screen.get_dropdown_states()
+	assert_eq(int(boot_state["preset"]), 0, "Auto preset must select index 0 on initial open")
+	assert_eq(int(boot_state["shadows"]), 1, "Auto->Medium initial open must sync Shadow Quality dropdown to Medium (1), never stale High (2)")
+	assert_eq(int(boot_state["upscaler"]), 1, "Auto->Medium initial open must sync Upscaler dropdown to FSR 1.0 (1), never stale Native (3)")
+	assert_eq(int(boot_state["vsync"]), 0 if GameSettings.vsync_enabled else 1, "Auto initial open must sync VSync dropdown to GameSettings")
+	assert_eq(GameSettings.shadow_quality, 1, "Auto->Medium initial open must align GameSettings.shadow_quality to 1")
+	assert_eq(GameSettings.upscaler_mode, 1, "Auto->Medium initial open must align GameSettings.upscaler_mode to 1")
 
 	# Forward sync: apply_preset(1 = Low) must sync Preset, Upscaler, Shadows, and VSync dropdowns
 	screen.apply_preset(1)
@@ -107,6 +123,7 @@ func test_settings_screen_bidirectional_preset_sync_and_live_fps_footer() -> voi
 	assert_string_contains(footer_txt, "VRAM", "Settings footer must display live VRAM metric")
 
 	screen.free()
+	AdaptiveGraphics.detected_tier = prev_tier
 	GameSettings.graphics_preset = prev_preset
 	GameSettings.upscaler_mode = prev_up
 	GameSettings.shadow_quality = prev_sh
