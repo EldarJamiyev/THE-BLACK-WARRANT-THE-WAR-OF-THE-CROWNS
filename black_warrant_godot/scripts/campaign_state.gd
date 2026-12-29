@@ -411,10 +411,18 @@ func _on_new_day() -> void:
 	for d_line: String in world_dispatches:
 		add_chronicle(d_line)
 
-	# The generic sovereign dispatch modal is exclusive. Pending choices survive daily ticks.
+	# Ordinary player-driven campaign dispatches remain live after the opening.
+	_check_frontier_dispatches()
+	_offer_pre_campaign_story_dispatches()
+
+func _offer_pre_campaign_story_dispatches() -> void:
+	# Campaign Day 1 · 06:00 is the absolute end of authored history and the start of play.
+	# Older saves may retain pending story fields; they are preserved but never reopened.
+	if campaign_day >= CAMPAIGN_STORY_BOUNDARY_DAY:
+		return
+	# The shared authored-story dispatch modal is exclusive before the campaign opens.
 	if int(winter_broken_measures.get("pending_stage", -1)) >= 0 or int(five_accounts_state.get("pending_stage", -1)) >= 0 or _has_pending_ten_character_story() or int(aliya_salt_mire.get("pending_stage", -1)) >= 0:
 		return
-	_check_frontier_dispatches()
 	offer_halvar_reckoning_dispatch()
 	offer_eighth_measure_dispatch()
 	offer_valedorn_rivalry_dispatch()
@@ -625,6 +633,7 @@ func _offer_odran_nhal_dispatch() -> void:
 	})
 
 
+const CAMPAIGN_STORY_BOUNDARY_DAY: int = 1
 const HALVAR_RECKONING_FIRST_DAY: int = 15
 const HALVAR_RECKONING_STAGE_COUNT: int = 7
 const HALVAR_UNPARDONED_TOTAL: int = 15
@@ -4624,7 +4633,23 @@ func _cassian_inquiry_parley_reply() -> String:
 		return "Cassian studies the wording before answering: \"A family name can be damaged by a careless inference. Bring an authenticated record, not a repeated tale, and I will answer what the evidence actually proves.\""
 	return "Cassian looks from the two authenticated records to the sealed note. \"The figures are right: four instruments, 4,200 marks. The first pair—2,100—reaches presentation within thirty days unless it is extended. I thought the wool would clear through Rimegate; Hollen's paper never became the hard silver I needed, and the forty-two bales stayed in the loft. My warning about Merrin was separate. I told the council the Blackfen house was short of liquidity; that protected twelve thousand marks and the winter grain. It does not erase the letters I sent Nhal, and I will not pretend Merrin was part of that bargain.\" He does not offer a sworn confession or ask the House to decide the remedy before the evidence is examined."
 
+func _is_authored_story_choice(choice: Dictionary) -> bool:
+	var story_choice_keys: Array[String] = [
+		"halvar_stage", "eighth_measure_stage", "valedorn_rivalry_stage",
+		"four_ledgers_stage", "black_stair_rivalry_stage", "sanctuary_cold_war_stage",
+		"weir_ford_stage", "three_seal_crisis_stage", "silver_thaw_stage",
+		"six_character_cycle_stage", "winter_broken_measures_stage",
+		"ten_character_story_stage", "aliya_salt_mire_stage", "five_accounts_stage"
+	]
+	for key: String in story_choice_keys:
+		if choice.has(key):
+			return true
+	return false
+
 func resolve_dispatch_choice(choice: Dictionary) -> void:
+	# Ignore stale/pending story choices from pre-boundary saves; keep core gameplay choices active.
+	if campaign_day >= CAMPAIGN_STORY_BOUNDARY_DAY and _is_authored_story_choice(choice):
+		return
 	if choice.has("halvar_stage") and not _can_resolve_halvar_reckoning_choice(choice):
 		return
 	if choice.has("valedorn_rivalry_stage") and not _can_resolve_valedorn_rivalry_choice(choice):
