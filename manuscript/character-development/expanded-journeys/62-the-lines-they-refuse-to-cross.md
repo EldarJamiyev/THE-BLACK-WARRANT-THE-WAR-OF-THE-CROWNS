@@ -1,8 +1,11 @@
 # LXII — The Lines They Refuse to Cross
 
+> **Timeline boundary:** This volume is pre-Campaign Day 1 narrative material. Former post-opening Campaign Day numbers, first-eligible dates and runtime intervals are retired editorial staging labels, not in-world dates or future dispatches. Preserve every scene, choice branch, material detail and unresolved outcome in its existing order; no unchosen branch becomes canon, and nothing is narrated or dispatched after the game opens.
+
+
 **Story-cycle theme:** The price of holding a line  
 **Format:** Ten established characters · three stages each · thirty player decisions  
-**Chronology:** Campaign-contingent. Severan Korr's existing Day 41 Frostgate and Day 48 Greybridge milestones are retained; the other stories have later minimum eligibility days and may be delayed by location, pending events or player choice.  
+**Chronology:** All ten character arcs are retained as pre-Campaign Day 1 conditional material. Severan Korr's Day-41 Frostgate and Day-48 Greybridge anchors remain retrospective historical references; former post-opening eligibility days are retired.  
 **Runtime:** `black_warrant_godot/scripts/campaign_state.gd`, integrated through `CampaignState`  
 **Archive:** `ext_1081`  
 **Regression:** `black_warrant_godot/tests/test_ten_character_stories.gd`  
@@ -20,7 +23,7 @@ Every arc has three stages, three choices per stage and a persistent branch note
 
 ## Cycle order and progression
 
-The in-game sequence is deliberately serial. It offers the first unfinished arc only; it does not skip to a later character because the player is elsewhere. Each stage has an existing settlement gate. A stage is not offered until both its minimum campaign day and the required location are reached. If the player arrives later, the story waits; it does not create a retroactive historical interruption.
+The authored sequence remains deliberately serial and retains its existing settlement order, but it is no longer offered as a post-opening game chain. Former minimum campaign-day and location-gate requirements are retired; branch order and unresolved alternatives remain in the manuscript.
 
 | Order | Character | First eligible day | Existing location sequence |
 |---:|---|---:|---|
