@@ -479,7 +479,7 @@ func _check_frontier_dispatches() -> void:
 				]
 			})
 		5:
-			_offer_cassian_inquiry_dispatch()
+			# Retired pre-opening Cassian story trigger; preserve its evidence and archive data.
 		6:
 			speed = 0
 			dispatch_offered.emit({
@@ -528,7 +528,7 @@ func _check_frontier_dispatches() -> void:
 							]
 						})
 		8:
-			_offer_cassian_inquiry_dispatch()
+			# Retired pre-opening Cassian story trigger; preserve its evidence and archive data.
 		9:
 			speed = 0
 			dispatch_offered.emit({
@@ -556,7 +556,7 @@ func _check_frontier_dispatches() -> void:
 				]
 			})
 		11:
-			_offer_cassian_inquiry_dispatch()
+			# Retired pre-opening Cassian story trigger; preserve its evidence and archive data.
 		12:
 			speed = 0
 			dispatch_offered.emit({
@@ -573,9 +573,9 @@ func _check_frontier_dispatches() -> void:
 
 
 		13:
-			_offer_iron_trinity_dispatch()
+			# Retired pre-opening Iron Trinity story trigger.
 		14:
-			_offer_odran_nhal_dispatch()
+			# Retired pre-opening Counter-Watch story trigger.
 
 func _offer_iron_trinity_dispatch() -> void:
 	if not str(rivalry_state.get("response", "")).is_empty():
@@ -4639,7 +4639,8 @@ func _is_authored_story_choice(choice: Dictionary) -> bool:
 		"four_ledgers_stage", "black_stair_rivalry_stage", "sanctuary_cold_war_stage",
 		"weir_ford_stage", "three_seal_crisis_stage", "silver_thaw_stage",
 		"six_character_cycle_stage", "winter_broken_measures_stage",
-		"ten_character_story_stage", "aliya_salt_mire_stage", "five_accounts_stage"
+		"ten_character_story_stage", "aliya_salt_mire_stage", "five_accounts_stage",
+		"cassian_evidence", "rivalry_choice", "odran_nhal_choice"
 	]
 	for key: String in story_choice_keys:
 		if choice.has(key):
