@@ -244,3 +244,14 @@ The six histories connect independent records by their evidentiary limits, not b
 - **Regression:** `black_warrant_godot/tests/test_dossier_archive_integrity.gd` verifies the public Archive record, all ten dossier back-links, the five history cycles, protected Cassian-evidence exclusion and Rhela's source-backed biography.
 
 Volume LXVIII is retrospective biography and interconnected past-history only. It does not add scenes, present-day encounters, quests, missions, campaign dispatches, locations, campaign-state fields or Chronicle mutations. The dossier book already renders linked Archive records through `archiveRecordIds`; no parallel UI or story controller is introduced. Cassian's specific protected inquiry remains under its existing confidential evidence gate. Save version remains 6.
+
+
+## Volume LXIX — The Oaths They Carry
+
+- **Authoritative historical collection:** \`manuscript/character-development/expanded-journeys/69-the-oaths-they-carry.md\`
+- **Public in-game Archive:** \`black_warrant_godot/data/story_cards.json\` (ext_1093; recordKind \`historical-biography\`)
+- **Dossier biographies and links:** \`black_warrant_godot/data/characters.json\` (Bastian Harrow, Corvin Garamov, Rovan III, Amara Garam, Berric Kest, Tavren Sarven and Edran Sarven)
+- **Evidence-gated authorial biography:** Zarek Shivergaol remains hidden under the existing two-fragment plus independent Rimegard duty-return identification threshold. His name is not in ext_1093, its entityIds or any dossier back-link.
+- **Regression:** \`black_warrant_godot/tests/test_dossier_archive_integrity.gd\`; supporting card-count assertions in \`test_six_ledgers_beneath_the_crown.gd\` and \`test_eldar_canon.gd\`.
+
+This is retrospective biography only. Haldor Skarn's 14,390-word Chapter 28 is already complete; the three remaining Peak Six full-length manuscripts are Berric Kest, Tavren Sarven and Edran Sarven. No scene, present-day encounter, quest, mission, campaign dispatch, location, relationship delta, NPC starting memory, resource, legal state or save-schema change is introduced. The existing dossier book renders ext_1093 through archiveRecordIds. SAVE_VERSION remains 6.
