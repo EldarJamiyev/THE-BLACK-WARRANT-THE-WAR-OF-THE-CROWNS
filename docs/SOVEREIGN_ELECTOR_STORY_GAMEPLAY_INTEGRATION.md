@@ -1,6 +1,9 @@
 # Sovereign & Elector Story/Gameplay Integration
 
-**Status:** Implemented on the sovereign-elector-character-integration branch; CI validation pending.  
+> **Campaign Day 1 boundary:** This file's conditional post-opening campaign scenarios are preserved verbatim as non-canonical authorial archive/design reference only. King Aldric III's death at Campaign Day 1 ends the authored historical story and begins the game. None of these draft branches is treated as pre-Day-1 history, delivered as a post-opening authored scene, or dispatched by the live game. No content or possible branch is deleted; outcomes remain unresolved.
+
+
+**Status:** Preserved legacy integration reference; its authored post-opening story arcs are retired from live dispatch. Existing biographies, political boundaries and Archive material remain intact.  
 **Scope:** Seven constituent imperial rulers, Valedorn's incumbent Queen, and all seven Electors.  
 **Canonical story source:** [Volume XL — The Sovereign Debts and Seven Electoral Vows](../manuscript/character-development/expanded-journeys/40-the-sovereign-debts-and-seven-electoral-vows.md).
 

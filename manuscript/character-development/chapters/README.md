@@ -35,7 +35,7 @@ A chapter is registered as complete only when its current file exists on main, e
 | [23 — Ysabet Marlowe — The Silver Before Winter](./23-ysabet-marlowe-the-silver-before-winter.md) | Ysabet Marlowe | 11,654 | complete |
 | [24 — Serella Garamov — The Hours the Register Cannot Hold](./24-serella-the-hours-the-register-cannot-hold.md) | Serella Garamov | 13,465 | complete |
 | [25 — Ser Kael Draven — The Measure Before the Charge](./25-kael-draven-the-measure-before-the-charge.md) | Kael Draven | 16,999 | complete |
-| [26 — Rhela Taryn — The Boundary Under Snow](./26-rhela-taryn-the-boundary-under-snow.md) | Rhela Taryn | 13,346 | complete |
+| [26 — Rhela Taryn — The Boundary Under Snow](./26-rhela-taryn-the-boundary-under-snow.md) | Rhela Taryn | 13,408 | complete |
 | [27 — Ilyan Serat — The Price of a Final Word](./27-ilyan-serat-the-price-of-a-final-word.md) | Ilyan Serat | 11,305 | complete |
 | [28 — Jarl Haldor Skarn — The Harbour That Remains Open](./28-haldor-skarn-the-harbour-that-remains-open.md) | Jarl Haldor Skarn | 14,390 | complete |
 
@@ -97,7 +97,7 @@ Counts use whitespace-separated tokens in the current Markdown files, including 
 
 ## Rhela Taryn — The Boundary Under Snow
 
-[26 — The Boundary Under Snow](./26-rhela-taryn-the-boundary-under-snow.md) is a 13,346-word third-person-limited campaign-period viewpoint chapter for Rhela Taryn. It develops the Troutmarket landing dispute through attributed household mandates, imperfect seasonal records, a withdrawn witness statement, a real but bounded former bond with Edran Sarven, an unnamed appeal authority, a limited hearing and a partial procedural result. It does not resolve the full customary-use claim, restore a particular receiving hour, turn Rhela into a judge or commander, extend her Ordel mandate beyond Troutmarket, or establish a current romance. The chapter adds no new NPC, office, force, treaty, land transfer, road, casualty, relationship score or fixed campaign outcome.
+[26 — The Boundary Under Snow](./26-rhela-taryn-the-boundary-under-snow.md) is a 13,408-word third-person-limited campaign-period viewpoint chapter for Rhela Taryn. It develops the Troutmarket landing dispute through attributed household mandates, imperfect seasonal records, a withdrawn witness statement, a real but bounded former bond with Edran Sarven, an unnamed appeal authority, a limited hearing and a partial procedural result. It does not resolve the full customary-use claim, restore a particular receiving hour, turn Rhela into a judge or commander, extend her Ordel mandate beyond Troutmarket, or establish a current romance. The chapter adds no new NPC, office, force, treaty, land transfer, road, casualty, relationship score or fixed campaign outcome.
 
 **Peak Six manuscript status:** Rhela's Chapter 26, Ilyan's Chapter 27 and Haldor's Chapter 28 are complete and registered. Three Peak Six full-length viewpoint manuscripts remain outstanding; their existing vignettes and bibles are not counted as chapters.
 

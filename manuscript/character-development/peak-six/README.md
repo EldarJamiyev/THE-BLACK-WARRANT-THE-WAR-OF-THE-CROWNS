@@ -56,7 +56,7 @@ The six original vignettes and six Volume XL scenes are third-person-limited, pr
 - The Peak Six integration test is included in the package test command. Event-registry expectations have been revised for 493 authored events, 23 authored arcs, 27 total arc chains and a 521-event deck.
 
 ### Remaining completion gates
-- **Four full biographical manuscripts remain incomplete.** Rhela Taryn's 13,346-word viewpoint manuscript is registered as Chapter 26, and Ilyan Serat's 11,305-word pre-campaign viewpoint manuscript is registered as Chapter 27; the other four characters still require individually authored chapters exceeding 10,001 words. The bibles, original vignettes and Volume XL remain supporting canon, not substitutes for those manuscripts.
+- **Four full biographical manuscripts remain incomplete.** Rhela Taryn's 13,408-word viewpoint manuscript is registered as Chapter 26, and Ilyan Serat's 11,305-word pre-campaign viewpoint manuscript is registered as Chapter 27; the other four characters still require individually authored chapters exceeding 10,001 words. The bibles, original vignettes and Volume XL remain supporting canon, not substitutes for those manuscripts.
 - The six individual campaign arcs are imported into the live authored-event expansion: 18 three-choice stages, six branch-dependent chains, personal consequences, directed NPC deltas and Chronicle entries. These are conditional gameplay dilemmas, not prewritten campaign memories.
 - The new portrait assets are functional original vector illustrations. A final visual-art review against the repository's cinematic semi-realistic concept-art direction remains outstanding.
 - A green, current run of lint, the full automated test suite, build and end-to-end validation has not been recorded in this ledger. Do not treat source edits or test definitions as proof that those commands passed.
@@ -71,7 +71,7 @@ The six Peak Six characters now have a second authored scene each, focused on or
 
 The five conditional arcs in [Volume XXXIX — The Crowns at the Threshold](../expanded-journeys/39-the-crowns-at-the-threshold.md) and the six Peak Six arcs are wired into the existing authored-event expansion. Together they add 33 authored stages and 99 choices, retaining existing branch flags, NPC consequences, Chronicle entries and save/load paths. No parallel quest system, new population, office, settlement, force or campaign outcome is created.
 
-Rhela's 13,346-word Chapter 26, Ilyan's 11,305-word Chapter 27 and Haldor's 14,390-word Chapter 28 are complete and registered. Three Peak Six long-form manuscripts remain the outstanding editorial gate.
+Rhela's 13,408-word Chapter 26, Ilyan's 11,305-word Chapter 27 and Haldor's 14,390-word Chapter 28 are complete and registered. Three Peak Six long-form manuscripts remain the outstanding editorial gate.
 
 ## Full-length viewpoint completion — Ilyan Serat
 

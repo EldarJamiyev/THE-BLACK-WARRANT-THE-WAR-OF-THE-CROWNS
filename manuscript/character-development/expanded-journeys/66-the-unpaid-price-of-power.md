@@ -1,10 +1,11 @@
 # LXVI — The Unpaid Price of Power
-## Ten lives beneath ten institutions
+
+> **Campaign Day 1 boundary:** The historical story ends at Campaign Day 1 · Late Autumn · 06:00, when King Aldric III dies and the game begins. This conditional story/design material is preserved in full as an authorial archive, not established in-world history. Former post-opening Campaign Day numbers and runtime intervals are retired; no scene, branch or choice from this volume is narrated, unlocked or resolved as authored story after Day 1. Do not invent a pre-opening occurrence or make an unchosen branch canon. The game continues through player-directed simulation.## Ten lives beneath ten institutions
 
 **Manuscript type:** Conditional, player-contingent campaign story cycle; ten existing characters, three decisions each.
-**Chronology:** First eligible on Campaign Days 478–586, after the existing Volume LXV window. Each later decision waits at least four campaign days after the player's previous choice.
-**Status:** New development material. No scene is a pre-campaign memory, completed historical event, finding, payment, delivery or predetermined outcome.
-**Runtime:** Existing Godot `CampaignState.ten_character_story_state`, location-gated dispatch, Chronicle, Archive, pending-choice validation and save-version-6 path.
+**Chronology:** Pre-Campaign Day 1 conditional story material, following the Volume LXV sequence. Former Campaign Days 478–586 and four-day runtime intervals are retired staging labels; exact historical dates remain unassigned.
+**Status:** Non-canonical authorial design/archive material. No scene is a completed historical event, finding, payment, delivery or predetermined outcome, and none is dispatched after Campaign Day 1.
+**Former runtime:** Existing Godot `CampaignState.ten_character_story_state`, location-gated dispatch, Chronicle, Archive, pending-choice validation and save-version-6 path are retained for compatibility only; no dispatch occurs after Campaign Day 1.
 **Archive:** `ext_1085`.
 
 The stories ask what happens when a powerful institution has made a promise but the people carrying its cost have not been counted. They are connected by the consequences of administration, not by a hidden mastermind. Each character retains an independent objective, bounded office, distinct voice and the right to make a defensible decision that may still fail.

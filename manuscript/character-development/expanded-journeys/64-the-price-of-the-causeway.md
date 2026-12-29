@@ -1,7 +1,8 @@
 # LXIV — The Price of the Causeway
-## Ten Lives Under One Winter Measure
 
-**Status:** New authored character development and a conditional campaign story. It does not rewrite pre-campaign history. Its choices become campaign history only when the player reaches the existing locations and resolves the existing Godot dispatch.
+> **Campaign Day 1 boundary:** The historical story ends at Campaign Day 1 · Late Autumn · 06:00, when King Aldric III dies and the game begins. This conditional story/design material is preserved in full as an authorial archive, not established in-world history. Former post-opening Campaign Day numbers and runtime intervals are retired; no scene, branch or choice from this volume is narrated, unlocked or resolved as authored story after Day 1. Do not invent a pre-opening occurrence or make an unchosen branch canon. The game continues through player-directed simulation.## Ten Lives Under One Winter Measure
+
+**Status:** Conditional authorial story archive, not established history. Former Godot dispatch choices are not offered after Campaign Day 1; no branch outcome is fixed.
 
 **Runtime:** `black_warrant_godot/scripts/campaign_state.gd`, existing `ten_character_story_state` controller, arc `causeway_price`; Archive `ext_1083`; save version 6.
 
@@ -255,7 +256,7 @@ An intelligent opponent could exploit delayed movement or a visible standard, bu
 
 This is an ensemble arc in the existing dispatch system, not a new simulation subsystem.
 
-- **Time:** First eligible no earlier than Day 358 at Grimwater; subsequent stages require at least four campaign days after the prior player decision and the correct existing location.
+- **Time:** The three scenes remain pre-Campaign Day 1 in their existing location order. Former Day-358 and four-day eligibility gates are retired; no exact historical dates are added.
 - **Money:** All nine choices cost zero SM. Benedict does not authorize expenditure; Ysabet remains treasury authority.
 - **Material:** No grain, fodder, timber, iron, arrows, bows, horses, armour, tools or repaired equipment is added. Existing stock targets remain targets.
 - **Information:** Each report distinguishes direct observation, estimate and unknown. One crossing's inspection cannot certify another.

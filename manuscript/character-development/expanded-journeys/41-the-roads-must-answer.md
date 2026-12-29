@@ -1,5 +1,8 @@
 # XLI — The Roads Must Answer
 
+> **Timeline boundary:** This volume is pre-Campaign Day 1 narrative material. Former post-opening Campaign Day numbers, first-eligible dates and runtime intervals are retired editorial staging labels, not in-world dates or future dispatches. Preserve every scene, choice branch, material detail and unresolved outcome in its existing order; no unchosen branch becomes canon, and nothing is narrated or dispatched after the game opens.
+
+
 ## Regional lives, working corridors and the cost of a public promise
 
 **Status:** Supplementary, canon-bounded story cycle for existing characters and existing polities. The ten regional arcs below are conditional campaign material, not events that have already happened. Their authored prose is available as reference; NPC memory changes only after a player-selected event branch passes through the existing campaign engine.

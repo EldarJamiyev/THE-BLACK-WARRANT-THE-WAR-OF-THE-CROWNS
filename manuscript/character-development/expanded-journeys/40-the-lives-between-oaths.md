@@ -1,5 +1,8 @@
 # XL — The Lives Between Oaths
 
+> **Timeline boundary:** This volume is pre-Campaign Day 1 narrative material. Former post-opening Campaign Day numbers, first-eligible dates and runtime intervals are retired editorial staging labels, not in-world dates or future dispatches. Preserve every scene, choice branch, material detail and unresolved outcome in its existing order; no unchosen branch becomes canon, and nothing is narrated or dispatched after the game opens.
+
+
 **Manuscript type:** Supplemental pre-campaign, third-person-limited character cycle  
 **Characters:** Ilyan Serat, Jarl Haldor Skarn, Rhela Taryn, Berric Kest, Tavren Sarven and Edran Sarven  
 **Chronology:** Before Campaign Day 1; exact dates and unassigned ages remain open  

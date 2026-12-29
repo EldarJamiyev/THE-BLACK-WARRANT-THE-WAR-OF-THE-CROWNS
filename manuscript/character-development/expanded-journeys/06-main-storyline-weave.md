@@ -1,6 +1,9 @@
 # Expanded Main Storyline Weave — The War of the Crowns as a Human Consequence Network
 
-**Status:** Campaign architecture and authoring direction, not a fixed ending or pre-written outcome. The player retains control of adjudications, alliances, recognition, military escalation and the fate of the claimants. The story should be capable of producing several defensible political futures rather than funneling every path toward one authorial coronation.
+> **Campaign Day 1 boundary:** This file's conditional post-opening campaign scenarios are preserved verbatim as non-canonical authorial archive/design reference only. King Aldric III's death at Campaign Day 1 ends the authored historical story and begins the game. None of these draft branches is treated as pre-Day-1 history, delivered as a post-opening authored scene, or dispatched by the live game. No content or possible branch is deleted; outcomes remain unresolved.
+
+
+**Status:** Non-canonical campaign architecture and authoring reference, not a fixed ending or live post-opening story. Its conditional outcomes remain unresolved and none is dispatched or narrated after Campaign Day 1. The story should be capable of producing several defensible political futures rather than funneling every path toward one authorial coronation.
 
 ## 1. The story's governing principle
 

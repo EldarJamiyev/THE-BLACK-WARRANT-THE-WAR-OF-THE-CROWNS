@@ -1,6 +1,9 @@
 # Supplementary Story Cycle XXIX — The Four Pillars of the Domain
 
-**Status:** Canon-bounded, author-only story-cycle architecture for the four new Garamov Domain characters. This is not a completed viewpoint chapter and does not determine player outcomes.
+> **Campaign Day 1 boundary:** This file's conditional post-opening campaign scenarios are preserved verbatim as non-canonical authorial archive/design reference only. King Aldric III's death at Campaign Day 1 ends the authored historical story and begins the game. None of these draft branches is treated as pre-Day-1 history, delivered as a post-opening authored scene, or dispatched by the live game. No content or possible branch is deleted; outcomes remain unresolved.
+
+
+**Status:** Canon-bounded, author-only scenario archive for the four Garamov Domain characters. This is not a completed viewpoint chapter, a pre-Day-1 event record or a live post-opening story, and does not determine player outcomes.
 **Campaign frame:** Day 1 opens at Blackthorne Keep in late autumn. All four characters begin at their registered locations. Choices and later events determine what happens; no crisis below is pre-resolved.
 
 ## 1. Aveline Dorr — The Petition Which Reached the Keep

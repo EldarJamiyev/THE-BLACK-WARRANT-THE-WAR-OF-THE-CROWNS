@@ -1,12 +1,13 @@
 # Volume LVI — The Three-Seal Crisis
 
+> **Campaign Day 1 boundary:** The historical story ends at Campaign Day 1 · Late Autumn · 06:00, when King Aldric III dies and the game begins. This conditional story/design material is preserved in full as an authorial archive, not established in-world history. Former post-opening Campaign Day numbers and runtime intervals are retired; no scene, branch or choice from this volume is narrated, unlocked or resolved as authored story after Day 1. Do not invent a pre-opening occurrence or make an unchosen branch canon. The game continues through player-directed simulation.
 ## Three authorities, one packet, no common jurisdiction
 
 **Story type:** Conditional campaign architecture and sovereign relationship development  
 **Characters:** Empress Maelin Thornhart, Grand Duke Othmar of Veyrmark and Pontiff-King Aurelian IX, with their existing custodians and advisers  
-**Runtime:** Three player-contingent Godot dispatches; first eligible on Campaign Day 161; later stages no sooner than fourteen campaign days after the preceding choice  
+**Former runtime:** Three player-contingent Godot dispatches; the former Day-161 trigger and fourteen-day runtime intervals are retired. All three scenes are pre-opening conditional material.  
 **Locations:** Existing Thornhall Guest-Right wayhouse, Silvercross and Lumenhold  
-**Status:** New campaign events, not pre-campaign memories or completed legal findings
+**Status:** Conditional authorial scenario archive only; no post-opening event, legal finding or branch outcome is established.
 
 ---
 
@@ -36,7 +37,7 @@ Maelin refuses to let the courier's need for shelter become proof that the cover
 
 A seal can be genuine on the document to which it was affixed and still fail to support a later summary. A clerk's copy can preserve a true clause while omitting its limitation. A custody receipt may show who received a paper without proving who wrote it. The first task is to keep the instruments distinct long enough to learn what each one actually says.
 
-**Player decision — Campaign Day 161 or later:**
+**Pre-opening conditional decision sequence (former Day-161 trigger retired):**
 
 1. Preserve each original under its own witnessed custody. Originals stay with their issuing custodians; witnessed copies may be compared.
 2. Request neutral collation of certified copies at Silvercross. The request does not transfer originals, open a road or create safe-conduct.
@@ -88,8 +89,8 @@ The chain closes with the chosen protocol recorded. The cover sheet's authorship
 
 ## Runtime and continuity contract
 
-- The first dispatch is unavailable before Campaign Day 161 and waits until the earlier Aurelian IX–Halric Sorne sanctuary chain has been resolved. It also waits behind any other pending campaign dispatch.
-- Stages II and III are each delayed by at least fourteen campaign days after the player's preceding choice. Couriers travel through the existing information flow; no one is teleported between Thornhall, Silvercross, Lumenhold or Blackthorne.
+- The first scene retains its authored predecessor relationship to the Aurelian IX–Halric Sorne sanctuary sequence; its former Day-161 dispatch gate is retired. It also waits behind any other pending campaign dispatch.
+- Stages II and III retain their authored order and separation; former fourteen-campaign-day runtime intervals are retired. Couriers travel through the existing information flow; no one is teleported between Thornhall, Silvercross, Lumenhold or Blackthorne.
 - The existing generic dispatch modal presents all three choices per stage. CampaignState records the selected choice, day and bounded obligation ledger. No separate quest, relationship, memory or UI system is added.
 - The existing Court/parley system exposes stage-aware answers from Maelin, Othmar and Aurelian when the player asks about three_seal_crisis.
 - The three instruments remain distinct. Guest Right is not safe-conduct; safe-conduct is not sanctuary; sanctuary is not political recognition. A seal authenticates only what its issuing authority and supported custody allow.

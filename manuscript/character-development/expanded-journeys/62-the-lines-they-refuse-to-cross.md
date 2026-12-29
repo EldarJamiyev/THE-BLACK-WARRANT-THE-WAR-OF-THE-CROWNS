@@ -1,9 +1,10 @@
 # LXII — The Lines They Refuse to Cross
 
+> **Campaign Day 1 boundary:** The historical story ends at Campaign Day 1 · Late Autumn · 06:00, when King Aldric III dies and the game begins. This conditional story/design material is preserved in full as an authorial archive, not established in-world history. Former post-opening Campaign Day numbers and runtime intervals are retired; no scene, branch or choice from this volume is narrated, unlocked or resolved as authored story after Day 1. Do not invent a pre-opening occurrence or make an unchosen branch canon. The game continues through player-directed simulation.
 **Story-cycle theme:** The price of holding a line  
 **Format:** Ten established characters · three stages each · thirty player decisions  
-**Chronology:** Campaign-contingent. Severan Korr's existing Day 41 Frostgate and Day 48 Greybridge milestones are retained; the other stories have later minimum eligibility days and may be delayed by location, pending events or player choice.  
-**Runtime:** `black_warrant_godot/scripts/campaign_state.gd`, integrated through `CampaignState`  
+**Chronology:** No in-world dates are assigned to these ten conditional story arcs. Severan Korr's former Day-41 Frostgate and Day-48 Greybridge labels are retired staging references; no post-opening authored events are established.  
+**Former runtime:** `black_warrant_godot/scripts/campaign_state.gd` and `CampaignState` remain compatibility/design references only; the story is not dispatched after Campaign Day 1.  
 **Archive:** `ext_1081`  
 **Regression:** `black_warrant_godot/tests/test_ten_character_stories.gd`  
 **Save schema:** Existing version 6; no version bump.
@@ -20,7 +21,7 @@ Every arc has three stages, three choices per stage and a persistent branch note
 
 ## Cycle order and progression
 
-The in-game sequence is deliberately serial. It offers the first unfinished arc only; it does not skip to a later character because the player is elsewhere. Each stage has an existing settlement gate. A stage is not offered until both its minimum campaign day and the required location are reached. If the player arrives later, the story waits; it does not create a retroactive historical interruption.
+The authored sequence remains deliberately serial and retains its existing settlement order, but it is no longer offered as a post-opening game chain. Former minimum campaign-day and location-gate requirements are retired; branch order and unresolved alternatives remain in the manuscript.
 
 | Order | Character | First eligible day | Existing location sequence |
 |---:|---|---:|---|

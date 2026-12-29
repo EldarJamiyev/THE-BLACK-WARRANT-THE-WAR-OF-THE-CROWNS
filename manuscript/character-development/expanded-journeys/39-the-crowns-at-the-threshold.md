@@ -1,9 +1,12 @@
 # XXXIX — The Crowns at the Threshold
 
+> **Timeline boundary:** This volume is pre-Campaign Day 1 narrative material. Former post-opening Campaign Day numbers, first-eligible dates and runtime intervals are retired editorial staging labels, not in-world dates or future dispatches. Preserve every scene, choice branch, material detail and unresolved outcome in its existing order; no unchosen branch becomes canon, and nothing is narrated or dispatched after the game opens.
+
+
 **Manuscript type:** Conditional campaign companion cycle; fifteen scene-ready stage treatments across five three-stage story arcs  
-**Chronology:** Player-contingent after Campaign Day 1 · Late Autumn · 06:00 (Dawn Watch); no scene is a fixed historical event until its campaign dilemma is selected and resolved  
+**Chronology:** Pre-Campaign Day 1, before Late Autumn · 06:00 (Dawn Watch); all five arcs remain conditional pre-opening story architecture, and no scene is a fixed historical event unless independently established by the pre-opening canon.  
 **Scope:** The seven-character Garamov ensemble; Rovan III and Torvan Keld; Roderic Vael and the limits of central order; Isolde Valemont, Maerwynn Solmere and Kerran Vale; Veyra Sorn, Lucien Veyne and Odran Voss; the lawful interfaces between Blackthorne, Frostgate, Rimegard, Valedorn and Blackfen  
-**Status:** Authorial scene guidance for the existing campaign event engine. These passages are not pre-campaign biography, automatic NPC memory, a new treaty, a completed audience, a judicial finding, a claimant recognition or a predetermined campaign outcome.
+**Status:** Authorial pre-opening scene guidance; the former post-Day-1 campaign-event triggers are retired. These passages are not pre-campaign biography, automatic NPC memory, a new treaty, a completed audience, a judicial finding, a claimant recognition or a predetermined campaign outcome.
 
 ---
 

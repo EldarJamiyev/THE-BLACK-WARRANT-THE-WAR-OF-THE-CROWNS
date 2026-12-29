@@ -1,11 +1,12 @@
 # Volume LIV — The Question Beneath the Sanctuary
 
+> **Campaign Day 1 boundary:** The historical story ends at Campaign Day 1 · Late Autumn · 06:00, when King Aldric III dies and the game begins. This conditional story/design material is preserved in full as an authorial archive, not established in-world history. Former post-opening Campaign Day numbers and runtime intervals are retired; no scene, branch or choice from this volume is narrated, unlocked or resolved as authored story after Day 1. Do not invent a pre-opening occurrence or make an unchosen branch canon. The game continues through player-directed simulation.
 **Story type:** Conditional campaign architecture and relationship development  
 **Characters:** Pontiff-King Aurelian IX and First Justiciar Halric Sorne  
-**Runtime:** Three player-contingent Godot dispatches; first eligible on Campaign Day 116  
+**Placement:** Three conditional pre-opening scenes in the existing order; the former Campaign Day-116 dispatch trigger is retired.  
 **Archive:** `ext_1073`  
-**Chronology:** Campaign Day 116 onward, with later stages separated by at least fifteen campaign days after the preceding decision  
-**Status:** Proposed campaign history until the player receives and resolves each dispatch
+**Chronology:** Before Campaign Day 1; exact dates unassigned. The former Day-116 and fifteen-campaign-day runtime intervals are retired staging labels.  
+**Status:** Conditional pre-opening story architecture; no branch is treated as fixed history without independent pre-opening canon evidence.
 
 ## 1. Core conflict
 

@@ -1,6 +1,6 @@
 # The Peak Six — Character Bibles and Journeys
 
-**Editorial status:** Canonical character foundations and provisional biography. These records add the six original characters; they are not a substitute for full-length viewpoint manuscripts. Rhela's completed 13,346-word Chapter 26 and Ilyan's completed 11,305-word Chapter 27 are registered; the other four Peak Six viewpoint manuscripts remain outstanding. Newly introduced details in this volume are proposed additions to the established world, not retroactive facts about prior characters.
+**Editorial status:** Canonical character foundations and provisional biography. These records add the six original characters; they are not a substitute for full-length viewpoint manuscripts. Rhela's completed 13,408-word Chapter 26 and Ilyan's completed 11,305-word Chapter 27 are registered; the other four Peak Six viewpoint manuscripts remain outstanding. Newly introduced details in this volume are proposed additions to the established world, not retroactive facts about prior characters.
 
 ---
 

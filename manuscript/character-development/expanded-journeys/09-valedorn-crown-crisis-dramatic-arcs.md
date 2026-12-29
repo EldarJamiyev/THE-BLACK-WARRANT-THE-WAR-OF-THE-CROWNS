@@ -1,6 +1,9 @@
 # Expanded Character Journeys IX — Valedorn, the Crown Crisis and the Electors
 
-**Status:** Canon-bounded future-campaign story material and source-aware historical treatment. Every living character's proposed choice remains open to play. Aldric III and Marielle Valemont are deceased historical figures; this volume grants them no posthumous agency, new private thoughts, secret heirs or unrecorded actions.
+> **Timeline boundary:** The historical story ends at Campaign Day 1 · Late Autumn · 06:00. This Valedorn succession-crisis scenario archive is preserved in full because its premise depends on Aldric III's death. Its conditional branches are not pre-Day-1 historical events and are never delivered as authored post-opening story.
+
+
+**Status:** Non-canonical authorial scenario/design reference and source-aware character material, not a completed historical chapter or live post-opening story. Every living character's proposed choice remains unresolved. Aldric III and Marielle Valemont are deceased historical figures; this volume grants them no posthumous agency, new private thoughts, secret heirs or unrecorded actions.
 
 Valedorn's story must be a contest over what can be proved, who has authority to decide, and whether political recognition can survive the needs of people who live beneath the institutions. No single claimant, intelligence network, document or hidden patron explains every event. The palace, court, church, guilds, western houses, neutral bridge-state and rural coalition have independent interests.
 
