@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "total": 1086,
+  "total": 1092,
   "cards": [
     {
       "id": 1,
@@ -12242,7 +12242,7 @@
       "title": "Edran Sarven — Identity Register",
       "type": "Character Register Entry",
       "keys": "edran_sarven, Edran Sarven, warrior heir, Eastern Steppe Empire, Ordu-Tengir",
-      "entry": "IDENTITY REGISTER — EDRAN SARVEN.\n\nEdran Sarven is entered in the gameplay character register as Elder Son of House Sarven · The Heir of Two Fires. The record identifies the character's role as warrior heir within Eastern Steppe Empire, with a current registered seat at Ordu-Tengir. The register records the person's current location as Ordu-Tengir. Recorded office specialisms: Elder Son of House Sarven office; Eastern Steppe Empire service; Campaign Day 1 responsibilities.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entry": "IDENTITY REGISTER — EDRAN SARVEN.\n\nEdran Sarven is entered in the gameplay character register as Elder Son of House Sarven · The Heir of Two Fires. The record identifies the character's role as warrior heir within Eastern Steppe Empire, with a current registered seat at Ordu-Tengir. The register records the person's current location as Ordu-Tengir. Recorded office specialisms: Elder Son of House Sarven office; Eastern Steppe Empire service; Campaign Day 1 responsibilities.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A companion pre-campaign biography and historical account is linked as ext_1090. This identity register remains authoritative for office, polity and registered seat; the companion does not alter campaign state. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
       "entityIds": [
         "edran_sarven"
       ],
@@ -12257,7 +12257,7 @@
       "title": "Great Khan Arslan Temur — Identity Register",
       "type": "Character Register Entry",
       "keys": "arslan_temur, Great Khan Arslan Temur, ruler, Eastern Steppe Empire, Ordu-Tengir",
-      "entry": "IDENTITY REGISTER — GREAT KHAN ARSLAN TEMUR.\n\nGreat Khan Arslan Temur is entered in the gameplay character register as Great Khan of the Eastern Steppe Empire. The record identifies the character's role as ruler within Eastern Steppe Empire, with a current registered seat at Ordu-Tengir. The register records the person's current location as Ordu-Tengir. Recorded office specialisms: Sovereign governance; Territorial administration; Diplomacy.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entry": "IDENTITY REGISTER — GREAT KHAN ARSLAN TEMUR.\n\nGreat Khan Arslan Temur is entered in the gameplay character register as Great Khan of the Eastern Steppe Empire. The record identifies the character's role as ruler within Eastern Steppe Empire, with a current registered seat at Ordu-Tengir. The register records the person's current location as Ordu-Tengir. Recorded office specialisms: Sovereign governance; Territorial administration; Diplomacy.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A companion pre-campaign biography and historical account is linked as ext_1089. This identity register remains authoritative for office, polity and registered seat; the companion does not alter campaign state. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
       "entityIds": [
         "arslan_temur"
       ],
@@ -12317,7 +12317,7 @@
       "title": "High Steward Cassander Ordel — Identity Register",
       "type": "Character Register Entry",
       "keys": "cassander_ordel, High Steward Cassander Ordel, steward, Ordel River Empire, Tiravel",
-      "entry": "IDENTITY REGISTER — HIGH STEWARD CASSANDER ORDEL.\n\nHigh Steward Cassander Ordel is entered in the gameplay character register as Imperial High Steward · Brother to Empress Talia Ordel. The record identifies the character's role as steward within Ordel River Empire, with a current registered seat at Tiravel. The register records the person's current location as Tiravel. Recorded office specialisms: Estate administration; Resource accounting; Household governance.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entry": "IDENTITY REGISTER — HIGH STEWARD CASSANDER ORDEL.\n\nHigh Steward Cassander Ordel is entered in the gameplay character register as Imperial High Steward · Brother to Empress Talia Ordel. The record identifies the character's role as steward within Ordel River Empire, with a current registered seat at Tiravel. The register records the person's current location as Tiravel. Recorded office specialisms: Estate administration; Resource accounting; Household governance.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A companion pre-campaign biography and historical account is linked as ext_1088. This identity register remains authoritative for office, polity and registered seat; the companion does not alter campaign state. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
       "entityIds": [
         "cassander_ordel"
       ],
@@ -12407,7 +12407,7 @@
       "title": "Lady Mirelle Ashcombe — Identity Register",
       "type": "Character Register Entry",
       "keys": "mirelle_ashcombe, Lady Mirelle Ashcombe, regional lord, Valedorn Crownlands, Blackfen",
-      "entry": "IDENTITY REGISTER — LADY MIRELLE ASHCOMBE.\n\nLady Mirelle Ashcombe is entered in the gameplay character register as Baroness of Blackfen Causeway & Moat Ashcombe. The record identifies the character's role as regional lord within Valedorn Crownlands, with a current registered seat at Blackfen. The register records the person's current location as Blackfen. Recorded office specialisms: Baroness of Blackfen Causeway & Moat Ashcombe office; Valedorn Crownlands service; Campaign Day 1 responsibilities.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entry": "IDENTITY REGISTER — LADY MIRELLE ASHCOMBE.\n\nLady Mirelle Ashcombe is entered in the gameplay character register as Baroness of Blackfen Causeway & Moat Ashcombe. The record identifies the character's role as regional lord within Valedorn Crownlands, with a current registered seat at Blackfen. The register records the person's current location as Blackfen. Recorded office specialisms: Baroness of Blackfen Causeway & Moat Ashcombe office; Valedorn Crownlands service; Campaign Day 1 responsibilities.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A companion pre-campaign biography and historical account is linked as ext_1086. This identity register remains authoritative for office, polity and registered seat; the companion does not alter campaign state. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
       "entityIds": [
         "mirelle_ashcombe"
       ],
@@ -12497,7 +12497,7 @@
       "title": "Prince Corin Avarenne — Identity Register",
       "type": "Character Register Entry",
       "keys": "corin_avarenne, Prince Corin Avarenne, royal heir, Avarran High Empire, Falcrest",
-      "entry": "IDENTITY REGISTER — PRINCE CORIN AVARENNE.\n\nPrince Corin Avarenne is entered in the gameplay character register as Highland Heir of Falcrest · Warden of the Pass-Guard. The record identifies the character's role as royal heir within Avarran High Empire, with a current registered seat at Falcrest. The register records the person's current location as Falcrest. Recorded office specialisms: Highland Heir of Falcrest office; Avarran High Empire service; Campaign Day 1 responsibilities.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entry": "IDENTITY REGISTER — PRINCE CORIN AVARENNE.\n\nPrince Corin Avarenne is entered in the gameplay character register as Highland Heir of Falcrest · Warden of the Pass-Guard. The record identifies the character's role as royal heir within Avarran High Empire, with a current registered seat at Falcrest. The register records the person's current location as Falcrest. Recorded office specialisms: Highland Heir of Falcrest office; Avarran High Empire service; Campaign Day 1 responsibilities.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A companion pre-campaign biography and historical account is linked as ext_1087. This identity register remains authoritative for office, polity and registered seat; the companion does not alter campaign state. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
       "entityIds": [
         "corin_avarenne"
       ],
@@ -12557,7 +12557,7 @@
       "title": "Tavren Sarven — Identity Register",
       "type": "Character Register Entry",
       "keys": "tavren_sarven, Tavren Sarven, household steward, Eastern Steppe Empire, Ordu-Tengir",
-      "entry": "IDENTITY REGISTER — TAVREN SARVEN.\n\nTavren Sarven is entered in the gameplay character register as Younger Son of House Sarven · Keeper of the Household. The record identifies the character's role as household steward within Eastern Steppe Empire, with a current registered seat at Ordu-Tengir. The register records the person's current location as Ordu-Tengir. Recorded office specialisms: Younger Son of House Sarven office; Eastern Steppe Empire service; Campaign Day 1 responsibilities.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entry": "IDENTITY REGISTER — TAVREN SARVEN.\n\nTavren Sarven is entered in the gameplay character register as Younger Son of House Sarven · Keeper of the Household. The record identifies the character's role as household steward within Eastern Steppe Empire, with a current registered seat at Ordu-Tengir. The register records the person's current location as Ordu-Tengir. Recorded office specialisms: Younger Son of House Sarven office; Eastern Steppe Empire service; Campaign Day 1 responsibilities.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A companion pre-campaign biography and historical account is linked as ext_1091. This identity register remains authoritative for office, polity and registered seat; the companion does not alter campaign state. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
       "entityIds": [
         "tavren_sarven"
       ],
@@ -13151,6 +13151,97 @@
         "krakens_reach"
       ],
       "recordKind": "campaign-arc"
+    },
+    {
+      "id": "ext_1086",
+      "tier": "extended",
+      "title": "The Blackfen Duplicate — The Toll and the Repair",
+      "type": "Pre-Campaign Historical Account",
+      "keys": "mirelle_ashcombe;veyra_sorn;blackfen;causeway;toll roll;maintenance;duplicate entry",
+      "entry": "PRE-CAMPAIGN HISTORICAL ACCOUNT — THE BLACKFEN DUPLICATE.\n\nA causeway reconciliation exposed a duplicated movement entry: the same cart appeared in two administrative books as if it represented two separate toll events. The duplicate arose from the way the entry and maintenance records were copied, not from an established finding of theft. Mirelle had approved the summary before the original papers were compared; a subordinate collector was initially blamed, and the correction required the Warden to acknowledge her own part in the error. The correction did not abolish Blackfen's toll, remove repair obligations or transfer jurisdiction.\n\nVeyra Sorn's concern was that an ordinary household should not pay for an office's mistake. Mirelle's concern was that the causeway watch and maintenance crews could not be supported by a remedy whose cost and authority were undefined. Their limited agreement concerned preservation and comparison of the record, not a secret alliance or shared political programme. No sabotage, corruption finding, toll-policy change or uprising result is established.",
+      "entityIds": [
+        "mirelle_ashcombe",
+        "veyra_sorn"
+      ],
+      "locationIds": [],
+      "recordKind": "pre-campaign-character-history"
+    },
+    {
+      "id": "ext_1087",
+      "tier": "extended",
+      "title": "The Pass That Was Open on Paper — Corin's Earlier Qualification",
+      "type": "Pre-Campaign Historical Account",
+      "keys": "corin_avarenne;falcrest;pass guard;road report;load certification;survey;engineering",
+      "entry": "PRE-CAMPAIGN HISTORICAL ACCOUNT — THE PASS THAT WAS OPEN ON PAPER.\n\nAn earlier route report used OPEN for a limited foot inspection. Its qualification did not certify loaded-cart capacity, drainage or the approach after a change in weather. Corin relied on the short summary and repeated the word as though it meant that freight was ready to move. The roadwright's fuller note stopped the movement before a cart entered the unverified section. The cargo was not damaged and no pass disaster occurred; carriers and workers still lost time while the load waited.\n\nCorin amended the record and learned to distinguish visible access, completed inspection, load certification and lawful authority. The later proposed gallery and Pass Council review are separately recorded in Volume XXI, “The gallery left on paper”; that proposal remained unbuilt. No road, toll charter, corridor or jurisdiction was created or transferred by this earlier report.",
+      "entityIds": [
+        "corin_avarenne",
+        "renna_vale",
+        "mira_solen",
+        "yseld_avarenne"
+      ],
+      "locationIds": [],
+      "recordKind": "pre-campaign-character-history"
+    },
+    {
+      "id": "ext_1088",
+      "tier": "extended",
+      "title": "The River That Was Paid for Twice — An Unproven Duplicate",
+      "type": "Pre-Campaign Historical Account",
+      "keys": "cassander_ordel;verena_bargewell;talia_ordel;tiravel;freight;payment authorization;dispatch;receipt",
+      "entry": "PRE-CAMPAIGN HISTORICAL ACCOUNT — THE RIVER THAT WAS PAID FOR TWICE.\n\nA freight advance appeared in more than one paper, but the documents did not prove that the treasury had paid twice. One record established authorization; another established that an instruction had been dispatched; the recipient's acknowledgement remained absent. A carrier's account established work performed, not the arrival of the money. Cassander withheld a duplicate release until the chain could be compared. That protected the treasury from paying the same obligation twice, but the delay fell on workers whose labour had already been completed.\n\nThe episode taught Cassander to keep authorization, dispatch, acknowledgement and receipt as separate statuses. Verena Bargewell's commercial position kept the unpaid labour visible; Talia Ordel retained river-policy authority. The later low-water disagreement and refusal to record undelivered freight as received are separately preserved in Volume XXI, “The lock and the honest receipt.” No amount, lost payment, theft finding, permanent river closure or commercial settlement is established here.",
+      "entityIds": [
+        "cassander_ordel",
+        "verena_bargewell",
+        "talia_ordel"
+      ],
+      "locationIds": [],
+      "recordKind": "pre-campaign-character-history"
+    },
+    {
+      "id": "ext_1089",
+      "tier": "extended",
+      "title": "The Waterline Without a Border — A Seasonal Understanding",
+      "type": "Pre-Campaign Historical Account",
+      "keys": "arslan_temur;tumar_bek;saran_temur;khasar_tegin;eastern steppe;seasonal passage;pasture;water access",
+      "entry": "PRE-CAMPAIGN HISTORICAL ACCOUNT — THE WATERLINE WITHOUT A BORDER.\n\nArslan Temur's authority depends on a mobile confederation whose pasture and water use cannot be reduced to permanent stone boundaries. Tumar Bek remains an independent clan lord with legitimate concerns about small-clan access. Existing Steppe records distinguish seasonal passage, actual access and permanent title; the cistern histories involving Arslan, Saran and Khasar are recorded separately in Volumes XXI and XXII.\n\nThis account does not establish a permanent water compact, fixed border, new clan settlement, new route or resolved dispute. Seasonal arrangements expire with the conditions that justify them. Saran's concern for fair access and Khasar's concern for remount readiness remain distinct and do not supply either man with knowledge of every private discussion between the Khan and Tumar.",
+      "entityIds": [
+        "arslan_temur",
+        "tumar_bek",
+        "saran_temur",
+        "khasar_tegin"
+      ],
+      "locationIds": [],
+      "recordKind": "pre-campaign-character-history"
+    },
+    {
+      "id": "ext_1090",
+      "tier": "extended",
+      "title": "The House That Kept Two Accounts — Edran Sarven",
+      "type": "Pre-Campaign Historical Account",
+      "keys": "edran_sarven;tavren_sarven;rhela_taryn;house sarven;lawful fosterage;household account;inheritance",
+      "entry": "PRE-CAMPAIGN HISTORICAL ACCOUNT — THE HOUSE THAT KEPT TWO ACCOUNTS.\n\nEdran Sarven's lawful fosterage in an Ordel river household began when he was nine; Tavren was five. Their childhoods therefore carried different work and different kinds of belonging. Edran's bond with Rhela Taryn was genuine, while Rhela's later concern about hereditary restoration is grounded in customary access and appeal rights. Tavren's gradual responsibility for House Sarven's stores, repairs and obligations is equally real.\n\nThe household record distinguishes an obligation paid, labour performed and a legal inheritance claim. It does not resolve the brothers' future or turn Edran's contribution into a purchase of authority. No new territory, army, Lion Crown claim or succession result is established.",
+      "entityIds": [
+        "edran_sarven",
+        "tavren_sarven",
+        "rhela_taryn"
+      ],
+      "locationIds": [],
+      "recordKind": "pre-campaign-character-history"
+    },
+    {
+      "id": "ext_1091",
+      "tier": "extended",
+      "title": "The House That Kept Two Accounts — Tavren Sarven",
+      "type": "Pre-Campaign Historical Account",
+      "keys": "tavren_sarven;edran_sarven;rhela_taryn;house sarven;household stewardship;fosterage;inheritance",
+      "entry": "PRE-CAMPAIGN HISTORICAL ACCOUNT — TAVREN SARVEN AND THE HOUSEHOLD BOOK.\n\nTavren's standing grew through years of ordinary household work, not an appointment that made him an adult steward as a child. He learned to keep stores, arrange repairs, track customary dues and answer people who depended on House Sarven to honour its word. Edran's elder birth and lawful fosterage did not erase this work; Tavren's work did not automatically settle the inheritance.\n\nThe public account records household obligations but does not assign an inheritance result. Edran and Tavren remain brothers whose affection and grievance coexist. Their relationship, Rhela's customary-rights position and the household's legal status remain unresolved; the entry creates no new office, territory or force.",
+      "entityIds": [
+        "tavren_sarven",
+        "edran_sarven",
+        "rhela_taryn"
+      ],
+      "locationIds": [],
+      "recordKind": "pre-campaign-character-history"
     }
   ]
 }
