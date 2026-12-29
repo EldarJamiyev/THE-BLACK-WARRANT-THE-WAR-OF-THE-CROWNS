@@ -1,15 +1,13 @@
 # Volume LVI — The Three-Seal Crisis
 
-> **Timeline boundary:** This volume is pre-Campaign Day 1 narrative material. Former post-opening Campaign Day numbers, first-eligible dates and runtime intervals are retired editorial staging labels, not in-world dates or future dispatches. Preserve every scene, choice branch, material detail and unresolved outcome in its existing order; no unchosen branch becomes canon, and nothing is narrated or dispatched after the game opens.
-
-
+> **Campaign Day 1 boundary:** The historical story ends at Campaign Day 1 · Late Autumn · 06:00, when King Aldric III dies and the game begins. This conditional story/design material is preserved in full as an authorial archive, not established in-world history. Former post-opening Campaign Day numbers and runtime intervals are retired; no scene, branch or choice from this volume is narrated, unlocked or resolved as authored story after Day 1. Do not invent a pre-opening occurrence or make an unchosen branch canon. The game continues through player-directed simulation.
 ## Three authorities, one packet, no common jurisdiction
 
 **Story type:** Conditional campaign architecture and sovereign relationship development  
 **Characters:** Empress Maelin Thornhart, Grand Duke Othmar of Veyrmark and Pontiff-King Aurelian IX, with their existing custodians and advisers  
 **Former runtime:** Three player-contingent Godot dispatches; the former Day-161 trigger and fourteen-day runtime intervals are retired. All three scenes are pre-opening conditional material.  
 **Locations:** Existing Thornhall Guest-Right wayhouse, Silvercross and Lumenhold  
-**Status:** New campaign events, not pre-campaign memories or completed legal findings
+**Status:** Conditional authorial scenario archive only; no post-opening event, legal finding or branch outcome is established.
 
 ---
 
