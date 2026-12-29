@@ -2,18 +2,9 @@ extends GutTest
 ## Five independent jurisdiction cases; exercises the live CampaignState dispatch and v6 save path.
 
 func _clear_pending_dispatches() -> void:
-	CampaignState.halvar_reckoning["pending_stage"] = -1
-	CampaignState.eighth_measure["pending_stage"] = -1
-	CampaignState.valedorn_rivalry["pending_stage"] = -1
-	CampaignState.four_ledgers_state["pending_stage"] = -1
-	CampaignState.black_stair_rivalry["pending_stage"] = -1
-	CampaignState.sanctuary_cold_war["pending_stage"] = -1
-	CampaignState.weir_ford_state["pending_stage"] = -1
-	CampaignState.three_seal_crisis["pending_stage"] = -1
-	CampaignState.silver_thaw_state["pending_stage"] = -1
-	CampaignState.six_character_cycle["pending_stage"] = -1
-	CampaignState.winter_broken_measures["pending_stage"] = -1
-	CampaignState.aliya_salt_mire["pending_stage"] = -1
+	for state_v: Variant in [CampaignState.halvar_reckoning, CampaignState.eighth_measure, CampaignState.valedorn_rivalry, CampaignState.four_ledgers_state, CampaignState.black_stair_rivalry, CampaignState.sanctuary_cold_war, CampaignState.weir_ford_state, CampaignState.three_seal_crisis, CampaignState.silver_thaw_state, CampaignState.six_character_cycle, CampaignState.winter_broken_measures, CampaignState.aliya_salt_mire]:
+		var state: Dictionary = state_v as Dictionary
+		state["pending_stage"] = -1
 	CampaignState.ten_character_story_state = CampaignState._default_ten_character_story_state()
 
 func _choice(dispatch: Dictionary, choice_id: String) -> Dictionary:
@@ -109,7 +100,6 @@ func test_five_cases_are_location_gated_save_safe_and_mechanically_bounded() -> 
 	assert_eq(str(CampaignState.five_accounts_state.get("status", "")), "complete")
 	CampaignState.dispatch_offered.disconnect(capture)
 	assert_true(CampaignState.deserialize_state(backup))
-
 func test_pre_arc_saves_are_not_retroactively_assigned_the_five_cases() -> void:
 	var backup: Dictionary = CampaignState.serialize_state()
 	var legacy: Dictionary = CampaignState.serialize_state()
