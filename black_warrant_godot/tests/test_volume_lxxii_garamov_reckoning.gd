@@ -67,7 +67,7 @@ func test_volume_lxxii_preserves_the_warden_gate_and_historical_state() -> void:
 	assert_true(manuscript.contains("No exact date, site, route, witness, weapon, medical treatment or duration"))
 	assert_true(manuscript.contains("SAVE_VERSION = 6"))
 	var canon: String = FileAccess.get_file_as_string(Vault.repo_root.path_join("docs/GARAMOV_SECOND_FOUNDING_CANON.md"))
-	assert_true(canon.contains("His left hand was severed at the wrist"))
+	assert_true(canon.contains("The sentence severed his left hand at the wrist"))
 	assert_true(canon.contains("Toğrul assaulted him"))
 
 func test_volume_lxxii_reuses_existing_dossier_and_archive_renderers() -> void:
