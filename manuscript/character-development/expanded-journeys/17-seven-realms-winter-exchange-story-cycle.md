@@ -1,5 +1,8 @@
 # Expanded Character Story Cycle XVII — The Seven Realms Winter Exchange
 
+> **Campaign Day 1 boundary:** This file's conditional post-opening campaign scenarios are preserved verbatim as non-canonical authorial archive/design reference only. King Aldric III's death at Campaign Day 1 ends the authored historical story and begins the game. None of these draft branches is treated as pre-Day-1 history, delivered as a post-opening authored scene, or dispatched by the live game. No content or possible branch is deleted; outcomes remain unresolved.
+
+
 **Coverage:** 19 sovereign, imperial-household, senior-command and northern political identities.  
 **Status:** Original, player-contingent campaign scenes. The stories develop independent political lives and material conflicts; they do not create treaties, wars, marriages, heirs, victories, transfers of territory or fixed campaign outcomes. Every agreement requires the existing authority, evidence and implementation route.
 
