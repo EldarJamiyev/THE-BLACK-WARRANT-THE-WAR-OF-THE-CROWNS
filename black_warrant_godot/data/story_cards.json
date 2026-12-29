@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "total": 1080,
+  "total": 1093,
   "cards": [
     {
       "id": 1,
@@ -12242,7 +12242,7 @@
       "title": "Edran Sarven — Identity Register",
       "type": "Character Register Entry",
       "keys": "edran_sarven, Edran Sarven, warrior heir, Eastern Steppe Empire, Ordu-Tengir",
-      "entry": "IDENTITY REGISTER — EDRAN SARVEN.\n\nEdran Sarven is entered in the gameplay character register as Elder Son of House Sarven · The Heir of Two Fires. The record identifies the character's role as warrior heir within Eastern Steppe Empire, with a current registered seat at Ordu-Tengir. The register records the person's current location as Ordu-Tengir. Recorded office specialisms: Elder Son of House Sarven office; Eastern Steppe Empire service; Campaign Day 1 responsibilities.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entry": "IDENTITY REGISTER — EDRAN SARVEN.\n\nEdran Sarven is entered in the gameplay character register as Elder Son of House Sarven · The Heir of Two Fires. The record identifies the character's role as warrior heir within Eastern Steppe Empire, with a current registered seat at Ordu-Tengir. The register records the person's current location as Ordu-Tengir. Recorded office specialisms: Elder Son of House Sarven office; Eastern Steppe Empire service; Campaign Day 1 responsibilities.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A companion pre-campaign biography and historical account is linked as ext_1090. This identity register remains authoritative for office, polity and registered seat; the companion does not alter campaign state. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
       "entityIds": [
         "edran_sarven"
       ],
@@ -12257,7 +12257,7 @@
       "title": "Great Khan Arslan Temur — Identity Register",
       "type": "Character Register Entry",
       "keys": "arslan_temur, Great Khan Arslan Temur, ruler, Eastern Steppe Empire, Ordu-Tengir",
-      "entry": "IDENTITY REGISTER — GREAT KHAN ARSLAN TEMUR.\n\nGreat Khan Arslan Temur is entered in the gameplay character register as Great Khan of the Eastern Steppe Empire. The record identifies the character's role as ruler within Eastern Steppe Empire, with a current registered seat at Ordu-Tengir. The register records the person's current location as Ordu-Tengir. Recorded office specialisms: Sovereign governance; Territorial administration; Diplomacy.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entry": "IDENTITY REGISTER — GREAT KHAN ARSLAN TEMUR.\n\nGreat Khan Arslan Temur is entered in the gameplay character register as Great Khan of the Eastern Steppe Empire. The record identifies the character's role as ruler within Eastern Steppe Empire, with a current registered seat at Ordu-Tengir. The register records the person's current location as Ordu-Tengir. Recorded office specialisms: Sovereign governance; Territorial administration; Diplomacy.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A companion pre-campaign biography and historical account is linked as ext_1089. This identity register remains authoritative for office, polity and registered seat; the companion does not alter campaign state. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
       "entityIds": [
         "arslan_temur"
       ],
@@ -12317,7 +12317,7 @@
       "title": "High Steward Cassander Ordel — Identity Register",
       "type": "Character Register Entry",
       "keys": "cassander_ordel, High Steward Cassander Ordel, steward, Ordel River Empire, Tiravel",
-      "entry": "IDENTITY REGISTER — HIGH STEWARD CASSANDER ORDEL.\n\nHigh Steward Cassander Ordel is entered in the gameplay character register as Imperial High Steward · Brother to Empress Talia Ordel. The record identifies the character's role as steward within Ordel River Empire, with a current registered seat at Tiravel. The register records the person's current location as Tiravel. Recorded office specialisms: Estate administration; Resource accounting; Household governance.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entry": "IDENTITY REGISTER — HIGH STEWARD CASSANDER ORDEL.\n\nHigh Steward Cassander Ordel is entered in the gameplay character register as Imperial High Steward · Brother to Empress Talia Ordel. The record identifies the character's role as steward within Ordel River Empire, with a current registered seat at Tiravel. The register records the person's current location as Tiravel. Recorded office specialisms: Estate administration; Resource accounting; Household governance.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A companion pre-campaign biography and historical account is linked as ext_1088. This identity register remains authoritative for office, polity and registered seat; the companion does not alter campaign state. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
       "entityIds": [
         "cassander_ordel"
       ],
@@ -12407,7 +12407,7 @@
       "title": "Lady Mirelle Ashcombe — Identity Register",
       "type": "Character Register Entry",
       "keys": "mirelle_ashcombe, Lady Mirelle Ashcombe, regional lord, Valedorn Crownlands, Blackfen",
-      "entry": "IDENTITY REGISTER — LADY MIRELLE ASHCOMBE.\n\nLady Mirelle Ashcombe is entered in the gameplay character register as Baroness of Blackfen Causeway & Moat Ashcombe. The record identifies the character's role as regional lord within Valedorn Crownlands, with a current registered seat at Blackfen. The register records the person's current location as Blackfen. Recorded office specialisms: Baroness of Blackfen Causeway & Moat Ashcombe office; Valedorn Crownlands service; Campaign Day 1 responsibilities.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entry": "IDENTITY REGISTER — LADY MIRELLE ASHCOMBE.\n\nLady Mirelle Ashcombe is entered in the gameplay character register as Baroness of Blackfen Causeway & Moat Ashcombe. The record identifies the character's role as regional lord within Valedorn Crownlands, with a current registered seat at Blackfen. The register records the person's current location as Blackfen. Recorded office specialisms: Baroness of Blackfen Causeway & Moat Ashcombe office; Valedorn Crownlands service; Campaign Day 1 responsibilities.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A companion pre-campaign biography and historical account is linked as ext_1086. This identity register remains authoritative for office, polity and registered seat; the companion does not alter campaign state. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
       "entityIds": [
         "mirelle_ashcombe"
       ],
@@ -12497,7 +12497,7 @@
       "title": "Prince Corin Avarenne — Identity Register",
       "type": "Character Register Entry",
       "keys": "corin_avarenne, Prince Corin Avarenne, royal heir, Avarran High Empire, Falcrest",
-      "entry": "IDENTITY REGISTER — PRINCE CORIN AVARENNE.\n\nPrince Corin Avarenne is entered in the gameplay character register as Highland Heir of Falcrest · Warden of the Pass-Guard. The record identifies the character's role as royal heir within Avarran High Empire, with a current registered seat at Falcrest. The register records the person's current location as Falcrest. Recorded office specialisms: Highland Heir of Falcrest office; Avarran High Empire service; Campaign Day 1 responsibilities.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entry": "IDENTITY REGISTER — PRINCE CORIN AVARENNE.\n\nPrince Corin Avarenne is entered in the gameplay character register as Highland Heir of Falcrest · Warden of the Pass-Guard. The record identifies the character's role as royal heir within Avarran High Empire, with a current registered seat at Falcrest. The register records the person's current location as Falcrest. Recorded office specialisms: Highland Heir of Falcrest office; Avarran High Empire service; Campaign Day 1 responsibilities.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A companion pre-campaign biography and historical account is linked as ext_1087. This identity register remains authoritative for office, polity and registered seat; the companion does not alter campaign state. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
       "entityIds": [
         "corin_avarenne"
       ],
@@ -12557,7 +12557,7 @@
       "title": "Tavren Sarven — Identity Register",
       "type": "Character Register Entry",
       "keys": "tavren_sarven, Tavren Sarven, household steward, Eastern Steppe Empire, Ordu-Tengir",
-      "entry": "IDENTITY REGISTER — TAVREN SARVEN.\n\nTavren Sarven is entered in the gameplay character register as Younger Son of House Sarven · Keeper of the Household. The record identifies the character's role as household steward within Eastern Steppe Empire, with a current registered seat at Ordu-Tengir. The register records the person's current location as Ordu-Tengir. Recorded office specialisms: Younger Son of House Sarven office; Eastern Steppe Empire service; Campaign Day 1 responsibilities.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A longer verified personal biography is not currently indexed in the gameplay Archive. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
+      "entry": "IDENTITY REGISTER — TAVREN SARVEN.\n\nTavren Sarven is entered in the gameplay character register as Younger Son of House Sarven · Keeper of the Household. The record identifies the character's role as household steward within Eastern Steppe Empire, with a current registered seat at Ordu-Tengir. The register records the person's current location as Ordu-Tengir. Recorded office specialisms: Younger Son of House Sarven office; Eastern Steppe Empire service; Campaign Day 1 responsibilities.\n\nRECORD LIMITATION: This entry preserves the character's established identity, office and registry location only. A companion pre-campaign biography and historical account is linked as ext_1091. This identity register remains authoritative for office, polity and registered seat; the companion does not alter campaign state. No unverified family history, private motive, secret, personal belief, campaign achievement or historical event is asserted here.",
       "entityIds": [
         "tavren_sarven"
       ],
@@ -12984,6 +12984,286 @@
         "frostgate_outer_hall"
       ],
       "recordKind": "campaign-arc"
+    },
+    {
+      "id": "ext_1080",
+      "tier": "extended",
+      "title": "The Ten Witnesses — Roads, Seals and the Cost of a Promise",
+      "type": "Ten-Character Campaign Saga",
+      "keys": "The Ten Witnesses; Torvan Keld; Alistair Penrose; Hugh Fenmere; Edric Stoneward; Garrick Morn; Caelia Varden; Khasar Tegin; Dain Orrow; Haakon Greywake; Ilyan Serat; frontier road capacity; sealed instruments; wet grain; masonry moisture; prisoner custody; civilian requisition; remount fitness; river soundings; maritime general average; legal translation",
+      "entry": "THE TEN WITNESSES is a ten-character, three-stage, player-contingent campaign cycle using the existing Godot dispatch, Chronicle, Archive and save-version-6 paths. Torvan Keld reports load-specific frontier road capacity to Rimegard without rewriting King Rovan III's order. Alistair Penrose distinguishes seal authenticity from the written scope of an instrument. Hugh Fenmere separates sampled damp grain, seed and safe reserves without declaring uninspected stores spoiled or adding stock. Edric Stoneward diagnoses moisture and repairs only inspected masonry using existing engineering billets. Garrick Morn preserves a Banner custody inquiry without substituting investigation for Halric Sorne's independent judicial authority. Caelia Varden records the civilian cost and custody of a genuine Avarran requisition without inventing new requisition powers. Khasar Tegin's Second Saddle follow-up is gated behind the existing Weir and Ford chain and adds no horses, riders or campaign force. Dain Orrow's landing sounding and Haakon Greywake's crew-account follow-ups are gated behind the existing Four Ledgers chain; neither duplicates the 640-tonne manifest, creates a new cargo claim or gives Haakon Hakon Strom's admiralty command. Ilyan Serat preserves ambiguity between two legal terms without deciding the case. Each arc uses three location-gated decisions, four-day minimum intervals, a saved choice history and a counterparty/obligation ledger. Only explicit funded options debit existing silver: Alistair's comparison 12 SM, Hugh's sample 20 SM and Edric's diagnostic 24 SM. No grain, troops, horses, ships, routes, offices, treaties, Elector votes, relationship scores, legal findings or predetermined campaign outcomes are created. Old saves missing the new state are migrated without retroactive dispatch; SAVE_VERSION remains 6.",
+      "entityIds": [
+        "torvan_keld",
+        "alistair_penrose",
+        "hugh_fenmere",
+        "edric_stoneward",
+        "garrick_morn",
+        "caelia_varden",
+        "khasar_tegin",
+        "dain_orrow",
+        "haakon_greywake",
+        "ilyan_serat"
+      ],
+      "locationIds": [
+        "rimegard",
+        "blackthorne_keep",
+        "whitebarrow",
+        "greybridge",
+        "falcrest",
+        "ordu_tengir",
+        "tiravel",
+        "krakens_reach",
+        "silvercross"
+      ],
+      "recordKind": "campaign-arc"
+    },
+    {
+      "id": "ext_1081",
+      "tier": "extended",
+      "title": "The Lines They Refuse to Cross — Ten Lives Under the Cost of Holding a Line",
+      "type": "Ten-Character Campaign Saga",
+      "keys": "The Lines They Refuse to Cross; Garran Veld; Malcolm Greymark; Gareth Blackthorn; Roderic Vale; Benedict Crownhall; Oswin Fletcher; Brynn Calder; Severan Korr; Hadran Keld; Haldor Skarn; Thornwald Guest Right; Domain security; Black Banner jurisdiction; cavalry readiness; military payroll; archery stores; Crowned Raven standard; Frostgate; Greybridge; Sea-Wolf Cove; Articles of the Sea",
+      "entry": "THE LINES THEY REFUSE TO CROSS is a ten-character, three-stage, player-contingent follow-on cycle in the existing Ten Witnesses CampaignState controller. It adds 30 location-gated stages and 90 choices for Marshal Severan Korr, Garran Veld, Ser Malcolm Greymark, Ser Gareth Blackthorn, Lord Roderic Vale, Master Benedict Crownhall, Ser Oswin Fletcher, Ser Brynn Calder, Grand Constable Hadran Keld and Jarl Haldor Skarn. The first eligibility days are 238, 250, 262, 274, 286, 298, 310, 322, 334 and 346 respectively; each stage follows at least four days after the previous resolution. Severan's story retrospectively audits the already-established Day 41 Frostgate and Day 48 Greybridge reports; it does not create a new battle or change either result.\n\nThe arcs develop: Guest Right and anger; Domain Warden/Black Banner jurisdiction; Gareth's permanent three-finger loss and practical instruction within the separate Edran Academy/Aldwin formation authorities; Roderic's horse condition and cavalry task readiness; Benedict's wage/Family Compact receipt reconciliation under Ysabet Marlowe's treasury control; Oswin's inspected arrow stock and sustainable timber; Brynn's Crowned Raven custody, sightlines and bearer safety; Hadran's imperial readiness within the First Garamov Compact; and Haldor's bounded harbour authority under the Articles of the Sea. The Haldor viewpoint is the separate 14,390-word Chapter 28, not a replacement for 'The Chair Moved Three Inches'.\n\nHard invariants: Domain security remains 700 and separate from the 1,000 sworn Black Banner and Garam's conventional Imperial Army; cavalry and horsemaster billets and the campaign-mount pool are not double-counted; Oswin's 120 service bows, 24 reserve bows, 18,000 prepared arrows and 6,000 spare shafts remain targets, not added inventory; Benedict cannot allocate treasury funds; Gareth cannot waive Edran's exams or Aldwin's formations; Brynn is not field commander; Hadran cannot enter the Domain without Eldar's express permission and mission scope; Haldor does not acquire the Cove garrison, a fleet, succession or new maritime law. All 90 choices have zero SM cost and add no money, grain, troops, horses, arrows, routes, offices, rights, treaties, relationships, Elector votes, legal verdicts or predetermined campaign outcomes. SAVE_VERSION remains 6; the original Ten Witnesses remains Archive ext_1080.",
+      "entityIds": [
+        "severan_korr",
+        "garran_veld",
+        "malcolm_greymark",
+        "gareth_blackthorn",
+        "roderic_vale",
+        "benedict_crownhall",
+        "oswin_fletcher",
+        "brynn_calder",
+        "hadran_keld",
+        "haldor_skarn"
+      ],
+      "locationIds": [
+        "frostgate",
+        "greybridge",
+        "thornhall",
+        "stags_leap",
+        "blackthorne_keep",
+        "wolfcross",
+        "rimegard",
+        "seawolf_cove"
+      ],
+      "recordKind": "campaign-arc"
+    },
+    {
+      "id": "ext_1082",
+      "tier": "extended",
+      "title": "The Ledger Beneath the Salt — Aliya Garamov and the Red Ford",
+      "type": "Three-Stage Campaign Mystery · Marriage, Custody Records and Civil Evidence",
+      "keys": "Aliya Garamov; Aliya Jamiyeva; Eldar Garamov; Salt-Mire; Red Ford; Redmill Market; Mara Venn; prisoner custody extract; former Salt-Mire prisoners; chain of custody; independent market tally; six-week courier interval; marriage; mutual love",
+      "entry": "CAMPAIGN STORY — THE LEDGER BENEATH THE SALT. A three-stage, player-contingent inquiry for Aliya Garamov (born Jamiyeva) and Eldar Garamov, first eligible no earlier than Campaign Day 183. A copied Salt-Mire custody extract contains a transfer notation toward the Red Ford, but its source seal, date range and receiving signature are incomplete; blank or obscured name fields do not identify any former captive. The first decision is location-gated at Blackthorne Keep, the independent comparison at existing Redmill Market, and the final disposition back at Blackthorne Keep. Mara Venn contributes only her existing independent market-weight tally; it does not make her a custody witness or identify people carried in a cart.\n\nThe three stages are separated by at least forty-two campaign days each, representing a six-week source-return interval. The player may commission a chain-of-custody audit (18 SM), request a redacted source copy (12 SM) or hold; compare the custody, date and weight columns (20 SM), obtain a witnessed copy of Mara's existing tally (14 SM) or preserve the conflict; then refer a qualified redacted record to the existing High Court (24 SM), seal the copies in the restricted Archive, or invite voluntary testimony through existing civil channels (18 SM). These costs use the existing treasury. No grain or troop state changes.\n\nA partial match can support only limited correspondence between records. It cannot prove that a transfer occurred, identify a former prisoner, identify an order-giver, condemn or exonerate anyone, or establish the full route. The Salt-Mire and Red Ford references are archival/route descriptions, not new registered settlements, corridors or map pins. All outcomes remain open; no testimony, verdict, rescue, prisoner identity or historical correction is presumed.\n\nThe arc develops Aliya and Eldar's already-established marriage through mutual love, attraction, ordinary warmth and honest disagreement. Eldar makes the records and existing offices available but does not take the inquiry from Aliya. Aliya may ask him to stay beside her; she does not surrender her independent judgement. No first meeting, parent name, rescue date or unrecorded family history is supplied. The stable runtime ID remains aliya_jamiyeva, and her present House style is Aliya Garamov (born Jamiyeva).\n\nThe chain uses CampaignState's existing dispatch, Chronicle, parley, Archive and save-version-6 paths. It adds only its own additive state, three choice stages, one Archive card and regression suite. It adds no character, settlement, route, office, treaty, military unit, relationship score, trust delta, resource pool, population, accusation or automatic legal outcome. Older v6 saves already at or beyond Day 183 migrate without a retroactive interruption; SAVE_VERSION remains 6.",
+      "entityIds": [
+        "aliya_jamiyeva",
+        "eldar_garamov",
+        "mara_venn"
+      ],
+      "locationIds": [
+        "blackthorne_keep",
+        "redmill_market"
+      ],
+      "recordKind": "campaign-arc"
+    },
+    {
+      "id": "ext_1083",
+      "tier": "extended",
+      "title": "The Price of the Causeway — Ten Lives Under a Winter Measure",
+      "type": "Three-Stage Black Banner Ensemble Campaign Saga",
+      "keys": "The Price of the Causeway; Brynn Calder; Benedict Crownhall; Garrick Morn; Corvin Steelwright; Tavian Rusk; Gareth Blackthorn; Oswin Fletcher; Edric Stoneward; Seraphine Ashford; Roderic Vale; Grimwater Causeway; Greybridge; Blackthorne Keep; winter road capacity; field roll; standard visibility; military custody; pay records; armoury serviceability; cavalry readiness",
+      "entry": "THE PRICE OF THE CAUSEWAY is a three-stage, player-contingent ensemble story for ten existing Black Banner officers. It begins no earlier than Campaign Day 358 at Grimwater Basin, then requires the player's presence at Greybridge and Blackthorne Keep at least four campaign days after each preceding decision. The first stage tests the difference between an old open mark and a current load-specific inspection on the existing Grimwater Causeway; civil road keepers retain maintenance authority, Harlan Wycliffe retains Banner transport coordination, and Edric can report only an assigned Banner load or temporary military work. The second stage concerns a separate inspection return for the existing Greybridge crossing; it is not presumed to be the same convoy or a continuous route from Grimwater. The third stage assembles the records at Blackthorne Keep. Brynn's standard is a signal, not command; Benedict verifies Banner payroll but Ysabet retains treasury authority; Garrick preserves Banner evidence while Halric Sorne retains independent High Court jurisdiction; Corvin owns armoury custody and serviceability while Hadrik performs specialist forge work; Tavian keeps the Field Roll; Gareth provides individual martial instruction while Aldwin owns collective deployment and Edran owns Academy qualification; Oswin reports inspected ranged readiness; Seraphine commands only her assigned heavy company; Roderic commands the cavalry arm while Aldwin deploys the field force and Torren retains reconnaissance. All nine player choices cost zero SM and record only stage, choice, counterparty and obligation in the existing `ten_character_story_state` system. No route, road closure, repair, delivery, resource, troop, casualty, horse, arrow, relationship score, treaty, legal verdict, office or predetermined victory is created. Save version remains 6; older saves past Day 358 do not receive the arc retroactively.",
+      "entityIds": [
+        "brynn_calder",
+        "benedict_crownhall",
+        "garrick_morn",
+        "corvin_steelwright",
+        "tavian_rusk",
+        "gareth_blackthorn",
+        "oswin_fletcher",
+        "edric_stoneward",
+        "seraphine_ashford",
+        "roderic_vale"
+      ],
+      "locationIds": [
+        "grimwater",
+        "greybridge",
+        "blackthorne_keep"
+      ],
+      "recordKind": "campaign-arc"
+    },
+    {
+      "id": "ext_1084",
+      "tier": "extended",
+      "title": "The Things a Title Cannot Decide — Nine Lives Beneath One Office",
+      "type": "Nine-Character Campaign Saga · Material Limits, Authority and Human Consequence",
+      "keys": "The Things a Title Cannot Decide; The Ground Beneath the Marker; The Depth Written in Mud; The Rope That Held; The River Took the Line; The Kiln That Went Quiet; The Last Ferry Before the Verdict; The Apology Without Translation; The Date That Had Two Mornings; The Hour the River Was Called Wrong; Torsten Frostmane; Hakon Strom; Verena Bargewell; Brennan Oakhart; Rowena Briar; Edwyn Marr; Helena of Veyrmark; Mira Solen; Gideon of the River Ford",
+      "entry": "VOLUME LXV — THE THINGS A TITLE CANNOT DECIDE. Nine existing characters receive three-stage player-contingent stories through CampaignState.ten_character_story_state. Torsten Frostmane's disputed pasture marker is not a property finding; Hakon Strom's lead-line sounding is not a channel clearance; Verena Bargewell's successful mooring-line catch is not batch certification; Brennan Oakhart's present streambank is not historical title; Rowena Briar's workers' symptoms are not diagnosis or kiln clearance; Edwyn Marr's open court is not practical access; Helena of Veyrmark's translation is not an intent finding or accepted apology; Mira Solen's genuine sealed instruction is not necessarily unambiguous; Gideon of the River Ford's flood warning distinguishes observation, departure, relay and receipt. First eligible days are 370, 382, 394, 406, 418, 430, 442, 454 and 466 respectively. Each stage requires the player's presence at the character's existing seat, with at least four campaign days between choices. All 27 choices cost zero SM and record only stage, choice ID, counterparty and obligation in the existing v6 story state, Chronicle and Archive paths. Later stages carry the exact selected branch. The arcs add no active NPC, route, settlement, resource pool, office, law, treaty, property right, court finding, diagnosis, fleet movement, flood loss, relationship score, trust, troop, stock or predetermined reconciliation. Existing jurisdictions, information limits, physical constraints, time, money and player-contingent outcomes remain binding.",
+      "entityIds": [
+        "torsten_frostmane",
+        "hakon_strom",
+        "verena_bargewell",
+        "brennan_oakhart",
+        "rowena_briar",
+        "edwyn_marr",
+        "helena_veyrmark",
+        "mira_solen",
+        "gideon_marches"
+      ],
+      "locationIds": [
+        "frostspire_bastion",
+        "krakens_reach",
+        "five_mouths",
+        "stags_leap",
+        "thornhall",
+        "valedorn_city",
+        "silvercross",
+        "falcrest",
+        "thornwall_keep"
+      ],
+      "recordKind": "campaign-arc"
+    },
+    {
+      "id": "ext_1085",
+      "tier": "extended",
+      "title": "The Unpaid Price of Power — Ten Lives Beneath Ten Institutions",
+      "type": "Ten-Character Campaign Saga · Intelligence, Household, Treasury, Woodland, Industry, Custom, Civic Notice, Maritime Safety and Hospitality",
+      "keys": "The Unpaid Price of Power; The Price of Silence; The Livery Between Two Houses; The Receipt That Survived; The Queue at the Counting House; The Wood That Would Not Grow Back; The Furnace Must Go Cold; The Last Sheaf; The Notice That Never Reached the Market; The Beacon's Last Dry Stack; The Guest Wing at Capacity; Mirena Vaust; Edric Aldricson; Zahra al-Khalid; Albrecht Silvermint; Valric Thornwall; Oswin Ironholt; Cedric Ashbourne; Lysa Quill; Hakon Strom; Seraphine Varkhan",
+      "entry": "VOLUME LXVI — THE UNPAID PRICE OF POWER. Ten existing characters receive three-stage, player-contingent stories through the existing Godot ten_character_story_state controller. Mirena Vaust examines the gap between an intermediary's payment and a protected source household's receipt without revealing identity or fate; Prince Edric Aldricson faces a household wage dispute without taking authority from Isolde or Elenora; Zahra al-Khalid distinguishes payment, transfer and discharge of a written debt; Albrecht Silvermint separates liquid coin from assets and receivables without inventing a bailout; Valric Thornwall balances woodland rotation with household fuel; Oswin Ironholt faces a controlled furnace shutdown and contract consequences; Cedric Ashbourne hears a customary gleaning dispute without assuming a universal right; Lysa Quill tests whether a posted ordinance reached market users; Hakon Strom's separate beacon story does not overwrite his earlier lead-line sounding arc; Empress Seraphine Varkhan assesses guest-wing capacity without promising unlimited shelter or new asylum law. Earliest eligibility days are 478, 490, 502, 514, 526, 538, 550, 562, 574 and 586 respectively, at each character's existing seat. Each later stage requires at least four campaign days after the player's prior choice. All 90 choices cost zero SM and record only stage, selected choice, named counterparty and obligation in the existing v6 state, Chronicle and Archive paths. No money, grain, timber, fuel, coin, beds, troops, routes, office, jurisdiction, legal finding, relationship score, treaty or predetermined outcome is created. Legacy saves do not receive retroactive dispatches; Hakon's original sounding story remains intact.",
+      "entityIds": [
+        "mirena_vaust",
+        "edric_aldricson",
+        "zahra_khalid",
+        "albrecht_silvermint",
+        "valric_thornwall",
+        "oswin_ironholt",
+        "cedric_ashbourne",
+        "lysa_quill",
+        "hakon_strom",
+        "seraphine_varkhan"
+      ],
+      "locationIds": [
+        "valedorn_city",
+        "aurevannis",
+        "silvercross",
+        "the_monolith",
+        "ironvale",
+        "krakens_reach"
+      ],
+      "recordKind": "campaign-arc"
+    },
+    {
+      "id": "ext_1086",
+      "tier": "extended",
+      "title": "The Blackfen Duplicate — The Toll and the Repair",
+      "type": "Pre-Campaign Historical Account",
+      "keys": "mirelle_ashcombe;veyra_sorn;blackfen;causeway;toll roll;maintenance;duplicate entry",
+      "entry": "PRE-CAMPAIGN HISTORICAL ACCOUNT — THE BLACKFEN DUPLICATE.\n\nA causeway reconciliation exposed a duplicated movement entry: the same cart appeared in two administrative books as if it represented two separate toll events. The duplicate arose from the way the entry and maintenance records were copied, not from an established finding of theft. Mirelle had approved the summary before the original papers were compared; a subordinate collector was initially blamed, and the correction required the Warden to acknowledge her own part in the error. The correction did not abolish Blackfen's toll, remove repair obligations or transfer jurisdiction.\n\nVeyra Sorn's concern was that an ordinary household should not pay for an office's mistake. Mirelle's concern was that the causeway watch and maintenance crews could not be supported by a remedy whose cost and authority were undefined. Their limited agreement concerned preservation and comparison of the record, not a secret alliance or shared political programme. No sabotage, corruption finding, toll-policy change or uprising result is established.",
+      "entityIds": [
+        "mirelle_ashcombe",
+        "veyra_sorn"
+      ],
+      "locationIds": [],
+      "recordKind": "pre-campaign-character-history"
+    },
+    {
+      "id": "ext_1087",
+      "tier": "extended",
+      "title": "The Pass That Was Open on Paper — Corin's Earlier Qualification",
+      "type": "Pre-Campaign Historical Account",
+      "keys": "corin_avarenne;falcrest;pass guard;road report;load certification;survey;engineering",
+      "entry": "PRE-CAMPAIGN HISTORICAL ACCOUNT — THE PASS THAT WAS OPEN ON PAPER.\n\nAn earlier route report used OPEN for a limited foot inspection. Its qualification did not certify loaded-cart capacity, drainage or the approach after a change in weather. Corin relied on the short summary and repeated the word as though it meant that freight was ready to move. The roadwright's fuller note stopped the movement before a cart entered the unverified section. The cargo was not damaged and no pass disaster occurred; carriers and workers still lost time while the load waited.\n\nCorin amended the record and learned to distinguish visible access, completed inspection, load certification and lawful authority. The later proposed gallery and Pass Council review are separately recorded in Volume XXI, “The gallery left on paper”; that proposal remained unbuilt. No road, toll charter, corridor or jurisdiction was created or transferred by this earlier report.",
+      "entityIds": [
+        "corin_avarenne",
+        "renna_vale",
+        "mira_solen",
+        "yseld_avarenne"
+      ],
+      "locationIds": [],
+      "recordKind": "pre-campaign-character-history"
+    },
+    {
+      "id": "ext_1088",
+      "tier": "extended",
+      "title": "The River That Was Paid for Twice — An Unproven Duplicate",
+      "type": "Pre-Campaign Historical Account",
+      "keys": "cassander_ordel;verena_bargewell;talia_ordel;tiravel;freight;payment authorization;dispatch;receipt",
+      "entry": "PRE-CAMPAIGN HISTORICAL ACCOUNT — THE RIVER THAT WAS PAID FOR TWICE.\n\nA freight advance appeared in more than one paper, but the documents did not prove that the treasury had paid twice. One record established authorization; another established that an instruction had been dispatched; the recipient's acknowledgement remained absent. A carrier's account established work performed, not the arrival of the money. Cassander withheld a duplicate release until the chain could be compared. That protected the treasury from paying the same obligation twice, but the delay fell on workers whose labour had already been completed.\n\nThe episode taught Cassander to keep authorization, dispatch, acknowledgement and receipt as separate statuses. Verena Bargewell's commercial position kept the unpaid labour visible; Talia Ordel retained river-policy authority. The later low-water disagreement and refusal to record undelivered freight as received are separately preserved in Volume XXI, “The lock and the honest receipt.” No amount, lost payment, theft finding, permanent river closure or commercial settlement is established here.",
+      "entityIds": [
+        "cassander_ordel",
+        "verena_bargewell",
+        "talia_ordel"
+      ],
+      "locationIds": [],
+      "recordKind": "pre-campaign-character-history"
+    },
+    {
+      "id": "ext_1089",
+      "tier": "extended",
+      "title": "The Waterline Without a Border — A Seasonal Understanding",
+      "type": "Pre-Campaign Historical Account",
+      "keys": "arslan_temur;tumar_bek;saran_temur;khasar_tegin;eastern steppe;seasonal passage;pasture;water access",
+      "entry": "PRE-CAMPAIGN HISTORICAL ACCOUNT — THE WATERLINE WITHOUT A BORDER.\n\nArslan Temur's authority depends on a mobile confederation whose pasture and water use cannot be reduced to permanent stone boundaries. Tumar Bek remains an independent clan lord with legitimate concerns about small-clan access. Existing Steppe records distinguish seasonal passage, actual access and permanent title; the cistern histories involving Arslan, Saran and Khasar are recorded separately in Volumes XXI and XXII.\n\nThis account does not establish a permanent water compact, fixed border, new clan settlement, new route or resolved dispute. Seasonal arrangements expire with the conditions that justify them. Saran's concern for fair access and Khasar's concern for remount readiness remain distinct and do not supply either man with knowledge of every private discussion between the Khan and Tumar.",
+      "entityIds": [
+        "arslan_temur",
+        "tumar_bek",
+        "saran_temur",
+        "khasar_tegin"
+      ],
+      "locationIds": [],
+      "recordKind": "pre-campaign-character-history"
+    },
+    {
+      "id": "ext_1090",
+      "tier": "extended",
+      "title": "The House That Kept Two Accounts — Edran Sarven",
+      "type": "Pre-Campaign Historical Account",
+      "keys": "edran_sarven;tavren_sarven;rhela_taryn;house sarven;lawful fosterage;household account;inheritance",
+      "entry": "PRE-CAMPAIGN HISTORICAL ACCOUNT — THE HOUSE THAT KEPT TWO ACCOUNTS.\n\nEdran Sarven's lawful fosterage in an Ordel river household began when he was nine; Tavren was five. Their childhoods therefore carried different work and different kinds of belonging. Edran's bond with Rhela Taryn was genuine, while Rhela's later concern about hereditary restoration is grounded in customary access and appeal rights. Tavren's gradual responsibility for House Sarven's stores, repairs and obligations is equally real.\n\nThe household record distinguishes an obligation paid, labour performed and a legal inheritance claim. It does not resolve the brothers' future or turn Edran's contribution into a purchase of authority. No new territory, army, Lion Crown claim or succession result is established.",
+      "entityIds": [
+        "edran_sarven",
+        "tavren_sarven",
+        "rhela_taryn"
+      ],
+      "locationIds": [],
+      "recordKind": "pre-campaign-character-history"
+    },
+    {
+      "id": "ext_1091",
+      "tier": "extended",
+      "title": "The House That Kept Two Accounts — Tavren Sarven",
+      "type": "Pre-Campaign Historical Account",
+      "keys": "tavren_sarven;edran_sarven;rhela_taryn;house sarven;household stewardship;fosterage;inheritance",
+      "entry": "PRE-CAMPAIGN HISTORICAL ACCOUNT — TAVREN SARVEN AND THE HOUSEHOLD BOOK.\n\nTavren's standing grew through years of ordinary household work, not an appointment that made him an adult steward as a child. He learned to keep stores, arrange repairs, track customary dues and answer people who depended on House Sarven to honour its word. Edran's elder birth and lawful fosterage did not erase this work; Tavren's work did not automatically settle the inheritance.\n\nThe public account records household obligations but does not assign an inheritance result. Edran and Tavren remain brothers whose affection and grievance coexist. Their relationship, Rhela's customary-rights position and the household's legal status remain unresolved; the entry creates no new office, territory or force.",
+      "entityIds": [
+        "tavren_sarven",
+        "edran_sarven",
+        "rhela_taryn"
+      ],
+      "locationIds": [],
+      "recordKind": "pre-campaign-character-history"
+    },
+    {
+      "id": "ext_1092",
+      "tier": "extended",
+      "title": "The Unsettled Accounts — Ten Lives, Five Interwoven Histories",
+      "type": "Historical Biography Collection · Ten Existing Characters · Five Interwoven Past Stories",
+      "keys": "The Unsettled Accounts; Ten Lives; Five Interwoven Histories; Half-Tally; Charter Without a Witness; Road That Remembers Every Load; Right to Speak; Family the Register Cannot Contain; Cassian Garamov; Serella Garamov; Eldar Garamov; Maerwynn Solmere; Isolde Valemont; Severic Nhal; Aliya Garamov; Ysabet Marlowe; Rhela Taryn; Harlan Wycliffe; historical biography; family memory; documentary provenance; material scarcity; mandate; legitimacy; physical delivery; treasury authority; quartermaster; no campaign event",
+      "entry": "THE UNSETTLED ACCOUNTS\nTEN LIVES · FIVE INTERWOVEN HISTORIES\n\nThis historical-biographical collection follows ten existing people whose private lives and public responsibilities reveal a recurring problem: what happens when a promise, record, title or relationship is treated as more complete than it really is.\n\nThese are retrospective biographies and historical interpretations, not new campaign events. They add no present-day encounter, quest, mission, meeting, legal finding or predetermined outcome. The linked manuscript distinguishes established history from interpretation and preserves unresolved matters.\n\nI. TEN LIVES\n\nCASSIAN GARAMOV — THE PRICE OF BEING USEFUL\nEldar's cousin is socially observant, commercially attentive and capable of arranging personal introductions, but he holds no formal diplomatic authority and cannot bind House Garamov. His early family warmth is genuine. His central tension is the wish to be valued for independent judgement rather than merely included through kinship. His social fluency is a strength when it recognizes people and obligations; it becomes a weakness when usefulness is mistaken for authority. His history preserves both the reality of early affection and the possibility of later accountability. This public record does not disclose protected private evidence.\n\nSERELLA GARAMOV — THE KEEPER OF WHAT CAN BE REMEMBERED\nEldar's elder sister and Keeper of the Dynastic Register knows the difference between a name, a seal, a witness, a recollection and a legal finding. Her family memories are not invalidated by later disappointment, and her documentary discipline cannot contain the whole of a person's life. Her interests in architecture, historical reading, gardening and music reveal an identity beyond office. Her central tension is preserving accurate history without assuming that every human truth can be reduced to a register.\n\nELDAR GARAMOV — THE BURDEN THAT CANNOT BE REVERSED\nEldar remains the setting's singular 99/100 peak-human standard, mortal and subject to time, information, terrain, law, logistics and consequence. His established history includes Roderan's execution, Frostgate Relief, the recovery of Blackthorne Keep, the Black Banner's founding, Widow's Notch, the crossing error and restitution, Elira's death, Greybridge and his marriage to Aliya. These incidents remain separate. His central tension is protection without possession: capability cannot reverse loss, and responsibility does not grant ownership of another person's judgement.\n\nLADY MAERWYNN SOLMERE — THE INHERITANCE THAT MUST SURVIVE EXAMINATION\nMaerwynn leads House Solmere and advances a claim associated with an older royal branch. Family records and an ancient charter may support the claim, but provenance, authenticity and legal effect remain disputed. The damaged Lion Square registries are an established documentary loss; no culprit is established. Her central tension is the need to respect independent examination while being personally exposed to its result. A document may be authentic and still prove less than its advocate hopes.\n\nQUEEN ISOLDE VALEMONT — THE OFFICE THAT CANNOT CROWN ITSELF\nIsolde is Aldric III's daughter by Queen Marielle Valemont, not his widow. Queen Dowager Elenora is Aldric's widow and Edric's mother. Isolde holds Valedorn's incumbent royal office and its institutional apparatus, but permanent recognition as High Sovereign requires four of the Seven Electors. Her central tension is continuity versus legitimacy: an office can keep functioning without having settled the authority of the person who holds it.\n\nMASTER SEVERIC NHAL — THE METHOD THAT REQUIRES OTHER PEOPLE\nSeveric is a bounded Ashen High Inquisitor and Veiled Agent who favours intermediaries, leverage, controlled disclosure and deniable wording. His upper hierarchy, direct patrons, full network and complete personal background remain deliberately unknown. His method depends on human participation and therefore creates human evidence trails. His central blind spot is the assumption that every important attachment can eventually be converted into leverage.\n\nALIYA GARAMOV, BORN JAMIYEVA — THE LIFE THAT WAS CHOSEN\nAliya is Eldar's genuinely loving wife, Grand Duchess and independent civil partner under the Standing Regency Writ. Their marriage is not a political bargain. The established rescue of her father's northern diplomatic and supply column remains separate from any unrecorded first meeting; her father's name and the exact first-meeting circumstances remain unresolved. Her central tension is belonging without surrendering personal identity. Her civil authority is meaningful precisely because its scope and limits are real.\n\nMISTRESS YSABET MARLOWE — THE ACCOUNT THAT DID NOT RECONCILE\nYsabet is Lord Treasurer of Blackthorne Keep. Her established background includes a prosperous merchant family, a family fracture over an incomplete guarantee, early account-keeping and responsibility for House revenue, minting, payroll, contracts and financial review. Her central lesson is that goodwill, authorization, liability, payment and fairness are different questions. A balanced ledger can faithfully describe an arrangement that has still treated someone unfairly.\n\nRHELA TARYN — THE BOUNDARY OF A MANDATE\nRhela is a thirty-year-old Ordel customary-rights advocate based at Troutmarket. She speaks only for households that authorize her and holds no judicial, military or cross-border authority. Her former bond with Edran Sarven is genuine pre-campaign history, not a current affair, marriage or guaranteed reconciliation. Her central tension is helping people without claiming consent they have not given. A limited procedural result can matter without resolving the whole customary-use claim.\n\nHARLAN WYCLIFFE — THE WEIGHT BEHIND THE LOAD\nHarlan is Lord Quartermaster and Great Survey Keeper. His established viewpoint history develops a working transport-house background, a formative copied-feed-tally error, custody of fourteen survey sheets and 121 principal pillar ledgers, and distinct professional relationships with the treasury, castellany, medical, civil, military and intelligence offices. His central tension is verification without control: a copied quantity is not an inspected store, but reliable institutions cannot depend on one person checking everything.\n\nII. FIVE INTERWOVEN HISTORIES\n\nTHE HALF-TALLY — CASSIAN, YSABET, HARLAN AND SEVERIC\nAn incomplete guarantee, a copied feed tally, a desire for professional recognition and a method built on dependency illuminate different versions of the same problem: the distance between what was promised, what was authorized, what was recorded and what was actually received. These are distinct histories, not one shared transaction or conspiracy. A discrepancy is not automatically proof of fraud. The same copied record is not an independent witness. The public account preserves the protected boundaries around Cassian's private inquiry.\n\nTHE CHARTER WITHOUT A WITNESS — MAERWYNN, ISOLDE AND SERELLA\nAn inherited claim, an incumbent office and a dynastic register represent three different kinds of continuity. An old charter may need authentication; an authentic document may have limited legal effect; an incumbent may exercise an office without securing every recognition required for a different office. Missing evidence proves neither the claim nor its opposite. The three women can disagree without any of them becoming a caricature.\n\nTHE ROAD THAT REMEMBERS EVERY LOAD — ELDAR, ALIYA, YSABET AND HARLAN\nA rescue, an authorization, a financial commitment and a physical delivery are not interchangeable. Frostgate Relief, the age-26 crossing error, Greybridge and the rescue of Aliya's father's column remain separate events. A road's mapped existence does not establish its current load capacity; a treasury allocation does not certify a physical store; a quartermaster's tally does not authorize expenditure. Protection is credible when its material costs are understood.\n\nTHE RIGHT TO SPEAK — RHELA, MAERWYNN, ISOLDE, ALIYA AND SERELLA\nRepresentation takes different forms: an authorized household mandate, an inherited claim, an incumbent office, a defined civil writ and a dynastic record. None grants another's jurisdiction. Good intentions do not enlarge a mandate. A title does not prove consent. A record does not create a legal right. The same ethical question recurs across local advocacy, marriage, household government and succession, but each authority remains specific to its own law.\n\nTHE FAMILY THE REGISTER CANNOT CONTAIN — ELDAR, SERELLA, CASSIAN, ALIYA AND SEVERIC\nFamily members carry different memories of the same relationships. Serella's early warmth toward Cassian remains real; later disappointment does not rewrite it. Eldar's evidentiary restraint does not make him ignorant. Aliya's chosen belonging does not erase her birth identity or civil judgement. Severic's method offers a contrast to commitments grounded in affection rather than transaction. The public account does not disclose the protected Cassian evidence or grant any character knowledge they have not received.\n\nIII. THE UNSETTLED ACCOUNT\n\nThe shared moral question is not whether every record is false or every promise is broken. It is whether the person relying on an account has been told what that account actually proves.\n\nAn agreement is not a receipt. An intermediary's receipt is not proof of final delivery. A copied record is not an independent witness. An inherited claim is not automatically a legal finding. A title is not universal consent. A mapped road is not a measured load guarantee. A loving relationship is not ownership. A civil office is not military command.\n\nThe histories remain grounded in physics, time, money, information fog and institutional jurisdiction. No new money, food, fuel, timber, coin, bed, troop, route, office, legal result, treaty or relationship score is created by this Archive entry.\n\nRECORD STATUS\nHistorical-biographical collection for reading in the Royal Archive and the ten linked character dossiers. It has no campaign stages, player choices, location gate, dispatch, save-state mutation or Chronicle side effect. Cassian's protected inquiry remains subject to its existing confidential evidence gate.",
+      "entityIds": [
+        "eldar_garamov",
+        "cassian_garamov",
+        "serella_garamov",
+        "aliya_jamiyeva",
+        "isolde_valemont",
+        "maerwynn_solmere",
+        "severic_nhal",
+        "ysabet_marlowe",
+        "rhela_taryn",
+        "harlan_wycliffe"
+      ],
+      "recordKind": "historical-biography",
+      "visibility": "public"
     }
   ]
 }

@@ -353,7 +353,7 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 
 Grand Vizier of the Aurevannis Chancery · Ashen Treasury is recorded as chancellor within Ashen Empire; current seat: Aurevannis. The in-game register does not yet contain a longer verified biography.
 [View portrait / artwork](<./assets/art/characters/Vizier%20Zahra%20al-Khalid%20%E2%80%94%20Grand%20Vizier%20of%20the%20Aurevannis%20Chancery%20%C2%B7%20Ashen%20Treasury.jpeg>)
-**Biography status:** identity-and-office-only
+**Biography status:** authored development; see Chapter 28 and the Peak Six character bible
 ### Recorded attributes
 
 | Attribute | Value |
@@ -395,9 +395,15 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 **Role:** chancellor · **Polity:** Avarran High Empire · **Recorded location:** Falcrest
 **At a glance**
 
-Imperial Chancellor of Avarra · Chair of the Pass Council is recorded as chancellor within Avarran High Empire; current seat: Falcrest. The in-game register does not yet contain a longer verified biography.
+Imperial Chancellor of Avarra and Chair of the Pass Council at Falcrest. Volume LXV tests a sealed deadline instruction that has two reasonable date calculations.
 [View portrait / artwork](<./assets/art/characters/Chancellor%20Lady%20Mira%20Solen%20%E2%80%94%20Imperial%20Chancellor%20of%20Avarra%20%C2%B7%20Chair%20of%20the%20Pass%20Council.jpg>)
-**Biography status:** identity-and-office-only
+### Biography
+
+Imperial Chancellor of Avarra and Chair of the Pass Council at Falcrest. Her established responsibilities concern chancery administration, policy coordination and official records.
+
+VOLUME LXV — THE DATE THAT HAD TWO MORNINGS (CONDITIONAL STORY DIRECTION): Mira wants public instructions to be usable but fears that acknowledging ambiguity will weaken the chancellery. She compares original receipt marks and distinguishes a prospective clarification from a past legal remedy. Her voice corrects premises before answering; private speech reveals the fatigue of constant precision. No retroactive entitlement, punishment, compensation or rule change is presumed.
+
+**Biography status:** authored-development
 ### Recorded attributes
 
 | Attribute | Value |
@@ -428,7 +434,7 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 - Policy coordination
 - Official records
 **Primary Story Card:** #ext_1028
-**Related Story Cards:** #ext_1028
+**Related Story Cards:** #ext_1028, ext_1084
 **Record ID:** `mira_solen`
 </details>
 
@@ -1008,9 +1014,15 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 **Role:** regional lord · **Polity:** Garam Empire · **Recorded location:** Frostspire Bastion
 **At a glance**
 
-Jarl of Frostspire Bastion · Northern Assembly Spokesman is recorded as regional lord within Garam Empire; current seat: Frostspire Bastion. The in-game register does not yet contain a longer verified biography.
+Jarl of Frostspire Bastion and Northern Assembly Spokesman. Volume LXV tests his authority against a disputed pasture boundary, thawing ground and two households with defensible claims.
 [View portrait / artwork](<./assets/art/characters/Jarl%20Torsten%20Frostmane.jpg>)
-**Biography status:** identity-and-office-only
+### Biography
+
+Jarl of Frostspire Bastion and Northern Assembly Spokesman within the Garam Empire. His established office gives him a voice in northern affairs; it does not make him a court that can decide title by declaration.
+
+VOLUME LXV — THE GROUND BENEATH THE MARKER (CONDITIONAL STORY DIRECTION): Torsten wants northern households to keep settling disputes through evidence, but fears that admitting uncertainty will be mistaken for weakness. He walks the ground, separates present erosion from historical description and records competing recollections without treating either as proof. His breaking point is signing a useful record that admits the boundary is still unknown. His voice is direct and patient; he observes before declaring and does not speak in a string of northern proverbs. No age, family history, permanent land right or prior boundary finding is added.
+
+**Biography status:** authored-development
 ### Recorded attributes
 
 | Attribute | Value |
@@ -1041,7 +1053,7 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 - Garam Empire service
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_1038
-**Related Story Cards:** #ext_1038
+**Related Story Cards:** #ext_1038, ext_1084
 **Record ID:** `torsten_frostmane`
 </details>
 
@@ -1268,11 +1280,11 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 **Role:** companion spouse · **Polity:** Garamov Domain · **Recorded location:** Blackthorne Keep
 **At a glance**
 
-Aliya Jamiyeva is Eldar Garamov's wife and the Grand Duchess of House Garamov by marriage. She keeps her name and identity. She has long blonde hair, crystal-blue eyes, fair skin, delicate features, and a graceful, elegant bearing.
+Aliya Garamov, born Jamiyeva, is Eldar Garamov's wife and the Grand Duchess of House Garamov by marriage. She keeps her name and identity. She has long blonde hair, crystal-blue eyes, fair skin, delicate features, and a graceful, elegant bearing.
 [View portrait / artwork](<./assets/art/characters/aliya-jamiyeva.jpg>)
 ### Biography
 
-Aliya Jamiyeva is Eldar Garamov's wife and the Grand Duchess of House Garamov by marriage. She keeps her name and identity. She has long blonde hair, crystal-blue eyes, fair skin, delicate features, and a graceful, elegant bearing. Gentle, intelligent, affectionate, patient, loyal, compassionate, emotionally mature, and quietly confident, she is well-mannered without being passive. Aliya understands the man beneath Eldar's fearsome reputation and offers honesty and tenderness while retaining her own opinions and boundaries. As Grand Duchess, she may take part in household administration, diplomacy, charitable obligations, and the protection of the domain's people. Her judgment matters in public and private; her title does not make her a prop, a possession, or someone whose reactions the narrator may decide without cause.
+Aliya Garamov, born Jamiyeva, is Eldar Garamov's wife and the Grand Duchess of House Garamov by marriage. She keeps her name and identity. She has long blonde hair, crystal-blue eyes, fair skin, delicate features, and a graceful, elegant bearing. Gentle, intelligent, affectionate, patient, loyal, compassionate, emotionally mature, and quietly confident, she is well-mannered without being passive. Aliya understands the man beneath Eldar's fearsome reputation and offers honesty and tenderness while retaining her own opinions and boundaries. As Grand Duchess, she may take part in household administration, diplomacy, charitable obligations, and the protection of the domain's people. Her judgment matters in public and private; her title does not make her a prop, a possession, or someone whose reactions the narrator may decide without cause.
 
 QUICK REFERENCE SUMMARY: Aliya Jamiyeva is Eldar’s established wife and Grand Duchess by marriage. Graceful, compassionate, intelligent, and emotionally strong, she contributes to household affairs and diplomacy while retaining her own voice, boundaries, and independent judgment.
 
@@ -1311,12 +1323,12 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 - Independent counsel
 ### Recorded milestones
 
-- **Eldar's age 31 · Marriage and civil partnership** — Aliya marries Eldar, retains her name and independent judgement, and holds the First Civil Regent office under the Standing Regency Writ.
+- **Eldar's age 31 · Marriage and civil partnership** — Aliya marries Eldar, retains Jamiyeva as her birth name, is styled Aliya Garamov by marriage, retains her independent judgement, and holds the First Civil Regent office under the Standing Regency Writ.
 ### Relationships
 
 - **Eldar Garamov:** Spouse · Independent civil partner
 **Primary Story Card:** #ext_494
-**Related Story Cards:** #ext_494, #ext_611
+**Related Story Cards:** #ext_494, #ext_611, #ext_1082
 **Record ID:** `aliya_jamiyeva`
 </details>
 
@@ -1914,7 +1926,7 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 - **Tavian Rusk:** Sergeant-Major · Keeper of the Field Roll
 - **Korvin Varga:** Master Engineer · Deep Reach under the sovereign writ
 **Primary Story Card:** #ext_548
-**Related Story Cards:** #1, #ext_524, #ext_548, #ext_643
+**Related Story Cards:** #1, #ext_524, #ext_548, #ext_643, #ext_1082
 **Record ID:** `eldar_garamov`
 </details>
 
@@ -3897,9 +3909,15 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 **Role:** guildmaster · **Polity:** Ordel River Empire · **Recorded location:** Five-Mouths Port
 **At a glance**
 
-Chair of the Five-Mouths Delta Syndicate is recorded as guildmaster within Ordel River Empire; current seat: Five-Mouths Port. The in-game register does not yet contain a longer verified biography.
+Chair of the Five-Mouths Delta Syndicate. Volume LXV examines a failed mooring line, a repaired splice and the difference between craft, recognition and certification.
 [View portrait / artwork](<./assets/art/characters/Guildmistress%20Verena%20Bargewell%20%E2%80%94%20Chair%20of%20the%20Five-Mouths%20Delta%20Syndicate.jpg>)
-**Biography status:** identity-and-office-only
+### Biography
+
+Guildmistress and Chair of the Five-Mouths Delta Syndicate at Five-Mouths Port. Her established responsibilities include guild governance, labour interests and production oversight.
+
+VOLUME LXV — THE ROPE THAT HELD (CONDITIONAL STORY DIRECTION): Verena wants the syndicate's reputation to rest on dependable work, but fears that recognizing unregistered work will expose the guild's oversight. She demands physical tests and identifies who performed the work. Her voice moves between craft language and commercial precision; private uncertainty should interrupt, not replace, her public fluency. A successful test does not certify a batch or create a worker's qualification. No ship movement, payment or stock result is predetermined.
+
+**Biography status:** authored-development
 ### Recorded attributes
 
 | Attribute | Value |
@@ -3930,7 +3948,7 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 - Labour interests
 - Production oversight
 **Primary Story Card:** #ext_1032
-**Related Story Cards:** #ext_1032
+**Related Story Cards:** #ext_1032, ext_1084
 **Record ID:** `verena_bargewell`
 </details>
 
@@ -4184,9 +4202,15 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 **Role:** diplomat · **Polity:** Principality of Veyrmark · **Recorded location:** Silvercross
 **At a glance**
 
-Mistress of the Neutrality Chancery · Silvercross is recorded as diplomat within Principality of Veyrmark; current seat: Silvercross. The in-game register does not yet contain a longer verified biography.
+Mistress of the Veyrmark Neutrality Chancery at Silvercross. Volume LXV tests diplomatic neutrality when two language versions of a statement carry different social force.
 [View portrait / artwork](<./assets/art/characters/Duchess-Consort%20Helena%20of%20Veyrmark%20%E2%80%94%20Mistress%20of%20the%20Neutrality%20Chancery%20%C2%B7%20Silvercross.jpeg>)
-**Biography status:** identity-and-office-only
+### Biography
+
+Duchess-Consort of Veyrmark and Mistress of the Neutrality Chancery at Silvercross. Her diplomatic role does not grant knowledge of an absent speaker's private intent or authority to decide whether another party has accepted an apology.
+
+VOLUME LXV — THE APOLOGY WITHOUT TRANSLATION (CONDITIONAL STORY DIRECTION): Helena wants to preserve Veyrmark's fairness but fears that an honest correction will be read as taking a side. She keeps original wording beside the translation, works with Ilyan Serat and distinguishes literal meaning from attributed interpretation. Her public voice is polished and controlled; her private voice is warmer and less rehearsed. No confession, apology acceptance or diplomatic alignment is predetermined.
+
+**Biography status:** authored-development
 ### Recorded attributes
 
 | Attribute | Value |
@@ -4217,7 +4241,7 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 - Envoy relations
 - Treaty process
 **Primary Story Card:** #ext_1029
-**Related Story Cards:** #ext_1029
+**Related Story Cards:** #ext_1029, ext_1084
 **Record ID:** `helena_veyrmark`
 </details>
 
@@ -4475,9 +4499,15 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 **Role:** admiral · **Polity:** Skeld Maritime Empire · **Recorded location:** Kraken's Reach
 **At a glance**
 
-Commander of the Iron-Boom Fleet · Skeld Admiralty is recorded as admiral within Skeld Maritime Empire; current seat: Kraken's Reach. The in-game register does not yet contain a longer verified biography.
+Commander of the Iron-Boom Fleet and High Admiral of Skeld. Volume LXV puts a charted depth against a new sounding, a vessel's actual draft and the tide.
 [View portrait / artwork](<./assets/art/characters/High%20Admiral%20Hakon%20Strom%20%E2%80%94%20Commander%20of%20the%20Iron-Boom%20Fleet%20%C2%B7%20Skeld%20Admiralty.jpg>)
-**Biography status:** identity-and-office-only
+### Biography
+
+High Admiral of Skeld and Commander of the Iron-Boom Fleet, based at Kraken's Reach. His remit is naval command and fleet administration; a chart or command title cannot replace a current hydrographic measurement.
+
+VOLUME LXV — THE DEPTH WRITTEN IN MUD (CONDITIONAL STORY DIRECTION): Hakon wants orders to be trusted because they are measured, but fears a mistake that sailors cannot correct. He repeats soundings, asks for position and tidal conditions, and separates vessel draft from chart datum. His voice is precise and qualified, with little grand naval rhetoric. No new channel, fleet movement, ship loss, sailing clearance or private history is established.
+
+**Biography status:** authored-development
 ### Recorded attributes
 
 | Attribute | Value |
@@ -4508,7 +4538,7 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 - Fleet administration
 - Maritime logistics
 **Primary Story Card:** #ext_1033
-**Related Story Cards:** #ext_1033
+**Related Story Cards:** #ext_1033, ext_1084
 **Record ID:** `hakon_strom`
 </details>
 
@@ -4517,7 +4547,7 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 **Role:** local sovereign · **Polity:** Skeld Maritime Empire · **Recorded location:** Sea-Wolf Cove
 **At a glance**
 
-Harbour Jarl of Sea-Wolf Cove · Keeper of the Articles is recorded as local sovereign within Skeld Maritime Empire; current seat: Sea-Wolf Cove. The in-game register does not yet contain a longer verified biography.
+Haldor is forty-nine at Campaign Day 1 and serves as Harbour Jarl of Sea-Wolf Cove and Keeper of the Articles. His authority is local and bounded by the Articles of the Sea; he does not command the village garrison or an independent fleet. He lives with a variable chronic inflammatory joint condition described through observable pain, swelling, stiffness and fatigue without modern diagnostic certainty. He adapts routines and delegates physical inspection without automatically transferring acceptance, hearing or berth-allocation authority.
 [View portrait / artwork](<./assets/art/extended/steward-skeld.jpg>)
 **Biography status:** identity-and-office-only
 ### Recorded attributes
@@ -4550,7 +4580,7 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 - Skeld Maritime Empire service
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_1037
-**Related Story Cards:** #ext_1037
+**Related Story Cards:** #ext_1037, #ext_1081
 **Record ID:** `haldor_skarn`
 </details>
 
@@ -4766,9 +4796,15 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 **Role:** official · **Polity:** The Marcher League · **Recorded location:** Thornwall Keep
 **At a glance**
 
-Speaker of the Marcher Free Towns · League Assembly is recorded as official within The Marcher League; current seat: Thornwall Keep. The in-game register does not yet contain a longer verified biography.
+Speaker of the Marcher Free Towns and Provost of the River Ford. Volume LXV tests the time lost between an upstream river observation and a town's receipt of its warning.
 [View portrait / artwork](<./assets/art/characters/Provost%20Gideon%20of%20the%20River%20Ford%20%E2%80%94%20Speaker%20of%20the%20Marcher%20Free%20Towns%20%C2%B7%20League%20Assembly.jpg>)
-**Biography status:** identity-and-office-only
+### Biography
+
+Speaker of the Marcher Free Towns and Provost of the River Ford at Thornwall Keep. He may coordinate and represent the Free Towns only within their existing mandates; attendance is not consent.
+
+VOLUME LXV — THE HOUR THE RIVER WAS CALLED WRONG (CONDITIONAL STORY DIRECTION): Gideon wants the towns to act together without surrendering local authority, but fears that every communication failure will be read as proof that the League cannot govern itself. He reconstructs observation, departure, relay and receipt times. He is polished in assembly and less fluent in private conversation. No compulsory League-wide time standard, new gauge station, flood loss or common mandate is created.
+
+**Biography status:** authored-development
 ### Recorded attributes
 
 | Attribute | Value |
@@ -4799,7 +4835,7 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 - The Marcher League service
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_1048
-**Related Story Cards:** #ext_1048
+**Related Story Cards:** #ext_1048, ext_1084
 **Record ID:** `gideon_marches`
 </details>
 
@@ -5159,9 +5195,15 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 **Role:** regional lord · **Polity:** Thornwald Empire · **Recorded location:** Stag's Leap Keep
 **At a glance**
 
-Senior Forest Vassal of Stag's Leap · Thornwald Moot is recorded as regional lord within Thornwald Empire; current seat: Stag's Leap Keep. The in-game register does not yet contain a longer verified biography.
+Senior Forest Vassal of Stag's Leap and member of the Thornwald Moot. Volume LXV tests his stewardship when erosion changes practical access to an existing meadow.
 [View portrait / artwork](<./assets/art/characters/Lord%20Brennan%20Oakhart.jpg>)
-**Biography status:** identity-and-office-only
+### Biography
+
+Senior Forest Vassal of Stag's Leap and member of the Thornwald Moot. His recorded seat is Stag's Leap Keep; his stewardship does not confer judicial authority to settle property title.
+
+VOLUME LXV — THE RIVER TOOK THE LINE (CONDITIONAL STORY DIRECTION): Brennan wants to preserve land as a lived and worked place, but fears becoming a lord who protects the forest while ignoring households. He inspects the exposed bank, keeps old surveys distinct from present measurements and refuses to turn an interim arrangement into permanent ownership. His voice is observant and restrained rather than philosophical by default. No new watercourse, property, right or transfer is established.
+
+**Biography status:** authored-development
 ### Recorded attributes
 
 | Attribute | Value |
@@ -5192,7 +5234,7 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 - Thornwald Empire service
 - Campaign Day 1 responsibilities
 **Primary Story Card:** #ext_1042
-**Related Story Cards:** #ext_1042
+**Related Story Cards:** #ext_1042, ext_1084
 **Record ID:** `brennan_oakhart`
 </details>
 
@@ -5201,9 +5243,15 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 **Role:** guildmaster · **Polity:** Thornwald Empire · **Recorded location:** Thornhall
 **At a glance**
 
-Factor-General of the Thornwald Timber & Charcoal Guild is recorded as guildmaster within Thornwald Empire; current seat: Thornhall. The in-game register does not yet contain a longer verified biography.
+Factor-General of the Thornwald Timber & Charcoal Guild. Volume LXV tests her production authority when workers report symptoms near a working kiln.
 [View portrait / artwork](<./assets/art/characters/Mistress%20Rowena%20Briar%20%E2%80%94%20Factor-General%20of%20the%20Thornwald%20Timber%20&%20Charcoal%20Guild.jpg>)
-**Biography status:** identity-and-office-only
+### Biography
+
+Factor-General of the Thornwald Timber & Charcoal Guild at Thornhall, with established guild, labour and production responsibilities. Medical assessment remains with the existing physician; a production title is not a clinical qualification.
+
+VOLUME LXV — THE KILN THAT WENT QUIET (CONDITIONAL STORY DIRECTION): Rowena wants to be respected as a master of the trade, but fears that stopping production exposes a long-used blind spot. She listens to workers, distinguishes symptoms from diagnosis and refuses to treat familiarity as safety clearance. Her speech is brisk around production and slows when she must admit uncertainty. No diagnosis, exposure finding, batch quantity, medical recovery or kiln restart is predetermined.
+
+**Biography status:** authored-development
 ### Recorded attributes
 
 | Attribute | Value |
@@ -5234,7 +5282,7 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 - Labour interests
 - Production oversight
 **Primary Story Card:** #ext_1045
-**Related Story Cards:** #ext_1045
+**Related Story Cards:** #ext_1045, ext_1084
 **Record ID:** `rowena_briar`
 </details>
 
@@ -5539,9 +5587,15 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 **Role:** jurist · **Polity:** Valedorn Crownlands · **Recorded location:** Valedorn
 **At a glance**
 
-High Justiciar of Valedorn · Senior Jurist of the High Throne is recorded as jurist within Valedorn Crownlands; current seat: Valedorn. The in-game register does not yet contain a longer verified biography.
+High Justiciar of Valedorn and Senior Jurist of the High Throne. Volume LXV tests practical access to a hearing when the ordinary ferry service is about to close.
 [View portrait / artwork](<./assets/art/characters/Edwyn%20Marr%20%E2%80%94%20The%20High%20Justiciar%20%C2%B7%20Senior%20Jurist%20of%20the%20High%20Throne.jpg>)
-**Biography status:** identity-and-office-only
+### Biography
+
+High Justiciar of Valedorn and Senior Jurist of the High Throne. His authority is judicial; the court's schedule and ordinary transport arrangements are not interchangeable with a finding on the merits of a case.
+
+VOLUME LXV — THE LAST FERRY BEFORE THE VERDICT (CONDITIONAL STORY DIRECTION): Edwyn wants justice to be usable without becoming arbitrary, but fears that ordinary people experience the court as an institution designed for those with more time and money. He counts actual hours and travel constraints while preserving both parties' rights. His public manner is formal; privately he is plain-spoken and uncomfortable with avoidable delay. No verdict, new ferry route or new court procedure is created.
+
+**Biography status:** authored-development
 ### Recorded attributes
 
 | Attribute | Value |
@@ -5572,7 +5626,7 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 - Procedure
 - Adjudication
 **Primary Story Card:** #ext_1034
-**Related Story Cards:** #ext_1034
+**Related Story Cards:** #ext_1034, ext_1084
 **Record ID:** `edwyn_marr`
 </details>
 
@@ -6096,7 +6150,7 @@ _Basis: provisional role-based editorial estimate; not canon-established persona
 - Petition work
 - Community needs
 **Primary Story Card:** #ext_1001
-**Related Story Cards:** #ext_1001, #ext_1005
+**Related Story Cards:** #ext_1001, #ext_1005, #ext_1082
 **Record ID:** `mara_venn`
 </details>
 

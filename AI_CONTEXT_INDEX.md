@@ -141,6 +141,25 @@ The sequence starts no earlier than Day 36 after the existing seven-stage Halvar
 The five-stage chain starts no earlier than Day 66 after the six-stage Winter Ledger and advances at least five days between choices. The exact location order is Blackthorne Keep, Wolfcross, Frostgate Outer Hall, Whitebarrow and Blackthorne Keep. Existing shared resources are debited only for funded options: 16 SM, 12 SM, 14 SM and a capped 8-tonne dispatch from existing winter grain. Dispatch is not delivery; a discounted offer is not treasury revenue. The forage check concerns one opened bale until further evidence exists. Tristan's private stables remain distinct from Harlan Wycliffe's Banner transport; Brenna's tally records non-return, not death; Harrow remains in Rimegard, stripped of command; Evelyne has no proxy or romantic obligation; Roland does not acquire Garran's Keep-access authority. No new resource pool, unit, route, office, treaty, trust score, Elector vote, verdict, Warden identity or predetermined outcome is created. Save version remains 6 and older saves beyond Day 66 do not receive a retroactive dispatch.
 
 
+## Ten-character campaign story — Volume LXI: The Ten Witnesses
+- **Authoritative manuscript:** `manuscript/character-development/expanded-journeys/61-the-ten-witnesses.md`
+- **Runtime state and branches:** `black_warrant_godot/scripts/campaign_state.gd` (`ten_character_story_state`)
+- **In-game Archive:** `black_warrant_godot/data/story_cards.json` (`ext_1080`)
+- **Character registry:** `black_warrant_godot/data/characters.json` (ten existing character records)
+- **Regression suite:** `black_warrant_godot/tests/test_ten_character_stories.gd`
+
+Ten existing characters receive three location-gated decisions each. Khasar follows the existing Weir and Ford chain; Dain and Haakon follow the existing Four Ledgers chain. Optional silver costs are bounded at 12 SM for Alistair, 20 SM for Hugh and 24 SM for Edric. No new grain, force, horse, ship, route, office, treaty, Elector pledge, relationship score or adjudicated outcome is created. The state is additive to save version 6; older saves missing it are not interrupted retroactively.
+
+
+## Ilyan Serat — full-length viewpoint chapter
+- **Manuscript:** `manuscript/character-development/chapters/27-ilyan-serat-the-price-of-a-final-word.md`
+- **Register:** `manuscript/character-development/chapters/README.md` (11,305 words; above the 10,001-word threshold)
+- **Character foundation:** `manuscript/character-development/peak-six/character-bibles-and-journeys.md`
+- **Companion vignette:** `manuscript/character-development/peak-six/authored-viewpoint-scenes.md`
+
+The chapter is pre-campaign, third-person-limited, and does not decide the later player-contingent Ilyan Serat campaign arc or create a court ruling, treaty, new office or language mastery.
+
+
 ## Black Stair follow-through — Volume LX
 
 - **Story architecture:** `manuscript/character-development/expanded-journeys/60-the-weight-of-one-more-cart.md`
@@ -151,3 +170,77 @@ The five-stage chain starts no earlier than Day 66 after the six-stage Winter Le
 - **Regression:** `black_warrant_godot/tests/test_black_stair_rivalry.gd`
 
 The six original stage days remain Day 60, 69, 78, 87, 96 and 105. The six location-gated follow-through stages begin no earlier than Day 112 and proceed every seven days through Blackthorne Keep, Troutmarket, Falcrest, Thornhall, Aurevannis and Frostgate Outer Hall. Existing v6 saves that had completed the original six stages receive a seven-day follow-up interval; the save schema stays at version 6. The new stages use zero additional SM and grain and do not create troops, routes, rights, treaties, medical capacity, trust changes or a predetermined campaign outcome. Corvin's private age-22 crisis remains undisclosed; all household, military, medical, legal and regional authority boundaries remain explicit.
+
+
+## Ten-character follow-on — Volume LXII
+
+- **Story architecture:** `manuscript/character-development/expanded-journeys/62-the-lines-they-refuse-to-cross.md`
+- **Runtime:** `black_warrant_godot/scripts/campaign_state.gd` (`ten_character_story_state` appends Severan Korr, Garran Veld, Malcolm Greymark, Gareth Blackthorn, Roderic Vale, Benedict Crownhall, Oswin Fletcher, Brynn Calder, Hadran Keld and Haldor Skarn after the original Ten Witnesses)
+- **Archive:** `black_warrant_godot/data/story_cards.json` (`ext_1081`; Ten Witnesses remains `ext_1080`)
+- **Dossiers:** `black_warrant_godot/data/characters.json` (ten existing character IDs linked to ext_1081; Haldor biography completed)
+- **Regression:** `black_warrant_godot/tests/test_ten_character_stories.gd` (20 total arcs; 60 stages; 180 options across the combined controller)
+- **Haldor viewpoint:** `manuscript/character-development/chapters/28-haldor-skarn-the-harbour-that-remains-open.md` (14,390 words; registered Chapter 28)
+
+The ten follow-on arcs are gated Day 238–346 and use existing settlements and save-version-6 state. Severan's Day 41 Frostgate / Day 48 Greybridge milestones remain historical anchors. All 90 new choices have zero SM cost and no resource, unit, route, relationship, treaty, office, legal or battle-result side effects. Existing 700 Domain security, 1,000 Banner, conventional imperial army, treasury and institutional authority boundaries remain unchanged. Legacy saves do not receive retroactive dispatches.
+
+## Volume LXIV — The Price of the Causeway (ten-officer Black Banner ensemble)
+
+- **Manuscript / seven-axis character development:** `manuscript/character-development/expanded-journeys/64-the-price-of-the-causeway.md`
+- **Runtime controller:** `black_warrant_godot/scripts/campaign_state.gd`, existing `ten_character_story_state`, arc `causeway_price`; first eligible Day 358; stages at `grimwater`, `greybridge`, `blackthorne_keep`; at least four campaign days between resolutions.
+- **Dossiers and relationship UI:** `black_warrant_godot/data/characters.json` — ten existing biographies gain conditional Volume LXIV direction, individual dialogue lines, reciprocal professional relationship links and `ext_1083` in `archiveRecordIds`. Primary Archive IDs and source-backed identity anchors remain unchanged.
+- **Archive:** `black_warrant_godot/data/story_cards.json` — `ext_1083`, linked to exactly the ten existing officer IDs; 1,083 total cards.
+- **Regression:** `black_warrant_godot/tests/test_ten_character_stories.gd` (21 arcs / 63 stages / 189 options across the shared controller) and `test_dossier_archive_integrity.gd` (ext_1083 and dossier-link checks).
+- **Hard boundaries:** Grimwater and Greybridge are separate existing assessment sites; no continuous route is presumed. All nine choices cost zero SM and change no troop, stock, route, relationship score, office, treaty, court finding or battle result. The 1,000 Banner / 700 Domain security distinction, Ysabet treasury authority, Halric High Court authority, Hadrik forge role, Edran Academy role, Aldwin field deployment, Roderic cavalry-arm command, Seraphine company remit, Torren reconnaissance and Brynn's standard-bearer office remain unchanged. Save version remains 6; old saves beyond Day 358 migrate without a retroactive dispatch.
+
+
+
+## Aliya Garamov–Eldar / The Ledger Beneath the Salt
+
+- **Authoritative story architecture:** `manuscript/character-development/expanded-journeys/63-the-ledger-beneath-the-salt.md`
+- **Campaign state, three location-gated choices, six-week intervals, v6 migration and parley:** `black_warrant_godot/scripts/campaign_state.gd` (`aliya_salt_mire`)
+- **In-game Archive record:** `black_warrant_godot/data/story_cards.json` (`ext_1082`)
+- **Character dossier:** `black_warrant_godot/data/characters.json` (`aliya_jamiyeva`, present House style Aliya Garamov, born Jamiyeva)
+- **Regression coverage:** `black_warrant_godot/tests/test_aliya_salt_mire.gd`
+
+The chain begins no earlier than Day 183 at Blackthorne Keep, compares an independent existing Redmill Market tally after at least 42 days, and returns to Blackthorne Keep for a final disposition after a further 42 days. It reuses Mara Venn's existing market-record expertise and the current CampaignState dispatch, Chronicle, parley, Archive and save-version-6 systems. Limited correspondence never proves a transfer, prisoner identity, guilt or exoneration. Aliya and Eldar's established marriage is genuinely loving; Eldar supports her agency without taking over the inquiry. The story adds no character, settlement, route, office, treaty, relationship score, grain, troop, vote or automatic verdict. Older v6 saves already beyond Day 183 migrate without retroactive interruption.
+
+
+## Volume LXV — The Things a Title Cannot Decide
+
+- **Authoritative story architecture:** `manuscript/character-development/expanded-journeys/65-the-things-a-title-cannot-decide.md`
+- **Runtime:** `black_warrant_godot/scripts/campaign_state.gd`, existing `ten_character_story_state` controller; nine additional arc IDs, three stages each.
+- **Archive:** `black_warrant_godot/data/story_cards.json` — `ext_1084`.
+- **Dossiers:** `black_warrant_godot/data/characters.json` — Torsten Frostmane, Hakon Strom, Verena Bargewell, Brennan Oakhart, Rowena Briar, Edwyn Marr, Helena of Veyrmark, Mira Solen and Gideon of the River Ford.
+- **Regression:** `black_warrant_godot/tests/test_nine_lives_stories.gd`, called by `.github/workflows/validate-world-canon.yml`.
+
+First eligible days are 370–466 at 12-day intervals; every later stage is location-gated and waits at least four additional campaign days. The nine existing seats are reused: Frostspire Bastion, Kraken's Reach, Five-Mouths Port, Stag's Leap Keep, Thornhall, Valedorn, Silvercross, Falcrest and Thornwall Keep. All 27 choices cost zero SM and persist only the selected branch, attributed counterparty and obligation through the existing Chronicle, Archive and v6 save paths. The exact prior choice is shown in the next stage. Existing v6 saves that passed a new arc's first day without its state migrate to `legacy_migrated_not_retroactive`; no backdated dispatch appears. No new NPC, family history, route, settlement, stock, unit, office, jurisdiction, law, treaty, relationship score, legal finding, diagnosis, flood loss or predetermined outcome is introduced.
+
+
+## Volume LXVI — The Unpaid Price of Power
+- **Authoritative conditional story:** `manuscript/character-development/expanded-journeys/66-the-unpaid-price-of-power.md`
+- **Runtime:** `black_warrant_godot/scripts/campaign_state.gd` (`ten_character_story_state`; ten appended arc IDs including the separate `hakon_beacon` key)
+- **In-game Archive:** `black_warrant_godot/data/story_cards.json` (`ext_1085`)
+- **Regression:** `black_warrant_godot/tests/test_nine_lives_stories.gd` (nineteen character arcs in the extended suite) and `black_warrant_godot/tests/test_ten_character_stories.gd` (legacy v6 migration coverage)
+
+Ten existing characters receive three location-gated decisions each at their existing seats, first eligible Days 478–586. The shared controller preserves four-day spacing, pending-choice validation, prior-branch carry-forward, Chronicle entries, obligation ledgers and save version 6. All 90 choices cost zero SM and do not create resource, relationship, troop, route, jurisdiction, legal or campaign-result side effects. Hakon's beacon chain is separate from and does not overwrite his earlier sounding arc. Old saves do not receive retroactive dispatches.
+- **Dossier links:** `black_warrant_godot/data/characters.json` — the ten existing character records expose `ext_1085` through `archiveRecordIds`; regression verifies each back-link and all six existing location links.
+
+
+## Six Ledgers Beneath the Crown — Volume LXVII
+
+- **Authoritative pre-campaign history:** manuscript/character-development/expanded-journeys/67-the-six-ledgers-beneath-the-crown.md
+- **Runtime biographies:** black_warrant_godot/data/characters.json (mirelle_ashcombe, corin_avarenne, cassander_ordel, arslan_temur, edran_sarven, tavren_sarven)
+- **Player-facing Archive:** black_warrant_godot/data/story_cards.json (ext_1086–ext_1091), linked through each character's archiveRecordIds
+- **Regression coverage:** black_warrant_godot/tests/test_six_ledgers_beneath_the_crown.gd and test_dossier_archive_integrity.gd
+
+The six histories connect independent records by their evidentiary limits, not by a master conspiracy. Preserve the existing Corin gallery review (unbuilt), Cassander–Talia low-water receipt dispute, Arslan–Saran–Khasar cistern histories, Veyra's completed Blackfen chapter and Peak Six Sarven scenes. Corin's earlier route wording caused delay but no cargo damage or disaster. Cassander's paperwork does not establish theft or actual double payment. Arslan and Tumar's seasonal understanding creates no permanent compact or border. Edran remains lawfully fostered; Tavren's work does not settle inheritance. Their private motives are authorial-only, not starting NPC memory or public Archive facts. Runtime integration adds no dispatch, quest, route, resource, relationship delta or save-schema change; SAVE_VERSION remains 6.
+
+
+## Ten historical biographies — Volume LXVIII
+
+- **Authoritative historical collection:** `manuscript/character-development/expanded-journeys/68-the-unsettled-accounts.md`
+- **In-game Archive:** `black_warrant_godot/data/story_cards.json` (`ext_1092`, `recordKind: historical-biography`)
+- **Dossier links:** `black_warrant_godot/data/characters.json` — Eldar Garamov, Cassian Garamov, Serella Garamov, Aliya Garamov, Isolde Valemont, Maerwynn Solmere, Severic Nhal, Ysabet Marlowe, Rhela Taryn and Harlan Wycliffe.
+- **Regression:** `black_warrant_godot/tests/test_dossier_archive_integrity.gd` verifies the public Archive record, all ten dossier back-links, the five history cycles, protected Cassian-evidence exclusion and Rhela's source-backed biography.
+
+Volume LXVIII is retrospective biography and interconnected past-history only. It does not add scenes, present-day encounters, quests, missions, campaign dispatches, locations, campaign-state fields or Chronicle mutations. The dossier book already renders linked Archive records through `archiveRecordIds`; no parallel UI or story controller is introduced. Cassian's specific protected inquiry remains under its existing confidential evidence gate. Save version remains 6.

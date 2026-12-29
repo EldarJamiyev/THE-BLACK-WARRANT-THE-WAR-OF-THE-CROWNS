@@ -55,7 +55,9 @@
         1,
         "ext_524",
         "ext_548",
-        "ext_643"
+        "ext_643",
+        "ext_1082",
+        "ext_1092"
       ],
       "dossierStats": {
         "honour": 99,
@@ -147,7 +149,7 @@
     },
     {
       "id": "aliya_jamiyeva",
-      "name": "Aliya Jamiyeva",
+      "name": "Aliya Garamov",
       "title": "Grand Duchess of House Garamov · First Civil Regent",
       "epithet": "",
       "polityId": "garamov_domain",
@@ -157,7 +159,7 @@
       "atBlackthorneDay1": true,
       "isEldar": false,
       "artPath": "assets/art/characters/aliya-jamiyeva.jpg",
-      "summary": "Aliya Jamiyeva is Eldar Garamov's wife and the Grand Duchess of House Garamov by marriage. She keeps her name and identity. She has long blonde hair, crystal-blue eyes, fair skin, delicate features, and a graceful, elegant bearing.",
+      "summary": "Aliya Garamov, born Jamiyeva, is Eldar's wife and independent civil partner. Their marriage is grounded in mutual love, not political convenience; she retains her own judgement, civil authority and right to disagree.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -170,12 +172,14 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Aliya Jamiyeva is Eldar Garamov's wife and the Grand Duchess of House Garamov by marriage. She keeps her name and identity. She has long blonde hair, crystal-blue eyes, fair skin, delicate features, and a graceful, elegant bearing. Gentle, intelligent, affectionate, patient, loyal, compassionate, emotionally mature, and quietly confident, she is well-mannered without being passive. Aliya understands the man beneath Eldar's fearsome reputation and offers honesty and tenderness while retaining her own opinions and boundaries. As Grand Duchess, she may take part in household administration, diplomacy, charitable obligations, and the protection of the domain's people. Her judgment matters in public and private; her title does not make her a prop, a possession, or someone whose reactions the narrator may decide without cause.\n\nQUICK REFERENCE SUMMARY: Aliya Jamiyeva is Eldar’s established wife and Grand Duchess by marriage. Graceful, compassionate, intelligent, and emotionally strong, she contributes to household affairs and diplomacy while retaining her own voice, boundaries, and independent judgment.\n\nREGENCY STATUS: Under Eldar's Standing Regency Writ, Aliya is first civil Regent if Eldar is confirmed incapacitated or imprisoned, or if he is away and unreachable for fourteen consecutive days. She may keep routine courts, accounts, stores, household matters, budgeted defence and diplomacy functioning. She is not sovereign by marriage and cannot change the heir order, revise the Compact, cede territory or issue a new offensive Black Warrant in Eldar's name. Her civil authority never places the Black Banner under her command.\n\nPOSTHUMOUS RULE: After Eldar's confirmed death, the Regency Council chaired by Serella maintains routine civil administration for up to sixty days pending High Court confirmation. Aliya does not automatically become sovereign or sole Regent; the Banner's military custody remains separate.",
+      "biography": "Aliya Garamov, born Jamiyeva, is Eldar Garamov's wife and the Grand Duchess of House Garamov by marriage. The Jamiyeva name remains part of her birth identity and historical record; her present House style is Aliya Garamov. She has long blonde hair, crystal-blue eyes, fair skin, delicate features and a graceful, composed bearing. Gentle, intelligent, affectionate, patient, loyal, compassionate, emotionally mature and quietly confident, she is never passive.\n\nAliya and Eldar are genuinely and deeply in love. Their marriage is not a bargain for territory, rank, succession or political convenience; each chooses the other as a person, and their affection does not erase disagreement or private boundaries. Their bond includes humour, trust, physical affection and ordinary care of a shared household. Eldar's strength does not make her lesser, and her civil office does not make him her owner. They can be tender, desire one another, disagree, reconcile and choose each other again without changing their established chronology.\n\nAs Grand Duchess and First Civil Regent, Aliya may take part in household administration, diplomacy, charitable obligations and the protection of the Domain's people. Under Eldar's Standing Regency Writ, she is first civil Regent if Eldar is confirmed incapacitated or imprisoned, or if he is away and unreachable for fourteen consecutive days. She may keep routine courts, accounts, stores, household matters, budgeted defence and diplomacy functioning. She is not sovereign by marriage and cannot change the heir order, revise the Compact, cede territory or issue a new offensive Black Warrant in Eldar's name. Her civil authority never places the Black Banner under her command.\n\nAfter Eldar's confirmed death, the Regency Council chaired by Serella maintains routine civil administration for up to sixty days pending High Court confirmation. Aliya does not automatically become sovereign or sole Regent; the Banner's military custody remains separate.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_494",
       "archiveRecordIds": [
         "ext_494",
-        "ext_611"
+        "ext_611",
+        "ext_1082",
+        "ext_1092"
       ],
       "dossierStats": {
         "honour": 67,
@@ -286,7 +290,8 @@
       "archiveRecordIds": [
         "ext_485",
         "ext_603",
-        "ext_1057"
+        "ext_1057",
+        "ext_1092"
       ],
       "dossierStats": {
         "honour": 67,
@@ -418,7 +423,7 @@
       "isEldar": false,
       "artPath": "assets/art/characters/seraphine-ashford.jpg",
       "summary": "Dame Seraphine Ashford is an elite Black Banner knight in her early thirties, 6 feet 1 inch tall, athletic, with dark hair, sharp grey eyes, and a thin scar across her chin. Office boundary: she commands the internal discipline, training and tactical execution of her heavy/shock cavalry company within the cavalry arm; Roderic commands the arm and Aldwin directs field deployment.",
-      "quote": "",
+      "quote": "The horse cannot hear the order.",
       "stats": {
         "honour": 72,
         "command": 68,
@@ -430,12 +435,13 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Dame Seraphine Ashford is an elite Black Banner knight in her early thirties, 6 feet 1 inch tall, athletic, with dark hair, sharp grey eyes, and a thin scar across her chin. She wears fitted dark-steel plate with crimson accents and carries a finely balanced longsword. Disciplined, proud, direct, and honorable, she earned her rank through demanding training and service. She clashes with Kael's reckless methods and challenges Lucien when his schemes risk soldiers without sufficient justification.\n\nQUICK REFERENCE SUMMARY: Disciplined and honorable knight commanding the Banner’s vanguard shock companies. She earned her position through exceptional swordplay and repeatedly challenges recklessness or schemes that place soldiers in needless danger.\n\nCOMMAND BOUNDARY: Seraphine leads her established heavy/shock cavalry company within the Banner's cavalry arm. She owns its internal discipline, training, formation preparation and tactical execution after assignment. Roderic Vale commands the cavalry arm; Aldwin Crowe retains overall field-marshal deployment. Seraphine does not command all cavalry or independently commit the arm to an operation.",
-      "biographyStatus": "source-backed",
+      "biography": "Dame Seraphine Ashford is an elite Black Banner knight in her early thirties, 6 feet 1 inch tall, athletic, with dark hair, sharp grey eyes, and a thin scar across her chin. She wears fitted dark-steel plate with crimson accents and carries a finely balanced longsword. Disciplined, proud, direct, and honorable, she earned her rank through demanding training and service. She clashes with Kael's reckless methods and challenges Lucien when his schemes risk soldiers without sufficient justification.\n\nQUICK REFERENCE SUMMARY: Disciplined and honorable knight commanding the Banner’s vanguard shock companies. She earned her position through exceptional swordplay and repeatedly challenges recklessness or schemes that place soldiers in needless danger.\n\nCOMMAND BOUNDARY: Seraphine leads her established heavy/shock cavalry company within the Banner's cavalry arm. She owns its internal discipline, training, formation preparation and tactical execution after assignment. Roderic Vale commands the cavalry arm; Aldwin Crowe retains overall field-marshal deployment. Seraphine does not command all cavalry or independently commit the arm to an operation.\n\nVOLUME LXIV · THE PRICE OF THE CAUSEWAY — CONDITIONAL CHARACTER DIRECTION: Seraphine wants her heavy company to arrive capable of doing its assigned work, not merely present on a muster sheet. She fears the cost of driving an exhausted mount beyond safe condition, but can understate the human pressure created when she declines a tactical opportunity. She checks actual horse and rider readiness before accepting a task. She commands only her assigned heavy/shock company internally; Roderic commands the cavalry arm and Aldwin controls field deployment.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_507",
       "archiveRecordIds": [
         "ext_507",
-        "ext_615"
+        "ext_615",
+        "ext_1083"
       ],
       "dossierStats": {
         "honour": 80,
@@ -452,6 +458,12 @@
         "Garamov Domain service",
         "Campaign Day 1 responsibilities",
         "Exclusive scope: internal command, discipline, preparation and execution of her heavy/shock cavalry company within Roderic's cavalry arm; not command of the whole cavalry arm."
+      ],
+      "relationships": [
+        {
+          "targetId": "roderic_vale",
+          "description": "Mutual professional check: Roderic owns cavalry-arm readiness and mounted assignments; Seraphine owns the internal preparation and execution of her assigned company. A disagreement about a horse or charge is not an authority transfer."
+        }
       ]
     },
     {
@@ -733,7 +745,8 @@
       "primaryArchiveRecordId": "ext_416",
       "archiveRecordIds": [
         "ext_416",
-        "ext_578"
+        "ext_578",
+        "ext_1080"
       ],
       "dossierStats": {
         "honour": 80,
@@ -765,7 +778,7 @@
       "isEldar": false,
       "artPath": "assets/art/characters/LORD GARRICK MORN — “THE BLACK GAVEL · PROVOST MARSHAL OF THE BLACK BANNER”.jpg",
       "summary": "Lord Garrick Morn is the Black Banner's Provost Marshal, responsible for military discipline, camp order, prisoner custody, misconduct investigations, and enforcement of the order's laws.",
-      "quote": "",
+      "quote": "I can keep the record clean. I cannot promise it will be kind.",
       "stats": {
         "honour": 72,
         "command": 68,
@@ -777,12 +790,14 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Lord Garrick Morn is the Black Banner's Provost Marshal, responsible for military discipline, camp order, prisoner custody, misconduct investigations, and enforcement of the order's laws. Stern, impartial, and resistant to favoritism, he believes loyalty does not excuse betrayal or abuse. He respects the authority of field commanders while maintaining independent responsibility for military justice. He reports serious offenses directly to Eldar Garamov and distinguishes firm discipline from needless brutality.\n\nQUICK REFERENCE SUMMARY: Enforces military law, camp discipline, prisoner custody, and investigations. He rejects favoritism and holds that loyalty to Eldar does not excuse theft, cruelty, or broken oaths.\n\nCURRENT FORCE ACCOUNTING: The Provost Marshal enforces discipline across the 1,000-member Banner but commands no extra force by virtue of office. Investigations, prisoner custody and punishment records must identify the unit and people involved, preserve due process, and never disguise losses or make the roster appear fuller than it is.\n\nJURISDICTION: Garrick investigates Banner offences, preserves military evidence, oversees military prisoner custody and makes disciplinary referrals under Banner law. When a case affects civilian property, rights or a matter within the High Court's jurisdiction, he preserves and submits the evidence; he does not decide the civil claim or issue the Court's finding.",
-      "biographyStatus": "source-backed",
+      "biography": "Lord Garrick Morn is the Black Banner's Provost Marshal, responsible for military discipline, camp order, prisoner custody, misconduct investigations, and enforcement of the order's laws. Stern, impartial, and resistant to favoritism, he believes loyalty does not excuse betrayal or abuse. He respects the authority of field commanders while maintaining independent responsibility for military justice. He reports serious offenses directly to Eldar Garamov and distinguishes firm discipline from needless brutality.\n\nQUICK REFERENCE SUMMARY: Enforces military law, camp discipline, prisoner custody, and investigations. He rejects favoritism and holds that loyalty to Eldar does not excuse theft, cruelty, or broken oaths.\n\nCURRENT FORCE ACCOUNTING: The Provost Marshal enforces discipline across the 1,000-member Banner but commands no extra force by virtue of office. Investigations, prisoner custody and punishment records must identify the unit and people involved, preserve due process, and never disguise losses or make the roster appear fuller than it is.\n\nJURISDICTION: Garrick investigates Banner offences, preserves military evidence, oversees military prisoner custody and makes disciplinary referrals under Banner law. When a case affects civilian property, rights or a matter within the High Court's jurisdiction, he preserves and submits the evidence; he does not decide the civil claim or issue the Court's finding.\n\nVOLUME LXIV · THE PRICE OF THE CAUSEWAY — CONDITIONAL CHARACTER DIRECTION: Garrick wants a record that remains usable after anger has cooled. He fears the Banner will confuse loyalty with permission to mistreat a captive or silence a complainant. His self-deception is that strict procedure can keep grief outside the hearing; his private discipline is to ask who personally witnessed each act before accepting a neat report. He investigates Banner offences, preserves military evidence and manages military custody. Civil rights and High Court adjudication remain with Halric Sorne and the proper civil authorities.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_422",
       "archiveRecordIds": [
         "ext_422",
-        "ext_584"
+        "ext_584",
+        "ext_1080",
+        "ext_1083"
       ],
       "dossierStats": {
         "honour": 85,
@@ -799,6 +814,12 @@
         "Military order",
         "Personnel process",
         "Exclusive scope: Banner offence investigations, military evidence and custody; Halric independently determines High Court jurisdiction and adjudication."
+      ],
+      "relationships": [
+        {
+          "targetId": "benedict_crownhall",
+          "description": "Professional tension: Benedict distinguishes paid, unpaid and merely promised amounts; Garrick distinguishes allegation, evidence and finding. Their ledgers may corroborate process but neither can substitute for the other's authority."
+        }
       ]
     },
     {
@@ -831,7 +852,8 @@
       "primaryArchiveRecordId": "ext_413",
       "archiveRecordIds": [
         "ext_413",
-        "ext_575"
+        "ext_575",
+        "ext_1080"
       ],
       "dossierStats": {
         "honour": 80,
@@ -963,7 +985,7 @@
       "isEldar": false,
       "artPath": "assets/art/characters/LORD RODERIC VALE — “THE BLACK SPUR · COMMANDER OF THE BANNER CAVALRY”.jpg",
       "summary": "Lord Roderic Vale commands the Black Banner's cavalry, mounted escorts, and warhorses. A decisive and experienced cavalry officer, he specializes in battlefield mobility, disciplined charges, flanking movements, pursuit, and mounted…",
-      "quote": "",
+      "quote": "I saw movement. I will not give you a number I did not count.",
       "stats": {
         "honour": 72,
         "command": 68,
@@ -975,12 +997,14 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Lord Roderic Vale commands the Black Banner's cavalry, mounted escorts, and warhorses. A decisive and experienced cavalry officer, he specializes in battlefield mobility, disciplined charges, flanking movements, pursuit, and mounted reconnaissance support. He coordinates with Field Marshal Aldwin Crowe and Scoutmaster Torren Reed without usurping their responsibilities. He is proud, measured, and fiercely protective of his riders and horses.\n\nQUICK REFERENCE SUMMARY: Commands cavalry, mounted scouts, and warhorses, specializing in flanking, shock charges, and pursuit. Proud and protective of riders, he coordinates with field command rather than supplanting Aldwin’s authority.\n\nCURRENT FORCE ACCOUNTING: The Banner's primary-duty census assigns 120 billets to cavalry and 40 to horsemasters/remount care. These are distinct primary jobs within the same 1,000 sworn members; the 360–420 campaign-horse pool includes mounts, remounts and baggage animals, not additional cavalry soldiers. Roderic's command coordinates with Aldwin and Torren without creating duplicate personnel totals.\n\nThese are distinct jobs within the same 1,000 sworn members; the 360–420 campaign-horse pool includes mounts, remounts and baggage animals, not extra cavalry soldiers. Roderic coordinates with Aldwin and Torren without duplicating personnel totals.\n\nCOMMAND BOUNDARY: Roderic commands the Banner cavalry arm, its mounted readiness, escort assignments and cavalry-specific operations within the field mission. Aldwin Crowe retains field-marshal deployment and formation coordination; Roderic does not replace him. Seraphine commands her assigned elite company internally, while Torren Reed owns field reconnaissance.",
-      "biographyStatus": "source-backed",
+      "biography": "Lord Roderic Vale commands the Black Banner's cavalry, mounted escorts, and warhorses. A decisive and experienced cavalry officer, he specializes in battlefield mobility, disciplined charges, flanking movements, pursuit, and mounted reconnaissance support. He coordinates with Field Marshal Aldwin Crowe and Scoutmaster Torren Reed without usurping their responsibilities. He is proud, measured, and fiercely protective of his riders and horses.\n\nQUICK REFERENCE SUMMARY: Commands cavalry, mounted scouts, and warhorses, specializing in flanking, shock charges, and pursuit. Proud and protective of riders, he coordinates with field command rather than supplanting Aldwin’s authority.\n\nCURRENT FORCE ACCOUNTING: The Banner's primary-duty census assigns 120 billets to cavalry and 40 to horsemasters/remount care. These are distinct primary jobs within the same 1,000 sworn members; the 360–420 campaign-horse pool includes mounts, remounts and baggage animals, not additional cavalry soldiers. Roderic's command coordinates with Aldwin and Torren without creating duplicate personnel totals.\n\nThese are distinct jobs within the same 1,000 sworn members; the 360–420 campaign-horse pool includes mounts, remounts and baggage animals, not extra cavalry soldiers. Roderic coordinates with Aldwin and Torren without duplicating personnel totals.\n\nCOMMAND BOUNDARY: Roderic commands the Banner cavalry arm, its mounted readiness, escort assignments and cavalry-specific operations within the field mission. Aldwin Crowe retains field-marshal deployment and formation coordination; Roderic does not replace him. Seraphine commands her assigned elite company internally, while Torren Reed owns field reconnaissance.\n\nVOLUME LXIV · THE PRICE OF THE CAUSEWAY — CONDITIONAL CHARACTER DIRECTION: Roderic wants his reconnaissance and readiness reports to be useful without becoming more certain at each retelling. He fears another commander will act on a confident number that was never observed. His coping habit is to ask returning riders what they failed to see as carefully as what they found. He commands the Banner cavalry arm and its mounted readiness; Torren Reed retains field reconnaissance and Aldwin Crowe retains field-marshal deployment. He must recommend under uncertainty without inventing certainty.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_426",
       "archiveRecordIds": [
         "ext_426",
-        "ext_588"
+        "ext_588",
+        "ext_1081",
+        "ext_1083"
       ],
       "dossierStats": {
         "honour": 78,
@@ -997,6 +1021,16 @@
         "Mounted readiness",
         "Field command",
         "Exclusive scope: command of the Banner cavalry arm and mounted readiness within Aldwin's Field Marshal deployment; Seraphine commands her company internally."
+      ],
+      "relationships": [
+        {
+          "targetId": "oswin_fletcher",
+          "description": "Professional friction: Oswin reports local sight, weather and equipment conditions; Roderic separates direct observation from inference before transmitting a cavalry assessment."
+        },
+        {
+          "targetId": "seraphine_ashford",
+          "description": "Mutual professional check: Roderic coordinates the cavalry arm and mounted readiness; Seraphine commands her assigned heavy company internally after deployment. Neither can silently replace the other's remit."
+        }
       ]
     },
     {
@@ -1012,7 +1046,7 @@
       "isEldar": false,
       "artPath": "assets/art/characters/MASTER BENEDICT CROWNHALL — “KEEPER OF THE PURSE · BLACK BANNER PAYMASTER”.jpg",
       "summary": "Master Benedict Crownhall manages Black Banner military wages, campaign expenses, bonuses, payment records, and financial accountability.",
-      "quote": "",
+      "quote": "The column adds up. That does not mean the claim is settled.",
       "stats": {
         "honour": 72,
         "command": 68,
@@ -1024,12 +1058,14 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Master Benedict Crownhall manages Black Banner military wages, campaign expenses, bonuses, payment records, and financial accountability. Discreet, numerate, and scrupulously honest, he investigates discrepancies without fear of offending senior officers. He coordinates with Harlan Wycliffe on supply expenditure and communicates financial requirements to Eldar through proper channels. He understands that unpaid soldiers, concealed debts, and fraudulent accounts can undermine an army as effectively as defeat in battle.\n\nQUICK REFERENCE SUMMARY: Administers campaign wages, bonuses, and financial ledgers. Skilled with numbers and resistant to corruption, he investigates discrepancies because unpaid troops and payroll fraud weaken morale and cohesion.\n\nCURRENT PAYROLL BASELINE: The Banner's annual maintenance allocation is estimated at 36,000–46,000 Garamov silver marks, including pay, training, equipment and the Family Compact. This is a budget for the whole 1,000-member establishment, not an amount per soldier or a separate sum on top of the Lord Treasurer's Banner allocation. Payroll, casualty compensation, supply accounts and sworn roster must reconcile.\n\nThis is for the whole 1,000-member establishment, not an amount per soldier or a separate sum on top of the Lord Treasurer's Banner allocation. Payroll, casualty compensation, supplies and sworn roster must reconcile.\n\nPAYROLL BOUNDARY: Benedict verifies the Banner muster/payment roll and executes individual approved wages, bonuses, receipts and arrears. He reports discrepancies through the proper channel; he does not set the House budget, authorize treasury expenditure, create a second 36,000–46,000 SM allocation or use Banner payroll as a household purchasing fund.",
-      "biographyStatus": "source-backed",
+      "biography": "Master Benedict Crownhall manages Black Banner military wages, campaign expenses, bonuses, payment records, and financial accountability. Discreet, numerate, and scrupulously honest, he investigates discrepancies without fear of offending senior officers. He coordinates with Harlan Wycliffe on supply expenditure and communicates financial requirements to Eldar through proper channels. He understands that unpaid soldiers, concealed debts, and fraudulent accounts can undermine an army as effectively as defeat in battle.\n\nQUICK REFERENCE SUMMARY: Administers campaign wages, bonuses, and financial ledgers. Skilled with numbers and resistant to corruption, he investigates discrepancies because unpaid troops and payroll fraud weaken morale and cohesion.\n\nCURRENT PAYROLL BASELINE: The Banner's annual maintenance allocation is estimated at 36,000–46,000 Garamov silver marks, including pay, training, equipment and the Family Compact. This is a budget for the whole 1,000-member establishment, not an amount per soldier or a separate sum on top of the Lord Treasurer's Banner allocation. Payroll, casualty compensation, supply accounts and sworn roster must reconcile.\n\nThis is for the whole 1,000-member establishment, not an amount per soldier or a separate sum on top of the Lord Treasurer's Banner allocation. Payroll, casualty compensation, supplies and sworn roster must reconcile.\n\nPAYROLL BOUNDARY: Benedict verifies the Banner muster/payment roll and executes individual approved wages, bonuses, receipts and arrears. He reports discrepancies through the proper channel; he does not set the House budget, authorize treasury expenditure, create a second 36,000–46,000 SM allocation or use Banner payroll as a household purchasing fund.\n\nVOLUME LXIV · THE PRICE OF THE CAUSEWAY — CONDITIONAL CHARACTER DIRECTION: Benedict wants every Banner wage, receipt and arrear to reconcile because a missing payment lands in a real household. He fears that an honest but incomplete record will be mistaken for dishonesty; he sometimes hides behind arithmetic when a person needs an explanation. He checks the date and scope of a receipt before its seal. His moral boundary is refusing to convert an estimate, promise or civil claim into a paid Banner entry. Ysabet retains treasury authority; Benedict does not set or reallocate the House budget.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_420",
       "archiveRecordIds": [
         "ext_420",
-        "ext_582"
+        "ext_582",
+        "ext_1081",
+        "ext_1083"
       ],
       "dossierStats": {
         "honour": 80,
@@ -1046,6 +1082,12 @@
         "Pay records",
         "Supply accountability",
         "Exclusive scope: verified individual Banner payroll, receipts and arrears within Ysabet's single authorized allocation; no treasury-wide budget or reallocation authority."
+      ],
+      "relationships": [
+        {
+          "targetId": "garrick_morn",
+          "description": "Professional tension: Benedict needs an auditable pay or receipt record; Garrick needs evidence that can survive a disciplined inquiry. Neither may use the other's register to decide a matter outside his remit."
+        }
       ]
     },
     {
@@ -1061,7 +1103,7 @@
       "isEldar": false,
       "artPath": "assets/art/characters/MASTER CORVIN STEELWRIGHT — “THE STEEL KEEPER · BANNER ARMOURY CUSTODIAN”.jpg",
       "summary": "Master Corvin Steelwright is the Black Banner's central armory custodian. He controls inventory, issue and return, inspections, condition tags and serviceability records. Specialist metal defects go to Hadrik Stonehand for forge work.",
-      "quote": "",
+      "quote": "Returned is not the same word as fit.",
       "stats": {
         "honour": 72,
         "command": 68,
@@ -1073,12 +1115,13 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Master Corvin Steelwright is the Black Banner's central armory custodian. He oversees weapon and armour custody, inventory, issue and return, inspection records, condition tags and serviceability status. Meticulous and exacting, he values durability and reliable records over polished appearances. He coordinates supply records with Harlan Wycliffe and routes specialist metal defects to Hadrik Stonehand; he does not operate Hadrik's forge or command its craftsmen. He understands that an item listed as available is not necessarily safe to issue.\n\nQUICK REFERENCE SUMMARY: Controls the Banner's central armory register and the movement of equipment in and out of service. Corvin inspects, tags and records; Hadrik performs specialist forging and metal repairs.\n\nCURRENT FORCE ACCOUNTING: The Banner's primary-duty roster contains 40 armoury and repair billets within its total of 1,000. This is one allocation, counted once. The central stores target one spare serviceable weapon per ten issued in common classes and roughly 10% replaceable armour/tack components when practical. Readiness is measured by serviceable inventory, not by items once issued.\n\nARMOURY BOUNDARY: Corvin owns central equipment custody, stock records, issue and return, condition tags, inspection, serviceability status and the readiness register. He identifies and routes specialist metal defects to Hadrik; Hadrik performs forge work and does not control central custody or issue. The existing 40 armourer/repair billets remain one shared primary-duty allocation inside the 1,000 sworn members.",
-      "biographyStatus": "source-backed",
+      "biography": "Master Corvin Steelwright is the Black Banner's central armory custodian. He oversees weapon and armour custody, inventory, issue and return, inspection records, condition tags and serviceability status. Meticulous and exacting, he values durability and reliable records over polished appearances. He coordinates supply records with Harlan Wycliffe and routes specialist metal defects to Hadrik Stonehand; he does not operate Hadrik's forge or command its craftsmen. He understands that an item listed as available is not necessarily safe to issue.\n\nQUICK REFERENCE SUMMARY: Controls the Banner's central armory register and the movement of equipment in and out of service. Corvin inspects, tags and records; Hadrik performs specialist forging and metal repairs.\n\nCURRENT FORCE ACCOUNTING: The Banner's primary-duty roster contains 40 armoury and repair billets within its total of 1,000. This is one allocation, counted once. The central stores target one spare serviceable weapon per ten issued in common classes and roughly 10% replaceable armour/tack components when practical. Readiness is measured by serviceable inventory, not by items once issued.\n\nARMOURY BOUNDARY: Corvin owns central equipment custody, stock records, issue and return, condition tags, inspection, serviceability status and the readiness register. He identifies and routes specialist metal defects to Hadrik; Hadrik performs forge work and does not control central custody or issue. The existing 40 armourer/repair billets remain one shared primary-duty allocation inside the 1,000 sworn members.\n\nVOLUME LXIV · THE PRICE OF THE CAUSEWAY — CONDITIONAL CHARACTER DIRECTION: Corvin is most uncomfortable when an item passes back into the armoury with a clean surface and an uncertain condition. He wants the issue-and-return register to describe the object as it is, not as command hopes it to be. He keeps damaged condition tags until the disposition is recorded; his breaking point is pressure to mark equipment serviceable without inspection. He owns central custody, inventory, inspection and serviceability records. Hadrik Stonehand performs specialist forge work; Corvin does not take over the forge.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_421",
       "archiveRecordIds": [
         "ext_421",
-        "ext_583"
+        "ext_583",
+        "ext_1083"
       ],
       "dossierStats": {
         "honour": 76,
@@ -1095,6 +1138,12 @@
         "Equipment readiness",
         "Inventory control",
         "Exclusive scope: central Banner armoury custody, inventory, issue/return, inspections and serviceability; Hadrik performs specialist forge work. One existing 40-billet allocation is counted once."
+      ],
+      "relationships": [
+        {
+          "targetId": "edric_stoneward",
+          "description": "Complementary specialists: Corvin reports the serviceability and custody state of Banner equipment; Edric reports field-engineering and load conditions. A repair plan must not treat either record as a substitute for the other's inspection."
+        }
       ]
     },
     {
@@ -1110,7 +1159,7 @@
       "isEldar": false,
       "artPath": "assets/art/characters/MASTER EDRIC STONEWARD — “THE STONEBREAKER · BANNER MASTER OF ENGINEERS”.jpg",
       "summary": "Master Edric Stoneward directs the Black Banner's military engineering, siege equipment, sappers, defensive earthworks, bridges, and field fortifications.",
-      "quote": "",
+      "quote": "The stone has not agreed to your timetable.",
       "stats": {
         "honour": 72,
         "command": 68,
@@ -1122,12 +1171,14 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Master Edric Stoneward directs the Black Banner's military engineering, siege equipment, sappers, defensive earthworks, bridges, and field fortifications. Patient, methodical, and technically brilliant, he studies fortresses before committing men to costly assaults. He advises Eldar and Aldwin on siege feasibility, defensive weaknesses, and engineering requirements. He regards preparation, sound construction, and conserving soldiers' lives as marks of true military professionalism.\n\nQUICK REFERENCE SUMMARY: Directs siege engines, defensive earthworks, sappers, and engineering. Patient and technically gifted, he studies fortresses before assaults and prioritizes sound construction and preservation of soldiers.\n\nCURRENT FORCE ACCOUNTING: The Banner's order of battle allocates 60 primary-duty billets to engineers and engineering support, counted within the 1,000 sworn members. Engineering detachments may attach to field companies, but attachment does not create a second headcount. Bridge and siege plans must match available tools, transport, labour and supply.\n\nCURRENT FORCE ACCOUNTING: The Banner allocates 60 primary-duty billets to engineers and engineering support within the 1,000 sworn members. Engineering detachments may attach to field companies, but this does not create a second headcount.\n\nENGINEERING BOUNDARY: Edric directs Banner field engineering, siege equipment, sappers, defensive earthworks, temporary military bridges and campaign fortifications. Korvin owns lawful subsurface engineering under the Deep Reach writ; Garran schedules ordinary Keep facility maintenance; Hadrik performs specialist forge work. Edric is not a general engineer for the Domain.",
-      "biographyStatus": "source-backed",
+      "biography": "Master Edric Stoneward directs the Black Banner's military engineering, siege equipment, sappers, defensive earthworks, bridges, and field fortifications. Patient, methodical, and technically brilliant, he studies fortresses before committing men to costly assaults. He advises Eldar and Aldwin on siege feasibility, defensive weaknesses, and engineering requirements. He regards preparation, sound construction, and conserving soldiers' lives as marks of true military professionalism.\n\nQUICK REFERENCE SUMMARY: Directs siege engines, defensive earthworks, sappers, and engineering. Patient and technically gifted, he studies fortresses before assaults and prioritizes sound construction and preservation of soldiers.\n\nCURRENT FORCE ACCOUNTING: The Banner's order of battle allocates 60 primary-duty billets to engineers and engineering support, counted within the 1,000 sworn members. Engineering detachments may attach to field companies, but attachment does not create a second headcount. Bridge and siege plans must match available tools, transport, labour and supply.\n\nCURRENT FORCE ACCOUNTING: The Banner allocates 60 primary-duty billets to engineers and engineering support within the 1,000 sworn members. Engineering detachments may attach to field companies, but this does not create a second headcount.\n\nENGINEERING BOUNDARY: Edric directs Banner field engineering, siege equipment, sappers, defensive earthworks, temporary military bridges and campaign fortifications. Korvin owns lawful subsurface engineering under the Deep Reach writ; Garran schedules ordinary Keep facility maintenance; Hadrik performs specialist forge work. Edric is not a general engineer for the Domain.\n\nVOLUME LXIV · THE PRICE OF THE CAUSEWAY — CONDITIONAL CHARACTER DIRECTION: Edric wants an inspection that can be trusted after the men who commissioned it have gone. He fears that urgency will turn a provisional support into an implied guarantee. His self-deception is that another measurement will remove every risk; his hard lesson is that waiting also costs people and provisions. He distinguishes observed cracking, moisture, load and unknown foundation conditions. His authority remains Banner field and siege engineering, not general Domain road maintenance, Keep facilities or the Deep Reach.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_425",
       "archiveRecordIds": [
         "ext_425",
-        "ext_587"
+        "ext_587",
+        "ext_1080",
+        "ext_1083"
       ],
       "dossierStats": {
         "honour": 76,
@@ -1144,6 +1195,12 @@
         "Works coordination",
         "Material readiness",
         "Exclusive scope: Banner field/siege engineering, sappers, earthworks and campaign bridges; Korvin owns Deep Reach subsurface works, Garran Keep maintenance and Hadrik forge manufacture."
+      ],
+      "relationships": [
+        {
+          "targetId": "corvin_steelwright",
+          "description": "Complementary specialists: Edric assesses military works and load paths; Corvin controls the serviceability record of issued Banner equipment. Their reports meet at the decision point but do not merge their offices."
+        }
       ]
     },
     {
@@ -1426,7 +1483,8 @@
       "primaryArchiveRecordId": "ext_491",
       "archiveRecordIds": [
         "ext_491",
-        "ext_609"
+        "ext_609",
+        "ext_1092"
       ],
       "dossierStats": {
         "honour": 79,
@@ -1507,7 +1565,7 @@
       "isEldar": false,
       "artPath": "assets/art/characters/SER BRYNN CALDER — “THE STANDARD-BEARER · KEEPER OF THE CROWNED RAVEN”.jpg",
       "summary": "Ser Brynn Calder is the Black Banner's standard-bearer, a veteran warrior in his late thirties entrusted with carrying and protecting the crowned-raven standard.",
-      "quote": "",
+      "quote": "A flag can be seen from the ridge. It cannot tell me who is still below it.",
       "stats": {
         "honour": 72,
         "command": 68,
@@ -1519,12 +1577,14 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Ser Brynn Calder is the Black Banner's standard-bearer, a veteran warrior in his late thirties entrusted with carrying and protecting the crowned-raven standard. Broad-shouldered, steady, and laconic, Brynn understands that a standard is both a rallying point and a practical aid to battlefield coordination. He has survived several campaigns and treats the banner as a responsibility owed to those who fought before him. He is not the army's highest commander, but his position carries great symbolic weight. Brynn is brave without being reckless and knows that preserving the lives of soldiers matters more than making a theatrical last stand.\n\nQUICK REFERENCE SUMMARY: Resolute veteran who carries and defends the crowned-raven standard, a rallying point and memorial to fallen comrades. His courage strengthens morale, but the standard can expose him to danger rather than protect him.",
-      "biographyStatus": "source-backed",
+      "biography": "Ser Brynn Calder is the Black Banner's standard-bearer, a veteran warrior in his late thirties entrusted with carrying and protecting the crowned-raven standard. Broad-shouldered, steady, and laconic, Brynn understands that a standard is both a rallying point and a practical aid to battlefield coordination. He has survived several campaigns and treats the banner as a responsibility owed to those who fought before him. He is not the army's highest commander, but his position carries great symbolic weight. Brynn is brave without being reckless and knows that preserving the lives of soldiers matters more than making a theatrical last stand.\n\nQUICK REFERENCE SUMMARY: Resolute veteran who carries and defends the crowned-raven standard, a rallying point and memorial to fallen comrades. His courage strengthens morale, but the standard can expose him to danger rather than protect him.\n\nVOLUME LXIV · THE PRICE OF THE CAUSEWAY — CONDITIONAL CHARACTER DIRECTION: Brynn's private contradiction is the temptation to treat an upright Crowned Raven as proof that the formation remains whole. He learns to ask what a signal can actually reach before exposing the bearer or the men who orient themselves by it. His quiet habit is repairing hidden stitching where no spectator looks. His breaking point is an order that values a visible symbol above the people who must follow it. He remains a standard-bearer, never a field commander.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_469",
       "archiveRecordIds": [
         "ext_469",
-        "ext_594"
+        "ext_594",
+        "ext_1081",
+        "ext_1083"
       ],
       "dossierStats": {
         "honour": 81,
@@ -1540,6 +1600,12 @@
         "Standard custody",
         "Formation identity",
         "Field signals"
+      ],
+      "relationships": [
+        {
+          "targetId": "tavian_rusk",
+          "description": "Professional counterweight: Brynn protects the signal's meaning; Tavian verifies the people and files the signal is meant to connect. Their trust is earned when either is willing to lower the symbol or halt the line."
+        }
       ]
     },
     {
@@ -1555,7 +1621,7 @@
       "isEldar": false,
       "artPath": "assets/art/characters/SER GARETH BLACKTHORN — “THE IRON HAND · MASTER OF ARMS”.jpg",
       "summary": "Ser Gareth Blackthorn is the Black Banner's uncompromising Master of Arms, responsible for martial training, weapons proficiency, recruitment assessment, sparring, and combat readiness.",
-      "quote": "",
+      "quote": "Do not borrow my hand. Learn what yours can still do.",
       "stats": {
         "honour": 72,
         "command": 68,
@@ -1567,13 +1633,15 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Ser Gareth Blackthorn is the Black Banner's uncompromising Master of Arms, responsible for martial training, weapons proficiency, recruitment assessment, sparring, and combat readiness. A veteran knight of exceptional discipline, he demands excellence without tolerating needless cruelty. He personally evaluates promising recruits and trains elite warriors to uphold the Black Banner's formidable standards. He respects Eldar Garamov's authority and considers weakness of preparation more dangerous than fear.\n\nQUICK REFERENCE SUMMARY: Uncompromising Master of Arms overseeing martial training, recruitment trials, weapons drills, and readiness. He demands proficiency without cruelty and views poor preparation as more dangerous than fear.\n\nCURRENT ESTABLISHMENT: Gareth's training and recruitment assessments serve a 1,000-member establishment. Mature intake normally completes 20–35 admissions per year, mainly replacing losses, retirements and departures; initial training takes 18–30 months. Candidates are not counted as sworn members before passing the standards and accepting the oath. Recruitment cannot fill vacancies instantly.\n\nMature intake normally completes 20–35 admissions per year, mainly replacing losses and departures; initial training takes 18–30 months. Candidates are not counted as sworn members before passing standards and accepting the oath.\n\nTRAINING BOUNDARY: Gareth owns individual practical Banner martial instruction, weapons proficiency, sparring, personal combat readiness and initial martial assessment. Aldwin Crowe owns collective field drills, formation practice and unit-level readiness; Edran Thalen owns Academy curriculum, formal instruction, examinations and qualification standards. Gareth's training report is evidence for Edran's independent examination, not certification or an automatic oath.\n\nDuring the Winter of Broken Measures, Gareth tests what the valley road can physically carry: axle width, wheel spacing, bearing and the limits of a known approach. He can assess terrain and a cart's passage; he cannot identify a carrier from a track or certify the quality of grain. His left hand still lacks three fingers, and the iron-braced gauntlet remains an adaptation rather than a restored hand. His Master of Arms remit remains individual practical martial instruction, not estate transport or Banner campaign logistics.",
-      "biographyStatus": "source-backed",
+      "biography": "Ser Gareth Blackthorn is the Black Banner's uncompromising Master of Arms, responsible for martial training, weapons proficiency, recruitment assessment, sparring, and combat readiness. A veteran knight of exceptional discipline, he demands excellence without tolerating needless cruelty. He personally evaluates promising recruits and trains elite warriors to uphold the Black Banner's formidable standards. He respects Eldar Garamov's authority and considers weakness of preparation more dangerous than fear.\n\nQUICK REFERENCE SUMMARY: Uncompromising Master of Arms overseeing martial training, recruitment trials, weapons drills, and readiness. He demands proficiency without cruelty and views poor preparation as more dangerous than fear.\n\nCURRENT ESTABLISHMENT: Gareth's training and recruitment assessments serve a 1,000-member establishment. Mature intake normally completes 20–35 admissions per year, mainly replacing losses, retirements and departures; initial training takes 18–30 months. Candidates are not counted as sworn members before passing the standards and accepting the oath. Recruitment cannot fill vacancies instantly.\n\nMature intake normally completes 20–35 admissions per year, mainly replacing losses and departures; initial training takes 18–30 months. Candidates are not counted as sworn members before passing standards and accepting the oath.\n\nTRAINING BOUNDARY: Gareth owns individual practical Banner martial instruction, weapons proficiency, sparring, personal combat readiness and initial martial assessment. Aldwin Crowe owns collective field drills, formation practice and unit-level readiness; Edran Thalen owns Academy curriculum, formal instruction, examinations and qualification standards. Gareth's training report is evidence for Edran's independent examination, not certification or an automatic oath.\n\nDuring the Winter of Broken Measures, Gareth tests what the valley road can physically carry: axle width, wheel spacing, bearing and the limits of a known approach. He can assess terrain and a cart's passage; he cannot identify a carrier from a track or certify the quality of grain. His left hand still lacks three fingers, and the iron-braced gauntlet remains an adaptation rather than a restored hand. His Master of Arms remit remains individual practical martial instruction, not estate transport or Banner campaign logistics.\n\nVOLUME LXIV · THE PRICE OF THE CAUSEWAY — CONDITIONAL CHARACTER DIRECTION: Gareth wants recruits to master their own bodies rather than imitate a celebrated veteran. His three missing fingers remain permanently absent; the iron-braced gauntlet is an adaptation, not a restored hand. He fears that a recruit will mistake his individual technique for a universal drill. He corrects that mistake bluntly, then demonstrates the safer alternative. His office remains practical individual martial instruction and initial assessment; Aldwin owns collective field formations and Edran Thalen owns Academy examinations and qualification.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_427",
       "archiveRecordIds": [
         "ext_427",
         "ext_589",
-        "ext_1078"
+        "ext_1078",
+        "ext_1081",
+        "ext_1083"
       ],
       "dossierStats": {
         "honour": 77,
@@ -1590,6 +1658,12 @@
         "Arms standards",
         "Combat instruction",
         "Exclusive scope: practical Banner martial instruction, weapons drills and initial martial assessment; Edran independently owns Academy curriculum, examinations and formal qualification."
+      ],
+      "relationships": [
+        {
+          "targetId": "tavian_rusk",
+          "description": "Complementary instructors: Gareth evaluates how one soldier handles a weapon or confined approach; Tavian verifies the file and individual status in the field. Their training priorities can compete for time without either becoming the other's superior."
+        }
       ]
     },
     {
@@ -1680,7 +1754,8 @@
       "primaryArchiveRecordId": "ext_412",
       "archiveRecordIds": [
         "ext_412",
-        "ext_574"
+        "ext_574",
+        "ext_1081"
       ],
       "dossierStats": {
         "honour": 76,
@@ -1712,7 +1787,7 @@
       "isEldar": false,
       "artPath": "assets/art/characters/SER OSWIN FLETCHER — “THE RAVEN'S REACH · COMMANDER OF THE BANNER ARCHERS”.jpg",
       "summary": "Ser Oswin Fletcher commands the Black Banner's archers and crossbowmen. A disciplined marksman and patient instructor, he oversees ranged training, equipment standards, defensive volleys, and coordination between missile troops and advancing…",
-      "quote": "",
+      "quote": "A wet string is not a brave one.",
       "stats": {
         "honour": 72,
         "command": 68,
@@ -1724,12 +1799,14 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Ser Oswin Fletcher commands the Black Banner's archers and crossbowmen. A disciplined marksman and patient instructor, he oversees ranged training, equipment standards, defensive volleys, and coordination between missile troops and advancing formations. He values accuracy, ammunition conservation, and composure over spectacle. He cooperates with Aldwin Crowe on battlefield deployments and Torren Reed on reconnaissance findings, ensuring ranged forces are prepared for the actual conditions they face.\n\nQUICK REFERENCE SUMMARY: Commands archers and crossbowmen, emphasizing training, ammunition conservation, equipment upkeep, and coordinated volleys. He works with scouts and field commanders to match ranged support to actual terrain and conditions.\n\nCURRENT FORCE ACCOUNTING: The Banner's primary-duty roster contains 120 archers, counted within the 1,000 sworn members. A replenished stock target is 120 service bows plus 24 reserve bows, 18,000 prepared arrows and 6,000 shafts. Issued equipment and ready personnel are separate figures; ammunition can be depleted before a muster reaches nominal strength.\n\nCURRENT FORCE ACCOUNTING: The Banner's roster contains 120 archers, counted within its 1,000 sworn members. Issued equipment and ready personnel are separate figures; ammunition can be depleted before nominal strength.",
-      "biographyStatus": "source-backed",
+      "biography": "Ser Oswin Fletcher commands the Black Banner's archers and crossbowmen. A disciplined marksman and patient instructor, he oversees ranged training, equipment standards, defensive volleys, and coordination between missile troops and advancing formations. He values accuracy, ammunition conservation, and composure over spectacle. He cooperates with Aldwin Crowe on battlefield deployments and Torren Reed on reconnaissance findings, ensuring ranged forces are prepared for the actual conditions they face.\n\nQUICK REFERENCE SUMMARY: Commands archers and crossbowmen, emphasizing training, ammunition conservation, equipment upkeep, and coordinated volleys. He works with scouts and field commanders to match ranged support to actual terrain and conditions.\n\nCURRENT FORCE ACCOUNTING: The Banner's primary-duty roster contains 120 archers, counted within the 1,000 sworn members. A replenished stock target is 120 service bows plus 24 reserve bows, 18,000 prepared arrows and 6,000 shafts. Issued equipment and ready personnel are separate figures; ammunition can be depleted before a muster reaches nominal strength.\n\nCURRENT FORCE ACCOUNTING: The Banner's roster contains 120 archers, counted within its 1,000 sworn members. Issued equipment and ready personnel are separate figures; ammunition can be depleted before nominal strength.\n\nVOLUME LXIV · THE PRICE OF THE CAUSEWAY — CONDITIONAL CHARACTER DIRECTION: Oswin wants the archers judged by disciplined preparation rather than the prestige of their commander. His common-born and former-poacher experience makes him alert to rules that appear stricter for the poor, but that instinct can make him too quick to assume a highborn officer is acting in bad faith. He checks moisture, string condition and arrow fit before issuing confidence. He refuses to call uninspected stock ready and will not promise a shot through weather or terrain. The existing 120 archer billets and stock targets do not increase because of his expertise.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_423",
       "archiveRecordIds": [
         "ext_423",
-        "ext_585"
+        "ext_585",
+        "ext_1081",
+        "ext_1083"
       ],
       "dossierStats": {
         "honour": 77,
@@ -1745,6 +1822,12 @@
         "Ranged formations",
         "Ammunition discipline",
         "Field command"
+      ],
+      "relationships": [
+        {
+          "targetId": "roderic_vale",
+          "description": "Professional friction: Oswin trusts close observation of terrain and equipment; Roderic insists that an observation is not a force estimate. They learn to label what is seen, inferred and unknown before it reaches command."
+        }
       ]
     },
     {
@@ -1878,7 +1961,8 @@
       "primaryArchiveRecordId": "ext_486",
       "archiveRecordIds": [
         "ext_486",
-        "ext_604"
+        "ext_604",
+        "ext_1092"
       ],
       "dossierStats": {
         "honour": 73,
@@ -1910,7 +1994,7 @@
       "isEldar": false,
       "artPath": "assets/art/characters/TAVIAN RUSK — “THE IRON THREAD”.jpg",
       "summary": "Sergeant-Major of the Black Banner and Keeper of the Field Roll; responsible for field continuity, verified personnel status and NCO instruction.",
-      "quote": "",
+      "quote": "Name the missing man before you call the line whole.",
       "stats": {
         "honour": 72,
         "command": 68,
@@ -1922,12 +2006,13 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Tavian Rusk is Sergeant-Major of the Black Banner and Keeper of the Field Roll. His exceptional speciality is field continuity: the Returning Line teaches non-commissioned officers to anchor at defensible ground, count individual statuses accurately, and restore formation and command contact. At Greybridge, his bounded contribution was recovering and rejoining a separated rear file. Cedric Ravenshield retains operational second command, Aldwin Crowe retains deployment and readiness responsibilities, and Kael Draven retains assault command. Tavian remains within the existing 1,000 sworn Black Banner and has no independent army command or garrison authority.",
-      "biographyStatus": "source-backed",
+      "biography": "Tavian Rusk is Sergeant-Major of the Black Banner and Keeper of the Field Roll. His exceptional speciality is field continuity: the Returning Line teaches non-commissioned officers to anchor at defensible ground, count individual statuses accurately, and restore formation and command contact. At Greybridge, his bounded contribution was recovering and rejoining a separated rear file. Cedric Ravenshield retains operational second command, Aldwin Crowe retains deployment and readiness responsibilities, and Kael Draven retains assault command. Tavian remains within the existing 1,000 sworn Black Banner and has no independent army command or garrison authority.\n\nVOLUME LXIV · THE PRICE OF THE CAUSEWAY — CONDITIONAL CHARACTER DIRECTION: Tavian wants every field return to account for individuals rather than conceal uncertainty inside a total. He fears that a hurried muster will turn separated or wounded people into an administrative footnote. His harsh cadence is a coping method, but he must not make recruits afraid to report pain or error. He is prepared to slow a withdrawal to recover a verifiable roll, yet knows that a halt can expose others. He remains Sergeant-Major and Keeper of the Field Roll, not an independent field commander.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1010",
       "archiveRecordIds": [
         "ext_1010",
-        "ext_1011"
+        "ext_1011",
+        "ext_1083"
       ],
       "dossierStats": {
         "honour": 82,
@@ -1963,6 +2048,14 @@
         {
           "targetId": "kael_draven",
           "description": "Assault command"
+        },
+        {
+          "targetId": "brynn_calder",
+          "description": "Professional counterweight: Tavian tests whether the people are still connected; Brynn tests whether a visible signal can guide them. Their disagreement is about evidence and exposure, not rivalry."
+        },
+        {
+          "targetId": "gareth_blackthorn",
+          "description": "Complementary instructors: Gareth develops individual martial competence; Tavian keeps non-commissioned officers and field files accountable. Neither replaces Aldwin's collective deployment."
         }
       ]
     },
@@ -2360,8 +2453,8 @@
       "atBlackthorneDay1": false,
       "isEldar": false,
       "artPath": "assets/art/characters/Chancellor Lady Mira Solen — Imperial Chancellor of Avarra · Chair of the Pass Council.jpg",
-      "summary": "Imperial Chancellor of Avarra · Chair of the Pass Council is recorded as chancellor within Avarran High Empire; current seat: Falcrest. The in-game register does not yet contain a longer verified biography.",
-      "quote": "",
+      "summary": "Imperial Chancellor of Avarra and Chair of the Pass Council at Falcrest. Volume LXV tests a sealed deadline instruction that has two reasonable date calculations.",
+      "quote": "A deadline cannot mean two things and punish only one side.",
       "stats": {
         "honour": 72,
         "command": 68,
@@ -2373,11 +2466,12 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
-      "biographyStatus": "identity-and-office-only",
+      "biography": "Imperial Chancellor of Avarra and Chair of the Pass Council at Falcrest. Her established responsibilities concern chancery administration, policy coordination and official records.\n\nVOLUME LXV — THE DATE THAT HAD TWO MORNINGS (CONDITIONAL STORY DIRECTION): Mira wants public instructions to be usable but fears that acknowledging ambiguity will weaken the chancellery. She compares original receipt marks and distinguishes a prospective clarification from a past legal remedy. Her voice corrects premises before answering; private speech reveals the fatigue of constant precision. No retroactive entitlement, punishment, compensation or rule change is presumed.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1028",
       "archiveRecordIds": [
-        "ext_1028"
+        "ext_1028",
+        "ext_1084"
       ],
       "dossierStats": {
         "honour": 80,
@@ -2474,7 +2568,8 @@
       "primaryArchiveRecordId": "ext_394",
       "archiveRecordIds": [
         "ext_394",
-        "ext_566"
+        "ext_566",
+        "ext_1080"
       ],
       "dossierStats": {
         "honour": 72,
@@ -2522,7 +2617,8 @@
       "primaryArchiveRecordId": "ext_395",
       "archiveRecordIds": [
         "ext_395",
-        "ext_567"
+        "ext_567",
+        "ext_1080"
       ],
       "dossierStats": {
         "honour": 72,
@@ -2649,8 +2745,8 @@
       "atBlackthorneDay1": false,
       "isEldar": false,
       "artPath": "assets/art/characters/Duchess-Consort Helena of Veyrmark — Mistress of the Neutrality Chancery · Silvercross.jpeg",
-      "summary": "Mistress of the Neutrality Chancery · Silvercross is recorded as diplomat within Principality of Veyrmark; current seat: Silvercross. The in-game register does not yet contain a longer verified biography.",
-      "quote": "",
+      "summary": "Mistress of the Veyrmark Neutrality Chancery at Silvercross. Volume LXV tests diplomatic neutrality when two language versions of a statement carry different social force.",
+      "quote": "Translate the words. Do not invent the intention.",
       "stats": {
         "honour": 72,
         "command": 68,
@@ -2662,11 +2758,12 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
-      "biographyStatus": "identity-and-office-only",
+      "biography": "Duchess-Consort of Veyrmark and Mistress of the Neutrality Chancery at Silvercross. Her diplomatic role does not grant knowledge of an absent speaker's private intent or authority to decide whether another party has accepted an apology.\n\nVOLUME LXV — THE APOLOGY WITHOUT TRANSLATION (CONDITIONAL STORY DIRECTION): Helena wants to preserve Veyrmark's fairness but fears that an honest correction will be read as taking a side. She keeps original wording beside the translation, works with Ilyan Serat and distinguishes literal meaning from attributed interpretation. Her public voice is polished and controlled; her private voice is warmer and less rehearsed. No confession, apology acceptance or diplomatic alignment is predetermined.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1029",
       "archiveRecordIds": [
-        "ext_1029"
+        "ext_1029",
+        "ext_1084"
       ],
       "dossierStats": {
         "honour": 76,
@@ -2741,11 +2838,11 @@
       "polityId": "steppe",
       "locationId": "ordu_tengir",
       "role": "warrior_heir",
-      "age": null,
+      "age": 31,
       "atBlackthorneDay1": false,
       "isEldar": false,
       "artPath": "assets/art/characters/EDRAN SARVEN — “THE HEIR OF TWO FIRES”.jpg",
-      "summary": "Elder Son of House Sarven · The Heir of Two Fires is recorded as warrior heir within Eastern Steppe Empire; current seat: Ordu-Tengir. The in-game register does not yet contain a longer verified biography.",
+      "summary": "Elder son of House Sarven, lawfully fostered in an Ordel river household; a capable heir whose two homes taught him that belonging carries obligations.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -2758,11 +2855,12 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
-      "biographyStatus": "identity-and-office-only",
+      "biography": "EDRAN SARVEN — ELDER SON OF HOUSE SARVEN · THE HEIR OF TWO FIRES\n\nEdran is the elder son of House Sarven, a modest household within the existing Eastern Steppe order. The house holds customary grazing and caravan interests recorded within that order; it has no separate imperial territory, independent army or Lion Crown claim. At nine, Edran entered lawful fosterage with an Ordel river household by agreement among adults. The arrangement was an upbringing, not captivity, hostage-taking, abduction or secret punishment. Tavren, his younger brother, was five when Edran left.\n\nThe Ordel household did not erase his birth family. It gave him another set of rooms, tasks, meals, expectations and people whose trust had to be earned through ordinary reliability. He learned to read the difference between an account that was balanced and an obligation that had been met. He also shared formative years with Rhela Taryn. Their bond was genuine, built through daily work, mutual reliance and private familiarity rather than a later political design. As adults, they came to disagree over hereditary restoration and customary access. Rhela's position is rooted in concern that a distant household could narrow the rights and appeal routes of people who live with the consequences. Her disagreement is not proof that the past was false.\n\nEdran remained connected to House Sarven while he was fostered. When he was able to contribute, he sent help toward an old household obligation. He did not describe it as the price of a claim, a loan secured against inheritance or a demand that Tavren surrender the work he had done. He wanted the household to be less burdened and his connection to it to be more than a name. The contribution reached the household. Edran does not know how Tavren classified it or the private reasoning behind that entry.\n\nAt thirty-one on Campaign Day 1, Edran is a capable but fallible warrior and an heir whose return cannot restore a household to the state it occupied before his fosterage. Tavren's practical work is real; Edran's birth and legal place are real; neither fact automatically erases the other. Edran's temptation is to believe that a good intention should be legible to the people he meant to help. His better judgement recognizes that gratitude is not a mandate and that a household is not a ledger he can settle alone.\n\nEdran seeks a lawful place in House Sarven while preserving duties to the people who raised him and the community that receives him. He is not a claimant to a new realm, not a superior warrior by default and not entitled to speak for every household affected by inheritance. The family's legal position, Tavren's future and Edran's relationship with Rhela remain open to evidence and choice.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1030",
       "archiveRecordIds": [
-        "ext_1030"
+        "ext_1030",
+        "ext_1090"
       ],
       "dossierStats": {
         "honour": 80,
@@ -3005,7 +3103,8 @@
       "archiveRecordIds": [
         "ext_544",
         "ext_639",
-        "ext_1079"
+        "ext_1079",
+        "ext_1085"
       ],
       "dossierStats": {
         "honour": 69,
@@ -3152,7 +3251,8 @@
       "primaryArchiveRecordId": "ext_392",
       "archiveRecordIds": [
         "ext_392",
-        "ext_564"
+        "ext_564",
+        "ext_1081"
       ],
       "dossierStats": {
         "honour": 69,
@@ -3231,7 +3331,7 @@
       "atBlackthorneDay1": false,
       "isEldar": false,
       "artPath": "assets/art/characters/arslan-temur.jpg",
-      "summary": "Great Khan of the Eastern Steppe Empire is recorded as ruler within Eastern Steppe Empire; current seat: Ordu-Tengir. The in-game register does not yet contain a longer verified biography.",
+      "summary": "Great Khan of the Eastern Steppe Empire; a ruler whose authority depends on negotiated movement, water, pasture and the trust of autonomous clans.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -3244,12 +3344,13 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
-      "biographyStatus": "identity-and-office-only",
+      "biography": "GREAT KHAN ARSLAN TEMUR — RULER OF THE EASTERN STEPPE EMPIRE\n\nArslan governs a confederation, not a fortress whose walls can be measured once and then owned. The Steppe's political life moves with pasture, water, remount condition, caravan access, seasonal assembly and the agreements that persuade clan leaders to remain within a common order. Ordu-Tengir is a seasonal assembly seat, not a fixed capital from which every clan can be commanded at will. The Khan's authority is real, but it is renewed through judgement, distributions, protection, credible promises and the ability to hear a smaller household before a stronger one turns a complaint into a demand.\n\nHe learned that a formally equal rule can distribute unequal access. A water turn assigned on paper may be useless to a household too far away to reach the cistern at the appointed hour. A grazing line described as open for a season can become, in a distant office, an apparent boundary. A horse can lose condition while a council debates the wording of an order. Arslan's political instinct is to preserve the first record while adding what it cannot show: actual access, time, distance and the reason a household could not use its assigned share.\n\nHis dealings with Tumar Bek have tested this instinct. Tumar is an independent clan lord, not a secret rebel waiting to be exposed. He fears that temporary concessions will be remembered as permanent surrender. Arslan fears that a permanent written line will turn a seasonal arrangement into a claim that outlives the need that created it. On one earlier occasion they reached a narrow oral accommodation for seasonal passage around an existing pattern of pasture and water use. It ended with that season. Neither treated it as a transfer of land, a permanent water right or a binding frontier. Tumar wanted his people to retain the ability to move; Arslan wanted to avoid turning temporary discretion into a boundary the confederation could not later revise.\n\nSaran Temur's concern for fair access and Khasar Tegin's concern for remount readiness are both necessary. Arslan does not mistake the urgency of a horse line for proof that every household must yield, nor does he mistake a balanced ledger for proof that a rule worked. His strongest decisions are temporary, explicit about expiry and honest about who bears the interruption. His weakness is that he can use ambiguity to preserve his room to manoeuvre, leaving others uncertain whether a promise was meant to protect them or postpone a dispute.\n\nHe is neither a generic conqueror nor an owner of the open land. The clans retain autonomy; seasonal movement does not automatically establish a border; Tumar's separate claims remain unresolved. No permanent compact, new settlement, route, succession result or campaign outcome follows from this history. His exact age remains unspecified.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1031",
       "archiveRecordIds": [
         "ext_1031",
-        "ext_1074"
+        "ext_1074",
+        "ext_1089"
       ],
       "dossierStats": {
         "honour": 81,
@@ -3279,8 +3380,8 @@
       "atBlackthorneDay1": false,
       "isEldar": false,
       "artPath": "assets/art/characters/Guildmistress Verena Bargewell — Chair of the Five-Mouths Delta Syndicate.jpg",
-      "summary": "Chair of the Five-Mouths Delta Syndicate is recorded as guildmaster within Ordel River Empire; current seat: Five-Mouths Port. The in-game register does not yet contain a longer verified biography.",
-      "quote": "",
+      "summary": "Chair of the Five-Mouths Delta Syndicate. Volume LXV examines a failed mooring line, a repaired splice and the difference between craft, recognition and certification.",
+      "quote": "A rope holds what the ledger cannot see.",
       "stats": {
         "honour": 72,
         "command": 68,
@@ -3292,12 +3393,13 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
-      "biographyStatus": "identity-and-office-only",
+      "biography": "Guildmistress and Chair of the Five-Mouths Delta Syndicate at Five-Mouths Port. Her established responsibilities include guild governance, labour interests and production oversight.\n\nVOLUME LXV — THE ROPE THAT HELD (CONDITIONAL STORY DIRECTION): Verena wants the syndicate's reputation to rest on dependable work, but fears that recognizing unregistered work will expose the guild's oversight. She demands physical tests and identifies who performed the work. Her voice moves between craft language and commercial precision; private uncertainty should interrupt, not replace, her public fluency. A successful test does not certify a batch or create a worker's qualification. No ship movement, payment or stock result is predetermined.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1032",
       "archiveRecordIds": [
         "ext_1032",
-        "ext_1061"
+        "ext_1061",
+        "ext_1084"
       ],
       "dossierStats": {
         "honour": 75,
@@ -3345,7 +3447,8 @@
       "primaryArchiveRecordId": "ext_393",
       "archiveRecordIds": [
         "ext_393",
-        "ext_565"
+        "ext_565",
+        "ext_1080"
       ],
       "dossierStats": {
         "honour": 69,
@@ -3393,7 +3496,8 @@
       "primaryArchiveRecordId": "ext_388",
       "archiveRecordIds": [
         "ext_388",
-        "ext_562"
+        "ext_562",
+        "ext_1081"
       ],
       "dossierStats": {
         "honour": 81,
@@ -3442,7 +3546,8 @@
       "archiveRecordIds": [
         "ext_489",
         "ext_607",
-        "ext_653"
+        "ext_653",
+        "ext_1092"
       ],
       "dossierStats": {
         "honour": 75,
@@ -3473,8 +3578,8 @@
       "atBlackthorneDay1": false,
       "isEldar": false,
       "artPath": "assets/art/characters/High Admiral Hakon Strom — Commander of the Iron-Boom Fleet · Skeld Admiralty.jpg",
-      "summary": "Commander of the Iron-Boom Fleet · Skeld Admiralty is recorded as admiral within Skeld Maritime Empire; current seat: Kraken's Reach. The in-game register does not yet contain a longer verified biography.",
-      "quote": "",
+      "summary": "Commander of the Iron-Boom Fleet and High Admiral of Skeld. Volume LXV puts a charted depth against a new sounding, a vessel's actual draft and the tide.",
+      "quote": "A chart remembers a sounding. It does not measure this tide.",
       "stats": {
         "honour": 72,
         "command": 68,
@@ -3486,12 +3591,14 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
-      "biographyStatus": "identity-and-office-only",
+      "biography": "High Admiral of Skeld and Commander of the Iron-Boom Fleet, based at Kraken's Reach. His remit is naval command and fleet administration; a chart or command title cannot replace a current hydrographic measurement.\n\nVOLUME LXV — THE DEPTH WRITTEN IN MUD (CONDITIONAL STORY DIRECTION): Hakon wants orders to be trusted because they are measured, but fears a mistake that sailors cannot correct. He repeats soundings, asks for position and tidal conditions, and separates vessel draft from chart datum. His voice is precise and qualified, with little grand naval rhetoric. No new channel, fleet movement, ship loss, sailing clearance or private history is established.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1033",
       "archiveRecordIds": [
         "ext_1033",
-        "ext_1061"
+        "ext_1061",
+        "ext_1084",
+        "ext_1085"
       ],
       "dossierStats": {
         "honour": 81,
@@ -3521,8 +3628,8 @@
       "atBlackthorneDay1": false,
       "isEldar": false,
       "artPath": "assets/art/characters/Edwyn Marr — The High Justiciar · Senior Jurist of the High Throne.jpg",
-      "summary": "High Justiciar of Valedorn · Senior Jurist of the High Throne is recorded as jurist within Valedorn Crownlands; current seat: Valedorn. The in-game register does not yet contain a longer verified biography.",
-      "quote": "",
+      "summary": "High Justiciar of Valedorn and Senior Jurist of the High Throne. Volume LXV tests practical access to a hearing when the ordinary ferry service is about to close.",
+      "quote": "An open court is not an accessible one.",
       "stats": {
         "honour": 72,
         "command": 68,
@@ -3534,11 +3641,12 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
-      "biographyStatus": "identity-and-office-only",
+      "biography": "High Justiciar of Valedorn and Senior Jurist of the High Throne. His authority is judicial; the court's schedule and ordinary transport arrangements are not interchangeable with a finding on the merits of a case.\n\nVOLUME LXV — THE LAST FERRY BEFORE THE VERDICT (CONDITIONAL STORY DIRECTION): Edwyn wants justice to be usable without becoming arbitrary, but fears that ordinary people experience the court as an institution designed for those with more time and money. He counts actual hours and travel constraints while preserving both parties' rights. His public manner is formal; privately he is plain-spoken and uncomfortable with avoidable delay. No verdict, new ferry route or new court procedure is created.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1034",
       "archiveRecordIds": [
-        "ext_1034"
+        "ext_1034",
+        "ext_1084"
       ],
       "dossierStats": {
         "honour": 89,
@@ -3568,7 +3676,7 @@
       "atBlackthorneDay1": false,
       "isEldar": false,
       "artPath": "assets/art/characters/High Steward Cassander Ordel — Imperial High Steward · Brother to Empress Talia Ordel.jpeg",
-      "summary": "Imperial High Steward · Brother to Empress Talia Ordel is recorded as steward within Ordel River Empire; current seat: Tiravel. The in-game register does not yet contain a longer verified biography.",
+      "summary": "Imperial High Steward and brother to Empress Talia Ordel; a precise administrator learning that a dispatched payment is not a received payment.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -3581,12 +3689,13 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
-      "biographyStatus": "identity-and-office-only",
+      "biography": "HIGH STEWARD CASSANDER ORDEL — IMPERIAL HIGH STEWARD · BROTHER TO EMPRESS TALIA ORDEL\n\nCassander grew up beside Talia Ordel arguing over the meaning of a mark in a ledger. She was interested in the movement represented by the numbers; he wanted every bend in the river to end in a figure that could be checked. The disagreement did not make them strangers. It gave each a familiar way to challenge the other, and adulthood turned that habit into a problem of public consequence. Talia holds imperial authority over river policy. Cassander's work concerns stewardship, records, contracts and the resources those decisions place under obligation. Neither office can replace the other.\n\nHis caution was formed by a freight advance that appeared twice in the paperwork but was not proved to have been paid twice. One record showed that a sum had been authorized; another showed that an instruction had been sent; the carrier's account did not establish that the intended recipient had received it. A clerk treated the courier's departure as proof of completed payment. Cassander refused to release a second payment merely to make the books agree, but the delay fell on workers whose loading work had already been done. Their labour was real even while the payment trail remained uncertain. He learned that authorization, dispatch, acknowledgement and receipt are different facts, and that a careful treasury can still impose a material cost on people waiting outside its doors.\n\nThat experience shaped his later refusal to record undelivered freight as received during a low-water schedule change. In the Ordel River dispute, Talia had to preserve downstream water while accepting that cargo would be delayed. Cassander's papers could establish what the carrier expected and what had actually arrived; they could not make the river rise or decide the realm's priorities. Their argument over the receipt did not settle into reconciliation. Talia feared a contract being treated as the only obligation owed; Cassander feared that sovereign discretion could impose costs on people who had no direct means to answer it.\n\nCassander is conscientious, reserved and difficult to hurry with an unsupported total. He distrusts convenience more than he distrusts people. His weakness is that procedural caution can feel morally clean to the person holding the pen while a worker absorbs the delay. He can also mistake another person's challenge to his method for a judgement on his loyalty. His affection for Talia remains genuine, but affection does not grant him her authority or require him to endorse every choice.\n\nVerena Bargewell's commercial position can make the unpaid labour visible; it does not grant her authority over Ordel treasury policy. Talia retains river-policy authority; technical staff retain engineering and operating remits. Cassander can state what the treasury can prove and account for what it cannot. His age remains unassigned.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1035",
       "archiveRecordIds": [
         "ext_1035",
-        "ext_1074"
+        "ext_1074",
+        "ext_1088"
       ],
       "dossierStats": {
         "honour": 81,
@@ -3633,7 +3742,8 @@
       "biographyStatus": "identity-and-office-only",
       "primaryArchiveRecordId": "ext_1036",
       "archiveRecordIds": [
-        "ext_1036"
+        "ext_1036",
+        "ext_1080"
       ],
       "dossierStats": {
         "honour": 80,
@@ -3659,11 +3769,11 @@
       "polityId": "skeld",
       "locationId": "seawolf_cove",
       "role": "local_sovereign",
-      "age": null,
+      "age": 49,
       "atBlackthorneDay1": false,
       "isEldar": false,
       "artPath": "assets/art/extended/steward-skeld.jpg",
-      "summary": "Harbour Jarl of Sea-Wolf Cove · Keeper of the Articles is recorded as local sovereign within Skeld Maritime Empire; current seat: Sea-Wolf Cove. The in-game register does not yet contain a longer verified biography.",
+      "summary": "Harbour Jarl of Sea-Wolf Cove and Keeper of the Articles. Haldor's local authority is bounded by the Articles of the Sea; he does not command the village garrison or an independent fleet. He lives with a variable chronic inflammatory joint condition described through observable pain, stiffness, swelling and fatigue, without modern diagnostic certainty. He adapts routines and delegates physical inspection without automatically transferring acceptance, hearing or berth-allocation authority.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -3676,11 +3786,12 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
-      "biographyStatus": "identity-and-office-only",
+      "biography": "Jarl Haldor Skarn is forty-nine at Campaign Day 1 and serves as Harbour Jarl of Sea-Wolf Cove and Keeper of the Articles. He presides over local harbour custom and hearings assigned to his office under the Articles of the Sea. His authority remains local and bounded; he does not command the village garrison or an independent fleet. Haldor lives with a variable chronic inflammatory joint condition. Physicians can describe pain, swelling, stiffness, fatigue and changes in movement without modern diagnostic certainty. He adapts routines, uses a rail or staff when useful, schedules demanding hearings when more able, and delegates physical inspection without automatically transferring acceptance, hearing or berth-allocation authority. He wants Sea-Wolf Cove to remain a functioning community under its existing law. His illness does not make him a saint, an invalid, a succession problem or a guaranteed source of wisdom.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1037",
       "archiveRecordIds": [
-        "ext_1037"
+        "ext_1037",
+        "ext_1081"
       ],
       "dossierStats": {
         "honour": 72,
@@ -3710,8 +3821,8 @@
       "atBlackthorneDay1": false,
       "isEldar": false,
       "artPath": "assets/art/characters/Jarl Torsten Frostmane.jpg",
-      "summary": "Jarl of Frostspire Bastion · Northern Assembly Spokesman is recorded as regional lord within Garam Empire; current seat: Frostspire Bastion. The in-game register does not yet contain a longer verified biography.",
-      "quote": "",
+      "summary": "Jarl of Frostspire Bastion and Northern Assembly Spokesman. Volume LXV tests his authority against a disputed pasture boundary, thawing ground and two households with defensible claims.",
+      "quote": "A stone can lean. The record must not.",
       "stats": {
         "honour": 72,
         "command": 68,
@@ -3723,11 +3834,12 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
-      "biographyStatus": "identity-and-office-only",
+      "biography": "Jarl of Frostspire Bastion and Northern Assembly Spokesman within the Garam Empire. His established office gives him a voice in northern affairs; it does not make him a court that can decide title by declaration.\n\nVOLUME LXV — THE GROUND BENEATH THE MARKER (CONDITIONAL STORY DIRECTION): Torsten wants northern households to keep settling disputes through evidence, but fears that admitting uncertainty will be mistaken for weakness. He walks the ground, separates present erosion from historical description and records competing recollections without treating either as proof. His breaking point is signing a useful record that admits the boundary is still unknown. His voice is direct and patient; he observes before declaring and does not speak in a string of northern proverbs. No age, family history, permanent land right or prior boundary finding is added.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1038",
       "archiveRecordIds": [
-        "ext_1038"
+        "ext_1038",
+        "ext_1084"
       ],
       "dossierStats": {
         "honour": 72,
@@ -3887,7 +3999,8 @@
       "primaryArchiveRecordId": "ext_396",
       "archiveRecordIds": [
         "ext_396",
-        "ext_568"
+        "ext_568",
+        "ext_1080"
       ],
       "dossierStats": {
         "honour": 71,
@@ -4078,7 +4191,8 @@
       "primaryArchiveRecordId": "ext_506",
       "archiveRecordIds": [
         "ext_506",
-        "ext_614"
+        "ext_614",
+        "ext_1092"
       ],
       "dossierStats": {
         "honour": 78,
@@ -4221,7 +4335,8 @@
       "primaryArchiveRecordId": "ext_521",
       "archiveRecordIds": [
         "ext_521",
-        "ext_625"
+        "ext_625",
+        "ext_1092"
       ],
       "dossierStats": {
         "honour": 82,
@@ -4251,7 +4366,7 @@
       "atBlackthorneDay1": false,
       "isEldar": false,
       "artPath": "assets/art/characters/baroness-mirelle-ashcombe.jpg",
-      "summary": "Baroness of Blackfen Causeway & Moat Ashcombe is recorded as regional lord within Valedorn Crownlands; current seat: Blackfen. The in-game register does not yet contain a longer verified biography.",
+      "summary": "Warden of Blackfen, whose authority rests on a causeway that must be defended, repaired and paid for by the people who use it.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -4264,11 +4379,12 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
-      "biographyStatus": "identity-and-office-only",
+      "biography": "LADY MIRELLE ASHCOMBE — BARONESS OF BLACKFEN CAUSEWAY & MOAT ASHCOMBE\n\nMirelle rules a small marshland barony whose importance is greater than its size. Blackfen is a working territory of raised roads, market settlements, wet ground, toll books, repair stores and people whose livelihoods depend on a crossing remaining usable. The causeway gives her leverage over movement; it also gives her an obligation that cannot be discharged by a title or a locked gate. Timber, pegs, rope, wedges, clean water and labour must reach the watchtowers before the marsh can be held safely. Floodwater can undermine an approach faster than a formal order can summon a repair crew.\n\nShe inherited more than a toll boundary. She inherited a system in which each office could truthfully account for its own part and still leave the whole crossing underfunded. The toll keeper recorded passage; the maintenance clerk recorded materials; the watch recorded delay; the household account recorded what the barony had spent. None of those records alone answered whether a carrier had been charged twice or whether the repair the toll was meant to support had actually been completed.\n\nAn earlier reconciliation exposed a duplicate movement entry. The same cart had been counted in two books as if it represented two independent toll events. Each office had copied a genuine document. The error lay in the meaning assigned to the copied entry, not in a forged seal or proved theft. Mirelle had approved the summary before checking the original sequence. A subordinate collector initially carried the blame because the duplicate appeared under his tally. Mirelle later recognized that the office's own summary had made the mistaken total authoritative. She corrected the specific charge and accepted responsibility for approving the summary. The correction did not create a general exemption, erase the toll obligation or make the maintenance account whole.\n\nVeyra Sorn's concern was that an ordinary household should not pay twice for one journey. Mirelle's answer was that the repair burden remained and needed a lawful source of funding. Their limited cooperation concerned preserving and comparing the record, not a secret alliance or a shared political programme. They could agree that a copied entry needed checking while disagreeing over how broad the remedy should be. No fraud finding or general toll policy change followed.\n\nMirelle's private contradiction is that she wants her office to be seen as exact, yet she once accepted an exact-looking summary without asking what it counted. She can be fair when the claim is narrow and documented, then become defensive when a narrow correction is used to demand a general concession. She fears discovering that her authority has been preserved in name while the practical cooperation that makes Blackfen governable has been spent.\n\nShe is controlled, observant and locally exact. She notices when a seal has been copied, when a cart is waiting without a named carrier, and when a visitor speaks of the causeway as if the people maintaining it were scenery. Pride can make her hear a challenge to jurisdiction as a personal insult. Her better judgement begins when she separates the two. Blackfen remains independent, the toll remains a real maintenance obligation, and no prospective personal relationship transfers Mirelle's jurisdiction. No marriage, treaty, toll repeal or campaign outcome is implied.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1041",
       "archiveRecordIds": [
-        "ext_1041"
+        "ext_1041",
+        "ext_1086"
       ],
       "dossierStats": {
         "honour": 69,
@@ -4316,7 +4432,8 @@
       "primaryArchiveRecordId": "ext_533",
       "archiveRecordIds": [
         "ext_533",
-        "ext_632"
+        "ext_632",
+        "ext_1085"
       ],
       "dossierStats": {
         "honour": 75,
@@ -4346,8 +4463,8 @@
       "atBlackthorneDay1": false,
       "isEldar": false,
       "artPath": "assets/art/characters/Lord Brennan Oakhart.jpg",
-      "summary": "Senior Forest Vassal of Stag's Leap · Thornwald Moot is recorded as regional lord within Thornwald Empire; current seat: Stag's Leap Keep. The in-game register does not yet contain a longer verified biography.",
-      "quote": "",
+      "summary": "Senior Forest Vassal of Stag's Leap and member of the Thornwald Moot. Volume LXV tests his stewardship when erosion changes practical access to an existing meadow.",
+      "quote": "The river moved; the boundary did not move with it.",
       "stats": {
         "honour": 72,
         "command": 68,
@@ -4359,11 +4476,12 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
-      "biographyStatus": "identity-and-office-only",
+      "biography": "Senior Forest Vassal of Stag's Leap and member of the Thornwald Moot. His recorded seat is Stag's Leap Keep; his stewardship does not confer judicial authority to settle property title.\n\nVOLUME LXV — THE RIVER TOOK THE LINE (CONDITIONAL STORY DIRECTION): Brennan wants to preserve land as a lived and worked place, but fears becoming a lord who protects the forest while ignoring households. He inspects the exposed bank, keeps old surveys distinct from present measurements and refuses to turn an interim arrangement into permanent ownership. His voice is observant and restrained rather than philosophical by default. No new watercourse, property, right or transfer is established.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1042",
       "archiveRecordIds": [
-        "ext_1042"
+        "ext_1042",
+        "ext_1084"
       ],
       "dossierStats": {
         "honour": 73,
@@ -4459,7 +4577,8 @@
       "primaryArchiveRecordId": "ext_473",
       "archiveRecordIds": [
         "ext_473",
-        "ext_596"
+        "ext_596",
+        "ext_1085"
       ],
       "dossierStats": {
         "honour": 75,
@@ -4507,7 +4626,8 @@
       "primaryArchiveRecordId": "ext_542",
       "archiveRecordIds": [
         "ext_542",
-        "ext_637"
+        "ext_637",
+        "ext_1085"
       ],
       "dossierStats": {
         "honour": 74,
@@ -4555,7 +4675,8 @@
       "primaryArchiveRecordId": "ext_472",
       "archiveRecordIds": [
         "ext_472",
-        "ext_595"
+        "ext_595",
+        "ext_1085"
       ],
       "dossierStats": {
         "honour": 76,
@@ -4651,7 +4772,8 @@
       "primaryArchiveRecordId": "ext_1001",
       "archiveRecordIds": [
         "ext_1001",
-        "ext_1005"
+        "ext_1005",
+        "ext_1082"
       ],
       "dossierStats": {
         "honour": 84,
@@ -4699,7 +4821,8 @@
       "primaryArchiveRecordId": "ext_539",
       "archiveRecordIds": [
         "ext_539",
-        "ext_634"
+        "ext_634",
+        "ext_1085"
       ],
       "dossierStats": {
         "honour": 75,
@@ -4747,7 +4870,8 @@
       "primaryArchiveRecordId": "ext_525",
       "archiveRecordIds": [
         "ext_525",
-        "ext_627"
+        "ext_627",
+        "ext_1081"
       ],
       "dossierStats": {
         "honour": 77,
@@ -4794,7 +4918,8 @@
       "biographyStatus": "identity-and-office-only",
       "primaryArchiveRecordId": "ext_1043",
       "archiveRecordIds": [
-        "ext_1043"
+        "ext_1043",
+        "ext_1085"
       ],
       "dossierStats": {
         "honour": 73,
@@ -4989,7 +5114,8 @@
       "archiveRecordIds": [
         "ext_479",
         "ext_600",
-        "ext_1059"
+        "ext_1059",
+        "ext_1092"
       ],
       "dossierStats": {
         "honour": 69,
@@ -5068,8 +5194,8 @@
       "atBlackthorneDay1": false,
       "isEldar": false,
       "artPath": "assets/art/characters/Mistress Rowena Briar — Factor-General of the Thornwald Timber & Charcoal Guild.jpg",
-      "summary": "Factor-General of the Thornwald Timber & Charcoal Guild is recorded as guildmaster within Thornwald Empire; current seat: Thornhall. The in-game register does not yet contain a longer verified biography.",
-      "quote": "",
+      "summary": "Factor-General of the Thornwald Timber & Charcoal Guild. Volume LXV tests her production authority when workers report symptoms near a working kiln.",
+      "quote": "No batch is worth sending a worker back into bad air.",
       "stats": {
         "honour": 72,
         "command": 68,
@@ -5081,11 +5207,12 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
-      "biographyStatus": "identity-and-office-only",
+      "biography": "Factor-General of the Thornwald Timber & Charcoal Guild at Thornhall, with established guild, labour and production responsibilities. Medical assessment remains with the existing physician; a production title is not a clinical qualification.\n\nVOLUME LXV — THE KILN THAT WENT QUIET (CONDITIONAL STORY DIRECTION): Rowena wants to be respected as a master of the trade, but fears that stopping production exposes a long-used blind spot. She listens to workers, distinguishes symptoms from diagnosis and refuses to treat familiarity as safety clearance. Her speech is brisk around production and slows when she must admit uncertainty. No diagnosis, exposure finding, batch quantity, medical recovery or kiln restart is predetermined.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1045",
       "archiveRecordIds": [
-        "ext_1045"
+        "ext_1045",
+        "ext_1084"
       ],
       "dossierStats": {
         "honour": 71,
@@ -5165,7 +5292,7 @@
       "atBlackthorneDay1": false,
       "isEldar": false,
       "artPath": "assets/art/characters/Prince Corin Avarenne — Highland Heir of Falcrest · Warden of the Pass-Guard.jpg",
-      "summary": "Highland Heir of Falcrest · Warden of the Pass-Guard is recorded as royal heir within Avarran High Empire; current seat: Falcrest. The in-game register does not yet contain a longer verified biography.",
+      "summary": "Highland Heir of Falcrest and Warden of the Pass-Guard; an ambitious modernizer learning that a route is a physical promise, not a line on a map.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -5178,12 +5305,13 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
-      "biographyStatus": "identity-and-office-only",
+      "biography": "PRINCE CORIN AVARENNE — HIGHLAND HEIR OF FALCREST · WARDEN OF THE PASS-GUARD\n\nCorin's political education was formed by the mountains he wants to make more accessible. Falcrest's roads are not abstractions on a council map. Their condition depends on gradient, exposed stone, drainage, weather, bridge load, timber, inspection time and the people who maintain the approaches after a project has been approved. A route can be passable to a rider and unsafe for a loaded cart; a design can be technically plausible while remaining unfunded or outside the authority of the person who drew it.\n\nAn earlier pass report taught him how easily a summary can become a promise. The word OPEN had been entered after a limited inspection. Its qualification concerned foot passage; it did not certify axle load, turning space, drainage or the approach after weather changed. Corin relied on the short summary and repeated the word as though it meant ordinary freight could move. A roadwright's fuller note stopped the movement before a cart entered the unverified section. No cargo was damaged and no pass disaster occurred. Carriers still lost time while the load waited, and workers who had prepared it did not recover their day simply because no accident occurred. Corin amended the report and learned to distinguish visible access, completed inspection, load certification and lawful authority.\n\nThat lesson deepened during the Pass Council's later review of his proposed gallery. Renna Vale refused to certify the mountain before the exposed face, drainage and material requirements had been examined. Davin Cragborn explained that toll income supported the road used by local households. Mira Solen distinguished an engineering review from a transfer of charter rights, while Empress Yseld required Corin to state what had actually been surveyed and what remained a proposal. The gallery remained an option; it was not built, and no local toll right was transferred.\n\nCorin is capable, energetic and proud of improvement. His ambition is sincere: unsafe passes isolate garrisons, slow food and expose travellers to weather. Yet he can prefer the clean shape of a solution to the unglamorous conditions that make it real. He is most dangerous to his own credibility when he treats a competent summary as a substitute for the underlying qualification. He is at his best when he asks who inspected, what load was tested, what remains unknown and who must maintain the result.\n\nHis authority as Warden of the Pass-Guard is distinct from Yseld's sovereignty, Mira's council remit, Renna's engineering judgement and the toll rights of local pass-holders. He can propose and coordinate; he cannot make a mountain safe by decree or sign away another office's jurisdiction. His age remains unspecified.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1047",
       "archiveRecordIds": [
         "ext_1047",
-        "ext_1079"
+        "ext_1079",
+        "ext_1087"
       ],
       "dossierStats": {
         "honour": 81,
@@ -5231,7 +5359,8 @@
       "primaryArchiveRecordId": "ext_519",
       "archiveRecordIds": [
         "ext_519",
-        "ext_623"
+        "ext_623",
+        "ext_1085"
       ],
       "dossierStats": {
         "honour": 81,
@@ -5455,8 +5584,8 @@
       "atBlackthorneDay1": false,
       "isEldar": false,
       "artPath": "assets/art/characters/Provost Gideon of the River Ford — Speaker of the Marcher Free Towns · League Assembly.jpg",
-      "summary": "Speaker of the Marcher Free Towns · League Assembly is recorded as official within The Marcher League; current seat: Thornwall Keep. The in-game register does not yet contain a longer verified biography.",
-      "quote": "",
+      "summary": "Speaker of the Marcher Free Towns and Provost of the River Ford. Volume LXV tests the time lost between an upstream river observation and a town's receipt of its warning.",
+      "quote": "When did the water rise—and when did the town hear of it?",
       "stats": {
         "honour": 72,
         "command": 68,
@@ -5468,11 +5597,12 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
-      "biographyStatus": "identity-and-office-only",
+      "biography": "Speaker of the Marcher Free Towns and Provost of the River Ford at Thornwall Keep. He may coordinate and represent the Free Towns only within their existing mandates; attendance is not consent.\n\nVOLUME LXV — THE HOUR THE RIVER WAS CALLED WRONG (CONDITIONAL STORY DIRECTION): Gideon wants the towns to act together without surrendering local authority, but fears that every communication failure will be read as proof that the League cannot govern itself. He reconstructs observation, departure, relay and receipt times. He is polished in assembly and less fluent in private conversation. No compulsory League-wide time standard, new gauge station, flood loss or common mandate is created.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1048",
       "archiveRecordIds": [
-        "ext_1048"
+        "ext_1048",
+        "ext_1084"
       ],
       "dossierStats": {
         "honour": 68,
@@ -5611,12 +5741,13 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
-      "biographyStatus": "identity-and-office-only",
+      "biography": "Rhela Taryn is a thirty-year-old Ordel customary-rights advocate based at Troutmarket. She represents only households that have authorized her and holds no judicial, military or cross-border authority. Her work concerns customary use, local testimony and the difference between an established practice and a claim that has not been proved.\n\nHer completed viewpoint history develops her independent judgement through a local river-landing dispute, imperfect seasonal records, a withdrawn witness statement and a limited procedural result. She does not speak for every landing user, and the unresolved parts of the customary-use claim remain open. A bounded result is not the same as a complete victory.\n\nRhela's former intimate bond with Edran Sarven is genuine pre-campaign history. It is not a current affair, marriage, legal instrument or guaranteed reconciliation. Her defining principle is that a representative cannot treat silence as consent or expand a mandate merely because a cause is worthy. She remains an advocate, not a judge, commander or universal spokesperson.",
+      "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_1049",
       "archiveRecordIds": [
         "ext_1049",
-        "ext_1079"
+        "ext_1079",
+        "ext_1092"
       ],
       "dossierStats": {
         "honour": 79,
@@ -5932,11 +6063,11 @@
       "polityId": "steppe",
       "locationId": "ordu_tengir",
       "role": "household_steward",
-      "age": null,
+      "age": 28,
       "atBlackthorneDay1": false,
       "isEldar": false,
       "artPath": "assets/art/characters/TAVREN SARVEN — THE KEEPER OF THE HOUSEHOLD.jpg",
-      "summary": "Younger Son of House Sarven · Keeper of the Household is recorded as household steward within Eastern Steppe Empire; current seat: Ordu-Tengir. The in-game register does not yet contain a longer verified biography.",
+      "summary": "Younger son of House Sarven and Keeper of the Household; his authority comes from years of practical work, not an automatic claim to inheritance.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -5949,11 +6080,12 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
-      "biographyStatus": "identity-and-office-only",
+      "biography": "TAVREN SARVEN — YOUNGER SON OF HOUSE SARVEN · KEEPER OF THE HOUSEHOLD\n\nTavren is the younger son of a modest Steppe household. When his elder brother Edran entered lawful fosterage in an Ordel river household at age nine, Tavren was five. He did not become a steward overnight or carry adult obligations as a child. He remained in the birth household, learned its ordinary routines and gradually took on more responsibility as he grew: stores, repairs, customary dues, caravan commitments and the people who expected House Sarven to keep its word.\n\nHe came to value maintenance because maintenance leaves little room for ceremony. A roof either holds through hard rain or it does not. A repair timber either reaches the work crew or remains an intention in someone's account. A household can be legally solvent on paper and still have to decide which obligation waits until the next delivery. Tavren takes pride in remembering the small promises that allow a modest house to continue. He is not automatically a better warrior or a legal authority in every question of inheritance, but he understands the cost of leaving ordinary work to an unnamed future hand.\n\nEdran's absence shaped Tavren without making him its permanent victim. He remembers the adults' careful explanations and the rooms kept ready while the household changed. He also remembers being the one who noticed the leak, arranged the repair and answered the workmen. Those memories can coexist. The fact that Edran was fostered lawfully does not erase the unequal childhoods; the fact that Tavren remained does not settle the inheritance by itself.\n\nAn old household contribution from Edran later reached the family's account. Tavren knew where it had come from and entered it among general household contributions rather than as a personal credit or a loan. He told himself that a gift should not turn into leverage, that the household owed no creditor's authority in return, and that its books should show what the household received rather than reward a claim. Those reasons were not false. They were also not the whole truth. He felt the sting that the absent brother's contribution might be remembered more readily than years of labour done by the person who stayed. His classification protected the household from a new formal obligation while also withholding recognition he feared Edran might receive. The entry remained visible in the household account; its source was not clear from the wording.\n\nAt twenty-eight on Campaign Day 1, Tavren is practical, proud, often generous and capable of being unfair when an old wound is touched. He wants his work recognized without having to destroy his brother's place. He can overvalue the evidence he personally kept and underestimate what someone else has quietly given. His story is not that of a jealous younger son who must become cruel to matter. It is the harder story of a competent caretaker who can protect a household and still make a morally compromised choice about who receives credit.\n\nHouse Sarven remains a minor household inside the Steppe order. No territory, army, Lion Crown claim or inheritance settlement is created by Tavren's office or by the contribution.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1051",
       "archiveRecordIds": [
-        "ext_1051"
+        "ext_1051",
+        "ext_1091"
       ],
       "dossierStats": {
         "honour": 85,
@@ -6049,7 +6181,8 @@
       "primaryArchiveRecordId": "ext_398",
       "archiveRecordIds": [
         "ext_398",
-        "ext_570"
+        "ext_570",
+        "ext_1080"
       ],
       "dossierStats": {
         "honour": 68,
@@ -6296,7 +6429,8 @@
       "biographyStatus": "identity-and-office-only",
       "primaryArchiveRecordId": "ext_1053",
       "archiveRecordIds": [
-        "ext_1053"
+        "ext_1053",
+        "ext_1085"
       ],
       "dossierStats": {
         "honour": 83,

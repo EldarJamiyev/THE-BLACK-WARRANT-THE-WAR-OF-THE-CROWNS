@@ -125,3 +125,21 @@ The source audit has identified 98 Part I files with 96 distinct legacy numeric 
 
 - [**Volume LX — The Weight of One More Cart**](./character-development/expanded-journeys/60-the-weight-of-one-more-cart.md): twelve-character, six-stage follow-through to the existing Black Stair rivalry. The original Day 60–105 chain remains intact; new decisions begin no earlier than Day 112 at existing location gates and use seven-day intervals. It carries material scarcity, engineering limits, horse readiness, household service, medical jurisdiction, local rights, muster overlap and Ashen fiscal authority into the actual Godot campaign without inventing resources, routes, troops, treaties or outcomes.
 - [**Rhela Taryn — The Boundary Under Snow**](./character-development/chapters/26-rhela-taryn-the-boundary-under-snow.md): 13,346-word third-person-limited viewpoint chapter. It develops her Troutmarket customary-rights advocacy and genuine former bond with Edran while preserving the limits of her mandate and leaving the full custom unresolved.
+
+## Supplemental Ten Witnesses campaign story — Volume LXI
+
+- [**Volume LXI — The Ten Witnesses**](./character-development/expanded-journeys/61-the-ten-witnesses.md): ten three-stage, location-gated character chains for Torvan Keld, Alistair Penrose, Hugh Fenmere, Edric Stoneward, Garrick Morn, Caelia Varden, Khasar Tegin, Dain Orrow, Haakon Greywake and Ilyan Serat. The Godot implementation uses existing dispatch, Chronicle, saved choice history, Archive and v6 save paths; Khasar follows Weir and Ford, while Dain and Haakon follow Four Ledgers. The Archive record is ext_1080; the preceding Black Stair continuation retains Volume LX / ext_1079.
+
+## Newly completed Peak Six viewpoint manuscript
+
+- [**Chapter 27 — Ilyan Serat — The Price of a Final Word**](./character-development/chapters/27-ilyan-serat-the-price-of-a-final-word.md): 11,305-word pre-campaign, third-person-limited chapter, registered alongside Rhela Taryn's Chapter 26. Four Peak Six full-length viewpoint manuscripts remain outstanding.
+
+
+## Supplemental nine-character campaign story — Volume LXV
+
+- [**Volume LXV — The Things a Title Cannot Decide**](./character-development/expanded-journeys/65-the-things-a-title-cannot-decide.md): nine three-stage, location-gated stories for Torsten Frostmane, Hakon Strom, Verena Bargewell, Brennan Oakhart, Rowena Briar, Edwyn Marr, Helena of Veyrmark, Mira Solen and Gideon of the River Ford. The stories turn their existing professional roles into distinct personal dilemmas through material scarcity, adversarial evidence, specialist practice, seven-axis psychology, unspoken debt and persistent player-selected aftermath. They reuse the existing Godot ten-character story controller, Archive ext_1084 and save version 6. No new NPC, route, settlement, office, resource, treaty, legal result, relationship score or predetermined outcome is created.
+
+
+## Supplementary six-character history
+
+- [**Volume LXVII — The Six Ledgers Beneath the Crown**](./character-development/expanded-journeys/67-the-six-ledgers-beneath-the-crown.md): six existing-character backgrounds and interconnected pre-campaign histories for Mirelle Ashcombe, Corin Avarenne, Cassander Ordel, Arslan Temur, Edran Sarven and Tavren Sarven. It deepens Blackfen toll accounting, route qualification, freight-payment provenance, seasonal Steppe access and Sarven household obligations while preserving the existing Volume XXI/XXII, Peak Six and Veyra viewpoint scenes. Runtime integration is limited to six public-safe Godot biographies and six linked Archive records; private motives remain authorial-only, and no campaign state or save version changes.

@@ -24,6 +24,9 @@ jobs:
       - name: Import Godot project and validate script resources
         working-directory: black_warrant_godot
         run: godot --headless --editor --quit
+      - name: Run Aliya–Eldar Salt-Mire GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_aliya_salt_mire.gd -gexit
       - name: Run Unobserved Handover GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_custody_rivalry_parley.gd -gexit
@@ -45,24 +48,36 @@ jobs:
       - name: Run Dossier and Archive Integrity GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_dossier_archive_integrity.gd -gexit
+      - name: Run Six Ledgers Beneath the Crown GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_six_ledgers_beneath_the_crown.gd -gexit
       - name: Run Six-Character Winter Ledger GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_six_character_winter_ledger.gd -gexit
       - name: Run Winter of Broken Measures GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_winter_broken_measures.gd -gexit
+      - name: Run Ten Witnesses and Lines They Refuse to Cross GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_ten_character_stories.gd -gexit
+      - name: Run Five Accounts Five Jurisdictions GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_five_accounts_arc.gd -gexit
+      - name: Run Nine Lives Under One Office GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_nine_lives_stories.gd -gexit
       - name: Run Eldar Canon GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_eldar_canon.gd -gexit
       - name: Run Black Stair Rivalry GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_black_stair_rivalry.gd -gexit
-      - name: Run Halvar Reckoning GUT regression suite
-        working-directory: black_warrant_godot
-        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_halvar_reckoning.gd -gexit
       - name: Run Valedorn Rivalry GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_valedorn_rivalry.gd -gexit
       - name: Run Eighth Measure GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_eighth_measure.gd -gexit
+      - name: Run Halvar Reckoning GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_halvar_reckoning.gd -gexit

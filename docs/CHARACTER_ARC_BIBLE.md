@@ -646,4 +646,84 @@ The runtime follows existing dispatch, Chronicle, parley, Archive and save-versi
 
 ### Rhela Taryn — completed viewpoint
 
-[**The Boundary Under Snow**](../manuscript/character-development/chapters/26-rhela-taryn-the-boundary-under-snow.md) is a 13,346-word third-person-limited chapter. It develops the Troutmarket landing dispute through witness consent, source limits, a named appeal route and an intentionally partial result. Five other Peak Six full-length viewpoint manuscripts remain outstanding.
+[**The Boundary Under Snow**](../manuscript/character-development/chapters/26-rhela-taryn-the-boundary-under-snow.md) is a 13,346-word third-person-limited chapter. It develops the Troutmarket landing dispute through witness consent, source limits, a named appeal route and an intentionally partial result. Four other Peak Six full-length viewpoint manuscripts remain outstanding.
+
+---
+
+## The Ten Witnesses — Volume LXI behavioural and systems architecture
+
+[**LXI — The Ten Witnesses**](../manuscript/character-development/expanded-journeys/61-the-ten-witnesses.md) adds three player-contingent stages each for Torvan Keld, Alistair Penrose, Hugh Fenmere, Edric Stoneward, Garrick Morn, Caelia Varden, Khasar Tegin, Dain Orrow, Haakon Greywake and Ilyan Serat. This is an additive expansion of established people, not a new faction or parallel quest system.
+
+| Character | Behavioural contradiction | Unspoken debt / status pressure | Material ripple to preserve |
+|---|---|---|---|
+| Torvan Keld | Endurance can become a substitute for measurement. | Frontier survivors expect him to hold; he owes them honest capacity reports. | Load class → transport and feed → frontier confidence. |
+| Alistair Penrose | Procedural precision can hide from the human cost of refusal. | Serella trusts his documentary custody; Lucien needs a sound instrument after negotiation. | Written scope → entry rights and guest obligations → diplomacy. |
+| Hugh Fenmere | A comforting gross total can conceal an unsafe reserve. | Tenants bear the harvest burden; Ysabet needs truthful figures. | Sample → drying and seed → food reserve and next harvest. |
+| Edric Stoneward | A completed plan can be mistaken for completed work. | Crews need safe materials and honest work certification. | Diagnosis → materials and labour → structural availability. |
+| Garrick Morn | Distance can become an excuse not to see a captive as a person. | His experience of a rigged trial makes the Banner Oath personally binding. | Custody → evidence → Banner discipline and Court jurisdiction. |
+| Caelia Varden | Lawful orders can still impose unrecorded civilian costs. | Defenders and highland households both rely on her judgment. | Requisition → usable carts → civilian and military transport. |
+| Khasar Tegin | Mobility can become impatience with recovery. | Remount keepers' skill is easy for a champion to overlook. | Mount condition → rotation and forage → mounted readiness. |
+| Dain Orrow | Holding a crossing can become a refusal to let it move. | His family's ferry and accounts taught him who disappears behind totals. | Sounding → landing queue → wages and freight timing. |
+| Haakon Greywake | Accountability can collapse into retaliation. | His crew's risk must remain visible even when merchants control the account. | Order and testimony → claim record → convoy liquidity. |
+| Ilyan Serat | Qualification can become shelter from responsibility. | The person whose future depends on the wording may never enter the hearing. | Translation → hearing scope → liability and legal confidence. |
+
+**Seven-axis guidance:** For each character, separately track desire, fear, self-deception, pressure reflex, social mask, moral boundary and growth vector. Do not flatten the seven axes into a numeric trait or a single speech. Their explicit story-specific definitions and failure states are registered in Volume LXI.
+
+**Hard gameplay boundary:** CampaignState records each selected option, its named counterparty and an outstanding obligation, then carries the actual prior choice into the next scene. Only the expressly funded comparison/sample/diagnostic options debit 12, 20 or 24 SM respectively. No automatic grain, troop, horse, ship, route, relationship, office, treaty, Elector or verdict change is implied. The existing SAVE_VERSION 6 and the prerequisite gates for Weir and Ford / Four Ledgers remain intact.
+
+### Ilyan Serat — completed viewpoint
+[**Chapter 27 — The Price of a Final Word**](../manuscript/character-development/chapters/27-ilyan-serat-the-price-of-a-final-word.md) is an 11,305-word pre-campaign, third-person-limited viewpoint manuscript. It completes the existing Peak Six literary deliverable without pre-deciding Ilyan's later campaign translation dilemma. Four other Peak Six full-length viewpoint manuscripts remain outstanding.
+
+**Archive and state identity:** Ten Witnesses is Archive `ext_1080`; the Black Stair follow-through remains `ext_1079`. Both use the existing save-version-6 state and must remain separately linked.
+
+
+## Volume LXII — The Lines They Refuse to Cross
+
+**Roster:** Marshal Severan Korr, Garran Veld, Ser Malcolm Greymark, Ser Gareth Blackthorn, Lord Roderic Vale, Master Benedict Crownhall, Ser Oswin Fletcher, Ser Brynn Calder, Grand Constable Hadran Keld and Jarl Haldor Skarn.
+
+The follow-on story cycle uses the existing Ten Witnesses `CampaignState` machinery: three stages per character, three choices per stage, four-day minimum intervals, existing settlement gates, serialized choice history, named counterparties and obligation records. The first eligibility days run from Day 238 through Day 346. Severan's already-established Day 41 Frostgate and Day 48 Greybridge milestones are referenced retrospectively and are not rewritten.
+
+**Seven-axis direction:** Garran's temper is tested by Guest Right; Malcolm's pride by jurisdictional limits; Gareth's standards by the difference between a body and a technique; Roderic's command by actual horse readiness; Benedict's accuracy by incomplete proof of payment; Oswin's confidence by untested stock; Brynn's symbolic duty by signal visibility and bearer safety; Severan's professional identity by incomplete operational information; Hadran's duty by a legal frontier; and Haldor's authority by bounded delegation. Each story has a legitimate opposing position and an outcome that can remain partial.
+
+**Invariant ledger:** Domain security (700), the 1,000 sworn Banner, Garam Imperial Army and Ashen Host remain distinct. Cavalry and horsemaster billets and campaign mounts are not double-counted. Oswin's 18,000-arrow and reserve-equipment values remain targets, not added stock. Benedict does not control treasury allocation; Ysabet does. Gareth's three lost fingers remain permanent and do not grant him Edran's Academy or Aldwin's formation authority. Brynn remains standard-bearer, not field commander. Hadran requires Eldar's express permission and bounded mission scope for Domain entry. Haldor remains a local Jarl under the Articles, without independent fleet, garrison command, automatic succession, cure or incapacity. The 90 choices cost no SM and create no resources, units, routes, treaties, relationships, Elector changes, legal findings or predetermined battle outcomes.
+
+**Runtime and Archive:** `black_warrant_godot/scripts/campaign_state.gd` extends the existing `ten_character_story_state`; the original Ten Witnesses remains `ext_1080`, and this follow-on set is `ext_1081`. `black_warrant_godot/tests/test_ten_character_stories.gd` validates all 20 arcs. Save version remains 6, and older saves are not retroactively interrupted by new arcs.
+
+**Haldor manuscript:** [Chapter 28 — The Harbour That Remains Open](../manuscript/character-development/chapters/28-haldor-skarn-the-harbour-that-remains-open.md), 14,390 words. This is separate from the existing **The Chair Moved Three Inches** vignette.
+
+## Volume LXIV — The Price of the Causeway
+
+[**LXIV — The Price of the Causeway**](../manuscript/character-development/expanded-journeys/64-the-price-of-the-causeway.md) deepens ten existing Black Banner officers through a three-stage, player-contingent winter ensemble arc. The story uses the existing Grimwater Causeway, Greybridge crossing and Blackthorne Keep as separate assessment sites; it does not invent a continuous route between them. Seven-axis direction, private behavioral tells, unspoken status/debt pressures and six professional relationships distinguish the officers without adding unsupported pre-campaign events. The existing dossier records carry conditional authored direction and signature dialogue; the Archive links all ten to ext_1083. The runtime uses the existing save-version-6 Ten Witnesses controller, first eligible Day 358, four-day minimum stage spacing, location gates and saved obligation ledger. All nine choices cost zero SM and create no resource, unit, route, relationship-score, office, treaty, legal verdict or predetermined campaign outcome.
+
+### Ten character engines
+
+| Officer | Contradiction that drives the arc | Private behavioral tell | Pressure that can break their method |
+|---|---|---|---|
+| Brynn Calder | The standard's visibility versus the bearer's and formation's safety | Repairs stitching on the hidden side of the cloth | Treating a visible Raven as proof that the file is whole |
+| Benedict Crownhall | Verifiable accounts versus a human claim that is not yet provable | Checks the recipient and date before the seal | Pressure to turn an estimate or promise into a paid entry |
+| Garrick Morn | Lawful restraint versus exhausted soldiers' demand for vengeance | Separates allegation, witness and finding in his notes | Being ordered to convert incomplete evidence into punishment |
+| Corvin Steelwright | A returned item versus actual serviceability | Keeps the condition tag with the object | Pressure to issue uncertain equipment without inspection |
+| Tavian Rusk | Individual accountability versus the danger of slowing a moving file | Leaves unknown statuses visible on the field roll | Being ordered to report an unverified person as present |
+| Gareth Blackthorn | Teaching individual skill versus encouraging imitation of his injury adaptation | Corrects grip and stance before praising force | A recruit injured while copying his personal technique |
+| Oswin Fletcher | Fair treatment of common-born archers versus suspicion of elite motives | Tests string, fletching and moisture before claiming readiness | Orders to issue uninspected stock for appearances |
+| Edric Stoneward | Safe engineering certainty versus the real cost of delay | Leaves unknown foundation conditions blank | A qualified report being treated as a guarantee |
+| Seraphine Ashford | Heavy-company opportunity versus mount and rider readiness | Checks the horse before discussing the charge | Pressure to commit a company to unassessed terrain |
+| Roderic Vale | Useful recommendation versus false intelligence certainty | Asks returning riders what they failed to see | A commander demanding a number that was never counted |
+
+The six relationship edges are Brynn–Tavian, Benedict–Garrick, Corvin–Edric, Oswin–Roderic, Seraphine–Roderic and Gareth–Tavian. These are professional pressure points, not automatic friendship claims or relationship-score changes.
+
+**Office invariants:** Benedict remains inside Ysabet's authorized Banner allocation; Garrick preserves Banner evidence while Halric adjudicates High Court matters; Corvin owns armoury custody while Hadrik performs specialist forge work; Tavian does not displace Cedric, Aldwin or Kael; Gareth does not replace Aldwin's formations or Edran's Academy; Edric does not own Domain civil roads, Keep maintenance or Deep Reach; Seraphine commands only her assigned heavy company; Roderic commands the cavalry arm while Aldwin deploys and Torren scouts; Brynn is not a commander. The 1,000 Banner, 700 Domain security and conventional Garam Imperial Army remain distinct.
+
+
+
+## Supplemental Character History LXVII — The Six Ledgers Beneath the Crown
+
+The six-character histories give full literary and runtime biography coverage to Mirelle Ashcombe, Corin Avarenne, Cassander Ordel, Arslan Temur, Edran Sarven and Tavren Sarven. The material is pre-campaign and evidence-bounded. It extends existing story rather than duplicating its scenes:
+
+- **Mirelle Ashcombe:** a copied toll movement was counted twice; her signed summary and the collector's exposure create an accountability problem. Her limited prior cooperation with Veyra concerned preserving the record, not a secret alliance or shared political programme. The toll remains; no general fraud finding or toll repeal follows.
+- **Corin Avarenne:** an earlier word OPEN described limited foot access, not load certification. The stop occurred before a loaded cart entered the unverified section; the cost was waiting time, not a disaster. The later gallery remains unbuilt and its charter review remains separate.
+- **Cassander Ordel:** authorization, dispatch, acknowledgement and receipt are distinct. A duplicate payment was alleged but not proved. His caution delayed workers' wages, which remains a real cost; the later Talia low-water encounter remains the existing Volume XXI/XXII story.
+- **Arslan Temur:** a narrow oral seasonal accommodation with Tumar ended with its season and created no permanent right, compact or border. The separate Saran/Khasar cistern histories are not rewritten.
+- **Edran and Tavren Sarven:** Edran's lawful fosterage began at nine while Tavren was five. Edran's household contribution was not a purchase of inheritance; Tavren's general accounting entry reflects both a defensible concern and a private status fear. Only the author knows Tavren's motive at the opening; the public Archive does not disclose it.
+
+The dossier biographies and Archive records expose public-safe background only. The authorial history does not initialize private NPC knowledge, change directed relationships, or prewrite a Day 1/campaign event. Edran's Campaign Day 1 age remains 31 and Tavren's 28; other exact ages remain unspecified. The world remains strictly non-supernatural and all offices, jurisdictions, forces and unresolved political outcomes remain intact.

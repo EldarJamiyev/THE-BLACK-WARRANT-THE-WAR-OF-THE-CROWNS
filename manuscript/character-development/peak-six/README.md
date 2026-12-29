@@ -1,6 +1,6 @@
 # Peak Six — Original Character Expansion
 
-**Status:** Integrated character foundations, six original pre-campaign vignettes, six supplemental lived-in scenes and 18 live player-contingent event stages; Rhela's full-length viewpoint chapter is now registered; five full-length viewpoint manuscripts remain outstanding. 
+**Status:** Integrated character foundations, six original pre-campaign vignettes, six supplemental lived-in scenes and 18 live player-contingent event stages; Rhela Taryn's, Ilyan Serat's and Haldor Skarn's full-length viewpoint chapters are registered; three full-length viewpoint manuscripts remain outstanding. 
 **Campaign horizon:** Day 1 · Late Autumn · 06:00.  
 **World boundary:** Seven empires, thirteen polities and existing settlement manifest remain unchanged.
 
@@ -39,11 +39,11 @@ Ilyan's expertise is bounded by languages he has studied, documents he has recei
 
 ## Completion boundary
 
-These bibles, runtime profiles and six supplementary scenes do not substitute for completed viewpoint manuscripts; Rhela's chapter is now complete, while five remain outstanding. A chapter counts as complete only when its saved file exceeds 10,001 whitespace-separated words, uses one controlling third-person-limited viewpoint and passes the existing validators. No chapter count has been increased merely by adding these foundations.
+These bibles, runtime profiles and six supplementary scenes do not substitute for completed viewpoint manuscripts; Rhela's and Ilyan's chapters are now complete, while four remain outstanding. A chapter counts as complete only when its saved file exceeds 10,001 whitespace-separated words, uses one controlling third-person-limited viewpoint and passes the existing validators. No chapter count has been increased merely by adding these foundations.
 
 No portrait path is declared in runtime data. The deterministic SVG fallback remains available until original individual 3:4 artwork is actually created, committed and validated.
 
-The six original vignettes and six Volume XL scenes are third-person-limited, pre-campaign authorial history. Volume XL adds daily life and private contradiction without changing chronology, knowledge or relationship scores. Neither set adds a chapter to the 10,001-word register; Rhela's separate completed campaign-period chapter is registered in the canonical chapter register.
+The six original vignettes and six Volume XL scenes are third-person-limited, pre-campaign authorial history. Volume XL adds daily life and private contradiction without changing chronology, knowledge or relationship scores. Neither set adds a chapter to the 10,001-word register; Rhela's completed campaign-period chapter and Ilyan's separate pre-campaign chapter are registered in the canonical chapter register.
 
 
 ## Integration ledger — 17 December 2026
@@ -56,7 +56,7 @@ The six original vignettes and six Volume XL scenes are third-person-limited, pr
 - The Peak Six integration test is included in the package test command. Event-registry expectations have been revised for 493 authored events, 23 authored arcs, 27 total arc chains and a 521-event deck.
 
 ### Remaining completion gates
-- **Five full biographical manuscripts remain incomplete.** Rhela Taryn's 13,346-word viewpoint manuscript is registered as Chapter 26; the other five characters still require individually authored chapters exceeding 10,001 words. The bibles, original vignettes and Volume XL remain supporting canon, not substitutes for those manuscripts.
+- **Four full biographical manuscripts remain incomplete.** Rhela Taryn's 13,346-word viewpoint manuscript is registered as Chapter 26, and Ilyan Serat's 11,305-word pre-campaign viewpoint manuscript is registered as Chapter 27; the other four characters still require individually authored chapters exceeding 10,001 words. The bibles, original vignettes and Volume XL remain supporting canon, not substitutes for those manuscripts.
 - The six individual campaign arcs are imported into the live authored-event expansion: 18 three-choice stages, six branch-dependent chains, personal consequences, directed NPC deltas and Chronicle entries. These are conditional gameplay dilemmas, not prewritten campaign memories.
 - The new portrait assets are functional original vector illustrations. A final visual-art review against the repository's cinematic semi-realistic concept-art direction remains outstanding.
 - A green, current run of lint, the full automated test suite, build and end-to-end validation has not been recorded in this ledger. Do not treat source edits or test definitions as proof that those commands passed.
@@ -71,4 +71,13 @@ The six Peak Six characters now have a second authored scene each, focused on or
 
 The five conditional arcs in [Volume XXXIX — The Crowns at the Threshold](../expanded-journeys/39-the-crowns-at-the-threshold.md) and the six Peak Six arcs are wired into the existing authored-event expansion. Together they add 33 authored stages and 99 choices, retaining existing branch flags, NPC consequences, Chronicle entries and save/load paths. No parallel quest system, new population, office, settlement, force or campaign outcome is created.
 
-Rhela's full-length viewpoint manuscript is now complete and registered at 13,346 words. Five Peak Six long-form manuscripts remain the outstanding editorial gate.
+Rhela's 13,346-word Chapter 26, Ilyan's 11,305-word Chapter 27 and Haldor's 14,390-word Chapter 28 are complete and registered. Three Peak Six long-form manuscripts remain the outstanding editorial gate.
+
+## Full-length viewpoint completion — Ilyan Serat
+
+[27 — The Price of a Final Word](../chapters/27-ilyan-serat-the-price-of-a-final-word.md) is an 11,305-word, pre-campaign third-person-limited chapter. It completes Ilyan's literary backlog without changing his player-contingent campaign stages, court jurisdiction, treaty status, office or political allegiance.
+
+
+## Full-length viewpoint completion — Haldor Skarn
+
+[28 — The Harbour That Remains Open](../chapters/28-haldor-skarn-the-harbour-that-remains-open.md) is a 14,390-word pre-campaign, third-person-limited chapter. It develops a harbour decision under the Articles of the Sea and preserves Haldor's local authority, variable physician-described condition and bounded delegation. It does not replace **The Chair Moved Three Inches**, create a successor or grant him command of the Cove garrison or an independent fleet.

@@ -3,7 +3,7 @@ extends GutTest
 
 func test_roster_has_minimum_player_facing_identity() -> void:
 	assert_eq(Vault.characters.size(), 134)
-	assert_eq(Vault.story_cards.size(), 1080)
+	assert_eq(Vault.story_cards.size(), 1093)
 	var seen: Dictionary = {}
 	for ch_v: Variant in Vault.characters:
 		var ch: Dictionary = ch_v as Dictionary
@@ -66,6 +66,42 @@ func test_archive_contains_a_registered_record_for_every_character() -> void:
 				break
 		assert_true(found, "Character %s must link to a correctly associated Archive entry" % str(ch.get("id", "")))
 
+
+func test_price_of_the_causeway_archive_record_links_the_ten_existing_banner_officers() -> void:
+	var expected: Array[String] = ["brynn_calder", "benedict_crownhall", "garrick_morn", "corvin_steelwright", "tavian_rusk", "gareth_blackthorn", "oswin_fletcher", "edric_stoneward", "seraphine_ashford", "roderic_vale"]
+	var found: bool = false
+	for card_v: Variant in Vault.story_cards:
+		var card: Dictionary = card_v as Dictionary
+		if str(card.get("id", "")) == "ext_1083":
+			found = true
+			assert_eq(str(card.get("recordKind", "")), "campaign-arc")
+			assert_eq((card.get("entityIds", []) as Array).size(), expected.size())
+			for character_id: String in expected:
+				assert_true((card.get("entityIds", []) as Array).has(character_id), "Causeway Archive record must link %s" % character_id)
+	assert_true(found, "The Price of the Causeway must have a player-facing Archive record.")
+	for character_id: String in expected:
+		var character: Dictionary = Vault.characters_by_id.get(character_id, {}) as Dictionary
+		assert_true((character.get("archiveRecordIds", []) as Array).has("ext_1083"), "%s must expose the ensemble story in its dossier." % character_id)
+		assert_true(str(character.get("biography", "")).contains("VOLUME LXIV"), "%s must carry the new biography direction." % character_id)
+
+func test_nine_lives_archive_record_links_all_nine_existing_characters() -> void:
+	var expected: Array[String] = ["torsten_frostmane", "hakon_strom", "verena_bargewell", "brennan_oakhart", "rowena_briar", "edwyn_marr", "helena_veyrmark", "mira_solen", "gideon_marches"]
+	var found: bool = false
+	for card_v: Variant in Vault.story_cards:
+		var card: Dictionary = card_v as Dictionary
+		if str(card.get("id", "")) == "ext_1084":
+			found = true
+			assert_eq(str(card.get("recordKind", "")), "campaign-arc")
+			assert_eq((card.get("entityIds", []) as Array).size(), expected.size())
+			for character_id: String in expected:
+				assert_true((card.get("entityIds", []) as Array).has(character_id), "Volume LXV must link %s" % character_id)
+	assert_true(found, "Volume LXV must have a player-facing Archive record.")
+	for character_id: String in expected:
+		var character: Dictionary = Vault.characters_by_id.get(character_id, {}) as Dictionary
+		assert_eq(str(character.get("biographyStatus", "")), "authored-development")
+		assert_true((character.get("archiveRecordIds", []) as Array).has("ext_1084"))
+		assert_true(str(character.get("biography", "")).contains("VOLUME LXV"), "%s must expose its conditional story direction." % character_id)
+
 func test_evidence_gated_warden_name_is_not_in_public_archive_content() -> void:
 	for card_v: Variant in Vault.story_cards:
 		var card: Dictionary = card_v as Dictionary
@@ -113,9 +149,9 @@ func test_all_profiles_are_explicitly_classified_by_biography_depth() -> void:
 		var ch: Dictionary = ch_v as Dictionary
 		if str(ch.get("biographyStatus", "")) == "authored-development":
 			authored_development += 1
-	assert_eq(source_backed, 98)
-	assert_eq(identity_only, 26)
-	assert_eq(authored_development, 10)
+	assert_eq(source_backed, 89)
+	assert_eq(identity_only, 9)
+	assert_eq(authored_development, 36)
 
 func test_dossier_back_navigation_preserves_origin_context() -> void:
 	var main_source: String = FileAccess.get_file_as_string("res://scripts/main_ui.gd")
@@ -651,3 +687,82 @@ func test_odran_severic_counter_watch_dispatch_records_choices_and_save_state() 
 	CampaignState.deserialize_state(backup)
 	CampaignState.speed = backup_speed
 
+func test_ten_witnesses_archive_record_links_all_ten_characters() -> void:
+	var expected: Array[String] = ["torvan_keld", "alistair_penrose", "hugh_fenmere", "edric_stoneward", "garrick_morn", "caelia_varden", "khasar_tegin", "dain_orrow", "haakon_greywake", "ilyan_serat"]
+	var found: bool = false
+	for card_v: Variant in Vault.story_cards:
+		var card: Dictionary = card_v as Dictionary
+		if str(card.get("id", "")) == "ext_1080":
+			found = true
+			assert_eq(str(card.get("recordKind", "")), "campaign-arc")
+			for character_id: String in expected:
+				assert_true((card.get("entityIds", []) as Array).has(character_id), "Ten Witnesses Archive record must link %s" % character_id)
+	assert_true(found, "Ten Witnesses must have a player-facing Archive record.")
+
+
+
+func test_salt_mire_archive_record_links_aliya_eldar_mara_and_existing_locations() -> void:
+	var expected: Array[String] = ["aliya_jamiyeva", "eldar_garamov", "mara_venn"]
+	var found: bool = false
+	for card_v: Variant in Vault.story_cards:
+		var card: Dictionary = card_v as Dictionary
+		if str(card.get("id", "")) == "ext_1082":
+			found = true
+			assert_eq(str(card.get("recordKind", "")), "campaign-arc")
+			assert_eq(card.get("locationIds", []), ["blackthorne_keep", "redmill_market"])
+			for character_id: String in expected:
+				assert_true((card.get("entityIds", []) as Array).has(character_id))
+	assert_true(found, "The Salt-Mire inquiry must have a player-facing Archive record.")
+	for character_id: String in expected:
+		var character: Dictionary = Vault.characters_by_id.get(character_id, {}) as Dictionary
+		assert_true((character.get("archiveRecordIds", []) as Array).has("ext_1082"), "%s must link to the Salt-Mire inquiry." % character_id)
+
+
+func test_unpaid_price_archive_record_links_ten_existing_characters_and_dossiers() -> void:
+	var expected: Array[String] = [
+		"mirena_vaust", "edric_aldricson", "zahra_khalid", "albrecht_silvermint", "valric_thornwall",
+		"oswin_ironholt", "cedric_ashbourne", "lysa_quill", "hakon_strom", "seraphine_varkhan"
+	]
+	var expected_locations: Array[String] = ["valedorn_city", "aurevannis", "silvercross", "the_monolith", "ironvale", "krakens_reach"]
+	var found: bool = false
+	for card_v: Variant in Vault.story_cards:
+		var card: Dictionary = card_v as Dictionary
+		if str(card.get("id", "")) != "ext_1085":
+			continue
+		found = true
+		assert_eq(str(card.get("recordKind", "")), "campaign-arc")
+		assert_eq(card.get("entityIds", []), expected)
+		assert_eq(card.get("locationIds", []), expected_locations)
+	for character_id: String in expected:
+		var character: Dictionary = Vault.characters_by_id.get(character_id, {}) as Dictionary
+		assert_true((character.get("archiveRecordIds", []) as Array).has("ext_1085"), "%s dossier must link to Volume LXVI." % character_id)
+	assert_true(found, "The Unpaid Price of Power must have a player-facing Archive record.")
+
+
+func test_unsettled_accounts_historical_collection_links_all_ten_dossiers() -> void:
+	var expected: Array[String] = [
+		"eldar_garamov", "cassian_garamov", "serella_garamov", "aliya_jamiyeva", "isolde_valemont",
+		"maerwynn_solmere", "severic_nhal", "ysabet_marlowe", "rhela_taryn", "harlan_wycliffe"
+	]
+	var found_card: Dictionary = {}
+	for card_v: Variant in Vault.story_cards:
+		var card: Dictionary = card_v as Dictionary
+		if str(card.get("id", "")) == "ext_1092":
+			found_card = card
+			break
+	assert_false(found_card.is_empty(), "The historical collection must have a player-facing Archive record.")
+	assert_eq(str(found_card.get("recordKind", "")), "historical-biography")
+	assert_eq(str(found_card.get("visibility", "")), "public")
+	assert_eq(found_card.get("entityIds", []), expected)
+	assert_false(found_card.has("locationIds"), "A retrospective biography must not invent a campaign location.")
+	var entry: String = str(found_card.get("entry", ""))
+	for required: String in ["THE HALF-TALLY", "THE CHARTER WITHOUT A WITNESS", "THE ROAD THAT REMEMBERS", "THE RIGHT TO SPEAK", "THE FAMILY THE REGISTER CANNOT CONTAIN"]:
+		assert_true(entry.contains(required), "The Archive entry must contain the connected past-history cycle: %s" % required)
+	for forbidden: String in ["4,200", "Upper Keep", "promissory notes"]:
+		assert_false(entry.to_lower().contains(forbidden.to_lower()), "The public historical Archive must not disclose protected Cassian evidence: %s" % forbidden)
+	for character_id: String in expected:
+		var character: Dictionary = Vault.characters_by_id.get(character_id, {}) as Dictionary
+		assert_true((character.get("archiveRecordIds", []) as Array).has("ext_1092"), "%s dossier must link to the historical collection." % character_id)
+	var rhela: Dictionary = Vault.characters_by_id.get("rhela_taryn", {}) as Dictionary
+	assert_eq(str(rhela.get("biographyStatus", "")), "source-backed")
+	assert_true(str(rhela.get("biography", "")).contains("Troutmarket"), "Rhela's dossier must expose her existing source-backed biography.")

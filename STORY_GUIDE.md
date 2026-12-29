@@ -80,7 +80,7 @@ His canon fixes him at **100/100 peak-human capability** across the relevant phy
 - **Age 21:** the founding circle establishes the separate oath-bound Black Banner.
 - **Age 25:** the Red Thaw invasion is defeated; the Second Garamov Compact formally recognizes the restored Domain and Eldar's Grand Dukedom.
 - **Age 27:** Elira Garamov is killed by remaining Arveth loyalists during a custody transfer ordered by Bastian Harrow.
-- **Age 31:** Eldar marries Aliya Jamiyeva, who retains her own name and independent judgement.
+- **Age 31:** Eldar marries Aliya Jamiyeva, later styled Aliya Garamov by marriage; she retains her birth identity and independent judgement.
 - **Age 32:** Campaign Day 1 begins.
 
 For the detailed life chronology, see [Eldar Garamov: A Life Under the Mountain](./docs/ELDAR_GARAMOV_HISTORICAL_BIOGRAPHY.md), [The Making of the Unconquered](./manuscript/eldar-garamov/the-making-of-the-unconquered.md), and the [complete character register](./CHARACTER_GUIDE.md).
@@ -126,6 +126,12 @@ Veyra Sorn's movement contains different grievances and different desired future
 ### Seven realms, independent interests
 
 Garam, Ashen, the Steppe, Avarra, Ordel, Skeld and Thornwald each have their own rulers, economies, geography, institutions and strategic constraints. Their conflicts intersect; none exists merely to serve one protagonist or one master plot.
+
+### Five Accounts, Five Jurisdictions
+
+A later, optional campaign chain presents five independent foreign cases: Rimegard's disputed grain accounts after Governor Rovan Kest's execution of assessor Osric Vale; Valedorn's politically contested forfeiture of the Marr estate after Lord Edric Marr's treason sentence; the unpaid Skeld mercenary company and Captain Harvek Sorn's execution of Toman Elt; Ordel's disputed river boundary after Prince-Marshal Karsen Vey's execution of scout Orrel Dane; and the coerced succession confession obtained by Savel Drusk from archivist Enna Meret in Veyrmark. These are separate jurisdictions and separate incentives, not the work of one hidden mastermind. The provincial oath-lord Edric Marr is not the High Throne claimant Edric.
+
+The player encounters the cases only after the later-campaign gate and at their existing settlements. Each decision records an obligation, costs only the selected treasury expenditure, and leaves local verdicts, property, military strength, territorial borders, succession claims and diplomatic standings unchanged unless a separate established system later supplies evidence and authority. Split wooden tallies, charters, pay accounts, river markers, seals and custody registers provide material evidence, never omniscient answers. Mara Venn's established Redmill measurement method may inform the grain audit but cannot prove Rimegard cargo; Commander Halric Voss keeps foreign contractors outside Black Banner strength; First Justiciar Halric Sorne can advise on evidentiary standards but has no jurisdiction over Silvercross. Earlier saves are not retroactively assigned the chain. The fixed eighteen-chapter book chronology and Campaign Day 1 opening remain unchanged.
 
 ## The campaign conflicts
 

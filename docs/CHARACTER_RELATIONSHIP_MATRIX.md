@@ -17,7 +17,7 @@ A change needs a traceable event, the affected character’s interpretation and 
 
 | Relationship | Established foundation | Dramatic pressure | Evidence required in scenes |
 |---|---|---|---|
-| Eldar ↔ Aliya | Marriage at 31; independent identity; Regency Writ; shared household/civil duties. | Partnership versus separate judgement; public duty versus private time. | A reasoned disagreement; a private exchange not reducible to policy; mutual acknowledgement of consequences. |
+| Eldar ↔ Aliya | Marriage at 31; Aliya Garamov (born Jamiyeva); genuinely and deeply loving, independent partnership; Regency Writ; shared household/civil duties. | Enduring affection and desire alongside separate judgement; public duty versus private time; protection without control. | A reasoned disagreement; private warmth and humour; freely chosen intimacy; mutual acknowledgement of consequences. |
 | Eldar ↔ Eveline Rosenthal | Mutual adult love and a freely chosen physical relationship when Eldar was nineteen and Eveline eighteen; acknowledged son Darian; romance ended respectfully as their desired lives diverged, while affection and cooperative co-parenting endured. | Personal affection versus distinct households, envoy duty and parenthood; the past is neither a current affair nor a claim on either adult. | Show mutual attraction and intimacy without a bargain or power pressure; no exact conception night, current affair, marriage or political leverage. |
 | Eldar ↔ Darian | Acknowledged father and son; Darian is thirteen at Campaign Day 1; loyalty and affection 100/100. | Darian’s desire to prove himself versus age-appropriate restraint and his father’s protection. | Show patience, personal instruction, trust and independent judgement; no command or automatic succession. |
 | Eldar ↔ Mirelle Ashcombe | Mutual adult love and admiration 100/100; Mirelle remains Warden of Blackfen and a prospective, not actual, second wife. | Attraction and dynastic utility versus independent sovereignty and free consent. | Neither marriage nor Aliya’s agreement is presumed; High Court registration is required by the proposed Articles. |
@@ -466,3 +466,52 @@ The three recurring records are Elira Garamov's fragmentary Field Names Ledger, 
 | Sela Fen ↔ Maelin Thornhart / Garran Veld / Aurelian IX | Medical neutrality, blood-feud demands and separate sanctuary jurisdiction compete over the same records and supplies. | A truthful triage record can protect patients while disappointing every authority. | Medical care does not adjudicate a feud or create joint jurisdiction; no patient outcome is guaranteed. |
 
 These connections are carried by the single player-contingent Winter Ledger cycle. They do not create numeric relationship deltas, private NPC memories, automatic trust, new commands or completed campaign outcomes.
+
+## Volume LXIV — The Price of the Causeway: professional pressure points
+
+These edges are authorial relationship directions surfaced in the ten dossiers. They are not pre-written trust, affection, loyalty, respect or resentment changes. The relationship-state system remains event-driven; a witnessed action must justify any later score change.
+
+| Relationship | Shared work | Durable conflict | Evidence that can change the relationship |
+|---|---|---|---|
+| Brynn Calder ↔ Tavian Rusk | Signals and field continuity | A visible standard cannot prove that separated files received it. | One lowers the Raven or halts a file for a reason the other can verify. |
+| Benedict Crownhall ↔ Garrick Morn | Receipts, claims and evidence custody | A payment entry and a witness statement prove different things. | Separate records corroborate timing without either officer exceeding his remit. |
+| Corvin Steelwright ↔ Edric Stoneward | Equipment and field works | Equipment serviceability does not certify a structure; a load report does not repair an item. | Each preserves the other's inspection boundary and credits the limit. |
+| Oswin Fletcher ↔ Roderic Vale | Ranged readiness and mounted reports | Local observation can be mistaken for an enemy strength estimate. | They label observation, inference and unknown separately. |
+| Seraphine Ashford ↔ Roderic Vale | Heavy-company readiness within cavalry-arm command | Company judgement and whole-arm readiness have different scopes. | Seraphine reports an unsafe company task; Roderic protects honest reporting without giving up arm command. |
+| Gareth Blackthorn ↔ Tavian Rusk | Individual practical instruction and field accountability | A trained individual is not automatically a field-ready formation. | A training injury or missing status leads them to clarify who teaches, records and certifies. |
+
+The dossier descriptions use symmetric professional links. They do not create a hierarchy, new office or automatic reconciliation.
+
+
+
+## Volume LXV — Nine professional relationships under material pressure
+
+These are conditional scene pairings, not preset friendship, hostility or numerical relationship deltas. Each person's interpretation remains individual; the existing seven axes and information rules remain authoritative.
+
+| Pairing | New dramatic pressure | Boundary retained |
+|---|---|---|
+| Torsten Frostmane ↔ King Rovan III | Northern local legitimacy and a disputed pasture record meet the Crown's need for a defensible account. | Torsten does not decide title or command the Garam Imperial Army; Rovan's order is not rewritten by a boundary dispute. |
+| Hakon Strom ↔ Freya Skarsdottir | Admiralty expectations meet hull design, draft and the actual water under a vessel. | Freya's shipwright expertise is not a pilot's sounding or a naval command. |
+| Verena Bargewell ↔ the Five-Mouths rope-makers | The guild's public reputation meets the labour and skill behind a repaired splice. | One successful test does not certify a batch or create a worker's qualification. |
+| Brennan Oakhart ↔ Rowena Briar | Stewardship and production meet the practical limits of a changing bank and access to existing land. | No timber contract, property boundary or permanent right is changed by this story. |
+| Rowena Briar ↔ the existing Thornwald medical service | Production pressure meets worker reports and the limits of a clinical conclusion. | Symptoms do not establish diagnosis; the Factor-General cannot issue medical clearance. |
+| Edwyn Marr ↔ Kerran Vale | A witness's travel constraints meet custody and hearing requirements. | A custody examiner supplies facts; Edwyn retains independent judicial authority. |
+| Helena of Veyrmark ↔ Ilyan Serat | Translation accuracy meets the social force of diplomatic language. | Neither person may claim an absent author's private intention or decide acceptance for the recipient. |
+| Mira Solen ↔ Empress Yseld Avarenne | Chancellery precision meets the public cost of an ambiguous instruction. | A prospective clarification does not decide a past legal claim or transfer Pass Council authority. |
+| Gideon of the River Ford ↔ Dragomir Vuković | Local communication, frontier river knowledge and the League's need for reliable warnings. | No town's consent is inferred from attendance; no common time standard is compulsory without a valid mandate. |
+
+
+## Volume LXVII — Six-ledger relationship and knowledge boundaries
+
+The supplementary histories add background context without changing current relationship scores, starting trust, affection, loyalty, resentment or NPC memory.
+
+| Relationship | Added historical pressure | Knowledge and continuity boundary |
+|---|---|---|
+| Mirelle ↔ Veyra | One bounded correction of a duplicated toll entry; agreement to preserve the record did not create a shared political programme. | Veyra's completed viewpoint remains authoritative for her later petition and relief-cart dispute. No secret alliance, sabotage or general toll repeal. |
+| Corin ↔ Renna / Mira / Davin / Yseld | An earlier route summary confused foot access with load readiness, followed by the later gallery review. | Engineering certification, council jurisdiction, toll rights and sovereign approval remain distinct. No gallery is built. |
+| Cassander ↔ Talia / Verena | A payment trail taught the difference between authorization, dispatch, acknowledgement and receipt. | Cassander does not control river policy or commercial parties. No theft or actual double payment is inferred; the later low-water receipt history remains separate. |
+| Arslan ↔ Tumar | A single-season oral accommodation exposes the difference between practical passage and permanent title. | It expired with the season; no permanent compact or border. Saran and Khasar do not automatically know the private terms. |
+| Edran ↔ Tavren | Edran contributed toward a household obligation; Tavren recorded it as a general contribution, with mixed motives. | Edran knows the contribution arrived but not Tavren's private classification motive. No inheritance or relationship score is settled. |
+| Edran ↔ Rhela | Their genuine former bond remains distinct from their disagreement over hereditary restoration and customary access. | Rhela's political argument is not a romantic betrayal, and her former relationship gives her no automatic community mandate. |
+
+The reader may compare the separate records; no character owns the full six-ledger pattern. A later in-game disclosure must come from a credible witness, document or direct conversation. Authorial biography is not an NPC's starting knowledge.

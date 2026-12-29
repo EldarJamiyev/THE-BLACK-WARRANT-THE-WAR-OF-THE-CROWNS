@@ -1,6 +1,6 @@
 # The Peak Six — Character Bibles and Journeys
 
-**Editorial status:** Canonical character foundations and provisional biography. These records add the six original characters; they are not a substitute for full-length viewpoint manuscripts. Rhela's completed 13,346-word Chapter 26 is registered; the other five Peak Six viewpoint manuscripts remain outstanding. Newly introduced details in this volume are proposed additions to the established world, not retroactive facts about prior characters.
+**Editorial status:** Canonical character foundations and provisional biography. These records add the six original characters; they are not a substitute for full-length viewpoint manuscripts. Rhela's completed 13,346-word Chapter 26 and Ilyan's completed 11,305-word Chapter 27 are registered; the other four Peak Six viewpoint manuscripts remain outstanding. Newly introduced details in this volume are proposed additions to the established world, not retroactive facts about prior characters.
 
 ---
 
@@ -382,3 +382,8 @@ Edran returns to a household whose accounts, relationships and daily habits have
 6. Tavren and Edran do not automatically know each other's private thoughts.
 7. House Sarven remains a minor Steppe household, not a new realm.
 8. No character's future ending is predetermined.
+
+
+## Haldor Skarn — completed full-length viewpoint
+
+[**Chapter 28 — The Harbour That Remains Open**](../chapters/28-haldor-skarn-the-harbour-that-remains-open.md) is a 14,390-word pre-campaign, third-person-limited viewpoint. It develops a damaged vessel's request, one contested berth, unfinished quay work and bounded delegation under the Articles. Haldor's variable joint condition remains physician-described, without modern diagnostic certainty, cure, cognitive decline, incapacity or succession trigger. The existing **The Chair Moved Three Inches** vignette remains a separate earlier scene. Haldor retains local Jarl authority and no command of the Cove garrison or an independent fleet.

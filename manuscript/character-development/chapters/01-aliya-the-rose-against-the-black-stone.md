@@ -1,5 +1,5 @@
 # THE ROSE AGAINST THE BLACK STONE
-## A character chapter for Aliya Jamiyeva
+## A character chapter for Aliya Garamov (born Jamiyeva)
 ### Third-person limited viewpoint: Aliya
 ### Chronology: first spring after her marriage at Eldar's age thirty-one through the late-autumn Standing Regency Writ
 ### Continuity: pre-campaign; no calendar date supplied
@@ -18,7 +18,7 @@ The fortress stood above the Ward in dark stone, its walls rising from the mount
 
 The Keep did not welcome her by becoming gentle. It welcomed her by making room for the work she meant to do.
 
-She had kept her name. She had married Eldar Garamov, and she had entered House Garamov as his wife and Grand Duchess by marriage. Those facts were neither a surrender of herself nor a claim to powers she did not hold. Some people understood the distinction immediately. Others tested it with the small habits of a household that had long been arranged around a single sovereign: a steward who waited for Eldar's seal before answering a question about an ordinary invoice; an officer who addressed her as though the courtesy were complete once he had bowed; an attendant who looked over her shoulder for a more senior person before accepting an instruction.
+She had kept Jamiyeva as her birth name and in her own records. By marriage she was also styled Aliya Garamov, Grand Duchess of House Garamov. Neither fact was a surrender of herself nor a claim to powers she did not hold. Some people understood the distinction immediately. Others tested it with the small habits of a household that had long been arranged around a single sovereign: a steward who waited for Eldar's seal before answering a question about an ordinary invoice; an officer who addressed her as though the courtesy were complete once he had bowed; an attendant who looked over her shoulder for a more senior person before accepting an instruction.
 
 Aliya learned to correct the errors without turning each one into a public trial.
 
