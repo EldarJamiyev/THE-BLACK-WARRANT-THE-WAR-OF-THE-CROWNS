@@ -1202,15 +1202,18 @@ func _process(delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	if _has_mixamo:
+		var stepped_anim: bool = (_anim_tick_interval <= 0.0)
 		if _anim_tick_interval > 0.0 and _anim_tree != null and _anim_tree.active:
 			_anim_tick_accum += delta
 			var bucket_due: bool = (_lod_bucket_mod <= 1) or ((_SkeletonLOD.get_global_frame_counter() % _lod_bucket_mod) == _lod_bucket_id)
 			if _anim_tick_accum >= _anim_tick_interval and bucket_due:
 				_anim_tree.advance(_anim_tick_accum)
 				_anim_tick_accum = 0.0
-		if court_adduction_stance >= 0 and not _is_dead_anim:
-			apply_court_arm_adduction(court_adduction_stance)
-		_sync_cape_to_chest(_is_dead_anim)
+				stepped_anim = true
+		if stepped_anim:
+			if court_adduction_stance >= 0 and not _is_dead_anim:
+				apply_court_arm_adduction(court_adduction_stance)
+			_sync_cape_to_chest(_is_dead_anim)
 	# Damped harmonic spring recoil on GripOffset (Rule #106)
 	if right_grip_offset != null and equipped_right != null:
 		var stiffness: float = 180.0

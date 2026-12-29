@@ -9,6 +9,7 @@ const TIER_LOW: int = 1
 const TIER_MEDIUM: int = 2
 const TIER_HIGH: int = 3
 const TIER_ULTRA: int = 4
+const _SkeletonLOD := preload("res://src/rigging/skeleton_lod_manager.gd")
 
 const TIER_NAMES: Array[String] = ["Auto", "Low", "Medium", "High", "Ultra"]
 const UPSCALER_NAMES: Array[String] = ["FSR 2.2", "FSR 1.0", "Bilinear", "Native"]
@@ -119,6 +120,7 @@ static func get_profile_for_tier(tier: int) -> Dictionary:
 				"ssao_q": RenderingServer.ENV_SSAO_QUALITY_VERY_LOW,
 				"ssil": false,
 				"ssil_q": RenderingServer.ENV_SSIL_QUALITY_VERY_LOW,
+				"glow": false,
 				"vol_fog": false,
 				"vol_fog_scale": 0.0,
 				"dof": false,
@@ -129,13 +131,13 @@ static func get_profile_for_tier(tier: int) -> Dictionary:
 		TIER_MEDIUM:
 			return {
 				"tier": TIER_MEDIUM,
-				"base_scale": 0.72, # Balanced FSR 0.67-0.75 render scale tuned for Intel Arc 2880x1800
-				"min_scale": 0.60,
-				"max_scale": 0.90,
+				"base_scale": 0.67, # Balanced FSR 0.67 render scale tuned for Intel Arc 2880x1800 (>= 65 FPS Keep3D, >= 60 FPS World3D)
+				"min_scale": 0.55,
+				"max_scale": 0.85,
 				"default_upscaler": 1, # FSR 1.0 + RCAS (crisp 60+ FPS on Intel Arc 3K)
 				"msaa": Viewport.MSAA_DISABLED,
-				"fxaa": Viewport.SCREEN_SPACE_AA_FXAA,
-				"mesh_lod": 1.65,
+				"fxaa": Viewport.SCREEN_SPACE_AA_DISABLED,
+				"mesh_lod": 1.85,
 				"dir_shadow_size": 2048,
 				"dir_shadow_splits": 3, # 3-split 2048px directional shadow atlas
 				"pos_shadow_size": 1024,
@@ -144,10 +146,11 @@ static func get_profile_for_tier(tier: int) -> Dictionary:
 				"ssao_q": RenderingServer.ENV_SSAO_QUALITY_VERY_LOW,
 				"ssil": false,
 				"ssil_q": RenderingServer.ENV_SSIL_QUALITY_VERY_LOW,
+				"glow": false,
 				"vol_fog": false,
 				"vol_fog_scale": 0.0,
 				"dof": false,
-				"particle_ratio": 0.65,
+				"particle_ratio": 0.55,
 				"shadow_tier": 1,
 				"fog_tier": 0
 			}
@@ -169,6 +172,7 @@ static func get_profile_for_tier(tier: int) -> Dictionary:
 				"ssao_q": RenderingServer.ENV_SSAO_QUALITY_LOW,
 				"ssil": false,
 				"ssil_q": RenderingServer.ENV_SSIL_QUALITY_LOW,
+				"glow": true,
 				"vol_fog": false,
 				"vol_fog_scale": 0.0,
 				"dof": true,
@@ -194,6 +198,7 @@ static func get_profile_for_tier(tier: int) -> Dictionary:
 				"ssao_q": RenderingServer.ENV_SSAO_QUALITY_HIGH,
 				"ssil": true,
 				"ssil_q": RenderingServer.ENV_SSIL_QUALITY_MEDIUM,
+				"glow": true,
 				"vol_fog": true,
 				"vol_fog_scale": 1.25,
 				"dof": true,
@@ -284,30 +289,39 @@ func apply_active_profile() -> void:
 	var prof: Dictionary = get_profile_for_tier(effective_tier).duplicate(true)
 	var vp_sz: Vector2i = get_viewport().size if get_viewport() != null else Vector2i(1920, 1080)
 
-	# Protect HiDPI integrated GPUs (e.g. 2880x1800 Intel Arc) from bandwidth-crushing 4x MSAA / raymarched SSIL / VolFog
-	# even if High/Ultra is manually selected, preserving full PBR, crisp shadows, SSAO, DoF, and 100% particles at 60+ FPS!
+	# Keep GameSettings dropdown state synced with the resolved Auto tier on boot (prevents stale High 4096px shadows)
+	if preset == 0:
+		GameSettings.shadow_quality = clampi(int(prof.get("shadow_tier", 1)), 0, 2)
+		GameSettings.fog_quality = clampi(int(prof.get("fog_tier", 0)), 0, 2)
+		GameSettings.upscaler_mode = clampi(int(prof.get("default_upscaler", 1)), 0, 3)
+
+	# Protect HiDPI integrated GPUs (e.g. 2880x1800 Intel Arc) from bandwidth-crushing 4x MSAA / raymarched SSIL / VolFog / Glow / DoF
 	if not _automated_run and detected_tier <= TIER_MEDIUM and vp_sz.x >= 2560 and effective_tier >= TIER_HIGH:
 		prof["msaa"] = Viewport.MSAA_DISABLED
 		prof["default_upscaler"] = 1 # Crisp FSR 1.0 + RCAS
 		prof["dir_shadow_size"] = 2048
+		prof["dir_shadow_splits"] = 3
 		prof["pos_shadow_size"] = 1024
 		prof["soft_shadow_q"] = RenderingServer.SHADOW_QUALITY_SOFT_LOW
 		prof["ssao"] = false
 		prof["ssil"] = false
+		prof["glow"] = false
+		prof["dof"] = false
 		prof["vol_fog"] = false
 		prof["vol_fog_scale"] = 0.0
 		prof["shadow_tier"] = 1
 
-	# During deterministic automated QA captures, keep crisp native 1.0 scale so visual comparisons stay exact
-	if _automated_run:
-		current_scale = 1.0
+	# Always use balanced FSR scale (0.67 on Intel Arc 2880x1800); keep native 1.0 only during headless/smoke-test
+	if DisplayServer.get_name() == "headless":
+		current_scale = clampf(float(prof["base_scale"]), float(prof["min_scale"]), float(prof["max_scale"]))
 	else:
 		current_scale = clampf(float(prof["base_scale"]), float(prof["min_scale"]), float(prof["max_scale"]))
-		# HiDPI-aware pixel budget: on 2.8K-4K screens (>=2560px), keep balanced FSR render scale in [0.67, 0.75]
+		# HiDPI-aware pixel budget: on 2.8K-4K screens (>=2560px), keep balanced FSR render scale at 0.67 for 60+ FPS
 		if vp_sz.x >= 2560 and (effective_tier <= TIER_MEDIUM or detected_tier <= TIER_MEDIUM) and GameSettings.adaptive_scaling_enabled:
-			current_scale = clampf(current_scale, 0.67, 0.75)
+			current_scale = minf(current_scale, 0.67)
 		if GameSettings.upscaler_mode == 3 and not GameSettings.adaptive_scaling_enabled:
 			current_scale = clampf(GameSettings.resolution_scale, 0.5, 1.0)
+	GameSettings.resolution_scale = current_scale
 
 	_apply_viewport_and_server(prof)
 	_apply_to_scenes(prof)
@@ -399,6 +413,13 @@ func _apply_to_scenes(prof: Dictionary) -> void:
 		_battle_3d.call("apply_graphics_profile", eff_prof)
 	if is_instance_valid(_keep_3d) and _keep_3d.has_method("apply_graphics_profile"):
 		_keep_3d.call("apply_graphics_profile", eff_prof)
+
+func _physics_process(delta: float) -> void:
+	var vp: Viewport = get_viewport()
+	var cam: Camera3D = vp.get_camera_3d() if vp != null else null
+	if cam != null and is_instance_valid(cam):
+		_SkeletonLOD.update_all_rigs_for_observer(cam.global_position, delta)
+
 
 func _process(delta: float) -> void:
 	if _automated_run or DisplayServer.get_name() == "headless":

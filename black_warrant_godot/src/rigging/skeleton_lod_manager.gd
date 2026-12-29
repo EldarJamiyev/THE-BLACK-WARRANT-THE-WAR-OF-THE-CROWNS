@@ -16,8 +16,8 @@ extends Node
 const DIST_NEAR_MAX_M: float = 7.0
 const DIST_MID_MAX_M: float = 14.5
 const DIST_VAT_SWITCH_M: float = 35.0
-const HIGH_POLY_SHADOW_THRESHOLD_TRIS: int = 2500
-const TARGET_SHADOW_PROXY_TRIS: int = 1200
+const HIGH_POLY_SHADOW_THRESHOLD_TRIS: int = 1600
+const TARGET_SHADOW_PROXY_TRIS: int = 1100
 
 const TIER_NEAR_60HZ: int = 0
 const TIER_MID_30HZ: int = 1
@@ -28,6 +28,7 @@ static var _registered_rigs: Array[Node3D] = []
 static var _proxy_mesh_cache: Dictionary = {}
 static var _vat_troop_count: int = 0
 static var _frame_counter: int = 0
+static var _static_rebalance_accum: float = 99.0
 static var active_instance: SkeletonLODManager = null
 
 var _observer_override: Node3D = null
@@ -108,6 +109,8 @@ static func clear_proxy_cache() -> void:
 	_proxy_mesh_cache.clear()
 	_registered_rigs.clear()
 	_vat_troop_count = 0
+	_frame_counter = 0
+	_static_rebalance_accum = 99.0
 
 
 static func _count_mesh_tris(mesh: Mesh) -> int:
@@ -277,8 +280,15 @@ static func evaluate_rig_tier(rig: Node3D, observer_pos: Vector3, slot_idx: int 
 	}
 
 
-static func update_all_rigs_for_observer(observer_pos: Vector3) -> int:
-	## Updates distance-tiered staggered skeleton schedules across all live registered rigs.
+static func update_all_rigs_for_observer(observer_pos: Vector3, delta: float = 0.0) -> int:
+	## Advances staggered LOD frame counter and updates distance-tiered 60/30/15Hz skeleton schedules
+	## across all registered rigs (rate-limited rebalance every 0.20s when called per-frame with delta > 0).
+	_frame_counter += 1
+	if delta > 0.0:
+		_static_rebalance_accum += delta
+		if _static_rebalance_accum < 0.20:
+			return _registered_rigs.size()
+		_static_rebalance_accum = 0.0
 	var active_cnt: int = 0
 	for i: int in range(_registered_rigs.size() - 1, -1, -1):
 		var r: Node3D = _registered_rigs[i]
@@ -318,12 +328,6 @@ func _exit_tree() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	_frame_counter += 1
-	_rebalance_accum += delta
-	if _rebalance_accum < 0.25:
-		return
-	_rebalance_accum = 0.0
-
 	var obs_pos: Vector3 = Vector3.ZERO
 	if _observer_override != null and is_instance_valid(_observer_override):
 		obs_pos = _observer_override.global_position
@@ -331,6 +335,7 @@ func _physics_process(delta: float) -> void:
 		var vp: Viewport = get_viewport()
 		var cam: Camera3D = vp.get_camera_3d() if vp != null else null
 		if cam == null or not is_instance_valid(cam):
+			_frame_counter += 1
 			return
 		obs_pos = cam.global_position
-	update_all_rigs_for_observer(obs_pos)
+	update_all_rigs_for_observer(obs_pos, delta)
