@@ -646,7 +646,7 @@ The runtime follows existing dispatch, Chronicle, parley, Archive and save-versi
 
 ### Rhela Taryn — completed viewpoint
 
-[**The Boundary Under Snow**](../manuscript/character-development/chapters/26-rhela-taryn-the-boundary-under-snow.md) is a 13,346-word third-person-limited chapter. It develops the Troutmarket landing dispute through witness consent, source limits, a named appeal route and an intentionally partial result. Four other Peak Six full-length viewpoint manuscripts remain outstanding.
+[**The Boundary Under Snow**](../manuscript/character-development/chapters/26-rhela-taryn-the-boundary-under-snow.md) is a 13,346-word third-person-limited chapter. It develops the Troutmarket landing dispute through witness consent, source limits, a named appeal route and an intentionally partial result. Three Peak Six full-length viewpoint manuscripts remain outstanding: Berric Kest, Tavren Sarven and Edran Sarven. Haldor Skarn's 14,390-word Chapter 28 is complete and registered.
 
 ---
 
@@ -672,7 +672,7 @@ The runtime follows existing dispatch, Chronicle, parley, Archive and save-versi
 **Hard gameplay boundary:** CampaignState records each selected option, its named counterparty and an outstanding obligation, then carries the actual prior choice into the next scene. Only the expressly funded comparison/sample/diagnostic options debit 12, 20 or 24 SM respectively. No automatic grain, troop, horse, ship, route, relationship, office, treaty, Elector or verdict change is implied. The existing SAVE_VERSION 6 and the prerequisite gates for Weir and Ford / Four Ledgers remain intact.
 
 ### Ilyan Serat — completed viewpoint
-[**Chapter 27 — The Price of a Final Word**](../manuscript/character-development/chapters/27-ilyan-serat-the-price-of-a-final-word.md) is an 11,305-word pre-campaign, third-person-limited viewpoint manuscript. It completes the existing Peak Six literary deliverable without pre-deciding Ilyan's later campaign translation dilemma. Four other Peak Six full-length viewpoint manuscripts remain outstanding.
+[**Chapter 27 — The Price of a Final Word**](../manuscript/character-development/chapters/27-ilyan-serat-the-price-of-a-final-word.md) is an 11,305-word pre-campaign, third-person-limited viewpoint manuscript. It completes the existing Peak Six literary deliverable without pre-deciding Ilyan's later campaign translation dilemma. Three Peak Six full-length viewpoint manuscripts remain outstanding: Berric Kest, Tavren Sarven and Edran Sarven. Haldor Skarn's 14,390-word Chapter 28 is complete and registered.
 
 **Archive and state identity:** Ten Witnesses is Archive `ext_1080`; the Black Stair follow-through remains `ext_1079`. Both use the existing save-version-6 state and must remain separately linked.
 
