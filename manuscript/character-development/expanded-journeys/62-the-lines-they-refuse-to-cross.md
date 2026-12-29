@@ -1,12 +1,10 @@
 # LXII — The Lines They Refuse to Cross
 
-> **Timeline boundary:** This volume is pre-Campaign Day 1 narrative material. Former post-opening Campaign Day numbers, first-eligible dates and runtime intervals are retired editorial staging labels, not in-world dates or future dispatches. Preserve every scene, choice branch, material detail and unresolved outcome in its existing order; no unchosen branch becomes canon, and nothing is narrated or dispatched after the game opens.
-
-
+> **Campaign Day 1 boundary:** The historical story ends at Campaign Day 1 · Late Autumn · 06:00, when King Aldric III dies and the game begins. This conditional story/design material is preserved in full as an authorial archive, not established in-world history. Former post-opening Campaign Day numbers and runtime intervals are retired; no scene, branch or choice from this volume is narrated, unlocked or resolved as authored story after Day 1. Do not invent a pre-opening occurrence or make an unchosen branch canon. The game continues through player-directed simulation.
 **Story-cycle theme:** The price of holding a line  
 **Format:** Ten established characters · three stages each · thirty player decisions  
-**Chronology:** All ten character arcs are retained as pre-Campaign Day 1 conditional material. Severan Korr's Day-41 Frostgate and Day-48 Greybridge anchors remain retrospective historical references; former post-opening eligibility days are retired.  
-**Runtime:** `black_warrant_godot/scripts/campaign_state.gd`, integrated through `CampaignState`  
+**Chronology:** No in-world dates are assigned to these ten conditional story arcs. Severan Korr's former Day-41 Frostgate and Day-48 Greybridge labels are retired staging references; no post-opening authored events are established.  
+**Former runtime:** `black_warrant_godot/scripts/campaign_state.gd` and `CampaignState` remain compatibility/design references only; the story is not dispatched after Campaign Day 1.  
 **Archive:** `ext_1081`  
 **Regression:** `black_warrant_godot/tests/test_ten_character_stories.gd`  
 **Save schema:** Existing version 6; no version bump.
