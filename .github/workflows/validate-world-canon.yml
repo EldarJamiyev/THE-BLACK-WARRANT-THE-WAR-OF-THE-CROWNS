@@ -60,6 +60,9 @@ jobs:
       - name: Run Volume LXXII Borrowed Voices GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_volume_lxxii_borrowed_voices.gd -gexit
+      - name: Run Volume LXXIII Garamov Reckoning GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_volume_lxxiii_garamov_reckoning.gd -gexit
       - name: Run Six-Character Winter Ledger GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_six_character_winter_ledger.gd -gexit
