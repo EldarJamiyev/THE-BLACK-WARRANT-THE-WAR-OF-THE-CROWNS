@@ -1,5 +1,8 @@
 # Eldar Garamov — Relationship and Consequence Integration
 
+> **Timeline boundary:** This material belongs before Campaign Day 1 · Late Autumn · 06:00, when King Aldric III dies and the game begins. Former post-opening Campaign Day numbers and runtime intervals are retired staging labels, not in-world dates. Preserve all scenes, alternatives, branches, material details and unresolved outcomes; do not invent dates or make a conditional branch established history.
+
+
 **Status:** Canon-preserving story and gameplay integration.  
 **Scope:** Eldar's family, historical relationships, living political counterparts, former companions, institutional circle and named adversaries.  
 **Authority:** `ELDAR_GARAMOV_CANON.md`, the Eldar biography and evidence ledgers, individual character canon, the relationship matrix and the existing authored-event architecture.
