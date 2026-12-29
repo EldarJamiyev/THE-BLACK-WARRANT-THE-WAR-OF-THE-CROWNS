@@ -284,3 +284,13 @@ Volume LXX is retrospective biography and past-history analysis only. The four p
 - **Regression:** `black_warrant_godot/tests/test_volume_lxxi_maritime_history.gd`, included in `validate-world-canon.yml`; cumulative Archive counts are updated in the dossier and Volume LXX tests.
 
 Volume LXXI is retrospective biography and interconnected pre-campaign history only. Astrid Kelp-Eye and Torbjorn Saltbeard remain historical supporting figures from Volume XXIII and are not added to the active roster. The volume preserves the separate Eira and Astrid chart histories, Torbjorn's provisional-manifest error, Freya's existing shipwright history, Hakon's independent Volume LXV/LXVI campaign arcs, and Haldor's Chapter 28 authority and health boundaries. No campaign state, event, dispatch, Chronicle, relationship score, NPC memory, location, route, resource, office or save field is added. Save version remains 6.
+
+
+## Volume LXXIII — The Left Hand and the Second Signature
+
+- **Authoritative retrospective biographies:** `manuscript/character-development/expanded-journeys/73-the-left-hand-and-the-second-signature.md`
+- **Player-facing Royal Archive:** `black_warrant_godot/data/story_cards.json` — `ext_1100`.
+- **Existing dossier links:** `black_warrant_godot/data/characters.json` — Eldar Garamov, Serella Garamov and Toğrul Garamov through `archiveRecordIds`.
+- **Regression:** `black_warrant_godot/tests/test_volume_lxxiii_garamov_reckoning.gd`, plus dossier, canon and cumulative Archive-count tests.
+
+Volume LXXIII is retrospective biography and pre-campaign past-history only. It fixes Serad Veyl's execution method as severing his left hand at the wrist followed by beheading, carried out by Eldar under the reopened High Court's sentence. It records Toğrul's non-fatal assault on the Bitterglass Custody Warden's signing hand after Elira's death; the Warden survives and remains alive in Rimegard at Day 1. The player's two-source identity gate remains unchanged: public Archive text must never reveal the author-known name Zarek Shivergaol. The volume adds no present-day scene, encounter, dispatch, quest, mission, campaign event, Chronicle mutation, NPC memory, relationship delta, resource, character, location, force or save field. The existing dossier-book and Archive renderers are reused; 134 characters remain registered, the Archive totals 1,101 records, and save version remains 6.
