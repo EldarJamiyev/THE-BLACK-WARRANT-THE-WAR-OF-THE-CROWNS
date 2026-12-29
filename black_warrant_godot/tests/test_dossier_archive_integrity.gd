@@ -3,7 +3,7 @@ extends GutTest
 
 func test_roster_has_minimum_player_facing_identity() -> void:
 	assert_eq(Vault.characters.size(), 134)
-	assert_eq(Vault.story_cards.size(), 1093)
+	assert_eq(Vault.story_cards.size(), 1094)
 	var seen: Dictionary = {}
 	for ch_v: Variant in Vault.characters:
 		var ch: Dictionary = ch_v as Dictionary
@@ -18,6 +18,35 @@ func test_roster_has_minimum_player_facing_identity() -> void:
 			assert_true(str(ch.get("primaryArchiveRecordId", "")).is_empty(), "Evidence-gated identities must not leak through a public Archive record: %s" % cid)
 		else:
 			assert_false(str(ch.get("primaryArchiveRecordId", "")).is_empty(), "Every public roster character needs an Archive record: %s" % cid)
+
+
+func test_histories_beneath_the_seal_archive_record_links_existing_dossiers() -> void:
+	var expected: Array[String] = [
+		"eldar_garamov", "serella_garamov", "togrul_garamov", "aliya_jamiyeva",
+		"cassian_garamov", "odran_voss", "severic_nhal", "isolde_valemont",
+		"maerwynn_solmere", "darius_varkhan", "roderic_vael", "veyra_sorn",
+		"haldor_skarn", "harlan_wycliffe", "ysabet_marlowe", "ilyan_serat"
+	]
+	var found: bool = false
+	for card_v: Variant in Vault.story_cards:
+		var card: Dictionary = card_v as Dictionary
+		if str(card.get("id", "")) != "ext_1093":
+			continue
+		found = true
+		assert_eq(str(card.get("recordKind", "")), "historical-account")
+		assert_eq(str(card.get("visibility", "")), "public")
+		assert_true(str(card.get("type", "")).to_lower().contains("historical"))
+		assert_eq((card.get("entityIds", []) as Array).size(), expected.size())
+		assert_false(card.has("stages"), "Historical biography must not become a campaign chain.")
+		assert_false(card.has("choices"), "Historical biography must not add player choices.")
+		assert_false(str(card.get("entry", "")).contains("4,200 SM"), "Cassian's protected inquiry must remain private.")
+		assert_false(str(card.get("entry", "")).contains("Upper Keep"), "Protected surety details must not leak into public Archive text.")
+		for character_id: String in expected:
+			assert_true((card.get("entityIds", []) as Array).has(character_id), "Volume LXIX must link %s" % character_id)
+	assert_true(found, "Volume LXIX must have a public, read-only Archive record.")
+	for character_id: String in expected:
+		var character: Dictionary = Vault.characters_by_id.get(character_id, {}) as Dictionary
+		assert_true((character.get("archiveRecordIds", []) as Array).has("ext_1093"), "%s must expose Volume LXIX in its dossier.")
 
 func test_korvin_is_a_normal_roster_entry_with_his_approved_portrait() -> void:
 	assert_true(Vault.characters_by_id.has("korvin_varga"))
