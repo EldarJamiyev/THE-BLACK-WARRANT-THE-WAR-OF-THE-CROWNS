@@ -38,6 +38,7 @@ func test_volume_lxxii_links_only_the_three_existing_garamov_dossiers() -> void:
 	assert_true(entry.contains("Bitterglass Custody Warden"))
 	assert_true(entry.contains("Toğrul"))
 	assert_true(entry.contains("hand used for the custody signatures"))
+	assert_true(entry.contains("permanently impaired fine grip"), "The Warden’s injury must remain a lasting physical consequence.")
 	assert_true(entry.contains("No present-day encounter"))
 	assert_false(entry.contains("Zarek"), "The player-facing Archive must preserve the hidden Warden identity gate.")
 	assert_false(str(card.get("keys", "")).contains("Zarek"), "Archive search keys must not leak the hidden Warden name.")
