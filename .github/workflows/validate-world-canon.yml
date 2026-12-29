@@ -87,3 +87,6 @@ jobs:
       - name: Run Halvar Reckoning GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_halvar_reckoning.gd -gexit
+      - name: Run Campaign Day 1 Story Boundary GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_campaign_day_one_story_boundary.gd -gexit
