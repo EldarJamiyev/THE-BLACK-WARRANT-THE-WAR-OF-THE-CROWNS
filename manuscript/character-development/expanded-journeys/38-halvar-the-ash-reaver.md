@@ -1,9 +1,12 @@
 # Halvar Garamov — The Ash-Reaver
+
+> **Timeline boundary:** This volume is pre-Campaign Day 1 narrative material. Former post-opening Campaign Day numbers, first-eligible dates and runtime intervals are retired editorial staging labels, not in-world dates or future dispatches. Preserve every scene, choice branch, material detail and unresolved outcome in its existing order; no unchosen branch becomes canon, and nothing is narrated or dispatched after the game opens.
+
 ## A companion journey beyond the closed frontier
 
-**Status:** Campaign-contingent character companion; does not alter the pre-war novel’s endpoint.  
+**Status:** Supplemental pre-opening historical companion; does not alter the 18-chapter novel’s endpoint. The former post-opening contact and pursuit unlocks are retired; all authored scenes remain pre-Campaign Day 1 conditional material.  
 **Viewpoint:** Halvar and Eldar, used in separate scenes; never imply simultaneous knowledge.  
-**Placement:** Halvar’s history spans Eldar ages 11–32. Campaign scenes begin after Day 1 and require the player to receive a credible message from Outer Garam.  
+**Placement:** Halvar’s history spans Eldar ages 11–32. The former after-Day-1 message, meeting and pursuit triggers are reclassified as conditional pre-opening story architecture; exact placement within the pre-opening interval remains unassigned.  
 **Location boundary:** Wolfhaven, Rimegard and the existing Outer Garam roads. Halvar does not enter the surveyed Garamov Domain without Eldar’s express writ.
 
 ### I. The boy who learned the wind
@@ -68,7 +71,7 @@ The story’s unresolved question is whether Halvar can accept a lawful process 
 
 ### VII. Campaign continuation
 
-The Day-1 report, optional Frostgate Outer Hall meeting and evidence-bounded relationship choices above remain the opening contact, not an already-started hunt. The later seven-event pursuit is documented in [Volume XLVII — The Ice-and-Blood Reckoning](./47-the-ice-and-blood-reckoning.md) and begins no earlier than Campaign Day 15, after the existing Day-14 Counter-Watch dispatch. It does not rewrite the opening message, force a meeting, resolve the Warden's identity or override the player's choice to accept, limit or decline contact.
+The report, optional Frostgate Outer Hall meeting and evidence-bounded relationship choices remain conditional pre-opening contact material, not fixed history. The seven-event pursuit is documented in [Volume XLVII — The Ice-and-Blood Reckoning](./47-the-ice-and-blood-reckoning.md) and also belongs before Campaign Day 1; its former Day-14/15 unlock is retired. It does not force a meeting, resolve the Warden's identity or turn a conditional branch into canon.
 
 ### Continuity checklist
 
