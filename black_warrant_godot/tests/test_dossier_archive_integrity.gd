@@ -3,7 +3,7 @@ extends GutTest
 
 func test_roster_has_minimum_player_facing_identity() -> void:
 	assert_eq(Vault.characters.size(), 134)
-	assert_eq(Vault.story_cards.size(), 1094)
+	assert_eq(Vault.story_cards.size(), 1098)
 	var seen: Dictionary = {}
 	for ch_v: Variant in Vault.characters:
 		var ch: Dictionary = ch_v as Dictionary
@@ -178,9 +178,9 @@ func test_all_profiles_are_explicitly_classified_by_biography_depth() -> void:
 		var ch: Dictionary = ch_v as Dictionary
 		if str(ch.get("biographyStatus", "")) == "authored-development":
 			authored_development += 1
-	assert_eq(source_backed, 89)
-	assert_eq(identity_only, 9)
-	assert_eq(authored_development, 36)
+	assert_eq(source_backed, 86)
+	assert_eq(identity_only, 6)
+	assert_eq(authored_development, 42)
 
 func test_dossier_back_navigation_preserves_origin_context() -> void:
 	var main_source: String = FileAccess.get_file_as_string("res://scripts/main_ui.gd")
