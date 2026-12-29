@@ -1,8 +1,6 @@
 # L — THE LION AND THE LEDGER WAR
 
-> **Timeline boundary:** This volume is pre-Campaign Day 1 narrative material. Former post-opening Campaign Day numbers, first-eligible dates and runtime intervals are retired editorial staging labels, not in-world dates or future dispatches. Preserve every scene, choice branch, material detail and unresolved outcome in its existing order; no unchosen branch becomes canon, and nothing is narrated or dispatched after the game opens.
-
-## Queen Isolde Valemont and Lady Maerwynn Solmere — Conditional Campaign Cycle
+> **Campaign Day 1 boundary:** The historical story ends at Campaign Day 1 · Late Autumn · 06:00, when King Aldric III dies and the game begins. This conditional story/design material is preserved in full as an authorial archive, not established in-world history. Former post-opening Campaign Day numbers and runtime intervals are retired; no scene, branch or choice from this volume is narrated, unlocked or resolved as authored story after Day 1. Do not invent a pre-opening occurrence or make an unchosen branch canon. The game continues through player-directed simulation.## Queen Isolde Valemont and Lady Maerwynn Solmere — Conditional Campaign Cycle
 
 **Manuscript type:** Five-stage, player-contingent political rivalry and gameplay companion  
 **Chronology:** Pre-Campaign Day 1, exact dates unassigned; the former Day-36 and 270-campaign-day runtime schedule is retired. Preserve the five-stage order and branch alternatives as conditional pre-opening material.  
