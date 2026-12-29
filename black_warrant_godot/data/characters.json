@@ -6588,12 +6588,12 @@
       "title": "Collateral Garamov · The Unacknowledged Obligation",
       "epithet": "The Collateral Name",
       "polityId": "garamov_domain",
-      "locationId": "",
+      "locationId": "rimegard",
       "role": "collateral_kin",
       "age": null,
       "atBlackthorneDay1": false,
       "isEldar": false,
-      "artPath": "",
+      "artPath": "assets/art/characters/Lord Corvin Garamov, a collateral noble of House Garamov and private political petitioner who holds no formal office, epithet, or military command.jpg",
       "summary": "Lord Corvin Garamov is a collateral kinsman behind Serella in the Dynastic Register. At Eldar's age twenty-two, Eldar sacrificed a major personal advancement to rescue Corvin from a serious private crisis; Corvin dismissed the act as an obligation that had never been acknowledged. His exact parentage, the nature of that crisis and his present residence remain unrecorded. Factor Osvan Pell and Master Severic Nhal now exploit small, flattering credit arrangements and wounded status without needing Corvin to declare a succession claim.",
       "quote": "A favor does not become a debt because strangers decide what it meant.",
       "stats": {
@@ -6713,7 +6713,7 @@
       "age": null,
       "atBlackthorneDay1": false,
       "isEldar": false,
-      "artPath": "",
+      "artPath": "assets/art/characters/Bastian Harrow.jpg",
       "summary": "Bastian Harrow is the former Lord Marshal who jointly ordered Roderan Garamov's execution with King Arveth II and later commanded the Bitterglass custody network. Stripped of formal command after the Red Thaw, he remains alive in Rimegard under old noble protection at Campaign Day 1.",
       "quote": "A public account can be made to serve a private quarrel. Distinguish the two before you accuse a man who no longer holds command.",
       "stats": {
@@ -6825,7 +6825,7 @@
       "age": null,
       "atBlackthorneDay1": false,
       "isEldar": false,
-      "artPath": "",
+      "artPath": "assets/art/characters/Matriarch Brenna Wolfwalker.jpg",
       "summary": "Brenna Wolfwalker is Wolfcross's senior tracker and a keeper of local route knowledge. Her carved tally records scouts who did not return from the fog; it does not establish their fate or cause of disappearance.",
       "quote": "These are the ones who did not come back. The wood does not tell you why.",
       "stats": {
@@ -6878,7 +6878,7 @@
       "age": null,
       "atBlackthorneDay1": false,
       "isEldar": false,
-      "artPath": "",
+      "artPath": "assets/art/characters/Reeve Aldous Barrowman.jpg",
       "summary": "Aldous Barrowman survived the Red Thaw destruction of Whitebarrow's communal winter granary, helped rebuild the stone grain terraces and testifies for restitution from the participating Lesser Crown administrations.",
       "quote": "A sack weighed is not a sack fit to feed a household. I will sign what we can use, not what someone says arrived.",
       "stats": {
