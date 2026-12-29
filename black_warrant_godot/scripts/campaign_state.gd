@@ -480,6 +480,7 @@ func _check_frontier_dispatches() -> void:
 			})
 		5:
 			# Retired pre-opening Cassian story trigger; preserve its evidence and archive data.
+			pass
 		6:
 			speed = 0
 			dispatch_offered.emit({
@@ -529,6 +530,7 @@ func _check_frontier_dispatches() -> void:
 						})
 		8:
 			# Retired pre-opening Cassian story trigger; preserve its evidence and archive data.
+			pass
 		9:
 			speed = 0
 			dispatch_offered.emit({
@@ -557,6 +559,7 @@ func _check_frontier_dispatches() -> void:
 			})
 		11:
 			# Retired pre-opening Cassian story trigger; preserve its evidence and archive data.
+			pass
 		12:
 			speed = 0
 			dispatch_offered.emit({
@@ -574,8 +577,10 @@ func _check_frontier_dispatches() -> void:
 
 		13:
 			# Retired pre-opening Iron Trinity story trigger.
+			pass
 		14:
 			# Retired pre-opening Counter-Watch story trigger.
+			pass
 
 func _offer_iron_trinity_dispatch() -> void:
 	if not str(rivalry_state.get("response", "")).is_empty():
