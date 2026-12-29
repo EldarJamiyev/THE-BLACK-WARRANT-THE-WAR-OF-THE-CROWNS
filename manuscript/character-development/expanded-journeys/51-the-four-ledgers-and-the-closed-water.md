@@ -1,7 +1,10 @@
 # LI — The Four Ledgers: The Sea Cannot Be Owned
 
+> **Timeline boundary:** This volume is pre-Campaign Day 1 narrative material. Former post-opening Campaign Day numbers, first-eligible dates and runtime intervals are retired editorial staging labels, not in-world dates or future dispatches. Preserve every scene, choice branch, material detail and unresolved outcome in its existing order; no unchosen branch becomes canon, and nothing is narrated or dispatched after the game opens.
+
+
 **Status:** Author-only campaign-story architecture; user-authorized expansion of the existing War of the Four Ledgers.  
-**Chronology:** Several pre-campaign years through the Aldric armistice; playable aftermath from Campaign Day 82.  
+**Chronology:** Entire story material is pre-Campaign Day 1. The former Day-82/88/95 playable aftermath is reclassified as a conditional pre-opening sequence; exact dates and branch outcomes remain unassigned.  
 **Existing cast:** High Admiral Hakon Strom, Countess Elsbeth of Goldmere, Sea-Empress Ysra Hald, Empress Talia Ordel, River Marshal Jorin Vass, Mina Pell, Guildmistress Verena Bargewell, Eira Hald and Freya Skarsdottir.  
 **Continuity:** Strictly non-supernatural. King Aldric III's story ends with his death on Campaign Day 1.
 
@@ -201,7 +204,7 @@ Aldric understands that neither ruler can be forced to abandon every principle w
 
 His death months later leaves the armistice without its strongest political sponsor. It does not reverse the armistice, and it does not turn him into a posthumous actor. The living powers must decide whether the agreement has value without the king who compelled them to sign.
 
-## 8. Campaign Day 82 — The eleven-barge manifest
+## 8. The eleven-barge manifest (former Day-82 stage label)
 
 The sealed papers reach Blackthorne Keep. The Domain's established annual grain need is 5,800–6,800 tonnes; normal imports are 2,000–3,100 tonnes (35–45 percent), while a poor harvest can push imports to 2,900–4,100 tonnes (50–60 percent). Existing stores stand at 1,700–2,100 tonnes, roughly 14–18 full-ration weeks. This 640-tonne convoy is about 20.6–32 percent of the normal annual import stream before inspection or quality loss—not a third of total annual consumption. The cargo is exact:
 
@@ -223,7 +226,7 @@ The captain's signature is not a token of Eldar's virtue. It is a commercial ris
 
 Player choices fund a four-record audit, establish a limited Goldmere release/carrier escrow, or keep the manifest open without accusation. Each has a price or a delay. The bounded corridor-flow index scales the existing Goldmere Winter Grain Convoy party's speed on its Goldmere–Greybridge–Frostgate land leg; at zero flow the carrier stops. It creates no route edge and does not simulate ships. None of these first-stage choices adds grain to the Domain.
 
-## 9. Campaign Day 88 — The Iron Boom Convoy Engagement
+## 9. The Iron Boom Convoy Engagement (former Day-88 stage label)
 
 The player must reach Kraken's Reach by actual campaign travel. Hakon's fleet and the registered Chain Guard and Greywake boarding companies enforce the inspection order. The 420 Chain Guard and 280 Greywake marines are present in the established campaign record; the register is not proof that every man is fit or that every hull is seaworthy.
 
@@ -233,7 +236,7 @@ The strategic dispatch gives three choices: independent pilot, hull and cargo in
 
 The scene's human tension is in what is not said. A marine keeps rubbing a raw thumb where a boarding hook has pulled the skin. The captain has not slept because the next tide window is short. Hakon reads the pilot's figures twice. If he accepts them, he accepts a limit to the certificate. If he rejects them, he may be ordering a ship into a channel the chart does not support.
 
-## 10. Campaign Day 95 — The Four Signatures at Frostgate
+## 10. The Four Signatures at Frostgate (former Day-95 stage label)
 
 The exchange occurs at Frostgate Yard, outside the Domain boundary. Foreign officers do not cross the frontier by virtue of a commercial agreement. The merchant hulls remain outside; authorised Domain carriers take accepted goods inward after the physical handover.
 
