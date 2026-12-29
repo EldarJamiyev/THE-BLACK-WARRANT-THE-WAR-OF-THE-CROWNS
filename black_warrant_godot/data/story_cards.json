@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "total": 1101,
+  "total": 1107,
   "cards": [
     {
       "id": 1,
@@ -13400,6 +13400,119 @@
         "eldar_garamov",
         "serella_garamov",
         "togrul_garamov"
+      ],
+      "locationIds": [],
+      "recordKind": "historical-biography",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1101",
+      "tier": "extended",
+      "title": "The Weight That Six Men Measured — Six Lives Beneath One Engineering Ledger",
+      "type": "Historical Biography · Six Existing Dossiers · Pre-Campaign Interlinked Past-History Collection",
+      "keys": "The Weight That Six Men Measured; Korvin Varga; Edric Stoneward; Hadrik Stonehand; Harlan Wycliffe; Benedict Crownhall; Ysabet Marlowe; engineering; material condition; transport; payment; audit; professional interdependence",
+      "entry": "THE WEIGHT THAT SIX MEN MEASURED\nSIX EXISTING DOSSIERS · PRE-CAMPAIGN HISTORY\n\nA retrospective account of six different professional responsibilities intersecting over material condition, engineering qualification, transport capacity, payment and audit. The Load Under Rain distinguishes dry measurements from wet material; The Drawing With No Owner follows a provisional plan whose margin did not travel with its copy; The Five Ledgers separates inspection, movement, authorization and receipt; The Correction Without a Witness reveals how an attempt to protect an unnamed worker obscured a qualification. No evidence establishes theft or a common conspiracy. Korvin retains lawful Deep Reach authority; Edric retains Banner engineering; Hadrik retains specialist craft; Harlan retains quartermaster responsibility; Benedict's payment remit and Ysabet's financial audit remain distinct. This public Archive abstract creates no project, resource, location, starting relationship value, NPC memory, campaign event or save mutation. The full retrospective manuscript is Volume LXXIV.",
+      "entityIds": [
+        "korvin_varga",
+        "edric_stoneward",
+        "hadrik_stonehand",
+        "harlan_wycliffe",
+        "benedict_crownhall",
+        "ysabet_marlowe"
+      ],
+      "locationIds": [],
+      "recordKind": "historical-biography",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1102",
+      "tier": "extended",
+      "title": "The Names Beneath the Linen — Five Household Lives",
+      "type": "Historical Biography · Five Existing Dossiers · Pre-Campaign Interlinked Past-History Collection",
+      "keys": "The Names Beneath the Linen; Nella Reed; Mathias Wrenford; Serella Garamov; Ysabet Marlowe; Isolde Fenwick; household; linen; inventory; caregiving; records; dignity; medical boundary",
+      "entry": "THE NAMES BENEATH THE LINEN\nFIVE EXISTING DOSSIERS · PRE-CAMPAIGN HISTORY\n\nA household history about practical knowledge, records, care and recognition. The Cupboard That Did Not Balance separates items in use, repair and care from an apparent shortage; The Kindness Omitted follows a well-intentioned description that erased the worker who made a practical substitution; The Register and the Household distinguishes domestic records from dynastic and clinical authority; The Names Beneath the Linen corrects categories without inventing a perfect inventory. No theft is established. Nella receives no new office; Mathias remains a clerk; Serella's Dynastic Register, Ysabet's financial remit and Isolde Fenwick's household medical role remain distinct. Private motives are authorial history, not shared NPC knowledge. No new person, resource, scene or campaign event is introduced. The full retrospective manuscript is Volume LXXV.",
+      "entityIds": [
+        "nella_reed",
+        "mathias_wrenford",
+        "serella_garamov",
+        "ysabet_marlowe",
+        "isolde_fenwick"
+      ],
+      "locationIds": [],
+      "recordKind": "historical-biography",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1103",
+      "tier": "extended",
+      "title": "The Flag That Was Read Sideways — Six Banner Lives",
+      "type": "Historical Biography · Six Existing Dossiers · Pre-Campaign Interlinked Past-History Collection",
+      "keys": "The Flag That Was Read Sideways; Oswin Fletcher; Torren Reed; Brynn Calder; Tavian Rusk; Cedric Ravenshield; Roderic Vale; Black Banner; signal; reconnaissance; ranged readiness; cavalry; command; information fog",
+      "entry": "THE FLAG THAT WAS READ SIDEWAYS\nSIX EXISTING DOSSIERS · PRE-CAMPAIGN HISTORY\n\nA military communication history in which six officers remember different parts of an imperfect signal. The Flag in the Crosswind examines visibility and orientation; The Report That Arrived Whole distinguishes an intended signal from acknowledged receipt; The Friend Who Wrote the Limit traces an uncomfortable correction that protected an unnamed lower-ranked bearer from unjust blame; Six Memories, No Single Victor preserves six different interpretations. No traitor, new battle, casualty count or incompetent officer is invented. Cedric, Roderic, Oswin, Torren, Brynn and Tavian retain their established commands and offices. Banner and Domain-security strengths remain separate. The account changes no starting relationship value, NPC memory, readiness, dispatch or campaign outcome. The full retrospective manuscript is Volume LXXVI.",
+      "entityIds": [
+        "oswin_fletcher",
+        "torren_reed",
+        "brynn_calder",
+        "tavian_rusk",
+        "cedric_ravenshield",
+        "roderic_vale"
+      ],
+      "locationIds": [],
+      "recordKind": "historical-biography",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1104",
+      "tier": "extended",
+      "title": "The Letters That Never Became an Alliance — Six Heirs",
+      "type": "Historical Biography · Six Existing Dossiers · Pre-Campaign Correspondence Collection",
+      "keys": "The Letters That Never Became an Alliance; Amara Garam; Nadir Varkhan; Corin Avarenne; Saran Temur; Eira Hald; Orren Thornhart; heirs; correspondence; envy; succession; inherited expectations; no treaty",
+      "entry": "THE LETTERS THAT NEVER BECAME AN ALLIANCE\nSIX EXISTING HEIR DOSSIERS · PRE-CAMPAIGN HISTORY\n\nA comparison of separate pre-campaign correspondence concerning winter stores, imperial continuity, route qualification, seasonal movement, harbour readiness and land-side maintenance. The Question of Stores, The Route That Was Not a Promise, The Water That Was Not a Safe Harbour and The Letter That Was Never an Answer reveal ambition, envy and mutual misinterpretation without establishing a shared meeting or alliance. The surviving letters do not prove a treaty, betrothal, electoral promise, succession outcome or common faction. Each heir knows only correspondence credibly received. Existing parentage, titles and jurisdictions remain intact; no future decision is predetermined. The full authorial history is Volume LXXVII.",
+      "entityIds": [
+        "amara_garam",
+        "nadir_varkhan",
+        "corin_avarenne",
+        "saran_temur",
+        "eira_hald",
+        "orren_thornhart"
+      ],
+      "locationIds": [],
+      "recordKind": "historical-biography",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1105",
+      "tier": "extended",
+      "title": "The Seven Refusals — Seven Electoral Offices",
+      "type": "Historical Biography · Seven Existing Elector Dossiers · Pre-Campaign Institutional History",
+      "keys": "The Seven Refusals; Elsbeth Goldmere; Othmar Veyrmark; Oswin Ironholt; Cedric Ashbourne; Valric Thornwall; Aurelian IX; Lysa Quill; Seven Electors; electoral office; documentary qualification; mandate; institutional independence",
+      "entry": "THE SEVEN REFUSALS\nSEVEN EXISTING ELECTOR DOSSIERS · PRE-CAMPAIGN HISTORY\n\nA retrospective institutional history of a consultation over how petitions and submissions should be summarized. The Common Summary shows seven different authorities objecting to one defective document; The Seven Refusals distinguishes their independent reasons; The Silence That Was Not Assent examines an incomplete copy; The Refusal That Became a Reputation traces the false appearance of a coordinated bloc. The history establishes no vote, claimant endorsement, treaty, legal precedent, permanent faction or High Throne outcome. Four of seven Electors remain required for recognition. The seven officeholders retain their respective institutional jurisdictions and separate constituencies. The full manuscript is Volume LXXVIII.",
+      "entityIds": [
+        "elsbeth_goldmere",
+        "othmar_veyrmark",
+        "oswin_ironholt",
+        "cedric_ashbourne",
+        "valric_thornwall",
+        "aurelian_ix",
+        "lysa_quill"
+      ],
+      "locationIds": [],
+      "recordKind": "historical-biography",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1106",
+      "tier": "extended",
+      "title": "The Price of an Honest Invoice — Five Commercial Lives",
+      "type": "Historical Biography · Five Existing Dossiers · Pre-Campaign Commercial History",
+      "keys": "The Price of an Honest Invoice; Rellan Quist; Albrecht Silvermint; Mina Pell; Verena Bargewell; Dorrik Vask; commerce; credit; invoice; carrier; receipt; inspection; settlement; guild production",
+      "entry": "THE PRICE OF AN HONEST INVOICE\nFIVE EXISTING DOSSIERS · PRE-CAMPAIGN HISTORY\n\nA commercial history distinguishing financial authorization, accepted instruments, movement, receipt, inspection and final settlement. The Invoice That Was Honest, The Rope and the Receipt, The Credit That Looked Like a Promise and The Price of an Honest Invoice show how several correct records can create a misleading overall account when their scopes are collapsed. No theft, fraud finding, amount, new debt, company, route or common conspiracy is established. Rellan remains a broker, Albrecht a banker, Mina a merchant, Verena retains her guild remit and Dorrik remains guildmaster. No money, inventory, relationship score, campaign outcome or NPC memory changes. The complete retrospective manuscript is Volume LXXIX.",
+      "entityIds": [
+        "rellan_quist",
+        "albrecht_silvermint",
+        "mina_pell",
+        "verena_bargewell",
+        "dorrik_vask"
       ],
       "locationIds": [],
       "recordKind": "historical-biography",

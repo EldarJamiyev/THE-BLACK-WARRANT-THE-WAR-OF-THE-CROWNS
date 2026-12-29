@@ -169,3 +169,17 @@ The in-game Royal Archive exposes public record ext_1098 from the five existing 
 ## Volume LXXIII — The Left Hand and the Second Signature
 
 - [**LXXIII — The Left Hand and the Second Signature**](./character-development/expanded-journeys/73-the-left-hand-and-the-second-signature.md): retrospective, interlocking biographies for Serella, Eldar, Toğrul, Serad Veyl and the Bitterglass Custody Warden. Establishes Serad's left-hand severance followed by beheading under the High Court sentence, and Toğrul's non-fatal pre-Day-1 assault that permanently impairs the Warden's signing hand. The Warden survives; his author-known name remains hidden from the public Archive until the existing two-source/player authorization gate. Godot exposes public-safe record ext_1100 through the three existing Garamov dossiers. No present-day scene, encounter, quest, mission or campaign event is added; save version remains 6.
+
+
+
+## Volumes LXXIV–LXXIX — Interconnected Relationship Histories
+
+- **LXXIV — The Weight That Six Men Measured:** Korvin Varga, Edric Stoneward, Hadrik Stonehand, Harlan Wycliffe, Benedict Crownhall and Ysabet Marlowe. Engineering qualification, material condition, transport, payment and audit.
+- **LXXV — The Names Beneath the Linen:** Nella Reed, Mathias Wrenford, Serella Garamov, Ysabet Marlowe and Isolde Fenwick. Household work, caregiving, recordkeeping, dignity and separate domestic, dynastic, financial and clinical authority.
+- **LXXVI — The Flag That Was Read Sideways:** Oswin Fletcher, Torren Reed, Brynn Calder, Tavian Rusk, Cedric Ravenshield and Roderic Vale. Signal visibility, reconnaissance, ranged assessment, formation acknowledgement and command responsibility; no added battle.
+- **LXXVII — The Letters That Never Became an Alliance:** Amara Garam, Nadir Varkhan, Corin Avarenne, Saran Temur, Eira Hald and Orren Thornhart. Separate pre-campaign correspondence, envy and inherited expectations; no alliance or future succession outcome.
+- **LXXVIII — The Seven Refusals:** Elsbeth Goldmere, Othmar Veyrmark, Oswin Ironholt, Cedric Ashbourne, Valric Thornwall, Aurelian IX and Lysa Quill. Seven independent objections to a misleading institutional summary; no electoral result.
+- **LXXIX — The Price of an Honest Invoice:** Rellan Quist, Albrecht Silvermint, Mina Pell, Verena Bargewell and Dorrik Vask. Financial instruments, brokerage, production, transport, receipt, inspection and settlement; no fraud finding or invented debt.
+
+**Godot integration:** Public-safe, read-only Royal Archive records ext_1101–ext_1106 are linked from 35 existing dossiers through `archiveRecordIds`; 37 existing-dossier relationship edges are exposed through the existing navigable Relationships panel. These are descriptive histories only: no relationship score, NPC memory, private knowledge, CampaignState field, dispatch, scene, quest, mission, authored campaign event, choice, Chronicle mutation, new NPC/location/office/resource/route or save migration is added. The 134-character registry remains unchanged; the Archive totals 1,107 records; save version remains 6.
+
