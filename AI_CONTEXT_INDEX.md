@@ -224,3 +224,13 @@ First eligible days are 370–466 at 12-day intervals; every later stage is loca
 
 Ten existing characters receive three location-gated decisions each at their existing seats, first eligible Days 478–586. The shared controller preserves four-day spacing, pending-choice validation, prior-branch carry-forward, Chronicle entries, obligation ledgers and save version 6. All 90 choices cost zero SM and do not create resource, relationship, troop, route, jurisdiction, legal or campaign-result side effects. Hakon's beacon chain is separate from and does not overwrite his earlier sounding arc. Old saves do not receive retroactive dispatches.
 - **Dossier links:** `black_warrant_godot/data/characters.json` — the ten existing character records expose `ext_1085` through `archiveRecordIds`; regression verifies each back-link and all six existing location links.
+
+
+## Six Ledgers Beneath the Crown — Volume LXVII
+
+- **Authoritative pre-campaign history:** manuscript/character-development/expanded-journeys/67-the-six-ledgers-beneath-the-crown.md
+- **Runtime biographies:** black_warrant_godot/data/characters.json (mirelle_ashcombe, corin_avarenne, cassander_ordel, arslan_temur, edran_sarven, tavren_sarven)
+- **Player-facing Archive:** black_warrant_godot/data/story_cards.json (ext_1086–ext_1091), linked through each character's archiveRecordIds
+- **Regression coverage:** black_warrant_godot/tests/test_six_ledgers_beneath_the_crown.gd and test_dossier_archive_integrity.gd
+
+The six histories connect independent records by their evidentiary limits, not by a master conspiracy. Preserve the existing Corin gallery review (unbuilt), Cassander–Talia low-water receipt dispute, Arslan–Saran–Khasar cistern histories, Veyra's completed Blackfen chapter and Peak Six Sarven scenes. Corin's earlier route wording caused delay but no cargo damage or disaster. Cassander's paperwork does not establish theft or actual double payment. Arslan and Tumar's seasonal understanding creates no permanent compact or border. Edran remains lawfully fostered; Tavren's work does not settle inheritance. Their private motives are authorial-only, not starting NPC memory or public Archive facts. Runtime integration adds no dispatch, quest, route, resource, relationship delta or save-schema change; SAVE_VERSION remains 6.
