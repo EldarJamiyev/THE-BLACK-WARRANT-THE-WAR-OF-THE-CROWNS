@@ -1,7 +1,10 @@
 # Volume LIX — The Winter of Broken Measures
+
+> **Timeline boundary:** This volume is pre-Campaign Day 1 narrative material. Former post-opening Campaign Day numbers, first-eligible dates and runtime intervals are retired editorial staging labels, not in-world dates or future dispatches. Preserve every scene, choice branch, material detail and unresolved outcome in its existing order; no unchosen branch becomes canon, and nothing is narrated or dispatched after the game opens.
+
 ## Eight lives beneath one disputed consignment
 
-**Chronology:** A player-contingent campaign arc beginning no earlier than Campaign Day 66, after completion of the existing six-stage Winter Ledger. The five decisions are available at the earliest on Days 66, 71, 76, 81 and 86 respectively. No absolute calendar date or season transition is invented.  
+**Chronology:** A conditional pre-opening story sequence placed after the six-stage Winter Ledger material. Former Campaign Days 66, 71, 76, 81 and 86 are retired runtime staging labels, not in-world dates. No absolute calendar date or season transition is invented.  
 **Viewpoint:** Close third-person scenes distributed among the eight named characters. Eldar's choices, thoughts, dialogue and intentions remain the player's.  
 **Status:** New campaign-contingent story and Godot gameplay integration.  
 **Canon boundary:** The existing Whitebarrow restitution dispute, First-Sack Tithe, Ash-Grain Cellar, Crowglass local knowledge, Blackthorne Keep roster and Rimegard reckoning remain authoritative. No event outcome, culprit, testimony, death or political settlement is predetermined.
