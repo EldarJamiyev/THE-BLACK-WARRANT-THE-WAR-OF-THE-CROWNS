@@ -258,21 +258,21 @@ Before the Campaign Day 1 opening, a sealed demand from Great Khan Arslan Temur 
   
 The formal declaration is Eastern Steppe Empire against Garamov Domain, under the frontier-violation cause. The territorial war engine tracks its battle score, occupation and settlement. The objective is the eastern frontier and grazing compact, not conquest of the Steppe Empire.
 
-**Pre-opening evidence sequence — The Weir and the Ford:** The three scenes retain Tiravel → Ordu-Tengir → Blackthorne Keep as a pre-opening order; former Day-108+ CampaignState triggers are retired. It compares Ordel sluice-gauge records with Steppe ford/cistern queue records as separate watersheds, then records the player's choice to transmit non-binding evidence, request a seasonal hearing or preserve a jurisdictional reservation. It does not revise the formal war cause, Day 114/121 battle schedule, troop deployment, territorial ownership, treaty state or either polity's water allocation. See Volume LV at manuscript/character-development/expanded-journeys/55-the-weir-and-the-ford.md, Archive record ext_1074, and the weir_ford_state CampaignState regression suite.
+**Pre-opening evidence sequence — The Weir and the Ford:** The three scenes retain Tiravel → Ordu-Tengir → Blackthorne Keep as a pre-opening order; former Day-108+ CampaignState triggers are retired. It compares Ordel sluice-gauge records with Steppe ford/cistern queue records as separate watersheds, then records the player's choice to transmit non-binding evidence, request a seasonal hearing or preserve a jurisdictional reservation. It does not revise the formal war cause, former Day-114/121 stage labels, troop deployment, territorial ownership, treaty state or either polity's water allocation. No post-opening battle schedule is authored. See Volume LV at manuscript/character-development/expanded-journeys/55-the-weir-and-the-ford.md, Archive record ext_1074, and the weir_ford_state CampaignState regression suite.
 
 ## 8. What is mechanically connected
 
-These campaigns are playable state transitions, not prose-only lore.
+These records preserve authored operational scenarios and conditional branches as pre-opening story architecture. They are not a post-Campaign-Day-1 narrative script. The live game continues to use its general player-directed war, battle, occupation, treaty and economy systems after Day 1; those systems do not replay these authored stages or force their outcomes.
 
-- The authored event deck increases from 503 to 515 events; the authored expansion increases from 475 to 487; authored three-stage arcs increase from 17 to 21, with 63 stages.
-- Each stage offers three specific player decisions. Story flags preserve the selected branch and gate the next stage.
+- The former authored event-deck integrations and three-stage arc counts are retained as historical implementation notes only; their post-opening story dispatches are retired.
+- Each former stage preserves its three decision alternatives and branch dependencies in the authoring record. Those choices are not offered as post-opening story dispatches and no branch becomes canonical by this reclassification.
 - Battle and parley stages are location-gated. The player's army must reach the theatre; the campaign does not teleport it.
-- The Ashen and Steppe conflicts use the authoritative war declaration, battle score, war exhaustion, occupation and peace treaty lifecycle.
-- The Vael claimant host and Four Ledgers maritime conflict are recorded campaign conflicts without a false formal declaration against the whole Valedorn or Skeld empires.
-- Tactical battles receive the enemy polity, named commander, named force, campaign stage, battlefield, force scale and faction-specific force composition.
-- Tactical aftermath records enemy losses, Domain fatalities, recoverable wounded, prisoners and battle ID into an idempotent campaign casualty ledger.
-- Qualifying formal-war outcomes can establish temporary military occupation. Legal ownership only changes through the existing ratified peace settlement system.
-- Four Ledgers decisions alter the live Goldmere–Frostgate route and the economy's pending grain import quantity.
+- The general Ashen and Steppe war systems remain available for player-directed gameplay; this register does not declare either war after the opening or preselect its battle, occupation or treaty outcomes.
+- The Vael claimant host and Four Ledgers maritime scenario retain their distinct jurisdictional limits and do not become a false formal declaration against the whole Valedorn or Skeld empires.
+- Tactical battles remain capable of receiving an enemy polity, commander, force, battlefield, force scale and faction-specific composition when the player initiates a valid gameplay battle; no authored story stage launches one after Day 1.
+- General tactical aftermath continues to record enemy losses, Domain fatalities, recoverable wounded, prisoners and battle IDs in the campaign casualty ledger.
+- Player-directed qualifying formal-war outcomes can establish temporary military occupation. Legal ownership only changes through the existing ratified peace settlement system.
+- The generic route and economy systems remain available to player-directed decisions; the former Four Ledgers authored choices no longer alter live state after the story boundary.
 
 The campaign-level field army numbers are not falsely displayed as one fully rendered tactical formation. The existing tactical engine resolves the engaged sector using the player's mobilized force and the authored enemy scale.
 
