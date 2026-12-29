@@ -416,27 +416,10 @@ func _on_new_day() -> void:
 	_offer_pre_campaign_story_dispatches()
 
 func _offer_pre_campaign_story_dispatches() -> void:
-	# Campaign Day 1 · 06:00 is the absolute end of authored history and the start of play.
-	# Older saves may retain pending story fields; they are preserved but never reopened.
-	if campaign_day >= CAMPAIGN_STORY_BOUNDARY_DAY:
-		return
-	# The shared authored-story dispatch modal is exclusive before the campaign opens.
-	if int(winter_broken_measures.get("pending_stage", -1)) >= 0 or int(five_accounts_state.get("pending_stage", -1)) >= 0 or _has_pending_ten_character_story() or int(aliya_salt_mire.get("pending_stage", -1)) >= 0:
-		return
-	offer_halvar_reckoning_dispatch()
-	offer_eighth_measure_dispatch()
-	offer_valedorn_rivalry_dispatch()
-	offer_four_ledgers_dispatch()
-	offer_black_stair_rivalry_dispatch()
-	offer_sanctuary_cold_war_dispatch()
-	offer_weir_ford_dispatch()
-	offer_three_seal_crisis_dispatch()
-	offer_silver_thaw_dispatch()
-	offer_six_character_cycle_dispatch()
-	offer_winter_broken_measures_dispatch()
-	offer_ten_character_story_dispatch()
-	offer_aliya_salt_mire_dispatch()
-	offer_five_accounts_dispatch()
+	# All authored story chains conclude before Campaign Day 1 · 06:00.
+	# Retain their state/builders for old-save compatibility and the archive,
+	# but never schedule them in the playable campaign.
+	return
 
 func _check_frontier_dispatches() -> void:
 	match campaign_day:
