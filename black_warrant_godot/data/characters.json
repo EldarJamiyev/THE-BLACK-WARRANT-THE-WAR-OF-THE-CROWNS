@@ -2833,11 +2833,11 @@
       "polityId": "steppe",
       "locationId": "ordu_tengir",
       "role": "warrior_heir",
-      "age": null,
+      "age": 31,
       "atBlackthorneDay1": false,
       "isEldar": false,
       "artPath": "assets/art/characters/EDRAN SARVEN — “THE HEIR OF TWO FIRES”.jpg",
-      "summary": "Elder Son of House Sarven · The Heir of Two Fires is recorded as warrior heir within Eastern Steppe Empire; current seat: Ordu-Tengir. The in-game register does not yet contain a longer verified biography.",
+      "summary": "Elder son of House Sarven, lawfully fostered in an Ordel river household; a capable heir whose two homes taught him that belonging carries obligations.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -2850,11 +2850,12 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
-      "biographyStatus": "identity-and-office-only",
+      "biography": "EDRAN SARVEN — ELDER SON OF HOUSE SARVEN · THE HEIR OF TWO FIRES\n\nEdran is the elder son of House Sarven, a modest household within the existing Eastern Steppe order. The house holds customary grazing and caravan interests recorded within that order; it has no separate imperial territory, independent army or Lion Crown claim. At nine, Edran entered lawful fosterage with an Ordel river household by agreement among adults. The arrangement was an upbringing, not captivity, hostage-taking, abduction or secret punishment. Tavren, his younger brother, was five when Edran left.\n\nThe Ordel household did not erase his birth family. It gave him another set of rooms, tasks, meals, expectations and people whose trust had to be earned through ordinary reliability. He learned to read the difference between an account that was balanced and an obligation that had been met. He also shared formative years with Rhela Taryn. Their bond was genuine, built through daily work, mutual reliance and private familiarity rather than a later political design. As adults, they came to disagree over hereditary restoration and customary access. Rhela's position is rooted in concern that a distant household could narrow the rights and appeal routes of people who live with the consequences. Her disagreement is not proof that the past was false.\n\nEdran remained connected to House Sarven while he was fostered. When he was able to contribute, he sent help toward an old household obligation. He did not describe it as the price of a claim, a loan secured against inheritance or a demand that Tavren surrender the work he had done. He wanted the household to be less burdened and his connection to it to be more than a name. The contribution reached the household. Edran does not know how Tavren classified it or the private reasoning behind that entry.\n\nAt thirty-one on Campaign Day 1, Edran is a capable but fallible warrior and an heir whose return cannot restore a household to the state it occupied before his fosterage. Tavren's practical work is real; Edran's birth and legal place are real; neither fact automatically erases the other. Edran's temptation is to believe that a good intention should be legible to the people he meant to help. His better judgement recognizes that gratitude is not a mandate and that a household is not a ledger he can settle alone.\n\nEdran seeks a lawful place in House Sarven while preserving duties to the people who raised him and the community that receives him. He is not a claimant to a new realm, not a superior warrior by default and not entitled to speak for every household affected by inheritance. The family's legal position, Tavren's future and Edran's relationship with Rhela remain open to evidence and choice.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1030",
       "archiveRecordIds": [
-        "ext_1030"
+        "ext_1030",
+        "ext_1090"
       ],
       "dossierStats": {
         "honour": 80,
@@ -3325,7 +3326,7 @@
       "atBlackthorneDay1": false,
       "isEldar": false,
       "artPath": "assets/art/characters/arslan-temur.jpg",
-      "summary": "Great Khan of the Eastern Steppe Empire is recorded as ruler within Eastern Steppe Empire; current seat: Ordu-Tengir. The in-game register does not yet contain a longer verified biography.",
+      "summary": "Great Khan of the Eastern Steppe Empire; a ruler whose authority depends on negotiated movement, water, pasture and the trust of autonomous clans.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -3338,12 +3339,13 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
-      "biographyStatus": "identity-and-office-only",
+      "biography": "GREAT KHAN ARSLAN TEMUR — RULER OF THE EASTERN STEPPE EMPIRE\n\nArslan governs a confederation, not a fortress whose walls can be measured once and then owned. The Steppe's political life moves with pasture, water, remount condition, caravan access, seasonal assembly and the agreements that persuade clan leaders to remain within a common order. Ordu-Tengir is a seasonal assembly seat, not a fixed capital from which every clan can be commanded at will. The Khan's authority is real, but it is renewed through judgement, distributions, protection, credible promises and the ability to hear a smaller household before a stronger one turns a complaint into a demand.\n\nHe learned that a formally equal rule can distribute unequal access. A water turn assigned on paper may be useless to a household too far away to reach the cistern at the appointed hour. A grazing line described as open for a season can become, in a distant office, an apparent boundary. A horse can lose condition while a council debates the wording of an order. Arslan's political instinct is to preserve the first record while adding what it cannot show: actual access, time, distance and the reason a household could not use its assigned share.\n\nHis dealings with Tumar Bek have tested this instinct. Tumar is an independent clan lord, not a secret rebel waiting to be exposed. He fears that temporary concessions will be remembered as permanent surrender. Arslan fears that a permanent written line will turn a seasonal arrangement into a claim that outlives the need that created it. On one earlier occasion they reached a narrow oral accommodation for seasonal passage around an existing pattern of pasture and water use. It ended with that season. Neither treated it as a transfer of land, a permanent water right or a binding frontier. Tumar wanted his people to retain the ability to move; Arslan wanted to avoid turning temporary discretion into a boundary the confederation could not later revise.\n\nSaran Temur's concern for fair access and Khasar Tegin's concern for remount readiness are both necessary. Arslan does not mistake the urgency of a horse line for proof that every household must yield, nor does he mistake a balanced ledger for proof that a rule worked. His strongest decisions are temporary, explicit about expiry and honest about who bears the interruption. His weakness is that he can use ambiguity to preserve his room to manoeuvre, leaving others uncertain whether a promise was meant to protect them or postpone a dispute.\n\nHe is neither a generic conqueror nor an owner of the open land. The clans retain autonomy; seasonal movement does not automatically establish a border; Tumar's separate claims remain unresolved. No permanent compact, new settlement, route, succession result or campaign outcome follows from this history. His exact age remains unspecified.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1031",
       "archiveRecordIds": [
         "ext_1031",
-        "ext_1074"
+        "ext_1074",
+        "ext_1089"
       ],
       "dossierStats": {
         "honour": 81,
@@ -3668,7 +3670,7 @@
       "atBlackthorneDay1": false,
       "isEldar": false,
       "artPath": "assets/art/characters/High Steward Cassander Ordel — Imperial High Steward · Brother to Empress Talia Ordel.jpeg",
-      "summary": "Imperial High Steward · Brother to Empress Talia Ordel is recorded as steward within Ordel River Empire; current seat: Tiravel. The in-game register does not yet contain a longer verified biography.",
+      "summary": "Imperial High Steward and brother to Empress Talia Ordel; a precise administrator learning that a dispatched payment is not a received payment.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -3681,12 +3683,13 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
-      "biographyStatus": "identity-and-office-only",
+      "biography": "HIGH STEWARD CASSANDER ORDEL — IMPERIAL HIGH STEWARD · BROTHER TO EMPRESS TALIA ORDEL\n\nCassander grew up beside Talia Ordel arguing over the meaning of a mark in a ledger. She was interested in the movement represented by the numbers; he wanted every bend in the river to end in a figure that could be checked. The disagreement did not make them strangers. It gave each a familiar way to challenge the other, and adulthood turned that habit into a problem of public consequence. Talia holds imperial authority over river policy. Cassander's work concerns stewardship, records, contracts and the resources those decisions place under obligation. Neither office can replace the other.\n\nHis caution was formed by a freight advance that appeared twice in the paperwork but was not proved to have been paid twice. One record showed that a sum had been authorized; another showed that an instruction had been sent; the carrier's account did not establish that the intended recipient had received it. A clerk treated the courier's departure as proof of completed payment. Cassander refused to release a second payment merely to make the books agree, but the delay fell on workers whose loading work had already been done. Their labour was real even while the payment trail remained uncertain. He learned that authorization, dispatch, acknowledgement and receipt are different facts, and that a careful treasury can still impose a material cost on people waiting outside its doors.\n\nThat experience shaped his later refusal to record undelivered freight as received during a low-water schedule change. In the Ordel River dispute, Talia had to preserve downstream water while accepting that cargo would be delayed. Cassander's papers could establish what the carrier expected and what had actually arrived; they could not make the river rise or decide the realm's priorities. Their argument over the receipt did not settle into reconciliation. Talia feared a contract being treated as the only obligation owed; Cassander feared that sovereign discretion could impose costs on people who had no direct means to answer it.\n\nCassander is conscientious, reserved and difficult to hurry with an unsupported total. He distrusts convenience more than he distrusts people. His weakness is that procedural caution can feel morally clean to the person holding the pen while a worker absorbs the delay. He can also mistake another person's challenge to his method for a judgement on his loyalty. His affection for Talia remains genuine, but affection does not grant him her authority or require him to endorse every choice.\n\nVerena Bargewell's commercial position can make the unpaid labour visible; it does not grant her authority over Ordel treasury policy. Talia retains river-policy authority; technical staff retain engineering and operating remits. Cassander can state what the treasury can prove and account for what it cannot. His age remains unassigned.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1035",
       "archiveRecordIds": [
         "ext_1035",
-        "ext_1074"
+        "ext_1074",
+        "ext_1088"
       ],
       "dossierStats": {
         "honour": 81,
@@ -4355,7 +4358,7 @@
       "atBlackthorneDay1": false,
       "isEldar": false,
       "artPath": "assets/art/characters/baroness-mirelle-ashcombe.jpg",
-      "summary": "Baroness of Blackfen Causeway & Moat Ashcombe is recorded as regional lord within Valedorn Crownlands; current seat: Blackfen. The in-game register does not yet contain a longer verified biography.",
+      "summary": "Warden of Blackfen, whose authority rests on a causeway that must be defended, repaired and paid for by the people who use it.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -4368,11 +4371,12 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
-      "biographyStatus": "identity-and-office-only",
+      "biography": "LADY MIRELLE ASHCOMBE — BARONESS OF BLACKFEN CAUSEWAY & MOAT ASHCOMBE\n\nMirelle rules a small marshland barony whose importance is greater than its size. Blackfen is a working territory of raised roads, market settlements, wet ground, toll books, repair stores and people whose livelihoods depend on a crossing remaining usable. The causeway gives her leverage over movement; it also gives her an obligation that cannot be discharged by a title or a locked gate. Timber, pegs, rope, wedges, clean water and labour must reach the watchtowers before the marsh can be held safely. Floodwater can undermine an approach faster than a formal order can summon a repair crew.\n\nShe inherited more than a toll boundary. She inherited a system in which each office could truthfully account for its own part and still leave the whole crossing underfunded. The toll keeper recorded passage; the maintenance clerk recorded materials; the watch recorded delay; the household account recorded what the barony had spent. None of those records alone answered whether a carrier had been charged twice or whether the repair the toll was meant to support had actually been completed.\n\nAn earlier reconciliation exposed a duplicate movement entry. The same cart had been counted in two books as if it represented two independent toll events. Each office had copied a genuine document. The error lay in the meaning assigned to the copied entry, not in a forged seal or proved theft. Mirelle had approved the summary before checking the original sequence. A subordinate collector initially carried the blame because the duplicate appeared under his tally. Mirelle later recognized that the office's own summary had made the mistaken total authoritative. She corrected the specific charge and accepted responsibility for approving the summary. The correction did not create a general exemption, erase the toll obligation or make the maintenance account whole.\n\nVeyra Sorn's concern was that an ordinary household should not pay twice for one journey. Mirelle's answer was that the repair burden remained and needed a lawful source of funding. Their limited cooperation concerned preserving and comparing the record, not a secret alliance or a shared political programme. They could agree that a copied entry needed checking while disagreeing over how broad the remedy should be. No fraud finding or general toll policy change followed.\n\nMirelle's private contradiction is that she wants her office to be seen as exact, yet she once accepted an exact-looking summary without asking what it counted. She can be fair when the claim is narrow and documented, then become defensive when a narrow correction is used to demand a general concession. She fears discovering that her authority has been preserved in name while the practical cooperation that makes Blackfen governable has been spent.\n\nShe is controlled, observant and locally exact. She notices when a seal has been copied, when a cart is waiting without a named carrier, and when a visitor speaks of the causeway as if the people maintaining it were scenery. Pride can make her hear a challenge to jurisdiction as a personal insult. Her better judgement begins when she separates the two. Blackfen remains independent, the toll remains a real maintenance obligation, and no prospective personal relationship transfers Mirelle's jurisdiction. No marriage, treaty, toll repeal or campaign outcome is implied.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1041",
       "archiveRecordIds": [
-        "ext_1041"
+        "ext_1041",
+        "ext_1086"
       ],
       "dossierStats": {
         "honour": 69,
@@ -5279,7 +5283,7 @@
       "atBlackthorneDay1": false,
       "isEldar": false,
       "artPath": "assets/art/characters/Prince Corin Avarenne — Highland Heir of Falcrest · Warden of the Pass-Guard.jpg",
-      "summary": "Highland Heir of Falcrest · Warden of the Pass-Guard is recorded as royal heir within Avarran High Empire; current seat: Falcrest. The in-game register does not yet contain a longer verified biography.",
+      "summary": "Highland Heir of Falcrest and Warden of the Pass-Guard; an ambitious modernizer learning that a route is a physical promise, not a line on a map.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -5292,12 +5296,13 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
-      "biographyStatus": "identity-and-office-only",
+      "biography": "PRINCE CORIN AVARENNE — HIGHLAND HEIR OF FALCREST · WARDEN OF THE PASS-GUARD\n\nCorin's political education was formed by the mountains he wants to make more accessible. Falcrest's roads are not abstractions on a council map. Their condition depends on gradient, exposed stone, drainage, weather, bridge load, timber, inspection time and the people who maintain the approaches after a project has been approved. A route can be passable to a rider and unsafe for a loaded cart; a design can be technically plausible while remaining unfunded or outside the authority of the person who drew it.\n\nAn earlier pass report taught him how easily a summary can become a promise. The word OPEN had been entered after a limited inspection. Its qualification concerned foot passage; it did not certify axle load, turning space, drainage or the approach after weather changed. Corin relied on the short summary and repeated the word as though it meant ordinary freight could move. A roadwright's fuller note stopped the movement before a cart entered the unverified section. No cargo was damaged and no pass disaster occurred. Carriers still lost time while the load waited, and workers who had prepared it did not recover their day simply because no accident occurred. Corin amended the report and learned to distinguish visible access, completed inspection, load certification and lawful authority.\n\nThat lesson deepened during the Pass Council's later review of his proposed gallery. Renna Vale refused to certify the mountain before the exposed face, drainage and material requirements had been examined. Davin Cragborn explained that toll income supported the road used by local households. Mira Solen distinguished an engineering review from a transfer of charter rights, while Empress Yseld required Corin to state what had actually been surveyed and what remained a proposal. The gallery remained an option; it was not built, and no local toll right was transferred.\n\nCorin is capable, energetic and proud of improvement. His ambition is sincere: unsafe passes isolate garrisons, slow food and expose travellers to weather. Yet he can prefer the clean shape of a solution to the unglamorous conditions that make it real. He is most dangerous to his own credibility when he treats a competent summary as a substitute for the underlying qualification. He is at his best when he asks who inspected, what load was tested, what remains unknown and who must maintain the result.\n\nHis authority as Warden of the Pass-Guard is distinct from Yseld's sovereignty, Mira's council remit, Renna's engineering judgement and the toll rights of local pass-holders. He can propose and coordinate; he cannot make a mountain safe by decree or sign away another office's jurisdiction. His age remains unspecified.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1047",
       "archiveRecordIds": [
         "ext_1047",
-        "ext_1079"
+        "ext_1079",
+        "ext_1087"
       ],
       "dossierStats": {
         "honour": 81,
@@ -6048,11 +6053,11 @@
       "polityId": "steppe",
       "locationId": "ordu_tengir",
       "role": "household_steward",
-      "age": null,
+      "age": 28,
       "atBlackthorneDay1": false,
       "isEldar": false,
       "artPath": "assets/art/characters/TAVREN SARVEN — THE KEEPER OF THE HOUSEHOLD.jpg",
-      "summary": "Younger Son of House Sarven · Keeper of the Household is recorded as household steward within Eastern Steppe Empire; current seat: Ordu-Tengir. The in-game register does not yet contain a longer verified biography.",
+      "summary": "Younger son of House Sarven and Keeper of the Household; his authority comes from years of practical work, not an automatic claim to inheritance.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -6065,11 +6070,12 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
-      "biographyStatus": "identity-and-office-only",
+      "biography": "TAVREN SARVEN — YOUNGER SON OF HOUSE SARVEN · KEEPER OF THE HOUSEHOLD\n\nTavren is the younger son of a modest Steppe household. When his elder brother Edran entered lawful fosterage in an Ordel river household at age nine, Tavren was five. He did not become a steward overnight or carry adult obligations as a child. He remained in the birth household, learned its ordinary routines and gradually took on more responsibility as he grew: stores, repairs, customary dues, caravan commitments and the people who expected House Sarven to keep its word.\n\nHe came to value maintenance because maintenance leaves little room for ceremony. A roof either holds through hard rain or it does not. A repair timber either reaches the work crew or remains an intention in someone's account. A household can be legally solvent on paper and still have to decide which obligation waits until the next delivery. Tavren takes pride in remembering the small promises that allow a modest house to continue. He is not automatically a better warrior or a legal authority in every question of inheritance, but he understands the cost of leaving ordinary work to an unnamed future hand.\n\nEdran's absence shaped Tavren without making him its permanent victim. He remembers the adults' careful explanations and the rooms kept ready while the household changed. He also remembers being the one who noticed the leak, arranged the repair and answered the workmen. Those memories can coexist. The fact that Edran was fostered lawfully does not erase the unequal childhoods; the fact that Tavren remained does not settle the inheritance by itself.\n\nAn old household contribution from Edran later reached the family's account. Tavren knew where it had come from and entered it among general household contributions rather than as a personal credit or a loan. He told himself that a gift should not turn into leverage, that the household owed no creditor's authority in return, and that its books should show what the household received rather than reward a claim. Those reasons were not false. They were also not the whole truth. He felt the sting that the absent brother's contribution might be remembered more readily than years of labour done by the person who stayed. His classification protected the household from a new formal obligation while also withholding recognition he feared Edran might receive. The entry remained visible in the household account; its source was not clear from the wording.\n\nAt twenty-eight on Campaign Day 1, Tavren is practical, proud, often generous and capable of being unfair when an old wound is touched. He wants his work recognized without having to destroy his brother's place. He can overvalue the evidence he personally kept and underestimate what someone else has quietly given. His story is not that of a jealous younger son who must become cruel to matter. It is the harder story of a competent caretaker who can protect a household and still make a morally compromised choice about who receives credit.\n\nHouse Sarven remains a minor household inside the Steppe order. No territory, army, Lion Crown claim or inheritance settlement is created by Tavren's office or by the contribution.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1051",
       "archiveRecordIds": [
-        "ext_1051"
+        "ext_1051",
+        "ext_1091"
       ],
       "dossierStats": {
         "honour": 85,

@@ -5,7 +5,7 @@ func test_eldar_garamov_99_peak_human_canon() -> void:
 	assert_eq(Vault.characters.size(), 134, "Exactly 134 registered characters required, including the established roster and four newly authored winter-arc dossiers")
 	assert_eq(Vault.settlements.size(), 120, "Exactly 120 canonical settlements required")
 	assert_eq(Vault.polities.size(), 13, "Exactly 13 canonical polities required")
-	assert_eq(Vault.story_cards.size(), 1086, "Exactly 1,086 Archive records required, including ext_1082, ext_1083, ext_1084 and ext_1085")
+	assert_eq(Vault.story_cards.size(), 1092, "Exactly 1,092 Archive records required, including ext_1082 through ext_1091")
 	assert_eq(Vault.songs.size(), 40, "Exactly 40 canonical MP3 songs required")
 	var volume_lxv_found: bool = false
 	for card_v: Variant in Vault.story_cards:
