@@ -6452,8 +6452,8 @@ func _nine_lives_stage_data(arc_id: String, stage: int) -> Dictionary:
 					ids = ["torsten_provisional_access","torsten_hold_strip","torsten_old_survey"]
 					labels = ["Record a Non-Prejudicial Seasonal Access Arrangement","Hold Exclusive Use of the Disputed Strip Pending Measurement","Use the Oldest Authenticated Survey as a Limited Reference"]
 					obligations = ["Keep temporary terms and both reservations; no ownership or permanent boundary is conceded.","Keep the disputed ground outside either household's exclusive claim until evidence is compared.","Identify the survey date and limits; it does not prove today's bank or unrecorded custom."]
-						holders = ["The two affected households","Frostspire land stewards","Northern Assembly record-keeper"]
-						notes = ["Torsten recorded a temporary arrangement without treating it as title.","Torsten held the strip provisionally; the seasonal inconvenience remained.","Torsten used the old survey as a limited reference, not a final adjudication."]
+					holders = ["The two affected households","Frostspire land stewards","Northern Assembly record-keeper"]
+					notes = ["Torsten recorded a temporary arrangement without treating it as title.","Torsten held the strip provisionally; the seasonal inconvenience remained.","Torsten used the old survey as a limited reference, not a final adjudication."]
 				1:
 					title = "THE GROUND BENEATH THE MARKER · TWO HISTORIES"
 					body = "The households bring an old survey reference, recollections of seasonal use and physical marks left by previous water levels. The old map may be accurate for its own time. The stream may have migrated gradually. Neither proposition settles the legal significance of the change. Torsten must choose how to test the claims without treating local custom as irrelevant or automatically conclusive."
