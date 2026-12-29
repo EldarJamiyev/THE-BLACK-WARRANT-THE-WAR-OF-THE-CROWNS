@@ -56,7 +56,8 @@
         "ext_524",
         "ext_548",
         "ext_643",
-        "ext_1082"
+        "ext_1082",
+        "ext_1092"
       ],
       "dossierStats": {
         "honour": 99,
@@ -177,7 +178,8 @@
       "archiveRecordIds": [
         "ext_494",
         "ext_611",
-        "ext_1082"
+        "ext_1082",
+        "ext_1092"
       ],
       "dossierStats": {
         "honour": 67,
@@ -288,7 +290,8 @@
       "archiveRecordIds": [
         "ext_485",
         "ext_603",
-        "ext_1057"
+        "ext_1057",
+        "ext_1092"
       ],
       "dossierStats": {
         "honour": 67,
@@ -1480,7 +1483,8 @@
       "primaryArchiveRecordId": "ext_491",
       "archiveRecordIds": [
         "ext_491",
-        "ext_609"
+        "ext_609",
+        "ext_1092"
       ],
       "dossierStats": {
         "honour": 79,
@@ -1957,7 +1961,8 @@
       "primaryArchiveRecordId": "ext_486",
       "archiveRecordIds": [
         "ext_486",
-        "ext_604"
+        "ext_604",
+        "ext_1092"
       ],
       "dossierStats": {
         "honour": 73,
@@ -3541,7 +3546,8 @@
       "archiveRecordIds": [
         "ext_489",
         "ext_607",
-        "ext_653"
+        "ext_653",
+        "ext_1092"
       ],
       "dossierStats": {
         "honour": 75,
@@ -4185,7 +4191,8 @@
       "primaryArchiveRecordId": "ext_506",
       "archiveRecordIds": [
         "ext_506",
-        "ext_614"
+        "ext_614",
+        "ext_1092"
       ],
       "dossierStats": {
         "honour": 78,
@@ -4328,7 +4335,8 @@
       "primaryArchiveRecordId": "ext_521",
       "archiveRecordIds": [
         "ext_521",
-        "ext_625"
+        "ext_625",
+        "ext_1092"
       ],
       "dossierStats": {
         "honour": 82,
@@ -5106,7 +5114,8 @@
       "archiveRecordIds": [
         "ext_479",
         "ext_600",
-        "ext_1059"
+        "ext_1059",
+        "ext_1092"
       ],
       "dossierStats": {
         "honour": 69,
@@ -5732,12 +5741,13 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
-      "biographyStatus": "identity-and-office-only",
+      "biography": "Rhela Taryn is a thirty-year-old Ordel customary-rights advocate based at Troutmarket. She represents only households that have authorized her and holds no judicial, military or cross-border authority. Her work concerns customary use, local testimony and the difference between an established practice and a claim that has not been proved.\n\nHer completed viewpoint history develops her independent judgement through a local river-landing dispute, imperfect seasonal records, a withdrawn witness statement and a limited procedural result. She does not speak for every landing user, and the unresolved parts of the customary-use claim remain open. A bounded result is not the same as a complete victory.\n\nRhela's former intimate bond with Edran Sarven is genuine pre-campaign history. It is not a current affair, marriage, legal instrument or guaranteed reconciliation. Her defining principle is that a representative cannot treat silence as consent or expand a mandate merely because a cause is worthy. She remains an advocate, not a judge, commander or universal spokesperson.",
+      "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_1049",
       "archiveRecordIds": [
         "ext_1049",
-        "ext_1079"
+        "ext_1079",
+        "ext_1092"
       ],
       "dossierStats": {
         "honour": 79,
