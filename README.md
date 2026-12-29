@@ -296,7 +296,7 @@ The dossier interface distinguishes recorded information from beliefs, rumours a
 
 The in-game archive exposes the structured canon vault through searchable and semantic collections. Its records include characters, places, institutions, political and legal material, historical events, military information and campaign-related entries. Individual records retain their provenance and links to Chronicle material where supplied.
 
-The archive's current source dataset contains **1,084 story cards**. That is a record count, not a claim that 1,084 separate quests are available.
+The archive's current source dataset contains **1,097 story cards**. That is a record count, not a claim that 1,097 separate quests are available.
 
 ### 07 · Domain, infrastructure and the Deep Reach
 
@@ -360,7 +360,7 @@ The JSON vault is the runtime data source. Counts below reflect the committed fi
 |---|---:|---|
 | <code>characters.json</code> — [open](./black_warrant_godot/data/characters.json) | **134 records** | Character identities, biographies, roles and structured attributes |
 | <code>locations.json</code> — [open](./black_warrant_godot/data/locations.json) | **13 polities · 120 settlements · 190 routes · 5 strata** | Political geography, settlement links, Domain survey and Deep Reach |
-| <code>story_cards.json</code> — [open](./black_warrant_godot/data/story_cards.json) | **1,084 cards** | Structured archive, world canon, characters, institutions and story material |
+| <code>story_cards.json</code> — [open](./black_warrant_godot/data/story_cards.json) | **1,097 cards** | Structured archive, world canon, characters, institutions and story material |
 
 The reader-facing Markdown guides are editorial views of the world and its history. When an exact runtime field, current record count or structured relationship is required, use the corresponding JSON source file.
 
