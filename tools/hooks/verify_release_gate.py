@@ -22,9 +22,13 @@ def run_step(cmd, cwd=REPO_ROOT, timeout=60):
 def main():
     failures = []
 
-    rc, out = run_step([sys.executable, "tools/verify_mesh_and_rig_audit.py"])
+    rc, out = run_step([sys.executable, "tools/verify_mesh_and_rig_audit.py"], timeout=90)
     if rc != 0:
         failures.append(f"verify_mesh_and_rig_audit.py failed:\n{out[-800:]}")
+
+    rc, out = run_step([sys.executable, "tools/hooks/verify_no_stubs.py"])
+    if rc != 0:
+        failures.append(f"verify_no_stubs.py failed:\n{out[-800:]}")
 
     rc, out = run_step([sys.executable, "tools/lint_hotpaths.py"])
     if rc != 0:

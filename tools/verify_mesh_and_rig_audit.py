@@ -2,35 +2,48 @@
 """
 tools/verify_mesh_and_rig_audit.py — Zero-Dependency Pure-Python glTF 2.0 Character Audit Gate.
 
-Inspects all character GLBs in black_warrant_godot/assets/models/characters/ in <1s without
-launching Blender, verifying:
-  1. Floor Pedestal / Plinth / Diorama Base Detection:
-     - Computes foot-slice (0.00m <= y <= 0.10m in glTF +Y up) XY bounding radius r_foot and area.
+Inspects all 30 character GLBs in black_warrant_godot/assets/models/characters/ without
+requiring Pillow, NumPy, or launching Blender, verifying:
+  1. Floor Pedestal / Plinth / Stray Geometry Detection:
+     - Computes foot-slice (0.00m <= y <= 0.10m in glTF +Y up) XY bounding radius r_foot.
      - Detects loose mesh islands lying strictly below y <= 0.18m with wide horizontal footprint.
-     - Flags any humanoid with r_foot > 0.46m or loose pedestal island (exempting quadruped char_vargan_wolf.glb).
-  2. Skeleton & Weight Hygiene:
-     - Verifies presence of required humanoid rig bones (pelvis, head, hand.R/L, weapon_socket_r/l) for combat rigs.
+     - Asserts zero stray Mat_Circle / Icosphere / Plane pedestal nodes, meshes, or materials.
+     - Enforces tight ground-pivot tolerance: min_y in [-0.015, +0.015].
+  2. 28-Bone Combat Rig Hierarchy & Weight Hygiene:
+     - Verifies exact 28-bone combat rig presence and parent-child kinematic ancestry
+       (pelvis -> spine -> chest -> head, shoulders -> arms -> hands -> weapon_socket_r/l,
+       pelvis -> thighs -> shins -> feet) for combat humanoids.
      - Verifies zero NaN vertex weights and normalized weight sums in [0.98, 1.02].
-  3. Material Emissive & PBR Calibration Diagnostics:
-     - Reports any material with emissiveFactor > [0.05, 0.05, 0.05] or emissiveTexture (e.g. glowing neon hands).
-     - Reports dark metallic materials (metallic > 0.75 with roughness < 0.28 or linear baseColor luma < 0.06).
-  4. Baked Weapon / Cloak Protrusion Metrics:
-     - Reports total mesh AABB, loose island counts, and wrist-extension diagnostics.
+  3. glTF Texture Binding & 256x256 Lit Orthographic Preview Albedo Audit:
+     - Asserts baseColorTexture index != null with valid embedded image buffer on every
+       primary body/armor material.
+     - Decodes embedded PNG baseColorTextures in pure Python (zlib) and rasterizes a
+       256x256 Z-buffered orthographic preview (both unlit albedo & directional lit preview).
+     - Asserts non-background RGB albedo_std_dev >= 0.035 (catches untextured white-clay
+       regressions such as char_harlan_wycliffe.glb or flat-color textures).
+  4. Material Emissive & PBR Calibration Diagnostics:
+     - Reports any material with emissiveFactor > [0.05, 0.05, 0.05] or emissiveTexture.
+     - Reports dark metallic materials (metallic > 0.75 with roughness < 0.28 or linear luma < 0.06).
 
 Usage:
-  python tools/verify_mesh_and_rig_audit.py [--strict] [--json] [glb_path ...]
+  python tools/verify_mesh_and_rig_audit.py [--strict] [--json [out_path]] [glb_path ...]
 
 Exit codes:
-  0 = All hard gates pass (pedestal-free, valid weights, zero NaN)
+  0 = All hard gates pass
   1 = One or more hard gate violations found
 """
+
+from __future__ import annotations
 
 import json
 import math
 import os
+import re
 import struct
 import sys
+import zlib
 from collections import defaultdict, deque
+from typing import Dict, List, Optional, Tuple
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 CHAR_DIR = os.path.join(REPO_ROOT, "black_warrant_godot", "assets", "models", "characters")
@@ -45,6 +58,38 @@ REQUIRED_COMBAT_BONES = {
     "thigh.R", "shin.R", "foot.R",
     "weapon_socket_r", "weapon_socket_l",
 }
+REQUIRED_BONE_ANCESTORS: List[Tuple[str, Tuple[str, ...]]] = [
+    ("spine", ("pelvis",)),
+    ("chest", ("spine", "pelvis")),
+    ("head", ("neck", "chest", "spine")),
+    ("upper_arm.L", ("shoulder.L", "clavicle.L", "chest")),
+    ("lower_arm.L", ("upper_arm.L",)),
+    ("hand.L", ("lower_arm.L",)),
+    ("weapon_socket_l", ("hand.L",)),
+    ("upper_arm.R", ("shoulder.R", "clavicle.R", "chest")),
+    ("lower_arm.R", ("upper_arm.R",)),
+    ("hand.R", ("lower_arm.R",)),
+    ("weapon_socket_r", ("hand.R",)),
+    ("thigh.L", ("pelvis",)),
+    ("shin.L", ("thigh.L",)),
+    ("foot.L", ("shin.L",)),
+    ("thigh.R", ("pelvis",)),
+    ("shin.R", ("thigh.R",)),
+    ("foot.R", ("shin.R",)),
+]
+EXPECTED_COMBAT_BONE_COUNT = 28
+MIN_ALBEDO_STD_DEV = 0.035
+GROUND_PIVOT_TOL_M = 0.015
+
+# Small anatomical/minor non-body materials allowed without a baseColorTexture
+NON_PRIMARY_MAT_NAMES = {
+    "teeth", "mouth", "tongue", "teeth__nor2_tga", "eyelash", "cornea",
+    "dagger_weapons_0_001_2", "cristal.001", "edges.001",
+}
+STRAY_PEDESTAL_NAME_RE = re.compile(
+    r"(?:^|[\s._-])(mat_circle|icosphere|plane|pedestal|plinth|diorama_base|floor_disc)(?:$|[\s._\d-])",
+    re.IGNORECASE,
+)
 
 COMPONENT_FMT = {
     5120: ("b", 1),  # BYTE
@@ -120,7 +165,6 @@ def read_accessor(gltf: dict, bin_chunk: bytes, acc_idx: int):
 
 
 def mat4_mul(a, b):
-    # Column-major 4x4 matrix multiplication (glTF convention)
     res = [0.0] * 16
     for col in range(4):
         for row in range(4):
@@ -165,7 +209,6 @@ def compute_node_world_matrices(gltf: dict):
     for idx, n in enumerate(nodes):
         for ch in n.get("children", []):
             parents[ch] = idx
-    ident = [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
     cache = {}
 
     def get_world(i):
@@ -181,14 +224,315 @@ def compute_node_world_matrices(gltf: dict):
 
     for idx in range(len(nodes)):
         get_world(idx)
-    return cache
+    return cache, parents
+
+
+def _paeth(a: int, b: int, c: int) -> int:
+    p = a + b - c
+    pa = abs(p - a)
+    pb = abs(p - b)
+    pc = abs(p - c)
+    if pa <= pb and pa <= pc:
+        return a
+    if pb <= pc:
+        return b
+    return c
+
+
+def decode_png_downsampled(raw: bytes, max_dim: int = 128) -> Optional[Tuple[int, int, bytearray]]:
+    """Pure-Python PNG decoder returning a compact RGB bytearray (<= max_dim per side)."""
+    if len(raw) < 24 or raw[:8] != b"\x89PNG\r\n\x1a\n":
+        return None
+    pos = 8
+    width = height = bit_depth = color_type = interlace = 0
+    palette = b""
+    idat_parts = []
+    while pos + 8 <= len(raw):
+        clen, ctype = struct.unpack_from(">I4s", raw, pos)
+        pos += 8
+        cdata = raw[pos : pos + clen]
+        pos += clen + 4
+        if ctype == b"IHDR":
+            width, height, bit_depth, color_type, _comp, _filt, interlace = struct.unpack(">IIBBBBB", cdata)
+        elif ctype == b"PLTE":
+            palette = cdata
+        elif ctype == b"IDAT":
+            idat_parts.append(cdata)
+        elif ctype == b"IEND":
+            break
+    if width <= 0 or height <= 0 or interlace != 0 or bit_depth not in (8, 16):
+        return None
+    ch_map = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}
+    n_ch = ch_map.get(color_type)
+    if n_ch is None:
+        return None
+    bpp = n_ch * (2 if bit_depth == 16 else 1)
+    stride = width * bpp
+    try:
+        decomp = zlib.decompress(b"".join(idat_parts))
+    except Exception:
+        return None
+    expected = height * (1 + stride)
+    if len(decomp) < expected:
+        return None
+
+    step_x = max(1, (width + max_dim - 1) // max_dim)
+    step_y = max(1, (height + max_dim - 1) // max_dim)
+    out_w = (width + step_x - 1) // step_x
+    out_h = (height + step_y - 1) // step_y
+    out_rgb = bytearray(out_w * out_h * 3)
+
+    prev = bytearray(stride)
+    cur = bytearray(stride)
+    src_off = 0
+    out_row = 0
+    bytes_per_sample = 2 if bit_depth == 16 else 1
+
+    for y in range(height):
+        ftype = decomp[src_off]
+        src_off += 1
+        row_slice = decomp[src_off : src_off + stride]
+        src_off += stride
+        if ftype == 0:
+            cur[:] = row_slice
+        elif ftype == 1:
+            for i in range(bpp):
+                cur[i] = row_slice[i]
+            for i in range(bpp, stride):
+                cur[i] = (row_slice[i] + cur[i - bpp]) & 0xFF
+        elif ftype == 2:
+            for i in range(stride):
+                cur[i] = (row_slice[i] + prev[i]) & 0xFF
+        elif ftype == 3:
+            for i in range(bpp):
+                cur[i] = (row_slice[i] + (prev[i] >> 1)) & 0xFF
+            for i in range(bpp, stride):
+                cur[i] = (row_slice[i] + ((cur[i - bpp] + prev[i]) >> 1)) & 0xFF
+        elif ftype == 4:
+            for i in range(bpp):
+                cur[i] = (row_slice[i] + _paeth(0, prev[i], 0)) & 0xFF
+            for i in range(bpp, stride):
+                cur[i] = (row_slice[i] + _paeth(cur[i - bpp], prev[i], prev[i - bpp])) & 0xFF
+        else:
+            cur[:] = row_slice
+
+        if y % step_y == 0 and out_row < out_h:
+            dst_base = out_row * out_w * 3
+            ox = 0
+            for x in range(0, width, step_x):
+                px = x * bpp
+                if color_type in (2, 6):
+                    r = cur[px]
+                    g = cur[px + bytes_per_sample]
+                    b = cur[px + 2 * bytes_per_sample]
+                elif color_type in (0, 4):
+                    r = g = b = cur[px]
+                elif color_type == 3 and palette:
+                    pi = cur[px] * 3
+                    r = palette[pi] if pi + 2 < len(palette) else 128
+                    g = palette[pi + 1] if pi + 2 < len(palette) else 128
+                    b = palette[pi + 2] if pi + 2 < len(palette) else 128
+                else:
+                    r = g = b = 255
+                di = dst_base + ox * 3
+                out_rgb[di] = r
+                out_rgb[di + 1] = g
+                out_rgb[di + 2] = b
+                ox += 1
+            out_row += 1
+        prev, cur = cur, prev
+
+    return out_w, out_h, out_rgb
+
+
+def render_ortho_256_albedo_metrics(
+    prim_batches: List[dict],
+    min_x: float,
+    max_x: float,
+    min_y: float,
+    max_y: float,
+    decoded_images: Dict[int, Tuple[int, int, bytearray]],
+) -> dict:
+    """
+    Rasterizes a 256x256 front-facing orthographic Z-buffered preview across all primitives.
+    Computes:
+      - albedo_std_dev: RGB standard deviation across non-background pixels (unlit sampled albedo)
+      - lit_std_dev: RGB standard deviation across non-background directional-lit preview pixels
+      - coverage_pct: non-background silhouette coverage of the 256x256 viewport
+    """
+    W = 256
+    H = 256
+    size_n = W * H
+    zbuf = [-1e9] * size_n
+    alb_r = [0.0] * size_n
+    alb_g = [0.0] * size_n
+    alb_b = [0.0] * size_n
+    lit_r = [0.0] * size_n
+    lit_g = [0.0] * size_n
+    lit_b = [0.0] * size_n
+
+    span_x = max(0.05, max_x - min_x)
+    span_y = max(0.05, max_y - min_y)
+    scale = (230.0) / max(span_x, span_y)
+    cx = 0.5 * (min_x + max_x)
+    cy = 0.5 * (min_y + max_y)
+    inv_255 = 1.0 / 255.0
+
+    # Key directional light from front-top-right (normalized)
+    lx, ly, lz = 0.36, 0.52, 0.774
+
+    def _sample_tex(tex_data, u: float, v: float, bcf):
+        if tex_data is None:
+            return bcf[0], bcf[1], bcf[2]
+        tw, th, buf = tex_data
+        uu = u - math.floor(u)
+        vv = v - math.floor(v)
+        tx = min(tw - 1, max(0, int(uu * tw)))
+        ty = min(th - 1, max(0, int(vv * th)))
+        idx3 = (ty * tw + tx) * 3
+        return (
+            buf[idx3] * inv_255 * bcf[0],
+            buf[idx3 + 1] * inv_255 * bcf[1],
+            buf[idx3 + 2] * inv_255 * bcf[2],
+        )
+
+    for batch in prim_batches:
+        pos = batch["pos"]
+        uvs = batch["uv"]
+        idxs = batch["indices"]
+        bcf = batch["base_color_factor"]
+        img_idx = batch["img_idx"]
+        tex_data = decoded_images.get(img_idx) if img_idx is not None else None
+        has_uv = uvs is not None and len(uvs) == len(pos)
+
+        for t in range(0, len(idxs) - 2, 3):
+            i0, i1, i2 = idxs[t], idxs[t + 1], idxs[t + 2]
+            p0 = pos[i0]
+            p1 = pos[i1]
+            p2 = pos[i2]
+
+            # Face normal for simple directional Lambertian lit preview
+            e1x, e1y, e1z = p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]
+            e2x, e2y, e2z = p2[0] - p0[0], p2[1] - p0[1], p2[2] - p0[2]
+            nx = e1y * e2z - e1z * e2y
+            ny = e1z * e2x - e1x * e2z
+            nz = e1x * e2y - e1y * e2x
+            nlen = math.sqrt(nx * nx + ny * ny + nz * nz)
+            if nlen > 1e-8:
+                ndotl = abs((nx * lx + ny * ly + nz * lz) / nlen)
+            else:
+                ndotl = 0.65
+            shade = 0.35 + 0.65 * ndotl
+
+            sx0 = (p0[0] - cx) * scale + 128.0
+            sy0 = 128.0 - (p0[1] - cy) * scale
+            sx1 = (p1[0] - cx) * scale + 128.0
+            sy1 = 128.0 - (p1[1] - cy) * scale
+            sx2 = (p2[0] - cx) * scale + 128.0
+            sy2 = 128.0 - (p2[1] - cy) * scale
+
+            bx0 = max(0, int(min(sx0, sx1, sx2)))
+            bx1 = min(W - 1, int(max(sx0, sx1, sx2)))
+            by0 = max(0, int(min(sy0, sy1, sy2)))
+            by1 = min(H - 1, int(max(sy0, sy1, sy2)))
+            if bx0 > bx1 or by0 > by1:
+                continue
+
+            # Fast path for sub-pixel or 1x1 triangles (majority of high-poly meshes)
+            if bx0 == bx1 and by0 == by1:
+                zc = (p0[2] + p1[2] + p2[2]) * 0.3333333
+                pidx = by0 * W + bx0
+                if zc > zbuf[pidx]:
+                    zbuf[pidx] = zc
+                    if has_uv:
+                        u0, v0 = uvs[i0]
+                        u1, v1 = uvs[i1]
+                        u2, v2 = uvs[i2]
+                        r, g, b = _sample_tex(tex_data, (u0 + u1 + u2) * 0.3333333, (v0 + v1 + v2) * 0.3333333, bcf)
+                    else:
+                        r, g, b = bcf[0], bcf[1], bcf[2]
+                    alb_r[pidx], alb_g[pidx], alb_b[pidx] = r, g, b
+                    lit_r[pidx], lit_g[pidx], lit_b[pidx] = r * shade, g * shade, b * shade
+                continue
+
+            denom = (sy1 - sy2) * (sx0 - sx2) + (sx2 - sx1) * (sy0 - sy2)
+            if abs(denom) < 1e-6:
+                continue
+            inv_denom = 1.0 / denom
+            u0, v0 = uvs[i0] if has_uv else (0.0, 0.0)
+            u1, v1 = uvs[i1] if has_uv else (0.0, 0.0)
+            u2, v2 = uvs[i2] if has_uv else (0.0, 0.0)
+            z0, z1, z2 = p0[2], p1[2], p2[2]
+
+            for py in range(by0, by1 + 1):
+                pyc = py + 0.5
+                row_off = py * W
+                for px in range(bx0, bx1 + 1):
+                    pxc = px + 0.5
+                    w0 = ((sy1 - sy2) * (pxc - sx2) + (sx2 - sx1) * (pyc - sy2)) * inv_denom
+                    if w0 < -1e-4:
+                        continue
+                    w1 = ((sy2 - sy0) * (pxc - sx2) + (sx0 - sx2) * (pyc - sy2)) * inv_denom
+                    if w1 < -1e-4:
+                        continue
+                    w2 = 1.0 - w0 - w1
+                    if w2 < -1e-4:
+                        continue
+                    zp = w0 * z0 + w1 * z1 + w2 * z2
+                    pidx = row_off + px
+                    if zp > zbuf[pidx]:
+                        zbuf[pidx] = zp
+                        if has_uv:
+                            r, g, b = _sample_tex(tex_data, w0 * u0 + w1 * u1 + w2 * u2, w0 * v0 + w1 * v1 + w2 * v2, bcf)
+                        else:
+                            r, g, b = bcf[0], bcf[1], bcf[2]
+                        alb_r[pidx], alb_g[pidx], alb_b[pidx] = r, g, b
+                        lit_r[pidx], lit_g[pidx], lit_b[pidx] = r * shade, g * shade, b * shade
+
+    # Compute RGB standard deviation over all non-background foreground pixels
+    fg_n = 0
+    sr = sg = sb = 0.0
+    sr2 = sg2 = sb2 = 0.0
+    lr = lg = lb = 0.0
+    lr2 = lg2 = lb2 = 0.0
+    for i in range(size_n):
+        if zbuf[i] <= -1e8:
+            continue
+        fg_n += 1
+        r, g, b = alb_r[i], alb_g[i], alb_b[i]
+        sr += r; sg += g; sb += b
+        sr2 += r * r; sg2 += g * g; sb2 += b * b
+        r2, g2, b2 = lit_r[i], lit_g[i], lit_b[i]
+        lr += r2; lg += g2; lb += b2
+        lr2 += r2 * r2; lg2 += g2 * g2; lb2 += b2 * b2
+
+    if fg_n < 16:
+        return {"fg_pixels": fg_n, "coverage_pct": 0.0, "albedo_std_dev": 0.0, "lit_std_dev": 0.0}
+
+    inv_n = 1.0 / fg_n
+    var_r = max(0.0, sr2 * inv_n - (sr * inv_n) ** 2)
+    var_g = max(0.0, sg2 * inv_n - (sg * inv_n) ** 2)
+    var_b = max(0.0, sb2 * inv_n - (sb * inv_n) ** 2)
+    albedo_std = math.sqrt((var_r + var_g + var_b) / 3.0)
+
+    lvar_r = max(0.0, lr2 * inv_n - (lr * inv_n) ** 2)
+    lvar_g = max(0.0, lg2 * inv_n - (lg * inv_n) ** 2)
+    lvar_b = max(0.0, lb2 * inv_n - (lb * inv_n) ** 2)
+    lit_std = math.sqrt((lvar_r + lvar_g + lvar_b) / 3.0)
+
+    return {
+        "fg_pixels": fg_n,
+        "coverage_pct": round(100.0 * fg_n / size_n, 2),
+        "albedo_std_dev": round(albedo_std, 4),
+        "lit_std_dev": round(lit_std, 4),
+        "albedo_mean_rgb": [round(sr * inv_n, 3), round(sg * inv_n, 3), round(sb * inv_n, 3)],
+    }
 
 
 def find_loose_islands(positions, indices):
     n = len(positions)
     if n == 0 or not indices:
         return []
-    # Quantize vertex positions to 1mm grid so UV-split seams stay welded as one topological island
     pos_to_canon = {}
     v_to_canon = [0] * n
     for i, (x, y, z) in enumerate(positions):
@@ -248,21 +592,76 @@ def audit_character_glb(glb_path: str, strict_materials: bool = False) -> dict:
     is_quadruped = fname in QUADRUPED_FILES
     is_static_statue = fname in STATIC_STATUE_FILES
     gltf, bin_chunk = load_glb(glb_path)
-    world_mats = compute_node_world_matrices(gltf)
+    world_mats, node_parents = compute_node_world_matrices(gltf)
     nodes = gltf.get("nodes", [])
     meshes = gltf.get("meshes", [])
     skins = gltf.get("skins", [])
     materials = gltf.get("materials", [])
+    textures = gltf.get("textures", [])
+    images = gltf.get("images", [])
+    buffer_views = gltf.get("bufferViews", [])
 
-    # Collect bones
+    # Collect bones and node-index lookup for hierarchy checks
     bone_names = set()
+    bone_name_to_node = {}
     for sk in skins:
         for j in sk.get("joints", []):
             if j < len(nodes):
-                bone_names.add(nodes[j].get("name", ""))
+                bname = nodes[j].get("name", "")
+                bone_names.add(bname)
+                bone_name_to_node[bname] = j
+
+    # Stray pedestal / Mat_Circle / Icosphere / Plane node/mesh/material scan
+    stray_pedestal_names = []
+    for n in nodes:
+        nm = n.get("name", "")
+        if STRAY_PEDESTAL_NAME_RE.search(nm):
+            stray_pedestal_names.append(f"node:{nm}")
+    for m in meshes:
+        nm = m.get("name", "")
+        if STRAY_PEDESTAL_NAME_RE.search(nm):
+            stray_pedestal_names.append(f"mesh:{nm}")
+    for m in materials:
+        nm = m.get("name", "")
+        if STRAY_PEDESTAL_NAME_RE.search(nm):
+            stray_pedestal_names.append(f"mat:{nm}")
+
+    # Resolve material -> (img_idx, baseColorFactor) and decode referenced baseColorTexture PNGs
+    mat_bct_img: Dict[int, Optional[int]] = {}
+    mat_bcf: Dict[int, List[float]] = {}
+    referenced_img_indices = set()
+    for m_i, m in enumerate(materials):
+        pbr = m.get("pbrMetallicRoughness", {})
+        bc = pbr.get("baseColorFactor", [1.0, 1.0, 1.0, 1.0])
+        mat_bcf[m_i] = [float(bc[0]), float(bc[1]), float(bc[2])]
+        bct = pbr.get("baseColorTexture")
+        img_idx = None
+        if isinstance(bct, dict) and bct.get("index") is not None:
+            t_idx = bct["index"]
+            if 0 <= t_idx < len(textures):
+                src = textures[t_idx].get("source")
+                if src is not None and 0 <= src < len(images):
+                    img_idx = src
+                    referenced_img_indices.add(src)
+        mat_bct_img[m_i] = img_idx
+
+    decoded_images: Dict[int, Tuple[int, int, bytearray]] = {}
+    for img_idx in referenced_img_indices:
+        im = images[img_idx]
+        bv_idx = im.get("bufferView")
+        if bv_idx is not None and 0 <= bv_idx < len(buffer_views):
+            bv = buffer_views[bv_idx]
+            boff = bv.get("byteOffset", 0)
+            blen = bv.get("byteLength", 0)
+            raw_img = bin_chunk[boff : boff + blen]
+            if im.get("mimeType") == "image/png" or raw_img[:8] == b"\x89PNG\r\n\x1a\n":
+                dec = decode_png_downsampled(raw_img, max_dim=128)
+                if dec is not None:
+                    decoded_images[img_idx] = dec
 
     all_positions = []
     all_indices = []
+    prim_batches = []
     nan_weights = 0
     bad_weight_sums = 0
     total_weighted_verts = 0
@@ -279,13 +678,26 @@ def audit_character_glb(glb_path: str, strict_materials: bool = False) -> dict:
                 continue
             base_v = len(all_positions)
             raw_pos = read_accessor(gltf, bin_chunk, attrs["POSITION"])
-            for p in raw_pos:
-                all_positions.append(transform_point(wmat, p))
+            xformed_pos = [transform_point(wmat, p) for p in raw_pos]
+            all_positions.extend(xformed_pos)
             if "indices" in prim:
                 raw_idx = read_accessor(gltf, bin_chunk, prim["indices"])
                 all_indices.extend(base_v + i for i in raw_idx)
+                local_idx = list(raw_idx)
             else:
-                all_indices.extend(range(base_v, base_v + len(raw_pos)))
+                local_idx = list(range(len(raw_pos)))
+                all_indices.extend(base_v + i for i in local_idx)
+
+            uvs = read_accessor(gltf, bin_chunk, attrs["TEXCOORD_0"]) if "TEXCOORD_0" in attrs else None
+            mat_idx = prim.get("material", -1)
+            prim_batches.append({
+                "pos": xformed_pos,
+                "uv": uvs,
+                "indices": local_idx,
+                "base_color_factor": mat_bcf.get(mat_idx, [1.0, 1.0, 1.0]),
+                "img_idx": mat_bct_img.get(mat_idx),
+            })
+
             if "WEIGHTS_0" in attrs:
                 weights = read_accessor(gltf, bin_chunk, attrs["WEIGHTS_0"])
                 total_weighted_verts += len(weights)
@@ -302,11 +714,12 @@ def audit_character_glb(glb_path: str, strict_materials: bool = False) -> dict:
 
     if not all_positions:
         violations.append("EMPTY_MESH")
-        return {"file": fname, "pass": False, "violations": violations, "warnings": warnings}
+        return {"file": fname, "pass": False, "violations": violations, "warnings": warnings, "metrics": {}}
 
     xs = [p[0] for p in all_positions]
     ys = [p[1] for p in all_positions]
     zs = [p[2] for p in all_positions]
+    min_x, max_x = min(xs), max(xs)
     min_y, max_y = min(ys), max(ys)
     height = max(0.001, max_y - min_y)
 
@@ -319,15 +732,15 @@ def audit_character_glb(glb_path: str, strict_materials: bool = False) -> dict:
             return 0.0, 0.0, 0.0
         px = [p[0] for p in pts]
         pz = [p[2] for p in pts]
-        cx = 0.5 * (min(px) + max(px))
-        cz = 0.5 * (min(pz) + max(pz))
-        max_r = max(math.hypot(p[0] - cx, p[2] - cz) for p in pts)
+        cx_ = 0.5 * (min(px) + max(px))
+        cz_ = 0.5 * (min(pz) + max(pz))
+        max_r = max(math.hypot(p[0] - cx_, p[2] - cz_) for p in pts)
         return max_r, max(px) - min(px), max(pz) - min(pz)
 
     r_foot, foot_sx, foot_sz = xz_radius_and_span(foot_pts)
     r_ankle, ankle_sx, ankle_sz = xz_radius_and_span(ankle_pts)
 
-    # Loose island pedestal check: detect flat circular/box floor plinths (min_y near 0, low height, wide footprint)
+    # Loose island pedestal check
     islands = find_loose_islands(all_positions, all_indices)
     pedestal_islands = []
     for isl in islands:
@@ -344,7 +757,9 @@ def audit_character_glb(glb_path: str, strict_materials: bool = False) -> dict:
         ):
             pedestal_islands.append(isl)
 
-    # Hard pedestal check for humanoids: detect flared plinth (r_foot >> r_ankle) or loose floor plinth
+    if stray_pedestal_names:
+        violations.append(f"STRAY_PEDESTAL_OBJECT_OR_MATERIAL: {stray_pedestal_names}")
+
     if not is_quadruped:
         if pedestal_islands:
             violations.append(
@@ -356,29 +771,47 @@ def audit_character_glb(glb_path: str, strict_materials: bool = False) -> dict:
                 f"FUSED_FLOOR_PEDESTAL: r_foot={r_foot:.3f}m (span={foot_sx:.3f}x{foot_sz:.3f}m, r_ankle={r_ankle:.3f}m, ratio={foot_to_ankle_ratio:.2f})"
             )
 
-    # Hard ground-pivot check: soles must sit at y = 0.00m (within [-0.08, +0.08])
-    if abs(min_y) > 0.08:
-        violations.append(f"BAD_GROUND_PIVOT: min_y={min_y:.4f}m (expected [-0.08, 0.08])")
+    # Tightened ground-pivot check: soles must sit in [-0.015, +0.015]
+    if min_y < -GROUND_PIVOT_TOL_M or min_y > GROUND_PIVOT_TOL_M:
+        violations.append(
+            f"BAD_GROUND_PIVOT: min_y={min_y:+.4f}m (expected [{-GROUND_PIVOT_TOL_M:+.3f}, {GROUND_PIVOT_TOL_M:+.3f}])"
+        )
 
-    # Skeleton & weights checks
-    missing_bones = []
+    # 28-bone combat rig hierarchy & weights checks
+    broken_hierarchy = []
     if not is_quadruped and not is_static_statue:
         missing_bones = sorted(REQUIRED_COMBAT_BONES - bone_names)
         if missing_bones:
             violations.append(f"MISSING_BONES: {missing_bones}")
+        if len(bone_names) != EXPECTED_COMBAT_BONE_COUNT:
+            violations.append(
+                f"COMBAT_RIG_BONE_COUNT_MISMATCH: bones={len(bone_names)} (expected {EXPECTED_COMBAT_BONE_COUNT})"
+            )
+        # Verify parent-child bone ancestry
+        for child_b, valid_ancestors in REQUIRED_BONE_ANCESTORS:
+            if child_b not in bone_name_to_node:
+                continue
+            cur_idx = bone_name_to_node[child_b]
+            anc_names = set()
+            hop = 0
+            while cur_idx in node_parents and hop < 12:
+                cur_idx = node_parents[cur_idx]
+                anc_names.add(nodes[cur_idx].get("name", ""))
+                hop += 1
+            if not any(va in anc_names for va in valid_ancestors):
+                broken_hierarchy.append(f"{child_b}->expected({ '/'.join(valid_ancestors) })")
+        if broken_hierarchy:
+            violations.append(f"BROKEN_28BONE_HIERARCHY: {broken_hierarchy}")
+
     if nan_weights > 0:
         violations.append(f"NAN_VERTEX_WEIGHTS: {nan_weights}")
     if bad_weight_sums > max(5, int(total_weighted_verts * 0.005)):
         violations.append(f"UNNORMALIZED_WEIGHTS: {bad_weight_sums}/{total_weighted_verts}")
 
-    # Material checks (emissive / dark-metallic / texture integrity)
-    # Gate 1A: Primary character body/armor materials MUST have valid baseColorTexture + embedded image data
-    # (prevents pure-white untextured mannequin regressions like char_harlan_wycliffe.glb!)
+    # Material texture binding checks (baseColorTexture != null on every primary body/armor material)
     emissive_mats = []
     dark_glossy_mats = []
-    untextured_white_mats = []
-    images = gltf.get("images", [])
-    textures = gltf.get("textures", [])
+    missing_bct_mats = []
     textured_mat_count = 0
     for m_i, m in enumerate(materials):
         mname = m.get("name", f"mat_{m_i}")
@@ -390,31 +823,50 @@ def audit_character_glb(glb_path: str, strict_materials: bool = False) -> dict:
         bc = pbr.get("baseColorFactor", [1.0, 1.0, 1.0, 1.0])
         met = pbr.get("metallicFactor", 1.0)
         rgh = pbr.get("roughnessFactor", 1.0)
-        luma = 0.2126 * bc[0] + 0.7152 * bc[1] + 0.722 * 0.0 + 0.0722 * bc[2]
+        luma = 0.2126 * bc[0] + 0.7152 * bc[1] + 0.0722 * bc[2]
         bct = pbr.get("baseColorTexture")
-        if bct is not None and "index" in bct:
+        if isinstance(bct, dict) and bct.get("index") is not None:
             t_idx = bct["index"]
             if 0 <= t_idx < len(textures):
                 src_idx = textures[t_idx].get("source")
                 if src_idx is not None and 0 <= src_idx < len(images):
-                    textured_mat_count += 1
-                    im_mime = images[src_idx].get("mimeType", "")
+                    im = images[src_idx]
+                    bv_idx = im.get("bufferView")
+                    has_bytes = (
+                        bv_idx is not None
+                        and 0 <= bv_idx < len(buffer_views)
+                        and buffer_views[bv_idx].get("byteLength", 0) > 0
+                    )
+                    if not has_bytes:
+                        missing_bct_mats.append(f"{mname}(empty_bufferView)")
+                    else:
+                        textured_mat_count += 1
+                    im_mime = im.get("mimeType", "")
                     if im_mime == "image/webp":
                         violations.append(f"UNSUPPORTED_WEBP_TEXTURE: mat={mname} img={src_idx}")
                 else:
-                    untextured_white_mats.append(f"{mname}(broken_source)")
+                    missing_bct_mats.append(f"{mname}(broken_source)")
             else:
-                untextured_white_mats.append(f"{mname}(bad_tex_idx)")
+                missing_bct_mats.append(f"{mname}(bad_tex_idx)")
         else:
-            if luma > 0.85 and mname.lower() not in ("teeth", "mouth", "dagger_weapons_0_001_2"):
-                untextured_white_mats.append(f"{mname}(white_no_tex)")
+            if mname.lower() not in NON_PRIMARY_MAT_NAMES:
+                missing_bct_mats.append(f"{mname}(null_baseColorTexture)")
         if (met > 0.75 and rgh < 0.28) or (met > 0.75 and luma < 0.06):
             dark_glossy_mats.append({"name": mname, "metallic": met, "roughness": rgh, "luma": round(luma, 4)})
 
-    if untextured_white_mats:
-        violations.append(f"UNTEXTURED_WHITE_MATERIAL: {untextured_white_mats}")
-    if len(materials) > 0 and textured_mat_count == 0 and fname != "char_blackthorne_crossbow.glb":
+    if missing_bct_mats:
+        violations.append(f"MISSING_PRIMARY_BASE_COLOR_TEXTURE: {missing_bct_mats}")
+    if len(materials) > 0 and textured_mat_count == 0:
         violations.append(f"ZERO_TEXTURED_MATERIALS: 0/{len(materials)} materials have valid baseColorTexture")
+
+    # 256x256 orthographic lit/albedo preview check (albedo_std_dev >= 0.035)
+    ortho = render_ortho_256_albedo_metrics(
+        prim_batches, min_x, max_x, min_y, max_y, decoded_images
+    )
+    if ortho["albedo_std_dev"] < MIN_ALBEDO_STD_DEV:
+        violations.append(
+            f"LOW_ALBEDO_STD_DEV_WHITE_CLAY: albedo_std_dev={ortho['albedo_std_dev']:.4f} < {MIN_ALBEDO_STD_DEV:.3f} (mean_rgb={ortho.get('albedo_mean_rgb')}, lit_std={ortho['lit_std_dev']:.4f})"
+        )
 
     if emissive_mats:
         msg = f"EMISSIVE_MATERIAL_IN_GLB: {emissive_mats}"
@@ -441,6 +893,11 @@ def audit_character_glb(glb_path: str, strict_materials: bool = False) -> dict:
             "r_ankle_m": round(r_ankle, 4),
             "loose_islands": len(islands),
             "pedestal_islands": len(pedestal_islands),
+            "textured_materials": textured_mat_count,
+            "total_materials": len(materials),
+            "albedo_std_dev": ortho["albedo_std_dev"],
+            "lit_std_dev": ortho["lit_std_dev"],
+            "ortho_coverage_pct": ortho["coverage_pct"],
             "emissive_materials": len(emissive_mats),
             "dark_glossy_materials": len(dark_glossy_mats),
         },
@@ -450,8 +907,29 @@ def audit_character_glb(glb_path: str, strict_materials: bool = False) -> dict:
 def main():
     args = sys.argv[1:]
     strict_mat = "--strict" in args
-    as_json = "--json" in args
-    paths = [a for a in args if not a.startswith("--")]
+    json_out_path = None
+    as_json_stdout = False
+    paths = []
+
+    i = 0
+    while i < len(args):
+        a = args[i]
+        if a == "--json":
+            if i + 1 < len(args) and not args[i + 1].startswith("--"):
+                json_out_path = args[i + 1]
+                i += 2
+            else:
+                as_json_stdout = True
+                i += 1
+        elif a.startswith("--json="):
+            json_out_path = a.split("=", 1)[1]
+            i += 1
+        elif not a.startswith("--"):
+            paths.append(a)
+            i += 1
+        else:
+            i += 1
+
     if not paths:
         if os.path.isdir(CHAR_DIR):
             paths = [
@@ -459,6 +937,7 @@ def main():
                 for f in sorted(os.listdir(CHAR_DIR))
                 if f.lower().endswith(".glb")
             ]
+
     results = [audit_character_glb(p, strict_materials=strict_mat) for p in paths]
     passed = sum(1 for r in results if r["pass"])
     failed = len(results) - passed
@@ -470,7 +949,13 @@ def main():
         "all_pass": failed == 0,
         "results": results,
     }
-    if as_json:
+
+    if json_out_path:
+        os.makedirs(os.path.dirname(os.path.abspath(json_out_path)), exist_ok=True)
+        with open(json_out_path, "w", encoding="utf-8") as fh:
+            json.dump(summary, fh, indent=2)
+
+    if as_json_stdout:
         print(json.dumps(summary, indent=2))
     else:
         print(f"=== verify_mesh_and_rig_audit.py: {passed}/{len(results)} PASS, {failed} FAIL ===")
@@ -478,9 +963,9 @@ def main():
             m = r["metrics"]
             status = "PASS" if r["pass"] else "FAIL"
             print(
-                f"[{status}] {r['file']:34s} | h={m['height_m']:.2f}m | r_foot={m['r_foot_m']:.3f}m "
-                f"(ankle={m['r_ankle_m']:.3f}m) | bones={m['bones']:2d} | isl={m['loose_islands']:2d} "
-                f"| emis={m['emissive_materials']} | metal_warn={m['dark_glossy_materials']}"
+                f"[{status}] {r['file']:34s} | h={m.get('height_m', 0.0):.2f}m | min_y={m.get('min_y_m', 0.0):+.4f}m "
+                f"| bones={m.get('bones', 0):2d} | tex={m.get('textured_materials', 0)}/{m.get('total_materials', 0)} "
+                f"| alb_sd={m.get('albedo_std_dev', 0.0):.4f} | lit_sd={m.get('lit_std_dev', 0.0):.4f}"
             )
             for v in r["violations"]:
                 print(f"       VIOLATION: {v}")

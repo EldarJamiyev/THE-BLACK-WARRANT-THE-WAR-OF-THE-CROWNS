@@ -3,6 +3,10 @@
     {
       "matcher": "edit_file|write_file",
       "command": "python tools/hooks/block_banned_hacks.py"
+    },
+    {
+      "matcher": "edit_file|write_file",
+      "command": "python tools/hooks/verify_no_stubs.py --hook-pretool"
     }
   ],
   "PostToolUse": [
