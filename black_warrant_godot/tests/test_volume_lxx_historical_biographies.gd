@@ -36,7 +36,7 @@ func _archive_card(card_id: String) -> Dictionary:
 
 func test_six_existing_dossiers_receive_expanded_biographies_without_identity_replacement() -> void:
 	assert_eq(Vault.characters.size(), 134, "Volume LXX must not add a runtime character.")
-	assert_eq(Vault.story_cards.size(), 1099, "The four public historical records extend the combined Archive to 1,098 cards.")
+	assert_eq(Vault.story_cards.size(), 1099, "The four public historical records plus Volume LXXI extend the combined Archive to 1,099 cards.")
 	for character_id_v: Variant in EXPECTED_PRIMARY_RECORDS.keys():
 		var character_id: String = str(character_id_v)
 		assert_true(Vault.characters_by_id.has(character_id), "Existing character must remain registered: %s" % character_id)
