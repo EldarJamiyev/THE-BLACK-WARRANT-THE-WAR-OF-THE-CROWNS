@@ -66,10 +66,10 @@ The three military displays are demonstrations, not extra battles. Darius's thea
 
 | Campaign | Stage I | Stage II | Stage III |
 |---|---:|---:|---:|
-| **War of the Black Stair** | Day 35 — ultimatum | Day 41 — Frostgate battle | Day 48 — Greybridge siege battle |
-| **War of the Crown and the Compact** | Day 58 — Vael articles | Day 64 — Frostgate battle | Day 71 — seven-hundred-step parley |
-| **War of the Four Ledgers** | Day 82 — four manifests | Day 88 — Kraken's Reach convoy battle | Day 95 — Frostgate Exchange settlement |
-| **War of the Northern Pastures** | Day 107 — Four Wells demand | Day 114 — Eastwind battle | Day 121 — second Eastwind battle |
+| **War of the Black Stair** | Pre-opening stage 1 — ultimatum (former Day 35 label) | Pre-opening stage 2 — Frostgate battle (former Day 41 label) | Pre-opening stage 3 — Greybridge siege (former Day 48 label) |
+| **War of the Crown and the Compact** | Pre-opening stage 1 — Vael articles (former Day 58 label) | Pre-opening stage 2 — Frostgate battle (former Day 64 label) | Pre-opening stage 3 — seven-hundred-step parley (former Day 71 label) |
+| **War of the Four Ledgers** | Pre-opening stage 1 — four manifests (former Day 82 label) | Pre-opening stage 2 — Kraken's Reach convoy engagement (former Day 88 label) | Pre-opening stage 3 — Frostgate Exchange settlement (former Day 95 label) |
+| **War of the Northern Pastures** | Pre-opening stage 1 — Four Wells demand (former Day 107 label) | Pre-opening stage 2 — Eastwind battle (former Day 114 label) | Pre-opening stage 3 — second Eastwind battle (former Day 121 label) |
 
 These were former campaign-day trigger labels, not canon event dates. Their battle and parley scenes remain conditional pre-opening story alternatives at the named theatres; no stage waits for a post-opening player march and no battle result is predetermined.
 
@@ -104,7 +104,7 @@ The Ashen expeditionary host is a campaign-level field force, not the entire Ash
 
 ### Battles
 
-**Day 41 — First Blood at the Ashen Stair**
+**Pre-opening stage — First Blood at the Ashen Stair (former Day 41 label)**
 
 - Theatre: Frostgate Citadel and the Frostgate pass.
 - Field commander: Marshal Severan Korr.
@@ -114,7 +114,7 @@ The Ashen expeditionary host is a campaign-level field force, not the entire Ash
 - Formation composition: 42% infantry, 24% heavy assault infantry, 12% cavalry and 22% archers.
 - A Domain defeat can establish temporary Ashen occupation of the Domain holding. Victory updates the active formal war's battle score.
 
-**Day 48 — The Siege Lines Below Greybridge**
+**Pre-opening stage — The Siege Lines Below Greybridge (former Day 48 label)**
 
 - Theatre: Greybridge Bastion and its western supply crossing.
 - Field commander: Marshal Severan Korr.
@@ -141,7 +141,7 @@ The earlier 10,000-person coalition standoff at Frostgate Outer Hall remains a s
 
 ### Battle and parley
 
-**Day 64 — The Pike Wall at Frostgate**
+**Pre-opening stage — The Pike Wall at Frostgate (former Day 64 label)**
 
 - Theatre: Frostgate pass.
 - Field commander: Duke Roderic Vael.
@@ -152,7 +152,7 @@ The earlier 10,000-person coalition standoff at Frostgate Outer Hall remains a s
 
 This battle is against Roderic's claimant host. It is not a formal declaration of war against Queen Isolde, all Valedorn subjects or every Valedorn settlement. The claimant-host conflict has its own campaign ledger and tactical battle record, but does not grant automatic occupation title.
 
-**Day 71 — The Seven-Hundred-Step Parley**
+**Pre-opening stage — The Seven-Hundred-Step Parley (former Day 71 label)**
 
 - Theatre: Frostgate Outer Hall threshold.
 - Participants: Duke Roderic Vael and Grand Duke Eldar Garamov.
@@ -191,7 +191,7 @@ The insurer's policy, freight account and any general-average claim attach to th
 
 King Aldric III negotiates an armistice several months before his death on Campaign Day 1. It ends the general armed contest without declaring either doctrine legitimate. It does not automatically lift Elsbeth's restrictions, grant Hakon universal inspection authority, pay insurers, repair ships or settle civilian compensation. The war's open military phase is stopped; the cold peace remains dangerous.
 
-Aldric's death does not settle the dispute posthumously. He is not present in the Day 82–95 campaign and receives no scenes or actions after his established Day 1 death. Any coalition decision remains unresolved in pre-opening story alternatives; no posthumous Aldric action, later campaign scene or chosen outcome is asserted.
+Aldric's death ends the authored story. He is not present in the former Day-82–95 sequence and receives no scenes or actions after the Day 1 boundary. Any coalition decision remains unresolved in pre-opening story alternatives; no posthumous Aldric action or chosen outcome is asserted.
 
 ### The Eleven-Barge Manifest (former Day-82 stage label; pre-opening)
 
@@ -205,7 +205,7 @@ The 640 tonnes comprise Ashen Bell (60 tonnes, Hareth Venn), Measure's Due (58, 
 
 Hakon demands the Black Certificate; Eira Hald's pilot soundings and Freya Skarsdottir's repair list challenge the assumption that every registered hull is safe to sail. The player's options are independent pilot/hull inspection, a limited commercial escort that contests the monopoly, or suspension until tide, repair and crew records reconcile. A muster is not proof of readiness, and a detention is not proof of lawful seizure.
 
-**Implementation boundary:** Day 88 is a location-gated strategic CampaignState dispatch at Kraken's Reach. It is not a fabricated coastal Battle3D match; the current tactical arena set does not contain a coastal harbour. Do not route it to Greybridge, invent tactical casualties or treat the dispatch as a Garamov troop deployment. Its consequences are recorded as passage, cost, claims and route-flow decisions.
+**Retired implementation boundary:** the former Day-88 stage was designed as a strategic record at Kraken's Reach, not a coastal Battle3D match. It is not offered or resolved after Campaign Day 1. Preserve the distinction from Greybridge, do not invent tactical casualties or a Garamov troop deployment, and keep passage, cost, claims and route-flow choices conditional.
 
 ### The Four Signatures at Frostgate Exchange Yard (former Day-95 stage label; pre-opening)
 
@@ -237,7 +237,7 @@ Before the Campaign Day 1 opening, a sealed demand from Great Khan Arslan Temur 
 
 ### Battles
 
-**Day 114 — The Red Grass Field Clash at Eastwind Ridge**
+**Pre-opening stage — The Red Grass Field Clash at Eastwind Ridge (former Day 114 label)**
 
 - Theatre: Eastwind Ridge, the Steppe-owned forward signal fort in the Far Eastern Rim.
 - Commander: Khasar Tegin.
@@ -247,7 +247,7 @@ Before the Campaign Day 1 opening, a sealed demand from Great Khan Arslan Temur 
 - Formation composition: 8% infantry, 6% heavy infantry, 56% cavalry and 30% archers.
 - A Domain victory can establish temporary occupation of the Steppe-owned Eastwind Ridge fort. A later Domain defeat can return the relay to Steppe control; the engine avoids allocating a second occupation garrison to a fort already held by the Domain.
 
-**Day 121 — The Second Spear at Eastwind**
+**Pre-opening stage — The Second Spear at Eastwind (former Day 121 label)**
 
 - Theatre: Eastwind Ridge and its Steppe relay fort.
 - Commander: Great Khan Arslan Temur.
