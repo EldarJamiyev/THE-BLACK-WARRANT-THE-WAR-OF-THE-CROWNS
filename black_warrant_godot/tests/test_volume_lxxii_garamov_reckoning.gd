@@ -54,7 +54,7 @@ func test_volume_lxxii_preserves_the_warden_gate_and_historical_state() -> void:
 	assert_true(entry.contains("two-source"))
 	assert_true(entry.contains("survives"))
 	assert_true(entry.contains("Day 1"))
-	assert_true(entry.contains("Day 32"))
+	assert_true(entry.contains("Day-32"))
 	assert_eq(CampaignState.SAVE_VERSION, 6)
 	var campaign_source: String = FileAccess.get_file_as_string("res://scripts/campaign_state.gd")
 	assert_false(campaign_source.to_lower().contains("volume_lxxii"), "No new campaign controller or chain is permitted.")
