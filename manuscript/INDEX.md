@@ -138,3 +138,8 @@ The source audit has identified 98 Part I files with 96 distinct legacy numeric 
 ## Supplemental nine-character campaign story — Volume LXV
 
 - [**Volume LXV — The Things a Title Cannot Decide**](./character-development/expanded-journeys/65-the-things-a-title-cannot-decide.md): nine three-stage, location-gated stories for Torsten Frostmane, Hakon Strom, Verena Bargewell, Brennan Oakhart, Rowena Briar, Edwyn Marr, Helena of Veyrmark, Mira Solen and Gideon of the River Ford. The stories turn their existing professional roles into distinct personal dilemmas through material scarcity, adversarial evidence, specialist practice, seven-axis psychology, unspoken debt and persistent player-selected aftermath. They reuse the existing Godot ten-character story controller, Archive ext_1084 and save version 6. No new NPC, route, settlement, office, resource, treaty, legal result, relationship score or predetermined outcome is created.
+
+
+## Supplementary six-character history
+
+- [**Volume LXVII — The Six Ledgers Beneath the Crown**](./character-development/expanded-journeys/67-the-six-ledgers-beneath-the-crown.md): six existing-character backgrounds and interconnected pre-campaign histories for Mirelle Ashcombe, Corin Avarenne, Cassander Ordel, Arslan Temur, Edran Sarven and Tavren Sarven. It deepens Blackfen toll accounting, route qualification, freight-payment provenance, seasonal Steppe access and Sarven household obligations while preserving the existing Volume XXI/XXII, Peak Six and Veyra viewpoint scenes. Runtime integration is limited to six public-safe Godot biographies and six linked Archive records; private motives remain authorial-only, and no campaign state or save version changes.
