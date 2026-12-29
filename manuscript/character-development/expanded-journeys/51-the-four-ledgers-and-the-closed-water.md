@@ -1,10 +1,10 @@
 # LI — The Four Ledgers: The Sea Cannot Be Owned
 
-> **Timeline boundary:** This volume is pre-Campaign Day 1 narrative material. Former post-opening Campaign Day numbers, first-eligible dates and runtime intervals are retired editorial staging labels, not in-world dates or future dispatches. Preserve every scene, choice branch, material detail and unresolved outcome in its existing order; no unchosen branch becomes canon, and nothing is narrated or dispatched after the game opens.
+> **Timeline boundary:** The established multi-year maritime war and Aldric's armistice belong to pre-Campaign Day 1 history. The former posthumous Day-82/88/95 sequence is preserved in full as non-canonical scenario/design reference only; it is not pre-death history and is never dispatched or narrated after the game opens. Preserve every record, alternative, material detail and unresolved outcome; do not invent a pre-death occurrence or a posthumous Aldric action.
 
 
 **Status:** Author-only campaign-story architecture; user-authorized expansion of the existing War of the Four Ledgers.  
-**Chronology:** Entire story material is pre-Campaign Day 1. The former Day-82/88/95 playable aftermath is reclassified as a conditional pre-opening sequence; exact dates and branch outcomes remain unassigned.  
+**Chronology:** The established Avarra–Skeld war and armistice precede Campaign Day 1. The former Day-82/88/95 posthumous aftermath is retained as non-canonical authorial scenario reference only; no historical event is moved before Aldric's death and no post-opening story is dispatched.  
 **Existing cast:** High Admiral Hakon Strom, Countess Elsbeth of Goldmere, Sea-Empress Ysra Hald, Empress Talia Ordel, River Marshal Jorin Vass, Mina Pell, Guildmistress Verena Bargewell, Eira Hald and Freya Skarsdottir.  
 **Continuity:** Strictly non-supernatural. King Aldric III's story ends with his death on Campaign Day 1.
 
