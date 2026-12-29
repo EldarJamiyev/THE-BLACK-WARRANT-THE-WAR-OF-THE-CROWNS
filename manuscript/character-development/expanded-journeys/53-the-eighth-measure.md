@@ -1,12 +1,15 @@
 # Volume LIII — The Eighth Measure: The Receipt at the Door
 
+> **Timeline boundary:** This volume is pre-Campaign Day 1 narrative material. Former post-opening Campaign Day numbers, first-eligible dates and runtime intervals are retired editorial staging labels, not in-world dates or future dispatches. Preserve every scene, choice branch, material detail and unresolved outcome in its existing order; no unchosen branch becomes canon, and nothing is narrated or dispatched after the game opens.
+
+
 **Status:** Author-only, player-contingent campaign architecture for the existing Godot dispatch system. It is not a completed 10,001-word viewpoint chapter, a prewritten campaign memory or a fixed delivery outcome.
 
 **Viewpoints:** Aliya Jamiyeva and Serella Garamov, in alternating close third-person scenes. Any player-facing dialogue remains limited to what the speaker can know.
 
-**Earliest placement:** Campaign Day 33, after the seven-stage Ice-and-Blood Reckoning is resolved. The second decision becomes eligible no earlier than two campaign days after the first. The chain may begin later when an earlier dispatch still occupies the campaign decision channel. The Valedorn, Four Ledgers and Black Stair chains wait until this two-stage decision is resolved.
+**Placement:** Pre-Campaign Day 1; exact dates unassigned. The former Day-33 unlock and two-day follow-up are retired runtime labels. Preserve the two-stage order, resource consequences and all unresolved branch outcomes as conditional pre-opening material.
 
-**Runtime:** `black_warrant_godot/scripts/campaign_state.gd`; regression suite `black_warrant_godot/tests/test_eighth_measure.gd`; Archive record `ext_1072`. The implementation uses the existing CampaignState dispatch, Chronicle, shared treasury, shared winter-grain reserve, character parley, Archive and `SAVE_VERSION = 6` paths.
+**Historical Archive:** `ext_1072`. The former CampaignState dispatch/state remains save-compatible, but no stage is offered or resolved after Campaign Day 1. The story's treasury, grain, parley and evidence branches remain preserved as authored alternatives.
 
 ---
 
