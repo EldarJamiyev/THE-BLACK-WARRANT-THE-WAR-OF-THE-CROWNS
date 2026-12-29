@@ -79,11 +79,11 @@ Every scene must expose a real mechanism, not merely mention one:
 12. **Zero plot armour:** delay, refusal, loss and permanent estrangement remain possible.
 13. **Trope and logic audit:** reject convenient confession, universal conspiracy, automatic forgiveness and unearned outcomes.
 
-## 6. Acceptance evidence
+## 6. Acceptance evidence and Day 1 boundary
 
-The integration is complete only when every new chain resolves to stages 1–3; each later stage requires the prior choice flags; choices write directed NPC deltas, attributed personal consequences and Chronicle entries through existing code; state survives save/load; new manuscript routes are discoverable; and tests preserve all canon, force, chronology, jurisdiction, knowledge and electoral invariants.
+The former live-chain acceptance checklist below is retained as development history, not a requirement to dispatch authored story after Campaign Day 1. Current acceptance requires: all manuscripts and conditional branches remain preserved; pre-opening material does not contradict established chronology; post-opening scenarios that require Aldric's death remain non-canonical design/archive references; no authored story chain or stale saved story choice is emitted or resolved after Day 1; ordinary player-directed campaign simulation remains active; legacy save version 6 remains readable; and confidential evidence, jurisdiction, force, relationship and knowledge boundaries remain intact.
 
-A profile, story-card count or manuscript link is not proof of a completed emotional arc. The relationship is earned only when a player choice and its later remembered consequence are visible.
+A profile, story-card count or manuscript link is not proof of a completed emotional arc. The preserved drafts must not be misrepresented as player-resolved history or as scenes that occur after the authored story has ended.
 
 ## 7. Silver Thaw — Darian, Eveline and Eldar (implemented)
 
