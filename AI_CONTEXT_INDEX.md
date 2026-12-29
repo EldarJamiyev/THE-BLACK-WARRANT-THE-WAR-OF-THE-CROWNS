@@ -234,3 +234,13 @@ Ten existing characters receive three location-gated decisions each at their exi
 - **Regression coverage:** black_warrant_godot/tests/test_six_ledgers_beneath_the_crown.gd and test_dossier_archive_integrity.gd
 
 The six histories connect independent records by their evidentiary limits, not by a master conspiracy. Preserve the existing Corin gallery review (unbuilt), Cassander–Talia low-water receipt dispute, Arslan–Saran–Khasar cistern histories, Veyra's completed Blackfen chapter and Peak Six Sarven scenes. Corin's earlier route wording caused delay but no cargo damage or disaster. Cassander's paperwork does not establish theft or actual double payment. Arslan and Tumar's seasonal understanding creates no permanent compact or border. Edran remains lawfully fostered; Tavren's work does not settle inheritance. Their private motives are authorial-only, not starting NPC memory or public Archive facts. Runtime integration adds no dispatch, quest, route, resource, relationship delta or save-schema change; SAVE_VERSION remains 6.
+
+
+## Ten historical biographies — Volume LXVIII
+
+- **Authoritative historical collection:** `manuscript/character-development/expanded-journeys/68-the-unsettled-accounts.md`
+- **In-game Archive:** `black_warrant_godot/data/story_cards.json` (`ext_1092`, `recordKind: historical-biography`)
+- **Dossier links:** `black_warrant_godot/data/characters.json` — Eldar Garamov, Cassian Garamov, Serella Garamov, Aliya Garamov, Isolde Valemont, Maerwynn Solmere, Severic Nhal, Ysabet Marlowe, Rhela Taryn and Harlan Wycliffe.
+- **Regression:** `black_warrant_godot/tests/test_dossier_archive_integrity.gd` verifies the public Archive record, all ten dossier back-links, the five history cycles, protected Cassian-evidence exclusion and Rhela's source-backed biography.
+
+Volume LXVIII is retrospective biography and interconnected past-history only. It does not add scenes, present-day encounters, quests, missions, campaign dispatches, locations, campaign-state fields or Chronicle mutations. The dossier book already renders linked Archive records through `archiveRecordIds`; no parallel UI or story controller is introduced. Cassian's specific protected inquiry remains under its existing confidential evidence gate. Save version remains 6.
