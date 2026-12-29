@@ -1,12 +1,10 @@
 # LXV — The Things a Title Cannot Decide
 
-> **Timeline boundary:** This volume is pre-Campaign Day 1 narrative material. Former post-opening Campaign Day numbers, first-eligible dates and runtime intervals are retired editorial staging labels, not in-world dates or future dispatches. Preserve every scene, choice branch, material detail and unresolved outcome in its existing order; no unchosen branch becomes canon, and nothing is narrated or dispatched after the game opens.
+> **Campaign Day 1 boundary:** The historical story ends at Campaign Day 1 · Late Autumn · 06:00, when King Aldric III dies and the game begins. This conditional story/design material is preserved in full as an authorial archive, not established in-world history. Former post-opening Campaign Day numbers and runtime intervals are retired; no scene, branch or choice from this volume is narrated, unlocked or resolved as authored story after Day 1. Do not invent a pre-opening occurrence or make an unchosen branch canon. The game continues through player-directed simulation.## Nine lives beneath the authority of an office
 
-## Nine lives beneath the authority of an office
+**Status:** Nine conditional, three-stage character-story designs for existing characters, preserved as an archive. Nothing here becomes established history, and no Godot dispatch is resolved after Campaign Day 1.
 
-**Status:** Nine conditional, three-stage character stories for existing characters. Nothing here becomes established history until its Godot dispatch is resolved by the player.
-
-**Runtime:** Existing `CampaignState.ten_character_story_state`, sovereign dispatch, Chronicle, Archive and save-version-6 paths. The nine story sequences are pre-Campaign Day 1 material at the characters' existing seats. Former first-eligible days 370–466 and four-day runtime intervals are retired; stage order and branch content remain unchanged.
+**Former runtime:** Existing `CampaignState.ten_character_story_state`, sovereign dispatch, Chronicle, Archive and save-version-6 paths remain compatibility references only; no post-opening story dispatch occurs. The nine story sequences are pre-Campaign Day 1 material at the characters' existing seats. Former first-eligible days 370–466 and four-day runtime intervals are retired; stage order and branch content remain unchanged.
 
 **Archive:** `ext_1084`.
 
