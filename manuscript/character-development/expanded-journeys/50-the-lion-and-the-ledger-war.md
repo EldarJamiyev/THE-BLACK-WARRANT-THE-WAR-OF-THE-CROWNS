@@ -1,10 +1,13 @@
 # L — THE LION AND THE LEDGER WAR
+
+> **Timeline boundary:** This volume is pre-Campaign Day 1 narrative material. Former post-opening Campaign Day numbers, first-eligible dates and runtime intervals are retired editorial staging labels, not in-world dates or future dispatches. Preserve every scene, choice branch, material detail and unresolved outcome in its existing order; no unchosen branch becomes canon, and nothing is narrated or dispatched after the game opens.
+
 ## Queen Isolde Valemont and Lady Maerwynn Solmere — Conditional Campaign Cycle
 
 **Manuscript type:** Five-stage, player-contingent political rivalry and gameplay companion  
-**Chronology:** Earliest offer Campaign Day 36; successive stages at intervals of 270 campaign days, subject to the player's progress  
+**Chronology:** Pre-Campaign Day 1, exact dates unassigned; the former Day-36 and 270-campaign-day runtime schedule is retired. Preserve the five-stage order and branch alternatives as conditional pre-opening material.  
 **Viewpoint:** Rotating third-person limited scenes; no character inherits another person's private knowledge  
-**Runtime integration:** `CampaignState` dispatches, Chronicle, existing Archive and save system  
+**Former runtime integration:** `CampaignState` dispatch/Chronicle hooks are retained for compatibility but do not offer this authored story after Campaign Day 1; the Archive remains its in-game historical reference.  
 **Status:** Authored story architecture. A stage becomes campaign history only when its dispatch is offered and the player resolves a choice.
 
 ---
