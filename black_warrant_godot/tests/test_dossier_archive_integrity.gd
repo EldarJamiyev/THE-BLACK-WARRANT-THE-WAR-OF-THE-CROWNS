@@ -3,7 +3,7 @@ extends GutTest
 
 func test_roster_has_minimum_player_facing_identity() -> void:
 	assert_eq(Vault.characters.size(), 134)
-	assert_eq(Vault.story_cards.size(), 1093)
+	assert_eq(Vault.story_cards.size(), 1094)
 	var seen: Dictionary = {}
 	for ch_v: Variant in Vault.characters:
 		var ch: Dictionary = ch_v as Dictionary
@@ -766,3 +766,38 @@ func test_unsettled_accounts_historical_collection_links_all_ten_dossiers() -> v
 	var rhela: Dictionary = Vault.characters_by_id.get("rhela_taryn", {}) as Dictionary
 	assert_eq(str(rhela.get("biographyStatus", "")), "source-backed")
 	assert_true(str(rhela.get("biography", "")).contains("Troutmarket"), "Rhela's dossier must expose her existing source-backed biography.")
+
+
+func test_oaths_they_carry_historical_record_links_seven_public_dossiers() -> void:
+	var expected: Array[String] = [
+		"bastian_harrow", "corvin_garamov", "rovan_iii", "amara_garam", "berric_kest", "tavren_sarven", "edran_sarven"
+	]
+	var found_card: Dictionary = {}
+	for card_v: Variant in Vault.story_cards:
+		var card: Dictionary = card_v as Dictionary
+		if str(card.get("id", "")) == "ext_1093":
+			found_card = card
+			break
+	assert_false(found_card.is_empty(), "Volume LXIX must have a player-facing historical-biography record.")
+	assert_eq(str(found_card.get("recordKind", "")), "historical-biography")
+	assert_eq(str(found_card.get("visibility", "")), "public")
+	assert_eq(found_card.get("entityIds", []), expected)
+	assert_false(found_card.has("locationIds"), "Retrospective biography must not add a campaign location.")
+	var entry: String = str(found_card.get("entry", ""))
+	for required: String in ["THE COMMAND AFTER THE COMMAND", "THE SIGNATURE AND THE GAP", "THE UNACKNOWLEDGED OBLIGATION", "THE CROWN AND THE SURVEYED BOUNDARY", "STORED IS NOT DELIVERABLE", "THE RETURN COLUMN", "THE HOUSEHOLD BOOK", "THE TWO HOMES"]:
+		assert_true(entry.to_upper().contains(required), "Archive biography is missing section: %s" % required)
+	assert_false(entry.contains("Zarek Shivergaol"), "The evidence-gated Warden's name must not appear in public Archive content.")
+	for character_id: String in expected:
+		var character: Dictionary = Vault.characters_by_id.get(character_id, {}) as Dictionary
+		assert_true((character.get("archiveRecordIds", []) as Array).has("ext_1093"), "%s must link to the new historical record." % character_id)
+		assert_false(str(character.get("primaryArchiveRecordId", "")).is_empty(), "The existing primary Archive identity must remain intact.")
+	var warden: Dictionary = Vault.characters_by_id.get("zarek_shivergaol", {}) as Dictionary
+	assert_true(bool(warden.get("hiddenUntilEvidence", false)), "The Warden remains evidence-gated.")
+	assert_true(str(warden.get("primaryArchiveRecordId", "")).is_empty(), "The hidden Warden must not gain a public primary Archive link.")
+	assert_true((warden.get("archiveRecordIds", []) as Array).is_empty(), "The hidden Warden must not gain a public Archive back-link.")
+	assert_false((found_card.get("entityIds", []) as Array).has("zarek_shivergaol"), "The Warden must not be exposed as a public Archive entity.")
+	var campaign_source: String = FileAccess.get_file_as_string("res://scripts/campaign_state.gd")
+	assert_eq(CampaignState.SAVE_VERSION, 6, "Historical reading must not change the save schema.")
+	assert_false(campaign_source.contains("oaths_they_carry"), "This is static history, not a new campaign chain.")
+	var dossier_source: String = FileAccess.get_file_as_string("res://ui/screens/character_dossier_book.gd")
+	assert_true(dossier_source.contains('ch.get("archiveRecordIds", [])'), "The existing dossier book must render the Archive link.")
