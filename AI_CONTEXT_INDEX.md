@@ -1,5 +1,16 @@
 # AI Context Index — *The Black Warrant* (Godot 4.8-Only Edition)
 
+
+## Volume LXXII — The Ledger of Borrowed Voices
+- Authoritative retrospective manuscript: manuscript/character-development/expanded-journeys/72-the-ledger-of-borrowed-voices.md
+- Player-facing Royal Archive abstract: black_warrant_godot/data/story_cards.json (ext_1099)
+- Existing dossier links: black_warrant_godot/data/characters.json — aveline_dorr, halric_sorne, kerran_vale, mira_solen, edwyn_marr, gideon_marches via archiveRecordIds; each primaryArchiveRecordId remains unchanged.
+- Presentation: existing black_warrant_godot/ui/screens/character_dossier_book.gd and sovereign_archive.gd; no new screen or rendering system.
+- Authorial references: docs/CHARACTER_ARC_BIBLE.md, docs/CHARACTER_RELATIONSHIP_MATRIX.md, docs/CHARACTER_VOICE_GUIDE.md.
+- Regression: black_warrant_godot/tests/test_volume_lxxii_borrowed_voices.gd and test_dossier_archive_integrity.gd; cumulative Archive count is 1,100.
+
+Six biographies and four past-history cycles examine representation/consent, judicial delay, custody/source independence, registration/endorsement and communication/mandate. The links are institutional and causal, not a master conspiracy or universal shared knowledge. The public abstract does not expose Kerran's private working copy, Mira–Gideon private correspondence or author-only motives. No CampaignState field, dispatch, choice, Chronicle event, relationship delta, NPC memory, player outcome, new NPC, scene, quest, mission, location, route, office, resource, legal finding or save migration is added; save version remains 6.
+
 ## Volume LXIX — The Histories Beneath the Seal
 - **Authoritative retrospective biography:** `manuscript/character-development/expanded-journeys/69-the-histories-beneath-the-seal.md`
 - **Royal Archive record:** `black_warrant_godot/data/story_cards.json` (`ext_1093`)

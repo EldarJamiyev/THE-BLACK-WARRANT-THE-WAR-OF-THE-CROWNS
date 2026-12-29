@@ -545,3 +545,17 @@ The new biographies add authorial context only. They do not seed starting trust,
 | Arven Talm ↔ Celeste Morn / Solon Vane | Public advocacy meets finite almonry capacity and the boundary between lay speech and ecclesiastical authority. | No ordination, doctrine, militia, universal parish mandate or automatic Church finding. The East Lantern Steps history remains a single established incident. |
 
 The four connections remain retrospective and player-readable through public-safe Archive records. Authorial interiority is not copied into NPC memory; a later in-world disclosure still requires a credible witness, document or direct conversation.
+
+## Volume LXXII — Historical relationship and knowledge boundaries
+
+The following are retrospective authorial relationship lenses, not current numeric state. Trust, standing, deterrence, respect, loyalty, affection and resentment remain distinct; the volume creates no starting-score or automatic relationship change.
+
+| Historical connection | Added pressure | Knowledge and authority boundary |
+|---|---|---|
+| Aveline Dorr ↔ Halric Sorne | A prior petition exposed the tension between protecting unnamed households and establishing individual consent/remedy. | This is not the later winter cart levy chain. A petition is not a mandate or judicial finding; neither person becomes the other's superior. |
+| Aveline Dorr ↔ Tomas Rell / Neris Dorr | Public representation can protect households while consuming private family trust and time. | The already-recorded family connection is retained; no new active NPC, family office or public mandate is created. |
+| Kerran Vale ↔ Edwyn Marr | Custody provenance and legal registration meet over authentic copies that are not independent corroboration. | Kerran certifies only observed custody facts; Edwyn retains judicial authority. Edwyn does not know Kerran's private working copy by inference. Registration is not endorsement. |
+| Mira Solen ↔ Gideon of the River Ford | A limited past office-to-office correspondence examined consultation, qualification and local consent; a later summary damaged the understanding. | Authorial historical connection only: no treaty, permanent alliance, current mandate, League-wide consent, numeric relationship delta or universal NPC knowledge. |
+| Six-character comparative connection | Each character encounters a different form of institutional shorthand that can conceal a material qualification. | The links are thematic and documentary, not a shared conspiracy, common meeting, common source or common secret. |
+
+The full histories are in [Volume LXXII](../manuscript/character-development/expanded-journeys/72-the-ledger-of-borrowed-voices.md). Private motives, Kerran's copy and the Mira–Gideon correspondence remain authorial history; NPC knowledge requires an existing credible witness, document or disclosure path.
