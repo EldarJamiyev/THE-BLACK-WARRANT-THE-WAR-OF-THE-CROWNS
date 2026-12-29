@@ -146,3 +146,8 @@ The source audit has identified 98 Part I files with 96 distinct legacy numeric 
 
 
 - **[Volume LXIX — The Histories Beneath the Seal](./character-development/expanded-journeys/69-the-histories-beneath-the-seal.md):** four retrospective biography cycles connecting Elira's Field Names Ledger and the Garamov family inheritance; Odran, Severic and Cassian's different relationships to information and leverage; a bounded earlier archival cooperation between Isolde and Maerwynn; and the independent betrayals by Soren Halvek, Othren Malrec and Dacien Rhyve. A comparative coda examines Darius, Roderic, Veyra, Haldor and Ilyan without inventing a meeting or campaign event. The volume is biographical synthesis, not staged scenes or a quest.
+
+## Volume LXX — The Things the Ledger Could Not Carry
+
+- [**Volume LXX — The Things the Ledger Could Not Carry**](./character-development/expanded-journeys/70-the-things-the-ledger-could-not-carry.md): retrospective biographies and four interwoven pre-campaign history cycles for Berric Kest, Deren Kaust, Albrecht Silvermint, Zahra al-Khalid, Freya Skarsdottir and Arven Talm. It expands existing people only and preserves established roles, family history, age boundaries and the already-merged Volume LXIX.
+- **Godot presentation:** four public-safe Archive records, ext_1094–ext_1097, linked from the six existing character dossiers through archiveRecordIds. No scenes, present-day encounters, quests, missions, campaign events, choices, NPC memories, relationship deltas or save-state changes are added. Save version 6 is unchanged.
