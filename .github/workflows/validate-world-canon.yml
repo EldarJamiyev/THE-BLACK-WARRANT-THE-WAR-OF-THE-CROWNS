@@ -57,6 +57,9 @@ jobs:
       - name: Run Ten Witnesses and Lines They Refuse to Cross GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_ten_character_stories.gd -gexit
+      - name: Run Nine Lives Under One Office GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_nine_lives_stories.gd -gexit
       - name: Run Eldar Canon GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_eldar_canon.gd -gexit

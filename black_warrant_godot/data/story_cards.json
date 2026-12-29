@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "total": 1084,
+  "total": 1085,
   "cards": [
     {
       "id": 1,
@@ -13089,6 +13089,37 @@
         "grimwater",
         "greybridge",
         "blackthorne_keep"
+      ],
+      "recordKind": "campaign-arc"
+    },
+    {
+      "id": "ext_1084",
+      "tier": "extended",
+      "title": "The Things a Title Cannot Decide — Nine Lives Beneath One Office",
+      "type": "Nine-Character Campaign Saga · Material Limits, Authority and Human Consequence",
+      "keys": "The Things a Title Cannot Decide; The Ground Beneath the Marker; The Depth Written in Mud; The Rope That Held; The River Took the Line; The Kiln That Went Quiet; The Last Ferry Before the Verdict; The Apology Without Translation; The Date That Had Two Mornings; The Hour the River Was Called Wrong; Torsten Frostmane; Hakon Strom; Verena Bargewell; Brennan Oakhart; Rowena Briar; Edwyn Marr; Helena of Veyrmark; Mira Solen; Gideon of the River Ford",
+      "entry": "VOLUME LXV — THE THINGS A TITLE CANNOT DECIDE. Nine existing characters receive three-stage player-contingent stories through CampaignState.ten_character_story_state. Torsten Frostmane's disputed pasture marker is not a property finding; Hakon Strom's lead-line sounding is not a channel clearance; Verena Bargewell's successful mooring-line catch is not batch certification; Brennan Oakhart's present streambank is not historical title; Rowena Briar's workers' symptoms are not diagnosis or kiln clearance; Edwyn Marr's open court is not practical access; Helena of Veyrmark's translation is not an intent finding or accepted apology; Mira Solen's genuine sealed instruction is not necessarily unambiguous; Gideon of the River Ford's flood warning distinguishes observation, departure, relay and receipt. First eligible days are 370, 382, 394, 406, 418, 430, 442, 454 and 466 respectively. Each stage requires the player's presence at the character's existing seat, with at least four campaign days between choices. All 27 choices cost zero SM and record only stage, choice ID, counterparty and obligation in the existing v6 story state, Chronicle and Archive paths. Later stages carry the exact selected branch. The arcs add no active NPC, route, settlement, resource pool, office, law, treaty, property right, court finding, diagnosis, fleet movement, flood loss, relationship score, trust, troop, stock or predetermined reconciliation. Existing jurisdictions, information limits, physical constraints, time, money and player-contingent outcomes remain binding.",
+      "entityIds": [
+        "torsten_frostmane",
+        "hakon_strom",
+        "verena_bargewell",
+        "brennan_oakhart",
+        "rowena_briar",
+        "edwyn_marr",
+        "helena_veyrmark",
+        "mira_solen",
+        "gideon_marches"
+      ],
+      "locationIds": [
+        "frostspire_bastion",
+        "krakens_reach",
+        "five_mouths",
+        "stags_leap",
+        "thornhall",
+        "valedorn_city",
+        "silvercross",
+        "falcrest",
+        "thornwall_keep"
       ],
       "recordKind": "campaign-arc"
     }

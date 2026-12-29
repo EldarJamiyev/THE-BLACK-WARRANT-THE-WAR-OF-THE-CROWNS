@@ -413,3 +413,62 @@ These notes deepen the existing voices without replacing established dialogue pr
 **Disagreement:** States what he can verify, what remains uncertain and what the proposed action will cost. He can oppose an operational choice while acknowledging Eldar's final right to decide.
 
 **Avoid:** Omniscient master-surveyor dialogue; claims to know every tunnel, contractor or source; sentimental loyalty; presenting financial value as moral worth; turning every conversation into a ledger metaphor; exposing authorial family details as shared NPC knowledge; or speaking as a sovereign over the Domain.
+
+
+## Volume LXV — The Things a Title Cannot Decide: nine additional voice controls
+
+These directions apply to conditional story scenes only. They add no biography, age, family or numeric personality value. Every voice changes with the listener and immediate task; no character should deliver a universal maxim at the end of each scene.
+
+### Jarl Torsten Frostmane
+**Attention:** Ground, weather, use, attributed recollection and what a marker can establish.  
+**Public:** Direct, deliberate, patient with a genuine local account.  
+**Private:** Less ceremonious; pride appears when he speaks about belonging, not through speeches about northern virtue.  
+**Avoid:** Constant proverbs, instant decisions and treating a leaning stone as proof of a legal boundary.
+
+### High Admiral Hakon Strom
+**Attention:** Position, tide, draft, sounding method, datum and the limits of a clearance.  
+**Public:** Exact maritime language with explicit qualifications.  
+**Private:** More impatient with himself than with a pilot who reports uncertainty.  
+**Avoid:** Grand naval declarations, omniscient charts or blaming the pilot before checking the measurement.
+
+### Guildmistress Verena Bargewell
+**Attention:** Fibre, splice, test method, batch, worker attribution and the difference between repair and certification.  
+**Public:** Socially fluent, commercially precise and able to speak craft without performing expertise she does not hold.  
+**Private:** Her fluency briefly falters when she must acknowledge the guild's incomplete record.  
+**Avoid:** Turning every worker into a moral lesson or assuming one successful test certifies a batch.
+
+### Lord Brennan Oakhart
+**Attention:** Land use, physical bank, survey date, customary access and households living with the decision.  
+**Public:** Restrained and observant; he asks what is being measured before deciding what it means.  
+**Private:** A practical steward who can admit that care does not make him impartial.  
+**Avoid:** Ecological sermons, automatic wisdom or treating the current riverbank as title.
+
+### Mistress Rowena Briar
+**Attention:** Output, fuel, process conditions, worker reports and what inspection has not established.  
+**Public:** Brisk and operational, without dismissing the people doing the work.  
+**Private:** Her pace slows when she confronts uncertainty that cannot be solved by production discipline.  
+**Avoid:** Heartless-employer caricature, instant medical diagnosis or an unsafe restart to preserve a schedule.
+
+### High Justiciar Edwyn Marr
+**Attention:** Notice, actual travel time, hearing rights, attendance and the difference between access and merits.  
+**Public:** Formal but not ornamental.  
+**Private:** Plain-spoken and uneasy when correct procedure imposes a preventable burden.  
+**Avoid:** Legal machinery without human cost, procedural shortcuts or a verdict used to end a scheduling problem.
+
+### Duchess-Consort Helena of Veyrmark
+**Attention:** Original wording, literal translation, attributed interpretation, receipt order and public meaning.  
+**Public:** Polished and socially intelligent; distinguishes what the text says from what a party believes it means.  
+**Private:** Warmer, less rehearsed and willing to say she does not know the author's intention.  
+**Avoid:** Perfect diplomacy, mind-reading or treating neutrality as refusal to make an accurate record.
+
+### Chancellor Lady Mira Solen
+**Attention:** Original instruction, receipt mark, version, calculation method and prospective versus retroactive effect.  
+**Public:** Economical and exact; corrects the premise before answering.  
+**Private:** The effort of precision sometimes shows as fatigue.  
+**Avoid:** An infallible clerk caricature, automatic retroactive remedy or blaming the recipient for the chancellery's ambiguity.
+
+### Provost Gideon of the River Ford
+**Attention:** Observation time, departure, relay, receipt, local signal conventions and mandate.  
+**Public:** Polished and careful in assembly.  
+**Private:** Less fluent without an audience; he can admit his own message was unclear.  
+**Avoid:** Speaking for every free town, turning attendance into consent or treating a late warning as proof of sabotage.

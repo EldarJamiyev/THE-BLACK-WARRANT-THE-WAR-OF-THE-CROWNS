@@ -203,3 +203,14 @@ The ten follow-on arcs are gated Day 238–346 and use existing settlements and 
 - **Regression coverage:** `black_warrant_godot/tests/test_aliya_salt_mire.gd`
 
 The chain begins no earlier than Day 183 at Blackthorne Keep, compares an independent existing Redmill Market tally after at least 42 days, and returns to Blackthorne Keep for a final disposition after a further 42 days. It reuses Mara Venn's existing market-record expertise and the current CampaignState dispatch, Chronicle, parley, Archive and save-version-6 systems. Limited correspondence never proves a transfer, prisoner identity, guilt or exoneration. Aliya and Eldar's established marriage is genuinely loving; Eldar supports her agency without taking over the inquiry. The story adds no character, settlement, route, office, treaty, relationship score, grain, troop, vote or automatic verdict. Older v6 saves already beyond Day 183 migrate without retroactive interruption.
+
+
+## Volume LXV — The Things a Title Cannot Decide
+
+- **Authoritative story architecture:** `manuscript/character-development/expanded-journeys/65-the-things-a-title-cannot-decide.md`
+- **Runtime:** `black_warrant_godot/scripts/campaign_state.gd`, existing `ten_character_story_state` controller; nine additional arc IDs, three stages each.
+- **Archive:** `black_warrant_godot/data/story_cards.json` — `ext_1084`.
+- **Dossiers:** `black_warrant_godot/data/characters.json` — Torsten Frostmane, Hakon Strom, Verena Bargewell, Brennan Oakhart, Rowena Briar, Edwyn Marr, Helena of Veyrmark, Mira Solen and Gideon of the River Ford.
+- **Regression:** `black_warrant_godot/tests/test_nine_lives_stories.gd`, called by `.github/workflows/validate-world-canon.yml`.
+
+First eligible days are 370–466 at 12-day intervals; every later stage is location-gated and waits at least four additional campaign days. The nine existing seats are reused: Frostspire Bastion, Kraken's Reach, Five-Mouths Port, Stag's Leap Keep, Thornhall, Valedorn, Silvercross, Falcrest and Thornwall Keep. All 27 choices cost zero SM and persist only the selected branch, attributed counterparty and obligation through the existing Chronicle, Archive and v6 save paths. The exact prior choice is shown in the next stage. Existing v6 saves that passed a new arc's first day without its state migrate to `legacy_migrated_not_retroactive`; no backdated dispatch appears. No new NPC, family history, route, settlement, stock, unit, office, jurisdiction, law, treaty, relationship score, legal finding, diagnosis, flood loss or predetermined outcome is introduced.
