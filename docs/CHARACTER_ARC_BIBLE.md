@@ -57,7 +57,7 @@ A coherent arc may involve growth, deterioration, hardening, reconciliation, ren
 
 **Never:** reduce Toğrul’s loyalty to Eldar below 100/100; transfer that loyalty to another person; grant inherent command authority; include him in the 1,000 sworn Black Banner or 700 permanent Domain-security personnel; alter the established succession order; make him superior to Eldar’s singular overall peak-human standing; introduce supernatural strength, immunity, unsupported casualty counts, hidden family betrayals or additional unapproved historical battles. The approved Toğrul–Kael events are the explicit canonical additions and are bounded by the shared-history register.
 
-**Second expansion — The Man Beyond the Black Thorn:** The companion journey at [Volume XXXVI](../manuscript/character-development/expanded-journeys/36-the-man-beyond-the-black-thorn.md) develops ordinary family life, Toğrul's intimidation costs, private mountain fieldcraft, practical work with Hadrik, separate disagreements with Serella and Aliya, and non-combat depth in his chosen brotherhood with Kael. Its Darian and witness-consequence stories are campaign-contingent, not pre-existing memories. It does not change his 100/100 directed loyalty, title, office, command boundary, physical profile, troop accounting or any of the six registered sacrifices.
+**Second expansion — The Man Beyond the Black Thorn:** The companion journey at [Volume XXXVI](../manuscript/character-development/expanded-journeys/36-the-man-beyond-the-black-thorn.md) develops ordinary family life, Toğrul's intimidation costs, private mountain fieldcraft, practical work with Hadrik, separate disagreements with Serella and Aliya, and non-combat depth in his chosen brotherhood with Kael. Its Darian and witness-consequence stories remain pre-opening conditional material, not pre-existing memories or post-opening campaign events. It does not change his 100/100 directed loyalty, title, office, command boundary, physical profile, troop accounting or any of the six registered sacrifices.
 
 ### Cassian Garamov — The Man Between Affection and Leverage
 **Established anchors:** Eldar’s cousin; genuine early family relationship; later compromise involving Veiled Court influence and coercive surety-debt pressure connected to Severic Nhal; concealed information subject to evidence/exposure rules.
@@ -285,7 +285,7 @@ Toğrul's dedicated [third-person-limited viewpoint chapter](../manuscript/chara
 
 
 
-**The Silence He Preferred — story/gameplay bridge:** Chapter 19 now shows Toğrul deliberately enjoying a household worker's hesitation and the worker's subsequent avoidance. The scene does not redeem him, establish a formal accusation or create a campaign memory. It explains why the live **Witness Who Changed His Answer** arc matters: intimidation can reduce candour and damage future cooperation without producing a bruise or proving guilt. Tactical attachment is now conditional on Toğrul's live Living Realm location and availability, or an explicit scenario presence flag; his specialist bonus never appears as a universal passive modifier.
+**The Silence He Preferred — story/gameplay bridge:** Chapter 19 now shows Toğrul deliberately enjoying a household worker's hesitation and the worker's subsequent avoidance. The scene does not redeem him, establish a formal accusation or create a campaign memory. It explains why the preserved pre-opening **Witness Who Changed His Answer** story matters: intimidation can reduce candour and damage future cooperation without producing a bruise or proving guilt. Tactical attachment is now conditional on Toğrul's live Living Realm location and availability, or an explicit scenario presence flag; his specialist bonus never appears as a universal passive modifier.
 
 ---
 
@@ -492,7 +492,7 @@ Dorrik represents mining, smelting and foundry guild interests, not the Domain t
 ### Tavian Rusk — Sergeant-Major of the Black Banner, Keeper of the Field Roll
 Tavian’s exceptional speciality is field continuity rather than duelling fame: the Returning Line teaches NCOs to anchor at defensible ground, count individual statuses accurately and restore formation and command contact. His Greybridge contribution is bounded to recovering and rejoining a separated rear file; it does not alter the operation’s established casualties or Eldar’s actions. Cedric retains operational second command, Aldwin retains deployment/readiness and Kael retains assault command. Tavian remains part of the existing 1,000 sworn, not an additional billet or unit.
 
-All four have independent goals, voice guidance, four-block daily schedules, autonomous decision profiles and choice-driven three-stage campaign arcs. Family members named in their histories remain authored supporting figures, not automatically registered runtime NPCs.
+All four have independent goals, voice guidance, four-block daily schedules, autonomous decision profiles and three-stage story alternatives retained as pre-opening material; their post-opening dispatches are retired. Family members named in their histories remain authored supporting figures, not automatically registered runtime NPCs.
 
 ## Supplementary independent-cast journeys — Volume XXX
 
@@ -586,7 +586,7 @@ The Korvin–Eldar relationship is developed as high respect and loyalty with co
 
 ## Volume XL — Sovereign and Electoral Agency Integration · 24 December 2026
 
-[**XL — The Sovereign Debts and Seven Electoral Vows**](../manuscript/character-development/expanded-journeys/40-the-sovereign-debts-and-seven-electoral-vows.md) adds fifteen authorial viewpoint histories for the existing seven imperial rulers, the incumbent Queen Isolde Valemont and the Seven Electors. It is paired with fifteen three-stage player-contingent campaign arcs (45 stages, 135 choices). The stories deepen individual responsibility, material limits, independent objectives, status anxiety, institutional debts, subtext and ordinary work beneath political office.
+[**XL — The Sovereign Debts and Seven Electoral Vows**](../manuscript/character-development/expanded-journeys/40-the-sovereign-debts-and-seven-electoral-vows.md) adds fifteen authorial viewpoint histories for the existing seven imperial rulers, the incumbent Queen Isolde Valemont and the Seven Electors. It is paired with fifteen three-stage conditional story alternatives (45 stages, 135 choices) retained before Campaign Day 1; no post-opening dispatch or choice is offered. The stories deepen individual responsibility, material limits, independent objectives, status anxiety, institutional debts, subtext and ordinary work beneath political office.
 
 The seven sovereign tracks remain distinct: Garam's northern watch and levies; Ashen provincial implementation; Steppe water and clan access; Avarran pass engineering and toll jurisdiction; Ordel river allocation and cargo custody; Skeld pilot evidence and maritime readiness; Thornwald Guest Right and finite shelter capacity. Isolde's track is incumbent government and the public record, not a shortcut to recognition.
 
