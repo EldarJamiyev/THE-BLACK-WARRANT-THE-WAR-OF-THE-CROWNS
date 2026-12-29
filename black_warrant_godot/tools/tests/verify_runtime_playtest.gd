@@ -109,7 +109,7 @@ func _run_pillar_keep3d() -> void:
 	var tel_cls: GDScript = load("res://src/ui/telemetry_overlay.gd") as GDScript
 	var has_show: bool = false
 	if gs_cls != null:
-		for p: Dictionary in gs_cls.get_script_property_list():
+		for p: Dictionary in gs_cls.get_property_list():
 			if str(p.get("name", "")) == "show_telemetry": has_show = true; break
 	if gs_cls == null or tel_cls == null or not has_show:
 		_record("Keep3D", "keep_telemetry_show_telemetry_parity", false, "GameSettings missing `show_telemetry` property (currently uses `telemetry_enabled`)")

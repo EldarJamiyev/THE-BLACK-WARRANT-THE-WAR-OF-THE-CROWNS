@@ -5,6 +5,7 @@ extends Node3D
 ## with upper-body bone-masked AnimationNodeBlend2 (zero procedural GDScript Euler swing/block bone hacks!).
 
 const MIXAMO_LIB_PATH: String = "res://assets/animations/mixamo_medieval_library.glb"
+const _SkeletonLOD := preload("res://src/rigging/skeleton_lod_manager.gd")
 
 const ANIM_IDLE: StringName = &"mixamo/idle_combat"
 const ANIM_IDLE_COMBAT: StringName = &"mixamo/idle_combat"
@@ -105,7 +106,7 @@ static func clear_template_cache() -> void:
 	_glb_template_cache.clear()
 	_mixamo_raw_anims.clear()
 	_mixamo_loaded = false
-	SkeletonLODManager.clear_proxy_cache()
+	_SkeletonLOD.clear_proxy_cache()
 
 static func load_glb_instance(res_path: String) -> Node3D:
 	if ResourceLoader.exists(res_path):
@@ -166,7 +167,7 @@ func has_mixamo_library() -> bool:
 	return _has_mixamo
 
 func _exit_tree() -> void:
-	SkeletonLODManager.unregister_rig(self)
+	_SkeletonLOD.unregister_rig(self)
 
 func set_anim_paused(paused: bool) -> void:
 	## Keeps AnimationTree active (never freezes/detaches GPU skinning) while switching to manual tick when paused.
@@ -360,8 +361,8 @@ func setup_character(glb_path: String, require_skeleton: bool = true) -> bool:
 		right_socket.on_skeleton_update()
 	if left_socket != null:
 		left_socket.on_skeleton_update()
-	SkeletonLODManager.attach_shadow_proxy_to_rig(self)
-	SkeletonLODManager.register_rig(self)
+	_SkeletonLOD.attach_shadow_proxy_to_rig(self)
+	_SkeletonLOD.register_rig(self)
 	return true
 
 func _attach_mixamo_animation_tree(char_root: Node3D) -> void:
@@ -1203,7 +1204,7 @@ func _physics_process(delta: float) -> void:
 	if _has_mixamo:
 		if _anim_tick_interval > 0.0 and _anim_tree != null and _anim_tree.active:
 			_anim_tick_accum += delta
-			var bucket_due: bool = (_lod_bucket_mod <= 1) or ((SkeletonLODManager.get_global_frame_counter() % _lod_bucket_mod) == _lod_bucket_id)
+			var bucket_due: bool = (_lod_bucket_mod <= 1) or ((_SkeletonLOD.get_global_frame_counter() % _lod_bucket_mod) == _lod_bucket_id)
 			if _anim_tick_accum >= _anim_tick_interval and bucket_due:
 				_anim_tree.advance(_anim_tick_accum)
 				_anim_tick_accum = 0.0
