@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "total": 1094,
+  "total": 1098,
   "cards": [
     {
       "id": 1,
@@ -13292,6 +13292,64 @@
       ],
       "locationIds": [],
       "recordKind": "historical-account",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1094",
+      "tier": "extended",
+      "title": "The Names That Were Not Available — Berric Kest and Deren Kaust",
+      "type": "Historical Biography · Pre-Campaign Past-History Collection",
+      "keys": "The Names That Were Not Available; Berric Kest; Deren Kaust; Grey Pennon; company reserve; muster; outstanding liability; contract authority; paid and received; historical biography",
+      "entry": "THE NAMES THAT WERE NOT AVAILABLE — BERRIC KEST AND DEREN KAUST\n\nThis retrospective history deepens two existing Grey Pennon officers. Berric Kest remains the company's commander and final contract authority; Deren Kaust remains senior contract and muster officer and second-in-command. Their professional trust rests on the difference between a company's recorded strength and a dated, verified muster, and between an operating reserve and an amount still subject to reconciliation.\n\nA residual company balance from earlier service exposed Berric's wish to preserve Grey Pennon's independence and his tendency to let an unresolved amount make the reserve appear stronger than it was. Deren's exactness helped keep provisional liability distinct from free capital. Neither record establishes theft or an unpaid claim; the underlying evidence does not support such a finding.\n\nThe history also explores Deren's tendency to turn procedural caution into pride and Berric's fear that a company which can act without him may no longer need him. Their disagreements remain professional and bounded. Grey Pennon has no fixed standing strength, begins Campaign Day 1 without an active contract and is not a polity army, garrison or branch of the Black Banner.\n\nThis is pre-campaign biography, not a new contract, deployment, muster, battle, present-day encounter or campaign event. No wage, reserve, troop, payment, route, relationship value or save state changes.",
+      "entityIds": [
+        "berric_kest",
+        "deren_kaust"
+      ],
+      "locationIds": [],
+      "recordKind": "historical-biography",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1095",
+      "tier": "extended",
+      "title": "The Weight Beneath the Seal — Albrecht Silvermint and Zahra al-Khalid",
+      "type": "Historical Biography · Pre-Campaign Past-History Collection",
+      "keys": "The Weight Beneath the Seal; Albrecht Silvermint; Zahra al-Khalid; Silvercross; Aurevannis; assay; sample scope; provincial aggregate; collateral; transfer; discharge; historical biography",
+      "entry": "THE WEIGHT BENEATH THE SEAL — ALBRECHT SILVERMINT AND ZAHRA AL-KHALID\n\nThis retrospective collection deepens two existing institutional figures without merging their jurisdictions. Albrecht Silvermint remains Senior Assayist of the Silvercross Banking Guild. Zahra al-Khalid remains Grand Vizier of the Aurevannis Chancery and Ashen Treasury.\n\nAlbrecht's early professional error concerned scope: an assay correctly described the sample he tested, but a later summary used it as though it established the composition of an entire lot. No deliberate fraud was established. His later practice made the sample and limits visible beside the result. Zahra's provincial reconciliation error concerned categories: valid local returns were aggregated as though they described separate households. She approved a summary before the duplication was identified, then allowed the public explanation to place too much responsibility on a subordinate office.\n\nA historical instrument carrying a Silvercross assay reference and an Ashen fiscal guarantee connected two independent records. The connection is documentary and professional, not a face-to-face meeting, secret alliance, treaty or shared political plan. It does not establish that either character knows the other's private reasoning.\n\nThe record distinguishes assay from title, collateral from cash, authorization from collection, transfer from discharge, and local category from central aggregate. It is historical biography only: no loan, payment, treasury change, treaty, route, legal finding or campaign event is created.",
+      "entityIds": [
+        "albrecht_silvermint",
+        "zahra_khalid"
+      ],
+      "locationIds": [],
+      "recordKind": "historical-biography",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1096",
+      "tier": "extended",
+      "title": "The Timber Under the Name — Freya Skarsdottir",
+      "type": "Historical Biography · Pre-Campaign Past-History Collection",
+      "keys": "The Timber Under the Name; Freya Skarsdottir; Eirik; Saltspire; shipwright; timber classification; workmanship; credit; inspection; historical biography",
+      "entry": "THE TIMBER UNDER THE NAME — FREYA SKARSDOTTIR\n\nThis retrospective biography deepens Freya's existing family and craft history. Her parents Skar Hallsson and Yrsa Rann, younger brother Eirik, completed past relationship with Rurik Fen and professional disagreement with High Admiral Hakon Strom remain as already established.\n\nA proposed history of reclaimed timber shows the difference between material unsuitable for one purpose and material that may be used elsewhere after preparation. Eirik argues for a more precise classification; Freya initially hears the request as a challenge to her inspection authority. The added work costs time and labour but produces a more honest account. Their deeper disagreement concerns recognition: the person who signs the inspection can become the only person remembered, although the work depends on many skilled hands.\n\nThe history does not create a new ship, design, launch, wreck, fleet result, current romance, family office or inheritance decision. Freya's certification remains limited to the material and work actually inspected. No timber, payment, vessel, route, relationship value or campaign event is created.",
+      "entityIds": [
+        "freya_skarsdottir"
+      ],
+      "locationIds": [],
+      "recordKind": "historical-biography",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1097",
+      "tier": "extended",
+      "title": "The Voice at the Margin — Arven Talm",
+      "type": "Historical Biography · Pre-Campaign Past-History Collection",
+      "keys": "The Voice at the Margin; Arven Talm; Lumenhold; lay preacher; parish relief; consent; representation; public speech; mandate; historical biography",
+      "entry": "THE VOICE AT THE MARGIN — ARVEN TALM\n\nThis retrospective biography deepens Arven Talm's private relationship with public speech and recognition. His bakehouse and parish-kitchen upbringing, the East Lantern Steps misunderstanding and his public correction remain the single established formative speech incident. The history does not repeat that incident as a second disturbance.\n\nArven's talent for reading aloud brought sincere satisfaction in helping overlooked requests be heard. It also gave him a private appetite for being the person who made a room listen. His development concerns the difference between a truthful statement and an assumed mandate: a household is not every household, a petition is not consent from a crowd, a lay reading is not doctrine and a public appeal cannot create relief stock.\n\nHis relationships with Abbess Celeste Morn and Arch-Prelate Solon Vane remain principled disagreements about finite relief capacity and ecclesiastical authority. Arven is not ordained, does not command a crowd or militia and does not speak for every parishioner. The record creates no Church law, uprising, doctrine, relief allocation or campaign event.",
+      "entityIds": [
+        "arven_talm"
+      ],
+      "locationIds": [],
+      "recordKind": "historical-biography",
       "visibility": "public"
     }
   ]

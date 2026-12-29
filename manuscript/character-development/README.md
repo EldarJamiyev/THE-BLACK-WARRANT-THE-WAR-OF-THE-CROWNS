@@ -370,3 +370,9 @@ The current authoring and gameplay standard is consolidated in [Character Realis
 ## Volume LXVI — The Unpaid Price of Power · 29 December 2026
 
 [**The Unpaid Price of Power**](./expanded-journeys/66-the-unpaid-price-of-power.md) adds ten new, independent campaign stories for Mirena Vaust, Edric Aldricson, Zahra al-Khalid, Albrecht Silvermint, Valric Thornwall, Oswin Ironholt, Cedric Ashbourne, Lysa Quill, Hakon Strom and Seraphine Varkhan. Each receives a distinct material hinge, interior contradiction, three consequential decisions, unspoken debt ledger, voice and adversarial failure conditions. Their choices reuse the existing Godot Ten Witnesses controller and remain player-contingent; no parallel quest, relationship, memory or resource system is added. Hakon's new beacon chain is distinct from his existing hydrographic-sounding arc. See the [master journey index](./expanded-journeys/README.md) and [runtime navigation](../../AI_CONTEXT_INDEX.md).
+
+## Volume LXX — Retrospective biographies for six existing characters
+
+[**LXX — The Things the Ledger Could Not Carry**](./expanded-journeys/70-the-things-the-ledger-could-not-carry.md) deepens six existing characters whose personal identities remained less developed than their professional roles: Berric Kest, Deren Kaust, Albrecht Silvermint, Zahra al-Khalid, Freya Skarsdottir and Arven Talm. The collection adds retrospective biography and four interwoven pre-campaign history cycles, not newly staged scenes. It preserves the already-merged Volume LXIX and the paired Edran/Tavren histories in Volume LXVII.
+
+The Godot dossier integration uses four public-safe Archive records (ext_1094–ext_1097) and the existing archiveRecordIds navigation. These are reading/discovery records only, not character memories or campaign events. No new NPC, office, location, quest, mission, dispatch, relationship delta, resource or save-schema field is introduced.
