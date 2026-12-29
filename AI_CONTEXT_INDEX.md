@@ -173,7 +173,7 @@ The chapter is pre-campaign and third-person-limited. Ilyan's later conditional 
 ## Black Stair follow-through — Volume LX
 
 - **Story architecture:** `manuscript/character-development/expanded-journeys/60-the-weight-of-one-more-cart.md`
-- **Rhela viewpoint:** `manuscript/character-development/chapters/26-rhela-taryn-the-boundary-under-snow.md` (13,346 words; registered chapter 26)
+- **Rhela viewpoint:** `manuscript/character-development/chapters/26-rhela-taryn-the-boundary-under-snow.md` (13,408 words; registered chapter 26)
 - **Runtime state and dispatch:** `black_warrant_godot/scripts/campaign_state.gd` (`black_stair_rivalry`, 12 stages; original six unchanged; pre-opening follow-through sequence (former Day-112–147 runtime labels retired))
 - **Archive:** `black_warrant_godot/data/story_cards.json` (`ext_1079`)
 - **Dossier references:** `black_warrant_godot/data/characters.json` (12 existing characters linked to ext_1079)
