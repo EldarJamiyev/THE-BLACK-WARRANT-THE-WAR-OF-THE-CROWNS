@@ -2,7 +2,7 @@ extends GutTest
 ## Static retrospective-history and public Royal Archive integration for Volume LXXIII.
 ## The Archive is player-readable history, never NPC memory or a campaign event.
 
-const RECORD_ID := "ext_1101"
+const RECORD_ID := "ext_1100"
 const EXPECTED_IDS: Array[String] = ["eldar_garamov", "serella_garamov", "togrul_garamov"]
 const PRIMARY_IDS: Dictionary = {
 	"eldar_garamov": "ext_548",
