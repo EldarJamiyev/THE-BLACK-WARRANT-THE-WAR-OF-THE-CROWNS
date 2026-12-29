@@ -412,3 +412,12 @@ Added [Volume LXX — The Things the Ledger Could Not Carry](../manuscript/chara
 The Godot dossier integration expands the six existing public-facing biographies and adds four public-safe historical Archive records, ext_1094–ext_1097, linked through the existing archiveRecordIds path. The dossier book already renders those links; no new UI, campaign dispatch, scene, quest, mission, authored event, Chronicle entry, relationship delta, NPC-memory injection, resource or save field is introduced. The 134-character roster remains unchanged and save version remains 6.
 
 Regression coverage checks the six biography statuses, preserved ages and primary Archive identities, four Archive records and their dossier links, unchanged roster size, and the absence of a new campaign-state chain. Structural tests do not certify emotional impact; prose remains subject to human editorial review.
+
+
+## 30 December 2026 — Volume LXXII Garamov historical reckoning
+
+Added [Volume LXXII — The Left Hand and the Second Signature](../manuscript/character-development/expanded-journeys/72-the-left-hand-and-the-second-signature.md), a retrospective expansion connecting Serella's lasting wrist injury, Eldar's public sentence against Serad Veyl, Elira's Bitterglass custody death, Zarek Shivergaol's bounded administrative complicity and Toğrul's private non-fatal assault on the Custody Warden. It adds no new active character and does not turn the connected histories into a conspiracy.
+
+The authorial canon now fixes Serad's execution method as severing his left hand at the wrist followed by beheading, personally carried out by Eldar under the reopened High Court's sentence. Toğrul's assault permanently impairs the Warden's signing hand but does not kill him, establish a murder verdict or satisfy the player's two-source identity gate. The Warden remains alive in Rimegard at Campaign Day 1 and unresolved after the Day-32 Halvar reckoning.
+
+Godot exposes only the public-safe historical summary as read-only Archive record ext_1099, linked from Eldar, Serella and Toğrul's existing dossiers. The public card names the Warden by office only and never exposes Zarek's personal name. No campaign state, dispatch, quest, mission, encounter, NPC memory, relationship delta, resource, location, character or save field is added. The Archive increases to 1,100 records; the 134-character roster and save version 6 remain unchanged.
