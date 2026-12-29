@@ -25,6 +25,13 @@
    - **Standalone Godot Vault (`black_warrant_godot/data/`):** `1,098` Story Cards, `134` Canonical Characters, `120` Settlements, `13` Polities, `190` Corridors, `40` MP3 Songs, `SAVE_VERSION = 6`.
    - Aurevannis is the Ashen Empire capital (never `Ashenspire`). Campaign opens on `Campaign Day 1 · Late Autumn · 06:00 (Dawn Watch)` at `blackthorne_keep` (`200` active Black Banner central cadre, `1,000` sworn total; Garamov Domain `18,240 km²`, `565 km` frontier, `31,600` residents, `121` pillars, `387` cairns, `31` watch stations; `4` of `7` Electors for High Throne; lawful 5-stratum Deep Reach under Eldar & Korvin Varga with `0` Domain entrances; Blackthorne Academy under Master Edran Thalen).
 
+## Absolute Narrative Boundary — Campaign Day 1
+- Authored history ends at Campaign Day 1 · Late Autumn · 06:00, when King Aldric III dies; the playable campaign begins immediately afterward.
+- No authored chapter, companion scene, scripted story chain, scheduled narrative dispatch, or prewritten story outcome may continue after that opening boundary.
+- Preserve every existing story, scene, character, branch, choice, fact and unresolved question. Reclassify old post-Day-1 unlock numbers as retired editorial staging labels; do not delete content, invent dates, or force an unchosen branch into canon.
+- Godot's ordinary player-driven campaign simulation and gameplay dispatches continue. Only authored pre-game story-chain dispatches and their stale saved choices are blocked from Campaign Day 1 onward.
+- Keep old story-state fields readable for save compatibility; do not bump the save version solely for this cutoff.
+
 # Eldar Garamov — Near-Ceiling Peak-Human Canon
 
 This is a binding, project-wide character invariant across narrative, Godot gameplay, AI dialogue, UI, save data, GUT tests, and generated assets.
