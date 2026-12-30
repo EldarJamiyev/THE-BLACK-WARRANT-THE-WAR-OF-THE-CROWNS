@@ -660,3 +660,6 @@ The Godot runtime now persists the directed seven-axis profile in `CampaignState
 Only sourced initial values are seeded: Halvar → Eldar retains the seven values in the Halvar canon register; Toğrul → Eldar loyalty remains immutable at 100; Eldar ↔ Aliya affection is 100 in both directions. Other directions or axes are not inferred from a descriptive link. The legacy trust score remains readable as Eldar → character trust for compatibility.
 
 Regression: `black_warrant_godot/tests/test_relationship_axes_and_realm_almanac.gd`.
+
+
+Numeric relationship state follows only explicit numeric canon. Eldar and Aliya's exceptionally loving marriage is binding descriptive canon, but it does not itself supply a numeric affection baseline; both directions therefore remain unrated until a numeric source or player-led event exists.
