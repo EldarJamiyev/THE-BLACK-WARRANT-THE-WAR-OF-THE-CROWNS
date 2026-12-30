@@ -710,7 +710,52 @@ func _build_realm_almanac_view(vb: VBoxContainer) -> void:
 			_add_atlas_detail(body, "LAW, HOUSEHOLD & INHERITANCE", str(cultural.get("lawAndKinship", "")))
 			_add_atlas_detail(body, "HISTORICAL PRESSURES", str(cultural.get("historicalTensions", "")))
 
+		var governance_profile: Dictionary = _find_governance_profile(str(realm.get("id", "")))
+		if not governance_profile.is_empty():
+			var ruler_id: String = str(governance_profile.get("rulerId", ""))
+			var ruler: Dictionary = Vault.characters_by_id.get(ruler_id, {}) as Dictionary
+			_add_atlas_detail(body, "RULER & AUTHORITY", "%s · %s\n%s" % [
+				str(ruler.get("name", "Unconfirmed ruler")),
+				str(ruler.get("title", "Office not established")),
+				str(governance_profile.get("authorityForm", "Authority not established."))
+			])
+			_add_atlas_detail(body, "LEGITIMACY & METHODS OF RULE", str(governance_profile.get("legitimacyBasis", "")) + "\n" + _format_governance_items(governance_profile.get("methods", []) as Array))
+			_add_atlas_detail(body, "STRENGTHS & STRUCTURAL VULNERABILITIES", "Strengths: " + _format_governance_items(governance_profile.get("strengths", []) as Array) + "\nLimits: " + _format_governance_items(governance_profile.get("vulnerabilities", []) as Array))
+			var lens_lines: Array = []
+			for lens_v: Variant in governance_profile.get("constituencyLenses", []) as Array:
+				if lens_v is Dictionary:
+					var lens: Dictionary = lens_v as Dictionary
+					lens_lines.append("%s — %s" % [str(lens.get("group", "Constituency")), str(lens.get("pressure", ""))])
+			_add_atlas_detail(body, "CONSTITUENCY LENSES · NOT A UNIVERSAL OPINION", _format_governance_items(lens_lines))
+			_add_atlas_detail(body, "GOVERNANCE LIMIT", str(governance_profile.get("abuseBoundary", "")))
+			_add_atlas_detail(body, "EXISTING GAMEPLAY CONNECTION", str(governance_profile.get("gameplayImplications", "")))
+			var current_relation: Dictionary = CampaignState.polity_relations.get(str(realm.get("id", "")), {}) as Dictionary
+			if not current_relation.is_empty():
+				var live_treaties: Array = current_relation.get("treaties", []) as Array
+				var treaty_summary: String = "No treaty recorded." if live_treaties.is_empty() else _format_governance_items(live_treaties)
+				_add_atlas_detail(body, "CURRENT POLITY RELATION · LIVE CAMPAIGN STATE", "Standing: %d · %s\nTreaties: %s" % [
+					int(current_relation.get("standing", 0)),
+					str(current_relation.get("stance", "Unrecorded")),
+					treaty_summary
+				])
+
 	_append_atlas_registers(list_vb)
+
+func _format_governance_items(items: Array) -> String:
+	var lines: PackedStringArray = PackedStringArray()
+	for item: Variant in items:
+		lines.append(str(item))
+	return "\n".join(lines)
+
+func _find_governance_profile(polity_id: String) -> Dictionary:
+	var governance: Dictionary = Vault.civilization_atlas.get("governanceAndSocialControl", {}) as Dictionary
+	for profile_v: Variant in governance.get("profiles", []) as Array:
+		if not profile_v is Dictionary:
+			continue
+		var profile: Dictionary = profile_v as Dictionary
+		if str(profile.get("polityId", "")) == polity_id:
+			return profile
+	return {}
 
 func _find_civilization_realm(realm_id: String) -> Dictionary:
 	for realm_v: Variant in Vault.civilization_atlas.get("realms", []) as Array:
@@ -889,6 +934,36 @@ func _append_atlas_registers(parent: VBoxContainer) -> void:
 		_add_atlas_detail(parent, str(measure.get("label", "Measure")), str(measure.get("meaning", "")))
 	_add_atlas_detail(parent, "POLITICAL RULES", str(legitimacy.get("rules", "")))
 	_add_atlas_detail(parent, "SUCCESSION GUARDRAILS", str(legitimacy.get("guardrails", "")))
+
+	var governance: Dictionary = atlas.get("governanceAndSocialControl", {}) as Dictionary
+	var governance_hdr := SectionHeader.new()
+	parent.add_child(governance_hdr)
+	governance_hdr.configure("GOVERNANCE & SOCIAL CONTROL", "13 SOURCE-BOUNDED POLITY PROFILES · NO UNIVERSAL FEAR OR POPULARITY SCORE", false)
+	_add_atlas_detail(parent, str(governance.get("title", "The Measure of Rule")), str(governance.get("editorialStatus", "")))
+	for dimension_v: Variant in governance.get("dimensions", []) as Array:
+		if dimension_v is Dictionary:
+			var dimension: Dictionary = dimension_v as Dictionary
+			_add_atlas_detail(parent, str(dimension.get("label", "Governance dimension")), str(dimension.get("meaning", "")))
+	var mechanism_hdr := SectionHeader.new()
+	parent.add_child(mechanism_hdr)
+	var mechanisms: Array = governance.get("mechanisms", []) as Array
+	mechanism_hdr.configure("METHODS OF POWER & SOCIAL CONTROL", "%d DISTINCT MECHANISMS · SOURCE EVIDENCE REQUIRED" % mechanisms.size(), false)
+	for mechanism_v: Variant in mechanisms:
+		if mechanism_v is Dictionary:
+			var mechanism: Dictionary = mechanism_v as Dictionary
+			_add_atlas_detail(parent, str(mechanism.get("label", "Method")), str(mechanism.get("description", "")))
+	_add_atlas_detail(parent, "LIVE GAMEPLAY RULES", _format_governance_items(governance.get("gameplayRules", []) as Array))
+	_add_atlas_detail(parent, "GOVERNANCE GUARDRAILS", _format_governance_items(governance.get("guardrails", []) as Array))
+	for local_v: Variant in governance.get("localAuthorities", []) as Array:
+		if local_v is Dictionary:
+			var local: Dictionary = local_v as Dictionary
+			var local_person: Dictionary = Vault.characters_by_id.get(str(local.get("characterId", "")), {}) as Dictionary
+			_add_atlas_detail(parent, "BOUNDED LOCAL AUTHORITY · " + str(local_person.get("name", "Existing local office")), str(local.get("authorityStatus", "")) + "\n" + str(local.get("methodSummary", "")) + "\nLIMITS: " + _format_governance_items(local.get("limits", []) as Array))
+	for claimant_v: Variant in governance.get("politicalClaimants", []) as Array:
+		if claimant_v is Dictionary:
+			var claimant: Dictionary = claimant_v as Dictionary
+			var claimant_person: Dictionary = Vault.characters_by_id.get(str(claimant.get("characterId", "")), {}) as Dictionary
+			_add_atlas_detail(parent, "VALEDORN CLAIMANT · " + str(claimant_person.get("name", "Existing claimant")), str(claimant.get("status", "")) + "\n" + str(claimant.get("politicalLogic", "")) + "\nLIMIT: " + str(claimant.get("limit", "")))
 
 	var history: Dictionary = atlas.get("historicalMemory", {}) as Dictionary
 	var history_hdr := SectionHeader.new()
