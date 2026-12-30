@@ -2225,15 +2225,16 @@ func _on_mortuus_couched_lance(tip_pos: Vector3, dmg: float) -> void:
 					player_eldar.add_camera_shake(0.35)
 				AudioManager.play_sfx("sword-draw")
 				combat_callout.emit("COUCHED LANCE STRIKE! (%d)" % int(dmg), Color(1.0, 0.88, 0.42))
+				DestructibleFortification.trigger_phantom_punch(self, 0.68, "couched_lance")
 				break
 
 func _on_player_bolt_fired(origin: Vector3, vel: Vector3, dmg: float) -> void:
 	var bolt := MeshInstance3D.new()
-	var cm := CylinderMesh.new()
-	cm.top_radius = 0.015
-	cm.bottom_radius = 0.018
-	cm.height = 0.52
-	bolt.mesh = cm
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	DestructibleFortification.append_beveled_block(st, Vector3(0.032, 0.52, 0.032), Transform3D.IDENTITY, 0.55)
+	st.generate_normals()
+	bolt.mesh = st.commit()
 	var bmat := StandardMaterial3D.new()
 	bmat.albedo_color = Color(0.24, 0.19, 0.14)
 	bmat.metallic = 0.35

@@ -6,6 +6,92 @@ extends RefCounted
 ## Siege Tower w/ hinged drawbridge, climbable Ladders, faceted boulders, and soft radial dust plumes.
 
 const CHUNK_SLEEP_DELAY_SEC: float = 2.0
+const SIEGE_TREBUCHET_GLB: String = "res://assets_3d/siege/siege_trebuchet.glb"
+const SIEGE_RAM_GLB: String = "res://assets_3d/siege/siege_battering_ram.glb"
+const SIEGE_TOWER_GLB: String = "res://assets_3d/siege/siege_tower.glb"
+
+static func load_sculpted_siege_glb(glb_path: String) -> Node3D:
+	## Loads imported sculpted PBR siege engine GLB via ResourceLoader (never GLTFDocument.new()).
+	if not ResourceLoader.exists(glb_path):
+		return null
+	var res: Resource = ResourceLoader.load(glb_path)
+	if not (res is PackedScene):
+		return null
+	var inst: Node = (res as PackedScene).instantiate()
+	if not (inst is Node3D):
+		if inst != null:
+			inst.free()
+		return null
+	var n3: Node3D = inst as Node3D
+	var stack: Array[Node] = [n3]
+	while not stack.is_empty():
+		var cur: Node = stack.pop_back() as Node
+		if cur is GeometryInstance3D:
+			(cur as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		for ch: Node in cur.get_children():
+			stack.append(ch)
+	return n3
+
+static func create_burning_oil_fx(pos: Vector3) -> GPUParticles3D:
+	var gp := GPUParticles3D.new()
+	gp.name = "GatehouseOilCascadeFX"
+	gp.position = pos
+	gp.amount = 32
+	gp.lifetime = 0.85
+	gp.one_shot = true
+	gp.explosiveness = 0.82
+	gp.emitting = false
+	var pm := ParticleProcessMaterial.new()
+	pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	pm.emission_box_extents = Vector3(2.4, 0.25, 0.55)
+	pm.direction = Vector3(0.0, -1.0, 0.35)
+	pm.spread = 32.0
+	pm.initial_velocity_min = 1.6
+	pm.initial_velocity_max = 3.8
+	pm.gravity = Vector3(0.0, -11.5, 0.0)
+	pm.scale_min = 0.35
+	pm.scale_max = 0.72
+	gp.process_material = pm
+	var grad := Gradient.new()
+	grad.offsets = PackedFloat32Array([0.0, 0.45, 1.0])
+	grad.colors = PackedColorArray([Color(0.95, 0.48, 0.14, 0.82), Color(0.28, 0.16, 0.10, 0.58), Color(0.12, 0.08, 0.06, 0.0)])
+	var tex := GradientTexture2D.new()
+	tex.gradient = grad
+	tex.fill = GradientTexture2D.FILL_RADIAL
+	tex.fill_from = Vector2(0.5, 0.5)
+	tex.fill_to = Vector2(0.5, 0.0)
+	tex.width = 32
+	tex.height = 32
+	var qm := QuadMesh.new()
+	qm.size = Vector2(0.55, 0.75)
+	var mat := StandardMaterial3D.new()
+	mat.albedo_texture = tex
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+	qm.material = mat
+	gp.draw_pass_1 = qm
+	gp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return gp
+
+static func trigger_phantom_punch(host: Node, intensity: float, kind: String = "impact") -> bool:
+	## Safely notifies PhantomCameraDirector when present in scene tree (0 errors headless).
+	if host == null or not host.is_inside_tree():
+		return false
+	var tree: SceneTree = host.get_tree()
+	if tree == null:
+		return false
+	var directors: Array[Node] = tree.get_nodes_in_group(&"phantom_camera_director")
+	for d: Node in directors:
+		if is_instance_valid(d):
+			if d.has_method("trigger_impact_punch"):
+				d.call("trigger_impact_punch", intensity, kind)
+				return true
+			if d.has_method("pulse_fov"):
+				d.call("pulse_fov", intensity)
+				return true
+	return false
 
 static func append_beveled_block(st: SurfaceTool, size: Vector3, xf: Transform3D, bevel_top: float = 0.94) -> void:
 	var hx: float = size.x * 0.5
