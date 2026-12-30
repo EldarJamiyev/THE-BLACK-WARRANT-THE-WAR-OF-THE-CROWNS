@@ -368,7 +368,7 @@ Volume LXXIII is retrospective biography and pre-campaign past-history only. It 
 ## Volume XCI — The Architecture of Obligation
 
 - **Retrospective manuscript:** `manuscript/character-development/expanded-journeys/91-the-architecture-of-obligation.md`
-- **Architectural/strategic profiles:** `black_warrant_godot/data/civilization_atlas.json` → `architecturalAtlas.entries` (27 profiles; 20 ten-axis landmark design charters, existing-settlement links, design decisions, live gameplay hooks and canon guardrails).
+- **Architectural/strategic profiles:** `black_warrant_godot/data/civilization_atlas.json` → `architecturalAtlas.entries` (27 profiles; 22 ten-axis landmark design charters, existing-settlement links, design decisions, live gameplay hooks and canon guardrails).
 - **Existing settlement cross-links:** `black_warrant_godot/data/locations.json` → `architecturalProfileId` (25 existing settlement records; the 120 settlements and 190 route edges are unchanged).
 - **Public retrospective character summaries:** `black_warrant_godot/data/historical_biographies.json` (44 existing dossier characters across 11 past-history collections).
 - **Public read-only Royal Archive record:** `black_warrant_godot/data/story_cards.json` → `ext_1137`; linked through existing `archiveRecordIds`.
