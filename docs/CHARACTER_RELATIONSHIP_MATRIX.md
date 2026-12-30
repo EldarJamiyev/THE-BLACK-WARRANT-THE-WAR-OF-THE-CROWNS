@@ -651,3 +651,12 @@ Arven Talm’s existing links to Celeste and Solon remain unchanged; the new vol
 The seven directed axes remain trust, standing, deterrence, respect, loyalty, affection and resentment. These retrospective records do not initialize or modify any of them, and Archive access is not NPC knowledge. No face-to-face meeting is inferred solely from appearing in the same retrospective collection.
 
 Full manuscripts: [LXXX](../manuscript/character-development/expanded-journeys/80-the-man-who-counted-the-doors.md), [LXXXI](../manuscript/character-development/expanded-journeys/81-the-faith-that-had-no-answer.md), [LXXXII](../manuscript/character-development/expanded-journeys/82-the-stewards-winter.md), [LXXXIII](../manuscript/character-development/expanded-journeys/83-the-unsent-assurance.md).
+
+
+## Godot runtime implementation — directed relationship values
+
+The Godot runtime now persists the directed seven-axis profile in `CampaignState.directed_relationships`, using the existing `GrandStrategyEngine` and save version 6. Each entry is keyed source → target. A score change is stored independently from other axes with campaign day, reason and a bounded event history; participant facts are added only for the two participants to whom the runtime event applies. The Dossier Book presents each direction separately. An unrated axis is shown as UNRATED rather than silently assigned a canon value.
+
+Only sourced initial values are seeded: Halvar → Eldar retains the seven values in the Halvar canon register; Toğrul → Eldar loyalty remains immutable at 100; Eldar ↔ Aliya affection is 100 in both directions. Other directions or axes are not inferred from a descriptive link. The legacy trust score remains readable as Eldar → character trust for compatibility.
+
+Regression: `black_warrant_godot/tests/test_relationship_axes_and_realm_almanac.gd`.
