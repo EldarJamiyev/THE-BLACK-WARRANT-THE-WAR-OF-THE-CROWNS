@@ -226,6 +226,26 @@ func populate(ch: Dictionary) -> void:
 		comp_hb.add_child(_make_companion_card(seat_name, pol_name, seat_sum, ""))
 		var profile_caption: String = "Peak-Human Canon" if is_eldar else "Provisional Role Profile · Editorial Estimate"
 		comp_hb.add_child(_make_companion_card(role_label, profile_caption, stats_line, ""))
+		var family_companions: Array = Vault.get_family_companions(cid)
+		if not family_companions.is_empty():
+			var animal_hdr := Label.new()
+			animal_hdr.text = "HOUSEHOLD ANIMAL COMPANION & CARE"
+			UITokens.style_display_label(animal_hdr, 13, UITokens.INK_DARK)
+			lv.add_child(animal_hdr)
+			var animal_hb := HBoxContainer.new()
+			animal_hb.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+			animal_hb.add_theme_constant_override("separation", 10)
+			lv.add_child(animal_hb)
+			for companion_v: Variant in family_companions:
+				if typeof(companion_v) != TYPE_DICTIONARY:
+					continue
+				var companion: Dictionary = companion_v as Dictionary
+				animal_hb.add_child(_make_companion_card(
+					str(companion.get("name", "Animal Companion")),
+					str(companion.get("species", "Domestic animal")) + " · " + str(companion.get("role", "Companion")),
+					str(companion.get("description", "")) + "\nCARE: " + str(companion.get("care", "")),
+					str(companion.get("imagePath", ""))
+				))
 
 	# Left Page Footer Bar (Pinned cleanly below scroll area)
 	var footer_hb := HBoxContainer.new()
