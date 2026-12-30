@@ -9,6 +9,11 @@
 3. `CampaignState` (`res://scripts/campaign_state.gd`): Day 1 Dawn Watch (`06:00`, Late Autumn) grand strategy kernel (`blackthorne_keep`, `200/1,000` Black Banner, `7` Electors requiring `4`, winter grain, 5-stratum Deep Reach, offline/optional-AI parley, treaties, Blackthorne Academy & 31 Watch Stations readiness, Epistemic Separation ledger, and `SAVE_VERSION = 6` backward-compatible migration from v1–v5). Delegates A* routing and 13-polity daily Utility AI ticks to `GrandStrategyEngine` (`res://src/core/grand_strategy_engine.gd`).
 4. `Events` (`res://src/core/events.gd`): Global cross-system signal bus (`damage_dealt`, `unit_killed`, `weapon_equipped`, `location_entered`, `keep_mode_requested`, `parley_requested`, `interact_prompt_changed`, `battle_requested`, `telemetry_toggled`, `dev_console_toggled`).
 
+## Canon-Bounded Social & Realm Data
+
+- `Vault` also loads `data/realm_almanac.json` (13 source-linked political records) for the Crown screen's Cultures & Faiths almanac. It does not create a new polity or infer undocumented religious practice.
+- `GrandStrategyEngine` maintains the seven directed personal relationship axes. `CampaignState.directed_relationships` persists those values additively in SAVE_VERSION 6; unknown axes remain unrated, and documented fixed values are protected.
+- The Dossier Book shows relationship direction separately; treaty choices are catalogue-driven, including the existing Elector Pact and canonical costs.
 ## Named 3D Physics Layers
 `1:World`, `2:Player`, `3:Ally`, `4:Enemy`, `5:Hitbox`, `6:Interact`, `7:Projectile`, `8:Trigger`
 
