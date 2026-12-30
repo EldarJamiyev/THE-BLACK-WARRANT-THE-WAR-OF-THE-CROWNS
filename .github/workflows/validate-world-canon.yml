@@ -108,6 +108,9 @@ jobs:
       - name: Run Directed Relationships and Realm Almanac GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_relationship_axes_and_realm_almanac.gd -gexit
+      - name: Run Volume LXXXIV Governance and Rule GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_volume_lxxxiv_governance_and_rule.gd -gexit
 
   validate_relationships_and_almanac:
     runs-on: ubuntu-latest

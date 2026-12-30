@@ -1057,5 +1057,858 @@
     ],
     "gameplayUse": "Supports in-world encyclopedia entries and limited-perspective historical writing while the existing Royal Archive remains the source-linked record system.",
     "guardrails": "No omniscient narrator may silently overwrite authenticated canon; disputed history remains disputed."
+  },
+  "governanceAndSocialControl": {
+    "title": "The Measure of Rule — Governance, Social Control and Public Life",
+    "schemaVersion": 1,
+    "editorialStatus": "Qualitative, source-bounded synthesis. This is not a live ruler score, universal public-opinion meter or parallel campaign simulation.",
+    "dimensions": [
+      {
+        "id": "lawful_authority",
+        "label": "Lawful title and jurisdiction",
+        "meaning": "Which office, compact, inheritance, charter or mandate authorizes the ruler, and where that authority ends."
+      },
+      {
+        "id": "consent_and_trust",
+        "label": "Consent and public trust",
+        "meaning": "Whether households and institutions cooperate voluntarily, distinct from obedience produced by threat."
+      },
+      {
+        "id": "coercive_capacity",
+        "label": "Coercive capacity and fear",
+        "meaning": "The ability to enforce lawful decisions. Deterrence, predictable sanctions, arbitrary terror and sadistic cruelty are not the same."
+      },
+      {
+        "id": "administrative_performance",
+        "label": "Administrative performance",
+        "meaning": "Whether courts, stores, roads, records, public works, medicine, taxation and services work in practice."
+      },
+      {
+        "id": "elite_cohesion",
+        "label": "Elite and institutional cohesion",
+        "meaning": "Whether houses, guilds, clans, commanders, clergy, city charters and local offices cooperate within real mandates."
+      },
+      {
+        "id": "fiscal_resilience",
+        "label": "Fiscal and logistical resilience",
+        "meaning": "Whether money, credit, grain, fuel, labour, transport, ships and military supply can sustain promises."
+      },
+      {
+        "id": "information_integrity",
+        "label": "Information integrity",
+        "meaning": "Whether reports, witnesses, copies, intelligence, rumours and official summaries preserve provenance and uncertainty."
+      },
+      {
+        "id": "social_grievance",
+        "label": "Social grievance and collective pressure",
+        "meaning": "How land, wages, food prices, requisitions, legal access, public health, restrictions and unequal burdens shape civic response."
+      }
+    ],
+    "mechanisms": [
+      {
+        "id": "lawful_enforcement",
+        "label": "Lawful enforcement",
+        "description": "Published rules, competent courts, reviewable sanctions and defined jurisdiction. Predictable severity is different from arbitrary cruelty."
+      },
+      {
+        "id": "deterrence",
+        "label": "Military and institutional deterrence",
+        "description": "Credible defence and enforceable command may discourage aggression; they do not automatically create affection or consent."
+      },
+      {
+        "id": "wealth_and_credit",
+        "label": "Wealth, debt and patronage",
+        "description": "Treasury liquidity, credit, collateral, supply contracts and the distribution of public works can create leverage and dependency."
+      },
+      {
+        "id": "covert_information",
+        "label": "Intelligence, paranoia and covert schemes",
+        "description": "Information asymmetry, source protection, selective disclosure and deception shape policy. Suspicion never proves guilt; sources are finite and fallible."
+      },
+      {
+        "id": "religious_authority",
+        "label": "Religion and moral authority",
+        "description": "Belief, doctrine, sanctuary, charity and endorsement can legitimize institutions. No supernatural mechanism or automatic legal verdict is implied."
+      },
+      {
+        "id": "collective_pressure",
+        "label": "Popular movements and public censure",
+        "description": "Petitions, assemblies, protests, boycotts, guild action and religious movements exert pressure. A crowd is not one mind; humiliation is not default government."
+      },
+      {
+        "id": "maritime_coercion",
+        "label": "Piracy and maritime coercion",
+        "description": "Raiding, tribute, blockade, convoy protection and surrender law matter where maritime institutions support them; they are not generalized inland."
+      },
+      {
+        "id": "arbitrary_terror",
+        "label": "Arbitrary terror and sadistic cruelty",
+        "description": "Oppression can produce immediate silence while damaging testimony, trust, administration and cooperation. It is not assigned without evidence."
+      },
+      {
+        "id": "material_catastrophe",
+        "label": "Grounded systemic crisis",
+        "description": "Winter, crop failure, flood, drought, epidemic, fire, displacement and broken corridors provide realistic high-pressure equivalents to apocalyptic threat; no supernatural calamity."
+      }
+    ],
+    "profiles": [
+      {
+        "polityId": "garamov_domain",
+        "rulerId": "eldar_garamov",
+        "evidenceStatus": "source-supported synthesis",
+        "authorityForm": "Compact-protected sovereign Grand Duchy within Garam, governed internally under the First and Second Garamov Compacts.",
+        "legitimacyBasis": "Restored public mandate, authenticated compact status, reviewable courts, non-selective law and accountable administration.",
+        "methods": [
+          "Keep civil regency, military command, dynastic records, treasury audit and intelligence provenance institutionally distinct.",
+          "Use the Black Banner as a voluntary, law-bound deterrent, never as a substitute police force or unlimited reserve.",
+          "Require lawful authority for emergency levies, requisitions, access and custody; preserve petitions, receipts and appeals."
+        ],
+        "strengths": [
+          "Peak-human personal competence combined with constitutional stewardship and capable institutions.",
+          "Clear separation of civil, military, judicial, dynastic and intelligence responsibilities.",
+          "Strong deterrence without terror as the basis of daily government."
+        ],
+        "vulnerabilities": [
+          "Severe winter, import dependence, limited workforce and finite stores constrain all policy.",
+          "Continuity must rely on lawful delegation and institutions, not one person's constant presence.",
+          "External powers may treat protected jurisdiction as negotiable despite the Compact."
+        ],
+        "constituencyLenses": [
+          {
+            "group": "ordinary households",
+            "pressure": "Judge security, fair assessment, property rights, winter food, courts and whether petitions receive a remedy."
+          },
+          {
+            "group": "Black Banner",
+            "pressure": "Judge command, oath, pay, rest, equipment and family obligations; professional loyalty is not a universal public opinion."
+          },
+          {
+            "group": "Wardens and officials",
+            "pressure": "Need clear jurisdiction, reviewable orders and accountable handovers."
+          },
+          {
+            "group": "merchants and carriers",
+            "pressure": "Value reliable contracts, declared tolls and lawful external exchange; the closed frontier remains a constraint."
+          },
+          {
+            "group": "nobles and foreign crowns",
+            "pressure": "May respect competence while resenting scrutiny and limits on their preferred access."
+          }
+        ],
+        "pressurePoints": [
+          "winter stores and import timing",
+          "treasury liquidity and lawful emergency assessment",
+          "road, pass and frontier capacity",
+          "institutional continuity"
+        ],
+        "abuseBoundary": "Do not recast Eldar as paranoid, cruel or arbitrary. Preserve all 99/100 peak-human attributes, 99 honour and zero paranoia; fear of combat capability is not fear-based civil government.",
+        "gameplayImplications": "Use existing treasury, grain, law, route, settlement, relation and Court systems. No universal popularity or fear score is added.",
+        "sourceReferences": [
+          "ELDAR_GARAMOV_CANON.md",
+          "docs/ELDAR_GARAMOV_POLITICAL_LEGACY.md",
+          "docs/GARAMOV_SECOND_FOUNDING_CANON.md",
+          "docs/GARAMOV_SECOND_FOUNDING_CANON.md"
+        ]
+      },
+      {
+        "polityId": "garam",
+        "rulerId": "rovan_iii",
+        "evidenceStatus": "source-supported synthesis",
+        "authorityForm": "Hereditary imperial crown with conventional imperial administration, army command and northern defensive obligations under the Continental Compact.",
+        "legitimacyBasis": "Dynastic kingship, public duty, honour, military continuity and observance of protected jurisdictions.",
+        "methods": [
+          "Maintain authority through imperial command, garrison discipline, winter readiness and established law.",
+          "Treat the Garamov Compact as a binding jurisdictional limit, not a personal favour.",
+          "Balance northern defence and continental obligations through negotiation and supply planning."
+        ],
+        "strengths": [
+          "Recognized crown, experienced heavy infantry and defensive culture.",
+          "Respect for Domain autonomy protects lawful relations that occupation could not legitimize.",
+          "Established imperial command through the Crown and Grand Constable."
+        ],
+        "vulnerabilities": [
+          "Winter supply, frontier distance and the Monolith watch impose enduring costs.",
+          "Continental or southern demands can compete with northern readiness.",
+          "A lawful refusal by another sovereign may still leave Rovan's subjects carrying a shortage."
+        ],
+        "constituencyLenses": [
+          {
+            "group": "soldiers and frontier households",
+            "pressure": "Judge readiness, provisions, rotation, pay and whether northern service is supported after deployment."
+          },
+          {
+            "group": "noble and military houses",
+            "pressure": "Judge honour, command continuity and the distribution of levy burdens."
+          },
+          {
+            "group": "merchants and carriers",
+            "pressure": "Need safe routes, winter passage and predictable imperial protection."
+          },
+          {
+            "group": "ordinary households",
+            "pressure": "Experience policy through food, fuel, taxes and garrison demands."
+          }
+        ],
+        "pressurePoints": [
+          "Monolith readiness",
+          "winter logistics",
+          "imperial muster capacity",
+          "Compact relations with Garamov Domain"
+        ],
+        "abuseBoundary": "Rigid discipline is not sadistic terror. Rovan cannot command Eldar's Banner or routinely enter the Domain.",
+        "gameplayImplications": "Use existing military, settlement, route, supply and diplomacy systems; imperial, Domain and Banner forces remain distinct.",
+        "sourceReferences": [
+          "WORLD_ATLAS_SEVEN_EMPIRES.md",
+          "manuscript/character-development/expanded-journeys/03-sovereigns-and-imperial-houses.md",
+          "black_warrant_godot/data/characters.json"
+        ]
+      },
+      {
+        "polityId": "valedorn",
+        "rulerId": "isolde_valemont",
+        "evidenceStatus": "source-supported synthesis",
+        "authorityForm": "Kingdom and High Capital; incumbent royal administration is distinct from formal recognition as High Sovereign of All Crowns.",
+        "legitimacyBasis": "Valemont dynastic position and control of royal institutions, constrained by the four-of-seven Elector requirement.",
+        "methods": [
+          "Maintain continuity through court offices, seals, records and capital administration.",
+          "Seek recognition through the distinct mandates of the Elector offices rather than presumed bloc support.",
+          "Distinguish incumbent emergency authority from permanent constitutional settlement."
+        ],
+        "strengths": [
+          "Dynastic connection to the royal line and familiarity with capital institutions.",
+          "Can operate central administration while recognition remains contested."
+        ],
+        "vulnerabilities": [
+          "Palace possession does not satisfy the constitutional threshold.",
+          "Rival claims and documentary uncertainty weaken public confidence.",
+          "Overuse of incumbent machinery may alienate the constituencies whose recognition is required."
+        ],
+        "constituencyLenses": [
+          {
+            "group": "royal officers",
+            "pressure": "Judge continuity of payroll, courts, appointments and public services."
+          },
+          {
+            "group": "Electors and constituent rulers",
+            "pressure": "Judge whether her claim respects separate mandates and local autonomy."
+          },
+          {
+            "group": "chartered-city residents and merchants",
+            "pressure": "Judge charters, food access, safe commerce and courts."
+          },
+          {
+            "group": "supporters and rival dynastic households",
+            "pressure": "Interpret inheritance, recognition and evidence differently."
+          }
+        ],
+        "pressurePoints": [
+          "four-of-seven recognition",
+          "royal record custody and legal authority",
+          "city charters and public services",
+          "rival claimant legitimacy"
+        ],
+        "abuseBoundary": "Do not infer coronation or a vote from popularity, spending, military standing or petitions. Isolde is Aldric III's daughter, not his widow; Elenora is the widow.",
+        "gameplayImplications": "Use existing Elector standings, pledges, legal instruments and diplomacy; no succession result is added.",
+        "sourceReferences": [
+          "WORLD_GUIDE.md",
+          "manuscript/character-development/expanded-journeys/02-valedorn-crown-crisis.md",
+          "manuscript/character-development/expanded-journeys/78-the-seven-refusals.md"
+        ]
+      },
+      {
+        "polityId": "ashen",
+        "rulerId": "darius_varkhan",
+        "evidenceStatus": "source-supported synthesis",
+        "authorityForm": "Centralized imperial monarchy supported by professional forces, provincial administration, taxation, scholarship, engineering and coordinated logistics.",
+        "legitimacyBasis": "Order, public works, administrative delivery, military power and dynastic rule; central order is presented as a response to earlier provincial conflict.",
+        "methods": [
+          "Coordinate roads, depots, taxation, records, scholarship and professional forces.",
+          "Use central standards and provincial implementation to extend administrative reach.",
+          "Use state coercion and military expansion as policy instruments, while recognizing that decrees cannot create labour, bridges or consent."
+        ],
+        "strengths": [
+          "Wealthy provinces, professional forces, engineers and extensive institutions.",
+          "Capacity to fund hospitals, roads, schools, archives and science.",
+          "Patient strategy and a clear doctrine of public order."
+        ],
+        "vulnerabilities": [
+          "Central errors can propagate across provinces.",
+          "Local resistance may be misread as disorder.",
+          "Expansion can consume the fiscal and political resources that make the Empire effective."
+        ],
+        "constituencyLenses": [
+          {
+            "group": "urban professionals",
+            "pressure": "May value public works, education and predictable administration."
+          },
+          {
+            "group": "provincial elites",
+            "pressure": "May respect standards but resent central intrusion."
+          },
+          {
+            "group": "soldiers and suppliers",
+            "pressure": "Judge pay, equipment, supply and the purpose of expansion."
+          },
+          {
+            "group": "taxpayers and workers",
+            "pressure": "Judge who receives public benefits and who bears taxes, requisitions and war."
+          }
+        ],
+        "pressurePoints": [
+          "provincial implementation",
+          "tax and war expenditure",
+          "local consent",
+          "road, labour and supply constraints"
+        ],
+        "abuseBoundary": "Do not flatten Darius into a sadist or make every official conspiratorial; centralization brings real benefits and real costs.",
+        "gameplayImplications": "Use existing banking, treasury, logistics, military and information systems; no instant compliance or resource creation.",
+        "sourceReferences": [
+          "WORLD_ATLAS_SEVEN_EMPIRES.md",
+          "manuscript/character-development/expanded-journeys/03-sovereigns-and-imperial-houses.md",
+          "black_warrant_godot/data/characters.json"
+        ]
+      },
+      {
+        "polityId": "steppe",
+        "rulerId": "arslan_temur",
+        "evidenceStatus": "source-supported synthesis",
+        "authorityForm": "Mobile, clan-led confederation with a seasonal assembly and a mobile Khan's court, not a fixed centralized territorial bureaucracy.",
+        "legitimacyBasis": "Judgement, fair distribution, protection, witnesses, hospitality and continuing clan cooperation.",
+        "methods": [
+          "Negotiate pasture, water, remount and caravan access through clan authorities and seasonal assemblies.",
+          "Use witnessed reciprocal obligations instead of assuming a decree is obeyed everywhere.",
+          "Test paper allocations against distance, timing and actual access."
+        ],
+        "strengths": [
+          "Local knowledge, flexible negotiation and attention to smaller households.",
+          "Authority can be renewed through visible fairness and protection."
+        ],
+        "vulnerabilities": [
+          "Clans can withhold cooperation when distributions appear unfair.",
+          "Water, grazing, horse condition and route access are immediate limits.",
+          "Balanced records cannot restore trust by themselves."
+        ],
+        "constituencyLenses": [
+          {
+            "group": "herding households",
+            "pressure": "Judge actual water and pasture access, not formal allocation alone."
+          },
+          {
+            "group": "large clans",
+            "pressure": "Judge whether autonomy and obligations are respected."
+          },
+          {
+            "group": "caravan traders",
+            "pressure": "Judge route safety, witnesses and hospitality."
+          },
+          {
+            "group": "craft and settled communities",
+            "pressure": "Judge seasonal demand, protection and market consequences."
+          }
+        ],
+        "pressurePoints": [
+          "water access",
+          "seasonal pasture",
+          "remount condition",
+          "clan consent and caravan movement"
+        ],
+        "abuseBoundary": "Do not reduce Steppe society to warriors or make the Khan absolute over autonomous clans.",
+        "gameplayImplications": "Use existing seasonal access, water, route, trade and diplomacy references; no permanent border is inferred.",
+        "sourceReferences": [
+          "black_warrant_godot/data/characters.json",
+          "manuscript/character-development/peak-six/character-bibles-and-journeys.md",
+          "manuscript/character-development/expanded-journeys/67-the-six-ledgers-beneath-the-crown.md"
+        ]
+      },
+      {
+        "polityId": "avarran",
+        "rulerId": "yseld_avarenne",
+        "evidenceStatus": "source-supported synthesis",
+        "authorityForm": "Highland empire whose defensive order combines the Empress, hereditary pass lords, engineers, garrisons and the Pass Council.",
+        "legitimacyBasis": "Defence of mountain communities, watch obligations, imperial command and continued recognition of local pass rights.",
+        "methods": [
+          "Maintain layered fortifications, watch systems and pass readiness.",
+          "Accept necessary military withdrawal decisions while preserving the human record of those left behind.",
+          "Negotiate infrastructure and toll reform with hereditary pass authorities."
+        ],
+        "strengths": [
+          "Defensive geography, strategic caution and mountain knowledge.",
+          "Ability to distinguish operational necessity from symbolic victory."
+        ],
+        "vulnerabilities": [
+          "Silence about difficult decisions allows rumours to fill explanation gaps.",
+          "Pass lords may resist reforms threatening inherited tolls.",
+          "Roads and tunnels require labour, materials, maintenance and consent."
+        ],
+        "constituencyLenses": [
+          {
+            "group": "Grey Pass families",
+            "pressure": "Remember the loss and judge whether it is represented honestly."
+          },
+          {
+            "group": "garrisons",
+            "pressure": "Judge warning quality, supply, rotation and orders."
+          },
+          {
+            "group": "pass lords",
+            "pressure": "Judge jurisdiction, toll rights and local knowledge."
+          },
+          {
+            "group": "carriers and households",
+            "pressure": "Judge whether routes are safe, maintained and affordable."
+          }
+        ],
+        "pressurePoints": [
+          "pass maintenance",
+          "garrison supply",
+          "noble toll rights",
+          "public explanation of decisions"
+        ],
+        "abuseBoundary": "Grey Pass remains a costly withdrawal; do not invent a rescue or automatic forgiveness.",
+        "gameplayImplications": "Use existing corridor, engineering, toll, garrison and supply constraints.",
+        "sourceReferences": [
+          "black_warrant_godot/data/characters.json",
+          "manuscript/character-development/expanded-journeys/03-sovereigns-and-imperial-houses.md",
+          "manuscript/character-development/expanded-journeys/51-the-four-ledgers-and-the-closed-water.md"
+        ]
+      },
+      {
+        "polityId": "ordel",
+        "rulerId": "talia_ordel",
+        "evidenceStatus": "source-supported synthesis",
+        "authorityForm": "River empire whose practical power depends on navigation, landing rights, tolls, gauges, bridges, embankments, mills and freight institutions.",
+        "legitimacyBasis": "Moving food, flood protection, predictable toll standards and fairly distributed public-works costs.",
+        "methods": [
+          "Coordinate river tolls, bridge and ferry maintenance, embankments, freight and grain movement.",
+          "Use gauges, receipts, draft limits and local testimony to distinguish planned capacity from actual delivery.",
+          "Reform unjust tolls while accounting for lost revenue and work."
+        ],
+        "strengths": [
+          "Understands economic interdependence and links food movement to government.",
+          "Empathy for workers combined with practical accounting."
+        ],
+        "vulnerabilities": [
+          "Every reform redistributes costs and produces losers.",
+          "Flood, drought and damaged infrastructure invalidate schedules.",
+          "Cargo totals can conceal household livelihoods harmed by policy."
+        ],
+        "constituencyLenses": [
+          {
+            "group": "farmers",
+            "pressure": "Judge flood protection, field access and embankment levies."
+          },
+          {
+            "group": "ferrymen and carriers",
+            "pressure": "Judge crossing safety, load limits, wages and waiting time."
+          },
+          {
+            "group": "guilds and merchants",
+            "pressure": "Judge predictable rules and the cost of reform."
+          },
+          {
+            "group": "city households",
+            "pressure": "Judge whether grain and essentials arrive."
+          }
+        ],
+        "pressurePoints": [
+          "river levels and flood risk",
+          "barge and ferry capacity",
+          "toll revenue",
+          "grain delivery and downstream rights"
+        ],
+        "abuseBoundary": "A ledger cannot create grain, safe water or spare transport. Do not make all merchants profiteers or all guilds corrupt.",
+        "gameplayImplications": "Use existing grain, transport, route, market, treaty and public-works systems; requests, authorizations and deliveries remain distinct.",
+        "sourceReferences": [
+          "black_warrant_godot/data/characters.json",
+          "manuscript/character-development/expanded-journeys/03-sovereigns-and-imperial-houses.md",
+          "manuscript/character-development/expanded-journeys/79-the-price-of-an-honest-invoice.md"
+        ]
+      },
+      {
+        "polityId": "skeld",
+        "rulerId": "ysra_hald",
+        "evidenceStatus": "source-supported synthesis",
+        "authorityForm": "Maritime empire balancing Admiralty authority, autonomous captains, island communities, harbour custom, shipyards and commercial sea lanes.",
+        "legitimacyBasis": "Fleet readiness, enforceable maritime rules, protection of surrendered vessels and commercially viable ports.",
+        "methods": [
+          "Use naval strength, harbour administration, crew discipline and convoy protection.",
+          "Demand tribute from weaker ports, while distinguishing coercion from consent.",
+          "Restrict attacks on clearly surrendered vessels and distinguish state action, privateering, piracy, salvage and surrender."
+        ],
+        "strengths": [
+          "Practical maritime knowledge and fleet administration.",
+          "Can balance merchants and captains who value independence.",
+          "Recognizes commercial trust and port access as strategic resources."
+        ],
+        "vulnerabilities": [
+          "Prior raids leave grievances that later rules cannot erase.",
+          "Captains may resist restriction; ports may distrust tribute.",
+          "A ship register does not prove seaworthiness, crew readiness or control of every sea lane."
+        ],
+        "constituencyLenses": [
+          {
+            "group": "sailors",
+            "pressure": "Judge pay, provisions, repairs and command."
+          },
+          {
+            "group": "captains and island houses",
+            "pressure": "Judge whether Admiralty rules respect autonomy."
+          },
+          {
+            "group": "merchants and shipwrights",
+            "pressure": "Judge convoy safety, harbour access, timber and repair."
+          },
+          {
+            "group": "ports subject to tribute",
+            "pressure": "Distinguish protection from coercion; payment is not admiration."
+          }
+        ],
+        "pressurePoints": [
+          "ship condition and crew readiness",
+          "weather, soundings and harbour capacity",
+          "tribute and coastal resentment",
+          "captain autonomy and piracy"
+        ],
+        "abuseBoundary": "Do not equate Skelders with pirates or treat coerced tribute as popular consent. No supernatural sea power.",
+        "gameplayImplications": "Use existing maritime doctrine and physical naval constraints; no ship, fleet, port or raid is created by the profile.",
+        "sourceReferences": [
+          "black_warrant_godot/data/characters.json",
+          "manuscript/character-development/expanded-journeys/71-the-sea-does-not-read-the-register.md",
+          "manuscript/character-development/expanded-journeys/51-the-four-ledgers-and-the-closed-water.md"
+        ]
+      },
+      {
+        "polityId": "thornwald",
+        "rulerId": "maelin_thornhart",
+        "evidenceStatus": "source-supported synthesis",
+        "authorityForm": "Forest and coastal empire dependent on ancient houses, local customary authorities, forest communities and military retainers.",
+        "legitimacyBasis": "Personal authority, defensive protection, noble recognition, customary law and Guest Right.",
+        "methods": [
+          "Use personal command and defensive planning to deter noble challenges.",
+          "Arbitrate feuds and protect forest rights while accounting for host capacity.",
+          "Restrain retaliation where an insult is designed to provoke costly escalation."
+        ],
+        "strengths": [
+          "Knowledge of house rivalries and defensive geography.",
+          "Personal authority can restrain challenges among nobles."
+        ],
+        "vulnerabilities": [
+          "Anger can allow an adversary to dictate timing and tone.",
+          "Feuds can consume resources needed for defence.",
+          "Guest protection and forest stewardship require labour and capacity."
+        ],
+        "constituencyLenses": [
+          {
+            "group": "great houses",
+            "pressure": "Judge status, honour, inheritance and whether restraint is weakness."
+          },
+          {
+            "group": "forest communities",
+            "pressure": "Judge timber rights, roads and stewardship."
+          },
+          {
+            "group": "wayhouses",
+            "pressure": "Bear shelter, supervision and security costs under Guest Right."
+          },
+          {
+            "group": "soldiers and bereaved families",
+            "pressure": "Judge whether military risks respect human lives."
+          }
+        ],
+        "pressurePoints": [
+          "noble feuds",
+          "forest and timber rights",
+          "Guest Right capacity",
+          "storm-damaged roads"
+        ],
+        "abuseBoundary": "Guest Right has real capacity limits; forest customs are not supernatural and restraint is not pacifism.",
+        "gameplayImplications": "Use existing Guest Right, local rights, settlement capacity and logistics.",
+        "sourceReferences": [
+          "black_warrant_godot/data/characters.json",
+          "manuscript/character-development/expanded-journeys/03-sovereigns-and-imperial-houses.md",
+          "manuscript/character-development/expanded-journeys/81-the-faith-that-had-no-answer.md"
+        ]
+      },
+      {
+        "polityId": "veyrmark",
+        "rulerId": "othmar_veyrmark",
+        "evidenceStatus": "source-supported synthesis",
+        "authorityForm": "Autonomous principality and commercial buffer whose independence depends on safe-conduct, financial continuity, trade and careful diplomacy.",
+        "legitimacyBasis": "Recognized princely office, commercial credibility, credit instruments and ability to avoid domination by stronger neighbours.",
+        "methods": [
+          "Use neutrality, credit and commercial agreements to preserve room for independent decisions.",
+          "Keep a draft, authorized message, signed guarantee, cleared funds and delivered money distinct.",
+          "Defend borders while avoiding a prolonged war the state cannot sustain alone."
+        ],
+        "strengths": [
+          "Financial prudence, diplomacy, fortified towns and valuable routes.",
+          "Electoral voice independent of military size."
+        ],
+        "vulnerabilities": [
+          "Cannot defeat Ashen alone in a prolonged war.",
+          "Neutrality can be misread as evasion or used as a fiction.",
+          "Credit depends on trust and exact authorization."
+        ],
+        "constituencyLenses": [
+          {
+            "group": "merchants and lenders",
+            "pressure": "Judge settlement, collateral, liquidity and sovereign default."
+          },
+          {
+            "group": "artisans and producers",
+            "pressure": "Judge whether trade wealth supports local work."
+          },
+          {
+            "group": "border households",
+            "pressure": "Judge whether neutrality leaves them exposed."
+          },
+          {
+            "group": "neighbouring crowns",
+            "pressure": "May repeat courtesy as a binding guarantee."
+          }
+        ],
+        "pressurePoints": [
+          "credit and liquidity",
+          "safe-conduct and border security",
+          "diplomatic ambiguity",
+          "dependence on larger trading powers"
+        ],
+        "abuseBoundary": "No Iron Bank monopoly, hidden creditor hierarchy or automatic transfer of sovereignty through debt.",
+        "gameplayImplications": "Use existing banking, credit, treaties and diplomacy; an offer is not cash.",
+        "sourceReferences": [
+          "manuscript/character-development/expanded-journeys/78-the-seven-refusals.md",
+          "manuscript/character-development/expanded-journeys/79-the-price-of-an-honest-invoice.md",
+          "manuscript/character-development/expanded-journeys/83-the-unsent-assurance.md"
+        ]
+      },
+      {
+        "polityId": "lumenhold",
+        "rulerId": "aurelian_ix",
+        "evidenceStatus": "source-supported synthesis",
+        "authorityForm": "Theocratic state in which the Pontiff-King and Church of First Light have responsibilities distinct from independent courts and clinical authorities.",
+        "legitimacyBasis": "Religious standing, doctrine, sanctuary, charity, constitutional office and credible ecclesiastical procedure.",
+        "methods": [
+          "Use teaching, pastoral counsel, alms, sanctuary and ceremony as moral authority.",
+          "Keep doctrine, medical care, sanctuary and secular adjudication within their proper remits.",
+          "Resist turning Church endorsement into substitute for evidence or court judgment."
+        ],
+        "strengths": [
+          "Moral authority, continuity and meaningful charitable duties.",
+          "Can resist capture by a claimant."
+        ],
+        "vulnerabilities": [
+          "Moral objections can be mistaken for legal verdicts.",
+          "Internal doctrine and claimants can pressure the office.",
+          "Sanctuary and charity are finite; neither settles a separate legal claim."
+        ],
+        "constituencyLenses": [
+          {
+            "group": "faithful",
+            "pressure": "Judge teaching, pastoral care and institutional consistency; belief is not uniform."
+          },
+          {
+            "group": "sanctuary seekers",
+            "pressure": "Judge whether duties are fulfilled within actual capacity."
+          },
+          {
+            "group": "canonists",
+            "pressure": "Judge doctrine, independence and recognition."
+          },
+          {
+            "group": "secular courts",
+            "pressure": "Judge whether sanctuary is being confused with verdict."
+          }
+        ],
+        "pressurePoints": [
+          "sanctuary capacity",
+          "doctrine and Church authority",
+          "Elector independence",
+          "moral and legal findings"
+        ],
+        "abuseBoundary": "No miracles, divine verdicts, universal religious conformity or automatic Church–Domain bloc.",
+        "gameplayImplications": "Use existing sanctuary, Church, Elector and court references; religious standing is not a universal opinion score.",
+        "sourceReferences": [
+          "manuscript/character-development/expanded-journeys/78-the-seven-refusals.md",
+          "manuscript/character-development/expanded-journeys/81-the-faith-that-had-no-answer.md",
+          "manuscript/character-development/expanded-journeys/54-the-question-beneath-the-sanctuary.md"
+        ]
+      },
+      {
+        "polityId": "marcher",
+        "rulerId": "cedric_ashbourne",
+        "evidenceStatus": "source-supported synthesis",
+        "authorityForm": "Confederated marcher league whose Lord Paramount coordinates distinct houses without unlimited authority over members.",
+        "legitimacyBasis": "Inherited obligations, marriage ties, privileges, recognized leadership and shared security.",
+        "methods": [
+          "Build consent through local mandates, negotiated obligations and dispute settlement.",
+          "Preserve customary rights without assuming each member shares one view.",
+          "Coordinate security within the scope of the mandate granted."
+        ],
+        "strengths": [
+          "Experienced in bargaining and coalition management.",
+          "Can coordinate support without pretending interests are identical."
+        ],
+        "vulnerabilities": [
+          "Slow or incomplete consent weakens decisions.",
+          "Inherited privileges create resentment among lesser houses and communities.",
+          "A powerful lord can be mistaken for the voice of the whole League."
+        ],
+        "constituencyLenses": [
+          {
+            "group": "great houses",
+            "pressure": "Judge security, inheritance and distribution of influence."
+          },
+          {
+            "group": "lesser houses",
+            "pressure": "Judge whether consent is requested or inferred."
+          },
+          {
+            "group": "marcher villages",
+            "pressure": "Judge defence, levies and who bears cost."
+          },
+          {
+            "group": "merchants",
+            "pressure": "Judge predictable passage and local jurisdiction."
+          }
+        ],
+        "pressurePoints": [
+          "mandate and local consent",
+          "feudal obligations",
+          "shared security costs",
+          "inherited privilege"
+        ],
+        "abuseBoundary": "Do not turn the League into an empire or give Cedric universal mandate.",
+        "gameplayImplications": "Use existing polity relations, local mandates, settlements and diplomacy.",
+        "sourceReferences": [
+          "WORLD_GUIDE.md",
+          "manuscript/character-development/expanded-journeys/03-sovereigns-and-imperial-houses.md",
+          "manuscript/character-development/expanded-journeys/78-the-seven-refusals.md"
+        ]
+      },
+      {
+        "polityId": "hollow_crown",
+        "rulerId": "vhalzareth",
+        "evidenceStatus": "unconfirmed",
+        "authorityForm": "Not established from verified records.",
+        "legitimacyBasis": "Unknown. The register identifies Vhalzareth as an unconfirmed castellan; no wider constitution or jurisdiction is established.",
+        "methods": [],
+        "strengths": [],
+        "vulnerabilities": [],
+        "constituencyLenses": [],
+        "pressurePoints": [],
+        "abuseBoundary": "Do not infer motives, atrocities, supernatural powers, population, military strength, religion, class structure or social-control methods from title or rumour.",
+        "gameplayImplications": "Keep the profile visibly unconfirmed. No method, control score or public reputation is inferred.",
+        "sourceReferences": [
+          "WORLD_GUIDE.md",
+          "WORLD_ATLAS_SEVEN_EMPIRES.md",
+          "black_warrant_godot/data/characters.json"
+        ]
+      }
+    ],
+    "localAuthorities": [
+      {
+        "characterId": "haldor_skarn",
+        "polityId": "skeld",
+        "authorityStatus": "Bounded local sovereign under the existing Articles of the Sea.",
+        "methodSummary": "Presides over local harbour custom and hearings assigned by the Cove's Articles; relies on practical harbour judgement, local custom and lawful delegation.",
+        "limits": [
+          "Not a second Sea-Empress; no independent fleet or command of the settlement garrison.",
+          "Local custom remains subject to Skeld maritime law and the actual Articles.",
+          "Chronic inflammatory illness varies and needs accommodation; it does not diminish judgement or authorize others to seize office."
+        ],
+        "sourceReferences": [
+          "manuscript/character-development/peak-six/character-bibles-and-journeys.md"
+        ]
+      },
+      {
+        "characterId": "dragomir_vukovic",
+        "polityId": "marcher",
+        "authorityStatus": "Regional leader and League co-founder; not the ruler of all Marcher communities.",
+        "methodSummary": "Administers the River Marches, where crossings, fortified settlements, market towns and routes carry commercial and military traffic.",
+        "limits": [
+          "No single leader speaks for every local constituency without a valid mandate.",
+          "A regional office does not turn the League into a unitary polity."
+        ],
+        "sourceReferences": [
+          "black_warrant_godot/data/characters.json",
+          "manuscript/character-development/faction-and-campaign-storyline-expansion.md"
+        ]
+      }
+    ],
+    "politicalClaimants": [
+      {
+        "characterId": "edric_aldricson",
+        "polityId": "valedorn",
+        "status": "Direct hereditary claimant, not independently recognized High Sovereign.",
+        "politicalLogic": "Dynastic descent and lawful royal-line continuity.",
+        "limit": "Descent alone does not meet four-of-seven recognition or prove governing capacity.",
+        "sourceReferences": [
+          "WORLD_GUIDE.md",
+          "manuscript/character-development/expanded-journeys/02-valedorn-crown-crisis.md"
+        ]
+      },
+      {
+        "characterId": "roderic_vael",
+        "polityId": "valedorn",
+        "status": "Claimant of Order, not incumbent sovereign.",
+        "politicalLogic": "A stronger central settlement backed by military coordination and enforceable authority.",
+        "limit": "Centralization is an arguable doctrine, not proof of a coup or cruelty.",
+        "sourceReferences": [
+          "black_warrant_godot/data/characters.json",
+          "manuscript/character-development/faction-and-campaign-storyline-expansion.md"
+        ]
+      },
+      {
+        "characterId": "maerwynn_solmere",
+        "polityId": "valedorn",
+        "status": "Archival and elder-line claimant; provenance and recognition remain unresolved.",
+        "politicalLogic": "Precedent, custody, authenticity and consequences of an older line.",
+        "limit": "Old records do not execute themselves; recognition remains unresolved.",
+        "sourceReferences": [
+          "manuscript/character-development/expanded-journeys/50-the-lion-and-the-ledger-war.md",
+          "manuscript/character-development/expanded-journeys/69-the-histories-beneath-the-seal.md"
+        ]
+      },
+      {
+        "characterId": "tomas_veyr",
+        "polityId": "valedorn",
+        "status": "People's and guild-facing claimant; not recognized ruler.",
+        "politicalLogic": "Civic and guild representation, urban grievances and public argument.",
+        "limit": "A petition is not a universal mandate, city vote or Elector pledge.",
+        "sourceReferences": [
+          "black_warrant_godot/data/characters.json",
+          "manuscript/character-development/faction-and-campaign-storyline-expansion.md"
+        ]
+      }
+    ],
+    "gameplayRules": [
+      "Use existing polity_relations, elector_standings, treaty catalogue, treasury, grain, route, settlement, military, legal and epistemic systems as live state sources; this register creates no parallel meter.",
+      "Fear, lawful legitimacy, popular trust, noble support, military confidence, religious standing and economic confidence are distinct; a ruler may possess one and lack another.",
+      "Never infer High Throne recognition from reputation, spending, fear, petitions, marriage or military victory; four of seven Electors remain required.",
+      "Requests, authorizations, assignments, deliveries, physical stock and completed work are distinct states. Credit offers are not cash and receipts are not final settlement proof.",
+      "Public pressure must arise from local conditions and player actions. No universal smallfolk opinion value or automatic riot is introduced.",
+      "Information keeps provenance, access, motive, exposure risk and uncertainty. Repeated rumour does not become verified fact.",
+      "Piracy and tribute are bounded to maritime contexts and are never treated as consent.",
+      "A retrospective Archive entry never creates NPC memory, relationship delta, dispatch, quest, mission, choice or post-opening authored event."
+    ],
+    "guardrails": [
+      "Exactly thirteen profiles correspond to the thirteen registered political entities; no fourteenth polity is created.",
+      "Seven living empires remain distinct from Valedorn, Garamov Domain, Veyrmark, Lumenhold, Marcher League and Hollow Crown.",
+      "Vhalzareth remains unconfirmed; no unsupported ruler psychology, population, institution or social-control method is inferred.",
+      "Constituency lenses are questions and pressures, not claims that every person in a class agrees.",
+      "No static numeric fear, legitimacy, loyalty, popularity, resentment or public-opinion score.",
+      "No magic, literal ghosts, undead, miracles, divine intervention or supernatural apocalypse.",
+      "No new NPC, faction, unit, location, route, office, resource, treaty, vote, legal finding or save field."
+    ],
+    "sourceReferences": [
+      "WORLD_GUIDE.md",
+      "WORLD_ATLAS_SEVEN_EMPIRES.md",
+      "ELDAR_GARAMOV_CANON.md",
+      "manuscript/character-development/expanded-journeys/03-sovereigns-and-imperial-houses.md",
+      "manuscript/character-development/expanded-journeys/78-the-seven-refusals.md",
+      "manuscript/character-development/expanded-journeys/79-the-price-of-an-honest-invoice.md",
+      "manuscript/character-development/expanded-journeys/81-the-faith-that-had-no-answer.md",
+      "manuscript/character-development/expanded-journeys/83-the-unsent-assurance.md"
+    ]
   }
 }

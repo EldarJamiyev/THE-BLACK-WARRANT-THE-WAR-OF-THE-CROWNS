@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "total": 1130,
+  "total": 1131,
   "cards": [
     {
       "id": 1,
@@ -13917,6 +13917,38 @@
         "valedorn_city"
       ],
       "recordKind": "institutional-reference",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1130",
+      "tier": "extended",
+      "title": "The Measure of Rule — Thirteen Polities, Separate Contracts",
+      "type": "Historical Biography · Comparative Rulership · Pre-Campaign Retrospective",
+      "keys": "The Measure of Rule Thirteen Polities Separate Contracts lawful authority consent trust coercion administration credit intelligence religion public pressure",
+      "entry": "The Measure of Rule compares the thirteen registered political entities and their existing heads of authority without collapsing the seven living empires, the High Throne, the protected Garamov Domain, Veyrmark, Lumenhold, the Marcher League and Hollow Crown into one model. It distinguishes lawful title, public consent, coercive capacity, administration, elite cohesion, fiscal and logistical resilience, information integrity and local grievance. Profiles describe source-bounded governing logic and constituency pressures, not live opinion scores or automatic campaign outcomes. Haldor Skarn and Dragomir Vuković retain bounded local and regional mandates; the four Valedorn claimants remain unresolved. Vhalzareth remains unconfirmed. This is retrospective reference material ending before Campaign Day 1. It creates no scene, quest, dispatch, choice, new character, polity, office, resource or save field.",
+      "entityIds": [
+        "eldar_garamov",
+        "rovan_iii",
+        "isolde_valemont",
+        "darius_varkhan",
+        "arslan_temur",
+        "yseld_avarenne",
+        "talia_ordel",
+        "ysra_hald",
+        "maelin_thornhart",
+        "othmar_veyrmark",
+        "aurelian_ix",
+        "cedric_ashbourne",
+        "vhalzareth",
+        "haldor_skarn",
+        "dragomir_vukovic",
+        "edric_aldricson",
+        "roderic_vael",
+        "maerwynn_solmere",
+        "tomas_veyr"
+      ],
+      "locationIds": [],
+      "recordKind": "historical-biography",
       "visibility": "public"
     }
   ]

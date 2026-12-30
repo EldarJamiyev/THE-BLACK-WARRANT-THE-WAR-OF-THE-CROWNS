@@ -1,6 +1,16 @@
 # AI Context Index — *The Black Warrant* (Godot 4.8-Only Edition)
 
 
+## Volume LXXXIV — The Measure of Rule
+- **Authoritative retrospective manuscript:** `manuscript/character-development/expanded-journeys/84-the-measure-of-rule.md`
+- **In-game governance register:** `black_warrant_godot/data/civilization_atlas.json` (`governanceAndSocialControl`: 13 existing polity heads, two bounded local authorities, four existing Valedorn claimants and eight qualitative dimensions).
+- **Player presentation:** existing `black_warrant_godot/ui/screens/domain_crowns_panel.gd` Realm Almanac view; existing ruler dossiers and Royal Archive.
+- **Public Archive record:** `black_warrant_godot/data/story_cards.json` (`ext_1130`), linked through `archiveRecordIds` on the 13 registered polity heads, two bounded local authorities and four existing Valedorn claimants.
+- **Validation:** `scripts/validate-godot-vault.mjs`; `black_warrant_godot/tests/test_volume_lxxxiv_governance_and_rule.gd`.
+
+Thirteen polity profiles distinguish lawful authority, consent, coercive capacity, administration, elite cohesion, fiscal/logistical resilience, information integrity and social grievance. They are qualitative, source-linked constituency lenses, not numeric fear or popularity values. The volume synthesizes Volumes LXXI–LXXXIII rather than duplicating their events. It preserves the seven living empires, Valedorn's kingdom status, the protected Garamov Domain, four-of-seven High Throne recognition, separate Garam military establishments, Haldor's bounded harbour jurisdiction, Dragomir's regional mandate, the four Valedorn claimants and Vhalzareth's unconfirmed identity. The existing Realm Almanac presents the framework alongside existing banking, intelligence, treaty, resource, route, law and public-health systems. No CampaignState field, save migration, relationship delta, NPC memory, scene, encounter, quest, mission, dispatch, choice, Chronicle event, new character, polity, office, force, location, route, treaty or resource pool is added. Roster remains 134; Archive becomes 1,131; `SAVE_VERSION` remains 7. All historical material remains before Campaign Day 1.
+
+
 ## Volume LXXII — The Ledger of Borrowed Voices
 - Authoritative retrospective manuscript: manuscript/character-development/expanded-journeys/72-the-ledger-of-borrowed-voices.md
 - Player-facing Royal Archive abstract: black_warrant_godot/data/story_cards.json (ext_1099)

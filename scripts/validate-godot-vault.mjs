@@ -43,7 +43,7 @@ const familyOwners = Array.isArray(companionsDoc.owners) ? companionsDoc.owners 
 if (chars.length < 128) fail(`Expected >= 128 characters, found ${chars.length}`);
 if (settlements.length < 120) fail(`Expected >= 120 settlements, found ${settlements.length}`);
 if (polities.length < 13) fail(`Expected >= 13 polities, found ${polities.length}`);
-if (cards.length < 1130) fail(`Expected >= 1130 Story Cards, found ${cards.length}`);
+if (cards.length < 1131) fail(`Expected >= 1131 Story Cards, found ${cards.length}`);
 if (Number(cardsDoc.total) !== cards.length) fail(`Story Card total ${cardsDoc.total} does not match loaded records ${cards.length}`);
 if (tracks.length < 40) fail(`Expected >= 40 MP3 tracks, found ${tracks.length}`);
 
@@ -126,14 +126,79 @@ for (const [key, fields] of Object.entries({
   publicHealthAndRecovery: ['carePrinciples', 'outbreakRules', 'gameplayUse', 'guardrails'],
   warAndOccupation: ['stages', 'principles', 'gameplayUse', 'guardrails'],
   legitimacyAndPublicConfidence: ['distinctMeasures', 'rules', 'guardrails'],
-  historicalMemory: ['traditions', 'editorialRules', 'gameplayUse', 'guardrails']
+  historicalMemory: ['traditions', 'editorialRules', 'gameplayUse', 'guardrails'],
+  governanceAndSocialControl: ['dimensions', 'mechanisms', 'profiles', 'localAuthorities', 'politicalClaimants', 'gameplayRules', 'guardrails']
 })) {
   const section = civilizationDoc[key];
   if (!section || fields.some((field) => section[field] == null)) fail(`Civilization atlas section ${key} is incomplete.`);
 }
 
+const governance = civilizationDoc.governanceAndSocialControl || {};
+const governanceDimensions = Array.isArray(governance.dimensions) ? governance.dimensions : [];
+const expectedGovernanceDimensions = [
+  'lawful_authority', 'consent_and_trust', 'coercive_capacity', 'administrative_performance',
+  'elite_cohesion', 'fiscal_resilience', 'information_integrity', 'social_grievance'
+];
+const dimensionIds = governanceDimensions.map((dimension) => dimension?.id);
+if (governanceDimensions.length !== 8 || new Set(dimensionIds).size !== 8
+  || expectedGovernanceDimensions.some((id) => !dimensionIds.includes(id))) {
+  fail('Governance register must contain eight distinct qualitative dimensions.');
+}
+const governanceProfiles = Array.isArray(governance.profiles) ? governance.profiles : [];
+if (governanceProfiles.length !== 13) fail(`Expected exactly 13 governance profiles, found ${governanceProfiles.length}`);
+const governanceByPolity = new Map();
+for (const profile of governanceProfiles) {
+  if (!profile?.polityId || !profile?.rulerId || governanceByPolity.has(profile.polityId)) {
+    fail('Governance profiles need unique polity IDs and ruler IDs.');
+  }
+  governanceByPolity.set(profile.polityId, profile);
+  const polity = polities.find((entry) => entry.id === profile.polityId);
+  const ruler = chars.find((entry) => entry.id === profile.rulerId);
+  if (!polity || !ruler || polity.rulerId !== profile.rulerId) {
+    fail(`Governance profile ${profile.polityId} does not match the current polity/ruler register.`);
+  }
+  if (!Array.isArray(profile.sourceReferences) || profile.sourceReferences.length === 0) {
+    fail(`Governance profile ${profile.polityId} has no source provenance.`);
+  }
+  if (profile.evidenceStatus === 'unconfirmed') {
+    if (profile.polityId !== 'hollow_crown' || (profile.methods || []).length
+      || (profile.constituencyLenses || []).length) {
+      fail('Unconfirmed Hollow Crown material must not receive invented government or social-control claims.');
+    }
+  } else if (!profile.authorityForm || !profile.legitimacyBasis || !profile.abuseBoundary || !profile.gameplayImplications) {
+    fail(`Governance profile ${profile.polityId} is missing authority, limits or gameplay boundaries.`);
+  }
+  for (const key of ['fearScore', 'popularityScore', 'legitimacyScore', 'publicOpinionScore', 'loyaltyScore']) {
+    if (Object.prototype.hasOwnProperty.call(profile, key)) {
+      fail(`Governance profile ${profile.polityId} must not create numeric ${key}.`);
+    }
+  }
+}
+for (const polity of polities) {
+  if (!governanceByPolity.has(polity.id)) fail(`Governance register missing polity ${polity.id}`);
+}
+
 const characterIds = new Set(chars.map((character) => character.id));
 const settlementIds = new Set(settlements.map((settlement) => settlement.id));
+const governanceCard = cards.find((card) => String(card.id) === 'ext_1130');
+const expectedGovernanceEntities = [
+  'eldar_garamov', 'rovan_iii', 'isolde_valemont', 'darius_varkhan', 'arslan_temur',
+  'yseld_avarenne', 'talia_ordel', 'ysra_hald', 'maelin_thornhart', 'othmar_veyrmark',
+  'aurelian_ix', 'cedric_ashbourne', 'vhalzareth', 'haldor_skarn', 'dragomir_vukovic',
+  'edric_aldricson', 'roderic_vael', 'maerwynn_solmere', 'tomas_veyr'
+];
+if (!governanceCard || governanceCard.recordKind !== 'historical-biography'
+  || governanceCard.visibility !== 'public'
+  || JSON.stringify(governanceCard.entityIds) !== JSON.stringify(expectedGovernanceEntities)
+  || governanceCard.stages || governanceCard.choices || governanceCard.dispatch) {
+  fail('Volume LXXXIV must be one public, read-only historical Archive record linked to the existing cast.');
+}
+for (const entityId of expectedGovernanceEntities) {
+  const character = chars.find((entry) => entry.id === entityId);
+  if (!character || !(character.archiveRecordIds || []).includes('ext_1130')) {
+    fail(`Volume LXXXIV dossier link missing or unknown: ${entityId}`);
+  }
+}
 const polityIds = new Set(polities.map((polity) => polity.id));
 const newAtlasCards = cards.filter((card) => /^ext_11(1[1-9]|2[0-9])$/.test(String(card.id)));
 if (newAtlasCards.length !== 19) fail(`Expected 19 Living Atlas Archive records, found ${newAtlasCards.length}`);
