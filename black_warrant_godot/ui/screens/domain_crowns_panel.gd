@@ -978,15 +978,7 @@ func _format_landmark_campaign_context(entry: Dictionary) -> String:
 					"pledged" if bool(goldmere_elector.get("pledged", false)) else "not pledged"
 				])
 		"greybridge_bastion":
-			var crossing: Dictionary = CampaignState.black_stair_rivalry
-			var crossing_status: String = str(crossing.get("status", "not_started"))
-			if crossing_status == "not_started" and int(crossing.get("stage", 0)) == 0 and int(crossing.get("pending_stage", -1)) < 0:
-				lines.append("GREYBRIDGE HISTORICAL THREAD: No player decision is recorded in this save.")
-			else:
-				lines.append("GREYBRIDGE HISTORICAL THREAD: %s · stage %d." % [
-					crossing_status.replace("_", " ").to_upper(),
-					int(crossing.get("stage", 0))
-				])
+			lines.append(_format_greybridge_campaign_context(CampaignState.black_stair_rivalry))
 		"krakens_reach":
 			var harbour_ledger: Dictionary = CampaignState.four_ledgers_state
 			var ledger_started: bool = int(harbour_ledger.get("stage", 0)) > 0 or int(harbour_ledger.get("pending_stage", -1)) >= 0 or int(harbour_ledger.get("last_offer_day", 0)) > 0
@@ -1012,6 +1004,56 @@ func _format_landmark_campaign_context(entry: Dictionary) -> String:
 			lines.append(_format_active_march_context())
 
 	return "\n".join(lines)
+
+
+func _format_greybridge_campaign_context(crossing: Dictionary) -> String:
+	var lines: PackedStringArray = PackedStringArray()
+	var pending_stage: int = int(crossing.get("pending_stage", -1))
+	var bridge_choice: String = _black_stair_choice_for_stage(crossing, 0)
+	var gate_choice: String = _black_stair_choice_for_stage(crossing, 5)
+
+	if pending_stage == 0:
+		lines.append("BLACK STAIR · GREYBRIDGE STRUCTURAL DECISION: Awaiting player resolution.")
+	elif not bridge_choice.is_empty():
+		lines.append("BLACK STAIR · GREYBRIDGE STRUCTURAL DECISION: %s." % _format_greybridge_black_stair_choice(bridge_choice))
+	else:
+		lines.append("BLACK STAIR · GREYBRIDGE STRUCTURAL DECISION: No Greybridge-specific decision is recorded.")
+
+	if pending_stage == 5:
+		lines.append("BLACK STAIR · FROSTGATE / GREYBRIDGE GATE DECISION: Awaiting player resolution.")
+	elif not gate_choice.is_empty():
+		lines.append("BLACK STAIR · FROSTGATE / GREYBRIDGE GATE DECISION: %s." % _format_greybridge_black_stair_choice(gate_choice))
+
+	lines.append("The wider Black Stair sequence also concerns other existing locations; unrelated stages are not attributed to Greybridge.")
+	return "\n".join(lines)
+
+
+func _black_stair_choice_for_stage(crossing: Dictionary, target_stage: int) -> String:
+	for history_v: Variant in crossing.get("choice_history", []) as Array:
+		if not history_v is Dictionary:
+			continue
+		var history: Dictionary = history_v as Dictionary
+		if int(history.get("stage", -1)) == target_stage:
+			return str(history.get("choice_id", ""))
+	return ""
+
+
+func _format_greybridge_black_stair_choice(choice_id: String) -> String:
+	match choice_id:
+		"bridge_independent_audit":
+			return "independent structural-and-traffic audit funded"
+		"bridge_low_load_trial":
+			return "bounded low-load test authorized"
+		"bridge_hold":
+			return "existing crossing restriction retained"
+		"gate_civilian_writ":
+			return "bounded civilian writ issued"
+		"gate_independent_review":
+			return "independent gate review requested"
+		"gate_remain_closed":
+			return "gate remained closed"
+		_:
+			return "a recorded decision was retained without a public label"
 
 
 func _count_landmark_route_edges(site_ids: Array[String]) -> int:
