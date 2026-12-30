@@ -386,7 +386,9 @@ func refresh_state() -> void:
 	chip_banner.tooltip_text = "The Black Banner\n%d active central cadre · %d sworn Domain total · %d Frontier Wardens across 31 watch stations." % [CampaignState.black_banner_active, CampaignState.black_banner_sworn, CampaignState.domain_wardens]
 	chip_electors.set_value("%d / %d" % [CampaignState.electors_pledged, CampaignState.electors_total], UITokens.BRASS_BRIGHT)
 	chip_electors.tooltip_text = "High Throne of Valedorn Succession\n%d of %d Electors pledged · 4 of 7 required by law for coronation." % [CampaignState.electors_pledged, CampaignState.electors_total]
-	lbl_date.text = "Day %d · %s · %02d:00" % [CampaignState.campaign_day, CampaignState.season, CampaignState.hour_of_day]
+	var calendar_date: Dictionary = CampaignState.get_campaign_calendar_date()
+	lbl_date.text = "D%d · %s %d · %s %d · %s · %02d:00" % [CampaignState.campaign_day, str(calendar_date.get("era", "CR")), int(calendar_date.get("year", 1)), str(calendar_date.get("month", "Redleaf")), int(calendar_date.get("day", 1)), CampaignState.season, CampaignState.hour_of_day]
+	lbl_date.tooltip_text = "Campaign Reckoning: relative 84-day simulation years with twelve named seven-day periods. No absolute historical year is assigned. Local weather seasons remain independent."
 
 	for i: int in range(speed_buttons.size()):
 		var sb: Button = speed_buttons[i]
