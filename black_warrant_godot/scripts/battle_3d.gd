@@ -1,5 +1,5 @@
-﻿extends Node3D
-## Battle3D â€” AAA Real-Time 3D Tactical Battlefield (Greybridge Alpine Gorge Crossing)
+extends Node3D
+## Battle3D — AAA Real-Time 3D Tactical Battlefield (Greybridge Alpine Gorge Crossing)
 ## Sculpted curving highland river gorge, animated alpine rapids shader, 140 instanced Nordic conifers,
 ## mossy granite boulders, fluttering war banners, roaring brazier flames, interactive tactical orbit/zoom camera,
 ## Commander Rally Horn ([R]), hitstop, and real skeletal warriors (BoneAttachment3D <0.05m grip).
@@ -131,7 +131,7 @@ func _ready() -> void:
 	add_child(mortuus)
 	mortuus.charge_trample_tick.connect(_on_mortuus_trample)
 	mortuus.lance_impact_tick.connect(_on_mortuus_couched_lance)
-	mortuus.horse_fell.connect(func() -> void: combat_callout.emit("MORTUUS FALLEN â€” FIGHTING ON FOOT!", Color(0.95, 0.52, 0.44)))
+	mortuus.horse_fell.connect(func() -> void: combat_callout.emit("MORTUUS FALLEN — FIGHTING ON FOOT!", Color(0.95, 0.52, 0.44)))
 
 	_collect_battle_particles(self)
 	_set_battle_particles_emitting(false)
@@ -700,6 +700,7 @@ func _build_field_banners_and_barricades() -> void:
 		var bp := Vector3(bp_raw.x, _gorge_height(bp_raw.x, bp_raw.z), bp_raw.z)
 		var ph: float = float(spec[3])
 		var pole := MeshInstance3D.new()
+		pole.name = "FieldWarBannerPole"
 		var pm := CylinderMesh.new()
 		pm.top_radius = 0.04
 		pm.bottom_radius = 0.055
@@ -708,6 +709,7 @@ func _build_field_banners_and_barricades() -> void:
 		pole.material_override = iron_mat
 		pole.position = bp + Vector3(0.0, ph * 0.5, 0.0)
 		add_child(pole)
+		_greybridge_nodes.append(pole)
 
 		var cloth := MeshInstance3D.new()
 		cloth.name = "FieldWarBannerCloth"
@@ -732,6 +734,7 @@ func _build_field_banners_and_barricades() -> void:
 		cloth.rotation_degrees = Vector3(90.0, 90.0, 0.0)
 		cloth.position = bp + Vector3(0.0, ph - 1.05, 0.46 if bp.z > 0.0 else -0.46)
 		add_child(cloth)
+		_greybridge_nodes.append(cloth)
 
 func _make_flame_tongue_texture() -> ImageTexture:
 	# Crisp tapered vertical flame-tongue silhouette (zero oversized circular billboard spheres)
@@ -1069,9 +1072,9 @@ static func resolve_biome_for_encounter(scenario_id: String, settlement_id: Stri
 
 static func get_biome_title(biome_id: String) -> String:
 	match biome_id:
-		BIOME_FOREST_ROAD: return "ALPINE FOREST ROAD â€” MOUNTAIN AMBUSH"
-		BIOME_STEPPE: return "EASTERN STEPPE PLAIN â€” CAVALRY CHARGE FIELD"
-		_: return "GREYBRIDGE CROSSING â€” HOLD THE STONE ARCH"
+		BIOME_FOREST_ROAD: return "ALPINE FOREST ROAD — MOUNTAIN AMBUSH"
+		BIOME_STEPPE: return "EASTERN STEPPE PLAIN — CAVALRY CHARGE FIELD"
+		_: return "GREYBRIDGE CROSSING — HOLD THE STONE ARCH"
 
 static func compute_formation_slot(formation: String, idx: int, count: int, anchor: Vector3, facing_dir: Vector3 = Vector3.FORWARD) -> Vector3:
 	## Deterministic tactical unit-group slot math for Line, Shieldwall, Loose, Circle & Wedge!
@@ -1120,7 +1123,7 @@ func _build_extra_biomes_and_flag() -> void:
 		if n != null:
 			_greybridge_nodes.append(n)
 
-	# 1. ALPINE FOREST ROAD BIOME (for Road Raider Ambush encounters â€” dense timberline + rocky outcrops + compacted dirt road!)
+	# 1. ALPINE FOREST ROAD BIOME (for Road Raider Ambush encounters — dense timberline + rocky outcrops + compacted dirt road!)
 	_forest_biome_root = Node3D.new()
 	_forest_biome_root.name = "ForestRoadBiomeRoot"
 	_forest_biome_root.visible = false
@@ -1204,9 +1207,11 @@ func _build_extra_biomes_and_flag() -> void:
 	_move_flag_node.name = "TacticalMoveFlag3D"
 	_move_flag_node.visible = false
 	var flag_mat := StandardMaterial3D.new()
-	flag_mat.albedo_color = Color(0.92, 0.76, 0.36, 0.92)
+	flag_mat.albedo_color = Color(0.74, 0.58, 0.28, 0.88)
+	flag_mat.metallic = 0.55
+	flag_mat.roughness = 0.46
 	flag_mat.emission_enabled = true
-	flag_mat.emission = Color(0.90, 0.72, 0.30) * 1.4
+	flag_mat.emission = Color(0.72, 0.54, 0.22) * 0.24
 	flag_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	var pole := MeshInstance3D.new()
 	var pm := CylinderMesh.new()
@@ -1381,7 +1386,7 @@ func start_battle(enemy_name: String, biome_id: String = BIOME_GREYBRIDGE) -> vo
 	]
 	var vanguard_roster: Array = [
 		["cedric_ravenshield", "Marshal Cedric Ravenshield", "wpn_garamov_longsword", "wpn_kite_shield"],
-		["togrul_garamov",     "ToÄŸrul Garamov",             "wpn_black_banner_halberd", "wpn_war_standard"],
+		["togrul_garamov",     "Toğrul Garamov",             "wpn_black_banner_halberd", "wpn_war_standard"],
 		["roderic_vale",       "Lord Roderic Vale",          "wpn_garamov_longsword", "wpn_kite_shield"],
 		["garrick_morn",       "Lord Garrick Morn",          "wpn_black_banner_halberd", "wpn_kite_shield"],
 		["seraphine_ashford",  "Dame Seraphine Ashford",     "wpn_garamov_longsword", "wpn_kite_shield"],
@@ -1444,7 +1449,7 @@ func start_battle(enemy_name: String, biome_id: String = BIOME_GREYBRIDGE) -> vo
 			xu.rig.apply_character_regalia(&"black_banner")
 		idx += 1
 
-	# 4. Hostile Crimson-Iron Vanguard & Raiders (North Bank â€” clear open staging aligned with 9.2m bridge deck, zero brazier snag!)
+	# 4. Hostile Crimson-Iron Vanguard & Raiders (North Bank — clear open staging aligned with 9.2m bridge deck, zero brazier snag!)
 	var enemy_positions: Array[Vector3] = [
 		Vector3(-3.3, 0, -12.2), Vector3(-1.1, 0, -12.0), Vector3(1.1, 0, -12.0), Vector3(3.3, 0, -12.2),
 		Vector3(-2.6, 0, -14.0), Vector3(0.0, 0, -13.8), Vector3(2.6, 0, -14.0),
@@ -1841,7 +1846,7 @@ func _intercept_eldar_damage(amount: float, attacker_pos: Vector3) -> Dictionary
 			vfx_pool.spawn_spark(spark_p)
 		Events.damage_dealt.emit(player_eldar.global_position + Vector3(0.0, 1.75, 0.0), dealt, false, false)
 		if player_eldar.combat_state.hp <= 0.0:
-			combat_callout.emit("ELDAR UNCONSCIOUS â€” TACTICAL VIEW", Color(0.95, 0.52, 0.48))
+			combat_callout.emit("ELDAR UNCONSCIOUS — TACTICAL VIEW", Color(0.95, 0.52, 0.48))
 			set_hero_direct_mode(false)
 	return { "handled": true, "hp": player_eldar.combat_state.hp }
 
@@ -2010,7 +2015,7 @@ func toggle_hero_direct_mode() -> void:
 		return
 	set_hero_direct_mode(not _hero_direct_mode)
 	if _hero_direct_mode:
-		CampaignState.add_chronicle("Playable Hero Mode: Eldar Garamov takes the field (LMB 4-Dir Slash Â· RMB Block/Parry Â· [R] FPS/TPS Â· [Tab] Tactical Cam).")
+		CampaignState.add_chronicle("Playable Hero Mode: Eldar Garamov takes the field (LMB 4-Dir Slash · RMB Block/Parry · [R] FPS/TPS · [Tab] Tactical Cam).")
 	else:
 		CampaignState.add_chronicle("Tactical Commander Camera active ([Tab] to rejoin Eldar on foot).")
 	AudioManager.play_sfx("sword-draw")
@@ -2133,7 +2138,7 @@ func issue_move_to_flag(world_pos: Vector3, grp: int = 0) -> void:
 		members[i].formation_mode = fmt
 		members[i].formation_anchor = compute_formation_slot(fmt, i, members.size(), clamped, Vector3.FORWARD)
 		members[i].force_repath()
-	combat_callout.emit("MOVE TO FLAG Â· %s" % fmt.to_upper(), UITokens.BRASS_BRIGHT)
+	combat_callout.emit("MOVE TO FLAG · %s" % fmt.to_upper(), UITokens.BRASS_BRIGHT)
 	AudioManager.play_sfx("war-horn")
 
 func set_group_formation(fmt: String, grp: int = 0) -> void:
@@ -2160,7 +2165,7 @@ func summon_mortuus_to_flank() -> bool:
 	mortuus.reset_mount(Vector3(tx, sample_walkable_height(tx, tz) + 0.05, tz), player_eldar._yaw if _hero_direct_mode else 0.0)
 	mortuus.visible = true
 	AudioManager.play_sfx("war-horn")
-	combat_callout.emit("MORTUUS SUMMONED TO FLANK Â· PRESS [F] TO MOUNT", UITokens.BRASS_BRIGHT)
+	combat_callout.emit("MORTUUS SUMMONED TO FLANK · PRESS [F] TO MOUNT", UITokens.BRASS_BRIGHT)
 	return true
 
 func toggle_mount_mortuus() -> bool:
@@ -2172,7 +2177,7 @@ func toggle_mount_mortuus() -> bool:
 		return false
 	if player_eldar.global_position.distance_to(mortuus.global_position) <= 4.8:
 		if mortuus.mount_rider(player_eldar):
-			combat_callout.emit("MOUNTED MORTUUS Â· W/S GAITS Â· [X] COUCH LANCE", UITokens.BRASS_BRIGHT)
+			combat_callout.emit("MOUNTED MORTUUS · W/S GAITS · [X] COUCH LANCE", UITokens.BRASS_BRIGHT)
 			return true
 	return false
 
@@ -2332,7 +2337,7 @@ func get_summary_text() -> String:
 			e_hp += maxf(0.0, s.hp)
 			if not s.is_dead:
 				e_alive += 1
-	return "Black Banner (%d warriors Â· %d HP)  |  %s (%d Â· %d HP)  |  Order: %s" % [f_alive, int(f_hp), enemy_label, e_alive, int(e_hp), current_order.to_upper()]
+	return "Black Banner (%d warriors · %d HP)  |  %s (%d · %d HP)  |  Order: %s" % [f_alive, int(f_hp), enemy_label, e_alive, int(e_hp), current_order.to_upper()]
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible or _qa_closeup_active:

@@ -160,6 +160,13 @@ func _build_left_vanguard_and_minimap() -> void:
 	_minimap_canvas.draw.connect(_draw_tactical_minimap)
 	map_frame.add_child(_minimap_canvas)
 
+var _active_biome: String = "greybridge_arch"
+
+func set_biome(biome_id: String) -> void:
+	_active_biome = biome_id
+	if _minimap_canvas != null:
+		_minimap_canvas.queue_redraw()
+
 func _draw_tactical_minimap() -> void:
 	if _minimap_canvas == null:
 		return
@@ -167,17 +174,32 @@ func _draw_tactical_minimap() -> void:
 	if sz.x < 40.0 or sz.y < 40.0:
 		return
 	var mid_y: float = sz.y * 0.5
-	# Draw actual S-curved alpine river matching Battle3D._river_center_z(wx)
-	var r_pts: PackedVector2Array = PackedVector2Array()
-	for i: int in range(25):
-		var u: float = float(i) / 24.0
-		var wx: float = lerpf(-28.0, 28.0, u)
-		var bend: float = (sin(wx * 0.042) * 3.6 + sin(wx * 0.088) * 1.25) * smoothstep(5.0, 16.0, absf(wx))
-		var py_r: float = clampf((bend / 44.0 + 0.5) * sz.y, 16.0, sz.y - 16.0)
-		r_pts.append(Vector2(u * sz.x, py_r))
-	_minimap_canvas.draw_polyline(r_pts, Color(0.11, 0.26, 0.34, 0.92), 20.0, true)
-	# Greybridge Stone Arch center
-	_minimap_canvas.draw_rect(Rect2(sz.x * 0.5 - 9.0, mid_y - 17.0, 18.0, 34.0), Color(0.58, 0.51, 0.40, 0.96))
+	if _active_biome == "alpine_forest_road":
+		# Open dirt forest road corridor flanked by conifer canopy markers
+		_minimap_canvas.draw_rect(Rect2(0.0, 0.0, sz.x, sz.y), Color(0.07, 0.11, 0.08, 0.96))
+		_minimap_canvas.draw_rect(Rect2(sz.x * 0.5 - 16.0, 0.0, 32.0, sz.y), Color(0.29, 0.23, 0.17, 0.90))
+		for tree_p: Vector2 in [
+			Vector2(0.14, 0.22), Vector2(0.22, 0.44), Vector2(0.16, 0.72), Vector2(0.30, 0.30), Vector2(0.28, 0.80),
+			Vector2(0.72, 0.26), Vector2(0.84, 0.48), Vector2(0.76, 0.74), Vector2(0.68, 0.60), Vector2(0.86, 0.20)
+		]:
+			_minimap_canvas.draw_circle(Vector2(tree_p.x * sz.x, tree_p.y * sz.y), 6.0, Color(0.14, 0.24, 0.14, 0.88))
+	elif _active_biome == "eastern_steppe_plain":
+		# Open grassland plain with low ridgeline contours (zero river/bridge!)
+		_minimap_canvas.draw_rect(Rect2(0.0, 0.0, sz.x, sz.y), Color(0.16, 0.14, 0.09, 0.96))
+		_minimap_canvas.draw_polyline(PackedVector2Array([Vector2(0.0, sz.y * 0.18), Vector2(sz.x * 0.35, sz.y * 0.10), Vector2(sz.x * 0.70, sz.y * 0.22), Vector2(sz.x, sz.y * 0.14)]), Color(0.30, 0.26, 0.18, 0.65), 2.0, true)
+		_minimap_canvas.draw_polyline(PackedVector2Array([Vector2(0.0, sz.y * 0.84), Vector2(sz.x * 0.42, sz.y * 0.90), Vector2(sz.x * 0.78, sz.y * 0.80), Vector2(sz.x, sz.y * 0.86)]), Color(0.30, 0.26, 0.18, 0.65), 2.0, true)
+	else:
+		# Draw actual S-curved alpine river matching Battle3D._river_center_z(wx)
+		var r_pts: PackedVector2Array = PackedVector2Array()
+		for i: int in range(25):
+			var u: float = float(i) / 24.0
+			var wx: float = lerpf(-28.0, 28.0, u)
+			var bend: float = (sin(wx * 0.042) * 3.6 + sin(wx * 0.088) * 1.25) * smoothstep(5.0, 16.0, absf(wx))
+			var py_r: float = clampf((bend / 44.0 + 0.5) * sz.y, 16.0, sz.y - 16.0)
+			r_pts.append(Vector2(u * sz.x, py_r))
+		_minimap_canvas.draw_polyline(r_pts, Color(0.11, 0.26, 0.34, 0.92), 20.0, true)
+		# Greybridge Stone Arch center
+		_minimap_canvas.draw_rect(Rect2(sz.x * 0.5 - 9.0, mid_y - 17.0, 18.0, 34.0), Color(0.58, 0.51, 0.40, 0.96))
 	# Compass N indicator
 	_minimap_canvas.draw_string(UITokens.font_display(), Vector2(sz.x * 0.5 - 4.0, 13.0), "N", HORIZONTAL_ALIGNMENT_CENTER, -1, 11, UITokens.BRASS_BRIGHT)
 	# Live unit positions mapped from fixed world [-28..28] x [-22..22]
@@ -348,6 +370,13 @@ func _build_bottom_orders() -> void:
 func set_biome_title(title_text: String) -> void:
 	if _lbl_title != null:
 		_lbl_title.text = title_text
+	var up: String = title_text.to_upper()
+	if up.contains("STEPPE"):
+		set_biome("eastern_steppe_plain")
+	elif up.contains("FOREST"):
+		set_biome("alpine_forest_road")
+	else:
+		set_biome("greybridge_arch")
 
 func set_active_order(oid: String) -> void:
 	if _lbl_order_badge != null:
