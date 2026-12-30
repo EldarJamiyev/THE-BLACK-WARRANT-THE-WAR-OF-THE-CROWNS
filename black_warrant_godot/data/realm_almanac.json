@@ -10,9 +10,10 @@
       "capital": "Rimegard",
       "regionalCharacter": "A sparsely populated northern realm of tundra, frozen lakes, snowbound forests, remote fortresses and difficult mountain passes. Severe winters shape food storage, clothing, transport, garrison rotation, building and warfare.",
       "civicCustoms": "Military reputation rests on discipline, endurance, strict codes of honour and defensive cohesion. Grain, salt, medicine, fodder and replacement equipment are strategic necessities; endurance does not erase famine risk or fragile import routes.",
-      "faithInstitutions": "The atlas does not establish one empire-wide religious institution. This does not imply that residents lack local, household or private religious practice.",
+      "faithInstitutions": "Hearthward Observances: local household and ancestral rites concerning winter obligations, memorial names and family responsibility. Keepers are local rather than an empire-wide clergy; regional and household practice differs. No supernatural event is asserted.",
       "sources": [
-        "WORLD_ATLAS_SEVEN_EMPIRES.md — Garam Empire entry"
+        "WORLD_ATLAS_SEVEN_EMPIRES.md — Garam Empire entry",
+        "black_warrant_godot/data/civilization_atlas.json — Living Atlas cultural supplement"
       ]
     },
     {
@@ -22,11 +23,12 @@
       "capital": "Blackthorne Keep",
       "regionalCharacter": "A surveyed alpine territory of glacial heights, cliff-and-ice boundaries, fogbound forest and inhabited valleys. The 18,240 km² area and 565 km frontier are fixed by the Great Garamov Survey.",
       "civicCustoms": "The First and Second Garamov Compacts protect internal law, courts, taxes, coinage, administration and security. Residents retain lawful holdings and customary rights; House authority does not make every field, house or pasture private property.",
-      "faithInstitutions": "No separate state faith is established in the Domain register. Church authority, civil jurisdiction and the seven Elector offices remain distinct.",
+      "faithInstitutions": "No separate state faith is established. Household Hearthward customs, visiting clergy and private belief coexist. Church office, civil jurisdiction and the Seven Elector offices remain distinct.",
       "sources": [
         "WORLD_ATLAS_SEVEN_EMPIRES.md — Garamov Domain",
         "GARAMOV_DOMAIN_FOUNDING_HISTORY.md",
-        "GARAMOV_SECOND_FOUNDING_CANON.md"
+        "GARAMOV_SECOND_FOUNDING_CANON.md",
+        "black_warrant_godot/data/civilization_atlas.json — Living Atlas cultural supplement"
       ]
     },
     {
@@ -36,9 +38,10 @@
       "capital": "Aurevannis",
       "regionalCharacter": "A wealthy, expansionist empire whose power rests on central administration, scholarship, science, calligraphy, engineering, architecture, legal records, taxation, roads, trade and organised logistics.",
       "civicCustoms": "Professional armies, public works and coordinated supply depots support the state. Overextension, bureaucratic error, provincial resistance and the gap between administrative order and local consent are persistent constraints.",
-      "faithInstitutions": "The atlas does not establish one empire-wide religious institution. Phoenix and Quill heraldry is political symbolism, not supernatural power.",
+      "faithInstitutions": "The Concord of the Measured Lamp is a philosophical-ritual tradition among some scholarly and civic communities, treating the lamp as a symbol of disciplined study and public responsibility. It is not established as the only Ashen faith and has no supernatural power.",
       "sources": [
-        "WORLD_ATLAS_SEVEN_EMPIRES.md — Ashen Empire entry"
+        "WORLD_ATLAS_SEVEN_EMPIRES.md — Ashen Empire entry",
+        "black_warrant_godot/data/civilization_atlas.json — Living Atlas cultural supplement"
       ]
     },
     {
@@ -48,10 +51,11 @@
       "capital": "Ordu-Tengir (seasonal assembly seat; the Khan's court is mobile)",
       "regionalCharacter": "Grasslands, dry plains, salt flats, desert margins and caravan routes shape a mobile imperial order under the Great Khan.",
       "civicCustoms": "Pasture, water, horses, remounts, clan autonomy, witnesses, hospitality and reciprocal obligation matter to political authority. The people include herders, traders, guards, craftsmen, scouts and negotiators as well as mounted warriors.",
-      "faithInstitutions": "The atlas does not establish one empire-wide religious institution. Clan and local practice must not be standardised without evidence.",
+      "faithInstitutions": "The Sky-and-Water Covenant names a broad family of clan observances concerning ancestors, hospitality, pasture, wells and reciprocal obligation. Clans retain distinct rites; no uniform imperial priesthood or supernatural intervention is established.",
       "sources": [
         "WORLD_ATLAS_SEVEN_EMPIRES.md — Eastern Steppe entry",
-        "manuscript/character-development/peak-six/character-bibles-and-journeys.md"
+        "manuscript/character-development/peak-six/character-bibles-and-journeys.md",
+        "black_warrant_godot/data/civilization_atlas.json — Living Atlas cultural supplement"
       ]
     },
     {
@@ -61,9 +65,10 @@
       "capital": "Falcrest",
       "regionalCharacter": "A highland empire of cliff fortresses, watchtowers, narrow passes, engineered bridges and defensive mountain corridors.",
       "civicCustoms": "Hereditary pass lords and feudal obligations retain real influence. Elite knights, engineers and layered fortifications protect the passes, while divided noble houses can slow reform and mobilisation.",
-      "faithInstitutions": "The atlas does not establish one empire-wide religious institution.",
+      "faithInstitutions": "The High Pass Oath is a family of local devotional customs among some pass communities and knightly households, associating guardianship with public duty and shelter. It is not a single universal church and confers no supernatural protection.",
       "sources": [
-        "WORLD_ATLAS_SEVEN_EMPIRES.md — Avarran High Empire entry"
+        "WORLD_ATLAS_SEVEN_EMPIRES.md — Avarran High Empire entry",
+        "black_warrant_godot/data/civilization_atlas.json — Living Atlas cultural supplement"
       ]
     },
     {
@@ -73,10 +78,11 @@
       "capital": "Tiravel",
       "regionalCharacter": "A fertile river realm where grain, timber, iron, goods and armies move through waterways, floodplains, mills, bridges, ferries and river markets.",
       "civicCustoms": "Landing access, river gauges, bridge capacity, toll rights, flood records and freight receipts shape everyday commerce and political disputes. Floods, drought, blockades and wartime scarcity remain material risks.",
-      "faithInstitutions": "The atlas does not establish one empire-wide religious institution.",
+      "faithInstitutions": "The Three Harvests observance marks sowing, first cutting and the closing of stores, alongside flood remembrance and relief obligations. It is a regional family of agricultural and river-community rites, not a claim that rivers answer prayers.",
       "sources": [
         "WORLD_ATLAS_SEVEN_EMPIRES.md — Ordel River Empire entry",
-        "manuscript/character-development/peak-six/character-bibles-and-journeys.md"
+        "manuscript/character-development/peak-six/character-bibles-and-journeys.md",
+        "black_warrant_godot/data/civilization_atlas.json — Living Atlas cultural supplement"
       ]
     },
     {
@@ -86,10 +92,11 @@
       "capital": "Kraken's Reach",
       "regionalCharacter": "A maritime realm built around rocky harbours, salt works, iron fittings, longships, ropewalks, shipbuilders and repair yards.",
       "civicCustoms": "Fleet readiness depends on soundings, vessel condition, provisions, crew discipline, tides and harbour administration. Sea law and surrender rules are contested by rulers, captains and coastal communities; naval reach does not equal inland control.",
-      "faithInstitutions": "The atlas does not establish one empire-wide religious institution.",
+      "faithInstitutions": "The Tideward Houses are coastal and household observances concerning safe return, remembrance of lost sailors, fair salvage and obligations to shipmates. Practice differs by island and harbour; no sea spirit or miracle is established as fact.",
       "sources": [
         "WORLD_ATLAS_SEVEN_EMPIRES.md — Skeld Maritime Empire entry",
-        "black_warrant_godot/data/characters.json — Ysra Hald and Hakon Strom biographies"
+        "black_warrant_godot/data/characters.json — Ysra Hald and Hakon Strom biographies",
+        "black_warrant_godot/data/civilization_atlas.json — Living Atlas cultural supplement"
       ]
     },
     {
@@ -99,10 +106,11 @@
       "capital": "Thornhall",
       "regionalCharacter": "Ancient forests, storm-beaten coasts, muddy roads, charcoal valleys and difficult woodland approaches define the realm.",
       "civicCustoms": "Proud noble houses and strong customary law coexist with heavy infantry, forest defence and ambush traditions. Feuds and honour expectations can turn an insult into a costly conflict.",
-      "faithInstitutions": "The atlas does not establish one empire-wide religious institution.",
+      "faithInstitutions": "The Old Bough customs are local household and woodland observances centred on remembrance, stewardship and hospitality. They are not one centrally governed church and do not make forests supernatural.",
       "sources": [
         "WORLD_ATLAS_SEVEN_EMPIRES.md — Thornwald Empire entry",
-        "black_warrant_godot/data/characters.json — Maelin Thornhart biography"
+        "black_warrant_godot/data/characters.json — Maelin Thornhart biography",
+        "black_warrant_godot/data/civilization_atlas.json — Living Atlas cultural supplement"
       ]
     },
     {
@@ -112,10 +120,11 @@
       "capital": "Valedorn City",
       "regionalCharacter": "The Lion Crown represents the institution of royal sovereignty and the High Throne of All Crowns. Valedorn City is the High Capital; the Crownlands are the surrounding direct royal territory.",
       "civicCustoms": "Legitimacy, law, inheritance and public duty define the Crown's political identity. Four of the Seven Electors are required for formal recognition; control of the royal seat alone does not settle succession.",
-      "faithInstitutions": "The Church of First Light holds one of the seven distinct Elector offices. That does not make its faith the established creed of every Valedorn subject or constituent empire.",
+      "faithInstitutions": "The Church of First Light is influential and holds one of the Seven Elector offices, but it is not the established creed of every Valedorn subject or constituent realm.",
       "sources": [
         "WORLD_ATLAS_SEVEN_EMPIRES.md — Valedorn entry and High Throne register",
-        "ELDAR_GARAMOV_CANON.md"
+        "ELDAR_GARAMOV_CANON.md",
+        "black_warrant_godot/data/civilization_atlas.json — Living Atlas cultural supplement"
       ]
     },
     {
@@ -125,11 +134,12 @@
       "capital": "Silvercross",
       "regionalCharacter": "A neutral commercial and diplomatic realm whose standing depends on credible safe-conduct, financial continuity and careful handling of cross-border obligations.",
       "civicCustoms": "Credit language, political assurances, neutral interpretation and banking instruments must remain separate. A prepared draft is not an authorised message, and an interpreted promise is not a signed guarantee.",
-      "faithInstitutions": "The available atlas and civic records do not establish one realm-wide religious institution.",
+      "faithInstitutions": "Silvercross hosts several congregations and household traditions. No single realm-wide faith is established; commercial neutrality does not imply religious uniformity.",
       "sources": [
         "WORLD_ATLAS_SEVEN_EMPIRES.md — political status register",
         "manuscript/character-development/expanded-journeys/83-the-unsent-assurance.md",
-        "manuscript/character-development/peak-six/character-bibles-and-journeys.md"
+        "manuscript/character-development/peak-six/character-bibles-and-journeys.md",
+        "black_warrant_godot/data/civilization_atlas.json — Living Atlas cultural supplement"
       ]
     },
     {
@@ -143,7 +153,8 @@
       "sources": [
         "WORLD_ATLAS_SEVEN_EMPIRES.md — Seven Electors register",
         "black_warrant_godot/data/characters.json — Aurelian IX and Solon Vane biographies",
-        "docs/CHARACTER_RELATIONSHIP_MATRIX.md — Volume LXXXI"
+        "docs/CHARACTER_RELATIONSHIP_MATRIX.md — Volume LXXXI",
+        "black_warrant_godot/data/civilization_atlas.json — Living Atlas cultural supplement"
       ]
     },
     {
@@ -153,10 +164,11 @@
       "capital": "Thornwall Keep (registered seat)",
       "regionalCharacter": "A league whose members and local authorities retain distinct interests under shared regional arrangements.",
       "civicCustoms": "The available atlas register does not define one uniform culture or single system of household custom for all member communities. Do not turn league coordination into a unitary empire or assume identical local consent.",
-      "faithInstitutions": "The available atlas and civic records do not establish one league-wide religious institution.",
+      "faithInstitutions": "Member communities retain local congregations and household practice. The League has no established single faith or uniform religious authority.",
       "sources": [
         "WORLD_ATLAS_SEVEN_EMPIRES.md — Continental Compact register",
-        "black_warrant_godot/data/locations.json — polity and capital records"
+        "black_warrant_godot/data/locations.json — polity and capital records",
+        "black_warrant_godot/data/civilization_atlas.json — Living Atlas cultural supplement"
       ]
     },
     {
@@ -166,10 +178,11 @@
       "capital": "Hollow Crown Citadel",
       "regionalCharacter": "The polity register establishes the citadel as a distinct political entity. A broader social and geographic profile is not sufficiently specified in the authoritative atlas entry.",
       "civicCustoms": "No uniform household custom, civic law or internal faction structure is supplied by this almanac. Expand only from a directly sourced record; do not invent inhabitants, customs or institutions.",
-      "faithInstitutions": "No realm-wide religious institution is established in the current atlas register.",
+      "faithInstitutions": "No realm-wide religious institution is established. Reports of rites, corpse-markers or supernatural claims remain testimony or rumour, not objective fact.",
       "sources": [
         "WORLD_ATLAS_SEVEN_EMPIRES.md — Counting the powers",
-        "black_warrant_godot/data/locations.json — polity registry"
+        "black_warrant_godot/data/locations.json — polity registry",
+        "black_warrant_godot/data/civilization_atlas.json — Living Atlas cultural supplement"
       ]
     }
   ]
