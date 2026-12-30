@@ -889,6 +889,8 @@ func test_all_character_aptitudes_have_eight_explanations_and_a_calibration_clas
 		var cid: String = str(ch.get("id", ""))
 		var stats: Dictionary = ch.get("dossierStats", {}) as Dictionary
 		var rationales: Dictionary = ch.get("dossierStatsRationales", {}) as Dictionary
+		var runtime_stats: Dictionary = ch.get("stats", {}) as Dictionary
+		assert_false(runtime_stats.has("intelligence"), "%s must keep Intelligence in dossierStats only, not campaign runtime stats." % cid)
 		assert_eq(int(ch.get("dossierStatsReassessmentVersion", 0)), 3, "%s must be included in the complete v3 reassessment." % cid)
 		assert_eq(stats.size(), keys.size(), "%s must have exactly eight editorial attributes." % cid)
 		assert_eq(rationales.size(), keys.size(), "%s must explain all eight attributes." % cid)
