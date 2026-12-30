@@ -48,6 +48,9 @@ jobs:
       - name: Run Dossier and Archive Integrity GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_dossier_archive_integrity.gd -gexit
+      - name: Run Title Screen and UI System GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_ui_system.gd -gexit
       - name: Run Six Ledgers Beneath the Crown GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_six_ledgers_beneath_the_crown.gd -gexit
