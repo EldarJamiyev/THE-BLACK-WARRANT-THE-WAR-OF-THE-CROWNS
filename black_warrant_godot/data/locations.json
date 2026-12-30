@@ -708,11 +708,12 @@
       "isDomainInterior": false,
       "isCrossing": false,
       "artPath": "assets/art/locations/the-monolith.jpg",
-      "summary": "Layered northern rampart sections, earthworks, and watch-forts guarding Garam's northern reach.",
+      "summary": "The Great Northern Rampart: a principal 1,000-foot escarpment of solid glacial ice within Garam's 300-mile northern defence line, supported by existing forts, watch stations, anchor works and winter supply.",
       "presentCharacters": [
         "valric_thornwall"
       ],
-      "architecturalProfileId": "the_monolith"
+      "architecturalProfileId": "the_monolith",
+      "description": "A 300-mile northern defensive line centred on a principal, continuous wall of solid glacial ice. Its central escarpment rises 1,000 feet; forts, beacon stations, ice galleries and supply works anchor the line. Height varies with natural glaciers and bedrock sectors."
     },
     {
       "id": "valedorn_city",
