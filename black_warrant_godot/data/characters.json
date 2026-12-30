@@ -9280,15 +9280,15 @@
       }
     ],
     "rules": [
-      "All 134 character entries are individually reviewed across all seven attributes. An unchanged score means the existing estimate was retained after review, not that the character was skipped.",
+      "All 134 character entries are individually reviewed across all eight attributes. An unchanged score means the existing estimate was retained after review, not that the character was skipped.",
       "Each explanation states what the attribute measures, cites a character-specific biography excerpt or bounded office/specialism context, explains why the evidence supports the assessment, and names its confidence limit.",
       "A job title establishes jurisdiction, not automatic proficiency. Command requires evidence of leading people or operations; martial requires personal combat evidence; stewardship requires actual responsibility for resources, records, logistics or infrastructure.",
       "Honour measures conduct and obligations, not obedience. Diplomacy requires negotiation or representation. Intrigue requires information handling or political leverage, not mere privacy. Resolve reflects persistence under pressure, not invulnerability.",
       "Absence of a recorded feat is not proof of inability. Where the register provides only office context or no relevant evidence, the rationale explicitly says so and the rating is cautious.",
       "Source-backed biography is distinguished from authored character development; conditional story direction is not presented as a completed historical fact.",
       "Ilyan Serat, King Aldric III, Queen Marielle Valemont and Vhalzareth remain unassessed at neutral 50/100 because their present entries lack verified biographical evidence.",
-      "Eldar Garamov's seven 99/100 scores and peak-human canon are immutable.",
-      "These seven dossier scores are editorial reference data only. They never overwrite runtime stats or affect simulation, combat outcomes, trust, loyalty, relationships or player agency.",
+      "Eldar Garamov's eight 99/100 scores and peak-human canon are immutable.",
+      "These eight dossier scores are editorial reference data only. They never overwrite runtime stats or affect simulation, combat outcomes, trust, loyalty, relationships or player agency.",
       "Intelligence measures reasoning, learning, memory, analytical judgment, synthesis and problem-solving; it is distinct from Intrigue's covert information collection and leverage, and Command's leadership of people or operations.",
       "Intelligence requires demonstrated cognitive work or a documented pattern of learning, analysis, interpretation or problem-solving. A title, education claim, command position or intelligence-office appointment alone is insufficient.",
       "Information collection and source networks remain Intrigue; judging evidence, detecting contradictions and synthesizing information may support Intelligence when the biography documents those cognitive acts."
