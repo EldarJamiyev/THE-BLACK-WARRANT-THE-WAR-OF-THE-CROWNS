@@ -154,9 +154,10 @@ static func generate_offline_parley_reply(cs: Node, character: Dictionary, playe
 		var public_mandate: String = str(public_bearing.get("publicMandate", "")).strip_edges().trim_suffix(".")
 		var independent_priority: String = str(public_bearing.get("independentPriority", "")).strip_edges().trim_suffix(".")
 		var visible_pressure: String = str(public_bearing.get("visiblePressure", "")).strip_edges().trim_suffix(".")
-		if not public_mandate.is_empty() and not independent_priority.is_empty() and not visible_pressure.is_empty():
-			return "%s considers the question %s: \"My public mandate: %s. My present priority: %s. The immediate pressure: %s. Bring me a specific event or record, and I will answer within what can be established.\"" % [
-				cname, tone_phrase, public_mandate, independent_priority, visible_pressure
+		var decision_approach: String = str(public_bearing.get("decisionApproach", "")).strip_edges().trim_suffix(".")
+		if not public_mandate.is_empty() and not independent_priority.is_empty() and not visible_pressure.is_empty() and not decision_approach.is_empty():
+			return "%s considers the question %s: \"My public mandate: %s. My present priority: %s. The immediate pressure: %s. My decision approach: %s. Bring me a specific event or record, and I will answer within what can be established.\"" % [
+				cname, tone_phrase, public_mandate, independent_priority, visible_pressure, decision_approach
 			]
 
 	# Preserve the established fallback for records without an approved public bearing.
