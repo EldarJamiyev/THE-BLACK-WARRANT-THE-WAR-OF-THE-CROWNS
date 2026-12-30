@@ -1,21 +1,22 @@
 class_name DynastyManager
 extends RefCounted
-## DynastyManager — Multi-Generational Dynasty Engine wired to the campaign calendar:
-## Seasonal/Annual aging, Noble Courtship & Marriage, Childbirth & Childhood Education Trait Milestones,
-## Grounded Battle/Old-Age Permadeath (honoring non-immortal peak-human canon), and Seamless Heir Succession.
+## DynastyManager — Multi-Generational Dynasty Engine coupled to the 365-day campaign calendar:
+## Annual aging (+1 year per 365 days), Noble Courtship & Marriage, Childbirth & Education Trait Milestones,
+## Toggleable Grounded Battle/Old-Age Permadeath, and Seamless Heir Succession.
 
-const DAYS_PER_SEASON: int = 21
-const DAYS_PER_YEAR: int = 84
+const DAYS_PER_SEASON: int = 91
+const DAYS_PER_YEAR: int = 365
 
 var clan_head_id: String = "eldar_garamov"
 var clan_head_name: String = "Eldar Garamov"
 var clan_head_age: int = 32
 var clan_head_alive: bool = true
+var permadeath_enabled: bool = true
 var spouse_id: String = ""
 var spouse_name: String = ""
-var spouse_role: String = "" # governor | party_leader | court
-var courtship_progress: Dictionary = {} # character_id -> int (0..3 persuasion stages)
-var children: Array[Dictionary] = [] # {id, name, age, traits: Array[String], education_stage: int, alive: bool}
+var spouse_role: String = ""
+var courtship_progress: Dictionary = {}
+var children: Array[Dictionary] = []
 var fallen_ancestors: Array[Dictionary] = []
 var total_days_elapsed: int = 0
 var generation_number: int = 1
@@ -33,6 +34,9 @@ func reset_canonical() -> void:
 	fallen_ancestors.clear()
 	total_days_elapsed = 0
 	generation_number = 1
+
+func set_permadeath_enabled(enabled: bool) -> void:
+	permadeath_enabled = enabled
 
 func advance_courtship(target_id: String, charm_score: int = 85) -> Dictionary:
 	if not spouse_id.is_empty():
@@ -99,14 +103,13 @@ func step_calendar_days(days: int = 1) -> Dictionary:
 				var born_name: String = "Garamov Heir %d" % (children.size() + 1)
 				record_childbirth(born_name)
 				events.append("CHILDBIRTH:%s" % born_name)
-			if clan_head_alive and clan_head_age >= 72:
+			if permadeath_enabled and clan_head_alive and clan_head_age >= 72:
 				events.append("OLD_AGE_PERMADEATH:%s" % clan_head_id)
 				clan_head_alive = false
 	return {"years_gained": years_gained, "clan_head_age": clan_head_age, "events": events}
 
 func evaluate_battle_permadeath(was_incapacitated: bool, lethal_roll: float, armor_protection: float = 0.75) -> bool:
-	## Grounded-world mortality: lethal threshold scales strictly with physical blow severity & armor (never immortal!).
-	if not was_incapacitated:
+	if not permadeath_enabled or not was_incapacitated:
 		return false
 	var death_chance: float = clampf(0.14 * (1.0 - armor_protection * 0.65), 0.02, 0.14)
 	if lethal_roll < death_chance:
@@ -124,7 +127,6 @@ func get_eligible_heirs() -> Array[Dictionary]:
 	return out
 
 func transfer_clan_leadership(heir_id: String) -> Dictionary:
-	## Seamless multi-generational succession transferring clan headship while preserving fiefs, treasury & relations!
 	var chosen: Dictionary = {}
 	for h: Dictionary in get_eligible_heirs():
 		if str(h["id"]) == heir_id:
@@ -163,9 +165,11 @@ func serialize() -> Dictionary:
 		"clan_head_name": clan_head_name,
 		"clan_head_age": clan_head_age,
 		"clan_head_alive": clan_head_alive,
+		"permadeath_enabled": permadeath_enabled,
 		"spouse_id": spouse_id,
 		"spouse_name": spouse_name,
 		"spouse_role": spouse_role,
+		"courtship_progress": courtship_progress.duplicate(true),
 		"children": children.duplicate(true),
 		"fallen_ancestors": fallen_ancestors.duplicate(true),
 		"total_days_elapsed": total_days_elapsed,
@@ -177,9 +181,14 @@ func deserialize(d: Dictionary) -> void:
 	clan_head_name = str(d.get("clan_head_name", "Eldar Garamov"))
 	clan_head_age = int(d.get("clan_head_age", 32))
 	clan_head_alive = bool(d.get("clan_head_alive", true))
+	permadeath_enabled = bool(d.get("permadeath_enabled", true))
 	spouse_id = str(d.get("spouse_id", ""))
 	spouse_name = str(d.get("spouse_name", ""))
 	spouse_role = str(d.get("spouse_role", ""))
+	if typeof(d.get("courtship_progress")) == TYPE_DICTIONARY:
+		courtship_progress = (d["courtship_progress"] as Dictionary).duplicate(true)
+	else:
+		courtship_progress.clear()
 	total_days_elapsed = int(d.get("total_days_elapsed", 0))
 	generation_number = int(d.get("generation_number", 1))
 	children.clear()

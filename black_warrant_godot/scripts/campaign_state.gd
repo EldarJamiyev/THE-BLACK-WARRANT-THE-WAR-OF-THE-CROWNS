@@ -103,6 +103,8 @@ var chronicle: Array = [
 	"Korvin Varga reports all 5 Deep Reach engineering strata stable; zero registered surface entrances inside the surveyed 18,240 km² Domain; Widow's Notch remains sealed."
 ]
 
+const _ArmyCohesion := preload("res://src/world_sim/army_cohesion_sim.gd")
+
 var strategy_engine: GrandStrategyEngine = GrandStrategyEngine.new()
 var party_manager: CampaignPartyManager = CampaignPartyManager.new()
 var economy_sim: EconomySim = EconomySim.new()
@@ -111,6 +113,7 @@ var activities_sim: SettlementActivitiesSim = SettlementActivitiesSim.new()
 var kingdom_sim: KingdomSim = KingdomSim.new()
 var dynasty_mgr: DynastyManager = DynastyManager.new()
 var siege_sim: SiegeEngineSim = SiegeEngineSim.new()
+var army_cohesion_sim: RefCounted = _ArmyCohesion.new()
 var player_culture_id: String = "garam"
 var active_march_path: Array[String] = []
 var party_fatigue: float = 0.0
@@ -197,15 +200,36 @@ func start_new_campaign_mode(mode: String, culture_id: String = "garam") -> void
 		dynasty_mgr.reset_canonical()
 	if economy_sim != null:
 		economy_sim.initialize_markets(Vault.settlements)
+	if army_cohesion_sim != null:
+		army_cohesion_sim.call("dismiss_army")
 	add_chronicle("Campaign Started (%s · %s)." % [
 		"Unlanded Founder" if mode == CampaignOriginPresets.MODE_UNLANDED else "Canonical Chronicle",
 		str(spec["culture_name"])
 	])
 	state_changed.emit()
 
+func equip_forged_weapon(weapon_id: String) -> Dictionary:
+	if smithing_sys == null:
+		return {"ok": false, "reason": "no_smithing_system"}
+	var res: Dictionary = smithing_sys.equip_forged(weapon_id)
+	if bool(res.get("ok", false)):
+		equipped_right_weapon = weapon_id
+		Events.weapon_equipped.emit(weapon_id, "right")
+		state_changed.emit()
+	return res
+
+func get_equipped_forged_weapon() -> Dictionary:
+	if smithing_sys == null:
+		return {}
+	return smithing_sys.get_equipped_forged()
+
 func step_sandbox_daily_ledgers() -> Dictionary:
-	var econ_res: Dictionary = economy_sim.step_daily_economy() if economy_sim != null else {}
+	var econ_res: Dictionary = economy_sim.step_daily_economy(is_winter) if economy_sim != null else {}
 	var king_res: Dictionary = kingdom_sim.step_daily_kingdom() if kingdom_sim != null else {}
+	var conflict_lines: Array = king_res.get("conflict_events", []) as Array
+	for cl_v: Variant in conflict_lines:
+		add_chronicle(str(cl_v))
+	var army_res: Dictionary = army_cohesion_sim.call("step_daily_cohesion") as Dictionary if army_cohesion_sim != null else {}
 	var alley_sm: int = activities_sim.step_daily_alley_income() if activities_sim != null else 0
 	if smithing_sys != null:
 		smithing_sys.rest_daily_stamina()
@@ -216,6 +240,7 @@ func step_sandbox_daily_ledgers() -> Dictionary:
 	return {
 		"economy": econ_res,
 		"kingdom": king_res,
+		"army": army_res,
 		"alley_sm": alley_sm,
 		"dynasty": dyn_res,
 		"siege": siege_res,
@@ -246,6 +271,8 @@ func compute_travel_speed_mult() -> float:
 		mult *= 0.80
 	if party_fatigue > 65.0:
 		mult *= 0.82
+	if army_cohesion_sim != null:
+		mult *= float(army_cohesion_sim.call("get_speed_penalty_mult"))
 	return clampf(mult, 0.45, 1.25)
 
 func _process(delta: float) -> void:
@@ -410,6 +437,9 @@ func _on_new_day() -> void:
 	})
 	for d_line: String in world_dispatches:
 		add_chronicle(d_line)
+
+	# Daily grand sandbox ledgers (Economy, AI Caravans, Kingdom, AI Wars, Army Cohesion, Smithing, Dynasty, Siege)
+	step_sandbox_daily_ledgers()
 
 	# Ordinary player-driven campaign dispatches remain live after the opening.
 	_check_frontier_dispatches()
@@ -5141,8 +5171,8 @@ func apply_battle_outcome(victory: bool, enemy_name: String, friendly_losses: in
 
 func add_chronicle(entry: String) -> void:
 	chronicle.push_front("Day %d · %02d:00 — %s" % [campaign_day, hour_of_day, entry])
-	if chronicle.size() > 60:
-		chronicle.resize(60)
+	if chronicle.size() > 1000:
+		chronicle.resize(1000)
 	chronicle_logged.emit(entry)
 
 func generate_offline_parley_reply(character: Dictionary, player_line: String, topic_key: String = "") -> String:
@@ -5658,7 +5688,7 @@ func _sanitize_complete_sentence(raw: String) -> String:
 		s += "."
 	return s
 
-const SAVE_VERSION: int = 6
+const SAVE_VERSION: int = 7
 var campaign_mode: String = "war_of_crowns_day1"
 var world_parties_state: Array = []
 var equipped_right_weapon: String = "wpn_garamov_longsword"
@@ -5669,7 +5699,7 @@ func serialize_state() -> Dictionary:
 		_init_strategy_state()
 	return {
 		"save_version": SAVE_VERSION,
-		"schema": "bw_godot_v6",
+		"schema": "bw_godot_v7",
 		"winter_ledger_choice": winter_ledger_choice,
 		"winter_ledger_followup_resolved": winter_ledger_followup_resolved,
 		"cassian_inquiry": cassian_inquiry.duplicate(true),
@@ -5724,6 +5754,7 @@ func serialize_state() -> Dictionary:
 		"activities_sim": activities_sim.serialize() if activities_sim != null else {},
 		"kingdom_sim": kingdom_sim.serialize() if kingdom_sim != null else {},
 		"dynasty_mgr": dynasty_mgr.serialize() if dynasty_mgr != null else {},
+		"army_cohesion_sim": army_cohesion_sim.call("serialize") if army_cohesion_sim != null else {},
 		"world_parties_state": world_parties_state.duplicate(true),
 		"world_parties": party_manager.serialize() if party_manager != null else {}
 	}
@@ -5862,6 +5893,10 @@ func deserialize_state(parsed: Dictionary) -> bool:
 		kingdom_sim.deserialize(parsed["kingdom_sim"] as Dictionary)
 	if dynasty_mgr != null and typeof(parsed.get("dynasty_mgr")) == TYPE_DICTIONARY:
 		dynasty_mgr.deserialize(parsed["dynasty_mgr"] as Dictionary)
+	if army_cohesion_sim != null and typeof(parsed.get("army_cohesion_sim")) == TYPE_DICTIONARY:
+		army_cohesion_sim.call("deserialize", parsed["army_cohesion_sim"] as Dictionary)
+	elif army_cohesion_sim != null:
+		army_cohesion_sim.call("dismiss_army")
 	if party_manager == null:
 		party_manager = CampaignPartyManager.new()
 	campaign_mode = str(parsed.get("campaign_mode", "war_of_crowns_day1"))
@@ -5870,7 +5905,19 @@ func deserialize_state(parsed: Dictionary) -> bool:
 	else:
 		world_parties_state = []
 	var wp_dict: Dictionary = parsed.get("world_parties", {}) as Dictionary if typeof(parsed.get("world_parties")) == TYPE_DICTIONARY else {}
+	var saved_halvar_rec: Dictionary = {}
+	for sp_v: Variant in (wp_dict.get("parties", []) as Array):
+		if sp_v is Dictionary and str((sp_v as Dictionary).get("id", "")) == "unpardoned_halvar":
+			saved_halvar_rec = (sp_v as Dictionary).duplicate(true)
+			break
 	party_manager.deserialize(wp_dict, Vault.settlements_by_id, Vault.routes)
+	if not saved_halvar_rec.is_empty():
+		for lp: Dictionary in party_manager.parties:
+			if str(lp.get("id", "")) == "unpardoned_halvar":
+				for field_k: String in ["dir", "progress", "hop_idx", "cooldown", "route", "speed", "strength"]:
+					if saved_halvar_rec.has(field_k):
+						lp[field_k] = saved_halvar_rec[field_k]
+				break
 	_apply_four_ledgers_route_flow()
 	_sync_halvar_reckoning_party_state()
 	state_changed.emit()

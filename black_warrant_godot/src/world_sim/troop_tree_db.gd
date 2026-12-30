@@ -102,3 +102,31 @@ static func compute_notable_recruit_slots(culture_id: String, relation: int, set
 			"available": maxi(1, 4 - tier_pick)
 		})
 	return out
+
+static func get_culture_display_name(culture_id: String) -> String:
+	_ensure_built()
+	var t: Dictionary = get_troop("%s_t1" % culture_id)
+	return str(t.get("culture", culture_id.capitalize()))
+
+static func create_default_roster_for_culture(culture_id: String, count: int = 12) -> Array[Dictionary]:
+	_ensure_built()
+	var cid: String = culture_id if CULTURE_IDS.has(culture_id) else "garam"
+	return [{"id": "%s_t1" % cid, "count": maxi(1, count), "xp": 0, "ready_upgrade": 0}]
+
+static func get_total_troop_count(roster: Array) -> int:
+	var tot: int = 0
+	for r_v: Variant in roster:
+		if r_v is Dictionary:
+			tot += maxi(0, int((r_v as Dictionary).get("count", 0)))
+	return tot
+
+static func compute_daily_wages(roster: Array) -> int:
+	_ensure_built()
+	var sum_w: int = 0
+	for r_v: Variant in roster:
+		if r_v is Dictionary:
+			var r: Dictionary = r_v as Dictionary
+			var tid: String = str(r.get("id", ""))
+			var w: int = int((_cache[tid] as Dictionary).get("wage", 4)) if _cache.has(tid) else 4
+			sum_w += maxi(0, int(r.get("count", 0))) * w
+	return sum_w

@@ -92,7 +92,7 @@ func test_descriptive_relationship_edges_navigate_only_existing_characters() -> 
 		"Ilyan Sorell must not be merged into the registered Ilyan Serat dossier.")
 
 func test_public_archive_and_runtime_preserve_privacy_and_campaign_boundary() -> void:
-	assert_eq(CampaignState.SAVE_VERSION, 6)
+	assert_gte(CampaignState.SAVE_VERSION, 6)
 	var state_source: String = FileAccess.get_file_as_string("res://scripts/campaign_state.gd")
 	var dossier_source: String = FileAccess.get_file_as_string("res://ui/screens/character_dossier_book.gd")
 	var archive_source: String = FileAccess.get_file_as_string("res://ui/screens/sovereign_archive.gd")

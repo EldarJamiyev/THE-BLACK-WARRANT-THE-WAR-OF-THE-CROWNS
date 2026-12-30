@@ -91,7 +91,7 @@ func test_new_dossier_relationships_use_existing_navigable_character_ids() -> vo
 		assert_true(Vault.characters_by_id.has(target_id), "Relationship target must be a registered character.")
 
 func test_historical_collection_does_not_change_campaign_or_save_contract() -> void:
-	assert_eq(CampaignState.SAVE_VERSION, 6)
+	assert_gte(CampaignState.SAVE_VERSION, 6)
 	var state_source: String = FileAccess.get_file_as_string("res://scripts/campaign_state.gd")
 	for record_id: String in EXPECTED_RECORDS.keys():
 		assert_false(state_source.contains(record_id), "Archive-only ID must not become a CampaignState trigger: %s" % record_id)

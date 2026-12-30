@@ -198,28 +198,29 @@ func _ready() -> void:
 	b_crt.pressed.connect(func() -> void: court_requested.emit())
 	act_hb.add_child(b_crt)
 
-	# Unified Living Settlement Hub Actions (available on ALL 120 settlements — Market, Tavern, Smithy, Tournament, Alley, Siege!)
+	# Unified Living Settlement Hub Actions (available on ALL 120 settlements — 10 full actions!)
 	var hub_grid := GridContainer.new()
-	hub_grid.columns = 3
-	hub_grid.add_theme_constant_override("h_separation", 6)
-	hub_grid.add_theme_constant_override("v_separation", 6)
+	hub_grid.columns = 5
+	hub_grid.add_theme_constant_override("h_separation", 4)
+	hub_grid.add_theme_constant_override("v_separation", 4)
 	vb.add_child(hub_grid)
 	for hub_spec: Array in [
 		["Market", "market"],
 		["Tavern", "tavern"],
 		["Smithy", "smithy"],
 		["Arena", "tournament"],
-		["Alleyway", "alleyway"],
+		["Alley", "alleyway"],
+		["Hideout", "hideout"],
+		["Recruit", "recruit"],
+		["Council", "fief"],
+		["Dynasty", "dynasty"],
 		["Besiege", "siege"]
 	]:
 		var hb_btn := Button.new()
 		hb_btn.text = str(hub_spec[0])
 		hb_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		hb_btn.add_theme_font_size_override("font_size", 11)
-		hb_btn.add_theme_stylebox_override("normal", UITokens.make_button_style(Color("#2B1F19"), UITokens.BRASS, 1))
-		hb_btn.add_theme_stylebox_override("hover", UITokens.make_button_style(Color("#3F2E24"), UITokens.BRASS_BRIGHT, 1))
-		hb_btn.add_theme_color_override("font_color", Color("#F6ECDA"))
-		hb_btn.add_theme_color_override("font_hover_color", Color("#FFFFFF"))
+		UITokens.apply_dilemma_button_style(hb_btn, str(hub_spec[1]) == "siege")
 		var act_id: String = str(hub_spec[1])
 		hb_btn.pressed.connect(func() -> void:
 			if not _current_id.is_empty():

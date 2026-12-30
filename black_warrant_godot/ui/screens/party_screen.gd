@@ -69,7 +69,25 @@ func refresh() -> void:
 
 	var lhdr := SectionHeader.new()
 	lvb.add_child(lhdr)
-	lhdr.configure("SWORN TROOP ROSTER · BRANCHING PROMOTIONS", "8-CULTURE TROOP TREES · EARN XP IN 3D BATTLES TO PROMOTE WARRIORS", true)
+	lhdr.configure("SWORN TROOP ROSTER · BRANCHING PROMOTIONS", "8-CULTURE TROOP TREES (TIERS I–VI) · EARN XP IN 3D BATTLES TO PROMOTE", true)
+
+	var b_tree := Button.new()
+	b_tree.text = "Inspect 8-Culture 6-Tier Troop Trees"
+	b_tree.custom_minimum_size = Vector2(240, 32)
+	UITokens.apply_dilemma_button_style(b_tree, false)
+	b_tree.pressed.connect(func() -> void:
+		for c: Node in _content_box.get_children():
+			c.queue_free()
+		var tv := TroopTreeViewer.new()
+		tv.setup(CampaignState.player_culture_id, CampaignState.player_location_id, 60)
+		_content_box.add_child(tv)
+		var b_back := Button.new()
+		b_back.text = "Back to Party Roster"
+		UITokens.apply_gold_cta_style(b_back)
+		b_back.pressed.connect(func() -> void: refresh())
+		_content_box.add_child(b_back)
+	)
+	lvb.add_child(b_tree)
 
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -90,6 +108,10 @@ func refresh() -> void:
 			continue
 		var ready_up: int = int(row.get("ready_upgrade", 0))
 		var tdef: Dictionary = TroopTreeData.get_def(tid)
+		if not TroopTreeData.TROOP_DEFS.has(tid):
+			var db_def: Dictionary = TroopTreeDB.get_troop(tid)
+			if str(db_def.get("id", "")) == tid:
+				tdef = db_def
 		var upgrades: Array = tdef.get("upgrades", []) as Array
 
 		var card := PanelContainer.new()
