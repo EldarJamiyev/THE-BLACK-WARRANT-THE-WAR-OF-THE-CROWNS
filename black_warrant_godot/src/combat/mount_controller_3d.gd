@@ -20,6 +20,7 @@ const GEAR_SPEEDS: Dictionary = {
 }
 const COUCH_MIN_SPEED: float = 9.5
 const TRAMPLE_MIN_SPEED: float = 7.5
+const BRACED_PIKE_MIN_SPEED: float = 6.5
 const LANCE_RECOVERY_SEC: float = 1.65
 const REAR_DURATION_SEC: float = 0.65
 const GRAVITY: float = 18.0
@@ -31,6 +32,7 @@ var horse_max_hp: float = 220.0
 var is_dead: bool = false
 var is_rearing: bool = false
 var is_braking: bool = false
+var mounted_upper_yaw_deg: float = 0.0
 var current_gait: int = Gait.HALT
 var current_speed: float = 0.0
 var rider: EldarController = null
@@ -230,6 +232,32 @@ func trigger_obstacle_rear() -> void:
 func notify_lance_hit_shatter() -> void:
 	couched_lance_active = false
 	lance_shatter_cd = LANCE_RECOVERY_SEC
+
+func set_mounted_aim_yaw(desired_yaw_deg: float) -> float:
+	mounted_upper_yaw_deg = ArcheryBallistics.clamp_mounted_upper_body_yaw(desired_yaw_deg, rad_to_deg(_yaw))
+	return mounted_upper_yaw_deg
+
+func get_mount_velocity_vector() -> Vector3:
+	return -Basis(Vector3.UP, _yaw).z * current_speed
+
+static func evaluate_braced_pike_impact(mount_speed: float, heading_dot: float, defender_braced: bool) -> Dictionary:
+	## Head-on charge into braced shieldwall/halberd infantry stops mount, rears horse & shocks rider.
+	if not defender_braced or mount_speed < BRACED_PIKE_MIN_SPEED or heading_dot < 0.45:
+		return {"countered": false, "rear_mount": false, "stop_momentum": false, "rider_unhorse_shock": 0.0, "horse_damage": 0.0}
+	return {
+		"countered": true,
+		"rear_mount": true,
+		"stop_momentum": true,
+		"rider_unhorse_shock": clampf(mount_speed * 3.8, 22.0, 58.0),
+		"horse_damage": clampf(mount_speed * 4.5, 25.0, 72.0)
+	}
+
+func apply_braced_pike_counter(heading_dot: float, defender_braced: bool) -> Dictionary:
+	var res: Dictionary = evaluate_braced_pike_impact(current_speed, heading_dot, defender_braced)
+	if bool(res["countered"]):
+		trigger_obstacle_rear()
+		apply_horse_damage(float(res["horse_damage"]))
+	return res
 
 func is_mounted() -> bool:
 	return rider != null and is_instance_valid(rider)

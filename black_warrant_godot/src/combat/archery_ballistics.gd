@@ -119,3 +119,22 @@ static func solve_aim_pitch_for_distance(horiz_dist_m: float, height_delta_m: fl
 	if disc < 0.0:
 		return 0.45
 	return atan((v2 - sqrt(disc)) / maxf(0.001, gravity * d))
+
+const MOUNTED_TWIST_MAX_DEG: float = 180.0
+const GALLOP_DISPERSION_BASE_DEG: float = 1.6
+const GALLOP_MIN_SPEED_MPS: float = 8.0
+
+static func compute_mounted_release_velocity(aim_dir: Vector3, draw_speed: float, mount_vel: Vector3) -> Vector3:
+	## True 360-degree horse archery velocity inheritance: v_arrow = v_release + v_mount.
+	var dir_n: Vector3 = aim_dir.normalized() if aim_dir.length_squared() > 0.0001 else Vector3.FORWARD
+	return dir_n * maxf(1.0, draw_speed) + mount_vel
+
+static func clamp_mounted_upper_body_yaw(desired_yaw_deg: float, mount_yaw_deg: float) -> float:
+	## Allows full +-180 deg mounted torso twist relative to galloping mount heading.
+	var diff: float = wrapf(desired_yaw_deg - mount_yaw_deg, -180.0, 180.0)
+	return mount_yaw_deg + clampf(diff, -MOUNTED_TWIST_MAX_DEG, MOUNTED_TWIST_MAX_DEG)
+
+static func compute_mounted_dispersion_deg(mount_speed_mps: float, draw_tension: float) -> float:
+	var spd_ratio: float = clampf(maxf(0.0, mount_speed_mps) / 11.0, 0.0, 1.35)
+	var steady: float = lerpf(1.4, 0.72, clampf(draw_tension, 0.0, 1.0))
+	return clampf(GALLOP_DISPERSION_BASE_DEG * spd_ratio * steady, 0.25, 4.8)

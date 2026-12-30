@@ -378,17 +378,22 @@ func _clear_fracture_chunks() -> void:
 		if rb != null and is_instance_valid(rb): rb.queue_free()
 	_fracture_chunks.clear()
 
+func apply_boulder_shockwave(impact_pos: Vector3, radius: float = 6.5, force: float = 12.0) -> Dictionary:
+	var bodies: Array[Node3D] = []
+	for ch: Dictionary in _fracture_chunks:
+		var rb: Node3D = ch.get("body") as Node3D
+		if rb != null and is_instance_valid(rb): bodies.append(rb)
+	DestructibleFortification.trigger_phantom_punch(self, 0.72, "boulder_shockwave")
+	return DestructibleFortification.compute_boulder_shockwave(impact_pos, radius, force, bodies)
+
 func get_fracture_chunk_count() -> int:
 	return _fracture_chunks.size()
-
 func get_sleeping_chunk_count() -> int:
 	var n: int = 0
 	for ch: Dictionary in _fracture_chunks:
 		if bool(ch["sleeping"]): n += 1
 	return n
-
 func get_breach_count() -> int:
 	return (1 if wall_left_hp <= 0.0 else 0) + (1 if wall_right_hp <= 0.0 else 0) + (1 if gate_hp <= 0.0 else 0)
-
 func _physics_process(delta: float) -> void:
 	if active: step_siege_simulation(delta)

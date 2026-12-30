@@ -21,6 +21,7 @@ var group_orders: Dictionary = {
 }
 var group_fire_at_will: Dictionary = { 1: true, 2: true, 3: true, 4: true }
 var group_mounted: Dictionary = { 1: false, 2: false, 3: true, 4: true }
+var group_braced: Dictionary = { 1: true, 2: false, 3: false, 4: false }
 var group_anchors: Dictionary = {}
 var group_facings: Dictionary = { 1: Vector3.FORWARD, 2: Vector3.FORWARD, 3: Vector3.FORWARD, 4: Vector3.FORWARD }
 
@@ -57,6 +58,17 @@ func set_mounted_order(group_id: int, mounted: bool) -> void:
 			group_mounted[g] = mounted
 	else:
 		group_mounted[clampi(group_id, 1, 4)] = mounted
+
+func set_braced_posture(group_id: int, braced: bool) -> void:
+	if group_id == 0:
+		for g: int in [1, 2, 3, 4]:
+			group_braced[g] = braced
+	else:
+		group_braced[clampi(group_id, 1, 4)] = braced
+
+func is_group_braced_against_cavalry(group_id: int) -> bool:
+	var g: int = clampi(group_id, 1, 4)
+	return bool(group_braced.get(g, false)) or str(group_formations.get(g, "line")) == "shieldwall"
 
 func set_drag_line_anchor(group_id: int, start_pos: Vector3, end_pos: Vector3) -> void:
 	var center: Vector3 = (start_pos + end_pos) * 0.5

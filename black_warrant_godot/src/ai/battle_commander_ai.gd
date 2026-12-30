@@ -43,6 +43,7 @@ func evaluate_battlefield(
 	elevation_advantage = clampf((friendly_pos.y - enemy_pos.y) * 0.25, -1.0, 1.0)
 	var loss_ratio: float = 1.0 - (float(enemy_alive) / float(maxi(1, enemy_starting)))
 
+	var prev_posture: TacticalPosture = posture
 	if morale_ratio < 0.45:
 		posture = TacticalPosture.FALL_BACK
 	elif is_bridge_biome and absf(enemy_pos.z) < 8.5 and morale_ratio < 1.15:
@@ -54,6 +55,12 @@ func evaluate_battlefield(
 		posture = TacticalPosture.FLANK_PUSH
 	else:
 		posture = TacticalPosture.ADVANCE_WALL
+	if posture != prev_posture:
+		var ml: MainLoop = Engine.get_main_loop()
+		if ml is SceneTree:
+			var am: Node = (ml as SceneTree).root.get_node_or_null("AudioManager")
+			if am != null and am.has_method("play_battle_order"):
+				am.call("play_battle_order", str(int(posture)))
 
 	# Tactical unit directives
 	var inf_order: String = "advance"
@@ -129,3 +136,14 @@ func step_anti_freeze_watchdog(delta: float, unit_id: int, cur_pos: Vector3, is_
 		var nudge := Vector3(clampf(target_pos.x + lateral, -4.0, 4.0) if absf(cur_pos.z) < 10.5 else target_pos.x, target_pos.y, target_pos.z)
 		return { "stalled": true, "nudge_target": nudge }
 	return { "stalled": false, "nudge_target": target_pos }
+
+func counter_player_formation(player_inf_formation: String, breached_gates: int = 0) -> Dictionary:
+	## Adapts AI response: horse archers flank shieldwalls; reserves reinforce breached gates!
+	var horse_archer_role: String = "flank_shieldwall" if player_inf_formation.to_lower() == "shieldwall" else "harass_front"
+	var reserve_order: String = "reinforce_breach" if breached_gates > 0 else "hold_reserve"
+	var inf_counter: String = "wedge" if player_inf_formation.to_lower() == "loose" else "shieldwall"
+	return {
+		"horse_archer_order": horse_archer_role,
+		"reserve_order": reserve_order,
+		"infantry_counter": inf_counter
+	}
