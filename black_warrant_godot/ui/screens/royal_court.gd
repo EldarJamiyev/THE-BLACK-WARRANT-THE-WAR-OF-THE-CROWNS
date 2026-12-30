@@ -16,7 +16,10 @@ var _lbl_name: Label
 var _lbl_title: Label
 var _lbl_polity: Label
 var _lbl_status: Label
-var _stats_hb: HBoxContainer
+var _stats_hb: GridContainer
+var _stats_explain_btn: Button
+var _stats_explain_box: PanelContainer
+var _stats_explain_lbl: Label
 var _parley_log: RichTextLabel
 var _traits_box: PanelContainer
 var _lbl_traits: Label
@@ -210,14 +213,35 @@ func _build_columns() -> void:
 	hdr.configure("SOVEREIGN STANDING & PARLEY", "CANDLELIT AUDIENCE CHAMBER", true)
 
 	var stats_note := Label.new()
-	stats_note.text = "PROVISIONAL ROLE PROFILE · EDITORIAL ESTIMATE · NOT CANON ABILITY OR A CAMPAIGN STAT"
+	stats_note.text = "EVIDENCE-CALIBRATED EDITORIAL APTITUDE · NOT CANON ABILITY, TRUST, OR A CAMPAIGN ATTRIBUTE"
 	stats_note.autowrap_mode = TextServer.AUTOWRAP_WORD
 	UITokens.style_mono_label(stats_note, 10, UITokens.INK_MUTED)
 	rv.add_child(stats_note)
 
-	_stats_hb = HBoxContainer.new()
-	_stats_hb.add_theme_constant_override("separation", 8)
+	_stats_hb = GridContainer.new()
+	_stats_hb.columns = 4
+	_stats_hb.add_theme_constant_override("h_separation", 8)
+	_stats_hb.add_theme_constant_override("v_separation", 8)
 	rv.add_child(_stats_hb)
+
+	_stats_explain_btn = Button.new()
+	_stats_explain_btn.text = "WHY THESE SEVEN RATINGS?"
+	_stats_explain_btn.toggle_mode = true
+	_stats_explain_btn.custom_minimum_size = Vector2(0, 30)
+	_stats_explain_btn.toggled.connect(_set_stats_explanation_visible)
+	rv.add_child(_stats_explain_btn)
+
+	_stats_explain_box = PanelContainer.new()
+	_stats_explain_box.add_theme_stylebox_override("panel", UITokens.make_vellum_well_style())
+	_stats_explain_box.custom_minimum_size = Vector2(0, 132)
+	_stats_explain_box.visible = false
+	rv.add_child(_stats_explain_box)
+	_stats_explain_lbl = Label.new()
+	_stats_explain_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
+	_stats_explain_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_stats_explain_lbl.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	UITokens.style_serif_label(_stats_explain_lbl, 11, UITokens.INK_DARK)
+	_stats_explain_box.add_child(_stats_explain_lbl)
 
 	_parley_log = RichTextLabel.new()
 	_parley_log.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -429,18 +453,26 @@ func select_character(ch: Dictionary) -> void:
 	for old: Node in _stats_hb.get_children():
 		old.queue_free()
 	var st: Dictionary = ch.get("dossierStats", ch.get("stats", {})) as Dictionary
+	var rationales: Dictionary = ch.get("dossierStatsRationales", {}) as Dictionary
 	var stat_defs: Array = [
-		["HONOUR", int(st.get("honour", 75)), "court"],
-		["COMMAND", int(st.get("command", 75)), "war_table"],
-		["MARTIAL", int(st.get("martial", 75)), "host"],
-		["DIPLOMACY", int(st.get("diplomacy", 75)), "diplomacy"],
-		["RESOLVE", int(st.get("resolve", 75)), "realm"]
+		["HONOUR", int(st.get("honour", 50)), "court", "honour"],
+		["COMMAND", int(st.get("command", 50)), "war_table", "command"],
+		["MARTIAL", int(st.get("martial", 50)), "host", "martial"],
+		["DIPLOMACY", int(st.get("diplomacy", 50)), "diplomacy", "diplomacy"],
+		["INTRIGUE", int(st.get("intrigue", 50)), "chronicle", "intrigue"],
+		["STEWARDSHIP", int(st.get("stewardship", 50)), "treasury", "stewardship"],
+		["RESOLVE", int(st.get("resolve", 50)), "realm", "resolve"]
 	]
 	for sd: Variant in stat_defs:
 		var arr: Array = sd as Array
+		var stat_key: String = str(arr[3])
 		var sb := StatBlock.new()
 		_stats_hb.add_child(sb)
 		sb.configure(str(arr[2]), str(arr[0]), "%d/100" % int(arr[1]), true)
+		sb.tooltip_text = str(rationales.get(stat_key, "No individual evidence note is recorded for this aptitude."))
+	_stats_explain_lbl.text = _build_stats_explanation_text(ch)
+	_stats_explain_btn.button_pressed = false
+	_set_stats_explanation_visible(false)
 
 	# Populate Lower-Right Traits & Loyalty/Hooks Grid (Zero Dead Whitespace!)
 	if cid == "eldar_garamov":
@@ -468,6 +500,27 @@ func select_character(ch: Dictionary) -> void:
 		]
 	else:
 		_parley_log.text = "Audience Opened — %s\n\n%s" % [cname, intro]
+
+func _build_stats_explanation_text(ch: Dictionary) -> String:
+	var st: Dictionary = ch.get("dossierStats", ch.get("stats", {})) as Dictionary
+	var rationales: Dictionary = ch.get("dossierStatsRationales", {}) as Dictionary
+	var rows: Array[String] = []
+	for pair: Array in [
+		["HONOUR", "honour"], ["COMMAND", "command"], ["MARTIAL", "martial"],
+		["DIPLOMACY", "diplomacy"], ["INTRIGUE", "intrigue"],
+		["STEWARDSHIP", "stewardship"], ["RESOLVE", "resolve"]
+	]:
+		var key: String = str(pair[1])
+		rows.append("%s · %d/100\n%s" % [str(pair[0]), int(st.get(key, 50)), str(rationales.get(key, "No individual evidence note is recorded."))])
+	return "Editorial profile only. Scores do not affect campaign simulation, combat, trust, or relationships.\n\n" + "\n\n".join(rows)
+
+
+func _set_stats_explanation_visible(expanded: bool) -> void:
+	if _stats_explain_box != null:
+		_stats_explain_box.visible = expanded
+	if _stats_explain_btn != null:
+		_stats_explain_btn.text = "HIDE SCORE EXPLANATIONS" if expanded else "WHY THESE SEVEN RATINGS?"
+
 
 func _grant_royal_favor() -> void:
 	if _active_char.is_empty():
