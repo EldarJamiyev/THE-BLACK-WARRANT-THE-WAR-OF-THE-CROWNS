@@ -805,9 +805,30 @@ func _build_architectural_atlas_view(vb: VBoxContainer) -> void:
 		UITokens.style_display_label(title_lbl, 17, UITokens.INK_DARK)
 		body.add_child(title_lbl)
 
+		var profile_settlement_id: String = str(entry.get("settlementId", ""))
+		var preview_settlement: Dictionary = {}
+		if not profile_settlement_id.is_empty():
+			preview_settlement = Vault.settlements_by_id.get(profile_settlement_id, {}) as Dictionary
+		else:
+			for linked_preview_v: Variant in entry.get("linkedSettlementIds", []) as Array:
+				var linked_preview: Dictionary = Vault.settlements_by_id.get(str(linked_preview_v), {}) as Dictionary
+				if not linked_preview.is_empty():
+					preview_settlement = linked_preview
+					break
+		var preview_art_path: String = str(preview_settlement.get("artPath", "")).strip_edges()
+		var preview_resource_path: String = "res://" + preview_art_path if not preview_art_path.is_empty() else ""
+		if not preview_resource_path.is_empty() and ResourceLoader.exists(preview_resource_path):
+			var preview_image := TextureRect.new()
+			preview_image.texture = load(preview_resource_path) as Texture2D
+			preview_image.custom_minimum_size = Vector2(0, 156)
+			preview_image.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			preview_image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			preview_image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+			preview_image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			body.add_child(preview_image)
+
 		var status_lbl := Label.new()
 		var status_detail: String = "HISTORICAL / NETWORK SUBSITE"
-		var profile_settlement_id: String = str(entry.get("settlementId", ""))
 		if not profile_settlement_id.is_empty():
 			status_detail = "EXISTING SETTLEMENT · " + profile_settlement_id.to_upper()
 		status_lbl.text = "%s  ·  %s" % [
