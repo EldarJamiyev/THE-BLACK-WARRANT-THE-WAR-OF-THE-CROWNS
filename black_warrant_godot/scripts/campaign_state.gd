@@ -4948,9 +4948,11 @@ func get_relationship_axis_value(source_id: String, target_id: String, axis: Str
 	var value: int = strategy_engine.get_relationship_value(directed_relationships, source_id, target_id, axis)
 	if value >= 0:
 		return value
-	# Keep legacy trust readable as one directed axis only; unknown axes remain unrated.
-	if source_id == "eldar_garamov" and axis == "trust":
-		return get_character_trust(target_id)
+	# Keep only explicitly stored legacy trust entries readable as Eldar -> character trust.
+	# Toğrul's 100/100 canon invariant is loyalty, not a reverse or trust score.
+	if source_id == "eldar_garamov" and source_id != target_id and axis == "trust":
+		if target_id != "togrul_garamov" and character_trust.has(target_id):
+			return clampi(int(character_trust[target_id]), 0, 100)
 	return -1
 
 
