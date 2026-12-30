@@ -58,7 +58,8 @@ func test_bitterglass_remains_a_historical_subsite_not_a_map_node() -> void:
 	assert_true(str(bitterglass.get("settlementId", "")).is_empty())
 	assert_eq((bitterglass.get("linkedSettlementIds", []) as Array).size(), 0)
 	assert_false(Vault.settlements_by_id.has("bitterglass_custody_gallery"))
-	assert_true(str(bitterglass.get("physicalAndPoliticalLimits", [])).to_lower().contains("no registered deep reach entrance"))
+	var bitterglass_dependencies: Array = bitterglass.get("strategicDependencies", []) as Array
+	assert_true(bitterglass_dependencies.has("No registered Deep Reach entrance"))
 
 
 func test_volume_xci_is_retrospective_and_links_only_existing_characters() -> void:
