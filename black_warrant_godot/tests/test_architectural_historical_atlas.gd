@@ -37,7 +37,6 @@ func test_landmark_blueprints_cover_flagship_sites_without_creating_world_state(
 	var atlas: Dictionary = Vault.civilization_atlas.get("architecturalAtlas", {}) as Dictionary
 	var entries: Array = atlas.get("entries", []) as Array
 	assert_eq(entries.size(), 27, "Landmark expansion must use the bounded 27-profile atlas.")
-	assert_eq(required_ids.size(), 22, "Every flagship folio must receive a design charter.")
 	var required_ids: Array[String] = [
 		"blackthorne_keep", "greybridge_bastion", "hollow_crown_citadel", "ordu_tengir",
 		"silvercross", "valedorn_city", "falcrest", "goldmere", "krakens_reach",
@@ -45,6 +44,7 @@ func test_landmark_blueprints_cover_flagship_sites_without_creating_world_state(
 		"island_of_exiles", "iron_tide", "solis_vane", "saints_rest_abbey",
 		"altai_bazar", "aurevannis", "thornhall", "stags_leap"
 	]
+	assert_eq(required_ids.size(), 22, "Every flagship folio must receive a design charter.")
 	for profile_id: String in required_ids:
 		var profile: Dictionary = _find_architectural_profile(atlas, profile_id)
 		assert_false(profile.is_empty(), "Required landmark profile must exist: " + profile_id)
@@ -78,6 +78,36 @@ func test_landmark_blueprints_cover_flagship_sites_without_creating_world_state(
 	assert_eq(Vault.routes.size(), 190, "Landmark blueprints must not add route edges.")
 	assert_eq(Vault.characters.size(), 134, "Landmark blueprints must not add characters.")
 	assert_eq(CampaignState.SAVE_VERSION, 7, "The read-only design layer must not require a save migration.")
+
+
+func test_landmark_live_context_reads_current_campaign_state_without_mutation() -> void:
+	var panel: DomainCrownsPanel = DomainCrownsPanel.new()
+	var original_day: int = CampaignState.campaign_day
+	var original_treasury: int = CampaignState.treasury_sm
+	var original_grain: int = CampaignState.winter_grain_t
+	var original_location: String = CampaignState.player_location_id
+	var original_electors_pledged: int = CampaignState.electors_pledged
+
+	var atlas: Dictionary = Vault.civilization_atlas.get("architecturalAtlas", {}) as Dictionary
+	var blackthorne: Dictionary = _find_architectural_profile(atlas, "blackthorne_keep")
+	var keep_context: String = panel._format_landmark_campaign_context(blackthorne)
+	assert_true(keep_context.contains("CAMPAIGN DAY"))
+	assert_true(keep_context.contains("LIVE DOMAIN ACCOUNTS"))
+	assert_true(keep_context.contains("BLACK BANNER"))
+	assert_true(keep_context.contains(UITokens.format_int(original_treasury)))
+	assert_true(keep_context.contains(UITokens.format_int(original_grain)))
+
+	var valedorn: Dictionary = _find_architectural_profile(atlas, "valedorn_city")
+	var valedorn_context: String = panel._format_landmark_campaign_context(valedorn)
+	assert_true(valedorn_context.contains("HIGH THRONE RECOGNITION"))
+	assert_true(valedorn_context.contains("%d / %d Electors pledged" % [original_electors_pledged, CampaignState.electors_total]))
+
+	assert_eq(CampaignState.campaign_day, original_day, "Landmark context must not advance the campaign clock.")
+	assert_eq(CampaignState.treasury_sm, original_treasury, "Landmark context must not spend or mint currency.")
+	assert_eq(CampaignState.winter_grain_t, original_grain, "Landmark context must not alter stores.")
+	assert_eq(CampaignState.player_location_id, original_location, "Landmark context must not move the player.")
+	assert_eq(CampaignState.electors_pledged, original_electors_pledged, "Landmark context must not alter pledges.")
+	panel.free()
 
 
 func test_monolith_is_a_grounded_thousand_foot_solid_ice_escapement() -> void:

@@ -673,14 +673,15 @@ func _build_realm_almanac_view(vb: VBoxContainer) -> void:
 		UITokens.style_display_label(title_lbl, 16, UITokens.INK_DARK)
 		body.add_child(title_lbl)
 
+		var capital_name: String = str(realm.get("capital", "")).strip_edges()
 		var preview_settlement: Dictionary = {}
-		if not profile_settlement_id.is_empty():
-			preview_settlement = Vault.settlements_by_id.get(profile_settlement_id, {}) as Dictionary
-		else:
-			for linked_preview_v: Variant in entry.get("linkedSettlementIds", []) as Array:
-				var linked_preview: Dictionary = Vault.settlements_by_id.get(str(linked_preview_v), {}) as Dictionary
-				if not linked_preview.is_empty():
-					preview_settlement = linked_preview
+		if not capital_name.is_empty():
+			for settlement_v: Variant in Vault.settlements:
+				if typeof(settlement_v) != TYPE_DICTIONARY:
+					continue
+				var settlement_candidate: Dictionary = settlement_v as Dictionary
+				if str(settlement_candidate.get("name", "")).strip_edges().to_lower() == capital_name.to_lower():
+					preview_settlement = settlement_candidate
 					break
 		var preview_art_path: String = str(preview_settlement.get("artPath", "")).strip_edges()
 		var preview_resource_path: String = "res://" + preview_art_path if not preview_art_path.is_empty() else ""
@@ -860,6 +861,10 @@ func _build_architectural_atlas_view(vb: VBoxContainer) -> void:
 		if not live_lines.is_empty():
 			_add_atlas_detail(body, "EXISTING SETTLEMENT REGISTER · READ-ONLY", "\n".join(live_lines))
 
+		var campaign_context: String = _format_landmark_campaign_context(entry)
+		if not campaign_context.is_empty():
+			_add_atlas_detail(body, "LIVE CAMPAIGN CONTEXT · READ-ONLY", campaign_context)
+
 		_add_atlas_detail(body, "ARCHITECTURAL IDENTITY", str(entry.get("architecturalThesis", "")))
 		_add_atlas_detail(body, "VISUAL LANGUAGE", str(entry.get("visualIdentity", "")))
 		_add_atlas_detail(body, "HISTORICAL LAYERS", _format_governance_items(entry.get("historicalLayers", []) as Array))
@@ -907,6 +912,102 @@ func _build_architectural_atlas_view(vb: VBoxContainer) -> void:
 		empty.autowrap_mode = TextServer.AUTOWRAP_WORD
 		UITokens.style_serif_label(empty, 12, UITokens.INK_MUTED)
 		list_vb.add_child(empty)
+
+
+func _format_landmark_campaign_context(entry: Dictionary) -> String:
+	var lines: PackedStringArray = PackedStringArray()
+	lines.append("CAMPAIGN DAY %d · %s · %02d:00" % [
+		CampaignState.campaign_day,
+		CampaignState.season,
+		CampaignState.hour_of_day
+	])
+
+	var profile_settlement_id: String = str(entry.get("settlementId", ""))
+	var linked_ids: Array = entry.get("linkedSettlementIds", []) as Array
+	var site_ids: Array[String] = []
+	if not profile_settlement_id.is_empty() and Vault.settlements_by_id.has(profile_settlement_id):
+		site_ids.append(profile_settlement_id)
+	else:
+		for linked_v: Variant in linked_ids:
+			var linked_id: String = str(linked_v)
+			if Vault.settlements_by_id.has(linked_id) and not site_ids.has(linked_id):
+				site_ids.append(linked_id)
+
+	if site_ids.is_empty():
+		lines.append("MAP POSITION: Unmapped historical subsite; no settlement or route is created by this folio.")
+	else:
+		var player_location_id: String = CampaignState.player_location_id
+		if site_ids.has(player_location_id):
+			lines.append("PLAYER POSITION: Present at this site.")
+		else:
+			var player_location: Dictionary = Vault.settlements_by_id.get(player_location_id, {}) as Dictionary
+			lines.append("PLAYER POSITION: %s." % str(player_location.get("name", player_location_id)))
+		if site_ids.has(CampaignState.selected_settlement_id):
+			lines.append("STRATEGIC ATLAS: This site is currently selected.")
+
+	match str(entry.get("id", "")):
+		"blackthorne_keep":
+			lines.append("LIVE DOMAIN ACCOUNTS: Treasury %s SM · winter grain %s t." % [
+				UITokens.format_int(CampaignState.treasury_sm),
+				UITokens.format_int(CampaignState.winter_grain_t)
+			])
+			lines.append("BLACK BANNER: %s active / %s sworn · DOMAIN WARDENS: %s." % [
+				UITokens.format_int(CampaignState.black_banner_active),
+				UITokens.format_int(CampaignState.black_banner_sworn),
+				UITokens.format_int(CampaignState.domain_wardens)
+			])
+		"valedorn_city":
+			lines.append("HIGH THRONE RECOGNITION: %d / %d Electors pledged · %d required." % [
+				CampaignState.electors_pledged,
+				CampaignState.electors_total,
+				CampaignState.electors_required
+			])
+		"goldmere":
+			var goldmere_elector: Dictionary = CampaignState.elector_standings.get("goldmere", {}) as Dictionary
+			if not goldmere_elector.is_empty():
+				lines.append("GOLDMERE ELECTOR: %s · %d / 100 standing · %s." % [
+					str(goldmere_elector.get("name", "Goldmere")),
+					int(goldmere_elector.get("standing", 0)),
+					"pledged" if bool(goldmere_elector.get("pledged", false)) else "not pledged"
+				])
+		"silvercross":
+			var veyrmark_relation: Dictionary = CampaignState.polity_relations.get("veyrmark", {}) as Dictionary
+			if not veyrmark_relation.is_empty():
+				var treaties: Array = veyrmark_relation.get("treaties", []) as Array
+				lines.append("Veyrmark RELATION: standing %d · %s · %d recorded treaties." % [
+					int(veyrmark_relation.get("standing", 0)),
+					str(veyrmark_relation.get("stance", "unrecorded")),
+					treaties.size()
+				])
+			else:
+				lines.append("Veyrmark RELATION: no live relation record is loaded.")
+		"greybridge_bastion":
+			var crossing: Dictionary = CampaignState.black_stair_rivalry
+			var crossing_status: String = str(crossing.get("status", "not_started"))
+			if crossing_status == "not_started" and int(crossing.get("stage", 0)) == 0 and int(crossing.get("pending_stage", -1)) < 0:
+				lines.append("GREYBRIDGE CROSSING THREAD: No player decision is recorded in this save.")
+			else:
+				lines.append("GREYBRIDGE CROSSING THREAD: %s · stage %d." % [
+					crossing_status.replace("_", " ").to_upper(),
+					int(crossing.get("stage", 0))
+				])
+		"krakens_reach":
+			var harbour_ledger: Dictionary = CampaignState.four_ledgers_state
+			var ledger_started: bool = int(harbour_ledger.get("stage", 0)) > 0 or int(harbour_ledger.get("pending_stage", -1)) >= 0 or int(harbour_ledger.get("last_offer_day", 0)) > 0
+			if ledger_started:
+				lines.append("FOUR LEDGERS · HARBOUR: %s · %s t delivered / %s t pending." % [
+					str(harbour_ledger.get("status", "unrecorded")).replace("_", " ").to_upper(),
+					UITokens.format_int(int(harbour_ledger.get("delivered_tonnes", 0))),
+					UITokens.format_int(int(harbour_ledger.get("cargo_pending_t", 0)))
+				])
+			else:
+				lines.append("FOUR LEDGERS · HARBOUR: No player decision is recorded in this save.")
+		"the_monolith":
+			var frontier_program: Dictionary = (entry.get("landmarkProgram", {}) as Dictionary).get("frontierResearch", {}) as Dictionary
+			if not frontier_program.is_empty():
+				lines.append("NORTHERN FRONTIER: %s. No contact community or living prehistoric species is established by this record." % str(frontier_program.get("status", "Research status unrecorded")).replace("_", " ").to_lower())
+
+	return "\n".join(lines)
 
 
 func _add_landmark_program(parent: VBoxContainer, program: Dictionary) -> void:
