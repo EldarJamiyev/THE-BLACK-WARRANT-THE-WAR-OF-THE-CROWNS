@@ -141,3 +141,16 @@ func test_generic_story_standing_delta_never_creates_an_elector_vote() -> void:
 	assert_eq(offers.size(), 0)
 	CampaignState.dispatch_offered.disconnect(capture)
 	assert_true(CampaignState.deserialize_state(backup))
+
+func test_treaty_standing_bonus_does_not_create_an_elector_petition_or_vote() -> void:
+	var backup: Dictionary = CampaignState.serialize_state()
+	CampaignState.start_new_campaign_mode(CampaignOriginPresets.MODE_CANONICAL, "garam")
+	var rec: Dictionary = CampaignState.elector_standings["veyrmark"] as Dictionary
+	var initial_standing: int = int(rec.get("standing", 0))
+	CampaignState.treasury_sm = 50000
+	assert_true(CampaignState.negotiate_treaty("veyrmark", "non_aggression"))
+	assert_eq(int(rec.get("standing", 0)), initial_standing + 6, "The existing treaty benefit still improves Veyrmark's diplomatic regard.")
+	assert_false(bool(rec.get("petitioned", false)), "A treaty is not a sealed Electoral petition.")
+	assert_false(bool(rec.get("pledged", false)), "A treaty and its standing bonus are not a formal recognition.")
+	assert_eq(CampaignState.electors_pledged, 0)
+	assert_true(CampaignState.deserialize_state(backup))

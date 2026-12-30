@@ -96,12 +96,9 @@ static func negotiate_treaty(cs: Node, polity_id: String, treaty_type: String) -
 	if elector_gain > 0 and (cs.elector_standings as Dictionary).has(polity_id):
 		var erec: Dictionary = cs.elector_standings[polity_id] as Dictionary
 		erec["standing"] = mini(100, int(erec.get("standing", 50)) + elector_gain)
-		if int(erec["standing"]) >= 75 and not bool(erec.get("pledged", false)):
-			erec["pledged"] = true
-			cs.electors_pledged += 1
-			cs.add_chronicle("SEALED PLEDGE: %s pledged its Elector voice following our %s (%d / %d Electors)." % [
-				str(erec.get("name", pname)), tlabel, int(cs.electors_pledged), int(cs.electors_total)
-			])
+		cs.add_chronicle("ELECTORIAL STANDING: the %s office's diplomatic standing improved by %d after the %s with %s (now %d/100). No petition or formal recognition was recorded." % [
+			str(erec.get("office_name", polity_id)), elector_gain, tlabel, pname, int(erec["standing"])
+		])
 	adjust_character_trust(cs, "alistair_penrose", 2, "Sealed %s with %s." % [tlabel, pname])
 	var trust_targets: Dictionary = {
 		"valedorn": ["isolde_valemont", 5, "isolde_valemont"],

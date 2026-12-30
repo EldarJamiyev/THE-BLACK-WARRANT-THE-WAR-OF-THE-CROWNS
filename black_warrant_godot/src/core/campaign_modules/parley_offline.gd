@@ -114,7 +114,7 @@ static func generate_offline_parley_reply(cs: Node, character: Dictionary, playe
 			cname, tone_phrase, UITokens.format_int(cs.winter_grain_t), cs.season, treaty_summary
 		] + cs._winter_ledger_parley_note(cid)
 	if key == "high_throne" or q.contains("elector") or q.contains("throne") or q.contains("valedorn") or q.contains("crown"):
-		return "%s answers %s before Eldar's stature: \"Four of the Seven Electors are required by imperial law; House Garamov holds %d pledged seals today.%s Valedorn watches whether we bring lawful order rather than usurpation.\"" % [
+		return "%s answers %s before Eldar's stature: \"Four of the Seven Elector offices are required by law; %d formal recognitions are recorded, and petitions or diplomatic regard are not votes.%s Valedorn watches whether we bring lawful order rather than usurpation.\"" % [
 			cname, tone_phrase, cs.electors_pledged, treaty_summary
 		]
 	if key == "deep_reach" or q.contains("deep reach") or q.contains("korvin") or q.contains("tunnel") or q.contains("strata"):

@@ -103,7 +103,7 @@ func test_landmark_live_context_reads_current_campaign_state_without_mutation() 
 	var valedorn: Dictionary = _find_architectural_profile(atlas, "valedorn_city")
 	var valedorn_context: String = panel._format_landmark_campaign_context(valedorn)
 	assert_true(valedorn_context.contains("HIGH THRONE RECOGNITION"))
-	assert_true(valedorn_context.contains("%d / %d Electors pledged" % [original_electors_pledged, CampaignState.electors_total]))
+	assert_true(valedorn_context.contains("%d / %d formal office recognitions" % [original_electors_pledged, CampaignState.electors_total]))
 
 	assert_eq(CampaignState.campaign_day, original_day, "Landmark context must not advance the campaign clock.")
 	assert_eq(CampaignState.treasury_sm, original_treasury, "Landmark context must not spend or mint currency.")

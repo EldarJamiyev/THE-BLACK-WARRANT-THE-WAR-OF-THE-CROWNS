@@ -312,7 +312,7 @@ func show_crowns() -> void:
 	tab_hb.add_theme_constant_override("separation", 8)
 	vb.add_child(tab_hb)
 	for spec: Array in [
-		["Seven Electors (%d / %d Pledged)" % [CampaignState.electors_pledged, CampaignState.electors_total], "electors"],
+		["Seven Electoral Offices (%d / %d Recognized)" % [CampaignState.electors_pledged, CampaignState.electors_total], "electors"],
 		["All 13 Polities & Treaties", "polities"],
 		["Cultures & Faiths", "almanac"],
 		["Architecture & Landmarks", "architecture"]
@@ -960,7 +960,7 @@ func _format_landmark_campaign_context(entry: Dictionary) -> String:
 			if not deep_reach_context.is_empty():
 				lines.append("FIVE-STRATUM DEEP REACH SURVEY: %s." % deep_reach_context)
 		"valedorn_city":
-			lines.append("HIGH THRONE RECOGNITION: %d / %d Electors pledged · %d required." % [
+			lines.append("HIGH THRONE RECOGNITION: %d / %d formal office recognitions · %d required." % [
 				CampaignState.electors_pledged,
 				CampaignState.electors_total,
 				CampaignState.electors_required
@@ -969,9 +969,9 @@ func _format_landmark_campaign_context(entry: Dictionary) -> String:
 			var goldmere_elector: Dictionary = CampaignState.elector_standings.get("goldmere", {}) as Dictionary
 			if not goldmere_elector.is_empty():
 				lines.append("GOLDMERE ELECTOR: %s · %d / 100 standing · %s." % [
-					str(goldmere_elector.get("name", "Goldmere")),
+					str(goldmere_elector.get("office_name", "Goldmere")),
 					int(goldmere_elector.get("standing", 0)),
-					"pledged" if bool(goldmere_elector.get("pledged", false)) else "not pledged"
+					"formal recognition recorded" if bool(goldmere_elector.get("pledged", false)) else ("petition received" if bool(goldmere_elector.get("petitioned", false)) else "no petition received")
 				])
 		"greybridge_bastion":
 			lines.append(_format_greybridge_campaign_context(CampaignState.black_stair_rivalry))
