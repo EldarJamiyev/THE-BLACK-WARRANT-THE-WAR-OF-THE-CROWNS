@@ -785,9 +785,13 @@ func _build_architectural_atlas_view(vb: VBoxContainer) -> void:
 		body.add_child(title_lbl)
 
 		var status_lbl := Label.new()
+		var status_detail: String = "HISTORICAL / NETWORK SUBSITE"
+		var profile_settlement_id: String = str(entry.get("settlementId", ""))
+		if not profile_settlement_id.is_empty():
+			status_detail = "EXISTING SETTLEMENT · " + profile_settlement_id.to_upper()
 		status_lbl.text = "%s  ·  %s" % [
 			str(entry.get("classification", "architectural reference")).replace("_", " ").to_upper(),
-			str(entry.get("settlementId", "")).is_empty() and "HISTORICAL / NETWORK SUBSITE" or "EXISTING SETTLEMENT · " + str(entry.get("settlementId", "")).to_upper()
+			status_detail
 		]
 		status_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
 		UITokens.style_mono_label(status_lbl, 9, UITokens.INK_MUTED)
@@ -820,7 +824,7 @@ func _build_architectural_atlas_view(vb: VBoxContainer) -> void:
 			var focus_btn := Button.new()
 			focus_btn.text = "LOCATE · %s" % str(target.get("name", target_id)).to_upper()
 			focus_btn.custom_minimum_size = Vector2(0, 34)
-			focus_btn.add_theme_stylebox_override("normal", UITokens.make_vellum_button_style())
+			focus_btn.add_theme_stylebox_override("normal", UITokens.make_vellum_well_style())
 			focus_btn.add_theme_color_override("font_color", UITokens.INK_DARK)
 			focus_btn.pressed.connect(func() -> void:
 				locate_settlement_requested.emit(target_id)
