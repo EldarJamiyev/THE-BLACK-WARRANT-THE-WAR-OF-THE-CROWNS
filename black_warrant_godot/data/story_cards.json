@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "total": 1130,
+  "total": 1136,
   "cards": [
     {
       "id": 1,
@@ -13917,6 +13917,116 @@
         "valedorn_city"
       ],
       "recordKind": "institutional-reference",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1130",
+      "tier": "extended",
+      "title": "The Crown's Last Ordinary Winter",
+      "type": "Historical Biography · Six Royal Household Lives · Pre-Campaign Past-History Collection",
+      "keys": "The Crown's Last Ordinary Winter; King Aldric III (Deceased); Queen Marielle Valemont (Deceased); Queen Dowager Elenora of Valedorn; Queen Isolde Valemont; Lord Chamberlain Othric Pell; High Justiciar Edwyn Marr; historical biography; pre-campaign history; retrospective; material scarcity; information provenance; no campaign event",
+      "entry": "THE CROWN'S LAST ORDINARY WINTER\nSIX ROYAL HOUSEHOLD LIVES · PRE-CAMPAIGN HISTORY\n\nA retrospective collection for King Aldric III, Queen Marielle Valemont, Queen Dowager Elenora, Queen Isolde Valemont, Lord Chamberlain Othric Pell and High Justiciar Edwyn Marr. Four histories examine a household-store reconciliation that counted transfer and issue as separate stock; the distinct maternal, marital and widowhood identities in the royal register; the difference between royal invitation and judicial process; and Isolde's formation under public interpretation.\n\nIsolde remains Aldric and Marielle's daughter; Elenora remains Aldric's widow and Edric's mother. No cause of death, last words, judicial finding, claim, vote or succession result is invented. The household and court retain separate authority. Read-only historical reference; all events predate Campaign Day 1.",
+      "entityIds": [
+        "aldric_iii",
+        "marielle_valemont",
+        "elenora_valemont",
+        "isolde_valemont",
+        "othric_pell",
+        "edwyn_marr"
+      ],
+      "locationIds": [],
+      "recordKind": "historical-biography",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1131",
+      "tier": "extended",
+      "title": "The Muster That Arrived on Paper",
+      "type": "Historical Biography · Six Military and Civic Lives · Pre-Campaign Past-History Collection",
+      "keys": "The Muster That Arrived on Paper; King Rovan III; Hadran Keld; Jarl Torsten Frostmane; Marshal Severan Korr; Commander Halric Voss; Lord Oswin Ironholt; historical biography; pre-campaign history; retrospective; material scarcity; information provenance; no campaign event",
+      "entry": "THE MUSTER THAT ARRIVED ON PAPER\nSIX MILITARY AND CIVIC LIVES · PRE-CAMPAIGN HISTORY\n\nA retrospective collection for King Rovan III, Grand Constable Hadran Keld, Jarl Torsten Frostmane, Marshal Severan Korr, Commander Halric Voss and Lord Oswin Ironholt. Four histories distinguish liable men from those reporting, equipped and fit to march; local watch obligations from field levies; ore, finished goods, payment and delivery; and the different professional risks of an Ashen marshal and a Black Banner veteran.\n\nNo battle, force total, casualty, unit, command transfer or alliance is created. Rovan and Hadran retain Garam's command chain; the Black Banner remains outside it; Severan's Ashen command remains separate. Torsten's office is not a court. Oswin's electoral authority is not military command. Read-only pre-Day-1 history.",
+      "entityIds": [
+        "rovan_iii",
+        "hadran_keld",
+        "torsten_frostmane",
+        "severan_korr",
+        "halric_voss",
+        "oswin_ironholt"
+      ],
+      "locationIds": [],
+      "recordKind": "historical-biography",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1132",
+      "tier": "extended",
+      "title": "The Well Was Shared, the Herds Were Not",
+      "type": "Historical Biography · Five Steppe and Fosterage Lives · Pre-Campaign Past-History Collection",
+      "keys": "The Well Was Shared, the Herds Were Not; Great Khan Arslan Temur; Khasar Tegin; Tumar Bek; Edran Sarven; Saran Temur; historical biography; pre-campaign history; retrospective; material scarcity; information provenance; no campaign event",
+      "entry": "THE WELL WAS SHARED, THE HERDS WERE NOT\nFIVE STEPPE AND FOSTERAGE LIVES · PRE-CAMPAIGN HISTORY\n\nA retrospective collection for Arslan Temur, Khasar Tegin, Tumar Bek, Edran Sarven and Saran Temur. Four histories examine seasonal water allocation and unequal travel distance; listed horses versus fit remounts; Khasar's established safe-conduct ride; and Edran's lawful fosterage in an Ordel household while retaining his birth family.\n\nSeasonal arrangements do not create permanent rights. Fosterage is not hostage-taking. A remount return does not prove fitness. No new clan, border, settlement, army, route, treaty, marriage or succession result is created. The histories remain separate where no shared knowledge is established. Read-only, pre-Day 1.",
+      "entityIds": [
+        "arslan_temur",
+        "khasar_tegin",
+        "tumar_bek",
+        "edran_sarven",
+        "saran_temur"
+      ],
+      "locationIds": [],
+      "recordKind": "historical-biography",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1133",
+      "tier": "extended",
+      "title": "Power and the Price of Being Obeyed",
+      "type": "Historical Biography · Six Lives of Authority and Resistance · Pre-Campaign Past-History Collection",
+      "keys": "Power and the Price of Being Obeyed; Emperor Darius Varkhan; Empress Seraphine Varkhan; Vaelora Varkhan; Master Severic Nhal; Chancellor Lady Mira Solen; Veyra Sorn; historical biography; pre-campaign history; retrospective; material scarcity; information provenance; no campaign event",
+      "entry": "POWER AND THE PRICE OF BEING OBEYED\nSIX LIVES OF AUTHORITY AND RESISTANCE · PRE-CAMPAIGN HISTORY\n\nA retrospective collection for Darius Varkhan, Seraphine Varkhan, Vaelora Varkhan, Severic Nhal, Mira Solen and Veyra Sorn. Four histories examine central standards detached from local conditions; distinct household influence; Severic's dependency-based intermediary method and its evidence trails; and separate Avarran chancery and Valedorn popular histories.\n\nMira remains Chancellor of Avarra; Veyra remains a Valedorn revolutionary. They are not Ashen agents or a shared conspiracy. Severic has no omniscient network. No policy, rebellion outcome, faction, treaty or legal finding is created. Public-safe, read-only history ending before Campaign Day 1.",
+      "entityIds": [
+        "darius_varkhan",
+        "seraphine_varkhan",
+        "vaelora_varkhan",
+        "severic_nhal",
+        "mira_solen",
+        "veyra_sorn"
+      ],
+      "locationIds": [],
+      "recordKind": "historical-biography",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1134",
+      "tier": "extended",
+      "title": "The Pass That Could Not Be Owned",
+      "type": "Historical Biography · Three Avarran Lives · Pre-Campaign Past-History Collection",
+      "keys": "The Pass That Could Not Be Owned; Empress Yseld Avarenne; Dame Caelia Varden; Prince Corin Avarenne; historical biography; pre-campaign history; retrospective; material scarcity; information provenance; no campaign event",
+      "entry": "THE PASS THAT COULD NOT BE OWNED\nTHREE AVARRAN LIVES · PRE-CAMPAIGN HISTORY\n\nA retrospective collection for Yseld Avarenne, Caelia Varden and Corin Avarenne. Four histories deepen the established Grey Pass retreat, Caelia's crossing defence, Corin's earlier OPEN qualification (foot passage, not cart load), and the distinct limits of sovereignty, military command and engineering authority.\n\nNo new battle, casualty total, route, tunnel, garrison, construction approval, toll right or legal finding is created. The established Grey Pass retreat, Caelia's crossing defence and Corin's earlier qualification error remain the anchors. No present-day scene or campaign chain is added.",
+      "entityIds": [
+        "yseld_avarenne",
+        "caelia_varden",
+        "corin_avarenne"
+      ],
+      "locationIds": [],
+      "recordKind": "historical-biography",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1135",
+      "tier": "extended",
+      "title": "The Name Before the Claim",
+      "type": "Historical Biography · Six Lives of Genealogy, Claim and Custody · Pre-Campaign Past-History Collection",
+      "keys": "The Name Before the Claim; Prince Edric Aldricson; Prince Tomas Veyr; Duke Roderic Vael; Lady Maerwynn Solmere; Edrin Vale; Kerran Vale; historical biography; pre-campaign history; retrospective; material scarcity; information provenance; no campaign event",
+      "entry": "THE NAME BEFORE THE CLAIM\nSIX LIVES OF GENEALOGY, CLAIM AND CUSTODY · PRE-CAMPAIGN HISTORY\n\nA retrospective collection for Edric Aldricson, Tomas Veyr, Roderic Vael, Maerwynn Solmere, Edrin Vale and Kerran Vale. Four histories examine family tradition versus legal title; custody versus endorsement; the different foundations of Edric's hereditary position and Tomas's reform coalition; and the limits of military force, heraldry and record custody.\n\nMaerwynn's charter and Tomas's cadet connection remain disputed. Edric's legitimate parentage is not replaced. Roderic is not granted title by military strength. Four of the Seven Electors remain necessary for High Throne recognition. No verdict, vote or succession result is created. Read-only pre-Day-1 history.",
+      "entityIds": [
+        "edric_aldricson",
+        "tomas_veyr",
+        "roderic_vael",
+        "maerwynn_solmere",
+        "edrin_vale",
+        "kerran_vale"
+      ],
+      "locationIds": [],
+      "recordKind": "historical-biography",
       "visibility": "public"
     }
   ]

@@ -478,13 +478,14 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Commander Halric Voss is a veteran Black Banner officer in his early fifties who survived several costly campaigns before Eldar's current rise to prominence. Broad-shouldered, weathered, and direct, he values preparation, experienced soldiers, and honest assessments of risk. Halric understands formation discipline, defensive positions, troop fatigue, and the practical consequences of poorly timed orders. Loyal to the Black Banner, he respects Eldar while believing that a commander's responsibility includes questioning plans that expose soldiers to avoidable danger.\n\nQUICK REFERENCE SUMMARY: Plain-spoken senior captain with decades of campaigns behind him. He values defensive preparation, troop welfare, and sensible maneuvers, challenging risky plans while recognizing that experience is not infallibility.\n\nHalric once tried to leave soldiering for a sheepfold. Harrow's tax collectors burned a neighbour's farm, drawing him back into service through shared grievance rather than renewed ambition. In the Winter of Broken Measures he argues against a night pursuit on uncertain tracks: he knows that a patrol can become another loss without resolving the question it was sent to answer. His advice is a risk assessment, not a claim to command every local patrol or a promise that restraint is cost-free.",
+      "biography": "Commander Halric Voss is a veteran Black Banner officer in his early fifties who survived several costly campaigns before Eldar's current rise to prominence. Broad-shouldered, weathered, and direct, he values preparation, experienced soldiers, and honest assessments of risk. Halric understands formation discipline, defensive positions, troop fatigue, and the practical consequences of poorly timed orders. Loyal to the Black Banner, he respects Eldar while believing that a commander's responsibility includes questioning plans that expose soldiers to avoidable danger.\n\nQUICK REFERENCE SUMMARY: Plain-spoken senior captain with decades of campaigns behind him. He values defensive preparation, troop welfare, and sensible maneuvers, challenging risky plans while recognizing that experience is not infallibility.\n\nHalric once tried to leave soldiering for a sheepfold. Harrow's tax collectors burned a neighbour's farm, drawing him back into service through shared grievance rather than renewed ambition. In the Winter of Broken Measures he argues against a night pursuit on uncertain tracks: he knows that a patrol can become another loss without resolving the question it was sent to answer. His advice is a risk assessment, not a claim to command every local patrol or a promise that restraint is cost-free.\n\nHISTORICAL BIOGRAPHICAL ADDENDUM — VOLUME LXXXV\nHalric's experience of a failed attempt to leave soldiering and his return after Harrow's tax collectors burned a neighbour's farm shape his view of service as obligation rather than ambition. He can challenge a pursuit or risky order without claiming command beyond his own remit. His caution is a risk assessment, not a guarantee that restraint has no cost.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_460",
       "archiveRecordIds": [
         "ext_460",
         "ext_590",
-        "ext_1078"
+        "ext_1078",
+        "ext_1131"
       ],
       "dossierStats": {
         "honour": 80,
@@ -3268,13 +3269,14 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Imperial Chancellor of Avarra and Chair of the Pass Council at Falcrest. Her established responsibilities concern chancery administration, policy coordination and official records.\n\nVOLUME LXV — THE DATE THAT HAD TWO MORNINGS (CONDITIONAL STORY DIRECTION): Mira wants public instructions to be usable but fears that acknowledging ambiguity will weaken the chancellery. She compares original receipt marks and distinguishes a prospective clarification from a past legal remedy. Her voice corrects premises before answering; private speech reveals the fatigue of constant precision. No retroactive entitlement, punishment, compensation or rule change is presumed.",
+      "biography": "Imperial Chancellor of Avarra and Chair of the Pass Council at Falcrest. Her established responsibilities concern chancery administration, policy coordination and official records.\n\nVOLUME LXV — THE DATE THAT HAD TWO MORNINGS (CONDITIONAL STORY DIRECTION): Mira wants public instructions to be usable but fears that acknowledging ambiguity will weaken the chancellery. She compares original receipt marks and distinguishes a prospective clarification from a past legal remedy. Her voice corrects premises before answering; private speech reveals the fatigue of constant precision. No retroactive entitlement, punishment, compensation or rule change is presumed.\n\nHISTORICAL BIOGRAPHICAL ADDENDUM — VOLUME LXXXVII\nMira's Avarran chancery work distinguishes the original instruction, its receipt mark, a copied summary and a prospective clarification. She corrects premises before answering, but precision can become a substitute for explanation when recipients do not understand which action is actually permitted. Her office remains Avarran, not Ashen.",
       "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1028",
       "archiveRecordIds": [
         "ext_1028",
         "ext_1084",
-        "ext_1099"
+        "ext_1099",
+        "ext_1133"
       ],
       "dossierStats": {
         "honour": 64,
@@ -3465,13 +3467,14 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "DAME CAELIA VARDEN — THE FALCON'S LAST WALL.\n\nIDENTITY: Caelia Varden is thirty, tall and powerfully athletic, wearing blue-and-white Avarran armour. She carries a longsword and a battered kite shield marked by campaigns. She maintains her equipment carefully but refuses to replace the shield that protected her companions during the fall of her first stronghold.\n\nTHE PASS: Caelia held a mountain crossing against a superior force long enough for the settlement behind it to evacuate. She refused an order to abandon wounded defenders until the route was clear. She survived; several members of her original command did not return.\n\nSTRENGTH: Defensive swordsmanship, shield work, narrow approaches, small-unit cohesion, and the ability to keep soldiers steady when the line is under pressure. Her judgement is best when she can see the ground and understand what defending it will buy.\n\nFLAW: She places too much faith in rules and sworn obligations. Sometimes she follows an order after the circumstances that justified it have changed, as if breaking the order would be worse than its consequences.\n\nELDAR: Caelia admires Eldar's combination of personal prowess and responsibility for a larger force. She wants her soldiers to follow her through conviction, not merely because law demands obedience. She is not as powerful or versatile as Eldar; her special strength is holding ground when others might break.\n\nSTORY ARC: Caelia receives two orders that cannot both be obeyed: preserve a strategic pass or open it to fleeing civilians. Either choice risks lives and her reputation. She must learn what an oath requires when its authority has failed to account for reality.\n\nFORCE CONTEXT: Avarra maintains approximately 18,000–24,000 standing personnel and may muster 35,000–50,000 for war. Mountain terrain and noble-held routes mean about 15,000–20,000 can normally be concentrated along one pass chain at a time.\n\nMountain terrain and noble-held routes mean about 15,000–20,000 can normally be concentrated along one pass chain.",
+      "biography": "DAME CAELIA VARDEN — THE FALCON'S LAST WALL.\n\nIDENTITY: Caelia Varden is thirty, tall and powerfully athletic, wearing blue-and-white Avarran armour. She carries a longsword and a battered kite shield marked by campaigns. She maintains her equipment carefully but refuses to replace the shield that protected her companions during the fall of her first stronghold.\n\nTHE PASS: Caelia held a mountain crossing against a superior force long enough for the settlement behind it to evacuate. She refused an order to abandon wounded defenders until the route was clear. She survived; several members of her original command did not return.\n\nSTRENGTH: Defensive swordsmanship, shield work, narrow approaches, small-unit cohesion, and the ability to keep soldiers steady when the line is under pressure. Her judgement is best when she can see the ground and understand what defending it will buy.\n\nFLAW: She places too much faith in rules and sworn obligations. Sometimes she follows an order after the circumstances that justified it have changed, as if breaking the order would be worse than its consequences.\n\nELDAR: Caelia admires Eldar's combination of personal prowess and responsibility for a larger force. She wants her soldiers to follow her through conviction, not merely because law demands obedience. She is not as powerful or versatile as Eldar; her special strength is holding ground when others might break.\n\nSTORY ARC: Caelia receives two orders that cannot both be obeyed: preserve a strategic pass or open it to fleeing civilians. Either choice risks lives and her reputation. She must learn what an oath requires when its authority has failed to account for reality.\n\nFORCE CONTEXT: Avarra maintains approximately 18,000–24,000 standing personnel and may muster 35,000–50,000 for war. Mountain terrain and noble-held routes mean about 15,000–20,000 can normally be concentrated along one pass chain at a time.\n\nMountain terrain and noble-held routes mean about 15,000–20,000 can normally be concentrated along one pass chain.\n\nHISTORICAL BIOGRAPHICAL ADDENDUM — VOLUME LXXXVIII\nCaelia's battered kite shield remains from the defence of a mountain crossing that allowed a settlement to evacuate. She survived; several members of her original command did not return. Her loyalty to orders can become rigidity when circumstances change, and the shield is a reminder of unresolved cost rather than a trophy or guarantee of future success.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_395",
       "archiveRecordIds": [
         "ext_395",
         "ext_567",
-        "ext_1080"
+        "ext_1080",
+        "ext_1134"
       ],
       "dossierStats": {
         "honour": 86,
@@ -3735,14 +3738,15 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Duke Roderic Vael is a military noble in his late forties who claims Valedorn needs a decisive ruler capable of ending the succession crisis. He controls fortified estates and veteran troops and has spent decades defending contested borders. Blunt, disciplined, ambitious, and pragmatic, he believes authority must be enforceable. He respects Eldar's achievements but distrusts an independent army outside the crown's control. Roderic promises order; opponents fear his rule would crush noble and regional autonomy.\n\nQUICK REFERENCE SUMMARY: A hardened commander who argues that centralized force alone can restore order. Veteran garrisons and strongholds make him formidable, but heavy-handed rule and disregard for regional liberties alienate nobles.",
+      "biography": "Duke Roderic Vael is a military noble in his late forties who claims Valedorn needs a decisive ruler capable of ending the succession crisis. He controls fortified estates and veteran troops and has spent decades defending contested borders. Blunt, disciplined, ambitious, and pragmatic, he believes authority must be enforceable. He respects Eldar's achievements but distrusts an independent army outside the crown's control. Roderic promises order; opponents fear his rule would crush noble and regional autonomy.\n\nQUICK REFERENCE SUMMARY: A hardened commander who argues that centralized force alone can restore order. Veteran garrisons and strongholds make him formidable, but heavy-handed rule and disregard for regional liberties alienate nobles.\n\nHISTORICAL BIOGRAPHICAL ADDENDUM — VOLUME LXXXIX\nRoderic's case for enforceable central authority arises from experience defending contested borders and observing fragmented command. His weakness is underestimating what local jurisdictions lose when central command treats them as obstacles. Military strength does not confer a lawful title or settle the succession.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_520",
       "archiveRecordIds": [
         "ext_520",
         "ext_624",
         "ext_663",
-        "ext_1093"
+        "ext_1093",
+        "ext_1135"
       ],
       "dossierStats": {
         "honour": 64,
@@ -3798,12 +3802,13 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "EDRAN SARVEN — ELDER SON OF HOUSE SARVEN · THE HEIR OF TWO FIRES\n\nEdran is the elder son of House Sarven, a modest household within the existing Eastern Steppe order. The house holds customary grazing and caravan interests recorded within that order; it has no separate imperial territory, independent army or Lion Crown claim. At nine, Edran entered lawful fosterage with an Ordel river household by agreement among adults. The arrangement was an upbringing, not captivity, hostage-taking, abduction or secret punishment. Tavren, his younger brother, was five when Edran left.\n\nThe Ordel household did not erase his birth family. It gave him another set of rooms, tasks, meals, expectations and people whose trust had to be earned through ordinary reliability. He learned to read the difference between an account that was balanced and an obligation that had been met. He also shared formative years with Rhela Taryn. Their bond was genuine, built through daily work, mutual reliance and private familiarity rather than a later political design. As adults, they came to disagree over hereditary restoration and customary access. Rhela's position is rooted in concern that a distant household could narrow the rights and appeal routes of people who live with the consequences. Her disagreement is not proof that the past was false.\n\nEdran remained connected to House Sarven while he was fostered. When he was able to contribute, he sent help toward an old household obligation. He did not describe it as the price of a claim, a loan secured against inheritance or a demand that Tavren surrender the work he had done. He wanted the household to be less burdened and his connection to it to be more than a name. The contribution reached the household. Edran does not know how Tavren classified it or the private reasoning behind that entry.\n\nAt thirty-one on Campaign Day 1, Edran is a capable but fallible warrior and an heir whose return cannot restore a household to the state it occupied before his fosterage. Tavren's practical work is real; Edran's birth and legal place are real; neither fact automatically erases the other. Edran's temptation is to believe that a good intention should be legible to the people he meant to help. His better judgement recognizes that gratitude is not a mandate and that a household is not a ledger he can settle alone.\n\nEdran seeks a lawful place in House Sarven while preserving duties to the people who raised him and the community that receives him. He is not a claimant to a new realm, not a superior warrior by default and not entitled to speak for every household affected by inheritance. The family's legal position, Tavren's future and Edran's relationship with Rhela remain open to evidence and choice.",
+      "biography": "EDRAN SARVEN — ELDER SON OF HOUSE SARVEN · THE HEIR OF TWO FIRES\n\nEdran is the elder son of House Sarven, a modest household within the existing Eastern Steppe order. The house holds customary grazing and caravan interests recorded within that order; it has no separate imperial territory, independent army or Lion Crown claim. At nine, Edran entered lawful fosterage with an Ordel river household by agreement among adults. The arrangement was an upbringing, not captivity, hostage-taking, abduction or secret punishment. Tavren, his younger brother, was five when Edran left.\n\nThe Ordel household did not erase his birth family. It gave him another set of rooms, tasks, meals, expectations and people whose trust had to be earned through ordinary reliability. He learned to read the difference between an account that was balanced and an obligation that had been met. He also shared formative years with Rhela Taryn. Their bond was genuine, built through daily work, mutual reliance and private familiarity rather than a later political design. As adults, they came to disagree over hereditary restoration and customary access. Rhela's position is rooted in concern that a distant household could narrow the rights and appeal routes of people who live with the consequences. Her disagreement is not proof that the past was false.\n\nEdran remained connected to House Sarven while he was fostered. When he was able to contribute, he sent help toward an old household obligation. He did not describe it as the price of a claim, a loan secured against inheritance or a demand that Tavren surrender the work he had done. He wanted the household to be less burdened and his connection to it to be more than a name. The contribution reached the household. Edran does not know how Tavren classified it or the private reasoning behind that entry.\n\nAt thirty-one on Campaign Day 1, Edran is a capable but fallible warrior and an heir whose return cannot restore a household to the state it occupied before his fosterage. Tavren's practical work is real; Edran's birth and legal place are real; neither fact automatically erases the other. Edran's temptation is to believe that a good intention should be legible to the people he meant to help. His better judgement recognizes that gratitude is not a mandate and that a household is not a ledger he can settle alone.\n\nEdran seeks a lawful place in House Sarven while preserving duties to the people who raised him and the community that receives him. He is not a claimant to a new realm, not a superior warrior by default and not entitled to speak for every household affected by inheritance. The family's legal position, Tavren's future and Edran's relationship with Rhela remain open to evidence and choice.\n\nHISTORICAL BIOGRAPHICAL ADDENDUM — VOLUME LXXXVI\nEdran's lawful fosterage in an Ordel river household gave him a second formative home without erasing his birth household. His bond with Rhela Taryn was genuine and developed through ordinary work and mutual reliance; later disagreement over customary access does not make the earlier attachment false. Fosterage was not captivity or hostage-taking.",
       "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1030",
       "archiveRecordIds": [
         "ext_1030",
-        "ext_1090"
+        "ext_1090",
+        "ext_1132"
       ],
       "dossierStats": {
         "honour": 80,
@@ -3859,12 +3864,13 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Edrin Vale is Valedorn's Master of Heralds, responsible for maintaining official records of noble titles, family arms, dynastic marriages, and ceremonial precedence. In his early fifties, he is methodical, well educated, and careful about claims unsupported by documentary evidence. He understands the distinction between a family tradition, a recorded genealogy, and a legally recognized title. Edrin has access to heraldic registers that may clarify disputed inheritances or expose inconsistencies in documents presented by ambitious nobles.\n\nQUICK REFERENCE SUMMARY: Chief herald responsible for noble titles, coats of arms, and lineage registries. He verifies claims and detects forged pedigrees; his evidence influences legal proceedings without settling every question alone.",
+      "biography": "Edrin Vale is Valedorn's Master of Heralds, responsible for maintaining official records of noble titles, family arms, dynastic marriages, and ceremonial precedence. In his early fifties, he is methodical, well educated, and careful about claims unsupported by documentary evidence. He understands the distinction between a family tradition, a recorded genealogy, and a legally recognized title. Edrin has access to heraldic registers that may clarify disputed inheritances or expose inconsistencies in documents presented by ambitious nobles.\n\nQUICK REFERENCE SUMMARY: Chief herald responsible for noble titles, coats of arms, and lineage registries. He verifies claims and detects forged pedigrees; his evidence influences legal proceedings without settling every question alone.\n\nHISTORICAL BIOGRAPHICAL ADDENDUM — VOLUME LXXXIX\nEdrin distinguishes family tradition, recorded genealogy and a legally recognized title. A heraldic entry can establish what the register contains and how it was sourced; it cannot alone authenticate every underlying claim or decide the law. His office is evidentiary and ceremonial, not judicial.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_461",
       "archiveRecordIds": [
         "ext_461",
-        "ext_591"
+        "ext_591",
+        "ext_1135"
       ],
       "dossierStats": {
         "honour": 64,
@@ -3994,13 +4000,14 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Emperor Darius Varkhan is the ruler of the modern Ashen Empire, in his late forties, with black hair, cold dark eyes, a scarred cheek, and an imposing presence. He wears practical blackened armour on campaign and charcoal robes at court, often with restrained copper or ivory details rather than Valedorn's Lion heraldry. Intelligent, patient, charismatic, and ruthless, he commands professional troops, siege engineers, experienced officers, wealthy provinces, and an extensive administrative system.\n\nDarius believes disorder causes suffering. In his youth, he witnessed provincial conflict interrupt harvests, trade, and essential public works. He concluded that a strong central government could prevent endless local wars. His flaw is that he has come to confuse peace with obedience: a province that refuses his authority appears to him as the next source of war, not as a people with legitimate interests.\n\nHe can sponsor hospitals, roads, schools, archives, and scientific work while ordering the conquest of neighbouring territories. These actions are not mutually exclusive in his mind. His ambition is to bring rival realms under Ashen authority and create an order that can survive individual rulers.\n\nHis strengths are strategic patience, institutional power, diplomacy, intelligence networks, and the ability to mobilise resources at scale. His limits include overextension, provincial resistance, court factions, supply disruption, and the possibility that his own officials conceal unwelcome truths. He respects Eldar's capabilities but regards the independent Black Banner as a strategic uncertainty. The Severed Legions, associated with Vhalzareth, are separate from Darius's army.\n\nSTRATEGIC BASELINE (ESTIMATED): The modern Ashen Empire has 5.0–6.2 million residents, a 42,000–50,000 professional standing army and 70,000–95,000 wartime mobilisation potential. About 30,000–40,000 can usually be sustained in one major theatre when depots and routes function. These estimates concern Darius's modern empire only; Vhalzareth’s Severed Legions are separate and its present strength remains unverified.",
+      "biography": "Emperor Darius Varkhan is the ruler of the modern Ashen Empire, in his late forties, with black hair, cold dark eyes, a scarred cheek, and an imposing presence. He wears practical blackened armour on campaign and charcoal robes at court, often with restrained copper or ivory details rather than Valedorn's Lion heraldry. Intelligent, patient, charismatic, and ruthless, he commands professional troops, siege engineers, experienced officers, wealthy provinces, and an extensive administrative system.\n\nDarius believes disorder causes suffering. In his youth, he witnessed provincial conflict interrupt harvests, trade, and essential public works. He concluded that a strong central government could prevent endless local wars. His flaw is that he has come to confuse peace with obedience: a province that refuses his authority appears to him as the next source of war, not as a people with legitimate interests.\n\nHe can sponsor hospitals, roads, schools, archives, and scientific work while ordering the conquest of neighbouring territories. These actions are not mutually exclusive in his mind. His ambition is to bring rival realms under Ashen authority and create an order that can survive individual rulers.\n\nHis strengths are strategic patience, institutional power, diplomacy, intelligence networks, and the ability to mobilise resources at scale. His limits include overextension, provincial resistance, court factions, supply disruption, and the possibility that his own officials conceal unwelcome truths. He respects Eldar's capabilities but regards the independent Black Banner as a strategic uncertainty. The Severed Legions, associated with Vhalzareth, are separate from Darius's army.\n\nSTRATEGIC BASELINE (ESTIMATED): The modern Ashen Empire has 5.0–6.2 million residents, a 42,000–50,000 professional standing army and 70,000–95,000 wartime mobilisation potential. About 30,000–40,000 can usually be sustained in one major theatre when depots and routes function. These estimates concern Darius's modern empire only; Vhalzareth’s Severed Legions are separate and its present strength remains unverified.\n\nHISTORICAL BIOGRAPHICAL ADDENDUM — VOLUME LXXXVII\nDarius's centralizing doctrine grew from witnessing provincial conflict interrupt harvests, trade and public works. He believes coordinated authority can prevent repeated local disorder. His contradiction is that he can mistake obedience for proof that a policy works and treat legitimate provincial resistance as another source of instability. His sponsorship of civic works and expansionist campaigns remain simultaneous parts of his outlook.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_512",
       "archiveRecordIds": [
         "ext_512",
         "ext_620",
-        "ext_1093"
+        "ext_1093",
+        "ext_1133"
       ],
       "dossierStats": {
         "honour": 64,
@@ -4029,7 +4036,13 @@
         "stewardship": "83/100 — Subject: Emperor Darius Varkhan. Advanced or specialist aptitude. Measure: care of resources, accounts, land, logistics, records, infrastructure and institutional continuity—not personal wealth. Evidence: biography — “Intelligent, patient, charismatic, and ruthless, he commands professional troops, siege engineers, experienced officers, wealthy provinces, and an…”. Why: The cited work shows responsibility for money, stores, land, records, production or infrastructure; wealth itself is not the measure. Confidence: biographical evidence in a source-backed profile.",
         "resolve": "85/100 — Subject: Emperor Darius Varkhan. Advanced or specialist aptitude. Measure: persistence, composure, self-command and the ability to sustain decisions under pressure—not invulnerability or absence of emotion. Evidence: biography — “Intelligent, patient, charismatic, and ruthless, he commands professional troops, siege engineers, experienced officers, wealthy provinces, and an…”. Why: The cited example supports persistence or self-command under difficulty; it does not imply invulnerability, numbness or guaranteed success. Confidence: biographical evidence in a source-backed profile."
       },
-      "dossierStatsReassessmentVersion": 3
+      "dossierStatsReassessmentVersion": 3,
+      "relationships": [
+        {
+          "targetId": "seraphine_varkhan",
+          "description": "Marriage and imperial partnership; Seraphine's influence does not equal command over the Emperor's offices."
+        }
+      ]
     },
     {
       "id": "maelin_thornhart",
@@ -4118,14 +4131,15 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Empress Seraphine Varkhan is the wife of Emperor Darius and a leading figure in the Ashen imperial court. In her late thirties, she is poised, perceptive, and adept at using patronage, court appointments, and relationships to influence policy. She supports imperial stability but does not blindly endorse every campaign. Seraphine understands that prolonged war consumes wealth, weakens provincial loyalty, and creates opportunities for Darius's rivals. Her marriage combines personal affection, political partnership, and disagreements over expansion's costs.\n\nQUICK REFERENCE SUMMARY: Darius’s wife and influential diplomatic leader at the imperial court. She uses patronage and appointments to preserve stability and opposes expansions that drain the treasury or provoke unrest.",
+      "biography": "Empress Seraphine Varkhan is the wife of Emperor Darius and a leading figure in the Ashen imperial court. In her late thirties, she is poised, perceptive, and adept at using patronage, court appointments, and relationships to influence policy. She supports imperial stability but does not blindly endorse every campaign. Seraphine understands that prolonged war consumes wealth, weakens provincial loyalty, and creates opportunities for Darius's rivals. Her marriage combines personal affection, political partnership, and disagreements over expansion's costs.\n\nQUICK REFERENCE SUMMARY: Darius’s wife and influential diplomatic leader at the imperial court. She uses patronage and appointments to preserve stability and opposes expansions that drain the treasury or provoke unrest.\n\nHISTORICAL BIOGRAPHICAL ADDENDUM — VOLUME LXXXVII\nSeraphine's influence lies in patronage, appointments, relationships and diplomatic judgement, not command of every imperial office. She supports stability while questioning campaigns that consume wealth and provincial confidence. Her affection for Darius does not require political agreement, and influence does not guarantee that a warning will be accepted.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_544",
       "archiveRecordIds": [
         "ext_544",
         "ext_639",
         "ext_1079",
-        "ext_1085"
+        "ext_1085",
+        "ext_1133"
       ],
       "dossierStats": {
         "honour": 64,
@@ -4244,13 +4258,14 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "EMPRESS YSELD AVARENNE — THE HIGH WATCH.\n\nYseld Avarenne rules the Avarran High Empire, where cliff fortresses and narrow passes have preserved independence for generations. She is austere, observant, and committed to the duty of keeping watch. She knows that a warning ignored can cost a province, and that a pass abandoned without planning can expose thousands.\n\nDuring the Retreat at Grey Pass, Yseld ordered the main force to withdraw before encirclement. The decision saved thousands but left a garrison surrounded. The official record describes a necessary military choice; the families of the lost defenders remember that their relatives were the ones left behind. Yseld does not demand forgiveness.\n\nHer strength is disciplined strategic caution and knowledge of Avarra's defensive geography. Her weakness is silence: she sometimes withholds explanations because she believes a ruler should bear blame without complaint, leaving the public to fill the silence with rumours.\n\nYseld supports roads and tunnels where they improve defence, but knows new routes threaten the noble houses that control old passes. Her reign tests whether Avarra can modernise without sacrificing the local obligations that sustain its garrisons.\n\nSTRATEGIC BASELINE (ESTIMATED): Avarra has 1.8–2.6 million residents, 18,000–24,000 standing personnel and a 35,000–50,000 crisis muster. Only about 15,000–20,000 can normally be concentrated along one pass chain at a time. Garrisons and noble contingents remain separate until lawfully assembled.\n\nGarrisons and noble contingents remain distinct until lawfully assembled.",
+      "biography": "EMPRESS YSELD AVARENNE — THE HIGH WATCH.\n\nYseld Avarenne rules the Avarran High Empire, where cliff fortresses and narrow passes have preserved independence for generations. She is austere, observant, and committed to the duty of keeping watch. She knows that a warning ignored can cost a province, and that a pass abandoned without planning can expose thousands.\n\nDuring the Retreat at Grey Pass, Yseld ordered the main force to withdraw before encirclement. The decision saved thousands but left a garrison surrounded. The official record describes a necessary military choice; the families of the lost defenders remember that their relatives were the ones left behind. Yseld does not demand forgiveness.\n\nHer strength is disciplined strategic caution and knowledge of Avarra's defensive geography. Her weakness is silence: she sometimes withholds explanations because she believes a ruler should bear blame without complaint, leaving the public to fill the silence with rumours.\n\nYseld supports roads and tunnels where they improve defence, but knows new routes threaten the noble houses that control old passes. Her reign tests whether Avarra can modernise without sacrificing the local obligations that sustain its garrisons.\n\nSTRATEGIC BASELINE (ESTIMATED): Avarra has 1.8–2.6 million residents, 18,000–24,000 standing personnel and a 35,000–50,000 crisis muster. Only about 15,000–20,000 can normally be concentrated along one pass chain at a time. Garrisons and noble contingents remain separate until lawfully assembled.\n\nGarrisons and noble contingents remain distinct until lawfully assembled.\n\nHISTORICAL BIOGRAPHICAL ADDENDUM — VOLUME LXXXVIII\nYseld's decision at Grey Pass preserved the main force from encirclement but left a garrison surrounded. The official record calls the withdrawal necessary; families of the defenders remember its unequal human cost. Her silence is partly an attempt to bear blame without demanding forgiveness, but it leaves room for rumour. The established outcome is not rewritten.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_384",
       "archiveRecordIds": [
         "ext_384",
         "ext_558",
-        "ext_1061"
+        "ext_1061",
+        "ext_1134"
       ],
       "dossierStats": {
         "honour": 64,
@@ -4279,7 +4294,17 @@
         "stewardship": "79/100 — Subject: Empress Yseld Avarenne. Strong practical aptitude. Measure: care of resources, accounts, land, logistics, records, infrastructure and institutional continuity—not personal wealth. Evidence: bounded office or specialism — “Territorial administration”. Why: The cited work shows responsibility for money, stores, land, records, production or infrastructure; wealth itself is not the measure. This establishes responsibility or remit, not a record of proven outcomes. Confidence: limited; office/specialism evidence only.",
         "resolve": "92/100 — Subject: Empress Yseld Avarenne. Exceptional documented aptitude. Measure: persistence, composure, self-command and the ability to sustain decisions under pressure—not invulnerability or absence of emotion. Evidence: biography — “Her strength is disciplined strategic caution and knowledge of Avarra's defensive geography.”. Why: The cited example supports persistence or self-command under difficulty; it does not imply invulnerability, numbness or guaranteed success. Confidence: biographical evidence in a source-backed profile."
       },
-      "dossierStatsReassessmentVersion": 3
+      "dossierStatsReassessmentVersion": 3,
+      "relationships": [
+        {
+          "targetId": "corin_avarenne",
+          "description": "Empress and Highland Heir/Warden of the Pass-Guard; sovereign priorities and technical certification remain distinct."
+        },
+        {
+          "targetId": "caelia_varden",
+          "description": "Empress and Avarran champion; established military histories carry distinct responsibilities and costs."
+        }
+      ]
     },
     {
       "id": "garran_veld",
@@ -4450,13 +4475,14 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "GREAT KHAN ARSLAN TEMUR — RULER OF THE EASTERN STEPPE EMPIRE\n\nArslan governs a confederation, not a fortress whose walls can be measured once and then owned. The Steppe's political life moves with pasture, water, remount condition, caravan access, seasonal assembly and the agreements that persuade clan leaders to remain within a common order. Ordu-Tengir is a seasonal assembly seat, not a fixed capital from which every clan can be commanded at will. The Khan's authority is real, but it is renewed through judgement, distributions, protection, credible promises and the ability to hear a smaller household before a stronger one turns a complaint into a demand.\n\nHe learned that a formally equal rule can distribute unequal access. A water turn assigned on paper may be useless to a household too far away to reach the cistern at the appointed hour. A grazing line described as open for a season can become, in a distant office, an apparent boundary. A horse can lose condition while a council debates the wording of an order. Arslan's political instinct is to preserve the first record while adding what it cannot show: actual access, time, distance and the reason a household could not use its assigned share.\n\nHis dealings with Tumar Bek have tested this instinct. Tumar is an independent clan lord, not a secret rebel waiting to be exposed. He fears that temporary concessions will be remembered as permanent surrender. Arslan fears that a permanent written line will turn a seasonal arrangement into a claim that outlives the need that created it. On one earlier occasion they reached a narrow oral accommodation for seasonal passage around an existing pattern of pasture and water use. It ended with that season. Neither treated it as a transfer of land, a permanent water right or a binding frontier. Tumar wanted his people to retain the ability to move; Arslan wanted to avoid turning temporary discretion into a boundary the confederation could not later revise.\n\nSaran Temur's concern for fair access and Khasar Tegin's concern for remount readiness are both necessary. Arslan does not mistake the urgency of a horse line for proof that every household must yield, nor does he mistake a balanced ledger for proof that a rule worked. His strongest decisions are temporary, explicit about expiry and honest about who bears the interruption. His weakness is that he can use ambiguity to preserve his room to manoeuvre, leaving others uncertain whether a promise was meant to protect them or postpone a dispute.\n\nHe is neither a generic conqueror nor an owner of the open land. The clans retain autonomy; seasonal movement does not automatically establish a border; Tumar's separate claims remain unresolved. No permanent compact, new settlement, route, succession result or campaign outcome follows from this history. His exact age remains unspecified.",
+      "biography": "GREAT KHAN ARSLAN TEMUR — RULER OF THE EASTERN STEPPE EMPIRE\n\nArslan governs a confederation, not a fortress whose walls can be measured once and then owned. The Steppe's political life moves with pasture, water, remount condition, caravan access, seasonal assembly and the agreements that persuade clan leaders to remain within a common order. Ordu-Tengir is a seasonal assembly seat, not a fixed capital from which every clan can be commanded at will. The Khan's authority is real, but it is renewed through judgement, distributions, protection, credible promises and the ability to hear a smaller household before a stronger one turns a complaint into a demand.\n\nHe learned that a formally equal rule can distribute unequal access. A water turn assigned on paper may be useless to a household too far away to reach the cistern at the appointed hour. A grazing line described as open for a season can become, in a distant office, an apparent boundary. A horse can lose condition while a council debates the wording of an order. Arslan's political instinct is to preserve the first record while adding what it cannot show: actual access, time, distance and the reason a household could not use its assigned share.\n\nHis dealings with Tumar Bek have tested this instinct. Tumar is an independent clan lord, not a secret rebel waiting to be exposed. He fears that temporary concessions will be remembered as permanent surrender. Arslan fears that a permanent written line will turn a seasonal arrangement into a claim that outlives the need that created it. On one earlier occasion they reached a narrow oral accommodation for seasonal passage around an existing pattern of pasture and water use. It ended with that season. Neither treated it as a transfer of land, a permanent water right or a binding frontier. Tumar wanted his people to retain the ability to move; Arslan wanted to avoid turning temporary discretion into a boundary the confederation could not later revise.\n\nSaran Temur's concern for fair access and Khasar Tegin's concern for remount readiness are both necessary. Arslan does not mistake the urgency of a horse line for proof that every household must yield, nor does he mistake a balanced ledger for proof that a rule worked. His strongest decisions are temporary, explicit about expiry and honest about who bears the interruption. His weakness is that he can use ambiguity to preserve his room to manoeuvre, leaving others uncertain whether a promise was meant to protect them or postpone a dispute.\n\nHe is neither a generic conqueror nor an owner of the open land. The clans retain autonomy; seasonal movement does not automatically establish a border; Tumar's separate claims remain unresolved. No permanent compact, new settlement, route, succession result or campaign outcome follows from this history. His exact age remains unspecified.\n\nHISTORICAL BIOGRAPHICAL ADDENDUM — VOLUME LXXXVI\nArslan's authority is renewed through seasonal assembly, pasture, water access, remount condition, distribution and credible agreements with autonomous clans. He preserves original terms while recording distance and access that a simple tally omits. His preference for flexible seasonal wording can protect the confederation but leave smaller households unsure whether a promise will endure.",
       "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1031",
       "archiveRecordIds": [
         "ext_1031",
         "ext_1074",
-        "ext_1089"
+        "ext_1089",
+        "ext_1132"
       ],
       "dossierStats": {
         "honour": 88,
@@ -4485,7 +4511,13 @@
         "stewardship": "79/100 — Subject: Great Khan Arslan Temur. Strong practical aptitude. Measure: care of resources, accounts, land, logistics, records, infrastructure and institutional continuity—not personal wealth. Evidence: bounded office or specialism — “Territorial administration”. Why: The cited work shows responsibility for money, stores, land, records, production or infrastructure; wealth itself is not the measure. This establishes responsibility or remit, not a record of proven outcomes. Confidence: limited; office/specialism evidence only.",
         "resolve": "64/100 — Subject: Great Khan Arslan Temur. Working capability. Measure: persistence, composure, self-command and the ability to sustain decisions under pressure—not invulnerability or absence of emotion. Evidence: No direct resolve feat is recorded in Great Khan Arslan Temur's current biography or specialisms. Why: The cited example supports persistence or self-command under difficulty; it does not imply invulnerability, numbness or guaranteed success. The estimate is cautious and is not a claim of incapacity. Confidence: limited; no direct evidence recorded."
       },
-      "dossierStatsReassessmentVersion": 3
+      "dossierStatsReassessmentVersion": 3,
+      "relationships": [
+        {
+          "targetId": "tumar_bek",
+          "description": "Khan and independent clan lord whose disputes concern seasonal access and clan autonomy; disagreement creates no permanent transfer."
+        }
+      ]
     },
     {
       "id": "verena_bargewell",
@@ -4656,13 +4688,14 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "HADRAN KELD — THE CROWN'S WINTER COMMANDER.\n\nHadran Keld is the current Grand Constable of Garam and senior commander of its conventional Imperial Army. A veteran of winter campaigns, he is known for preparation, strict inspection, cold-weather discipline, and honest casualty reports. He checks grain stores, fodder, boot repairs, heating fuel, road conditions, and the condition of pack animals before approving an operation.\n\nHadran has ordered withdrawals that saved exhausted soldiers but cost him political favour. He refuses to sacrifice men merely to preserve a noble's reputation. His methods can seem severe because he expects officers to report shortages before they become disasters.\n\nHis flaw is an uncompromising manner. He sometimes turns useful allies into resentful opponents because he delivers correct warnings without tact. He can also become overly cautious when supply estimates are uncertain.\n\nHe serves King Rovan III and commands the Garam Imperial Army through the Crown's institutions. Eldar Garamov commands the Black Banner separately. Hadran and Eldar may coordinate or disagree, but neither automatically commands the other's forces.\n\nQUICK REFERENCE SUMMARY: Hadran Keld is the current Grand Constable and senior commander of Garam’s conventional Imperial Army. He is known for winter readiness and honest casualty reports. His authority comes from King Rovan III and the Crown; Eldar’s Black Banner remains outside his chain of command.\n\nHadran's command ends at the Domain's legal frontier unless Eldar expressly authorises entry and defines the mission's scope. Rovan's order does not substitute for that permission.",
+      "biography": "HADRAN KELD — THE CROWN'S WINTER COMMANDER.\n\nHadran Keld is the current Grand Constable of Garam and senior commander of its conventional Imperial Army. A veteran of winter campaigns, he is known for preparation, strict inspection, cold-weather discipline, and honest casualty reports. He checks grain stores, fodder, boot repairs, heating fuel, road conditions, and the condition of pack animals before approving an operation.\n\nHadran has ordered withdrawals that saved exhausted soldiers but cost him political favour. He refuses to sacrifice men merely to preserve a noble's reputation. His methods can seem severe because he expects officers to report shortages before they become disasters.\n\nHis flaw is an uncompromising manner. He sometimes turns useful allies into resentful opponents because he delivers correct warnings without tact. He can also become overly cautious when supply estimates are uncertain.\n\nHe serves King Rovan III and commands the Garam Imperial Army through the Crown's institutions. Eldar Garamov commands the Black Banner separately. Hadran and Eldar may coordinate or disagree, but neither automatically commands the other's forces.\n\nQUICK REFERENCE SUMMARY: Hadran Keld is the current Grand Constable and senior commander of Garam’s conventional Imperial Army. He is known for winter readiness and honest casualty reports. His authority comes from King Rovan III and the Crown; Eldar’s Black Banner remains outside his chain of command.\n\nHadran's command ends at the Domain's legal frontier unless Eldar expressly authorises entry and defines the mission's scope. Rovan's order does not substitute for that permission.\n\nHISTORICAL BIOGRAPHICAL ADDENDUM — VOLUME LXXXV\nHadran's readiness judgements separate men listed, those who report, those who receive equipment and those fit to march under actual conditions. His inspections encompass stores, fodder, clothing, roads and pack animals. His authority ends at the Garamov Domain's legal frontier unless Eldar gives express permission and defines its scope.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_388",
       "archiveRecordIds": [
         "ext_388",
         "ext_562",
-        "ext_1081"
+        "ext_1081",
+        "ext_1131"
       ],
       "dossierStats": {
         "honour": 92,
@@ -4862,13 +4895,14 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "High Justiciar of Valedorn and Senior Jurist of the High Throne. His authority is judicial; the court's schedule and ordinary transport arrangements are not interchangeable with a finding on the merits of a case.\n\nVOLUME LXV — THE LAST FERRY BEFORE THE VERDICT (CONDITIONAL STORY DIRECTION): Edwyn wants justice to be usable without becoming arbitrary, but fears that ordinary people experience the court as an institution designed for those with more time and money. He counts actual hours and travel constraints while preserving both parties' rights. His public manner is formal; privately he is plain-spoken and uncomfortable with avoidable delay. No verdict, new ferry route or new court procedure is created.",
+      "biography": "High Justiciar of Valedorn and Senior Jurist of the High Throne. His authority is judicial; the court's schedule and ordinary transport arrangements are not interchangeable with a finding on the merits of a case.\n\nVOLUME LXV — THE LAST FERRY BEFORE THE VERDICT (CONDITIONAL STORY DIRECTION): Edwyn wants justice to be usable without becoming arbitrary, but fears that ordinary people experience the court as an institution designed for those with more time and money. He counts actual hours and travel constraints while preserving both parties' rights. His public manner is formal; privately he is plain-spoken and uncomfortable with avoidable delay. No verdict, new ferry route or new court procedure is created.\n\nHISTORICAL BIOGRAPHICAL ADDENDUM — VOLUME LXXXIV\nEdwyn's judicial work is bounded by the court's own lawful process. A royal invitation, a hearing schedule, a transport timetable and a judicial finding are not interchangeable. He recognizes that delay can injure an ordinary litigant without removing the other party's right to notice and a fair hearing. No new verdict or court procedure is implied.",
       "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1034",
       "archiveRecordIds": [
         "ext_1034",
         "ext_1084",
-        "ext_1099"
+        "ext_1099",
+        "ext_1130"
       ],
       "dossierStats": {
         "honour": 64,
@@ -5122,12 +5156,13 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Jarl of Frostspire Bastion and Northern Assembly Spokesman within the Garam Empire. His established office gives him a voice in northern affairs; it does not make him a court that can decide title by declaration.\n\nVOLUME LXV — THE GROUND BENEATH THE MARKER (CONDITIONAL STORY DIRECTION): Torsten wants northern households to keep settling disputes through evidence, but fears that admitting uncertainty will be mistaken for weakness. He walks the ground, separates present erosion from historical description and records competing recollections without treating either as proof. His breaking point is signing a useful record that admits the boundary is still unknown. His voice is direct and patient; he observes before declaring and does not speak in a string of northern proverbs. No age, family history, permanent land right or prior boundary finding is added.",
+      "biography": "Jarl of Frostspire Bastion and Northern Assembly Spokesman within the Garam Empire. His established office gives him a voice in northern affairs; it does not make him a court that can decide title by declaration.\n\nVOLUME LXV — THE GROUND BENEATH THE MARKER (CONDITIONAL STORY DIRECTION): Torsten wants northern households to keep settling disputes through evidence, but fears that admitting uncertainty will be mistaken for weakness. He walks the ground, separates present erosion from historical description and records competing recollections without treating either as proof. His breaking point is signing a useful record that admits the boundary is still unknown. His voice is direct and patient; he observes before declaring and does not speak in a string of northern proverbs. No age, family history, permanent land right or prior boundary finding is added.\n\nHISTORICAL BIOGRAPHICAL ADDENDUM — VOLUME LXXXV\nAs Northern Assembly Spokesman, Torsten carries local concerns but cannot convert a watch obligation into a field levy or settle a legal boundary by declaration. His best judgement distinguishes what a household can provide from what a distant summary assumes. He is willing to record uncertainty even when doing so makes his office appear less decisive.",
       "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1038",
       "archiveRecordIds": [
         "ext_1038",
-        "ext_1084"
+        "ext_1084",
+        "ext_1131"
       ],
       "dossierStats": {
         "honour": 64,
@@ -5246,13 +5281,14 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Kerran Vale is a common-born Valedorn Crown Custody Examiner and, on Campaign Day 1, Chief Registrar and Custody Examiner of the Independent Commission of Martial Records. He enters and custody-confirms the first public edition of The Greatest 11 Duelists in the World and maintains its custody and courier-distribution ledger. His signature confirms the record, its copies and their chain of custody; it does not make him the technical judge of a duel or the author of the comparative ranking. High Justiciar Edwyn Marr confirms lawful registration and publication under Valedorn High Law.",
+      "biography": "Kerran Vale is a common-born Valedorn Crown Custody Examiner and, on Campaign Day 1, Chief Registrar and Custody Examiner of the Independent Commission of Martial Records. He enters and custody-confirms the first public edition of The Greatest 11 Duelists in the World and maintains its custody and courier-distribution ledger. His signature confirms the record, its copies and their chain of custody; it does not make him the technical judge of a duel or the author of the comparative ranking. High Justiciar Edwyn Marr confirms lawful registration and publication under Valedorn High Law.\n\nHISTORICAL BIOGRAPHICAL ADDENDUM — VOLUME LXXXIX\nKerran's custody confirmation establishes who handled a record and whether its chain of custody was preserved. It does not make him the technical judge of a duel, the author of a ranking or the legal authority that endorses the document's conclusions. An accurate copy can remain separate from an authenticated original and a lawful finding.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_1014",
       "archiveRecordIds": [
         "ext_1014",
         "ext_1015",
-        "ext_1099"
+        "ext_1099",
+        "ext_1135"
       ],
       "dossierStats": {
         "honour": 87,
@@ -5322,13 +5358,14 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "KHASAR TEGIN — THE SPEAR OF THE OPEN SKY.\n\nIDENTITY: Khasar Tegin is twenty-nine, lean and sinewy, with exceptional balance in the saddle. He wears light red-and-gold lamellar armour and carries a recurved bow, a long cavalry spear, and a practical knife. His horse Ashkar is conditioned for distance, quick turns, and calm movement under missile fire.\n\nTHE SAFE-CONDUCT RIDE: After a battle in a contested valley, Khasar rode back into dangerous ground to recover members of a rival clan who had been granted safe conduct. His allies called the decision unnecessary. Khasar answered that a promise does not become worthless because the beneficiary belongs to the wrong clan.\n\nSTRENGTH: Mobility, mounted archery, reconnaissance, distance, timing, and the ability to exploit an opponent's mistakes across open terrain. With fresh horses and room to manoeuvre, he can turn a larger force aside without meeting it head-on.\n\nFLAW: Pride in freedom makes him impatient with discipline he considers unnecessary. He excels at independent action but can struggle to subordinate himself to a larger plan. He sometimes mistakes a refusal to be constrained for proof that he is right.\n\nELDAR: Khasar wants to test himself against Eldar, but his deeper ambition is to prove that a warrior can earn a legendary reputation without becoming a king's possession. He admires Eldar's authority and fears that any close comparison will diminish his own identity.\n\nSTORY ARC: Khasar can defeat a stronger enemy through deception if he abandons allies who cannot match his speed. He must decide whether freedom means doing whatever he wishes or accepting responsibility for those who trusted him. He is dangerous in open-country warfare but not Eldar's equal in a prolonged armoured duel or every form of command.\n\nFORCE CONTEXT: The Eastern Steppe central standing force is estimated at 15,000–22,000; seasonal clans can muster 50,000–75,000 under arms, including 32,000–48,000 campaign-capable mounted troops. Assembly depends on water, pasture, remounts and clan agreements.\n\nFORCE CONTEXT: The Eastern Steppe central standing force is estimated at 15,000–22,000; seasonal clans can muster 50,000–75,000, including 32,000–48,000 campaign-capable mounted troops.",
+      "biography": "KHASAR TEGIN — THE SPEAR OF THE OPEN SKY.\n\nIDENTITY: Khasar Tegin is twenty-nine, lean and sinewy, with exceptional balance in the saddle. He wears light red-and-gold lamellar armour and carries a recurved bow, a long cavalry spear, and a practical knife. His horse Ashkar is conditioned for distance, quick turns, and calm movement under missile fire.\n\nTHE SAFE-CONDUCT RIDE: After a battle in a contested valley, Khasar rode back into dangerous ground to recover members of a rival clan who had been granted safe conduct. His allies called the decision unnecessary. Khasar answered that a promise does not become worthless because the beneficiary belongs to the wrong clan.\n\nSTRENGTH: Mobility, mounted archery, reconnaissance, distance, timing, and the ability to exploit an opponent's mistakes across open terrain. With fresh horses and room to manoeuvre, he can turn a larger force aside without meeting it head-on.\n\nFLAW: Pride in freedom makes him impatient with discipline he considers unnecessary. He excels at independent action but can struggle to subordinate himself to a larger plan. He sometimes mistakes a refusal to be constrained for proof that he is right.\n\nELDAR: Khasar wants to test himself against Eldar, but his deeper ambition is to prove that a warrior can earn a legendary reputation without becoming a king's possession. He admires Eldar's authority and fears that any close comparison will diminish his own identity.\n\nSTORY ARC: Khasar can defeat a stronger enemy through deception if he abandons allies who cannot match his speed. He must decide whether freedom means doing whatever he wishes or accepting responsibility for those who trusted him. He is dangerous in open-country warfare but not Eldar's equal in a prolonged armoured duel or every form of command.\n\nFORCE CONTEXT: The Eastern Steppe central standing force is estimated at 15,000–22,000; seasonal clans can muster 50,000–75,000 under arms, including 32,000–48,000 campaign-capable mounted troops. Assembly depends on water, pasture, remounts and clan agreements.\n\nFORCE CONTEXT: The Eastern Steppe central standing force is estimated at 15,000–22,000; seasonal clans can muster 50,000–75,000, including 32,000–48,000 campaign-capable mounted troops.\n\nHISTORICAL BIOGRAPHICAL ADDENDUM — VOLUME LXXXVI\nKhasar's established safe-conduct ride for people of a rival clan remains a defining moral choice. He accepts danger rather than make protection conditional on the beneficiary's banner. His independence can become impatience with coordination; the history does not turn that one ride into a new alliance or further rescue.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_396",
       "archiveRecordIds": [
         "ext_396",
         "ext_568",
-        "ext_1080"
+        "ext_1080",
+        "ext_1132"
       ],
       "dossierStats": {
         "honour": 86,
@@ -5384,11 +5421,12 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
-      "biographyStatus": "identity-and-office-only",
+      "biography": "HISTORICAL BIOGRAPHICAL ADDENDUM — VOLUME LXXXIV\nAldric's established family record distinguishes his first marriage to Queen Marielle, their daughter Isolde, and his widow Elenora, mother of Edric. His governing habit favoured instructions whose scope could be checked and records that separated transfer, issue, delivery and authority. This precision did not make the royal administration infallible: a correct original could be misread in a later summary. His age, final conversations and cause or circumstances of death remain unspecified here.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1039",
       "archiveRecordIds": [
-        "ext_1039"
+        "ext_1039",
+        "ext_1130"
       ],
       "dossierStats": {
         "honour": 50,
@@ -5417,7 +5455,17 @@
         "stewardship": "50/100 — Subject: King Aldric III (Deceased). unassessed baseline. Measure: care of resources, accounts, land, logistics, records, infrastructure and institutional continuity—not personal wealth. Evidence: the register contains identity and office context only; no verified biography establishes this attribute. Why: a neutral midpoint avoids inventing competence or incapacity. Confidence: unassessed until verified evidence is added.",
         "resolve": "50/100 — Subject: King Aldric III (Deceased). unassessed baseline. Measure: persistence, composure, self-command and the ability to sustain decisions under pressure—not invulnerability or absence of emotion. Evidence: the register contains identity and office context only; no verified biography establishes this attribute. Why: a neutral midpoint avoids inventing competence or incapacity. Confidence: unassessed until verified evidence is added."
       },
-      "dossierStatsReassessmentVersion": 3
+      "dossierStatsReassessmentVersion": 3,
+      "relationships": [
+        {
+          "targetId": "marielle_valemont",
+          "description": "First wife and mother of Isolde; their distinct household identities remain part of the royal historical record."
+        },
+        {
+          "targetId": "edric_aldricson",
+          "description": "Father and legitimate son; parentage is distinct from recognition as High Sovereign."
+        }
+      ]
     },
     {
       "id": "rovan_iii",
@@ -5444,12 +5492,13 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "KING ROVAN III OF GARAM — THE WINTER CROWN. King Rovan III rules the Garam Empire with stoic honour, public duty and a rigid moral code. He remains king of Garam, but the Garam Crown is subordinate to the High Throne of All Crowns in continental affairs. The High Sovereign's seat is in Valedorn. Rovan respects Eldar's internal autonomy under the ancient Compact; he is not Eldar's direct liege within the protected Domain and does not command the Black Banner. Rovan, his household and Garam's officers must obtain Eldar's express permission before entering; a royal order or claim of emergency is not standing access. He commands the Garam Imperial Army through the Imperial Crown and Grand Constable Hadran Keld.\n\nFORCE SCALE: Rovan's conventional Imperial Army has approximately 26,000–32,000 standing personnel. In a major crisis Garam may muster 45,000–60,000 over six to ten weeks, but only 18,000–25,000 can be maintained in one northern theatre without severe strain. These totals exclude Eldar's 1,000-member Black Banner and the 700 permanent territorial/security personnel inside the Garamov Domain. Muster totals include less-ready levies; they are not all equal to professional troops.",
+      "biography": "KING ROVAN III OF GARAM — THE WINTER CROWN. King Rovan III rules the Garam Empire with stoic honour, public duty and a rigid moral code. He remains king of Garam, but the Garam Crown is subordinate to the High Throne of All Crowns in continental affairs. The High Sovereign's seat is in Valedorn. Rovan respects Eldar's internal autonomy under the ancient Compact; he is not Eldar's direct liege within the protected Domain and does not command the Black Banner. Rovan, his household and Garam's officers must obtain Eldar's express permission before entering; a royal order or claim of emergency is not standing access. He commands the Garam Imperial Army through the Imperial Crown and Grand Constable Hadran Keld.\n\nFORCE SCALE: Rovan's conventional Imperial Army has approximately 26,000–32,000 standing personnel. In a major crisis Garam may muster 45,000–60,000 over six to ten weeks, but only 18,000–25,000 can be maintained in one northern theatre without severe strain. These totals exclude Eldar's 1,000-member Black Banner and the 700 permanent territorial/security personnel inside the Garamov Domain. Muster totals include less-ready levies; they are not all equal to professional troops.\n\nHISTORICAL BIOGRAPHICAL ADDENDUM — VOLUME LXXXV\nRovan's military authority is exercised through Garam's Crown and its conventional command chain. He values credible duty but cannot turn a liable name into an equipped, present and fit soldier by royal wording. He is not Eldar's direct liege inside the protected Garamov Domain and does not command the Black Banner.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_408",
       "archiveRecordIds": [
         "ext_408",
-        "ext_571"
+        "ext_571",
+        "ext_1131"
       ],
       "dossierStats": {
         "honour": 94,
@@ -5478,7 +5527,13 @@
         "stewardship": "79/100 — Subject: King Rovan III. Strong practical aptitude. Measure: care of resources, accounts, land, logistics, records, infrastructure and institutional continuity—not personal wealth. Evidence: bounded office or specialism — “Territorial administration”. Why: The cited work shows responsibility for money, stores, land, records, production or infrastructure; wealth itself is not the measure. This establishes responsibility or remit, not a record of proven outcomes. Confidence: limited; office/specialism evidence only.",
         "resolve": "64/100 — Subject: King Rovan III. Working capability. Measure: persistence, composure, self-command and the ability to sustain decisions under pressure—not invulnerability or absence of emotion. Evidence: No direct resolve feat is recorded in King Rovan III's current biography or specialisms. Why: The cited example supports persistence or self-command under difficulty; it does not imply invulnerability, numbness or guaranteed success. The estimate is cautious and is not a claim of incapacity. Confidence: limited; no direct evidence recorded."
       },
-      "dossierStatsReassessmentVersion": 3
+      "dossierStatsReassessmentVersion": 3,
+      "relationships": [
+        {
+          "targetId": "hadran_keld",
+          "description": "King and Grand Constable within Garam's conventional Imperial Army command chain."
+        }
+      ]
     },
     {
       "id": "elenora_valemont",
@@ -5505,12 +5560,13 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Queen Dowager Elenora is the widow of King Aldric III and mother of Prince Edric Aldricson. In her early sixties, she is dignified, observant, and experienced in royal household rivalries. She believes Edric's hereditary claim matters to the continuity of the royal line but knows inheritance alone cannot secure the crown. She retains memories of Aldric's final years, former court alliances, and correspondence whose significance changed after his death. Protective of her family, she is wary of those who exploit her grief.\n\nQUICK REFERENCE SUMMARY: Dignified widow of Aldric III and protective mother of Prince Edric. She champions his hereditary claim, preserves memories of the king’s final days, and fears rivals exploiting her grief.",
+      "biography": "Queen Dowager Elenora is the widow of King Aldric III and mother of Prince Edric Aldricson. In her early sixties, she is dignified, observant, and experienced in royal household rivalries. She believes Edric's hereditary claim matters to the continuity of the royal line but knows inheritance alone cannot secure the crown. She retains memories of Aldric's final years, former court alliances, and correspondence whose significance changed after his death. Protective of her family, she is wary of those who exploit her grief.\n\nQUICK REFERENCE SUMMARY: Dignified widow of Aldric III and protective mother of Prince Edric. She champions his hereditary claim, preserves memories of the king’s final days, and fears rivals exploiting her grief.\n\nHISTORICAL BIOGRAPHICAL ADDENDUM — VOLUME LXXXIV\nElenora's memories of Aldric's final years are personal testimony, not an all-seeing archive. She distinguishes what she witnessed, what was reported to her and what she inferred. Her protection of Edric is sincere without making her an automatic source of legal truth. She remains Aldric's widow and Edric's mother; she is not Marielle and is not Isolde's mother.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_546",
       "archiveRecordIds": [
         "ext_546",
-        "ext_641"
+        "ext_641",
+        "ext_1130"
       ],
       "dossierStats": {
         "honour": 73,
@@ -5539,7 +5595,13 @@
         "stewardship": "64/100 — Subject: Queen Dowager Elenora of Valedorn. Working capability. Measure: care of resources, accounts, land, logistics, records, infrastructure and institutional continuity—not personal wealth. Evidence: No direct stewardship feat is recorded in Queen Dowager Elenora of Valedorn's current biography or specialisms. Why: The cited work shows responsibility for money, stores, land, records, production or infrastructure; wealth itself is not the measure. The estimate is cautious and is not a claim of incapacity. Confidence: limited; no direct evidence recorded.",
         "resolve": "64/100 — Subject: Queen Dowager Elenora of Valedorn. Working capability. Measure: persistence, composure, self-command and the ability to sustain decisions under pressure—not invulnerability or absence of emotion. Evidence: No direct resolve feat is recorded in Queen Dowager Elenora of Valedorn's current biography or specialisms. Why: The cited example supports persistence or self-command under difficulty; it does not imply invulnerability, numbness or guaranteed success. The estimate is cautious and is not a claim of incapacity. Confidence: limited; no direct evidence recorded."
       },
-      "dossierStatsReassessmentVersion": 3
+      "dossierStatsReassessmentVersion": 3,
+      "relationships": [
+        {
+          "targetId": "edric_aldricson",
+          "description": "Widow of Aldric III and mother of Edric; family protection is distinct from legal proof of succession."
+        }
+      ]
     },
     {
       "id": "isolde_valemont",
@@ -5566,14 +5628,15 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "QUEEN ISOLDE VALEMONT — THE CROWN OF THORNS. Isolde is the incumbent Queen of Valedorn, the High Capital where the High Throne of All Crowns stands. She currently controls the royal seat and exercises emergency authority after King Aldric III's death. She is not Aldric's widow: Queen Dowager Elenora is his widow and Prince Edric's mother, while Isolde is Aldric's daughter and the daughter of his first wife, Queen Marielle Valemont. Isolde's control of the capital and incumbent title do not by themselves settle the succession to the supreme continental throne. Formal Recognition of the High Sovereign requires four of the Seven Electors.\n\nIsolde is formidable, politically precise and conscious that the decision will affect every crown beneath the High Throne. The rulers of Garam, Ashen, the Eastern Steppe, Avarran, Ordel, Skeld and Thornwald retain local thrones but must reckon with the supreme authority seated in Valedorn. Isolde may seek their support, offer concessions, demand obedience or attempt to use royal institutions to establish her claim. She is neither automatically hostile nor automatically trustworthy. Do not confuse her present possession of the throne room with universal acceptance of her permanent continental rule.\n\nHIGH THRONE DISTINCTION: Isolde's control of Valedorn and presidency of the assembly do not automatically make her Emperor or Empress of All Crowns. The permanent High Sovereign must receive lawful recognition under the Seven Electors' rules.",
+      "biography": "QUEEN ISOLDE VALEMONT — THE CROWN OF THORNS. Isolde is the incumbent Queen of Valedorn, the High Capital where the High Throne of All Crowns stands. She currently controls the royal seat and exercises emergency authority after King Aldric III's death. She is not Aldric's widow: Queen Dowager Elenora is his widow and Prince Edric's mother, while Isolde is Aldric's daughter and the daughter of his first wife, Queen Marielle Valemont. Isolde's control of the capital and incumbent title do not by themselves settle the succession to the supreme continental throne. Formal Recognition of the High Sovereign requires four of the Seven Electors.\n\nIsolde is formidable, politically precise and conscious that the decision will affect every crown beneath the High Throne. The rulers of Garam, Ashen, the Eastern Steppe, Avarran, Ordel, Skeld and Thornwald retain local thrones but must reckon with the supreme authority seated in Valedorn. Isolde may seek their support, offer concessions, demand obedience or attempt to use royal institutions to establish her claim. She is neither automatically hostile nor automatically trustworthy. Do not confuse her present possession of the throne room with universal acceptance of her permanent continental rule.\n\nHIGH THRONE DISTINCTION: Isolde's control of Valedorn and presidency of the assembly do not automatically make her Emperor or Empress of All Crowns. The permanent High Sovereign must receive lawful recognition under the Seven Electors' rules.\n\nHISTORICAL BIOGRAPHICAL ADDENDUM — VOLUME LXXXIV\nIsolde's formation included the burden of seeing ordinary household records interpreted as royal declarations. She learned to separate a Crown statement, a household schedule, a judicial process and an individual family position. Her control of Valedorn's royal seat does not settle permanent recognition as High Sovereign; four of seven Electors remain necessary.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_506",
       "archiveRecordIds": [
         "ext_506",
         "ext_614",
         "ext_1092",
-        "ext_1093"
+        "ext_1093",
+        "ext_1130"
       ],
       "dossierStats": {
         "honour": 82,
@@ -5629,11 +5692,12 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
-      "biographyStatus": "identity-and-office-only",
+      "biography": "HISTORICAL BIOGRAPHICAL ADDENDUM — VOLUME LXXXIV\nMarielle was Aldric III's first wife and Isolde's mother. Her remembered place in the household is distinct from Elenora's later position as Aldric's widow and Edric's mother. The historical record emphasizes her concern for accurate naming, family dignity and the distinction between an introduction, an endorsement and a legal claim. No new age, illness, death circumstance, private alliance or exact conversation is established.",
+      "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1040",
       "archiveRecordIds": [
-        "ext_1040"
+        "ext_1040",
+        "ext_1130"
       ],
       "dossierStats": {
         "honour": 50,
@@ -5662,7 +5726,13 @@
         "stewardship": "50/100 — Subject: Queen Marielle Valemont (Deceased). unassessed baseline. Measure: care of resources, accounts, land, logistics, records, infrastructure and institutional continuity—not personal wealth. Evidence: the register contains identity and office context only; no verified biography establishes this attribute. Why: a neutral midpoint avoids inventing competence or incapacity. Confidence: unassessed until verified evidence is added.",
         "resolve": "50/100 — Subject: Queen Marielle Valemont (Deceased). unassessed baseline. Measure: persistence, composure, self-command and the ability to sustain decisions under pressure—not invulnerability or absence of emotion. Evidence: the register contains identity and office context only; no verified biography establishes this attribute. Why: a neutral midpoint avoids inventing competence or incapacity. Confidence: unassessed until verified evidence is added."
       },
-      "dossierStatsReassessmentVersion": 3
+      "dossierStatsReassessmentVersion": 3,
+      "relationships": [
+        {
+          "targetId": "isolde_valemont",
+          "description": "Mother and daughter; Marielle's place in the royal household is not merged with Elenora's later widowhood."
+        }
+      ]
     },
     {
       "id": "evelia_rosethorne",
@@ -5750,14 +5820,15 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Lady Maerwynn Solmere is an aristocratic claimant in her late thirties who traces her ancestry to an older branch of Valedorn's royal dynasty. Educated in genealogy, court custom, diplomacy, and estate administration, she is composed and careful with words. Her supporters hold family records and an ancient charter that may strengthen her claim, though rival scholars dispute parts of their authenticity and meaning. She has few soldiers but attracts nobles wary of both military rule and an uncertain direct heir.\n\nQUICK REFERENCE SUMMARY: An aristocratic claimant invoking an overlooked older royal line supported by ancient charters. Educated in diplomacy and heritage law, she relies on legal scholarship and allied nobles rather than a great army.",
+      "biography": "Lady Maerwynn Solmere is an aristocratic claimant in her late thirties who traces her ancestry to an older branch of Valedorn's royal dynasty. Educated in genealogy, court custom, diplomacy, and estate administration, she is composed and careful with words. Her supporters hold family records and an ancient charter that may strengthen her claim, though rival scholars dispute parts of their authenticity and meaning. She has few soldiers but attracts nobles wary of both military rule and an uncertain direct heir.\n\nQUICK REFERENCE SUMMARY: An aristocratic claimant invoking an overlooked older royal line supported by ancient charters. Educated in diplomacy and heritage law, she relies on legal scholarship and allied nobles rather than a great army.\n\nHISTORICAL BIOGRAPHICAL ADDENDUM — VOLUME LXXXIX\nMaerwynn's older-branch claim rests on genealogy and a charter whose provenance, authenticity and legal effect remain disputed. Her strongest argument is one she can describe with its limits intact; refusing examination to protect the dignity of her line risks weakening the evidence she wants others to trust.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_521",
       "archiveRecordIds": [
         "ext_521",
         "ext_625",
         "ext_1092",
-        "ext_1093"
+        "ext_1093",
+        "ext_1135"
       ],
       "dossierStats": {
         "honour": 64,
@@ -6004,13 +6075,14 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Lord Chamberlain Othric Pell is the senior administrator of Valedorn's royal household. In his late fifties, he is courteous, meticulous, and accustomed to managing the complicated schedules and formal requirements of court life. He oversees royal ceremonies, household appointments, visiting delegations, private audiences, and access to designated palace rooms. Othric understands that control over invitations, timing, and protocol can affect political relationships without requiring direct military power. He prefers orderly procedure but must negotiate with powerful nobles who expect exceptions to ordinary rules.\n\nQUICK REFERENCE SUMMARY: Protocol-focused chamberlain managing audiences, ceremonies, appointments, and formal access to the palace. By controlling schedules and precedence he can influence politics, though he cannot command the Guard or decide succession.",
+      "biography": "Lord Chamberlain Othric Pell is the senior administrator of Valedorn's royal household. In his late fifties, he is courteous, meticulous, and accustomed to managing the complicated schedules and formal requirements of court life. He oversees royal ceremonies, household appointments, visiting delegations, private audiences, and access to designated palace rooms. Othric understands that control over invitations, timing, and protocol can affect political relationships without requiring direct military power. He prefers orderly procedure but must negotiate with powerful nobles who expect exceptions to ordinary rules.\n\nQUICK REFERENCE SUMMARY: Protocol-focused chamberlain managing audiences, ceremonies, appointments, and formal access to the palace. By controlling schedules and precedence he can influence politics, though he cannot command the Guard or decide succession.\n\nHISTORICAL BIOGRAPHICAL ADDENDUM — VOLUME LXXXIV\nOthric's work taught him that a schedule, an invitation, physical admission and a ruler's consent are different acts. His preference for orderly sequence can make him slow to admit when a circulating summary promises more than the original author authorized. A correction costs time and reputation, but an uncorrected overstatement may cost a visitor a journey or damage the household's credibility. He does not command the Crown Guard or decide succession.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_462",
       "archiveRecordIds": [
         "ext_462",
         "ext_592",
-        "ext_1107"
+        "ext_1107",
+        "ext_1130"
       ],
       "dossierStats": {
         "honour": 64,
@@ -6036,6 +6108,10 @@
         {
           "targetId": "beatrice_fenwick",
           "description": "Audience timing and formal precedence can conflict; a correct schedule does not settle the dignity of a reception."
+        },
+        {
+          "targetId": "edwyn_marr",
+          "description": "Royal-household scheduling and judicial process remain separate; neither office implies the other's consent or finding."
         }
       ],
       "dossierStatsEvidenceClass": "source-backed",
@@ -6076,14 +6152,15 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Lord Oswin Ironholt rules Ironvale, a rugged territory known for iron mines, charcoal forests, mountain fortresses, and skilled metalworkers. In his late fifties, he is blunt, cautious, and protective of the miners, smiths, and soldiers whose labor sustains his domain. Ironvale supplies tools, nails, weapons, and metal fittings to regional markets, giving Oswin leverage during prolonged conflict. As one of the Seven Electors, he weighs each claimant's ability to protect trade, preserve territorial rights, and maintain stable law. He distrusts promises unsupported by resources or enforceable guarantees.\n\nQUICK REFERENCE SUMMARY: Blunt lord of Ironvale’s mines and foundries, supplying metal, armor, and tools. He protects miners and smiths and withholds his electoral support until credible guarantees are given.",
+      "biography": "Lord Oswin Ironholt rules Ironvale, a rugged territory known for iron mines, charcoal forests, mountain fortresses, and skilled metalworkers. In his late fifties, he is blunt, cautious, and protective of the miners, smiths, and soldiers whose labor sustains his domain. Ironvale supplies tools, nails, weapons, and metal fittings to regional markets, giving Oswin leverage during prolonged conflict. As one of the Seven Electors, he weighs each claimant's ability to protect trade, preserve territorial rights, and maintain stable law. He distrusts promises unsupported by resources or enforceable guarantees.\n\nQUICK REFERENCE SUMMARY: Blunt lord of Ironvale’s mines and foundries, supplying metal, armor, and tools. He protects miners and smiths and withholds his electoral support until credible guarantees are given.\n\nHISTORICAL BIOGRAPHICAL ADDENDUM — VOLUME LXXXV\nOswin's understanding of industrial strength distinguishes ore extracted, metal produced, tools completed, orders paid, cargo dispatched and equipment actually received. His protection of miners and smiths is part of his political judgement. As an Elector he weighs enforceable guarantees, but he does not command an army by virtue of that office.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_473",
       "archiveRecordIds": [
         "ext_473",
         "ext_596",
         "ext_1085",
-        "ext_1105"
+        "ext_1105",
+        "ext_1131"
       ],
       "dossierStats": {
         "honour": 75,
@@ -6506,13 +6583,14 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Marshal Severan Korr is the Ashen Empire's senior field commander, a veteran in his early fifties with close-cropped dark hair touched with grey and an austere manner. He values discipline, logistics, and a willingness to retreat rather than waste soldiers. Before committing an army, he studies roads, river crossings, forage, weather, fortifications, and morale. He serves Emperor Darius Varkhan but retains professional judgment and may oppose plans that risk troops for courtly spectacle. He regards the independent Black Banner as a dangerous opponent.\n\nQUICK REFERENCE SUMMARY: Darius’s methodical supreme field commander, focused on logistics, terrain, preparation, and preserving troops. He recognizes the Black Banner as a capable adversary and avoids vainglorious displays of force.",
+      "biography": "Marshal Severan Korr is the Ashen Empire's senior field commander, a veteran in his early fifties with close-cropped dark hair touched with grey and an austere manner. He values discipline, logistics, and a willingness to retreat rather than waste soldiers. Before committing an army, he studies roads, river crossings, forage, weather, fortifications, and morale. He serves Emperor Darius Varkhan but retains professional judgment and may oppose plans that risk troops for courtly spectacle. He regards the independent Black Banner as a dangerous opponent.\n\nQUICK REFERENCE SUMMARY: Darius’s methodical supreme field commander, focused on logistics, terrain, preparation, and preserving troops. He recognizes the Black Banner as a capable adversary and avoids vainglorious displays of force.\n\nHISTORICAL BIOGRAPHICAL ADDENDUM — VOLUME LXXXV\nSeveran's Ashen command depends on roads, forage, engineers, weather and morale, not merely the number of names in a return. He protects the field force from courtly spectacle but can let prudent caution become reluctance to accept a necessary risk. His assessment of the Black Banner does not give him command over it or knowledge of its internal plans.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_525",
       "archiveRecordIds": [
         "ext_525",
         "ext_627",
-        "ext_1081"
+        "ext_1081",
+        "ext_1131"
       ],
       "dossierStats": {
         "honour": 64,
@@ -6838,7 +6916,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Master Severic Nhal is a discreet intermediary associated with the Veiled Court and people vulnerable to pressure, resentment or fear. His background, true loyalties and access to the Court's leadership remain deliberately obscure. He relies on messengers and intermediaries, avoids direct exposure and rarely reveals his complete objective. He may be a senior agent, an ambitious servant of a larger network or another compromised operator whose own information is incomplete. A public profile cannot establish the identity of any particular source, target or household relationship.\n\nQUICK REFERENCE SUMMARY: Elusive intermediary who favours coded communications, indirect contact and deniable agents over open confrontation. His reach, loyalties and knowledge remain uncertain and must be established through evidence.\n\nKNOWLEDGE BOUNDARY: Severic does not reveal his full network or direct patrons merely because he is questioned. He speaks only to what he chooses to disclose and what can be established from evidence in the current campaign. A name, payment or unusual schedule is not proof of a complete conspiracy.",
+      "biography": "Master Severic Nhal is a discreet intermediary associated with the Veiled Court and people vulnerable to pressure, resentment or fear. His background, true loyalties and access to the Court's leadership remain deliberately obscure. He relies on messengers and intermediaries, avoids direct exposure and rarely reveals his complete objective. He may be a senior agent, an ambitious servant of a larger network or another compromised operator whose own information is incomplete. A public profile cannot establish the identity of any particular source, target or household relationship.\n\nQUICK REFERENCE SUMMARY: Elusive intermediary who favours coded communications, indirect contact and deniable agents over open confrontation. His reach, loyalties and knowledge remain uncertain and must be established through evidence.\n\nKNOWLEDGE BOUNDARY: Severic does not reveal his full network or direct patrons merely because he is questioned. He speaks only to what he chooses to disclose and what can be established from evidence in the current campaign. A name, payment or unusual schedule is not proof of a complete conspiracy.\n\nHISTORICAL BIOGRAPHICAL ADDENDUM — VOLUME LXXXVII\nSeveric's intermediary method depends on human carriers, recipients, debts and incomplete information. Every connection can produce evidence, refusal or misunderstanding; repeated copies from one source are not independent corroboration. His direct patrons, upper hierarchy and complete network remain undisclosed. He is dangerous through leverage, not omniscience.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_479",
       "archiveRecordIds": [
@@ -6846,7 +6924,8 @@
         "ext_600",
         "ext_1059",
         "ext_1092",
-        "ext_1093"
+        "ext_1093",
+        "ext_1133"
       ],
       "dossierStats": {
         "honour": 58,
@@ -7122,14 +7201,15 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "PRINCE CORIN AVARENNE — HIGHLAND HEIR OF FALCREST · WARDEN OF THE PASS-GUARD\n\nCorin's political education was formed by the mountains he wants to make more accessible. Falcrest's roads are not abstractions on a council map. Their condition depends on gradient, exposed stone, drainage, weather, bridge load, timber, inspection time and the people who maintain the approaches after a project has been approved. A route can be passable to a rider and unsafe for a loaded cart; a design can be technically plausible while remaining unfunded or outside the authority of the person who drew it.\n\nAn earlier pass report taught him how easily a summary can become a promise. The word OPEN had been entered after a limited inspection. Its qualification concerned foot passage; it did not certify axle load, turning space, drainage or the approach after weather changed. Corin relied on the short summary and repeated the word as though it meant ordinary freight could move. A roadwright's fuller note stopped the movement before a cart entered the unverified section. No cargo was damaged and no pass disaster occurred. Carriers still lost time while the load waited, and workers who had prepared it did not recover their day simply because no accident occurred. Corin amended the report and learned to distinguish visible access, completed inspection, load certification and lawful authority.\n\nThat lesson deepened during the Pass Council's later review of his proposed gallery. Renna Vale refused to certify the mountain before the exposed face, drainage and material requirements had been examined. Davin Cragborn explained that toll income supported the road used by local households. Mira Solen distinguished an engineering review from a transfer of charter rights, while Empress Yseld required Corin to state what had actually been surveyed and what remained a proposal. The gallery remained an option; it was not built, and no local toll right was transferred.\n\nCorin is capable, energetic and proud of improvement. His ambition is sincere: unsafe passes isolate garrisons, slow food and expose travellers to weather. Yet he can prefer the clean shape of a solution to the unglamorous conditions that make it real. He is most dangerous to his own credibility when he treats a competent summary as a substitute for the underlying qualification. He is at his best when he asks who inspected, what load was tested, what remains unknown and who must maintain the result.\n\nHis authority as Warden of the Pass-Guard is distinct from Yseld's sovereignty, Mira's council remit, Renna's engineering judgement and the toll rights of local pass-holders. He can propose and coordinate; he cannot make a mountain safe by decree or sign away another office's jurisdiction. His age remains unspecified.",
+      "biography": "PRINCE CORIN AVARENNE — HIGHLAND HEIR OF FALCREST · WARDEN OF THE PASS-GUARD\n\nCorin's political education was formed by the mountains he wants to make more accessible. Falcrest's roads are not abstractions on a council map. Their condition depends on gradient, exposed stone, drainage, weather, bridge load, timber, inspection time and the people who maintain the approaches after a project has been approved. A route can be passable to a rider and unsafe for a loaded cart; a design can be technically plausible while remaining unfunded or outside the authority of the person who drew it.\n\nAn earlier pass report taught him how easily a summary can become a promise. The word OPEN had been entered after a limited inspection. Its qualification concerned foot passage; it did not certify axle load, turning space, drainage or the approach after weather changed. Corin relied on the short summary and repeated the word as though it meant ordinary freight could move. A roadwright's fuller note stopped the movement before a cart entered the unverified section. No cargo was damaged and no pass disaster occurred. Carriers still lost time while the load waited, and workers who had prepared it did not recover their day simply because no accident occurred. Corin amended the report and learned to distinguish visible access, completed inspection, load certification and lawful authority.\n\nThat lesson deepened during the Pass Council's later review of his proposed gallery. Renna Vale refused to certify the mountain before the exposed face, drainage and material requirements had been examined. Davin Cragborn explained that toll income supported the road used by local households. Mira Solen distinguished an engineering review from a transfer of charter rights, while Empress Yseld required Corin to state what had actually been surveyed and what remained a proposal. The gallery remained an option; it was not built, and no local toll right was transferred.\n\nCorin is capable, energetic and proud of improvement. His ambition is sincere: unsafe passes isolate garrisons, slow food and expose travellers to weather. Yet he can prefer the clean shape of a solution to the unglamorous conditions that make it real. He is most dangerous to his own credibility when he treats a competent summary as a substitute for the underlying qualification. He is at his best when he asks who inspected, what load was tested, what remains unknown and who must maintain the result.\n\nHis authority as Warden of the Pass-Guard is distinct from Yseld's sovereignty, Mira's council remit, Renna's engineering judgement and the toll rights of local pass-holders. He can propose and coordinate; he cannot make a mountain safe by decree or sign away another office's jurisdiction. His age remains unspecified.\n\nHISTORICAL BIOGRAPHICAL ADDENDUM — VOLUME LXXXVIII\nCorin's earlier OPEN report concerned foot passage, not certification for loaded carts. A roadwright's fuller qualification stopped movement before the unverified section was entered; no cargo was damaged, but carriers lost time. Corin learned to distinguish visible access, inspection, load certification and lawful authority. The proposed gallery remained an option, not a completed project.",
       "biographyStatus": "authored-development",
       "primaryArchiveRecordId": "ext_1047",
       "archiveRecordIds": [
         "ext_1047",
         "ext_1079",
         "ext_1087",
-        "ext_1104"
+        "ext_1104",
+        "ext_1134"
       ],
       "dossierStats": {
         "honour": 88,
@@ -7195,13 +7275,14 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Prince Edric Aldricson is the surviving legitimate son of King Aldric III and a leading hereditary claimant to Valedorn's throne. In his mid-twenties, he was raised among courtiers and tutors, learning governance without much direct experience of war. Proud of his lineage and earnest about restoring order, he is more politically observant than some rivals expect. His claim depends on parentage, succession law, the credibility of records, and the support of nobles willing to recognize him. He must prove he can be more than his father's heir.\n\nQUICK REFERENCE SUMMARY: Aldric III’s surviving legitimate son and principal hereditary claimant, trained in court governance but less experienced in the field. He seeks to restore order while proving he is more than his father’s shadow.",
+      "biography": "Prince Edric Aldricson is the surviving legitimate son of King Aldric III and a leading hereditary claimant to Valedorn's throne. In his mid-twenties, he was raised among courtiers and tutors, learning governance without much direct experience of war. Proud of his lineage and earnest about restoring order, he is more politically observant than some rivals expect. His claim depends on parentage, succession law, the credibility of records, and the support of nobles willing to recognize him. He must prove he can be more than his father's heir.\n\nQUICK REFERENCE SUMMARY: Aldric III’s surviving legitimate son and principal hereditary claimant, trained in court governance but less experienced in the field. He seeks to restore order while proving he is more than his father’s shadow.\n\nHISTORICAL BIOGRAPHICAL ADDENDUM — VOLUME LXXXIX\nEdric's legitimate parentage is distinct from the question of permanent High Sovereign recognition. His court education gives him knowledge of governance but does not substitute for practical experience of roads, garrisons, stores and local duties. His desire to prove himself should not be reduced to a claim made on his behalf by his mother.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_519",
       "archiveRecordIds": [
         "ext_519",
         "ext_623",
-        "ext_1085"
+        "ext_1085",
+        "ext_1135"
       ],
       "dossierStats": {
         "honour": 64,
@@ -7403,12 +7484,13 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Prince Tomas Veyr is a secondary claimant with a disputed connection to a cadet branch of Valedorn's royal family. In his early thirties, he is supported by merchants, guilds, townspeople, reform-minded nobles, and veterans frustrated by repeated wars. He promises fairer taxation, limits on noble abuses, and protection for damaged settlements. Charismatic and sincere about reform, he has limited experience governing a kingdom dominated by powerful landholders and rival armies. His supporters disagree about whether reform should be gradual or revolutionary.\n\nQUICK REFERENCE SUMMARY: A secondary claimant favored by merchants, guilds, commoners, and reform-minded nobles. He promises fairer taxation, oversight of noble abuses, and reconstruction, but lacks the military power of entrenched aristocrats.",
+      "biography": "Prince Tomas Veyr is a secondary claimant with a disputed connection to a cadet branch of Valedorn's royal family. In his early thirties, he is supported by merchants, guilds, townspeople, reform-minded nobles, and veterans frustrated by repeated wars. He promises fairer taxation, limits on noble abuses, and protection for damaged settlements. Charismatic and sincere about reform, he has limited experience governing a kingdom dominated by powerful landholders and rival armies. His supporters disagree about whether reform should be gradual or revolutionary.\n\nQUICK REFERENCE SUMMARY: A secondary claimant favored by merchants, guilds, commoners, and reform-minded nobles. He promises fairer taxation, oversight of noble abuses, and reconstruction, but lacks the military power of entrenched aristocrats.\n\nHISTORICAL BIOGRAPHICAL ADDENDUM — VOLUME LXXXIX\nTomas's supporters include merchants, guilds, townspeople, reform-minded nobles and veterans, but their grievances and preferred remedies differ. A coalition's shared complaint is not proof that its members have agreed on every reform. His disputed cadet connection remains distinct from the public support for his programme.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_522",
       "archiveRecordIds": [
         "ext_522",
-        "ext_626"
+        "ext_626",
+        "ext_1135"
       ],
       "dossierStats": {
         "honour": 64,
@@ -7802,14 +7884,15 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "SARAN TEMUR — THE KEEPER OF THE CLANS.\n\nSaran Temur is the proposed daughter and possible successor of Great Khan Arslan Temur. She is an exceptional organiser who remembers pasture routes, water sources, horse replacements, clan obligations, and the personal grievances that can unravel an alliance. Her strength is logistical and political rather than purely martial.\n\nShe wants treaties that make survival less dependent on repeated raids. Some elders see her as weakening the Steppe's traditions; others suspect she intends to centralise authority while speaking the language of freedom. Saran knows the clans need cooperation but fears a central court could become another power that tells them how to live.\n\nShe respects Arslan's ability to unite rivals but disagrees with the use of political hostages and punitive tribute. Her proposals still require concessions from clans that believe their autonomy is being threatened.\n\nSaran's status as successor is unresolved until the confederation recognises it. Her story should involve bargaining, loyalty, practical resource needs, and the difficult question of whether a united steppe can remain free.\n\nSTRATEGIC BASELINE (ESTIMATED): The Eastern Steppe central standing force is about 15,000–22,000; seasonal clan muster may reach 50,000–75,000, with 32,000–48,000 campaign-capable mounted. The 90,000–140,000 horse estimate includes remounts and reserve animals, not battle-ready cavalry; each clan's contribution is negotiated and counted within the total.\n\nSTRATEGIC BASELINE (ESTIMATED): The Eastern Steppe central standing force is about 15,000–22,000; seasonal clans may muster 50,000–75,000 under arms, including 32,000–48,000 campaign-capable mounted. The 90,000–140,000 horse pool includes remounts and reserve animals, not battle-ready cavalry; clan contributions are counted within the total.",
+      "biography": "SARAN TEMUR — THE KEEPER OF THE CLANS.\n\nSaran Temur is the proposed daughter and possible successor of Great Khan Arslan Temur. She is an exceptional organiser who remembers pasture routes, water sources, horse replacements, clan obligations, and the personal grievances that can unravel an alliance. Her strength is logistical and political rather than purely martial.\n\nShe wants treaties that make survival less dependent on repeated raids. Some elders see her as weakening the Steppe's traditions; others suspect she intends to centralise authority while speaking the language of freedom. Saran knows the clans need cooperation but fears a central court could become another power that tells them how to live.\n\nShe respects Arslan's ability to unite rivals but disagrees with the use of political hostages and punitive tribute. Her proposals still require concessions from clans that believe their autonomy is being threatened.\n\nSaran's status as successor is unresolved until the confederation recognises it. Her story should involve bargaining, loyalty, practical resource needs, and the difficult question of whether a united steppe can remain free.\n\nSTRATEGIC BASELINE (ESTIMATED): The Eastern Steppe central standing force is about 15,000–22,000; seasonal clan muster may reach 50,000–75,000, with 32,000–48,000 campaign-capable mounted. The 90,000–140,000 horse estimate includes remounts and reserve animals, not battle-ready cavalry; each clan's contribution is negotiated and counted within the total.\n\nSTRATEGIC BASELINE (ESTIMATED): The Eastern Steppe central standing force is about 15,000–22,000; seasonal clans may muster 50,000–75,000 under arms, including 32,000–48,000 campaign-capable mounted. The 90,000–140,000 horse pool includes remounts and reserve animals, not battle-ready cavalry; clan contributions are counted within the total.\n\nHISTORICAL BIOGRAPHICAL ADDENDUM — VOLUME LXXXVI\nSaran notices how distance, timing, animals and labour determine whether a formally equal seasonal allocation can actually be used. Her strength is noticing the household omitted from a summary; her weakness is sometimes underestimating the coordination burden borne by those responsible for the whole season. No new clan, marriage or hereditary office is assigned.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_386",
       "archiveRecordIds": [
         "ext_386",
         "ext_560",
         "ext_1074",
-        "ext_1104"
+        "ext_1104",
+        "ext_1132"
       ],
       "dossierStats": {
         "honour": 64,
@@ -8375,14 +8458,15 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "TUMAR BEK — THE UNBOWED CLAN LORD.\n\nTumar Bek is a powerful clan leader who challenges Arslan Temur's diplomacy because he believes the Khan has compromised the grazing rights and autonomy of smaller clans. His people have lost pasture to changing routes and encroaching settled powers. Tumar fears that treaties designed by distant courts will leave his followers hungry when the next dry season arrives.\n\nHe is brave, accountable to his own people, and capable of keeping an agreement even while opposing the Great Khan. He is not a secret traitor or a villain who wants power for its own sake. He can negotiate hard, retaliate against encroachment, and protect rival-clan messengers under safe conduct.\n\nHis flaw is that he often assumes compromise will become permanent surrender. He may reject an arrangement that could protect his people because he distrusts the future consequences.\n\nTumar can become Arslan's strongest ally or most dangerous rival. The outcome depends on practical terms—land, water, trade, protection, and the recognition of clan autonomy—not an arbitrary revelation of evil.",
+      "biography": "TUMAR BEK — THE UNBOWED CLAN LORD.\n\nTumar Bek is a powerful clan leader who challenges Arslan Temur's diplomacy because he believes the Khan has compromised the grazing rights and autonomy of smaller clans. His people have lost pasture to changing routes and encroaching settled powers. Tumar fears that treaties designed by distant courts will leave his followers hungry when the next dry season arrives.\n\nHe is brave, accountable to his own people, and capable of keeping an agreement even while opposing the Great Khan. He is not a secret traitor or a villain who wants power for its own sake. He can negotiate hard, retaliate against encroachment, and protect rival-clan messengers under safe conduct.\n\nHis flaw is that he often assumes compromise will become permanent surrender. He may reject an arrangement that could protect his people because he distrusts the future consequences.\n\nTumar can become Arslan's strongest ally or most dangerous rival. The outcome depends on practical terms—land, water, trade, protection, and the recognition of clan autonomy—not an arbitrary revelation of evil.\n\nHISTORICAL BIOGRAPHICAL ADDENDUM — VOLUME LXXXVI\nTumar's concern is the autonomy of smaller clans and the risk that a seasonal concession will later be misremembered as permanent surrender. His disagreement with Arslan is political and substantive, not proof of secret rebellion. A practical accommodation needs a clear scope and expiry.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_385",
       "archiveRecordIds": [
         "ext_385",
         "ext_559",
         "ext_691",
-        "ext_1074"
+        "ext_1074",
+        "ext_1132"
       ],
       "dossierStats": {
         "honour": 69,
@@ -8438,13 +8522,14 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Vaelora Varkhan is the widowed empress and mother of Darius Varkhan. In her late sixties, she has silver-streaked dark hair, sharp grey eyes, and the dignity of a life spent amid imperial ceremony and political danger. She remembers the court before Darius consolidated power and retains ties to old aristocrats, officials, and retired commanders. Intelligent, patient, and proud, she wants the empire to remain strong without reckless ambition destroying its foundations. She loves Darius but does not automatically approve of his decisions.\n\nQUICK REFERENCE SUMMARY: Widowed empress and mother of Darius, retaining prestige and quiet alliances with veteran commanders and traditional aristocrats. She urges strategic foresight and seeks to preserve the Empire while restraining reckless expansion.",
+      "biography": "Vaelora Varkhan is the widowed empress and mother of Darius Varkhan. In her late sixties, she has silver-streaked dark hair, sharp grey eyes, and the dignity of a life spent amid imperial ceremony and political danger. She remembers the court before Darius consolidated power and retains ties to old aristocrats, officials, and retired commanders. Intelligent, patient, and proud, she wants the empire to remain strong without reckless ambition destroying its foundations. She loves Darius but does not automatically approve of his decisions.\n\nQUICK REFERENCE SUMMARY: Widowed empress and mother of Darius, retaining prestige and quiet alliances with veteran commanders and traditional aristocrats. She urges strategic foresight and seeks to preserve the Empire while restraining reckless expansion.\n\nHISTORICAL BIOGRAPHICAL ADDENDUM — VOLUME LXXXVII\nVaelora remembers the court before Darius consolidated power and retains relationships with old aristocrats, officials and retired commanders. Her memory is valuable but incomplete: an old courtesy is not proof of a current alliance, and an earlier arrangement is not automatically fairer. Her love for Darius does not erase disagreement.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_538",
       "archiveRecordIds": [
         "ext_538",
         "ext_633",
-        "ext_1110"
+        "ext_1110",
+        "ext_1133"
       ],
       "dossierStats": {
         "honour": 64,
@@ -8473,7 +8558,13 @@
         "stewardship": "64/100 — Subject: Vaelora Varkhan. Working capability. Measure: care of resources, accounts, land, logistics, records, infrastructure and institutional continuity—not personal wealth. Evidence: No direct stewardship feat is recorded in Vaelora Varkhan's current biography or specialisms. Why: The cited work shows responsibility for money, stores, land, records, production or infrastructure; wealth itself is not the measure. The estimate is cautious and is not a claim of incapacity. Confidence: limited; no direct evidence recorded.",
         "resolve": "64/100 — Subject: Vaelora Varkhan. Working capability. Measure: persistence, composure, self-command and the ability to sustain decisions under pressure—not invulnerability or absence of emotion. Evidence: No direct resolve feat is recorded in Vaelora Varkhan's current biography or specialisms. Why: The cited example supports persistence or self-command under difficulty; it does not imply invulnerability, numbness or guaranteed success. The estimate is cautious and is not a claim of incapacity. Confidence: limited; no direct evidence recorded."
       },
-      "dossierStatsReassessmentVersion": 3
+      "dossierStatsReassessmentVersion": 3,
+      "relationships": [
+        {
+          "targetId": "darius_varkhan",
+          "description": "Mother and son; Vaelora's court memory and counsel do not create a veto over the reigning Emperor."
+        }
+      ]
     },
     {
       "id": "veyra_sorn",
@@ -8500,7 +8591,7 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "Veyra Sorn, called the Ashen Voice by her followers, leads a growing rebellion against abuses, forced levies, food shortages, and noble privilege in Valedorn. She emerged from a devastated region and is persuasive, determined, resourceful, and increasingly ruthless. Her movement includes villagers, deserters, urban workers, dispossessed families, and disillusioned veterans. Not all rebels share her ideology; some seek survival or revenge. Her grievances can be justified even when her methods harm innocents.\n\nQUICK REFERENCE SUMMARY: Charismatic organizer who leads strikes and raids on abusive governors or noble storehouses to secure relief for commoners. Her reformist aims may harden into severe tactics, risking harm to innocents and loss of moderate support.",
+      "biography": "Veyra Sorn, called the Ashen Voice by her followers, leads a growing rebellion against abuses, forced levies, food shortages, and noble privilege in Valedorn. She emerged from a devastated region and is persuasive, determined, resourceful, and increasingly ruthless. Her movement includes villagers, deserters, urban workers, dispossessed families, and disillusioned veterans. Not all rebels share her ideology; some seek survival or revenge. Her grievances can be justified even when her methods harm innocents.\n\nQUICK REFERENCE SUMMARY: Charismatic organizer who leads strikes and raids on abusive governors or noble storehouses to secure relief for commoners. Her reformist aims may harden into severe tactics, risking harm to innocents and loss of moderate support.\n\nHISTORICAL BIOGRAPHICAL ADDENDUM — VOLUME LXXXVII\nVeyra's movement in Valedorn contains villagers, deserters, urban workers, dispossessed families and veterans with different motives. Her grievances can be justified while her methods still harm innocents. Broad support does not prove a single mandate, and the movement is not an Ashen instrument or a client network of Severic Nhal.",
       "biographyStatus": "source-backed",
       "primaryArchiveRecordId": "ext_529",
       "archiveRecordIds": [
@@ -8508,7 +8599,8 @@
         "ext_629",
         "ext_675",
         "ext_746",
-        "ext_1093"
+        "ext_1093",
+        "ext_1133"
       ],
       "dossierStats": {
         "honour": 64,
