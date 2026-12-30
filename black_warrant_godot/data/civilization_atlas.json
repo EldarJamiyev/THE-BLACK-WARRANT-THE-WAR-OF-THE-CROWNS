@@ -1910,5 +1910,1024 @@
       "manuscript/character-development/expanded-journeys/81-the-faith-that-had-no-answer.md",
       "manuscript/character-development/expanded-journeys/83-the-unsent-assurance.md"
     ]
+  },
+  "architecturalAtlas": {
+    "schemaVersion": 1,
+    "title": "The Architectural and Strategic Atlas",
+    "scope": "Original Black Warrant architectural reference for existing settlements, named works and historically recorded subsites. It adds no settlement IDs, coordinates, route edges, polity, office-holder, troop establishment or CampaignState field. Location-linked records are read-only presentations of existing canon and existing game systems.",
+    "rules": [
+      "Architecture follows material, climate, labour, finance, maintenance and jurisdiction.",
+      "Named precincts and institutional groupings are descriptive subareas unless a canonical settlement record already exists.",
+      "The architectural register is not a construction queue and does not silently create facilities or resources.",
+      "Unknown dimensions and historical dates remain unspecified unless a canonical source records them.",
+      "No supernatural mechanisms, invulnerable structures or impossible environmental effects are permitted."
+    ],
+    "entries": [
+      {
+        "id": "valedorn_city",
+        "name": "Valedorn — The Lion Capital",
+        "settlementId": "valedorn_city",
+        "linkedSettlementIds": [],
+        "classification": "high_capital",
+        "architecturalThesis": "The capital is an inhabited constitutional machine: royal authority, seven Electoral offices, chartered municipalities, courts, trade and ordinary labour remain mutually dependent. The Lion represents the Crown as an institution, not a claimant's personal property.",
+        "visualIdentity": "Crimson roofs, pale river stone, dark oak, restrained gilded bronze, steep streets descending from the Crownward, public squares and layered river quays. The royal precinct dominates the skyline but does not consume the city.",
+        "historicalLayers": [
+          "Old royal foundations and earliest Crownward works",
+          "Growth of chartered civic quarters and market institutions",
+          "Successive enlargement of royal archive and ceremonial courts",
+          "Urban services whose upkeep is divided among Crown, charter and guild authorities"
+        ],
+        "architecture": [
+          "Crownward and Lion Throne precinct",
+          "Sevenfold Hall and Chamber of Recognition",
+          "Hall of Crowns and Royal Archive",
+          "Lion Court and public petition steps",
+          "Cathedral of the First Light frontage",
+          "Great Weighing Court and river customs approaches"
+        ],
+        "districts": [
+          "Crownward",
+          "Seven Seals Quarter",
+          "Heralds' Hill",
+          "Redmill Market",
+          "Charter Wards",
+          "Bronze Founders' Street",
+          "Riverward",
+          "Sootward",
+          "Tanners' Hollow",
+          "Old Steps",
+          "Lantern Rows",
+          "Ashen Drainward"
+        ],
+        "institutions": [
+          "Crown Guard precinct",
+          "Court of Heralds",
+          "High Justiciar's court",
+          "Chartered-city halls and records",
+          "Cathedral of the First Light",
+          "Municipal water, market and sanitation offices"
+        ],
+        "strategicDependencies": [
+          "Food and grain from Goldmere",
+          "Metalwork and repair from Ironvale",
+          "River freight through King's Reach and connected crossings",
+          "Road access through the Northern Crown Corridor",
+          "Four-of-seven recognition and separate Electoral jurisdictions"
+        ],
+        "gameplayConnections": [
+          "District service demand and maintenance ledgers",
+          "Market, grain, water and sanitation interfaces",
+          "Royal and municipal jurisdiction display",
+          "Crown Guard coverage and public-access boundaries",
+          "Archive authentication and lawful recognition reference"
+        ],
+        "physicalAndPoliticalLimits": [
+          "The twelve precinct names are descriptive districts inside existing Valedorn, not new settlements or population claims. No new Elector, constitutional instrument or automatic succession outcome is created."
+        ],
+        "sourceReferences": [
+          "AGENTS.md",
+          "WORLD_ATLAS_SEVEN_EMPIRES.md",
+          "WORLD_GUIDE.md",
+          "black_warrant_godot/data/locations.json"
+        ]
+      },
+      {
+        "id": "lumenhold",
+        "name": "Lumenhold — The Crown of First Light",
+        "settlementId": "lumenhold",
+        "linkedSettlementIds": [],
+        "classification": "theocratic_crown_state",
+        "architecturalThesis": "A focused theocratic crown-state whose power is expressed through religious authority, education, sanctuary, records and material relief. Ecclesiastical authority remains distinct from secular adjudication and the Pontiff-King's political office.",
+        "visualIdentity": "Warm limestone, deep covered cloisters, bronze doors, bell towers, carved legal inscriptions, manuscript rooms and broad pilgrim courts. Gold is a measured accent.",
+        "historicalLayers": [
+          "Early Church of First Light foundations",
+          "Expansion of the Pontiff-King's administrative and ceremonial precinct",
+          "Growth of monastic libraries, hospitals and scriptoria",
+          "Separation of canonical, charitable and temporal registers"
+        ],
+        "architecture": [
+          "First Light Basilica",
+          "Hall of the Seven Readings",
+          "Pontiff-King's Palace",
+          "Sanctuary Courts",
+          "Great Scriptorium",
+          "Pilgrim Registry and Hospice precinct"
+        ],
+        "districts": [
+          "Basilica precinct",
+          "Cloister Rings",
+          "Scribe Quarter",
+          "Pilgrim Steps",
+          "House of Mercy precinct"
+        ],
+        "institutions": [
+          "School of Canon Law",
+          "Great Scriptorium",
+          "House of Measures",
+          "College of Letters",
+          "Medical Hospice",
+          "Pilgrim Registry",
+          "Archive of First Oaths"
+        ],
+        "strategicDependencies": [
+          "Food and charitable stores",
+          "Pilgrim roads and sanctuary crossings",
+          "Ecclesiastical record custody",
+          "The Church's distinct recognition office"
+        ],
+        "gameplayConnections": [
+          "Sanctuary and charitable-capacity records",
+          "Read-only religious and institutional jurisdiction reference",
+          "Public archive provenance and manuscript education",
+          "Supply obligations for relief institutions"
+        ],
+        "physicalAndPoliticalLimits": [
+          "These are proposed precinct and institution descriptions, not additional sovereign offices or office-holders. Lumenhold remains one theocratic crown-state."
+        ],
+        "sourceReferences": [
+          "WORLD_ATLAS_SEVEN_EMPIRES.md",
+          "WORLD_GUIDE.md",
+          "black_warrant_godot/data/locations.json",
+          "black_warrant_godot/data/civilization_atlas.json"
+        ]
+      },
+      {
+        "id": "falcrest",
+        "name": "Falcrest — The Great Scaffold Citadel",
+        "settlementId": "falcrest",
+        "linkedSettlementIds": [],
+        "classification": "cliffside_highland_capital",
+        "architecturalThesis": "A vertical capital in which road, freight lifts, cliff terraces, pass bastions and high administration form one defensible but maintenance-intensive system.",
+        "visualIdentity": "Grey basalt and pale cut stone against exposed granite; timber galleries, iron tiework, counterweighted hoists, snow galleries and bridges visibly attached to the cliff.",
+        "historicalLayers": [
+          "Older pass fortifications and first cliff platforms",
+          "Successive scaffold galleries and freight-hoist improvements",
+          "Pass Council consolidation and engineering records",
+          "Repairs and disputed works following known retaining-wall failures"
+        ],
+        "architecture": [
+          "Lower Gate and inspection yard",
+          "Scaffold Quarter and hoist galleries",
+          "Pass Bastions",
+          "High Citadel and Pass Council",
+          "Crown Perch observation platform",
+          "Drainage galleries and protected stair routes"
+        ],
+        "districts": [
+          "Lower Gate precinct",
+          "Scaffold Quarter",
+          "Pass Bastion terraces",
+          "High Citadel precinct"
+        ],
+        "institutions": [
+          "Pass Council",
+          "Imperial Chancery",
+          "Engineering and quarry offices",
+          "Watchtower captains and hereditary pass-lord courts"
+        ],
+        "strategicDependencies": [
+          "Food and fodder imports",
+          "Road and bridge capacity",
+          "Quarry stone and skilled maintenance labour",
+          "Pass rights and local charter obligations"
+        ],
+        "gameplayConnections": [
+          "Vertical route and accessibility presentation",
+          "Pass and bridge condition references",
+          "Hoist and freight constraints",
+          "Weather, snow-clearance and maintenance dependencies"
+        ],
+        "physicalAndPoliticalLimits": [
+          "No impossible suspended structures, inexhaustible hoists or invulnerable cliff. The five levels are architectural zones within Falcrest, not new map nodes."
+        ],
+        "sourceReferences": [
+          "WORLD_ATLAS_SEVEN_EMPIRES.md",
+          "WORLD_GUIDE.md",
+          "manuscript/character-development/expanded-journeys/03-sovereigns-and-imperial-houses.md"
+        ]
+      },
+      {
+        "id": "goldmere",
+        "name": "Goldmere — The Grain-Crown",
+        "settlementId": "goldmere",
+        "linkedSettlementIds": [],
+        "classification": "agricultural_commercial_city",
+        "architecturalThesis": "A breadbasket whose political leverage comes from verified harvests, storage, credit, freight contracts and the credibility of delivery rather than an all-powerful bank or navy.",
+        "visualIdentity": "Warm limestone, brick granary masses, ventilated storage towers, broad weighing courts, raised quays, timber cranes and visible fields beyond the urban edge.",
+        "historicalLayers": [
+          "Agricultural estate and mill foundations",
+          "Consolidation of measured granary and warehouse practice",
+          "Growth of grain-warrant and commercial recordkeeping",
+          "Expansion of river and long-distance freight interfaces"
+        ],
+        "architecture": [
+          "Hundred-Mouth Granaries",
+          "Golden Measure Court",
+          "Grain-Warrant Exchange",
+          "Harvest Hall",
+          "Long Quays",
+          "Bonded warehouse precinct"
+        ],
+        "districts": [
+          "Grain Court",
+          "Millers' Quarter",
+          "Long Quays",
+          "Bonded Merchants' Row",
+          "Harvest Hall precinct"
+        ],
+        "institutions": [
+          "Weighmasters' registry",
+          "Commercial arbitration court",
+          "Warehouse inspection offices",
+          "Seasonal harvest assembly",
+          "Freight and convoy administration"
+        ],
+        "strategicDependencies": [
+          "Physical grain stocks and quality",
+          "Goldmere tenants' winter reserves",
+          "River transport and barge capacity",
+          "Escorts and road crossings",
+          "Credit and contract enforcement"
+        ],
+        "gameplayConnections": [
+          "Stock-versus-warrant reconciliation",
+          "Cargo custody and delivery records",
+          "Warehouse capacity and spoilage display",
+          "Convoy and market-price dependencies"
+        ],
+        "physicalAndPoliticalLimits": [
+          "A warrant is a claim against identified stock or a bounded delivery obligation, not unbacked money. No new bank monopoly, maritime empire, Electoral office or grain pool is created."
+        ],
+        "sourceReferences": [
+          "WORLD_ATLAS_SEVEN_EMPIRES.md",
+          "WORLD_GUIDE.md",
+          "black_warrant_godot/data/civilization_atlas.json",
+          "manuscript/character-development/expanded-journeys/51-the-four-ledgers-and-the-closed-water.md"
+        ]
+      },
+      {
+        "id": "tiravel",
+        "name": "Tiravel — The River Crown",
+        "settlementId": "tiravel",
+        "linkedSettlementIds": [],
+        "classification": "hydraulic_river_capital",
+        "architecturalThesis": "A river capital whose authority depends on accurately measured flows, lock operations, flood management, safe barge passage, embankments and the people who maintain them.",
+        "visualIdentity": "River-grey stone, blue-green water, slate roofs, monumental timber gate leaves, gauge pillars, arched bridges, working quays and visible mill channels.",
+        "historicalLayers": [
+          "Older river crossing and aqueduct foundations",
+          "Construction and adaptation of the Broken Arch",
+          "Growth of Crown Sluice-Gates and navigation locks",
+          "Repeated maintenance and flood-repair periods recorded by gauge and work ledger"
+        ],
+        "architecture": [
+          "Crown Sluice-Gates",
+          "Upper regulator weir",
+          "Navigation lock chambers",
+          "Emergency diversion channel",
+          "Broken Arch aqueduct-gate",
+          "Gauge Courts",
+          "Barge Exchange and quays"
+        ],
+        "districts": [
+          "Upper Lock Ward",
+          "Gauge Courts",
+          "Barge Exchange",
+          "Lower Embankment Ward",
+          "Floodplain Gardens"
+        ],
+        "institutions": [
+          "River Marshal's office",
+          "Lock-master operations",
+          "Gauge and measurement custodians",
+          "Freight and toll administration",
+          "Embankment repair authorities"
+        ],
+        "strategicDependencies": [
+          "Upstream flow and downstream fields",
+          "Barge draft and lock chamber capacity",
+          "Mill and ferry access",
+          "Private commercial carriers",
+          "Maintenance timber, ironwork and skilled labour"
+        ],
+        "gameplayConnections": [
+          "Water level, lock status and gauge provenance",
+          "Barge draft and crossing capacity",
+          "Flood exposure by affected reach",
+          "Toll, delay and freight dependencies"
+        ],
+        "physicalAndPoliticalLimits": [
+          "No gate creates impossible continent-wide floods. A gauge belongs to a named place, instrument and time. Military craft and privately operated commercial barges remain separate."
+        ],
+        "sourceReferences": [
+          "WORLD_ATLAS_SEVEN_EMPIRES.md",
+          "WORLD_GUIDE.md",
+          "manuscript/character-development/expanded-journeys/55-the-weir-and-the-ford.md"
+        ]
+      },
+      {
+        "id": "hollow_crown_citadel",
+        "name": "Hollow Crown Citadel",
+        "settlementId": "hollow_crown_citadel",
+        "linkedSettlementIds": [],
+        "classification": "ancient_fortress",
+        "architecturalThesis": "A remote fortress whose dread comes from finite garrison strength, defensible terrain, altered construction periods, disputed custody and the political use of incomplete records.",
+        "visualIdentity": "Dark basalt, broken crown-shaped rooflines, repaired gate masonry, reused blocks, narrow upper courts and visible scars from different occupation periods.",
+        "historicalLayers": [
+          "Founding masonry and initial command precinct",
+          "Imperial consolidation and enlarged barracks",
+          "Military expansion and new storage terraces",
+          "Internal damage, deliberate demolition and later reoccupation"
+        ],
+        "architecture": [
+          "Outer cliff gate",
+          "Broken Crown towers",
+          "Old command hall",
+          "Layered barracks courts",
+          "Archive and custody rooms",
+          "Finite store and route compounds"
+        ],
+        "districts": [
+          "Upper Citadel",
+          "Old Barracks Quarter",
+          "Reused Works precinct"
+        ],
+        "institutions": [
+          "Existing Vhalzareth command authority",
+          "Pale Marshal's bounded military office",
+          "Custodians of ancient records"
+        ],
+        "strategicDependencies": [
+          "Finite food, stores and garrison",
+          "Restricted routes",
+          "Provenance of ancient documents",
+          "Distinct status of Seven Seals and Severed Legions"
+        ],
+        "gameplayConnections": [
+          "Fortress readiness and supply references",
+          "Historical construction-period dossier",
+          "Evidence custody and contested provenance"
+        ],
+        "physicalAndPoliticalLimits": [
+          "Hollow Crown is a fortress and distinct ancient polity, not an eighth living empire. The Severed Legions are not the modern Ashen army."
+        ],
+        "sourceReferences": [
+          "WORLD_ATLAS_SEVEN_EMPIRES.md",
+          "WORLD_GUIDE.md",
+          "black_warrant_godot/data/locations.json"
+        ]
+      },
+      {
+        "id": "elyrath_ruins",
+        "name": "Elyrath — The Ruined First Capital",
+        "settlementId": "elyrath_ruins",
+        "linkedSettlementIds": [],
+        "classification": "archaeological_ruin",
+        "architecturalThesis": "A damaged capital whose archaeology preserves different layers of civic life, water distribution, administration, industry, siege pressure and later reuse.",
+        "visualIdentity": "Sunken terraces, broken aqueducts, exposed foundations, wind-cut courtyards, collapsed civic halls and distinct masonry phases.",
+        "historicalLayers": [
+          "Founding and early civic terraces",
+          "Administrative and water-system expansion",
+          "Coalition siege works and successive damage",
+          "Post-collapse reuse, salvage and partial occupation"
+        ],
+        "architecture": [
+          "Upper Crown Terraces",
+          "Broken Water Courts",
+          "Lower Archive District",
+          "Civic Hearths",
+          "Coalition Approach",
+          "Forgotten Workshops"
+        ],
+        "districts": [
+          "Upper Terraces",
+          "Lower Archive District",
+          "Civic Hearths"
+        ],
+        "institutions": [
+          "Archaeological custodians",
+          "Historical record comparison",
+          "Finite site security and salvage authority"
+        ],
+        "strategicDependencies": [
+          "Weather and structural stability",
+          "Provenance of the Seven Seals",
+          "The eleven-winter coalition attrition record",
+          "Limited labour and safe access"
+        ],
+        "gameplayConnections": [
+          "Archaeological evidence handling",
+          "Site condition and access records",
+          "Document comparison and uncertainty markers"
+        ],
+        "physicalAndPoliticalLimits": [
+          "Elyrath fell after eleven winters of coalition attrition, with river-captain Orren of the Low Fords among the leaders. No exact casualty total or supernatural mechanism is added."
+        ],
+        "sourceReferences": [
+          "WORLD_ATLAS_SEVEN_EMPIRES.md",
+          "black_warrant_godot/data/locations.json"
+        ]
+      },
+      {
+        "id": "bitterglass_custody_gallery",
+        "name": "Bitterglass Custody Gallery",
+        "settlementId": "",
+        "linkedSettlementIds": [],
+        "classification": "historical_subsite",
+        "architecturalThesis": "A walled-off upper stone gallery within the existing, flooded Bitterglass Mine, associated with Bitterglass House of Custody. It is a historical custody subsite, not a separately mapped prison.",
+        "visualIdentity": "Cold damp stone, worn limewash, corroded iron, mine-water staining, constrained ventilation, narrow service stairs and the boundary between former workings and the custody enclosure.",
+        "historicalLayers": [
+          "Original mine workings",
+          "Later closure and flooding of lower passages",
+          "Construction of the upper walled custody gallery",
+          "Use within the wider historical custody apparatus",
+          "Fragmentary records preserved through the Field Names Ledger"
+        ],
+        "architecture": [
+          "Upper walled gallery",
+          "Inspection corridor",
+          "Restricted record room",
+          "Service stair",
+          "Flooded lower workings beyond the sealed boundary"
+        ],
+        "districts": [],
+        "institutions": [
+          "Historical custody command under Lord Marshal Bastian Harrow",
+          "Custody-transfer and record apparatus",
+          "No independent present-day office"
+        ],
+        "strategicDependencies": [
+          "Physical limits of existing mine",
+          "Fragmentary Field Names Ledger",
+          "Custody-transfer provenance",
+          "No registered Deep Reach entrance"
+        ],
+        "gameplayConnections": [
+          "Historical site reference in Royal Archive",
+          "Evidence provenance and custody history",
+          "Reference to Elira's surviving records"
+        ],
+        "physicalAndPoliticalLimits": [
+          "No new settlement, pin, entrance, route or Deep Reach connection. The wagoner's identity and exact route remain unresolved; Elira's exact transfer site and death date remain unestablished. Not an active Day-1 prison."
+        ],
+        "sourceReferences": [
+          "ELDAR_GARAMOV_CANON.md",
+          "docs/GARAMOV_SECOND_FOUNDING_CANON.md",
+          "WORLD_ATLAS_SEVEN_EMPIRES.md"
+        ]
+      },
+      {
+        "id": "blackfen",
+        "name": "Blackfen — The Marsh Gate",
+        "settlementId": "blackfen",
+        "linkedSettlementIds": [],
+        "classification": "wetland_crossing_city",
+        "architecturalThesis": "A regional wetland settlement whose strategic value lies in a reliable bridge, surveyed causeway, local channel knowledge, toll administration and the communities that keep the crossing usable.",
+        "visualIdentity": "Dark peat, black basalt, raised stone causeways, reed channels, timber walkways, low flood-resistant roofs and fog-signal towers.",
+        "historicalLayers": [
+          "Natural crossing and early causeway use",
+          "Bridge and twin watchtower construction",
+          "Toll bar and sounding-post administration",
+          "Later repair and channel-survey records"
+        ],
+        "architecture": [
+          "Fortified stone bridge",
+          "Twin Basalt Watchtowers at Moat Ashcombe",
+          "Grand Sounding-Post",
+          "Raised causeways",
+          "Reed-channel ferry approaches",
+          "Survey stakes and raised stores"
+        ],
+        "districts": [
+          "Bridge Ward",
+          "Causeway Bar precinct",
+          "Reedworkers' Rows",
+          "Raised Market",
+          "Moat Ashcombe approach"
+        ],
+        "institutions": [
+          "Baroness Ashcombe's local authority",
+          "Toll and bridge maintenance clerks",
+          "Sounding-post watch",
+          "Ferry and channel keepers"
+        ],
+        "strategicDependencies": [
+          "Water levels and channel shifts",
+          "Bridge load and repair state",
+          "Traffic from Goldmere, Valedorn and Ironvale",
+          "Local toll rights and jurisdiction"
+        ],
+        "gameplayConnections": [
+          "Crossing status and road delay",
+          "Causeway maintenance pressure",
+          "Fog-code signal reliability",
+          "Local guide and ferry knowledge"
+        ],
+        "physicalAndPoliticalLimits": [
+          "Blackfen is not a mobile city and its watch system is not supernatural. The Grand Sounding-Post uses agreed horn codes. The Twin Basalt Watchtowers delay movement but cannot defeat any number of attackers."
+        ],
+        "sourceReferences": [
+          "WORLD_ATLAS_SEVEN_EMPIRES.md",
+          "WORLD_GUIDE.md",
+          "black_warrant_godot/data/locations.json"
+        ]
+      },
+      {
+        "id": "ordu_tengir",
+        "name": "Ordu-Tengir — The Seasonal Assembly",
+        "settlementId": "ordu_tengir",
+        "linkedSettlementIds": [],
+        "classification": "seasonal_steppe_assembly",
+        "architecturalThesis": "A recognised seasonal assembly ground, not the permanent residence of a stationary court. Its permanent core supports a changing network of camps, markets, wells, caravan yards and political gatherings.",
+        "visualIdentity": "Weathered timber, felt pavilions, carved standards, horse grounds, a stone gnomon, open horizon lines and temporary structures arranged according to seasonal movement.",
+        "historicalLayers": [
+          "Recognised assembly ground and fixed wells",
+          "Construction of the Sun-Dial Citadel and record precinct",
+          "Seasonal caravan and market expansions",
+          "Successive clan assembly layouts and mobile court arrangements"
+        ],
+        "architecture": [
+          "Sun-Dial Citadel",
+          "Gate of the Unbroken Horizon",
+          "Permanent well yards",
+          "Seasonal assembly ground",
+          "Caravan and remount compounds",
+          "Temporary diplomatic pavilion fields"
+        ],
+        "districts": [
+          "Permanent Citadel precinct",
+          "Horse assembly grounds",
+          "Caravan market fields",
+          "Seasonal clan camps",
+          "Veterinary and remount yards"
+        ],
+        "institutions": [
+          "Great Khan's mobile court",
+          "Seasonal assembly",
+          "Well-keepers and water recorders",
+          "Clan councils",
+          "Caravan and remount stewards"
+        ],
+        "strategicDependencies": [
+          "Seasonal pasture",
+          "Water point capacity",
+          "Remount fitness",
+          "Caravan security",
+          "Clan consent and mobile court logistics"
+        ],
+        "gameplayConnections": [
+          "Seasonal camp footprint and service capacity",
+          "Herd, remount and water records",
+          "Assembly attendance provenance",
+          "Caravan and seasonal movement"
+        ],
+        "physicalAndPoliticalLimits": [
+          "No single fixed nomad capital, uniform tribe or invented permanent border. The Great Khan's court remains mobile; clan observances remain diverse."
+        ],
+        "sourceReferences": [
+          "WORLD_ATLAS_SEVEN_EMPIRES.md",
+          "WORLD_GUIDE.md",
+          "black_warrant_godot/data/civilization_atlas.json"
+        ]
+      },
+      {
+        "id": "the_monolith",
+        "name": "The Monolith — The Thousand-Foot Ice Rampart",
+        "settlementId": "the_monolith",
+        "linkedSettlementIds": [],
+        "classification": "glacial_frontier_rampart",
+        "architecturalThesis": "The 300-mile northern defence is centred on a principal solid-ice wall whose sheer central escarpment rises 1,000 feet. The engineered wall body is solid glacial ice throughout, with no masonry core. Its ends and lower transitions tie into natural glaciers, ridges and bedrock anchor sectors.",
+        "visualIdentity": "An immense blue-white ice face, pressure-banded layers, wind-carved shoulders, repaired cold-bond seams, cut observation positions and small human-scale forts set against a vast frozen escarpment.",
+        "historicalLayers": [
+          "Natural glacial foundation and earliest surveyed anchor lines",
+          "Generational glacial accretion and consolidation of the principal ice face",
+          "Cut observation and maintenance galleries",
+          "Later repair campaigns, beacon works and sector fortification",
+          "Modern inspection, crack mapping and winter logistics"
+        ],
+        "architecture": [
+          "One-thousand-foot principal ice escarpment",
+          "Naturally supported ice shoulders",
+          "Crest observation corridor",
+          "Protected inspection and maintenance galleries",
+          "Limited ice-gate passages",
+          "Bedrock and glacier anchor stations",
+          "Rear supply belt and existing anchor forts"
+        ],
+        "districts": [
+          "Western Anchor: Frostspire Bastion",
+          "Central Command: The Monolith",
+          "Eastern Anchor: Greysea Watch"
+        ],
+        "institutions": [
+          "Garam northern command",
+          "Lord Commander's sector authority",
+          "Existing watch-station and beacon procedures",
+          "Engineering and repair crews",
+          "Medical, supply and garrison administration"
+        ],
+        "strategicDependencies": [
+          "Glacial creep and fracture propagation",
+          "Thermal exposure and meltwater refreezing",
+          "Avalanche and snow load",
+          "Food, fuel, timber, medicine and repair labour",
+          "Garrison rotation and signal reliability"
+        ],
+        "gameplayConnections": [
+          "Existing 3,200 registered garrison and 14,000 settlement population remain unchanged",
+          "Structural inspection, crack and repair status",
+          "Watch readiness and beacon reliability",
+          "Winter logistics and route interruption",
+          "Sector-level maintenance needs"
+        ],
+        "physicalAndPoliticalLimits": [
+          "The 1,000-foot figure describes the principal escarpment, not a uniform height for every mile of the 300-mile line. The structural wall itself is solid glacial ice; natural bedrock and existing glaciers anchor it. Ice creeps, cracks and melts under heat. No magic, masonry core, invulnerability or new troop establishment."
+        ],
+        "sourceReferences": [
+          "AGENTS.md",
+          "WORLD_ATLAS_SEVEN_EMPIRES.md",
+          "black_warrant_godot/data/locations.json"
+        ]
+      },
+      {
+        "id": "northern_crown_corridor",
+        "name": "The Northern Crown Corridor",
+        "settlementId": "",
+        "linkedSettlementIds": [
+          "rimegard",
+          "blackthorne_keep",
+          "valedorn_city",
+          "blackfen",
+          "goldmere",
+          "palehorn_crossing",
+          "crownbridge",
+          "kings_reach_port"
+        ],
+        "classification": "continental_transport_network",
+        "architecturalThesis": "A schematic continental route system linking the Garam capital, the protected Domain, Blackthorne Keep, Valedorn, Blackfen and Goldmere. It is a family of roads and crossings rather than one uniform paved highway.",
+        "visualIdentity": "Changing road surfaces, milestones, bridge towers, mountain shelters, marsh causeways, market yards, customs gates and region-specific inns.",
+        "historicalLayers": [
+          "Older regional tracks and inherited bridge rights",
+          "Royal road and mileage standards",
+          "Military road improvements and customs offices",
+          "Later diversions, bridge repairs and settlement growth"
+        ],
+        "architecture": [
+          "Main royal road",
+          "Existing mountain and military branches",
+          "Fortified bridge crossings",
+          "Palehorn customs gate",
+          "Crownbridge and Milepost Zero",
+          "King's Reach river-port depot",
+          "Waystation, inn, stable and relay infrastructure"
+        ],
+        "districts": [],
+        "institutions": [
+          "Local road and bridge authorities",
+          "Customs and toll offices",
+          "Caravan and freight operators",
+          "Courier and signal relays",
+          "Garrison patrols within existing jurisdictions"
+        ],
+        "strategicDependencies": [
+          "Weather and road condition",
+          "Fodder, rest and wagon capacity",
+          "Bridge load and ferry availability",
+          "Toll and lawful passage",
+          "Food and depot supply",
+          "Information delay and dispatch custody"
+        ],
+        "gameplayConnections": [
+          "Existing A* route network and travel estimates",
+          "Current road condition and route restrictions",
+          "Customs delays and crossing capacity",
+          "Courier and supply dependencies"
+        ],
+        "physicalAndPoliticalLimits": [
+          "Route concepts remain schematic until surveyed. No new corridor edge, automatic passage right, settlement or measured travel time is created by this register."
+        ],
+        "sourceReferences": [
+          "WORLD_ATLAS_SEVEN_EMPIRES.md",
+          "WORLD_GUIDE.md",
+          "docs/WORLD_GEOGRAPHY_SOURCE_OF_TRUTH.md"
+        ]
+      },
+      {
+        "id": "blackthorne_keep",
+        "name": "Blackthorne Keep — The Compact Stronghold",
+        "settlementId": "blackthorne_keep",
+        "linkedSettlementIds": [],
+        "classification": "mountain_sovereign_keep",
+        "architecturalThesis": "An ancestral stone stronghold and sovereign seat whose power derives from layered defence, compact law, audited stores and the physical separation of Keep, Ward and external approaches.",
+        "visualIdentity": "Dark mountain stone, steep roofs, iron-bound gates, winter courtyards, carved heraldry and practical domestic halls.",
+        "historicalLayers": [
+          "Maelor's founding settlement and original Compact",
+          "Later Crown occupation and administrative damage",
+          "Eldar's restoration and Second Garamov Compact",
+          "Modern household, Academy and defensive works"
+        ],
+        "architecture": [
+          "Layered gates and courts",
+          "Great Hall and household quarters",
+          "Archive, mint and treasury precincts",
+          "Keep infirmary and granary system",
+          "Black Banner and territorial-security facilities"
+        ],
+        "districts": [
+          "Keep precinct",
+          "Blackthorne Ward",
+          "Black Banner Bastion",
+          "Archive and Mint approaches"
+        ],
+        "institutions": [
+          "Household administration",
+          "Compact courts",
+          "Black Banner command",
+          "Separate Domain territorial security",
+          "Academy and civic services"
+        ],
+        "strategicDependencies": [
+          "Food, medicine and fuel",
+          "Closed frontier and lawful external exchange",
+          "Domain road, survey and security systems"
+        ],
+        "gameplayConnections": [
+          "Existing keep and settlement systems; no new troop counts or entry rights"
+        ],
+        "physicalAndPoliticalLimits": [
+          "The Domain remains an 18,240 km² protected jurisdiction inside Garam, not an eighth empire. Keep and Ward remain distinct settlement identities where recorded."
+        ],
+        "sourceReferences": [
+          "ELDAR_GARAMOV_CANON.md",
+          "WORLD_ATLAS_SEVEN_EMPIRES.md",
+          "AGENTS.md"
+        ]
+      },
+      {
+        "id": "rimegard",
+        "name": "Rimegard — The Northern Imperial Seat",
+        "settlementId": "rimegard",
+        "linkedSettlementIds": [],
+        "classification": "northern_imperial_capital",
+        "architecturalThesis": "Garam's imperial capital, distinct from the autonomous Garamov Domain. Its architecture expresses imperial administration, winter logistics and King Rovan III's authority.",
+        "visualIdentity": "Snow-dark timber, granite courts, steep roofs, covered store ramps, guarded storehouses and a monumental but practical imperial hall.",
+        "historicalLayers": [
+          "Northern royal foundations",
+          "Expansion of imperial store and court compounds",
+          "Later supply and military administration works"
+        ],
+        "architecture": [
+          "Imperial hall",
+          "Granary courts",
+          "Timber freight incline",
+          "Military and customs precincts"
+        ],
+        "districts": [
+          "Royal court precinct",
+          "Granary and timber yards",
+          "Imperial barracks approaches"
+        ],
+        "institutions": [
+          "King Rovan III's imperial administration",
+          "Grand Constable and Garam army command",
+          "Treasury and supply offices"
+        ],
+        "strategicDependencies": [
+          "Winter supplies, timber, ore, roads and separate Domain jurisdiction"
+        ],
+        "gameplayConnections": [
+          "Imperial supply and muster context without changing army register"
+        ],
+        "physicalAndPoliticalLimits": [
+          "Rovan's imperial army remains distinct from Eldar's Black Banner and the Domain's 700 permanent security personnel."
+        ],
+        "sourceReferences": [
+          "WORLD_ATLAS_SEVEN_EMPIRES.md",
+          "WORLD_GUIDE.md"
+        ]
+      },
+      {
+        "id": "ironvale",
+        "name": "Ironvale — The Furnace City",
+        "settlementId": "ironvale",
+        "linkedSettlementIds": [],
+        "classification": "industrial_foundry_city",
+        "architecturalThesis": "A resource and industrial centre whose influence rests on smelted iron, water power, skilled labour, charcoal, ore quality and finished-goods delivery.",
+        "visualIdentity": "Dark iron, basalt, water channels, furnace stacks, hammer halls, timber hoists and soot-marked stone.",
+        "historicalLayers": [
+          "Mine and water-powered workshop foundations",
+          "Foundry expansion and armour-repair specialisation",
+          "Later supply links to military and road infrastructure"
+        ],
+        "architecture": [
+          "Furnace Sluice",
+          "Water-powered bellows",
+          "Trip-hammer halls",
+          "Ore yards and repair workshops",
+          "Finished-goods inspection court"
+        ],
+        "districts": [
+          "Foundry Row",
+          "Ore and charcoal yards",
+          "Armour repair court"
+        ],
+        "institutions": [
+          "Lord Oswin Ironholt's local and Electoral responsibilities",
+          "Foundry and mining guilds",
+          "Skilled foremen and inspection officers"
+        ],
+        "strategicDependencies": [
+          "Ore and charcoal",
+          "Water power",
+          "Skilled labour",
+          "Transport and payment",
+          "Military and civilian repair demand"
+        ],
+        "gameplayConnections": [
+          "Production bottlenecks and delivery reconciliation through existing records"
+        ],
+        "physicalAndPoliticalLimits": [
+          "No limitless ore or fuel, instant manufacture or automatic field-army supply. Electoral authority does not create military command."
+        ],
+        "sourceReferences": [
+          "WORLD_ATLAS_SEVEN_EMPIRES.md",
+          "WORLD_GUIDE.md"
+        ]
+      },
+      {
+        "id": "krakens_reach",
+        "name": "Kraken's Reach — The Iron Harbour",
+        "settlementId": "krakens_reach",
+        "linkedSettlementIds": [],
+        "classification": "maritime_capital",
+        "architecturalThesis": "A maritime capital and safe harbour whose power depends on pilotage, ship repair, harbour depth, breakwater maintenance, naval command and commercial shipping.",
+        "visualIdentity": "Dark sea basalt, iron lighthouse, slate roofs, breakwater stone, raised harbour works and visible shipyard rigging.",
+        "historicalLayers": [
+          "Old harbour and anchorage works",
+          "Sea-wall and Iron Boom construction",
+          "Shipyard and maritime administration expansion"
+        ],
+        "architecture": [
+          "Sea-Wall",
+          "Iron Boom",
+          "Iron lighthouse",
+          "Safe harbour approaches",
+          "Ship repair and store quays"
+        ],
+        "districts": [
+          "Harbour Ward",
+          "Shipwrights' Quarter",
+          "Admiralty precinct"
+        ],
+        "institutions": [
+          "Sea-Empress and naval command",
+          "Harbour pilots and customs",
+          "Shipwrights and cargo factors"
+        ],
+        "strategicDependencies": [
+          "Harbour depth and storm exposure",
+          "Vessel repair and crew",
+          "Sea lanes, supplies and cargo contracts"
+        ],
+        "gameplayConnections": [
+          "Harbour access, fleet readiness and lawful commercial operations"
+        ],
+        "physicalAndPoliticalLimits": [
+          "Goldmere may influence grain cargo contracts but does not become a maritime empire. Commercial vessels remain distinct from registered military craft."
+        ],
+        "sourceReferences": [
+          "WORLD_ATLAS_SEVEN_EMPIRES.md",
+          "WORLD_GUIDE.md"
+        ]
+      },
+      {
+        "id": "silvercross",
+        "name": "Silvercross — The Chartered Vault-Citadel",
+        "settlementId": "silvercross",
+        "linkedSettlementIds": [],
+        "classification": "neutral_chartered_capital",
+        "architecturalThesis": "A Veyrmark capital whose influence derives from chartered neutrality, secure deposits, bridge tolls, documentary custody and safe-conduct law.",
+        "visualIdentity": "Copper dome, stone vault-citadel, guarded bridge, controlled public square and measured commercial ornament.",
+        "historicalLayers": [
+          "Original chartered vault and bridge foundations",
+          "Expansion of custody and commercial record houses",
+          "Later neutral safe-conduct administration"
+        ],
+        "architecture": [
+          "Vault-citadel",
+          "Bridge toll-house",
+          "Copper dome",
+          "Chartered market court"
+        ],
+        "districts": [
+          "Vault precinct",
+          "Bridge Ward",
+          "Merchant courts"
+        ],
+        "institutions": [
+          "Grand Duke Othmar's administration",
+          "Chartered financial custodians",
+          "Safe-conduct and commercial offices"
+        ],
+        "strategicDependencies": [
+          "Veyrmark charter and neutrality terms",
+          "Custody of assets and records",
+          "Bridge traffic and lawful passage"
+        ],
+        "gameplayConnections": [
+          "Financial and safe-conduct references without overriding treaty eligibility"
+        ],
+        "physicalAndPoliticalLimits": [
+          "Silvercross remains the Veyrmark capital. It is not absorbed into Goldmere or granted an independent banking monopoly."
+        ],
+        "sourceReferences": [
+          "WORLD_ATLAS_SEVEN_EMPIRES.md",
+          "WORLD_GUIDE.md"
+        ]
+      },
+      {
+        "id": "thornhall",
+        "name": "Thornhall — The Forest Crown Seat",
+        "settlementId": "thornhall",
+        "linkedSettlementIds": [],
+        "classification": "woodland_imperial_seat",
+        "architecturalThesis": "A forest empire's imperial seat whose built form is adapted to woodland resources, managed clearings, timber routes, charcoal, hunting rights and military movement through forest.",
+        "visualIdentity": "Deep timber, local stone, steep roofs, covered halls, timber yards and large clearings for assembly and supply.",
+        "historicalLayers": [
+          "Original forest clearing and timber hall",
+          "Imperial court and managed-wood expansion",
+          "Defensive woodland works and firebreak maintenance"
+        ],
+        "architecture": [
+          "Imperial hall",
+          "Timber and charcoal yards",
+          "Forest road gates",
+          "Charcoal trench and firebreak system"
+        ],
+        "districts": [
+          "Court clearing",
+          "Timber market",
+          "Road and charcoal ward"
+        ],
+        "institutions": [
+          "Empress Maelin Thornhart's administration",
+          "Forest wardens",
+          "Timber and charcoal authorities"
+        ],
+        "strategicDependencies": [
+          "Forest renewal and timber supply",
+          "Fire risk and wind",
+          "Road and river access",
+          "Hunting and customary land rights"
+        ],
+        "gameplayConnections": [
+          "Forest logistics and prepared-obstacle references"
+        ],
+        "physicalAndPoliticalLimits": [
+          "No instant underground fire weapon, impossible forest regrowth or new troop establishment."
+        ],
+        "sourceReferences": [
+          "WORLD_ATLAS_SEVEN_EMPIRES.md",
+          "WORLD_GUIDE.md"
+        ]
+      },
+      {
+        "id": "stags_leap",
+        "name": "Stag's Leap Keep — The Forest Muster Seat",
+        "settlementId": "stags_leap",
+        "linkedSettlementIds": [],
+        "classification": "forest_cliff_stronghold",
+        "architecturalThesis": "A forest stronghold whose strategic importance comes from elevated ground, woodland approaches, muster yards and control of routes through the Northern Deepwood.",
+        "visualIdentity": "Stone cliff foundations, dark timber towers, covered galleries, steep approaches and broad muster terraces.",
+        "historicalLayers": [
+          "Original defensive cliff works",
+          "Later muster and storage expansion",
+          "Repairs after forest-route pressure"
+        ],
+        "architecture": [
+          "Muster citadel",
+          "Woodland observation towers",
+          "Covered store yards",
+          "Forest road gates"
+        ],
+        "districts": [
+          "Upper keep",
+          "Muster terrace",
+          "Timber store court"
+        ],
+        "institutions": [
+          "Existing regional military command and local forest authority"
+        ],
+        "strategicDependencies": [
+          "Road access, timber, fodder, forest visibility and local levies"
+        ],
+        "gameplayConnections": [
+          "Muster and route references only; no new army, lord or battle is established."
+        ],
+        "physicalAndPoliticalLimits": [
+          "WORLD_GUIDE.md",
+          "black_warrant_godot/data/locations.json"
+        ]
+      }
+    ]
   }
 }
