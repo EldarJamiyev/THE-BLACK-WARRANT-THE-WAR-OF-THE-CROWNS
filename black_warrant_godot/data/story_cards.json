@@ -14066,8 +14066,8 @@
       "tier": "extended",
       "title": "The Architecture of Obligation",
       "type": "Historical Biography · Eleven Interconnected Past-History Collections · Pre-Campaign Retrospective",
-      "keys": "The Architecture of Obligation; Volume XCI; Valedorn; Lion Capital; Lumenhold; Falcrest; Goldmere; Tiravel; Blackfen; Ordu-Tengir; Monolith; Hollow Crown; Elyrath; Bitterglass; Northern Crown Corridor; architectural history; historical biography; pre-campaign past stories; material scarcity; physical limits; information provenance; zero supernatural",
-      "entry": "THE ARCHITECTURE OF OBLIGATION\nELEVEN INTERCONNECTED PAST-HISTORY COLLECTIONS · PRE-CAMPAIGN RETROSPECTIVE\n\nA public, read-only index for Volume XCI. The manuscript contains eleven retrospective collections connecting existing characters to the architecture, institutions, maintenance burdens and regional histories of Valedorn, Lumenhold, Falcrest, Goldmere, Tiravel, Blackfen, Ordu-Tengir, the Monolith, Hollow Crown, Elyrath, Bitterglass and the Northern Crown Corridor. The histories examine civic service, jurisdiction, sanctuary and charity, cliff engineering, grain-warrant accounting, river logistics, marsh tolls, mobile assembly, glacial-ice maintenance, archaeological provenance, custody records and continental transport.\n\nAll histories end before Campaign Day 1 · Late Autumn · 06:00. The collection creates no new character, settlement, coordinate, route, polity, office-holder, troop establishment, resource pool, relationship score, NPC memory, present-day scene, quest, mission, authored campaign event, dispatch, choice or save migration. Named districts and precincts are descriptive subareas. Bitterglass remains a historical subsite inside the existing flooded mine, not a mapped prison or Deep Reach entrance. The Monolith is a 300-mile northern defensive line centred on a principal 1,000-foot escarpment of solid glacial ice without a masonry core; ice creep, fracture, heat and maintenance remain physical constraints. Read-only retrospective reference.",
+      "keys": "The Architecture of Obligation; Volume XCI; Valedorn; Lion Capital; Lumenhold; Falcrest; Goldmere; Tiravel; Blackfen; Ordu-Tengir; Monolith; Hollow Crown; Elyrath; Bitterglass; Northern Crown Corridor; architectural history; historical biography; pre-campaign past stories; material scarcity; physical limits; information provenance; zero supernatural; Greybridge Bastion; Greybridge Great Western Span; Blackthorne Family Vault; Lion Throne; Crownward Inner Precinct; Cathedral of the First Light; Great Scriptorium; Quillspire Great Library; Gardens of the Golden Measure; Iron Boom; Iron Lighthouse; Northern Archipelago; Island of Exiles; Iron-Tide Fortress; Solis-Vane; Saint's Rest Abbey; Altai-Bazar; Aurevannis; landmark development charter; ADD; DEEPEN; ADAPT; REJECT",
+      "entry": "THE ARCHITECTURE OF OBLIGATION\nELEVEN INTERCONNECTED PAST-HISTORY COLLECTIONS · PRE-CAMPAIGN RETROSPECTIVE\n\nA public, read-only index for Volume XCI. The manuscript contains eleven retrospective collections connecting existing characters to the architecture, institutions, maintenance burdens and regional histories of Valedorn, Lumenhold, Falcrest, Goldmere, Tiravel, Blackfen, Ordu-Tengir, the Monolith, Hollow Crown, Elyrath, Bitterglass and the Northern Crown Corridor. The histories examine civic service, jurisdiction, sanctuary and charity, cliff engineering, grain-warrant accounting, river logistics, marsh tolls, mobile assembly, glacial-ice maintenance, archaeological provenance, custody records and continental transport.\n\nAll histories end before Campaign Day 1 · Late Autumn · 06:00. The collection creates no new character, settlement, coordinate, route, polity, office-holder, troop establishment, resource pool, relationship score, NPC memory, present-day scene, quest, mission, authored campaign event, dispatch, choice or save migration. Named districts and precincts are descriptive subareas. Bitterglass remains a historical subsite inside the existing flooded mine, not a mapped prison or Deep Reach entrance. The Monolith is a 300-mile northern defensive line centred on a principal 1,000-foot escarpment of solid glacial ice without a masonry core; ice creep, fracture, heat and maintenance remain physical constraints. Read-only retrospective reference.\n\nSUPPLEMENTAL LANDMARK HISTORIES\nThe existing eleven retrospective collections are supplemented by landmark design histories for Blackthorne Keep and its Family Vault, Greybridge Bastion, Valedorn's Crownward and Lion Throne, the Cathedral of the First Light, Lumenhold's Great Scriptorium, Quillspire Great Library, Silvercross, Kraken's Reach, Goldmere, and the Monolith's unverified northern research horizon. Eight additional architectural folios point only to existing settlements: Greybridge, Quillspire, Island of Exiles, Iron-Tide Fortress, Solis-Vane, Saint's Rest Abbey, Altai-Bazar and Aurevannis. The in-game folio exposes ADD, DEEPEN, ADAPT and REJECT design decisions as read-only blueprints, together with existing gameplay hooks and canon guardrails. The Northern Archipelago, possible isolated communities and prehistoric-fauna inspirations remain unverified; no species or contact community is established as a confirmed Day-1 fact. The programme creates no new settlement, route, character, office, troop, resource pool, NPC memory, campaign event or save migration.",
       "entityIds": [
         "isolde_valemont",
         "edwyn_marr",
@@ -14130,7 +14130,19 @@
         "elyrath_ruins",
         "crownbridge",
         "palehorn_crossing",
-        "kings_reach_port"
+        "kings_reach_port",
+        "blackthorne_keep",
+        "greybridge",
+        "silvercross",
+        "krakens_reach",
+        "ironvale",
+        "quillspire",
+        "island_of_exiles",
+        "iron_tide",
+        "solis_vane",
+        "saints_rest",
+        "altai_bazar",
+        "aurevannis"
       ],
       "recordKind": "historical-biography",
       "visibility": "public"

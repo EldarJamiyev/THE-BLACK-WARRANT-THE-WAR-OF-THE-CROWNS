@@ -218,8 +218,8 @@ for (const card of newAtlasCards) {
 // Architectural Atlas: existing locations only, with explicit physical boundaries.
 const architecturalAtlas = civilizationDoc.architecturalAtlas || {};
 const architecturalEntries = Array.isArray(architecturalAtlas.entries) ? architecturalAtlas.entries : [];
-if (architecturalAtlas.schemaVersion !== 1 || architecturalEntries.length < 18) {
-  fail(`Expected schema-v1 Architectural Atlas with at least 18 profiles, found ${architecturalEntries.length}`);
+if (architecturalAtlas.schemaVersion !== 1 || architecturalEntries.length < 27) {
+  fail(`Expected expanded schema-v1 Architectural Atlas with at least 27 profiles, found ${architecturalEntries.length}`);
 }
 const architecturalIds = new Set();
 for (const profile of architecturalEntries) {
@@ -261,6 +261,54 @@ if (!monolithSettlement || !/1,000-foot|1000-foot/i.test(String(monolithSettleme
   || !/solid glacial ice/i.test(String(monolithSettlement.summary || ''))) {
   fail('Monolith settlement description is not synchronized with its solid-ice design.');
 }
+
+const landmarkProgramIds = [
+  'blackthorne_keep', 'greybridge_bastion', 'hollow_crown_citadel', 'ordu_tengir',
+  'silvercross', 'valedorn_city', 'falcrest', 'goldmere', 'krakens_reach',
+  'the_monolith', 'lumenhold', 'quillspire', 'ironvale', 'rimegard',
+  'island_of_exiles', 'iron_tide', 'solis_vane', 'saints_rest_abbey',
+  'altai_bazar', 'aurevannis', 'thornhall', 'stags_leap',
+];
+if (landmarkProgramIds.length !== 22) fail('Expected 22 ten-axis flagship landmark charters.');
+for (const profileId of landmarkProgramIds) {
+  const profile = architecturalEntries.find((entry) => entry.id === profileId);
+  const program = profile?.landmarkProgram;
+  const decisions = program?.designDecisions || {};
+  if (!program || program.schemaVersion !== 1 || program.status !== 'DESIGN_BLUEPRINT_READ_ONLY'
+    || !program.signatureVisual || !program.historicalMeaning
+    || !Array.isArray(program.qualityAxes) || program.qualityAxes.length !== 10
+    || !String(program.implementationBoundary || '').includes('no save migration')) {
+    fail(`Landmark profile ${profileId} is missing its read-only ten-axis design charter.`);
+  }
+  for (const key of ['ADD', 'DEEPEN', 'ADAPT', 'REJECT']) {
+    if (!Array.isArray(decisions[key]) || !decisions[key].length) {
+      fail(`Landmark profile ${profileId} must define non-empty ${key} decisions.`);
+    }
+  }
+  if (!Array.isArray(program.existingGameplayHooks) || !program.existingGameplayHooks.length
+    || !Array.isArray(program.canonGuardrails) || !program.canonGuardrails.length) {
+    fail(`Landmark profile ${profileId} lacks existing gameplay hooks or canon guardrails.`);
+  }
+}
+const linkedArchitecturalProfiles = architecturalEntries.filter((entry) => Boolean(entry.settlementId));
+if (linkedArchitecturalProfiles.length !== 25) {
+  fail(`Expected 25 settlement-linked architectural profiles, found ${linkedArchitecturalProfiles.length}`);
+}
+const greybridgeSettlement = settlements.find((entry) => entry.id === 'greybridge');
+const greybridgeProfile = architecturalEntries.find((entry) => entry.id === 'greybridge_bastion');
+if (!greybridgeSettlement || greybridgeSettlement.architecturalProfileId !== 'greybridge_bastion'
+  || greybridgeProfile?.settlementId !== 'greybridge') {
+  fail('Greybridge architectural folio must link to the existing Greybridge settlement.');
+}
+const monolithLandmarkProgram = architecturalEntries.find((entry) => entry.id === 'the_monolith')?.landmarkProgram;
+const frontierResearch = monolithLandmarkProgram?.frontierResearch;
+if (!frontierResearch || frontierResearch.status !== 'UNVERIFIED_RESEARCH_DOSSIER'
+  || !/not established/i.test(String(frontierResearch.contactStatus || ''))
+  || !/No prehistoric species/i.test(String(frontierResearch.ecologicalStatus || ''))
+  || !Array.isArray(frontierResearch.evidenceGates) || !frontierResearch.evidenceGates.length) {
+  fail('Monolith northern research must remain explicitly unverified and evidence-gated.');
+}
+
 const bitterglassProfile = architecturalEntries.find((entry) => entry.id === 'bitterglass_custody_gallery');
 if (!bitterglassProfile || bitterglassProfile.settlementId || (bitterglassProfile.linkedSettlementIds || []).length) {
   fail('Bitterglass Custody Gallery must remain an unmapped historical subsite inside the existing flooded mine.');

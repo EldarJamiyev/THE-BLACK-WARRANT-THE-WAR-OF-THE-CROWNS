@@ -1,0 +1,96 @@
+# The Sovereign Landmark Development Charter
+
+**Status:** Implemented in the existing Architecture & Landmarks folio as read-only design blueprints.  
+**Scope:** Existing locations, architecture profiles, retrospective story material and their existing in-game presentation.  
+**Canon boundary:** No new settlement, route, polity, named character, office-holder, troop establishment, resource pool, relationship score, NPC memory, present-day campaign event, construction queue or save migration is created.
+
+## Objective
+
+Make the Black Warrant's principal landmarks more recognisable, historically layered, materially coherent and playable than the benchmark locations that informed the design discussion. "Ten times better" is treated as a ten-axis quality ambition, not a literal quantitative claim or permission to enlarge every structure.
+
+The ten axes are:
+
+1. Distant silhouette and immediate recognition.
+2. Monumentality grounded in real structure and scale.
+3. Documented historical layers and provenance.
+4. Distinctive cultural and political symbolism.
+5. Material identity and construction logic.
+6. Human use, work and everyday life.
+7. Institutional and jurisdictional meaning.
+8. Environmental exposure, deterioration and maintenance.
+9. Connection to existing playable systems.
+10. Memorable cinematic composition without copying another setting.
+
+## Decisions
+
+- **ADD:** A useful new design layer, historical interpretation, visual element or evidence-gated narrative opportunity.
+- **DEEPEN:** A feature already present in canon, the location registry or existing gameplay receives greater depth.
+- **ADAPT:** A useful architectural or narrative function is translated into an original, historically grounded Black Warrant equivalent.
+- **REJECT:** A copied, supernatural, unsupported or unnecessary feature is excluded.
+
+## Benchmark and design register
+
+| Black Warrant location / structure | GoT benchmark | Decision | Original design objective |
+|---|---|---|---|
+| Blackthorne Keep and Family Vault | Winterfell and the crypts | DEEPEN / ADD / ADAPT | A dark mountain sovereign seat whose architecture records the Three Hands, the Compacts and authenticated Garamov memory. Five proposed memorial chambers remain internal subareas. |
+| Greybridge Bastion | Highgarden and the Twins | ADD / DEEPEN / ADAPT | A single monumental bridge-fortress with differentiated bridgeheads, inspection sequence, timber-route obligations and restrained river terraces. |
+| Hollow Crown Citadel | Harrenhal | DEEPEN / ADD / ADAPT | A ruined fortress whose construction phases, reused masonry, finite stores and disputed records can be read archaeologically. |
+| Ordu-Tengir | Vaes Dothrak | DEEPEN / ADD / ADAPT | A permanent Sun-Dial Citadel and a changing seasonal assembly footprint, preserving the mobile court and diverse clan customs. |
+| Silvercross | Braavos and the Iron Bank | DEEPEN / ADD / ADAPT | A chartered neutral city where secure custody, records, bridge passage and safe conduct are visible in the architecture. No banking monopoly. |
+| Valedorn | King's Landing | DEEPEN / ADD / ADAPT | An original crimson-roofed river capital, with Crownward, municipal life, Seven Electors and the four-of-seven recognition system. |
+| Crownward and Lion Throne | Red Keep and Iron Throne | DEEPEN / ADD / ADAPT | A distinct royal precinct and high-backed lion-mane throne in dark stone and hammered bronze, symbolising duty and recognition rather than conquest. |
+| Cathedral of the First Light | Great Sept of Baelor | DEEPEN / ADD | A city-defining basilica with monumental processional approach, carved doors, cloisters and bell architecture. |
+| Lumenhold Great Scriptorium | Citadel at Oldtown | DEEPEN / ADD / ADAPT | A rigorous preservation and scholarly institution, separate from secular adjudication and from Blackthorne's Survey Archive. |
+| Quillspire Great Library | Citadel at Oldtown | ADD / DEEPEN / ADAPT | An imperial research and records city anchored by its existing Great Library, Chancery and Relay Hub. |
+| Goldmere and the Gardens of the Golden Measure | Highgarden and the Water Gardens | ADD / DEEPEN / ADAPT | Formal gardens, orchard avenues and water-rill terraces integrated with productive land, water accounting and grain logistics. |
+| Kraken's Reach, Iron Boom and Iron Lighthouse | Pyke, Lordsport, Blackwater chain and Hightower | DEEPEN / ADD / ADAPT | A basalt harbour city with natural sea-stack architecture, maintainable mechanical barrier and monumental iron-clad lighthouse. No prewritten naval battle. |
+| The Monolith and Northern Archipelago research horizon | The Wall, Castle Black, Shadow Tower and Eastwatch | DEEPEN / ADD / ADAPT | Preserve the 300-mile, 1,000-foot principal solid-ice escarpment; add an evidence-led unknown northern world, not magical threats or a monster catalogue. |
+| Island of Exiles | Dragonstone | ADAPT | Existing sea-cliff exile fortress and anchorage; no dragons, volcanic myth or copied dynasty. |
+| Iron-Tide Fortress | Storm's End | ADAPT | Existing strait checkpoint becomes a distinctive storm-exposed coastal fortress, with resilience earned through siting and maintenance. |
+| Solis-Vane | Sunspear | ADAPT | Existing southern granary becomes a warm-climate city of shaded courts and irrigation, with water use constrained by agriculture. |
+| Crownward Inner Precinct | Maegor's Holdfast | DEEPEN / ADAPT | Controlled-access royal subarea within the existing Crownward, not a new building node. |
+| Valedorn's Sootward, Tanners' Hollow and working wards | Flea Bottom | DEEPEN / ADAPT | Lived neighbourhoods, labour, housing, workshops, markets and sanitation; poverty is not decorative scenery. |
+| Saint's Rest Abbey | House of Black and White | ADAPT / REJECT | Quiet memorial, hospice, library and lawful custodial practices; no Faceless Men, supernatural identity exchange or ritual murder. |
+| Altai-Bazar | Qarth | DEEPEN / ADAPT | Existing permanent caravan city becomes a distinctive trade gateway with clan exchange yards and diplomatic market courts. |
+| Aurevannis | Meereen | DEEPEN / ADAPT | Existing ivory-stone imperial capital gains public-works identity without copied pyramids, slavery or harpy imagery. |
+| Cinderforge / Astapor | Astapor | REJECT | Do not create a slave-soldier production city. Preserve Cinderforge's established foundry and armory identity. |
+| Dragonpit / dragon lore | Dragonpit | REJECT | No dragon enclosure, surviving dragons or supernatural bestiary. |
+| The Dreadfort | The Dreadfort | REJECT | Do not create a torture-centred fortress identity merely to reproduce a villainous castle. |
+
+## In-game implementation
+
+The existing Foreign Crowns / Cultures & Faiths screen's Architecture & Landmarks tab now renders:
+
+- Existing settlement artwork where a registered `artPath` is available.
+- Existing population, garrison and polity data.
+- The ten-axis landmark design standard.
+- Separate ADD, DEEPEN, ADAPT and REJECT decision lists.
+- Existing gameplay hooks and canon guardrails.
+- Northern frontier research status and evidence gates for the Monolith.
+- Existing Locate actions focused on the existing strategic-map settlement.
+
+The displayed programme is explicitly `DESIGN_BLUEPRINT_READ_ONLY`. A proposed tower, gallery, garden, bridgehead or memorial is not represented as already constructed. The tab does not operate a new construction queue or create campaign state.
+
+## Story integration
+
+Volume XCI's eleven retrospective collections are retained. A supplemental landmark section deepens the history and design meaning of Blackthorne Keep, Greybridge, Valedorn, Lumenhold, Quillspire, Silvercross, Kraken's Reach, Goldmere and the Monolith. It does not create a new historical event, battle, character, route or post-opening campaign scene. The public read-only Archive record `ext_1137` remains linked to the same 44 existing dossier characters and now indexes the additional existing locations.
+
+## Northern frontier evidence policy
+
+The Monolith's 300-mile defensive line and principal 1,000-foot solid-glacial-ice escarpment remain unchanged. Its masonry core remains explicitly absent. Ice creep, fractures, thermal exposure, meltwater, avalanche load, supply and maintenance continue to constrain the wall.
+
+The Northern Archipelago is an unverified research horizon, not a new map feature. The possibility of communities that do not share a known continental language is not a confirmed Day-1 fact. Non-contact does not mean speechlessness or lack of culture. Reports must retain source, confidence, consent and information limits.
+
+The user's supplied prehistoric fauna roster is treated as an inspiration bank only. The programme does not establish living Earth fossil taxa, literal dinosaurs, megalodons, mosasaurs, plesiosaurs or giant pterosaurs. Any future original animal must be supported by a coherent habitat, food web, breeding range, population pressure and evidence chain. Fossils, oral accounts, second-hand reports and repeatable observations remain distinct evidence classes.
+
+## Protected invariants and acceptance criteria
+
+- Exactly 120 settlement records and 190 route edges remain.
+- The architecture atlas contains 27 profiles, with 25 links to existing settlement IDs.
+- Existing populations, garrisons, polity identities and the 134-character roster remain unchanged.
+- Valedorn remains a kingdom and High Capital; Garamov Domain remains inside Garam.
+- The Monolith remains solid glacial ice without a masonry core; its principal escarpment remains 1,000 feet within the 300-mile line.
+- Black Banner and Domain security establishments remain unchanged and separate.
+- The timeline still ends before Campaign Day 1 · Late Autumn · 06:00.
+- No new campaign state, NPC memory, mission engine, construction queue or save migration is added.
+- Node validation and Godot GUT coverage check all design decisions, profile links, existing world counts and the northern evidence boundary.
