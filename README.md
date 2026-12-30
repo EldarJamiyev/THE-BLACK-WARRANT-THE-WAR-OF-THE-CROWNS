@@ -19,6 +19,7 @@
 <a href="#start-the-game"><strong>START THE GAME</strong></a> &nbsp; · &nbsp;
 <a href="./docs/source-documents/The_Black_Warrant_The_War_of_the_Crowns.md"><strong>READ BOOK I</strong></a> &nbsp; · &nbsp;
 <a href="./docs/The_Black_Warrant_Imperial_Historical_Ledger_Pre_Day1.md"><strong>IMPERIAL HISTORICAL LEDGER</strong></a> &nbsp; · &nbsp;
+<a href="#ai-agent-token-saver-and-repository-quick-map"><strong>AI AGENT QUICK START</strong></a> &nbsp; · &nbsp;
 <a href="./STORY_GUIDE.md"><strong>STORY GUIDE</strong></a> &nbsp; · &nbsp;
 <a href="./CHARACTER_GUIDE.md"><strong>CHARACTERS</strong></a> &nbsp; · &nbsp;
 <a href="./WORLD_GUIDE.md"><strong>WORLD ATLAS</strong></a>
@@ -89,6 +90,96 @@ Its coverage includes the constitutional foundations and fall of Elyrath; the th
 **Treat it as an important required research stop before editing historical or worldbuilding material.** Preserve its evidence labels: canon-verified records, archival records, attributed testimony, provisional estimates, disputed entries and sealed records are not interchangeable. Do not silently convert a disputed claim, estimate, rumour or a witness's interpretation into established canon. The ledger's historical cutoff is **Campaign Day 1 · Late Autumn · 06:00**, when King Aldric III dies; the playable campaign begins at that boundary.
 
 The ledger's **1,111 archival story-card dockets** are a documentary archive count, not the current runtime story_cards.json count. The runtime dataset is separately listed in [Canonical data and source files](#canonical-data-and-source-files); use the committed JSON data when checking current in-game records and counts. The ledger is a historical source and continuity reference, not permission to overwrite binding project instructions, established canon invariants or current runtime state.
+
+## AI agent token-saver and repository quick map
+
+**Purpose:** let an AI agent find the correct owner file, inspect only the relevant context, make one focused change and verify it—without reading the entire repository or loading large assets and archives into context.
+
+### Fastest safe starting sequence
+
+1. **Read the rules first:** [`AGENTS.md`](./AGENTS.md) defines project and canon invariants; [`GEMINI.md`](./GEMINI.md) adds Godot, model-preservation and engineering constraints. Never create a competing `.antigravityrules` file.
+2. **Find the correct files:** [`AI_CONTEXT_INDEX.md`](./AI_CONTEXT_INDEX.md) contains the task-to-file map and feature-specific continuity notes. Search within it for the relevant feature; do not read the whole index by default.
+3. **Check the right canon:** use [`ELDAR_GARAMOV_CANON.md`](./ELDAR_GARAMOV_CANON.md), [`WORLD_ATLAS_SEVEN_EMPIRES.md`](./WORLD_ATLAS_SEVEN_EMPIRES.md), the [`Imperial Historical Ledger`](./docs/The_Black_Warrant_Imperial_Historical_Ledger_Pre_Day1.md), and the relevant focused file under [`docs/`](./docs/) or [`manuscript/`](./manuscript/). The ledger is the sourced pre-Day-1 historical cross-reference; preserve its evidence and uncertainty labels.
+4. **Load only 1–3 task skills:** use the skill router below and read only the selected skill files. Keep passive token-optimization guidance active.
+5. **Trace one vertical slice:** source history/canon → runtime data → owning system/state → UI or 3D presentation → regression test. Read only the functions, records and callers involved.
+6. **Verify the smallest relevant gates**, then run the full build when the change warrants it. Do not claim a test passed unless it was actually run.
+
+### Token-saving commands
+
+Run from the repository root:
+
+~~~bash
+# Route a task to the smallest relevant skill set (1–3 active skills).
+npm run route:skills -- --task "describe the exact task" --files black_warrant_godot/src/core/grand_strategy_engine.gd
+
+# Compact symbol map for root JavaScript / MJS tooling.
+npm run repo:map -- --symbol SymbolName
+npm run repo:map -- --filter validate
+
+# Focused repository checks.
+npm run lint
+npm run verify:canon
+npm run verify:3d
+npm run validate:character-chapters
+npm run validate:manuscript
+npm run release:check
+
+# Combined validation / release preflight.
+npm run build
+
+# Search for a Godot symbol without opening whole files (Git).
+git grep -n "symbol_name" -- black_warrant_godot/
+~~~
+
+**Important tool limits:** `repo:map` indexes the root `scripts/` JavaScript/MJS tooling; it does **not** index Godot GDScript under `black_warrant_godot/`. For GDScript, use `git grep`, the Godot editor's search, and the task map in `AI_CONTEXT_INDEX.md`. The skill router is a selector, not permission to load every skill: read only the 1–3 selected task skills plus passive token guidance.
+
+### Repository map — what owns what
+
+| Need / task | Start here | What it contains or controls |
+|---|---|---|
+| **Project laws and task routing** | [`AGENTS.md`](./AGENTS.md), [`GEMINI.md`](./GEMINI.md), [`AI_CONTEXT_INDEX.md`](./AI_CONTEXT_INDEX.md), [`.agents/skills/`](./.agents/skills/) | Hard invariants, Godot engineering rules, task-to-file pointers, focused skills and hooks. |
+| **Godot architecture / known pitfalls** | [`black_warrant_godot/ARCHITECTURE.md`](./black_warrant_godot/ARCHITECTURE.md), [`KNOWLEDGE_BASE.md`](./black_warrant_godot/KNOWLEDGE_BASE.md), [`VISUAL_STYLE.md`](./black_warrant_godot/VISUAL_STYLE.md), [`docs/SCENE_MAP.md`](./black_warrant_godot/docs/SCENE_MAP.md), [`docs/SIGNAL_GRAPH.md`](./black_warrant_godot/docs/SIGNAL_GRAPH.md) | Runtime structure, scene ownership, signal flow, visual contract and recorded engineering lessons. |
+| **Book I and historical prose** | [`manuscript/INDEX.md`](./manuscript/INDEX.md), [`manuscript/part-i/`](./manuscript/part-i/), [`docs/source-documents/`](./docs/source-documents/) | Manuscript navigation, Book I chapters and the complete source manuscript. |
+| **Character chapters and expanded stories** | [`manuscript/character-development/`](./manuscript/character-development/), especially `chapters/` and `expanded-journeys/` | Character viewpoint chapters, biographies, relationship histories, ensemble arcs and supplemental pre-campaign story cycles. |
+| **Eldar and household history** | [`manuscript/eldar-garamov/`](./manuscript/eldar-garamov/), [`docs/`](./docs/) | Eldar-focused biography, companion scenes, family history, combat evidence and supporting canon registers. |
+| **Playable character dossiers** | [`black_warrant_godot/data/characters.json`](./black_warrant_godot/data/characters.json), [`ui/screens/character_dossier_book.gd`](./black_warrant_godot/ui/screens/character_dossier_book.gd) | Structured in-game people, biographies, roles, attributes, relationship and Archive links; the dossier book renders them. |
+| **Playable Archive / story-card records** | [`black_warrant_godot/data/story_cards.json`](./black_warrant_godot/data/story_cards.json), [`ui/screens/sovereign_archive.gd`](./black_warrant_godot/ui/screens/sovereign_archive.gd) | Runtime searchable Archive records and their renderer. Historical prose is not automatically a playable quest or campaign event. |
+| **World map and location data** | [`black_warrant_godot/data/locations.json`](./black_warrant_godot/data/locations.json), [`scripts/world_3d.gd`](./black_warrant_godot/scripts/world_3d.gd), [`src/overworld/`](./black_warrant_godot/src/overworld/) | Polities, settlements, corridor data, campaign map presentation, travel, party movement and settlement markers. |
+| **Campaign state, laws, resources and saves** | [`scripts/campaign_state.gd`](./black_warrant_godot/scripts/campaign_state.gd), [`src/core/`](./black_warrant_godot/src/core/), [`src/strategy/`](./black_warrant_godot/src/strategy/) | Single-source campaign state, persistence, event signals, A* strategy engine, party management and save compatibility. |
+| **Polity and world simulation** | [`src/world_sim/`](./black_warrant_godot/src/world_sim/), [`src/core/grand_strategy_engine.gd`](./black_warrant_godot/src/core/grand_strategy_engine.gd) | Autonomous polity/economic/world simulation and the strategy orchestration layer. |
+| **Tactical battles and siege systems** | [`scripts/battle_3d.gd`](./black_warrant_godot/scripts/battle_3d.gd), [`src/battle/`](./black_warrant_godot/src/battle/), [`src/components/`](./black_warrant_godot/src/components/) | Battlefield orchestration, formations, morale, attack tokens, weapon sockets and pooled effects. |
+| **Duels and combat mechanics** | [`scripts/duel_3d.gd`](./black_warrant_godot/scripts/duel_3d.gd), [`src/combat/`](./black_warrant_godot/src/combat/), [`src/math/`](./black_warrant_godot/src/math/) | Directional melee, parry/bash, mounted and ranged controllers, viewmodel and transform math. |
+| **Walkable Keep and NPC interaction** | [`scripts/keep_3d.gd`](./black_warrant_godot/scripts/keep_3d.gd), [`src/entities/`](./black_warrant_godot/src/entities/), [`src/keep/`](./black_warrant_godot/src/keep/) | Third-person Keep, Eldar controller, court NPCs, interactables and Keep-specific systems. |
+| **Main UI, HUD and reusable widgets** | [`scripts/main_ui.gd`](./black_warrant_godot/scripts/main_ui.gd), [`ui/screens/`](./black_warrant_godot/ui/screens/), [`ui/hud/`](./black_warrant_godot/ui/hud/), [`ui/components/`](./black_warrant_godot/ui/components/), [`ui/theme/`](./black_warrant_godot/ui/theme/) | Screen coordination, Royal Court, dossiers, Archive, settlement/domain panels, campaign/battle/Keep HUDs, widgets and design tokens. |
+| **3D models and imported geometry** | [`black_warrant_godot/assets_3d/`](./black_warrant_godot/assets_3d/) | Godot-ready `.glb` assets and imported model resources. See the subfolders below before searching individual files. |
+| **3D model subfolders** | `assets_3d/settlements/` · `assets_3d/keep/` · `assets_3d/props/` · `assets_3d/parties/` · `assets_3d/mounts/` · `assets_3d/duel/` | Settlement/building models; Keep architecture and furnishings; world props; party/actor and mounted-party assets; mounts; duel arena and combat props. Root-level `.glb` files include major landmarks and environment assets. |
+| **Materials and visual effects** | [`black_warrant_godot/shaders/`](./black_warrant_godot/shaders/), [`assets_3d/`](./black_warrant_godot/assets_3d/) | Godot spatial shaders, terrain/water/armor/cloth materials, model textures and import metadata. |
+| **2D art, portraits and illustrations** | [`assets/art/`](./assets/art/) | `characters/`, `locations/`, `factions/`, `chronicle/`, `tactical/`, `thumbs/` and extended-art collections; manifests describe registered artwork. |
+| **Music, sound and voices** | [`assets/songs/`](./assets/songs/), [`assets/audio/`](./assets/audio/), [`scripts/audio_manager.gd`](./black_warrant_godot/scripts/audio_manager.gd), [`data/songs.json`](./black_warrant_godot/data/songs.json) | Music library, ambient loops, sound effects, voice clips, soundtrack registry and runtime audio routing. |
+| **Root automation / Blender / asset pipeline** | [`scripts/`](./scripts/), [`tools/`](./tools/) | Node validators, lint/build/release scripts, manuscript checks, 3D preparation, Blender bake/generation helpers, mesh/rig audits and QA utilities. |
+| **Tests and regression coverage** | [`black_warrant_godot/tests/`](./black_warrant_godot/tests/), [`.github/workflows/`](./.github/workflows/) | GUT tests for canon, stories, Archive/dossiers, combat, save migration, UI and strategy; CI workflows run repository gates. |
+| **Third-party addons and licences** | [`black_warrant_godot/addons/`](./black_warrant_godot/addons/), [`black_warrant_godot/ADDONS.md`](./black_warrant_godot/ADDONS.md), [`THIRD_PARTY_LICENSES.md`](./black_warrant_godot/THIRD_PARTY_LICENSES.md) | Pinned external Godot plugins and attribution/licence records. Avoid modifying vendored addons for ordinary game changes. |
+
+### Feature-specific file shortcuts
+
+- **Campaign world / terrain:** `black_warrant_godot/scripts/world_3d.gd` + `black_warrant_godot/shaders/world_terrain.gdshader` + `black_warrant_godot/src/overworld/` + `black_warrant_godot/data/locations.json`.
+- **Battle / formations / unit rigs:** `black_warrant_godot/scripts/battle_3d.gd` + `black_warrant_godot/src/battle/` + `black_warrant_godot/src/components/weapon_socket_rig.gd` + `black_warrant_godot/src/entities/rigged_soldier.gd`.
+- **Duel / player combat:** `black_warrant_godot/scripts/duel_3d.gd` + `black_warrant_godot/src/combat/` + `black_warrant_godot/src/math/`.
+- **Keep exploration / court NPCs:** `black_warrant_godot/scripts/keep_3d.gd` + `black_warrant_godot/src/entities/` + `black_warrant_godot/ui/hud/keep_hud.gd`.
+- **Court / dossier / Archive:** `black_warrant_godot/scripts/main_ui.gd` + `black_warrant_godot/ui/screens/royal_court.gd` + `black_warrant_godot/ui/screens/character_dossier_book.gd` + `black_warrant_godot/ui/screens/sovereign_archive.gd` + the corresponding JSON record.
+- **Campaign logic / diplomacy / saves:** `black_warrant_godot/scripts/campaign_state.gd` + `black_warrant_godot/src/core/grand_strategy_engine.gd` + focused `src/world_sim/` and `src/strategy/` modules + a matching test.
+- **Story to gameplay:** find the authoritative manuscript/ledger entry first; identify the existing character IDs, Archive IDs and state owner in the JSON/GDScript; reuse the existing renderer/dispatch/state path where appropriate; add a focused regression test. Do not assume a prose chapter automatically creates a playable event.
+- **Character or location model:** search filenames under `black_warrant_godot/assets_3d/` first, then inspect the scene/resource that loads the model. Keep existing canonical character GLBs, identities and textures intact unless the user explicitly authorizes changes.
+
+### Token discipline and safety rails
+
+- Do **not** bulk-read `black_warrant_godot/data/story_cards.json`, `characters.json`, the legacy root `adventure-USN2mtkSgpdm-story-cards-548.json`, all of `manuscript/`, or any binary `.glb` / `.blend` / texture files. Select the exact record, chapter, image or model path needed.
+- Prefer headings, search hits, symbol maps and focused line ranges (about 100–150 lines) over whole-file dumps. Read callers and tests only when they affect the change.
+- Treat `black_warrant_godot/data/` as runtime structured data; treat `manuscript/` and `docs/` as narrative/source documentation. A manuscript edit alone does not wire a story into gameplay.
+- Treat `black_warrant_godot/scripts/` as Godot runtime orchestration; `black_warrant_godot/src/` as modular game systems; root `scripts/` as repository tooling and asset pipeline—not game runtime code.
+- Counts repeated in prose documents can become stale. For current runtime counts or IDs, inspect the committed JSON and run the relevant validator instead of copying an older README, index or architecture figure.
+- Do not edit `project.godot` wholesale, alter save schema/version, replace canonical GLB skins, overwrite protected 2D art/audio, add dependencies or modify vendored addons without a directly relevant requirement and a verified plan.
+- Preserve the pre-Day-1 authored-story cutoff, all unresolved branches, player agency, character knowledge boundaries and existing canon. Never turn a disputed testimony, estimate or rumour into verified history by inference.
 
 ## The opening: Dawn Watch
 
