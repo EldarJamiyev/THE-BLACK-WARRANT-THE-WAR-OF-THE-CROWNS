@@ -2,6 +2,17 @@ extends RefCounted
 ## SandboxDailyTick — Daily economy/kingdom/cohesion/dynasty/siege tick, living world movement, encounters, and ordinary frontier dispatches.
 
 const _Chronicle := preload("res://src/core/campaign_modules/chronicle_ledger.gd")
+const _Logistics := preload("res://src/world_sim/supply_logistics_sim.gd")
+
+static func step_supply_logistics_preview(cs: Node, logistics: RefCounted) -> Dictionary:
+	return logistics.call(
+		"step_daily_logistics",
+		int(cs.campaign_day),
+		str(cs.season),
+		int(cs.black_banner_active),
+		cs.deep_reach_survey_pct as Array,
+		int(cs.watch_station_readiness)
+	) as Dictionary
 
 static func step_daily_ledgers(cs: Node) -> Dictionary:
 	var econ_res: Dictionary = cs.economy_sim.step_daily_economy(cs.is_winter) if cs.economy_sim != null else {}

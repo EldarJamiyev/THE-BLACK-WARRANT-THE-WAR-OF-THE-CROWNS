@@ -266,4 +266,22 @@ func _soak_mode(mode_id: String, culture_id: String) -> void:
 			"sha_before": sha_before.substr(0, 16),
 			"sha_after": sha_after.substr(0, 16)
 		})
+
+	# (7) Wave 9b Supply Logistics & Winter Granary Stress
+	var logi_cls: GDScript = load("res://src/world_sim/supply_logistics_sim.gd") as GDScript
+	if logi_cls != null:
+		var logi: RefCounted = logi_cls.new() as RefCounted
+		logi.call("reset_canonical", 1900)
+		var disp: Dictionary = logi.call("dispatch_supply_wagon", "blackthorne_keep", "frostgate", 80, 2, true) as Dictionary
+		var w_rep: Dictionary = {}
+		var logi_nan: int = 0
+		for d_i: int in range(30):
+			w_rep = logi.call("step_daily_logistics", 18 + d_i, "Deep Winter (Blackfrost)", int(camp.get("black_banner_active")), camp.get("deep_reach_survey_pct"), int(camp.get("watch_station_readiness"))) as Dictionary
+			if _is_bad_num(float(w_rep.get("granary_reserve_t", 0.0))) or _is_bad_num(float(w_rep.get("demand_t", 0.0))):
+				logi_nan += 1
+		var logi_snap: Dictionary = logi.call("serialize") as Dictionary
+		var logi_ok: bool = bool(disp.get("ok", false)) and logi_nan == 0 and int(logi.get("cumulative_delivered_t")) >= 80 and logi_snap.has("granary_reserve_t")
+		_record(mode_id, "supply_logistics_winter_stress", logi_ok,
+			"wagon_ok=%s, delivered_t=%d, reserve_t=%d, nan=%d" % [str(disp.get("ok", false)), int(logi.get("cumulative_delivered_t")), int(w_rep.get("granary_reserve_t", -1)), logi_nan],
+			{"delivered_t": int(logi.get("cumulative_delivered_t")), "reserve_t": int(w_rep.get("granary_reserve_t", -1)), "nan_count": logi_nan})
 	await process_frame
