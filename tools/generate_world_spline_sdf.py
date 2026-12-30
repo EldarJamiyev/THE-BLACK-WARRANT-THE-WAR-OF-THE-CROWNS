@@ -2,7 +2,8 @@
 """
 Generate smooth Catmull-Rom spline SDF map for The Black Warrant overworld.
 Reads the 190 corridors from black_warrant_godot/data/locations.json and bakes
-a 2048x1024 RGB PNG at black_warrant_godot/assets/textures/world_spline_sdf.png:
+a 4096x2048 RGB PNG (bilinear upsampled from 1024x512 chamfer SDF) at
+black_warrant_godot/assets/textures/world_spline_sdf.png:
   R = normalized distance to nearest Catmull-Rom road centerline (0 = centerline, 255 = >=18px away)
   G = smooth road surface mask (255 = paved road center, 0 = outside shoulder)
   B = settlement hub proximity mask (255 = hub center, 0 = >=12px away)
@@ -11,6 +12,7 @@ Zero external dependencies (pure Python 3 stdlib).
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
 import os
@@ -20,8 +22,8 @@ from pathlib import Path
 
 BASE_W = 1024
 BASE_H = 512
-OUT_W = 2048
-OUT_H = 1024
+OUT_W = 4096
+OUT_H = 2048
 MAX_DIST_PX = 18.0
 
 
@@ -157,6 +159,13 @@ def compute_chamfer_sdf(seed_mask: bytearray, w: int, h: int, max_dist: float) -
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Bake 4096x2048 Catmull-Rom corridor SDF PNG.")
+    parser.add_argument("--width", type=int, default=OUT_W)
+    parser.add_argument("--height", type=int, default=OUT_H)
+    args = parser.parse_args()
+    out_w = max(512, int(args.width))
+    out_h = max(256, int(args.height))
+
     repo_root = Path(__file__).resolve().parent.parent
     loc_path = repo_root / "black_warrant_godot" / "data" / "locations.json"
     out_path = repo_root / "black_warrant_godot" / "assets" / "textures" / "world_spline_sdf.png"
@@ -220,20 +229,22 @@ def main() -> None:
     road_dist = compute_chamfer_sdf(road_seed, BASE_W, BASE_H, MAX_DIST_PX)
     hub_dist = compute_chamfer_sdf(hub_seed, BASE_W, BASE_H, 12.0)
 
-    # Bilinear upsample 1024x512 -> 2048x1024 RGB PNG
+    # Bilinear upsample 1024x512 -> out_w x out_h RGB PNG (default 4096x2048)
     rgb_rows: list[bytes] = []
     inv_max = 1.0 / MAX_DIST_PX
     inv_hub = 1.0 / 12.0
-    for y in range(OUT_H):
-        fy = y * 0.5
+    scale_x = float(BASE_W - 1) / float(max(1, out_w - 1))
+    scale_y = float(BASE_H - 1) / float(max(1, out_h - 1))
+    for y in range(out_h):
+        fy = y * scale_y
         y0 = int(fy)
         y1 = min(BASE_H - 1, y0 + 1)
         ty = fy - y0
         row0 = y0 * BASE_W
         row1 = y1 * BASE_W
-        row_bytes = bytearray(OUT_W * 3)
-        for x in range(OUT_W):
-            fx = x * 0.5
+        row_bytes = bytearray(out_w * 3)
+        for x in range(out_w):
+            fx = x * scale_x
             x0 = int(fx)
             x1 = min(BASE_W - 1, x0 + 1)
             tx = fx - x0
@@ -251,7 +262,7 @@ def main() -> None:
             hd = (h00 * (1.0 - tx) + h10 * tx) * (1.0 - ty) + (h01 * (1.0 - tx) + h11 * tx) * ty
 
             r_norm = min(1.0, max(0.0, rd * inv_max))
-            # Smoothstep road mask (centerline <= 2.2px, feather out to 5.5px)
+            # Smoothstep road mask (centerline <= 1.5px, feather out to 5.5px)
             t_road = min(1.0, max(0.0, (5.5 - rd) / (5.5 - 1.5)))
             road_mask = t_road * t_road * (3.0 - 2.0 * t_road)
             hub_mask = 1.0 - min(1.0, max(0.0, hd * inv_hub))
@@ -262,8 +273,8 @@ def main() -> None:
             row_bytes[off + 2] = int(round(hub_mask * 255.0))
         rgb_rows.append(bytes(row_bytes))
 
-    write_png_rgb(out_path, OUT_W, OUT_H, rgb_rows)
-    print(f"Generated {out_path} ({OUT_W}x{OUT_H}, {out_path.stat().st_size} bytes, {len(routes)} corridors)")
+    write_png_rgb(out_path, out_w, out_h, rgb_rows)
+    print(f"Generated {out_path} ({out_w}x{out_h}, {out_path.stat().st_size} bytes, {len(routes)} corridors)")
 
 
 if __name__ == "__main__":
