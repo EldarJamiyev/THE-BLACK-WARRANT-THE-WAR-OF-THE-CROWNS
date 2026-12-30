@@ -188,17 +188,20 @@ function assertEldarNinetyNine(groupName, keys) {
 
 assertEldarNinetyNine('stats', expectedStatKeys);
 assertEldarNinetyNine('peakCanon', expectedPeakCanonKeys);
-assertEldarNinetyNine('dossierStats', expectedStatKeys);
+assertEldarNinetyNine('dossierStats', [...expectedStatKeys, 'intelligence']);
 
 // Evidence-calibrated editorial aptitude data: complete, bounded, and kept out of campaign simulation.
-const aptitudeKeys = ['honour', 'command', 'martial', 'diplomacy', 'intrigue', 'stewardship', 'resolve'];
+const aptitudeKeys = ['honour', 'command', 'martial', 'intelligence', 'diplomacy', 'intrigue', 'stewardship', 'resolve'];
 const aptitudeMethod = charsDoc.dossierStatMethodology;
-if (aptitudeMethod?.schemaVersion !== 2 || !String(aptitudeMethod.status || '').includes('not campaign-simulation inputs')) {
+if (!aptitudeMethod?.attributes?.intelligence?.measures || !/reasoning/.test(aptitudeMethod.attributes.intelligence.measures)) fail('Character dossier methodology must define Intelligence as a cognitive aptitude.');
+if (aptitudeMethod?.schemaVersion !== 3 || Number(aptitudeMethod.assessmentVersion) !== 3 || !String(aptitudeMethod.status || '').includes('not campaign-simulation inputs')) {
   fail('Character dossier aptitude methodology must be versioned and explicitly non-simulation.');
 }
 for (const character of chars) {
-  if (character.dossierStatsReassessmentVersion !== 2) fail(`Character ${character.id} was not included in the full v2 aptitude reassessment.`);
+  if (character.dossierStatsReassessmentVersion !== 3) fail(`Character ${character.id} was not included in the full v3 eight-aptitude reassessment.`);
   if (!character.dossierStats || !character.dossierStatsRationales) fail(`Character ${character.id} is missing its aptitude profile or explanations.`);
+  if (character.stats && Object.prototype.hasOwnProperty.call(character.stats, 'intelligence')) fail(`Character ${character.id} must keep Intelligence in dossierStats only, not campaign runtime stats.`);
+  if (Object.keys(character.dossierStats).length !== aptitudeKeys.length || Object.keys(character.dossierStatsRationales).length !== aptitudeKeys.length) fail(`Character ${character.id} must have exactly eight aptitude scores and explanations.`);
   if (!['source-backed', 'authored-development', 'identity-and-office-only'].includes(character.dossierStatsEvidenceClass)) {
     fail(`Character ${character.id} has no valid aptitude evidence class.`);
   }

@@ -225,7 +225,7 @@ func _build_columns() -> void:
 	rv.add_child(_stats_hb)
 
 	_stats_explain_btn = Button.new()
-	_stats_explain_btn.text = "WHY THESE SEVEN RATINGS?"
+	_stats_explain_btn.text = "WHY THESE EIGHT RATINGS?"
 	_stats_explain_btn.toggle_mode = true
 	_stats_explain_btn.custom_minimum_size = Vector2(0, 30)
 	_stats_explain_btn.toggled.connect(_set_stats_explanation_visible)
@@ -464,6 +464,7 @@ func select_character(ch: Dictionary) -> void:
 		["HONOUR", int(st.get("honour", 50)), "court", "honour"],
 		["COMMAND", int(st.get("command", 50)), "war_table", "command"],
 		["MARTIAL", int(st.get("martial", 50)), "host", "martial"],
+		["INTELLIGENCE", int(st.get("intelligence", 50)), "atlas", "intelligence"],
 		["DIPLOMACY", int(st.get("diplomacy", 50)), "diplomacy", "diplomacy"],
 		["INTRIGUE", int(st.get("intrigue", 50)), "chronicle", "intrigue"],
 		["STEWARDSHIP", int(st.get("stewardship", 50)), "treasury", "stewardship"],
@@ -513,19 +514,19 @@ func _build_stats_explanation_text(ch: Dictionary) -> String:
 	var rows: Array[String] = []
 	for pair: Array in [
 		["HONOUR", "honour"], ["COMMAND", "command"], ["MARTIAL", "martial"],
-		["DIPLOMACY", "diplomacy"], ["INTRIGUE", "intrigue"],
+		["INTELLIGENCE", "intelligence"], ["DIPLOMACY", "diplomacy"], ["INTRIGUE", "intrigue"],
 		["STEWARDSHIP", "stewardship"], ["RESOLVE", "resolve"]
 	]:
 		var key: String = str(pair[1])
 		rows.append("%s · %d/100\n%s" % [str(pair[0]), int(st.get(key, 50)), str(rationales.get(key, "No individual evidence note is recorded."))])
-	return "FULL-ROSTER REASSESSMENT · 134 CHARACTERS · SEVEN ATTRIBUTES. These editorial ratings are not campaign-simulation inputs. Each entry defines the measure, cites this character's record, explains the score, and states its confidence limit.\n\n" + "\n\n".join(rows)
+	return "FULL-ROSTER REASSESSMENT · 134 CHARACTERS · EIGHT ATTRIBUTES. These editorial ratings are not campaign-simulation inputs. Each entry defines the measure, cites this character's record, explains the score, and states its confidence limit.\n\n" + "\n\n".join(rows)
 
 
 func _set_stats_explanation_visible(expanded: bool) -> void:
 	if _stats_explain_box != null:
 		_stats_explain_box.visible = expanded
 	if _stats_explain_btn != null:
-		_stats_explain_btn.text = "HIDE SCORE EXPLANATIONS" if expanded else "WHY THESE SEVEN RATINGS?"
+		_stats_explain_btn.text = "HIDE SCORE EXPLANATIONS" if expanded else "WHY THESE EIGHT RATINGS?"
 
 
 func _grant_royal_favor() -> void:
