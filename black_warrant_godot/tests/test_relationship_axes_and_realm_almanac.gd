@@ -15,8 +15,8 @@ func test_relationship_axes_remain_directed_and_source_bounded() -> void:
 	assert_eq(engine.get_relationship_value(state, "eldar_garamov", "halvar_garamov", "trust"), -1, "The reverse direction must not inherit Halvar's values.")
 	assert_eq(engine.get_relationship_value(state, "togrul_garamov", "eldar_garamov", "loyalty"), 100)
 	assert_eq(engine.get_relationship_value(state, "togrul_garamov", "eldar_garamov", "affection"), -1, "Undocumented axes remain unrated.")
-	assert_eq(engine.get_relationship_value(state, "aliya_jamiyeva", "eldar_garamov", "affection"), 100)
-	assert_eq(engine.get_relationship_value(state, "eldar_garamov", "aliya_jamiyeva", "affection"), 100)
+	assert_eq(engine.get_relationship_value(state, "eldar_garamov", "aliya_jamiyeva", "affection"), -1, "A deeply loving marriage does not establish an unsupported numeric score.")
+	assert_eq(engine.get_relationship_value(state, "aliya_jamiyeva", "eldar_garamov", "affection"), -1, "The reverse direction is also unrated until a source supplies a numeric value.")
 
 	var changed: Dictionary = engine.adjust_relationship_value(
 		state, "halvar_garamov", "eldar_garamov", "respect", -4, 12,
