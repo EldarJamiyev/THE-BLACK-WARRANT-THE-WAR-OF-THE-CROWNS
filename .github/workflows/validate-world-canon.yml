@@ -48,6 +48,9 @@ jobs:
       - name: Run Dossier and Archive Integrity GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_dossier_archive_integrity.gd -gexit
+      - name: Run Valedorn Title Branding GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_title_branding.gd -gexit
       - name: Run Six Ledgers Beneath the Crown GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_six_ledgers_beneath_the_crown.gd -gexit
@@ -102,3 +105,26 @@ jobs:
       - name: Run Halvar Reckoning GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_halvar_reckoning.gd -gexit
+      - name: Run Directed Relationships and Realm Almanac GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_relationship_axes_and_realm_almanac.gd -gexit
+
+  validate_relationships_and_almanac:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Validate canonical vault and realm almanac
+        run: npm run verify:canon
+      - uses: chickensoft-games/setup-godot@v2
+        with:
+          version: '4.8.0'
+          use-dotnet: false
+      - name: Import Godot project for targeted regression
+        working-directory: black_warrant_godot
+        run: godot --headless --editor --quit
+      - name: Run directed relationships and realm almanac GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_relationship_axes_and_realm_almanac.gd -gexit

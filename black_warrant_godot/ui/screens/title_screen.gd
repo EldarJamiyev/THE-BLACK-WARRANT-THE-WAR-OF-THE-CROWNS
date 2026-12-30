@@ -8,6 +8,10 @@ signal continue_campaign_requested()
 signal open_archive_requested()
 signal exit_requested()
 
+const FRANCHISE_KICKER: String = "THE VALEDORN CHRONICLE · BOOK I"
+const PRIMARY_GAME_TITLE: String = "THE BLACK\nWARRANT"
+const OPENING_STORY_SUBTITLE: String = "THE WAR OF THE CROWNS"
+
 var _btn_continue: Button
 var _culture_opt: OptionButton = null
 
@@ -61,17 +65,17 @@ func _build_ui() -> void:
 	crest_row.add_child(ic)
 
 	var kicker := Label.new()
-	kicker.text = "HOUSE GARAMOV · THE VALEDORN CHRONICLE"
+	kicker.text = FRANCHISE_KICKER
 	UITokens.style_ui_label(kicker, 13, UITokens.BRASS_BRIGHT)
 	crest_row.add_child(kicker)
 
 	var h1 := Label.new()
-	h1.text = "THE BLACK\nWARRANT"
+	h1.text = PRIMARY_GAME_TITLE
 	UITokens.style_display_label(h1, 56, UITokens.IVORY)
 	vb.add_child(h1)
 
 	var sub := Label.new()
-	sub.text = "THE WAR OF THE CROWNS"
+	sub.text = OPENING_STORY_SUBTITLE
 	UITokens.style_display_label(sub, 19, UITokens.BRASS_BRIGHT)
 	vb.add_child(sub)
 
