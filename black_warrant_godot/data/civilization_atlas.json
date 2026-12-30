@@ -2546,6 +2546,18 @@
           "AGENTS.md",
           "WORLD_ATLAS_SEVEN_EMPIRES.md",
           "black_warrant_godot/data/locations.json"
+        ],
+        "wallHeightFeet": 1000,
+        "defensiveLineMiles": 300,
+        "wallMaterial": "solid glacial ice throughout the engineered wall body",
+        "wallBodyIsSolidIce": true,
+        "masonryCore": false,
+        "heightQualification": "The principal central escarpment reaches 1,000 feet; height varies where the ice joins natural glaciers, ridges and bedrock anchor sectors.",
+        "engineeringConstraints": [
+          "Glacial creep and sustained-load deformation",
+          "Fracture propagation and meltwater refreezing",
+          "Heat exposure and seasonal surface loss",
+          "Protected inspection, crack mapping and continual maintenance"
         ]
       },
       {
