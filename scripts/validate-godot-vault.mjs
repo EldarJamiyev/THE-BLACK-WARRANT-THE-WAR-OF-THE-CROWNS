@@ -89,6 +89,28 @@ assertEldarNinetyNine('stats', expectedStatKeys);
 assertEldarNinetyNine('peakCanon', expectedPeakCanonKeys);
 assertEldarNinetyNine('dossierStats', expectedStatKeys);
 
+// Evidence-calibrated editorial aptitude data: complete, bounded, and kept out of campaign simulation.
+const aptitudeKeys = ['honour', 'command', 'martial', 'diplomacy', 'intrigue', 'stewardship', 'resolve'];
+const aptitudeMethod = charsDoc.dossierStatMethodology;
+if (aptitudeMethod?.schemaVersion !== 1 || !String(aptitudeMethod.status || '').includes('not campaign')) {
+  fail('Character dossier aptitude methodology must be versioned and explicitly non-simulation.');
+}
+for (const character of chars) {
+  if (!character.dossierStats || !character.dossierStatsRationales) fail(`Character ${character.id} is missing its aptitude profile or explanations.`);
+  if (!['source-backed', 'authored-development', 'identity-and-office-only'].includes(character.dossierStatsEvidenceClass)) {
+    fail(`Character ${character.id} has no valid aptitude evidence class.`);
+  }
+  for (const key of aptitudeKeys) {
+    const value = Number(character.dossierStats[key]);
+    const rationale = String(character.dossierStatsRationales[key] || '');
+    if (!Number.isInteger(value) || value < 0 || value > 99) fail(`Character ${character.id} has an invalid ${key} aptitude score: ${character.dossierStats[key]}.`);
+    if (rationale.length < 90 || !rationale.startsWith(`${value}/100`)) fail(`Character ${character.id} needs a score-matched ${key} explanation.`);
+    if (character.dossierStatsEvidenceClass === 'identity-and-office-only' && (value !== 50 || !rationale.includes('unassessed baseline'))) {
+      fail(`Identity-and-office-only character ${character.id} must retain a transparent unassessed 50/100 baseline.`);
+    }
+  }
+}
+
 if (!String(charsDoc.eldarCanon || '').includes('99/100')) {
   fail('characters.json eldarCanon must describe Eldar at 99/100.');
 }
