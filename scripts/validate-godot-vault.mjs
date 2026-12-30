@@ -267,8 +267,9 @@ const landmarkProgramIds = [
   'silvercross', 'valedorn_city', 'falcrest', 'goldmere', 'krakens_reach',
   'the_monolith', 'lumenhold', 'quillspire', 'ironvale', 'rimegard',
   'island_of_exiles', 'iron_tide', 'solis_vane', 'saints_rest_abbey',
-  'altai_bazar', 'aurevannis',
+  'altai_bazar', 'aurevannis', 'thornhall', 'stags_leap',
 ];
+if (landmarkProgramIds.length !== 22) fail('Expected 22 ten-axis flagship landmark charters.');
 for (const profileId of landmarkProgramIds) {
   const profile = architecturalEntries.find((entry) => entry.id === profileId);
   const program = profile?.landmarkProgram;
