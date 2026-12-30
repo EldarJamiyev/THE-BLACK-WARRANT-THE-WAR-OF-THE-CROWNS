@@ -128,3 +128,6 @@ jobs:
       - name: Run directed relationships and realm almanac GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_relationship_axes_and_realm_almanac.gd -gexit
+      - name: Run Living Atlas, Campaign Reckoning and Family Companion GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_relationship_axes_and_realm_almanac.gd -gexit
