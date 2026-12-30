@@ -1943,7 +1943,14 @@
           "Hall of Crowns and Royal Archive",
           "Lion Court and public petition steps",
           "Cathedral of the First Light frontage",
-          "Great Weighing Court and river customs approaches"
+          "Great Weighing Court and river customs approaches",
+          "PROPOSED · A distinct Crownward Inner Precinct within the existing royal precinct, with controlled entrances, household courts, records, ceremonial halls and service access.",
+          "PROPOSED · A Lion Throne design with a high-backed sculptural lion-mane silhouette, dark stone, hammered bronze and a seven-radial constitutional motif.",
+          "PROPOSED · A Cathedral of the First Light visual programme: monumental processional approach, carved bronze doors, bell tower, cloisters and a luminous stone interior.",
+          "PROPOSED · A street-level district identity pass for Riverward, Sootward, Tanners' Hollow, Lantern Rows, Old Steps and Ashen Drainward.",
+          "PROPOSED · Crownward, Sevenfold Hall, Chamber of Recognition, Hall of Crowns, Royal Archive, Lion Court and Cathedral frontage.",
+          "PROPOSED · The city's civic services, markets, water, sanitation, food, municipal jurisdiction, Crown Guard coverage and river customs.",
+          "PROPOSED · The visual hierarchy between the royal precinct and the lived city; the palace must not consume the skyline or erase ordinary neighbourhoods."
         ],
         "districts": [
           "Crownward",
@@ -1979,7 +1986,10 @@
           "Market, grain, water and sanitation interfaces",
           "Royal and municipal jurisdiction display",
           "Crown Guard coverage and public-access boundaries",
-          "Archive authentication and lawful recognition reference"
+          "Archive authentication and lawful recognition reference",
+          "Existing Valedorn settlement record and strategic-map focus.",
+          "Existing five-claimant succession context, Seven Electors and four-of-seven recognition requirement.",
+          "Existing Royal Archive, civic and municipal jurisdiction references and current campaign event systems."
         ],
         "physicalAndPoliticalLimits": [
           "The twelve precinct names are descriptive districts inside existing Valedorn, not new settlements or population claims. No new Elector, constitutional instrument or automatic succession outcome is created."
@@ -1988,8 +1998,60 @@
           "AGENTS.md",
           "WORLD_ATLAS_SEVEN_EMPIRES.md",
           "WORLD_GUIDE.md",
-          "black_warrant_godot/data/locations.json"
-        ]
+          "black_warrant_godot/data/locations.json",
+          "docs/SOVEREIGN_LANDMARK_DEVELOPMENT_CHARTER.md"
+        ],
+        "landmarkProgram": {
+          "schemaVersion": 1,
+          "status": "DESIGN_BLUEPRINT_READ_ONLY",
+          "priority": "FLAGSHIP",
+          "qualityAxes": [
+            "Distant silhouette and immediate recognition",
+            "Monumentality grounded in real structure and scale",
+            "Documented historical layers and provenance",
+            "Distinctive cultural and political symbolism",
+            "Material identity and construction logic",
+            "Human use, work and everyday life",
+            "Institutional and jurisdictional meaning",
+            "Environmental exposure, deterioration and maintenance",
+            "Connection to existing playable systems",
+            "Memorable cinematic composition without copying another setting"
+          ],
+          "signatureVisual": "A recognisable river capital of crimson rooflines, pale river stone, dark oak and restrained bronze, with an elevated Crownward, monumental cathedral and descending civic terraces.",
+          "historicalMeaning": "Valedorn is the High Capital and a kingdom, not an eighth empire. Its skyline expresses the Crown, the Seven Electoral offices, chartered municipalities, courts, trade and ordinary labour as distinct but interdependent powers.",
+          "designDecisions": {
+            "ADD": [
+              "A distinct Crownward Inner Precinct within the existing royal precinct, with controlled entrances, household courts, records, ceremonial halls and service access.",
+              "A Lion Throne design with a high-backed sculptural lion-mane silhouette, dark stone, hammered bronze and a seven-radial constitutional motif.",
+              "A Cathedral of the First Light visual programme: monumental processional approach, carved bronze doors, bell tower, cloisters and a luminous stone interior.",
+              "A street-level district identity pass for Riverward, Sootward, Tanners' Hollow, Lantern Rows, Old Steps and Ashen Drainward."
+            ],
+            "DEEPEN": [
+              "Crownward, Sevenfold Hall, Chamber of Recognition, Hall of Crowns, Royal Archive, Lion Court and Cathedral frontage.",
+              "The city's civic services, markets, water, sanitation, food, municipal jurisdiction, Crown Guard coverage and river customs.",
+              "The visual hierarchy between the royal precinct and the lived city; the palace must not consume the skyline or erase ordinary neighbourhoods."
+            ],
+            "ADAPT": [
+              "King's Landing's political density and recognisable capital-city function become an original constitutional capital with its own Lion symbolism, river geography and municipal institutions.",
+              "The Iron Throne's strong symbolic silhouette becomes the Lion Throne: a seat representing the obligation to govern and lawful recognition, not conquest by accumulated swords."
+            ],
+            "REJECT": [
+              "Copied Red Keep topography, Iron Throne construction, Blackwater Bay layout or King's Landing street plan.",
+              "A throne that grants Elector votes, an automatic succession result or a cathedral that controls all secular authority."
+            ]
+          },
+          "existingGameplayHooks": [
+            "Existing Valedorn settlement record and strategic-map focus.",
+            "Existing five-claimant succession context, Seven Electors and four-of-seven recognition requirement.",
+            "Existing Royal Archive, civic and municipal jurisdiction references and current campaign event systems."
+          ],
+          "canonGuardrails": [
+            "Valedorn remains a kingdom and High Capital, not an eighth empire.",
+            "Four of seven Electors are required for recognition; the folio does not decide the claimant.",
+            "Named precincts remain subareas of the existing city, not new settlements."
+          ],
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+        }
       },
       {
         "id": "lumenhold",
@@ -2011,7 +2073,13 @@
           "Pontiff-King's Palace",
           "Sanctuary Courts",
           "Great Scriptorium",
-          "Pilgrim Registry and Hospice precinct"
+          "Pilgrim Registry and Hospice precinct",
+          "PROPOSED · A monumental Great Scriptorium reading and preservation hall, with manuscript galleries, copying rooms, conservation workshops and restricted collections.",
+          "PROPOSED · A ceremonial approach to the First Light Basilica with carved bronze doors, bell tower, covered cloisters and public courts.",
+          "PROPOSED · A provenance catalogue distinguishing original instrument, authenticated copy, disputed copy, later annotation and unknown source.",
+          "PROPOSED · First Light Basilica, Hall of the Seven Readings, Pontiff-King's Palace, Sanctuary Courts, Great Scriptorium, Pilgrim Registry and Hospice precinct.",
+          "PROPOSED · Distinct responsibilities for canon law, medical hospice, charitable relief, manuscript preservation and temporal administration.",
+          "PROPOSED · Practical limits of food, bedding, medicine, staffing, access and record custody."
         ],
         "districts": [
           "Basilica precinct",
@@ -2039,7 +2107,10 @@
           "Sanctuary and charitable-capacity records",
           "Read-only religious and institutional jurisdiction reference",
           "Public archive provenance and manuscript education",
-          "Supply obligations for relief institutions"
+          "Supply obligations for relief institutions",
+          "Existing Lumenhold settlement and Locate action.",
+          "Existing Elector office and polity records.",
+          "Existing Royal Archive, public religious/institutional jurisdiction references and relief/supply story material."
         ],
         "physicalAndPoliticalLimits": [
           "These are proposed precinct and institution descriptions, not additional sovereign offices or office-holders. Lumenhold remains one theocratic crown-state."
@@ -2048,8 +2119,58 @@
           "WORLD_ATLAS_SEVEN_EMPIRES.md",
           "WORLD_GUIDE.md",
           "black_warrant_godot/data/locations.json",
-          "black_warrant_godot/data/civilization_atlas.json"
-        ]
+          "black_warrant_godot/data/civilization_atlas.json",
+          "docs/SOVEREIGN_LANDMARK_DEVELOPMENT_CHARTER.md"
+        ],
+        "landmarkProgram": {
+          "schemaVersion": 1,
+          "status": "DESIGN_BLUEPRINT_READ_ONLY",
+          "priority": "FLAGSHIP",
+          "qualityAxes": [
+            "Distant silhouette and immediate recognition",
+            "Monumentality grounded in real structure and scale",
+            "Documented historical layers and provenance",
+            "Distinctive cultural and political symbolism",
+            "Material identity and construction logic",
+            "Human use, work and everyday life",
+            "Institutional and jurisdictional meaning",
+            "Environmental exposure, deterioration and maintenance",
+            "Connection to existing playable systems",
+            "Memorable cinematic composition without copying another setting"
+          ],
+          "signatureVisual": "Warm limestone, deep cloisters, bronze doors, bell towers, carved legal inscriptions, manuscript rooms and broad pilgrim courts.",
+          "historicalMeaning": "Lumenhold's authority joins worship, canon law, sanctuary, education, archives and relief while keeping ecclesiastical and secular powers distinct.",
+          "designDecisions": {
+            "ADD": [
+              "A monumental Great Scriptorium reading and preservation hall, with manuscript galleries, copying rooms, conservation workshops and restricted collections.",
+              "A ceremonial approach to the First Light Basilica with carved bronze doors, bell tower, covered cloisters and public courts.",
+              "A provenance catalogue distinguishing original instrument, authenticated copy, disputed copy, later annotation and unknown source."
+            ],
+            "DEEPEN": [
+              "First Light Basilica, Hall of the Seven Readings, Pontiff-King's Palace, Sanctuary Courts, Great Scriptorium, Pilgrim Registry and Hospice precinct.",
+              "Distinct responsibilities for canon law, medical hospice, charitable relief, manuscript preservation and temporal administration.",
+              "Practical limits of food, bedding, medicine, staffing, access and record custody."
+            ],
+            "ADAPT": [
+              "The Citadel's maester tradition becomes a rigorous, interdisciplinary scholarly and archival culture without reproducing its order, chains or omniscient knowledge.",
+              "The Great Sept's civic scale becomes an original basilica whose identity is First Light stonework and institutional separation."
+            ],
+            "REJECT": [
+              "A universal church controlling every realm, supernatural healing, omniscient scholars or a copy of the Great Sept.",
+              "Confusing the Church's recognition office with sole control of coronation, law or military power."
+            ]
+          },
+          "existingGameplayHooks": [
+            "Existing Lumenhold settlement and Locate action.",
+            "Existing Elector office and polity records.",
+            "Existing Royal Archive, public religious/institutional jurisdiction references and relief/supply story material."
+          ],
+          "canonGuardrails": [
+            "No new sovereign office, office-holder, second Elector or compulsory state faith is created.",
+            "Religious, civil, medical and judicial authority remain distinct."
+          ],
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+        }
       },
       {
         "id": "falcrest",
@@ -2071,7 +2192,13 @@
           "Pass Bastions",
           "High Citadel and Pass Council",
           "Crown Perch observation platform",
-          "Drainage galleries and protected stair routes"
+          "Drainage galleries and protected stair routes",
+          "PROPOSED · A monumental vertical ceremonial axis connecting the Lower Gate, Scaffold Quarter and High Citadel.",
+          "PROPOSED · A recognisable skyline of exposed structural buttresses, observation galleries and practical beacon lights.",
+          "PROPOSED · A cliffside architectural cutaway in the atlas, showing supports, drainage and freight-hoist routes.",
+          "PROPOSED · The existing Lower Gate, Scaffold Quarter, hoist galleries, Pass Bastions, High Citadel, Crown Perch and protected stair routes.",
+          "PROPOSED · Visible bridge attachments, counterweights, drainage, snow clearance and maintenance access.",
+          "PROPOSED · The link between the Pass Council's authority and the physical condition of the passchain."
         ],
         "districts": [
           "Lower Gate precinct",
@@ -2095,7 +2222,10 @@
           "Vertical route and accessibility presentation",
           "Pass and bridge condition references",
           "Hoist and freight constraints",
-          "Weather, snow-clearance and maintenance dependencies"
+          "Weather, snow-clearance and maintenance dependencies",
+          "The existing Falcrest settlement, garrison/population and strategic-map Locate action.",
+          "Existing route and travel graph for pass access.",
+          "Existing polity and engineering references; the folio does not invent new roads or bridge capacities."
         ],
         "physicalAndPoliticalLimits": [
           "No impossible suspended structures, inexhaustible hoists or invulnerable cliff. The five levels are architectural zones within Falcrest, not new map nodes."
@@ -2103,8 +2233,58 @@
         "sourceReferences": [
           "WORLD_ATLAS_SEVEN_EMPIRES.md",
           "WORLD_GUIDE.md",
-          "manuscript/character-development/expanded-journeys/03-sovereigns-and-imperial-houses.md"
-        ]
+          "manuscript/character-development/expanded-journeys/03-sovereigns-and-imperial-houses.md",
+          "black_warrant_godot/data/locations.json",
+          "docs/SOVEREIGN_LANDMARK_DEVELOPMENT_CHARTER.md"
+        ],
+        "landmarkProgram": {
+          "schemaVersion": 1,
+          "status": "DESIGN_BLUEPRINT_READ_ONLY",
+          "priority": "FLAGSHIP",
+          "qualityAxes": [
+            "Distant silhouette and immediate recognition",
+            "Monumentality grounded in real structure and scale",
+            "Documented historical layers and provenance",
+            "Distinctive cultural and political symbolism",
+            "Material identity and construction logic",
+            "Human use, work and everyday life",
+            "Institutional and jurisdictional meaning",
+            "Environmental exposure, deterioration and maintenance",
+            "Connection to existing playable systems",
+            "Memorable cinematic composition without copying another setting"
+          ],
+          "signatureVisual": "A vertical capital that appears to grow out of exposed granite: basalt terraces, pale cut stone, iron tiework, counterweighted hoists, snow galleries and bridges visibly attached to the cliff.",
+          "historicalMeaning": "Falcrest's authority and survival depend on pass rights, engineering, food and fodder imports, road capacity and the maintenance burden of vertical construction.",
+          "designDecisions": {
+            "ADD": [
+              "A monumental vertical ceremonial axis connecting the Lower Gate, Scaffold Quarter and High Citadel.",
+              "A recognisable skyline of exposed structural buttresses, observation galleries and practical beacon lights.",
+              "A cliffside architectural cutaway in the atlas, showing supports, drainage and freight-hoist routes."
+            ],
+            "DEEPEN": [
+              "The existing Lower Gate, Scaffold Quarter, hoist galleries, Pass Bastions, High Citadel, Crown Perch and protected stair routes.",
+              "Visible bridge attachments, counterweights, drainage, snow clearance and maintenance access.",
+              "The link between the Pass Council's authority and the physical condition of the passchain."
+            ],
+            "ADAPT": [
+              "The Eyrie's high-altitude isolation becomes an original vertical city whose recognisable identity comes from engineering and layered civic life.",
+              "Visual grandeur is achieved through cliff geometry and constructed support, not impossible suspended buildings."
+            ],
+            "REJECT": [
+              "Unsupported cliff platforms, inexhaustible hoists, invulnerable walls or copied Eyrie towers and approach sequence."
+            ]
+          },
+          "existingGameplayHooks": [
+            "The existing Falcrest settlement, garrison/population and strategic-map Locate action.",
+            "Existing route and travel graph for pass access.",
+            "Existing polity and engineering references; the folio does not invent new roads or bridge capacities."
+          ],
+          "canonGuardrails": [
+            "The five vertical zones remain precincts within Falcrest, not extra map nodes.",
+            "No new garrison, hoist capacity, food reserve or engineering technology is assumed."
+          ],
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+        }
       },
       {
         "id": "goldmere",
@@ -2126,7 +2306,13 @@
           "Grain-Warrant Exchange",
           "Harvest Hall",
           "Long Quays",
-          "Bonded warehouse precinct"
+          "Bonded warehouse precinct",
+          "PROPOSED · The proposed Gardens of the Golden Measure: geometric parterres, orchard promenades, hardy ornamental planting, formal courts and river-fed water-rill gardens.",
+          "PROPOSED · A ceremonial garden approach to Harvest Hall and a distinct boundary between private estate gardens and public civic gardens.",
+          "PROPOSED · Seasonal planting and irrigation displays tied to the agricultural calendar.",
+          "PROPOSED · Hundred-Mouth Granaries, Golden Measure Court, Grain-Warrant Exchange, Harvest Hall, Long Quays and bonded warehouses.",
+          "PROPOSED · Garden maintenance, irrigation, drainage, seasonal labour and the opportunity cost of land and water.",
+          "PROPOSED · Aristocratic identity through landscape design, warm materials, measured ornament and agricultural stewardship."
         ],
         "districts": [
           "Grain Court",
@@ -2153,7 +2339,10 @@
           "Stock-versus-warrant reconciliation",
           "Cargo custody and delivery records",
           "Warehouse capacity and spoilage display",
-          "Convoy and market-price dependencies"
+          "Convoy and market-price dependencies",
+          "The existing Goldmere settlement and Locate action with registered population/garrison.",
+          "Existing grain, store, freight, convoy and commercial story/operation ledgers.",
+          "Existing stock-versus-warrant and delivery distinctions; gardens do not create a new food resource pool."
         ],
         "physicalAndPoliticalLimits": [
           "A warrant is a claim against identified stock or a bounded delivery obligation, not unbacked money. No new bank monopoly, maritime empire, Electoral office or grain pool is created."
@@ -2162,8 +2351,59 @@
           "WORLD_ATLAS_SEVEN_EMPIRES.md",
           "WORLD_GUIDE.md",
           "black_warrant_godot/data/civilization_atlas.json",
-          "manuscript/character-development/expanded-journeys/51-the-four-ledgers-and-the-closed-water.md"
-        ]
+          "manuscript/character-development/expanded-journeys/51-the-four-ledgers-and-the-closed-water.md",
+          "black_warrant_godot/data/locations.json",
+          "docs/SOVEREIGN_LANDMARK_DEVELOPMENT_CHARTER.md"
+        ],
+        "landmarkProgram": {
+          "schemaVersion": 1,
+          "status": "DESIGN_BLUEPRINT_READ_ONLY",
+          "priority": "FLAGSHIP",
+          "qualityAxes": [
+            "Distant silhouette and immediate recognition",
+            "Monumentality grounded in real structure and scale",
+            "Documented historical layers and provenance",
+            "Distinctive cultural and political symbolism",
+            "Material identity and construction logic",
+            "Human use, work and everyday life",
+            "Institutional and jurisdictional meaning",
+            "Environmental exposure, deterioration and maintenance",
+            "Connection to existing playable systems",
+            "Memorable cinematic composition without copying another setting"
+          ],
+          "signatureVisual": "Warm limestone and golden brick, monumental granary masses, raised quays, formal orchard avenues and green terraces where ornamental gardens meet productive land.",
+          "historicalMeaning": "Goldmere's influence comes from verified harvest, physical stock, storage, freight and contract reliability. Aristocratic beauty must remain connected to the land and water that sustain it.",
+          "designDecisions": {
+            "ADD": [
+              "The proposed Gardens of the Golden Measure: geometric parterres, orchard promenades, hardy ornamental planting, formal courts and river-fed water-rill gardens.",
+              "A ceremonial garden approach to Harvest Hall and a distinct boundary between private estate gardens and public civic gardens.",
+              "Seasonal planting and irrigation displays tied to the agricultural calendar."
+            ],
+            "DEEPEN": [
+              "Hundred-Mouth Granaries, Golden Measure Court, Grain-Warrant Exchange, Harvest Hall, Long Quays and bonded warehouses.",
+              "Garden maintenance, irrigation, drainage, seasonal labour and the opportunity cost of land and water.",
+              "Aristocratic identity through landscape design, warm materials, measured ornament and agricultural stewardship."
+            ],
+            "ADAPT": [
+              "Highgarden's cultivated prestige becomes a working grain-capital garden tradition: beauty is sustained by water accounting, productive land and maintenance.",
+              "The Water Gardens' intimacy becomes separate household and estate gardens, not a copied palace complex."
+            ],
+            "REJECT": [
+              "Unlimited water, decorative planting that silently consumes winter food capacity or a second maritime empire.",
+              "Copied Highgarden plan, Tyrell motifs or unsupported estate wealth."
+            ]
+          },
+          "existingGameplayHooks": [
+            "The existing Goldmere settlement and Locate action with registered population/garrison.",
+            "Existing grain, store, freight, convoy and commercial story/operation ledgers.",
+            "Existing stock-versus-warrant and delivery distinctions; gardens do not create a new food resource pool."
+          ],
+          "canonGuardrails": [
+            "A warrant remains a claim against identified stock or bounded delivery, not unbacked money.",
+            "No new grain total, bank monopoly, population or Electoral office is created."
+          ],
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+        }
       },
       {
         "id": "tiravel",
@@ -2244,7 +2484,13 @@
           "Old command hall",
           "Layered barracks courts",
           "Archive and custody rooms",
-          "Finite store and route compounds"
+          "Finite store and route compounds",
+          "PROPOSED · An archaeological stratigraphy folio distinguishing foundation masonry, later barracks expansion, reused works and damaged or demolished sections.",
+          "PROPOSED · A public-safe evidence gallery for authenticated copies, disputed documents and gaps in the historical record.",
+          "PROPOSED · A construction-phase visual overlay in the existing folio, clearly marked as a reconstruction rather than a newly surveyed 3D subsite.",
+          "PROPOSED · The Outer Cliff Gate, Broken Crown towers, Old Command Hall, layered barracks, archive/custody rooms and finite stores.",
+          "PROPOSED · Visible structural damage, repairs, reused blocks, access restrictions and the relationship between the fortress and its finite garrison.",
+          "PROPOSED · The distinction between the Seven Seals, the Severed Legions and modern Ashen forces."
         ],
         "districts": [
           "Upper Citadel",
@@ -2265,7 +2511,10 @@
         "gameplayConnections": [
           "Fortress readiness and supply references",
           "Historical construction-period dossier",
-          "Evidence custody and contested provenance"
+          "Evidence custody and contested provenance",
+          "The existing Hollow Crown map node and registered population/garrison.",
+          "The existing public historical Archive and evidence-provenance material.",
+          "Existing route restrictions and finite supply records; no new fortress-management state is added."
         ],
         "physicalAndPoliticalLimits": [
           "Hollow Crown is a fortress and distinct ancient polity, not an eighth living empire. The Severed Legions are not the modern Ashen army."
@@ -2273,8 +2522,58 @@
         "sourceReferences": [
           "WORLD_ATLAS_SEVEN_EMPIRES.md",
           "WORLD_GUIDE.md",
-          "black_warrant_godot/data/locations.json"
-        ]
+          "black_warrant_godot/data/locations.json",
+          "docs/SOVEREIGN_LANDMARK_DEVELOPMENT_CHARTER.md"
+        ],
+        "landmarkProgram": {
+          "schemaVersion": 1,
+          "status": "DESIGN_BLUEPRINT_READ_ONLY",
+          "priority": "FLAGSHIP",
+          "qualityAxes": [
+            "Distant silhouette and immediate recognition",
+            "Monumentality grounded in real structure and scale",
+            "Documented historical layers and provenance",
+            "Distinctive cultural and political symbolism",
+            "Material identity and construction logic",
+            "Human use, work and everyday life",
+            "Institutional and jurisdictional meaning",
+            "Environmental exposure, deterioration and maintenance",
+            "Connection to existing playable systems",
+            "Memorable cinematic composition without copying another setting"
+          ],
+          "signatureVisual": "A remote black-basalt fortress with a broken crown skyline, visibly different construction phases, repaired gates, reused blocks and narrow upper courts.",
+          "historicalMeaning": "The fortress should communicate a civilisation's fragmented political history through surviving masonry and contested records, not through a supernatural curse.",
+          "designDecisions": {
+            "ADD": [
+              "An archaeological stratigraphy folio distinguishing foundation masonry, later barracks expansion, reused works and damaged or demolished sections.",
+              "A public-safe evidence gallery for authenticated copies, disputed documents and gaps in the historical record.",
+              "A construction-phase visual overlay in the existing folio, clearly marked as a reconstruction rather than a newly surveyed 3D subsite."
+            ],
+            "DEEPEN": [
+              "The Outer Cliff Gate, Broken Crown towers, Old Command Hall, layered barracks, archive/custody rooms and finite stores.",
+              "Visible structural damage, repairs, reused blocks, access restrictions and the relationship between the fortress and its finite garrison.",
+              "The distinction between the Seven Seals, the Severed Legions and modern Ashen forces."
+            ],
+            "ADAPT": [
+              "Harrenhal's monumental ruin identity becomes an evidence-led archaeological fortress whose different eras can be read in the stone.",
+              "Historical dread comes from scale, contested custody, damage and uncertainty."
+            ],
+            "REJECT": [
+              "A magical curse, supernatural collapse, immortal occupants or a secret master architect.",
+              "Treating Hollow Crown as an eighth living empire or equating the Severed Legions with the modern Ashen army."
+            ]
+          },
+          "existingGameplayHooks": [
+            "The existing Hollow Crown map node and registered population/garrison.",
+            "The existing public historical Archive and evidence-provenance material.",
+            "Existing route restrictions and finite supply records; no new fortress-management state is added."
+          ],
+          "canonGuardrails": [
+            "Hollow Crown remains the existing distinct ancient polity/fortress record, not a new living empire.",
+            "The causes and chronology of historical destruction remain limited to the established evidence."
+          ],
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+        }
       },
       {
         "id": "elyrath_ruins",
@@ -2451,7 +2750,13 @@
           "Permanent well yards",
           "Seasonal assembly ground",
           "Caravan and remount compounds",
-          "Temporary diplomatic pavilion fields"
+          "Temporary diplomatic pavilion fields",
+          "PROPOSED · A seasonal assembly-layout folio showing how existing camp, market, diplomatic and remount areas may be arranged by season without creating new map nodes.",
+          "PROPOSED · A ceremonial pavilion plan for negotiations and public assemblies, with distinct access and hospitality obligations.",
+          "PROPOSED · A monumental horizon marker and stone gnomon whose function is calendrical and civic, not supernatural.",
+          "PROPOSED · The Sun-Dial Citadel, Gate of the Unbroken Horizon, permanent well yards, seasonal assembly ground, caravan yards and remount compounds.",
+          "PROPOSED · Water capacity, pasture availability, horse condition, caravan security and clan consent as limits on the size and duration of gatherings.",
+          "PROPOSED · The contrast between permanent stone works and temporary structures."
         ],
         "districts": [
           "Permanent Citadel precinct",
@@ -2478,7 +2783,10 @@
           "Seasonal camp footprint and service capacity",
           "Herd, remount and water records",
           "Assembly attendance provenance",
-          "Caravan and seasonal movement"
+          "Caravan and seasonal movement",
+          "The existing Ordu-Tengir settlement marker, live population/garrison and Locate action.",
+          "The existing campaign calendar and season display.",
+          "Existing polity relationship and assembly-provenance records; the folio does not automatically move camps or change settlement population."
         ],
         "physicalAndPoliticalLimits": [
           "No single fixed nomad capital, uniform tribe or invented permanent border. The Great Khan's court remains mobile; clan observances remain diverse."
@@ -2486,8 +2794,59 @@
         "sourceReferences": [
           "WORLD_ATLAS_SEVEN_EMPIRES.md",
           "WORLD_GUIDE.md",
-          "black_warrant_godot/data/civilization_atlas.json"
-        ]
+          "black_warrant_godot/data/civilization_atlas.json",
+          "black_warrant_godot/data/locations.json",
+          "docs/SOVEREIGN_LANDMARK_DEVELOPMENT_CHARTER.md"
+        ],
+        "landmarkProgram": {
+          "schemaVersion": 1,
+          "status": "DESIGN_BLUEPRINT_READ_ONLY",
+          "priority": "FLAGSHIP",
+          "qualityAxes": [
+            "Distant silhouette and immediate recognition",
+            "Monumentality grounded in real structure and scale",
+            "Documented historical layers and provenance",
+            "Distinctive cultural and political symbolism",
+            "Material identity and construction logic",
+            "Human use, work and everyday life",
+            "Institutional and jurisdictional meaning",
+            "Environmental exposure, deterioration and maintenance",
+            "Connection to existing playable systems",
+            "Memorable cinematic composition without copying another setting"
+          ],
+          "signatureVisual": "A permanent stone Sun-Dial Citadel and Gate of the Unbroken Horizon surrounded by a seasonally changing field of felt pavilions, horse grounds, caravan compounds and open horizon.",
+          "historicalMeaning": "The seat is a recognised seasonal assembly ground, while the Great Khan's court remains mobile and clan authority remains negotiated.",
+          "designDecisions": {
+            "ADD": [
+              "A seasonal assembly-layout folio showing how existing camp, market, diplomatic and remount areas may be arranged by season without creating new map nodes.",
+              "A ceremonial pavilion plan for negotiations and public assemblies, with distinct access and hospitality obligations.",
+              "A monumental horizon marker and stone gnomon whose function is calendrical and civic, not supernatural."
+            ],
+            "DEEPEN": [
+              "The Sun-Dial Citadel, Gate of the Unbroken Horizon, permanent well yards, seasonal assembly ground, caravan yards and remount compounds.",
+              "Water capacity, pasture availability, horse condition, caravan security and clan consent as limits on the size and duration of gatherings.",
+              "The contrast between permanent stone works and temporary structures."
+            ],
+            "ADAPT": [
+              "Vaes Dothrak's role as a recognised gathering place becomes a mobile-court and seasonal-assembly system grounded in steppe logistics and plural clan customs.",
+              "Monumentality comes from the horizon, standards, horse grounds and changing camp geometry rather than permanent stone sprawl."
+            ],
+            "REJECT": [
+              "A single fixed capital for all steppe peoples, a uniform tribe, invented permanent borders or compulsory attendance.",
+              "A copy of Vaes Dothrak, its monuments or Dothraki-specific customs."
+            ]
+          },
+          "existingGameplayHooks": [
+            "The existing Ordu-Tengir settlement marker, live population/garrison and Locate action.",
+            "The existing campaign calendar and season display.",
+            "Existing polity relationship and assembly-provenance records; the folio does not automatically move camps or change settlement population."
+          ],
+          "canonGuardrails": [
+            "The Great Khan's court remains mobile and clan consent remains meaningful.",
+            "No new horse stock, water resource, permanent settlement or troop establishment is created."
+          ],
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+        }
       },
       {
         "id": "the_monolith",
@@ -2511,7 +2870,14 @@
           "Protected inspection and maintenance galleries",
           "Limited ice-gate passages",
           "Bedrock and glacier anchor stations",
-          "Rear supply belt and existing anchor forts"
+          "Rear supply belt and existing anchor forts",
+          "PROPOSED · A Northern Archipelago research dossier beyond the known defensive line, explicitly marked as unverified geography rather than a new mapped settlement.",
+          "PROPOSED · An evidence-gated frontier research layer for reports of isolated communities, unusual animal remains, migration and dangerous marine sightings.",
+          "PROPOSED · A natural-history reference bank inspired by fossil megafauna, extinct marine predators and Ice Age mammals, with no literal Earth fossil taxon established as a surviving species.",
+          "PROPOSED · A folklore-versus-evidence panel that distinguishes sailor accounts, physical specimens, repeatable observation and corroborated survey.",
+          "PROPOSED · Existing western, central and eastern anchor positions, watch stations, signal reliability, inspection galleries, supply belt and structural maintenance.",
+          "PROPOSED · Glacial creep, fracture propagation, thermal exposure, refreezing, avalanche load, meltwater and finite repair labour.",
+          "PROPOSED · The strategic and human burden of maintaining a remote line, including information delay and seasonal interruption."
         ],
         "districts": [
           "Western Anchor: Frostspire Bastion",
@@ -2537,7 +2903,10 @@
           "Structural inspection, crack and repair status",
           "Watch readiness and beacon reliability",
           "Winter logistics and route interruption",
-          "Sector-level maintenance needs"
+          "Sector-level maintenance needs",
+          "The existing Monolith settlement record, 3,200 registered garrison, 14,000 settlement population and strategic-map focus.",
+          "Existing Frostspire Bastion and Greysea Watch anchor settlement records.",
+          "Existing seasonal calendar, route restrictions, frontier supply and historical Archive material."
         ],
         "physicalAndPoliticalLimits": [
           "The 1,000-foot figure describes the principal escarpment, not a uniform height for every mile of the 300-mile line. The structural wall itself is solid glacial ice; natural bedrock and existing glaciers anchor it. Ice creeps, cracks and melts under heat. No magic, masonry core, invulnerability or new troop establishment."
@@ -2545,7 +2914,9 @@
         "sourceReferences": [
           "AGENTS.md",
           "WORLD_ATLAS_SEVEN_EMPIRES.md",
-          "black_warrant_godot/data/locations.json"
+          "black_warrant_godot/data/locations.json",
+          "WORLD_GUIDE.md",
+          "docs/SOVEREIGN_LANDMARK_DEVELOPMENT_CHARTER.md"
         ],
         "wallHeightFeet": 1000,
         "defensiveLineMiles": 300,
@@ -2558,7 +2929,79 @@
           "Fracture propagation and meltwater refreezing",
           "Heat exposure and seasonal surface loss",
           "Protected inspection, crack mapping and continual maintenance"
-        ]
+        ],
+        "landmarkProgram": {
+          "schemaVersion": 1,
+          "status": "DESIGN_BLUEPRINT_READ_ONLY",
+          "priority": "FLAGSHIP",
+          "qualityAxes": [
+            "Distant silhouette and immediate recognition",
+            "Monumentality grounded in real structure and scale",
+            "Documented historical layers and provenance",
+            "Distinctive cultural and political symbolism",
+            "Material identity and construction logic",
+            "Human use, work and everyday life",
+            "Institutional and jurisdictional meaning",
+            "Environmental exposure, deterioration and maintenance",
+            "Connection to existing playable systems",
+            "Memorable cinematic composition without copying another setting"
+          ],
+          "signatureVisual": "A principal 1,000-foot solid-glacial-ice escarpment within the existing 300-mile northern line, with pressure-banded ice, natural anchor sectors, small-scale forts and visible inspection/maintenance works.",
+          "historicalMeaning": "The Monolith is both an engineered defence and the edge of reliable continental knowledge. Its narrative significance comes from frontier obligation, information delay, ecological uncertainty and contested decisions about contact.",
+          "designDecisions": {
+            "ADD": [
+              "A Northern Archipelago research dossier beyond the known defensive line, explicitly marked as unverified geography rather than a new mapped settlement.",
+              "An evidence-gated frontier research layer for reports of isolated communities, unusual animal remains, migration and dangerous marine sightings.",
+              "A natural-history reference bank inspired by fossil megafauna, extinct marine predators and Ice Age mammals, with no literal Earth fossil taxon established as a surviving species.",
+              "A folklore-versus-evidence panel that distinguishes sailor accounts, physical specimens, repeatable observation and corroborated survey."
+            ],
+            "DEEPEN": [
+              "Existing western, central and eastern anchor positions, watch stations, signal reliability, inspection galleries, supply belt and structural maintenance.",
+              "Glacial creep, fracture propagation, thermal exposure, refreezing, avalanche load, meltwater and finite repair labour.",
+              "The strategic and human burden of maintaining a remote line, including information delay and seasonal interruption."
+            ],
+            "ADAPT": [
+              "The Wall's narrative role becomes a wider unknown northern world: remote archipelago, non-contact possibilities and ecologically distinct regions.",
+              "Wildling-like social difference becomes independent, varied communities whose language and contact status remain unknown until supported by credible evidence.",
+              "Prehistoric scale inspires fictional ecological niches, not a zoo of literal surviving dinosaurs, marine reptiles or megalodons."
+            ],
+            "REJECT": [
+              "Magic, supernatural wall protection, undead, literal surviving Earth non-avian dinosaurs, literal surviving Otodus megalodon, or all listed fossil taxa living together.",
+              "Treating an unverified community, animal or archipelago report as confirmed Day-1 canon.",
+              "A new settlement, route, garrison, population, expedition outcome or northern war without a later authored and player-contingent source."
+            ]
+          },
+          "existingGameplayHooks": [
+            "The existing Monolith settlement record, 3,200 registered garrison, 14,000 settlement population and strategic-map focus.",
+            "Existing Frostspire Bastion and Greysea Watch anchor settlement records.",
+            "Existing seasonal calendar, route restrictions, frontier supply and historical Archive material."
+          ],
+          "canonGuardrails": [
+            "The wall remains solid glacial ice without a masonry core; 1,000 feet describes the principal escarpment, not every mile.",
+            "The Northern Archipelago, non-contact communities and living megafauna remain unverified research questions, not confirmed Day-1 facts.",
+            "No new living species, map node, route edge, troop establishment, resource pool or save migration is introduced."
+          ],
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration.",
+          "frontierResearch": {
+            "status": "UNVERIFIED_RESEARCH_DOSSIER",
+            "geographicBoundary": "The Northern Archipelago is a proposed research horizon beyond the existing known frontier. No coordinates, surveyed coastline, settlement or route are added.",
+            "contactStatus": "No non-contact human community is established as a confirmed Day-1 fact. Future reports must identify their source, language uncertainty, consent and limits of observation.",
+            "ecologicalStatus": "No prehistoric species is established as a confirmed living population. The reference bank is a design inspiration, not an in-world species register.",
+            "inspirationGroups": [
+              "Large herbivores: sauropod-scale and horned/armoured grazer inspirations, redesigned for a coherent biome.",
+              "Large terrestrial predators: theropod-scale ecological roles, redesigned as original species only if evidence and food-web constraints support them.",
+              "Cold-region megafauna: mammoth, giant-rhinoceros and giant-ground-sloth inspirations, adapted to distinct habitats rather than one shared climate.",
+              "Marine predators: large extinct-shark and predatory-whale inspirations for rare, evidence-led offshore sightings.",
+              "Marine reptiles and giant pterosaurs remain fossil/visual research references, not confirmed living northern animals."
+            ],
+            "evidenceGates": [
+              "Separate oral report, second-hand report, physical trace, verified specimen and repeatable field observation.",
+              "Record date, observer, location confidence, environmental conditions and chain of custody.",
+              "Require habitat, food web, breeding range, population pressure and seasonal ecology before any living species is established.",
+              "Keep contradictory accounts and failed expeditions unresolved until further evidence arrives."
+            ]
+          }
+        }
       },
       {
         "id": "northern_crown_corridor",
@@ -2642,7 +3085,13 @@
           "Great Hall and household quarters",
           "Archive, mint and treasury precincts",
           "Keep infirmary and granary system",
-          "Black Banner and territorial-security facilities"
+          "Black Banner and territorial-security facilities",
+          "PROPOSED · A Founder Memorial with separately attributed reliefs for Maelor Garamov, Ysara Venn and Lord Chancellor Odran Vaust, preserving their established Three Hands roles.",
+          "PROPOSED · A Family Vault interior sequence: Chamber of the Founder, Gallery of the Compacts, Hall of the Generations, Chamber of Remembrance and Gallery of Unresolved Names. These are descriptive interior chambers, not new map nodes.",
+          "PROPOSED · A Great Hall historical frieze whose inscriptions distinguish confirmed events from unresolved dates and genealogy.",
+          "PROPOSED · The Great Hall, Great Survey Archive, Garamov Mint, Winter Reserve Granaries, Infirmary, Black Banner Bastion and Aliya's Rose Garden as one legible sovereign-household complex.",
+          "PROPOSED · Visible construction phases, repair seams, drainage, stores, gate controls and the practical separation between Keep, Blackthorne Ward and external approaches.",
+          "PROPOSED · The Family Vault's funerary sculpture and inscriptions as a documented record rather than decorative invented ancestry."
         ],
         "districts": [
           "Keep precinct",
@@ -2663,7 +3112,10 @@
           "Domain road, survey and security systems"
         ],
         "gameplayConnections": [
-          "Existing keep and settlement systems; no new troop counts or entry rights"
+          "Existing keep and settlement systems; no new troop counts or entry rights",
+          "The existing walkable Blackthorne Keep scene and Keep HUD.",
+          "The existing settlement Locate action and live population/garrison record.",
+          "Existing Household, Archive, Mint, Infirmary, stores and Black Banner interfaces remain authoritative; this folio does not create duplicate facilities."
         ],
         "physicalAndPoliticalLimits": [
           "The Domain remains an 18,240 km² protected jurisdiction inside Garam, not an eighth empire. Keep and Ward remain distinct settlement identities where recorded."
@@ -2671,8 +3123,61 @@
         "sourceReferences": [
           "ELDAR_GARAMOV_CANON.md",
           "WORLD_ATLAS_SEVEN_EMPIRES.md",
-          "AGENTS.md"
-        ]
+          "AGENTS.md",
+          "WORLD_GUIDE.md",
+          "black_warrant_godot/data/locations.json",
+          "docs/SOVEREIGN_LANDMARK_DEVELOPMENT_CHARTER.md"
+        ],
+        "landmarkProgram": {
+          "schemaVersion": 1,
+          "status": "DESIGN_BLUEPRINT_READ_ONLY",
+          "priority": "FLAGSHIP",
+          "qualityAxes": [
+            "Distant silhouette and immediate recognition",
+            "Monumentality grounded in real structure and scale",
+            "Documented historical layers and provenance",
+            "Distinctive cultural and political symbolism",
+            "Material identity and construction logic",
+            "Human use, work and everyday life",
+            "Institutional and jurisdictional meaning",
+            "Environmental exposure, deterioration and maintenance",
+            "Connection to existing playable systems",
+            "Memorable cinematic composition without copying another setting"
+          ],
+          "signatureVisual": "A dark mountain stronghold of Graveglass Quarry stone and Slate Widow roofing, with layered gates, winter courtyards and a monumental family-history axis. The silhouette must remain recognisable without relying on a copied northern castle outline.",
+          "historicalMeaning": "The Keep is the visible record of House Garamov's restored sovereignty, the First and Second Compacts, the Three Hands and the obligations that keep the Domain functioning. Memorials must follow authenticated genealogy.",
+          "designDecisions": {
+            "ADD": [
+              "A Founder Memorial with separately attributed reliefs for Maelor Garamov, Ysara Venn and Lord Chancellor Odran Vaust, preserving their established Three Hands roles.",
+              "A Family Vault interior sequence: Chamber of the Founder, Gallery of the Compacts, Hall of the Generations, Chamber of Remembrance and Gallery of Unresolved Names. These are descriptive interior chambers, not new map nodes.",
+              "A Great Hall historical frieze whose inscriptions distinguish confirmed events from unresolved dates and genealogy."
+            ],
+            "DEEPEN": [
+              "The Great Hall, Great Survey Archive, Garamov Mint, Winter Reserve Granaries, Infirmary, Black Banner Bastion and Aliya's Rose Garden as one legible sovereign-household complex.",
+              "Visible construction phases, repair seams, drainage, stores, gate controls and the practical separation between Keep, Blackthorne Ward and external approaches.",
+              "The Family Vault's funerary sculpture and inscriptions as a documented record rather than decorative invented ancestry."
+            ],
+            "ADAPT": [
+              "The ancestral-seat strengths of Winterfell become an original compact-governed mountain stronghold: household, law, archive, security, food and family memory share one coherent architecture.",
+              "Crypt symbolism is adapted into authenticated memorial galleries, including deliberate spaces for unresolved genealogy."
+            ],
+            "REJECT": [
+              "Copied Winterfell floorplans, godswood iconography or Stark-specific symbols.",
+              "Invented Garamov ancestors, unsupported dates, magical relics, ancestral voices or supernatural crypt activity."
+            ]
+          },
+          "existingGameplayHooks": [
+            "The existing walkable Blackthorne Keep scene and Keep HUD.",
+            "The existing settlement Locate action and live population/garrison record.",
+            "Existing Household, Archive, Mint, Infirmary, stores and Black Banner interfaces remain authoritative; this folio does not create duplicate facilities."
+          ],
+          "canonGuardrails": [
+            "The Keep and Blackthorne Ward remain separate existing settlement identities.",
+            "Maelor, Ysara Venn and Odran Vaust remain the established Three Hands; unresolved genealogy stays unresolved.",
+            "No new troop establishment, building stock, resource pool, office, settlement, route or save field is created."
+          ],
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+        }
       },
       {
         "id": "rimegard",
@@ -2691,7 +3196,11 @@
           "Imperial hall",
           "Granary courts",
           "Timber freight incline",
-          "Military and customs precincts"
+          "Military and customs precincts",
+          "PROPOSED · A monumental Winter Ledger Hall approach and covered store-ramp skyline, with visible distinctions between court, supply and military precincts.",
+          "PROPOSED · A public-safe imperial history gallery that does not absorb the Garamov Domain's separate compact history.",
+          "PROPOSED · Imperial hall, granary courts, timber freight incline, military and customs precincts.",
+          "PROPOSED · Winter supply, timber, ore, road access and the separation between imperial and Domain jurisdictions."
         ],
         "districts": [
           "Royal court precinct",
@@ -2707,15 +3216,62 @@
           "Winter supplies, timber, ore, roads and separate Domain jurisdiction"
         ],
         "gameplayConnections": [
-          "Imperial supply and muster context without changing army register"
+          "Imperial supply and muster context without changing army register",
+          "Existing Rimegard settlement and imperial administration records.",
+          "Existing imperial army and winter-supply registers."
         ],
         "physicalAndPoliticalLimits": [
           "Rovan's imperial army remains distinct from Eldar's Black Banner and the Domain's 700 permanent security personnel."
         ],
         "sourceReferences": [
           "WORLD_ATLAS_SEVEN_EMPIRES.md",
-          "WORLD_GUIDE.md"
-        ]
+          "WORLD_GUIDE.md",
+          "black_warrant_godot/data/locations.json",
+          "docs/SOVEREIGN_LANDMARK_DEVELOPMENT_CHARTER.md"
+        ],
+        "landmarkProgram": {
+          "schemaVersion": 1,
+          "status": "DESIGN_BLUEPRINT_READ_ONLY",
+          "priority": "FLAGSHIP",
+          "qualityAxes": [
+            "Distant silhouette and immediate recognition",
+            "Monumentality grounded in real structure and scale",
+            "Documented historical layers and provenance",
+            "Distinctive cultural and political symbolism",
+            "Material identity and construction logic",
+            "Human use, work and everyday life",
+            "Institutional and jurisdictional meaning",
+            "Environmental exposure, deterioration and maintenance",
+            "Connection to existing playable systems",
+            "Memorable cinematic composition without copying another setting"
+          ],
+          "signatureVisual": "Snow-dark timber, granite courts, steep roofs, covered store ramps, guarded storehouses and a monumental practical imperial hall.",
+          "historicalMeaning": "Rimegard is Garam's imperial seat, distinct from the autonomous Garamov Domain. It expresses imperial authority, winter supply and central administration.",
+          "designDecisions": {
+            "ADD": [
+              "A monumental Winter Ledger Hall approach and covered store-ramp skyline, with visible distinctions between court, supply and military precincts.",
+              "A public-safe imperial history gallery that does not absorb the Garamov Domain's separate compact history."
+            ],
+            "DEEPEN": [
+              "Imperial hall, granary courts, timber freight incline, military and customs precincts.",
+              "Winter supply, timber, ore, road access and the separation between imperial and Domain jurisdictions."
+            ],
+            "ADAPT": [
+              "Northern royal-seat imagery becomes a distinct imperial capital, separate from Blackthorne Keep's ancestral and compact-governed identity."
+            ],
+            "REJECT": [
+              "Treating Eldar's Domain as the Garam Imperial Crown or merging the Black Banner with the Garam Imperial Army."
+            ]
+          },
+          "existingGameplayHooks": [
+            "Existing Rimegard settlement and imperial administration records.",
+            "Existing imperial army and winter-supply registers."
+          ],
+          "canonGuardrails": [
+            "King Rovan III remains ruler of Garam; the Domain's compact-protected authority remains separate."
+          ],
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+        }
       },
       {
         "id": "ironvale",
@@ -2735,7 +3291,13 @@
           "Water-powered bellows",
           "Trip-hammer halls",
           "Ore yards and repair workshops",
-          "Finished-goods inspection court"
+          "Finished-goods inspection court",
+          "PROPOSED · A proposed industrial processional view from ore yard to smelting, hammer hall, repair workshop and finished-goods inspection court.",
+          "PROPOSED · A public-safe material provenance gallery showing ore quality, fuel source, work stage and accepted delivery.",
+          "PROPOSED · Distinct civic architecture for the foundry quarter and the ordinary households that support it.",
+          "PROPOSED · Furnace Sluice, water-powered bellows, trip-hammer halls, ore yards, repair workshops and inspection court.",
+          "PROPOSED · Water power, charcoal, skilled labour, payment, transport and serviceability dependencies.",
+          "PROPOSED · The difference between ore extracted, metal smelted, equipment fabricated, inspected and delivered."
         ],
         "districts": [
           "Foundry Row",
@@ -2755,15 +3317,67 @@
           "Military and civilian repair demand"
         ],
         "gameplayConnections": [
-          "Production bottlenecks and delivery reconciliation through existing records"
+          "Production bottlenecks and delivery reconciliation through existing records",
+          "The existing Ironvale settlement and Locate action.",
+          "Existing mine, quarry, armour repair and industry operation records.",
+          "Existing material inspection, delivery and payment distinctions in the operation ledger."
         ],
         "physicalAndPoliticalLimits": [
           "No limitless ore or fuel, instant manufacture or automatic field-army supply. Electoral authority does not create military command."
         ],
         "sourceReferences": [
           "WORLD_ATLAS_SEVEN_EMPIRES.md",
-          "WORLD_GUIDE.md"
-        ]
+          "WORLD_GUIDE.md",
+          "black_warrant_godot/data/locations.json",
+          "docs/SOVEREIGN_LANDMARK_DEVELOPMENT_CHARTER.md"
+        ],
+        "landmarkProgram": {
+          "schemaVersion": 1,
+          "status": "DESIGN_BLUEPRINT_READ_ONLY",
+          "priority": "FLAGSHIP",
+          "qualityAxes": [
+            "Distant silhouette and immediate recognition",
+            "Monumentality grounded in real structure and scale",
+            "Documented historical layers and provenance",
+            "Distinctive cultural and political symbolism",
+            "Material identity and construction logic",
+            "Human use, work and everyday life",
+            "Institutional and jurisdictional meaning",
+            "Environmental exposure, deterioration and maintenance",
+            "Connection to existing playable systems",
+            "Memorable cinematic composition without copying another setting"
+          ],
+          "signatureVisual": "Dark iron, basalt, water channels, furnace stacks, hammer halls, timber hoists and soot-marked stone.",
+          "historicalMeaning": "Ironvale's standing rests on ore, charcoal, water power, skilled craft, inspection and delivery. Its architecture should show production constraints, not inexhaustible industrial abundance.",
+          "designDecisions": {
+            "ADD": [
+              "A proposed industrial processional view from ore yard to smelting, hammer hall, repair workshop and finished-goods inspection court.",
+              "A public-safe material provenance gallery showing ore quality, fuel source, work stage and accepted delivery.",
+              "Distinct civic architecture for the foundry quarter and the ordinary households that support it."
+            ],
+            "DEEPEN": [
+              "Furnace Sluice, water-powered bellows, trip-hammer halls, ore yards, repair workshops and inspection court.",
+              "Water power, charcoal, skilled labour, payment, transport and serviceability dependencies.",
+              "The difference between ore extracted, metal smelted, equipment fabricated, inspected and delivered."
+            ],
+            "ADAPT": [
+              "Casterly Rock's mineral wealth and Lannisport's commercial role become a grounded water-powered industrial city, not an enormous gold vault."
+            ],
+            "REJECT": [
+              "Unlimited ore, free fuel, instant armour production or automatic army supply.",
+              "A copied Casterly Rock cliff-palace or Lannister heraldic identity."
+            ]
+          },
+          "existingGameplayHooks": [
+            "The existing Ironvale settlement and Locate action.",
+            "Existing mine, quarry, armour repair and industry operation records.",
+            "Existing material inspection, delivery and payment distinctions in the operation ledger."
+          ],
+          "canonGuardrails": [
+            "No new mine output, industrial resource pool, army supply entitlement or garrison is created."
+          ],
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+        }
       },
       {
         "id": "krakens_reach",
@@ -2783,7 +3397,14 @@
           "Iron Boom",
           "Iron lighthouse",
           "Safe harbour approaches",
-          "Ship repair and store quays"
+          "Ship repair and store quays",
+          "PROPOSED · A proposed differentiated sea-stack and bridge-gallery composition that makes the natural coastal profile recognisable from offshore.",
+          "PROPOSED · A mechanical Iron Boom folio showing anchorages, control positions, counterweights, protected machinery and inspection access.",
+          "PROPOSED · A monumental Iron Lighthouse design with an anchored stone base, iron-clad upper stages, lantern gallery, signal levels and service chambers.",
+          "PROPOSED · A harbour-lockdown presentation using existing access records, without adding a new naval simulation or battle result.",
+          "PROPOSED · The existing Sea-Wall, Iron Boom, Iron lighthouse, safe-harbour approaches, ship-repair quays and Admiralty precinct.",
+          "PROPOSED · Storm exposure, harbour depth, sea-wall repair, pilotage, crew, timber and iron supply.",
+          "PROPOSED · Daytime recognisability as well as night signalling: the lighthouse must read as a monument even when unlit."
         ],
         "districts": [
           "Harbour Ward",
@@ -2801,15 +3422,71 @@
           "Sea lanes, supplies and cargo contracts"
         ],
         "gameplayConnections": [
-          "Harbour access, fleet readiness and lawful commercial operations"
+          "Harbour access, fleet readiness and lawful commercial operations",
+          "The existing Kraken's Reach settlement, population/garrison and Locate action.",
+          "Existing maritime polity and harbour/route records.",
+          "Existing harbour and Iron Boom descriptions; this blueprint does not create live ship combat, vessel counts or a new fleet."
         ],
         "physicalAndPoliticalLimits": [
           "Goldmere may influence grain cargo contracts but does not become a maritime empire. Commercial vessels remain distinct from registered military craft."
         ],
         "sourceReferences": [
           "WORLD_ATLAS_SEVEN_EMPIRES.md",
-          "WORLD_GUIDE.md"
-        ]
+          "WORLD_GUIDE.md",
+          "black_warrant_godot/data/locations.json",
+          "docs/SOVEREIGN_LANDMARK_DEVELOPMENT_CHARTER.md"
+        ],
+        "landmarkProgram": {
+          "schemaVersion": 1,
+          "status": "DESIGN_BLUEPRINT_READ_ONLY",
+          "priority": "FLAGSHIP",
+          "qualityAxes": [
+            "Distant silhouette and immediate recognition",
+            "Monumentality grounded in real structure and scale",
+            "Documented historical layers and provenance",
+            "Distinctive cultural and political symbolism",
+            "Material identity and construction logic",
+            "Human use, work and everyday life",
+            "Institutional and jurisdictional meaning",
+            "Environmental exposure, deterioration and maintenance",
+            "Connection to existing playable systems",
+            "Memorable cinematic composition without copying another setting"
+          ],
+          "signatureVisual": "Dark sea basalt, natural sea stacks, connected harbour works, a raised Iron Boom and a monumental iron-clad lighthouse rising from a massive stone anchorage.",
+          "historicalMeaning": "The Iron Harbour is a working maritime capital. Harbour depth, pilotage, breakwater maintenance, vessel repair, safe approaches and naval command limit what the city can promise.",
+          "designDecisions": {
+            "ADD": [
+              "A proposed differentiated sea-stack and bridge-gallery composition that makes the natural coastal profile recognisable from offshore.",
+              "A mechanical Iron Boom folio showing anchorages, control positions, counterweights, protected machinery and inspection access.",
+              "A monumental Iron Lighthouse design with an anchored stone base, iron-clad upper stages, lantern gallery, signal levels and service chambers.",
+              "A harbour-lockdown presentation using existing access records, without adding a new naval simulation or battle result."
+            ],
+            "DEEPEN": [
+              "The existing Sea-Wall, Iron Boom, Iron lighthouse, safe-harbour approaches, ship-repair quays and Admiralty precinct.",
+              "Storm exposure, harbour depth, sea-wall repair, pilotage, crew, timber and iron supply.",
+              "Daytime recognisability as well as night signalling: the lighthouse must read as a monument even when unlit."
+            ],
+            "ADAPT": [
+              "Pyke's natural sea-stack drama becomes an original basalt harbour city built around safe water and engineered access.",
+              "The Blackwater chain's memorable harbour barrier becomes a mechanically raised Iron Boom with believable maintenance and failure limits.",
+              "Hightower's skyline role becomes a harbour-defining lighthouse integrated with the sea wall and approaches."
+            ],
+            "REJECT": [
+              "A copy of Pyke's exact sea-stack arrangement, Hightower's silhouette or Blackwater chain battle imagery.",
+              "An invulnerable chain, magical lantern, unsupported lighthouse height or a prewritten famous naval battle."
+            ]
+          },
+          "existingGameplayHooks": [
+            "The existing Kraken's Reach settlement, population/garrison and Locate action.",
+            "Existing maritime polity and harbour/route records.",
+            "Existing harbour and Iron Boom descriptions; this blueprint does not create live ship combat, vessel counts or a new fleet."
+          ],
+          "canonGuardrails": [
+            "Commercial vessels and military craft remain distinct.",
+            "No battle, fleet strength, lighthouse dimension or ship access outcome is invented."
+          ],
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+        }
       },
       {
         "id": "silvercross",
@@ -2828,7 +3505,13 @@
           "Vault-citadel",
           "Bridge toll-house",
           "Copper dome",
-          "Chartered market court"
+          "Chartered market court",
+          "PROPOSED · A monumental Charter Hall expressing the Veyrmark Neutrality Statute and the limits of each custodian's authority.",
+          "PROPOSED · A public authenticated-record gallery and a physically separate secured-custody precinct.",
+          "PROPOSED · A formal bridge approach for foreign delegations that communicates protected passage without implying political submission.",
+          "PROPOSED · The existing Vault-Citadel, Bridge Toll-House, Copper Dome and Chartered Market Court.",
+          "PROPOSED · Separate procedures for deposit, custody, verification, dispute, release and safe conduct.",
+          "PROPOSED · The city's visual hierarchy: commercial public space outside, controlled documentary and asset custody within."
         ],
         "districts": [
           "Vault precinct",
@@ -2846,15 +3529,69 @@
           "Bridge traffic and lawful passage"
         ],
         "gameplayConnections": [
-          "Financial and safe-conduct references without overriding treaty eligibility"
+          "Financial and safe-conduct references without overriding treaty eligibility",
+          "The existing Silvercross settlement record and Locate action.",
+          "Existing polity relations, treaty and neutrality references in the diplomacy interface.",
+          "Existing Seven Elector and recognition records; a charter does not itself determine an election."
         ],
         "physicalAndPoliticalLimits": [
           "Silvercross remains the Veyrmark capital. It is not absorbed into Goldmere or granted an independent banking monopoly."
         ],
         "sourceReferences": [
           "WORLD_ATLAS_SEVEN_EMPIRES.md",
-          "WORLD_GUIDE.md"
-        ]
+          "WORLD_GUIDE.md",
+          "black_warrant_godot/data/locations.json",
+          "docs/SOVEREIGN_LANDMARK_DEVELOPMENT_CHARTER.md"
+        ],
+        "landmarkProgram": {
+          "schemaVersion": 1,
+          "status": "DESIGN_BLUEPRINT_READ_ONLY",
+          "priority": "FLAGSHIP",
+          "qualityAxes": [
+            "Distant silhouette and immediate recognition",
+            "Monumentality grounded in real structure and scale",
+            "Documented historical layers and provenance",
+            "Distinctive cultural and political symbolism",
+            "Material identity and construction logic",
+            "Human use, work and everyday life",
+            "Institutional and jurisdictional meaning",
+            "Environmental exposure, deterioration and maintenance",
+            "Connection to existing playable systems",
+            "Memorable cinematic composition without copying another setting"
+          ],
+          "signatureVisual": "A fortified charter city organised around a copper dome, stone vault-citadel, guarded bridge, controlled public square and measured commercial ornament.",
+          "historicalMeaning": "Silvercross's identity is chartered neutrality, custody of assets and records, bridge passage and safe-conduct law. Trust must be visible as an enforceable civic practice.",
+          "designDecisions": {
+            "ADD": [
+              "A monumental Charter Hall expressing the Veyrmark Neutrality Statute and the limits of each custodian's authority.",
+              "A public authenticated-record gallery and a physically separate secured-custody precinct.",
+              "A formal bridge approach for foreign delegations that communicates protected passage without implying political submission."
+            ],
+            "DEEPEN": [
+              "The existing Vault-Citadel, Bridge Toll-House, Copper Dome and Chartered Market Court.",
+              "Separate procedures for deposit, custody, verification, dispute, release and safe conduct.",
+              "The city's visual hierarchy: commercial public space outside, controlled documentary and asset custody within."
+            ],
+            "ADAPT": [
+              "Braavos's commercial reach and financial prestige become an original chartered neutral city, without copying canals, the Titan or the Iron Bank's institutional identity.",
+              "Financial power is grounded in lawful custody, credible records and enforceable agreements."
+            ],
+            "REJECT": [
+              "An all-powerful banking monopoly, automatic military neutrality or unlimited credit.",
+              "A duplicate of Braavos's geography, Titan, seal or named financial institution."
+            ]
+          },
+          "existingGameplayHooks": [
+            "The existing Silvercross settlement record and Locate action.",
+            "Existing polity relations, treaty and neutrality references in the diplomacy interface.",
+            "Existing Seven Elector and recognition records; a charter does not itself determine an election."
+          ],
+          "canonGuardrails": [
+            "Silvercross remains the capital of Veyrmark under its existing neutrality statute.",
+            "Custody, treaty eligibility and political recognition remain separate systems."
+          ],
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+        }
       },
       {
         "id": "thornhall",
@@ -2873,7 +3610,11 @@
           "Imperial hall",
           "Timber and charcoal yards",
           "Forest road gates",
-          "Charcoal trench and firebreak system"
+          "Charcoal trench and firebreak system",
+          "PROPOSED · A proposed monumental Guest-Right Hall entrance with clearly recorded host, guest and safe-conduct obligations.",
+          "PROPOSED · A forest stewardship gallery distinguishing managed clearings, timber yards, firebreaks and protected woodland.",
+          "PROPOSED · Imperial hall, timber and charcoal yards, forest road gates and Charcoal Trenches.",
+          "PROPOSED · Forest renewal, fire risk, road condition and customary land rights."
         ],
         "districts": [
           "Court clearing",
@@ -2892,15 +3633,62 @@
           "Hunting and customary land rights"
         ],
         "gameplayConnections": [
-          "Forest logistics and prepared-obstacle references"
+          "Forest logistics and prepared-obstacle references",
+          "Existing Thornhall settlement and forest-route map data.",
+          "Existing Guest Right and prepared-obstacle references."
         ],
         "physicalAndPoliticalLimits": [
           "No instant underground fire weapon, impossible forest regrowth or new troop establishment."
         ],
         "sourceReferences": [
           "WORLD_ATLAS_SEVEN_EMPIRES.md",
-          "WORLD_GUIDE.md"
-        ]
+          "WORLD_GUIDE.md",
+          "black_warrant_godot/data/locations.json",
+          "docs/SOVEREIGN_LANDMARK_DEVELOPMENT_CHARTER.md"
+        ],
+        "landmarkProgram": {
+          "schemaVersion": 1,
+          "status": "DESIGN_BLUEPRINT_READ_ONLY",
+          "priority": "FLAGSHIP",
+          "qualityAxes": [
+            "Distant silhouette and immediate recognition",
+            "Monumentality grounded in real structure and scale",
+            "Documented historical layers and provenance",
+            "Distinctive cultural and political symbolism",
+            "Material identity and construction logic",
+            "Human use, work and everyday life",
+            "Institutional and jurisdictional meaning",
+            "Environmental exposure, deterioration and maintenance",
+            "Connection to existing playable systems",
+            "Memorable cinematic composition without copying another setting"
+          ],
+          "signatureVisual": "Deep timber, local stone, steep roofs, covered halls, timber yards and clearings framed by managed forest.",
+          "historicalMeaning": "Thornhall's architecture expresses woodland stewardship, forest roads, charcoal, customary rights and the responsibilities of a forest crown seat.",
+          "designDecisions": {
+            "ADD": [
+              "A proposed monumental Guest-Right Hall entrance with clearly recorded host, guest and safe-conduct obligations.",
+              "A forest stewardship gallery distinguishing managed clearings, timber yards, firebreaks and protected woodland."
+            ],
+            "DEEPEN": [
+              "Imperial hall, timber and charcoal yards, forest road gates and Charcoal Trenches.",
+              "Forest renewal, fire risk, road condition and customary land rights."
+            ],
+            "ADAPT": [
+              "The forest-seat identity becomes a practical woodland capital rather than a generic forest castle."
+            ],
+            "REJECT": [
+              "Supernatural forest protection, instant forest regrowth or a copy of Deepwood Motte."
+            ]
+          },
+          "existingGameplayHooks": [
+            "Existing Thornhall settlement and forest-route map data.",
+            "Existing Guest Right and prepared-obstacle references."
+          ],
+          "canonGuardrails": [
+            "No new army, forest resource pool or universal guest-right guarantee is added."
+          ],
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+        }
       },
       {
         "id": "stags_leap",
@@ -2919,7 +3707,11 @@
           "Muster citadel",
           "Woodland observation towers",
           "Covered store yards",
-          "Forest road gates"
+          "Forest road gates",
+          "PROPOSED · A proposed forest-facing architectural profile showing the keep, muster terrace and store court as one integrated stronghold.",
+          "PROPOSED · A maintenance and sightline folio for woodland observation structures within the existing settlement.",
+          "PROPOSED · Muster citadel, woodland observation towers, covered store yards and forest road gates.",
+          "PROPOSED · Road access, forest visibility, weather, fodder and timber constraints."
         ],
         "districts": [
           "Upper keep",
@@ -2933,7 +3725,9 @@
           "Road access, timber, fodder, forest visibility and local levies"
         ],
         "gameplayConnections": [
-          "Muster and route references only; no new army, lord or battle is established."
+          "Muster and route references only; no new army, lord or battle is established.",
+          "Existing Stag's Leap settlement and Locate action.",
+          "Existing forest-road and muster references."
         ],
         "physicalAndPoliticalLimits": [
           "No additional army, battle, office-holder or lord is created by this profile.",
@@ -2943,8 +3737,861 @@
         "sourceReferences": [
           "WORLD_GUIDE.md",
           "black_warrant_godot/data/locations.json",
-          "WORLD_ATLAS_SEVEN_EMPIRES.md"
-        ]
+          "WORLD_ATLAS_SEVEN_EMPIRES.md",
+          "docs/SOVEREIGN_LANDMARK_DEVELOPMENT_CHARTER.md"
+        ],
+        "landmarkProgram": {
+          "schemaVersion": 1,
+          "status": "DESIGN_BLUEPRINT_READ_ONLY",
+          "priority": "FLAGSHIP",
+          "qualityAxes": [
+            "Distant silhouette and immediate recognition",
+            "Monumentality grounded in real structure and scale",
+            "Documented historical layers and provenance",
+            "Distinctive cultural and political symbolism",
+            "Material identity and construction logic",
+            "Human use, work and everyday life",
+            "Institutional and jurisdictional meaning",
+            "Environmental exposure, deterioration and maintenance",
+            "Connection to existing playable systems",
+            "Memorable cinematic composition without copying another setting"
+          ],
+          "signatureVisual": "Stone cliff foundations, dark timber towers, covered galleries, steep approaches and broad muster terraces within the Northern Deepwood.",
+          "historicalMeaning": "Stag's Leap is a forest muster seat whose authority depends on access, visibility, fodder, timber and local levies.",
+          "designDecisions": {
+            "ADD": [
+              "A proposed forest-facing architectural profile showing the keep, muster terrace and store court as one integrated stronghold.",
+              "A maintenance and sightline folio for woodland observation structures within the existing settlement."
+            ],
+            "DEEPEN": [
+              "Muster citadel, woodland observation towers, covered store yards and forest road gates.",
+              "Road access, forest visibility, weather, fodder and timber constraints."
+            ],
+            "ADAPT": [
+              "The northern forest fortress concept becomes an original woodland muster citadel with a strong regional identity."
+            ],
+            "REJECT": [
+              "An invented lord, additional army, battle or extra settlement."
+            ]
+          },
+          "existingGameplayHooks": [
+            "Existing Stag's Leap settlement and Locate action.",
+            "Existing forest-road and muster references."
+          ],
+          "canonGuardrails": [
+            "All described precincts remain within the existing Stag's Leap settlement and jurisdiction."
+          ],
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+        }
+      },
+      {
+        "id": "greybridge_bastion",
+        "name": "Greybridge Bastion — The Great Western Span",
+        "settlementId": "greybridge",
+        "classification": "monumental_bridge_fortress",
+        "thesis": "A single existing western bridge settlement whose bastion, stone crossing, timber-route controls and entry-permit obligations form one integrated defensive and civic work.",
+        "visualIdentity": "Pale weathered river stone, deep bridge arches, two differentiated proposed bridgehead masses, inspection markers, guarded approach roads and restrained planted terraces.",
+        "historicalLayers": [
+          "The existing western stone bridge and bastion controlling Crowglass Forest timber routes.",
+          "The established western entry-permit and crossing responsibilities.",
+          "The recorded four-day Greybridge Supply Operation when Eldar was 28; Marshal Severan Korr's surviving remark is preserved as recorded testimony.",
+          "Proposed paired bridgehead articulation is design intent, not an additional historical construction phase."
+        ],
+        "architecture": [
+          "Existing western stone bridge and bastion",
+          "Proposed differentiated bridgehead works within the existing settlement",
+          "Central inspection and load-control sequence",
+          "River-facing planted terrace and formal approach court",
+          "Protected records and maintenance access",
+          "PROPOSED · A proposed paired bridgehead composition: two architecturally distinct defensive works within the existing Greybridge settlement, not two new castles or settlements.",
+          "PROPOSED · A central inspection and load-control sequence, with visible stone markers and a sheltered records position.",
+          "PROPOSED · A river-facing planted terrace and formal approach court that lend aristocratic distinction without turning the bastion into an agricultural palace.",
+          "PROPOSED · The existing stone bridge, bastion, timber-route control, entry-permit procedure and supply-operation history.",
+          "PROPOSED · Bridge structure, foundations, abutments, water exposure, maintenance access and the practical limits of traffic.",
+          "PROPOSED · The existing story's distinction between a successful crossing obligation and the glory of a battle."
+        ],
+        "districts": [
+          "Existing bridge approach",
+          "Bastion precinct",
+          "Timber-route receiving area",
+          "Proposed river terrace — descriptive subarea only"
+        ],
+        "institutions": [
+          "Existing Domain crossing and entry-permit responsibilities",
+          "Existing supply-operation and route records"
+        ],
+        "strategicDependencies": [
+          "Bridge integrity and inspection",
+          "Crowglass Forest timber traffic",
+          "Western entry permits",
+          "River level and seasonal access",
+          "Maintenance labour and lawful traffic"
+        ],
+        "gameplayConnections": [
+          "Existing map Locate action and 190-edge route network",
+          "Recorded Greybridge Supply Operation and western entry-permit context",
+          "Live settlement population/garrison facts",
+          "The existing Greybridge settlement marker and Locate action.",
+          "The existing 190-edge route network and strategic-map travel/route context.",
+          "The recorded Greybridge Supply Operation and existing western entry-permit / timber-route context."
+        ],
+        "physicalAndPoliticalLimits": [
+          "One existing settlement only; no second castle, extra garrison, new route or unrecorded delivery.",
+          "Proposed bridgehead and garden features are not claimed as already built."
+        ],
+        "sourceReferences": [
+          "WORLD_GUIDE.md",
+          "WORLD_ATLAS_SEVEN_EMPIRES.md",
+          "black_warrant_godot/data/locations.json",
+          "docs/SOVEREIGN_LANDMARK_DEVELOPMENT_CHARTER.md"
+        ],
+        "landmarkProgram": {
+          "schemaVersion": 1,
+          "status": "DESIGN_BLUEPRINT_READ_ONLY",
+          "priority": "FLAGSHIP",
+          "qualityAxes": [
+            "Distant silhouette and immediate recognition",
+            "Monumentality grounded in real structure and scale",
+            "Documented historical layers and provenance",
+            "Distinctive cultural and political symbolism",
+            "Material identity and construction logic",
+            "Human use, work and everyday life",
+            "Institutional and jurisdictional meaning",
+            "Environmental exposure, deterioration and maintenance",
+            "Connection to existing playable systems",
+            "Memorable cinematic composition without copying another setting"
+          ],
+          "signatureVisual": "A monumental stone bridge-fortress whose bridge and differentiated bridgehead works form one memorable silhouette over the western crossing. The river, masonry, inspection spaces and approach roads are the composition.",
+          "historicalMeaning": "Greybridge's identity rests on its western stone crossing, its control of Crowglass Forest timber routes and western entry permits, and the recorded four-day Greybridge Supply Operation when Eldar was 28.",
+          "designDecisions": {
+            "ADD": [
+              "A proposed paired bridgehead composition: two architecturally distinct defensive works within the existing Greybridge settlement, not two new castles or settlements.",
+              "A central inspection and load-control sequence, with visible stone markers and a sheltered records position.",
+              "A river-facing planted terrace and formal approach court that lend aristocratic distinction without turning the bastion into an agricultural palace."
+            ],
+            "DEEPEN": [
+              "The existing stone bridge, bastion, timber-route control, entry-permit procedure and supply-operation history.",
+              "Bridge structure, foundations, abutments, water exposure, maintenance access and the practical limits of traffic.",
+              "The existing story's distinction between a successful crossing obligation and the glory of a battle."
+            ],
+            "ADAPT": [
+              "The Twins' paired defensive identity becomes a single integrated bridge-fortress with different bridgehead roles, not a copied twin-castle plan.",
+              "Highgarden's cultivated prestige becomes compact river terraces, planting courts and careful masonry landscape design, not a second Highgarden."
+            ],
+            "REJECT": [
+              "Unsupported bridge dimensions, extra garrisons, a new river route or a second settlement.",
+              "A literal copy of the Twins, a giant unsupported span or a garden complex that compromises bridge defence and maintenance."
+            ]
+          },
+          "existingGameplayHooks": [
+            "The existing Greybridge settlement marker and Locate action.",
+            "The existing 190-edge route network and strategic-map travel/route context.",
+            "The recorded Greybridge Supply Operation and existing western entry-permit / timber-route context."
+          ],
+          "canonGuardrails": [
+            "Greybridge remains one existing settlement with its recorded population and garrison.",
+            "No new route edge, crossing right, delivery, supply stock or military outcome is inferred.",
+            "The paired bridgehead design is a blueprint, not a claim that new works have already been built."
+          ],
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+        }
+      },
+      {
+        "id": "quillspire",
+        "name": "Quillspire — The City of Nine Ledgers",
+        "settlementId": "quillspire",
+        "classification": "imperial_scholarly_city",
+        "thesis": "An Ashen secondary city where the Great Library, Imperial Chancery and Central Relay Hub form a major centre of research, records and administration.",
+        "visualIdentity": "Pale stone reading galleries, ordered courtyards, relay towers, manuscript halls and the disciplined geometry of an imperial scholarly city.",
+        "historicalLayers": [
+          "The existing City of Nine Ledgers identity.",
+          "The established Imperial Chancery and Central Relay Hub.",
+          "The Great Library as a principal scholarly institution.",
+          "Proposed architectural expansion remains a design programme, not a claim of completed construction."
+        ],
+        "architecture": [
+          "Existing Great Library",
+          "Existing Imperial Chancery",
+          "Existing Central Relay Hub",
+          "Proposed monumental reading hall",
+          "Proposed catalogue chamber and conservation workshops",
+          "Specialist research galleries",
+          "PROPOSED · A monumental central reading hall and multi-level manuscript galleries.",
+          "PROPOSED · A catalogue chamber, document-copying court, conservation workshops and specialist research rooms.",
+          "PROPOSED · A research folio separating administrative records, technical collections, geography, medical learning and historical comparison.",
+          "PROPOSED · The existing Great Library, Imperial Chancery and Central Relay Hub.",
+          "PROPOSED · The physical routes between public reading, supervised collections, copying, dispatch and secure custody.",
+          "PROPOSED · The relationship between scholarly access and the delays, omissions and errors of long-distance communication."
+        ],
+        "districts": [
+          "Great Library precinct",
+          "Chancery precinct",
+          "Relay Hub precinct",
+          "Research and copying courts — descriptive subareas"
+        ],
+        "institutions": [
+          "Imperial Chancery",
+          "Great Library",
+          "Central Relay Hub"
+        ],
+        "strategicDependencies": [
+          "Document custody",
+          "Relay reliability and information delay",
+          "Skilled scribes and conservators",
+          "Imperial administrative demand"
+        ],
+        "gameplayConnections": [
+          "Existing Quillspire settlement and Locate action",
+          "Existing Imperial Chancery and Central Relay Hub record context",
+          "Existing searchable Royal Archive",
+          "The existing Quillspire settlement, population/garrison and Locate action.",
+          "Existing Imperial Chancery and Central Relay Hub records.",
+          "Existing searchable Royal Archive and document provenance."
+        ],
+        "physicalAndPoliticalLimits": [
+          "Quillspire remains one existing settlement.",
+          "The Great Library is not omniscient; no instant information or new relay route is created."
+        ],
+        "sourceReferences": [
+          "WORLD_GUIDE.md",
+          "WORLD_ATLAS_SEVEN_EMPIRES.md",
+          "black_warrant_godot/data/locations.json",
+          "docs/SOVEREIGN_LANDMARK_DEVELOPMENT_CHARTER.md"
+        ],
+        "landmarkProgram": {
+          "schemaVersion": 1,
+          "status": "DESIGN_BLUEPRINT_READ_ONLY",
+          "priority": "FLAGSHIP",
+          "qualityAxes": [
+            "Distant silhouette and immediate recognition",
+            "Monumentality grounded in real structure and scale",
+            "Documented historical layers and provenance",
+            "Distinctive cultural and political symbolism",
+            "Material identity and construction logic",
+            "Human use, work and everyday life",
+            "Institutional and jurisdictional meaning",
+            "Environmental exposure, deterioration and maintenance",
+            "Connection to existing playable systems",
+            "Memorable cinematic composition without copying another setting"
+          ],
+          "signatureVisual": "A vast Ashen scholarly city whose Great Library and Imperial Chancery are legible as a distinct civic skyline of pale stone, deep reading galleries, relay towers and carefully ordered courtyards.",
+          "historicalMeaning": "Quillspire is a centre of records, research and imperial administration. Its prestige comes from classification, transmission and careful comparison, not from claiming access to every truth.",
+          "designDecisions": {
+            "ADD": [
+              "A monumental central reading hall and multi-level manuscript galleries.",
+              "A catalogue chamber, document-copying court, conservation workshops and specialist research rooms.",
+              "A research folio separating administrative records, technical collections, geography, medical learning and historical comparison."
+            ],
+            "DEEPEN": [
+              "The existing Great Library, Imperial Chancery and Central Relay Hub.",
+              "The physical routes between public reading, supervised collections, copying, dispatch and secure custody.",
+              "The relationship between scholarly access and the delays, omissions and errors of long-distance communication."
+            ],
+            "ADAPT": [
+              "Oldtown's Citadel and maester tradition become an original imperial library and research institution, distinct from Lumenhold's religious Great Scriptorium and Blackthorne's Great Survey Archive."
+            ],
+            "REJECT": [
+              "A single library that knows every secret, instant communication or a copied Citadel tower and maester order."
+            ]
+          },
+          "existingGameplayHooks": [
+            "The existing Quillspire settlement, population/garrison and Locate action.",
+            "Existing Imperial Chancery and Central Relay Hub records.",
+            "Existing searchable Royal Archive and document provenance."
+          ],
+          "canonGuardrails": [
+            "Quillspire remains an existing Ashen settlement; no additional college, office-holder, map node or relay route is created.",
+            "Lumenhold, Quillspire and the Great Survey Archive retain distinct institutional functions."
+          ],
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+        }
+      },
+      {
+        "id": "island_of_exiles",
+        "name": "Island of Exiles — The Salt-Chain Rock",
+        "settlementId": "island_of_exiles",
+        "classification": "sea_cliff_exile_fortress",
+        "thesis": "An isolated Skeld sea-cliff fort whose strategic identity is exile custody, exposed anchorage, restricted access and a watch-beacon.",
+        "visualIdentity": "Dark coastal rock, wind-scoured stone, narrow landing works, a guarded anchorage and a high beacon visible over rough water.",
+        "historicalLayers": [
+          "The existing Exile Citadel and its registered fort status.",
+          "The existing Storm-Cliff Anchorage and Watch-Beacon.",
+          "Proposed architectural refinement is not a new exile event or population claim."
+        ],
+        "architecture": [
+          "Existing Exile Citadel",
+          "Existing Storm-Cliff Anchorage",
+          "Existing Watch-Beacon",
+          "Proposed layered landing approach and sheltered service court",
+          "Proposed historical custody-record gallery",
+          "PROPOSED · A proposed layered sea-cliff approach with visible landing restrictions, service access and beacon maintenance.",
+          "PROPOSED · A historical custody and exile-record gallery based only on authenticated existing records.",
+          "PROPOSED · The existing Exile Citadel, Storm-Cliff Anchorage and Watch-Beacon.",
+          "PROPOSED · Storm exposure, harbour conditions, finite stores and restricted access."
+        ],
+        "districts": [
+          "Citadel precinct",
+          "Storm-cliff anchorage",
+          "Beacon approach — descriptive subareas"
+        ],
+        "institutions": [
+          "Existing Skeld maritime and fortress authority",
+          "Existing custody and access records where recorded"
+        ],
+        "strategicDependencies": [
+          "Storm exposure",
+          "Harbour access",
+          "Finite stores and garrison",
+          "Safe maritime approach"
+        ],
+        "gameplayConnections": [
+          "Existing settlement Locate action and garrison record",
+          "Existing Skeld maritime route context",
+          "Existing Island of Exiles settlement, garrison and strategic-map focus.",
+          "Existing maritime route and location records."
+        ],
+        "physicalAndPoliticalLimits": [
+          "No dragons, volcanic supernatural history or copied dynastic iconography.",
+          "No new port, population or route is created."
+        ],
+        "sourceReferences": [
+          "WORLD_GUIDE.md",
+          "WORLD_ATLAS_SEVEN_EMPIRES.md",
+          "black_warrant_godot/data/locations.json",
+          "docs/SOVEREIGN_LANDMARK_DEVELOPMENT_CHARTER.md"
+        ],
+        "landmarkProgram": {
+          "schemaVersion": 1,
+          "status": "DESIGN_BLUEPRINT_READ_ONLY",
+          "priority": "FLAGSHIP",
+          "qualityAxes": [
+            "Distant silhouette and immediate recognition",
+            "Monumentality grounded in real structure and scale",
+            "Documented historical layers and provenance",
+            "Distinctive cultural and political symbolism",
+            "Material identity and construction logic",
+            "Human use, work and everyday life",
+            "Institutional and jurisdictional meaning",
+            "Environmental exposure, deterioration and maintenance",
+            "Connection to existing playable systems",
+            "Memorable cinematic composition without copying another setting"
+          ],
+          "signatureVisual": "A severe sea-cliff fortress on an isolated outer island, with storm-cut stone, a controlled anchorage and a high watch-beacon.",
+          "historicalMeaning": "The island's identity is separation, exile custody and exposed maritime access, not a dragon dynasty or volcanic legend.",
+          "designDecisions": {
+            "ADD": [
+              "A proposed layered sea-cliff approach with visible landing restrictions, service access and beacon maintenance.",
+              "A historical custody and exile-record gallery based only on authenticated existing records."
+            ],
+            "DEEPEN": [
+              "The existing Exile Citadel, Storm-Cliff Anchorage and Watch-Beacon.",
+              "Storm exposure, harbour conditions, finite stores and restricted access."
+            ],
+            "ADAPT": [
+              "Dragonstone's isolated island-fortress function becomes an original sea-cliff exile fortress without dragons, volcanic magic or copied dynastic iconography."
+            ],
+            "REJECT": [
+              "Dragons, volcanic supernatural history, a copied Dragonstone silhouette or invented exile populations."
+            ]
+          },
+          "existingGameplayHooks": [
+            "Existing Island of Exiles settlement, garrison and strategic-map focus.",
+            "Existing maritime route and location records."
+          ],
+          "canonGuardrails": [
+            "The existing island remains one mapped fort; no new port, population or route is created."
+          ],
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+        }
+      },
+      {
+        "id": "iron_tide",
+        "name": "Iron-Tide Fortress — The Strait Chain",
+        "settlementId": "iron_tide",
+        "classification": "strait_defence_fortress",
+        "thesis": "An existing Skeld strait fortress built around coastal defence towers and a sea-lane checkpoint.",
+        "visualIdentity": "Low dark coastal masonry, iron fittings, sea-facing towers, protected inner courts and a clearly legible channel checkpoint.",
+        "historicalLayers": [
+          "The existing Central Strait fort record.",
+          "The existing coastal artillery towers and sea-lane checkpoint.",
+          "Proposed storm-facing refinements remain design intent."
+        ],
+        "architecture": [
+          "Existing coastal artillery towers",
+          "Existing sea-lane checkpoint",
+          "Proposed sheltered inner service court",
+          "Proposed storm-facing bastion and signal approach",
+          "PROPOSED · A proposed storm-facing bastion profile with sheltered internal courts and exposed sea-facing works.",
+          "PROPOSED · A channel-control and signal folio that shows how the existing checkpoint observes and restricts passage.",
+          "PROPOSED · Existing coastal artillery towers and sea-lane checkpoint.",
+          "PROPOSED · Storm damage, salt corrosion, garrison supply, line of sight and safe harbour dependencies."
+        ],
+        "districts": [
+          "Strait checkpoint precinct",
+          "Sea-facing tower line",
+          "Inner service court — descriptive subarea"
+        ],
+        "institutions": [
+          "Existing Skeld maritime command and passage authority"
+        ],
+        "strategicDependencies": [
+          "Salt corrosion and storm damage",
+          "Channel visibility",
+          "Finite garrison supply",
+          "Maintenance of coastal works"
+        ],
+        "gameplayConnections": [
+          "Existing Iron-Tide settlement and garrison record",
+          "Existing Skeld maritime route and passage information",
+          "Existing Iron-Tide Fortress settlement and garrison record.",
+          "Existing Skeld maritime route and passage information."
+        ],
+        "physicalAndPoliticalLimits": [
+          "No magical storm protection, invulnerable wall or new naval battle.",
+          "No additional ship count or ammunition stock is introduced."
+        ],
+        "sourceReferences": [
+          "WORLD_GUIDE.md",
+          "WORLD_ATLAS_SEVEN_EMPIRES.md",
+          "black_warrant_godot/data/locations.json",
+          "docs/SOVEREIGN_LANDMARK_DEVELOPMENT_CHARTER.md"
+        ],
+        "landmarkProgram": {
+          "schemaVersion": 1,
+          "status": "DESIGN_BLUEPRINT_READ_ONLY",
+          "priority": "FLAGSHIP",
+          "qualityAxes": [
+            "Distant silhouette and immediate recognition",
+            "Monumentality grounded in real structure and scale",
+            "Documented historical layers and provenance",
+            "Distinctive cultural and political symbolism",
+            "Material identity and construction logic",
+            "Human use, work and everyday life",
+            "Institutional and jurisdictional meaning",
+            "Environmental exposure, deterioration and maintenance",
+            "Connection to existing playable systems",
+            "Memorable cinematic composition without copying another setting"
+          ],
+          "signatureVisual": "A hard, low-profile strait fortress of dark coastal stone, iron fittings, sea-facing towers and a clearly controlled channel checkpoint.",
+          "historicalMeaning": "The fortress is defined by exposure, passage control, artillery positions and the maintenance burden of coastal defence.",
+          "designDecisions": {
+            "ADD": [
+              "A proposed storm-facing bastion profile with sheltered internal courts and exposed sea-facing works.",
+              "A channel-control and signal folio that shows how the existing checkpoint observes and restricts passage."
+            ],
+            "DEEPEN": [
+              "Existing coastal artillery towers and sea-lane checkpoint.",
+              "Storm damage, salt corrosion, garrison supply, line of sight and safe harbour dependencies."
+            ],
+            "ADAPT": [
+              "Storm's End's storm-resistant stronghold function becomes an original strait fortress whose resilience comes from repair, siting and engineering rather than magical protection."
+            ],
+            "REJECT": [
+              "Magical storm resistance, impossible impermeability, copied circular wall design or invented siege history."
+            ]
+          },
+          "existingGameplayHooks": [
+            "Existing Iron-Tide Fortress settlement and garrison record.",
+            "Existing Skeld maritime route and passage information."
+          ],
+          "canonGuardrails": [
+            "No new ship counts, coastal artillery ammunition totals, fortification dimensions or naval battle outcomes are established."
+          ],
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+        }
+      },
+      {
+        "id": "solis_vane",
+        "name": "Solis-Vane — The Southern Granary",
+        "settlementId": "solis_vane",
+        "classification": "irrigated_granary_city",
+        "thesis": "An Ashen secondary city whose grain warehouses and agricultural irrigation canals define its material and civic identity.",
+        "visualIdentity": "Warm pale stone, shaded colonnades, courtyard buildings, grain-store masses and visible irrigation channels integrated into the urban plan.",
+        "historicalLayers": [
+          "The existing Southern Granary identity.",
+          "The established Imperial Grain Warehouses and agricultural irrigation canals.",
+          "Proposed shaded-court architecture remains a design programme."
+        ],
+        "architecture": [
+          "Existing Imperial Grain Warehouses",
+          "Existing agricultural irrigation canals",
+          "Proposed shaded civic courts",
+          "Proposed garden-and-canal folio",
+          "Proposed formal granary approach",
+          "PROPOSED · A proposed shaded-court and colonnade design programme for civic and administrative buildings.",
+          "PROPOSED · A garden-and-canal folio distinguishing ornamental water from essential irrigation and storage supply.",
+          "PROPOSED · Imperial Grain Warehouses and agricultural irrigation canals.",
+          "PROPOSED · Water allocation, maintenance, seasonal demand, harvest storage and transport."
+        ],
+        "districts": [
+          "Grain warehouse precinct",
+          "Irrigation ward",
+          "Civic court precinct — descriptive subareas"
+        ],
+        "institutions": [
+          "Existing Ashen agricultural and supply authorities"
+        ],
+        "strategicDependencies": [
+          "Water allocation",
+          "Canal maintenance",
+          "Seasonal harvest",
+          "Storage and transport"
+        ],
+        "gameplayConnections": [
+          "Existing Solis-Vane settlement and Locate action",
+          "Existing Ashen grain, irrigation and supply context",
+          "Existing Solis-Vane settlement and Locate action.",
+          "Existing Ashen grain, irrigation and supply references."
+        ],
+        "physicalAndPoliticalLimits": [
+          "No new water source, irrigation yield, population or route is created.",
+          "Ornamental water remains subordinate to essential irrigation."
+        ],
+        "sourceReferences": [
+          "WORLD_GUIDE.md",
+          "WORLD_ATLAS_SEVEN_EMPIRES.md",
+          "black_warrant_godot/data/locations.json",
+          "docs/SOVEREIGN_LANDMARK_DEVELOPMENT_CHARTER.md"
+        ],
+        "landmarkProgram": {
+          "schemaVersion": 1,
+          "status": "DESIGN_BLUEPRINT_READ_ONLY",
+          "priority": "FLAGSHIP",
+          "qualityAxes": [
+            "Distant silhouette and immediate recognition",
+            "Monumentality grounded in real structure and scale",
+            "Documented historical layers and provenance",
+            "Distinctive cultural and political symbolism",
+            "Material identity and construction logic",
+            "Human use, work and everyday life",
+            "Institutional and jurisdictional meaning",
+            "Environmental exposure, deterioration and maintenance",
+            "Connection to existing playable systems",
+            "Memorable cinematic composition without copying another setting"
+          ],
+          "signatureVisual": "A warm-climate Ashen city of pale stone, shaded courtyards, controlled irrigation, grain warehouses and formal avenues, with water infrastructure visible as a civic asset.",
+          "historicalMeaning": "Solis-Vane's existing identity is the Southern Granary: agricultural irrigation canals and imperial grain warehouses. Any courtly ornament must remain subordinate to water and food logistics.",
+          "designDecisions": {
+            "ADD": [
+              "A proposed shaded-court and colonnade design programme for civic and administrative buildings.",
+              "A garden-and-canal folio distinguishing ornamental water from essential irrigation and storage supply."
+            ],
+            "DEEPEN": [
+              "Imperial Grain Warehouses and agricultural irrigation canals.",
+              "Water allocation, maintenance, seasonal demand, harvest storage and transport."
+            ],
+            "ADAPT": [
+              "Sunspear's warm southern court identity becomes an original irrigated granary city without copying Dornish architecture, names or dynastic customs."
+            ],
+            "REJECT": [
+              "A copied Water Gardens, invented desert geography or ornamental water use without a supply account."
+            ]
+          },
+          "existingGameplayHooks": [
+            "Existing Solis-Vane settlement and Locate action.",
+            "Existing Ashen grain, irrigation and supply references."
+          ],
+          "canonGuardrails": [
+            "No new water source, harvest yield, population or settlement is introduced."
+          ],
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+        }
+      },
+      {
+        "id": "saints_rest_abbey",
+        "name": "Saint's Rest Abbey — The Silent Scriptorium",
+        "settlementId": "saints_rest",
+        "classification": "monastic_library_hospice_town",
+        "thesis": "An existing Lumenhold town combining a monastic library, infirmary and sanctuary walls.",
+        "visualIdentity": "Pale stone sanctuary walls, quiet cloisters, a compact bell tower, library galleries and an infirmary court.",
+        "historicalLayers": [
+          "The existing Silent Scriptorium settlement identity.",
+          "The established Monastic Library, Infirmary and Sanctuary Walls.",
+          "Proposed memorial and custody rooms remain design intent."
+        ],
+        "architecture": [
+          "Existing Monastic Library",
+          "Existing Infirmary",
+          "Existing Sanctuary Walls",
+          "Proposed memorial and custodial record room",
+          "Proposed separated visitor, hospice and restricted-record sequence",
+          "PROPOSED · A memorial and custodial record room for names, charitable obligations and authenticated documents.",
+          "PROPOSED · A visitor and hospice sequence separating public sanctuary, medical care, library access and restricted records.",
+          "PROPOSED · The existing Monastic Library, Infirmary and Sanctuary Walls.",
+          "PROPOSED · Food, medicine, staff, guest capacity and record custody."
+        ],
+        "districts": [
+          "Library precinct",
+          "Infirmary court",
+          "Sanctuary approach — descriptive subareas"
+        ],
+        "institutions": [
+          "Existing Lumenhold religious, medical and sanctuary institutions"
+        ],
+        "strategicDependencies": [
+          "Food and medical stores",
+          "Staff and hospice capacity",
+          "Sanctuary responsibilities",
+          "Record custody"
+        ],
+        "gameplayConnections": [
+          "Existing Saint's Rest Abbey map node and Locate action",
+          "Existing Lumenhold sanctuary, medical and Archive material",
+          "Existing Saint's Rest Abbey settlement and Locate action.",
+          "Existing Lumenhold sanctuary, medical and Archive records."
+        ],
+        "physicalAndPoliticalLimits": [
+          "No assassin order, supernatural practice, new office-holder or independent religious jurisdiction is created."
+        ],
+        "sourceReferences": [
+          "WORLD_GUIDE.md",
+          "WORLD_ATLAS_SEVEN_EMPIRES.md",
+          "black_warrant_godot/data/locations.json",
+          "docs/SOVEREIGN_LANDMARK_DEVELOPMENT_CHARTER.md"
+        ],
+        "landmarkProgram": {
+          "schemaVersion": 1,
+          "status": "DESIGN_BLUEPRINT_READ_ONLY",
+          "priority": "FLAGSHIP",
+          "qualityAxes": [
+            "Distant silhouette and immediate recognition",
+            "Monumentality grounded in real structure and scale",
+            "Documented historical layers and provenance",
+            "Distinctive cultural and political symbolism",
+            "Material identity and construction logic",
+            "Human use, work and everyday life",
+            "Institutional and jurisdictional meaning",
+            "Environmental exposure, deterioration and maintenance",
+            "Connection to existing playable systems",
+            "Memorable cinematic composition without copying another setting"
+          ],
+          "signatureVisual": "A restrained monastic town of pale stone, sanctuary walls, bell structures, a protected library and an infirmary, built around quiet service rather than secrecy.",
+          "historicalMeaning": "Saint's Rest is a place of sanctuary, medical support and preservation of written knowledge within the Church of First Light.",
+          "designDecisions": {
+            "ADD": [
+              "A memorial and custodial record room for names, charitable obligations and authenticated documents.",
+              "A visitor and hospice sequence separating public sanctuary, medical care, library access and restricted records."
+            ],
+            "DEEPEN": [
+              "The existing Monastic Library, Infirmary and Sanctuary Walls.",
+              "Food, medicine, staff, guest capacity and record custody."
+            ],
+            "ADAPT": [
+              "The House of Black and White's quiet memorial atmosphere is adapted into lawful remembrance, hospice and custodial care, without assassins or supernatural death worship."
+            ],
+            "REJECT": [
+              "Faceless assassins, supernatural identity exchange, ritual murder or secret omnipotent orders."
+            ]
+          },
+          "existingGameplayHooks": [
+            "Existing Saint's Rest Abbey settlement and Locate action.",
+            "Existing Lumenhold sanctuary, medical and Archive records."
+          ],
+          "canonGuardrails": [
+            "No new religious order, office-holder, supernatural practice or political jurisdiction is created."
+          ],
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+        }
+      },
+      {
+        "id": "altai_bazar",
+        "name": "Altai-Bazar — The Market of Ten Banners",
+        "settlementId": "altai_bazar",
+        "classification": "steppe_caravan_market_city",
+        "thesis": "A permanent Steppe commercial city with caravan yards, clan exchange grounds and an Ordel trade gate; it is not a fixed capital for all steppe peoples.",
+        "visualIdentity": "Open-horizon market courts, banner-marked exchange yards, shaded pavilions, caravan compounds, timber galleries and durable stone wells.",
+        "historicalLayers": [
+          "The existing permanent caravan-city record.",
+          "The established Clan Exchange Yards and Ordel Trade Gate.",
+          "Proposed international caravan court and documentary receiving spaces remain design intent."
+        ],
+        "architecture": [
+          "Existing Permanent Caravan City",
+          "Existing Clan Exchange Yards",
+          "Existing Ordel Trade Gate",
+          "Proposed international caravan court",
+          "Proposed banner-marked diplomatic and merchant quarter",
+          "Proposed public cargo registry",
+          "PROPOSED · A proposed international caravan court with distinct receiving, weighing, storage and dispute areas.",
+          "PROPOSED · A banner-marked assembly and merchant quarter that can host competing delegations without making the city a fixed nomad capital.",
+          "PROPOSED · A public wayfinding and market registry that distinguishes declared cargo from delivered stock.",
+          "PROPOSED · The existing Permanent Caravan City, Clan Exchange Yards and Ordel Trade Gate.",
+          "PROPOSED · Caravan security, water, storage, clan consent, commercial custody and seasonal movement."
+        ],
+        "districts": [
+          "Caravan market fields",
+          "Clan exchange yards",
+          "Ordel gate precinct",
+          "Diplomatic pavilions — descriptive subareas"
+        ],
+        "institutions": [
+          "Existing caravan and clan-exchange authorities"
+        ],
+        "strategicDependencies": [
+          "Water and caravan security",
+          "Storage and cargo custody",
+          "Clan consent",
+          "Ordel trade access",
+          "Seasonal movement"
+        ],
+        "gameplayConnections": [
+          "Existing Altai-Bazar settlement and Locate action",
+          "Existing Steppe-Ordel trade and caravan context",
+          "Existing Altai-Bazar settlement and strategic-map Locate action.",
+          "Existing Steppe-Ordel trade connection and caravan/cargo record context."
+        ],
+        "physicalAndPoliticalLimits": [
+          "No new route edge, water point or trade monopoly is created.",
+          "The Great Khan's court remains mobile; clan customs remain diverse."
+        ],
+        "sourceReferences": [
+          "WORLD_GUIDE.md",
+          "WORLD_ATLAS_SEVEN_EMPIRES.md",
+          "black_warrant_godot/data/locations.json",
+          "docs/SOVEREIGN_LANDMARK_DEVELOPMENT_CHARTER.md"
+        ],
+        "landmarkProgram": {
+          "schemaVersion": 1,
+          "status": "DESIGN_BLUEPRINT_READ_ONLY",
+          "priority": "FLAGSHIP",
+          "qualityAxes": [
+            "Distant silhouette and immediate recognition",
+            "Monumentality grounded in real structure and scale",
+            "Documented historical layers and provenance",
+            "Distinctive cultural and political symbolism",
+            "Material identity and construction logic",
+            "Human use, work and everyday life",
+            "Institutional and jurisdictional meaning",
+            "Environmental exposure, deterioration and maintenance",
+            "Connection to existing playable systems",
+            "Memorable cinematic composition without copying another setting"
+          ],
+          "signatureVisual": "A permanent steppe caravan city of broad market courts, banner-marked exchange yards, caravan compounds and shaded diplomatic pavilions set against an open horizon.",
+          "historicalMeaning": "Altai-Bazar is a permanent commercial city among seasonal steppe powers. Its influence comes from exchange, clan representation, caravan security and access to the Ordel trade gate.",
+          "designDecisions": {
+            "ADD": [
+              "A proposed international caravan court with distinct receiving, weighing, storage and dispute areas.",
+              "A banner-marked assembly and merchant quarter that can host competing delegations without making the city a fixed nomad capital.",
+              "A public wayfinding and market registry that distinguishes declared cargo from delivered stock."
+            ],
+            "DEEPEN": [
+              "The existing Permanent Caravan City, Clan Exchange Yards and Ordel Trade Gate.",
+              "Caravan security, water, storage, clan consent, commercial custody and seasonal movement."
+            ],
+            "ADAPT": [
+              "Qarth's cosmopolitan trading-city function becomes an original steppe trade gateway with local clan exchange institutions rather than copied walled-ring geography or merchant princes."
+            ],
+            "REJECT": [
+              "A copy of Qarth's gates, warlocks or merchant hierarchy, and any assumption that all steppe clans share one court."
+            ]
+          },
+          "existingGameplayHooks": [
+            "Existing Altai-Bazar settlement and strategic-map Locate action.",
+            "Existing Steppe-Ordel trade connection and caravan/cargo record context."
+          ],
+          "canonGuardrails": [
+            "Altai-Bazar remains an existing settlement; no new route edge, water point or trade monopoly is created."
+          ],
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+        }
+      },
+      {
+        "id": "aurevannis",
+        "name": "Aurevannis — The Ivory Imperial Capital",
+        "settlementId": "aurevannis",
+        "classification": "imperial_administrative_capital",
+        "thesis": "The Ashen capital whose ivory stone, copper-lit avenues, medical academy and paved supply depots express imperial administration and public works.",
+        "visualIdentity": "Ivory stone avenues, copper lighting, monumental but measured civic buildings, medical-academy courts and paved supply approaches.",
+        "historicalLayers": [
+          "The existing Ashen imperial-capital identity.",
+          "The established medical academy and paved supply depots.",
+          "Proposed civic-history and public-works galleries remain design intent."
+        ],
+        "architecture": [
+          "Existing imperial court and avenue system",
+          "Existing medical academy",
+          "Existing paved supply depots",
+          "Proposed civic-history avenue",
+          "Proposed public-works and medical-learning gallery",
+          "PROPOSED · A proposed civic-history avenue linking the existing imperial and medical precincts.",
+          "PROPOSED · A public works and medical learning gallery that documents infrastructure, education and the limits of imperial provision.",
+          "PROPOSED · Ivory-stone avenues, copper lighting, medical academy and paved supply depots.",
+          "PROPOSED · Urban maintenance, medical capacity, road supply and the distance between imperial decree and provincial delivery."
+        ],
+        "districts": [
+          "Imperial court precinct",
+          "Medical academy precinct",
+          "Paved supply and depot approaches — descriptive subareas"
+        ],
+        "institutions": [
+          "Existing Ashen imperial administration",
+          "Existing medical academy and supply authorities"
+        ],
+        "strategicDependencies": [
+          "Medical capacity and skilled staff",
+          "Road supply",
+          "Urban maintenance",
+          "Imperial administrative coordination"
+        ],
+        "gameplayConnections": [
+          "Existing Aurevannis settlement and imperial court record",
+          "Existing Ashen road, supply and medical-academy context",
+          "Existing Aurevannis settlement and imperial court records.",
+          "Existing Ashen roads, supply and medical-academy references."
+        ],
+        "physicalAndPoliticalLimits": [
+          "No new faction, population, troop or resource pool is created.",
+          "No slavery-based institution, copied pyramid skyline or supernatural city myth is introduced."
+        ],
+        "sourceReferences": [
+          "WORLD_GUIDE.md",
+          "WORLD_ATLAS_SEVEN_EMPIRES.md",
+          "black_warrant_godot/data/locations.json",
+          "docs/SOVEREIGN_LANDMARK_DEVELOPMENT_CHARTER.md"
+        ],
+        "landmarkProgram": {
+          "schemaVersion": 1,
+          "status": "DESIGN_BLUEPRINT_READ_ONLY",
+          "priority": "FLAGSHIP",
+          "qualityAxes": [
+            "Distant silhouette and immediate recognition",
+            "Monumentality grounded in real structure and scale",
+            "Documented historical layers and provenance",
+            "Distinctive cultural and political symbolism",
+            "Material identity and construction logic",
+            "Human use, work and everyday life",
+            "Institutional and jurisdictional meaning",
+            "Environmental exposure, deterioration and maintenance",
+            "Connection to existing playable systems",
+            "Memorable cinematic composition without copying another setting"
+          ],
+          "signatureVisual": "Ivory stone, copper-lit avenues, a monumental civic core, medical-academy precincts and paved supply approaches, with imperial scale expressed through ordered public works.",
+          "historicalMeaning": "Aurevannis is the Ashen imperial capital. Its prestige comes from state organisation, medical learning, supply depots and imperial urban administration.",
+          "designDecisions": {
+            "ADD": [
+              "A proposed civic-history avenue linking the existing imperial and medical precincts.",
+              "A public works and medical learning gallery that documents infrastructure, education and the limits of imperial provision."
+            ],
+            "DEEPEN": [
+              "Ivory-stone avenues, copper lighting, medical academy and paved supply depots.",
+              "Urban maintenance, medical capacity, road supply and the distance between imperial decree and provincial delivery."
+            ],
+            "ADAPT": [
+              "Meereen's monumental civic scale becomes an original administrative capital without copied pyramids, slave markets, harpy imagery or slavery-based institutions."
+            ],
+            "REJECT": [
+              "Slavery, slave-soldier production, copied pyramid composition, harpy cult or an unsupported citywide uprising."
+            ]
+          },
+          "existingGameplayHooks": [
+            "Existing Aurevannis settlement and imperial court records.",
+            "Existing Ashen roads, supply and medical-academy references."
+          ],
+          "canonGuardrails": [
+            "Aurevannis remains the Ashen capital; no new faction, population or military unit is created."
+          ],
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+        }
       }
     ]
   }
