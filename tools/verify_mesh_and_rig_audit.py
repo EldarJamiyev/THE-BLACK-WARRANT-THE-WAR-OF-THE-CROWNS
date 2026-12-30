@@ -48,6 +48,8 @@ from typing import Dict, List, Optional, Tuple
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 CHAR_DIR = os.path.join(REPO_ROOT, "black_warrant_godot", "assets", "models", "characters")
 WEAPON_DIR = os.path.join(REPO_ROOT, "black_warrant_godot", "assets", "models", "weapons")
+MOUNT_DIR = os.path.join(REPO_ROOT, "black_warrant_godot", "assets_3d", "mounts")
+SIEGE_DIR = os.path.join(REPO_ROOT, "black_warrant_godot", "assets_3d", "siege")
 
 QUADRUPED_FILES = {"char_vargan_wolf.glb"}
 REQUIRED_COMBAT_BONES = {
@@ -762,8 +764,11 @@ def find_loose_islands(positions, indices):
 
 def audit_character_glb(glb_path: str, strict_materials: bool = False) -> dict:
     fname = os.path.basename(glb_path)
-    is_weapon = fname.startswith("wpn_")
-    is_quadruped = fname in QUADRUPED_FILES
+    norm_path = glb_path.replace("\\", "/").lower()
+    is_weapon = fname.startswith("wpn_") or "/assets/models/weapons/" in norm_path
+    is_mount = "/assets_3d/mounts/" in norm_path or fname.startswith("mount_")
+    is_siege = "/assets_3d/siege/" in norm_path or fname.startswith("siege_")
+    is_quadruped = (fname in QUADRUPED_FILES) or is_mount
     gltf, bin_chunk = load_glb(glb_path)
     world_mats, node_parents = compute_node_world_matrices(gltf)
     nodes = gltf.get("nodes", [])
@@ -937,7 +942,7 @@ def audit_character_glb(glb_path: str, strict_materials: bool = False) -> dict:
     if stray_pedestal_names:
         violations.append(f"STRAY_PEDESTAL_OBJECT_OR_MATERIAL: {stray_pedestal_names}")
 
-    if not is_quadruped and not is_weapon:
+    if not is_quadruped and not is_weapon and not is_siege:
         if pedestal_islands:
             violations.append(
                 f"LOOSE_PEDESTAL_ISLAND: {len(pedestal_islands)} low-Z floor plinth(s) span_xz={max(i['span_x'] for i in pedestal_islands):.3f}x{max(i['span_z'] for i in pedestal_islands):.3f}m"
@@ -948,15 +953,17 @@ def audit_character_glb(glb_path: str, strict_materials: bool = False) -> dict:
                 f"FUSED_FLOOR_PEDESTAL: r_foot={r_foot:.3f}m (span={foot_sx:.3f}x{foot_sz:.3f}m, r_ankle={r_ankle:.3f}m, ratio={foot_to_ankle_ratio:.2f})"
             )
 
-    # Tightened ground-pivot check for characters: soles must sit in [-0.015, +0.015]
-    if not is_weapon and (min_y < -GROUND_PIVOT_TOL_M or min_y > GROUND_PIVOT_TOL_M):
+    # Tightened ground-pivot check for characters/mounts: soles/hooves must sit in [-0.015, +0.015]
+    if not is_weapon and not is_siege and (min_y < -GROUND_PIVOT_TOL_M or min_y > GROUND_PIVOT_TOL_M):
         violations.append(
             f"BAD_GROUND_PIVOT: min_y={min_y:+.4f}m (expected [{-GROUND_PIVOT_TOL_M:+.3f}, {GROUND_PIVOT_TOL_M:+.3f}])"
         )
+    elif is_siege and (min_y < -0.05 or min_y > 0.05):
+        violations.append(f"BAD_SIEGE_GROUND_PIVOT: min_y={min_y:+.4f}m (expected [-0.050, +0.050])")
 
     # 28-bone combat rig hierarchy & weights checks (enforced on ALL humanoids; zero silent statue exemptions!)
     broken_hierarchy = []
-    if not is_quadruped and not is_weapon:
+    if not is_quadruped and not is_weapon and not is_siege:
         missing_bones = sorted(REQUIRED_COMBAT_BONES - bone_names)
         if missing_bones:
             violations.append(f"MISSING_BONES: {missing_bones}")
@@ -1108,7 +1115,7 @@ def main():
             i += 1
 
     if not paths:
-        for scan_dir in (CHAR_DIR, WEAPON_DIR):
+        for scan_dir in (CHAR_DIR, WEAPON_DIR, MOUNT_DIR, SIEGE_DIR):
             if os.path.isdir(scan_dir):
                 paths.extend(
                     os.path.join(scan_dir, f)
