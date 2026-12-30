@@ -125,6 +125,9 @@ jobs:
       - name: Import Godot project for targeted regression
         working-directory: black_warrant_godot
         run: godot --headless --editor --quit
+      - name: Run Character Dossier and Public Bearings GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_dossier_archive_integrity.gd -gexit
       - name: Run directed relationships and realm almanac GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_relationship_axes_and_realm_almanac.gd -gexit
