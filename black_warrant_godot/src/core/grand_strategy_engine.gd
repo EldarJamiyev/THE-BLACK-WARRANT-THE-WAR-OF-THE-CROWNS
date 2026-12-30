@@ -8,6 +8,7 @@ const KM_PER_MAP_PIXEL: float = 0.0663
 const DEFAULT_CADETS_TRAINED: int = 24
 const DEFAULT_WATCH_READINESS: int = 92
 const MAX_EPISTEMIC_ITEMS: int = 16
+const RELATIONSHIP_AXES: Array[String] = ["trust", "standing", "deterrence", "respect", "loyalty", "affection", "resentment"]
 
 const TREATY_CATALOG: Dictionary = {
 	"trade_writ": {
@@ -754,6 +755,108 @@ func create_initial_character_trust() -> Dictionary:
 		"rovan_iii": 52,
 		"arch_prelate_solon": 48
 	}
+
+
+func create_initial_relationship_state() -> Dictionary:
+	## Only source-backed directed values are seeded. Missing axes stay unrated until an event.
+	var state: Dictionary = {
+		"halvar_garamov|eldar_garamov": {
+			"source_id": "halvar_garamov",
+			"target_id": "eldar_garamov",
+			"axes": {
+				"trust": 64,
+				"standing": 15,
+				"deterrence": 95,
+				"respect": 92,
+				"loyalty": 78,
+				"affection": 74,
+				"resentment": 58
+			},
+			"basis": "HALVAR_GARAMOV_ASH_REAVER_CANON.md §8 — initial directed values, Halvar to Eldar.",
+			"history": []
+		},
+		"togrul_garamov|eldar_garamov": {
+			"source_id": "togrul_garamov",
+			"target_id": "eldar_garamov",
+			"axes": {"loyalty": 100},
+			"basis": "ELDAR_GARAMOV_CANON.md — Toğrul's immutable directed personal loyalty to Eldar.",
+			"history": []
+		},
+	}
+	return state
+
+
+func get_relationship_value(state: Dictionary, source_id: String, target_id: String, axis: String) -> int:
+	if not RELATIONSHIP_AXES.has(axis):
+		return -1
+	var key: String = "%s|%s" % [source_id, target_id]
+	if not state.has(key):
+		return -1
+	var rec: Dictionary = state[key] as Dictionary
+	var axes: Dictionary = rec.get("axes", {}) as Dictionary
+	if not axes.has(axis):
+		return -1
+	return clampi(int(axes[axis]), 0, 100)
+
+
+func set_relationship_value(
+	state: Dictionary,
+	source_id: String,
+	target_id: String,
+	axis: String,
+	value: int,
+	campaign_day: int,
+	reason: String
+) -> Dictionary:
+	if source_id.is_empty() or target_id.is_empty() or source_id == target_id:
+		return {"ok": false, "reason": "invalid_relationship_pair"}
+	if not RELATIONSHIP_AXES.has(axis):
+		return {"ok": false, "reason": "unknown_relationship_axis"}
+	var key: String = "%s|%s" % [source_id, target_id]
+	var rec: Dictionary = state.get(key, {
+		"source_id": source_id,
+		"target_id": target_id,
+		"axes": {},
+		"basis": "Runtime event; previously unrated axis used a neutral starting point.",
+		"history": []
+	}) as Dictionary
+	var axes: Dictionary = rec.get("axes", {}) as Dictionary
+	var old_value: int = int(axes.get(axis, 50))
+	var next_value: int = clampi(value, 0, 100)
+	# Toğrul's personal loyalty to Eldar is a fixed canon fact, not a negotiable opinion.
+	if source_id == "togrul_garamov" and target_id == "eldar_garamov" and axis == "loyalty":
+		next_value = 100
+	axes[axis] = next_value
+	rec["axes"] = axes
+	if old_value != next_value and not reason.strip_edges().is_empty():
+		var history: Array = rec.get("history", []) as Array
+		history.push_front({
+			"campaign_day": maxi(1, campaign_day),
+			"axis": axis,
+			"from": old_value,
+			"to": next_value,
+			"reason": reason.strip_edges()
+		})
+		if history.size() > 24:
+			history.resize(24)
+		rec["history"] = history
+	state[key] = rec
+	return {"ok": true, "key": key, "previous": old_value, "value": next_value, "changed": old_value != next_value}
+
+
+func adjust_relationship_value(
+	state: Dictionary,
+	source_id: String,
+	target_id: String,
+	axis: String,
+	delta: int,
+	campaign_day: int,
+	reason: String
+) -> Dictionary:
+	var current: int = get_relationship_value(state, source_id, target_id, axis)
+	if current < 0:
+		current = 50
+	return set_relationship_value(state, source_id, target_id, axis, current + delta, campaign_day, reason)
 
 
 func create_initial_epistemic_ledger() -> Dictionary:

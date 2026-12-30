@@ -26,18 +26,43 @@ const charsDoc = readJson('characters.json');
 const locsDoc = readJson('locations.json');
 const cardsDoc = readJson('story_cards.json');
 const songsDoc = readJson('songs.json');
+const almanacDoc = readJson('realm_almanac.json');
 
 const chars = Array.isArray(charsDoc.characters) ? charsDoc.characters : [];
 const settlements = Array.isArray(locsDoc.settlements) ? locsDoc.settlements : [];
 const polities = Array.isArray(locsDoc.polities) ? locsDoc.polities : [];
 const cards = Array.isArray(cardsDoc.cards) ? cardsDoc.cards : [];
 const tracks = Array.isArray(songsDoc.songs) ? songsDoc.songs : (Array.isArray(songsDoc.tracks) ? songsDoc.tracks : []);
+const realms = Array.isArray(almanacDoc.realms) ? almanacDoc.realms : [];
 
 if (chars.length < 128) fail(`Expected >= 128 characters, found ${chars.length}`);
 if (settlements.length < 120) fail(`Expected >= 120 settlements, found ${settlements.length}`);
 if (polities.length < 13) fail(`Expected >= 13 polities, found ${polities.length}`);
 if (cards.length < 1063) fail(`Expected >= 1063 Story Cards, found ${cards.length}`);
 if (tracks.length < 40) fail(`Expected >= 40 MP3 tracks, found ${tracks.length}`);
+
+if (almanacDoc.schemaVersion !== 1 || realms.length !== 13) {
+  fail(`Expected schema v1 realm almanac with exactly 13 canonical polities, found schema ${almanacDoc.schemaVersion} / ${realms.length} records`);
+}
+const realmIds = new Set();
+for (const realm of realms) {
+  if (!realm || typeof realm.id !== 'string' || !realm.id.trim()) fail('Realm almanac contains an entry without a stable id');
+  if (realmIds.has(realm.id)) fail(`Duplicate realm almanac id: ${realm.id}`);
+  realmIds.add(realm.id);
+  for (const field of ['name', 'politicalStatus', 'capital', 'regionalCharacter', 'civicCustoms', 'faithInstitutions']) {
+    if (typeof realm[field] !== 'string' || !realm[field].trim()) fail(`Realm almanac ${realm.id} is missing ${field}`);
+  }
+  if (!Array.isArray(realm.sources) || realm.sources.length === 0) fail(`Realm almanac ${realm.id} has no source provenance`);
+}
+for (const id of ['garam', 'ashen', 'steppe', 'avarran', 'ordel', 'skeld', 'thornwald', 'valedorn', 'garamov_domain', 'lumenhold']) {
+  if (!realmIds.has(id)) fail(`Realm almanac missing required polity: ${id}`);
+}
+const valedorn = realms.find((realm) => realm.id === 'valedorn');
+if (!/kingdom/i.test(valedorn.politicalStatus) || /one of the seven living empires/i.test(valedorn.politicalStatus)) {
+  fail('Valedorn must remain a kingdom and High Capital, not one of the seven living empires.');
+}
+const domain = realms.find((realm) => realm.id === 'garamov_domain');
+if (!/not an eighth empire/i.test(domain.politicalStatus)) fail('Garamov Domain must remain a protected jurisdiction inside Garam, not an eighth empire.');
 
 // Verify every Eldar-facing stat uses the 99/100 human ceiling
 const eldar = chars.find((c) => c.id === 'eldar_garamov' || /eldar garamov/i.test(c.name || ''));
@@ -116,5 +141,5 @@ if (jpgCount < 240) {
 }
 
 console.log(
-  `✓ Godot Vault verified: ${chars.length} chars (Eldar 99/100), ${settlements.length} settlements, ${polities.length} polities, ${cards.length} Story Cards, ${tracks.length} MP3s, ${jpgCount} canonical JPGs.`
+  `✓ Godot Vault verified: ${chars.length} chars (Eldar 99/100), ${settlements.length} settlements, ${polities.length} polities, ${cards.length} Story Cards, ${tracks.length} MP3s, ${realms.length} source-backed realm almanac entries, ${jpgCount} canonical JPGs.`
 );

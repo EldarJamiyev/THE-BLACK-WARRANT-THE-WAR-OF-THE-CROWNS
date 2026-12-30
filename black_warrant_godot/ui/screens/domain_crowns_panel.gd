@@ -292,7 +292,11 @@ func show_crowns() -> void:
 	var tab_hb := HBoxContainer.new()
 	tab_hb.add_theme_constant_override("separation", 8)
 	vb.add_child(tab_hb)
-	for spec: Array in [["Seven Electors (%d / %d Pledged)" % [CampaignState.electors_pledged, CampaignState.electors_total], "electors"], ["All 13 Polities & Sovereign Treaties", "polities"]]:
+	for spec: Array in [
+		["Seven Electors (%d / %d Pledged)" % [CampaignState.electors_pledged, CampaignState.electors_total], "electors"],
+		["All 13 Polities & Treaties", "polities"],
+		["Cultures & Faiths", "almanac"]
+	]:
 		var tb := Button.new()
 		tb.text = str(spec[0])
 		tb.custom_minimum_size = Vector2(260, 34)
@@ -311,8 +315,10 @@ func show_crowns() -> void:
 
 	if _crowns_tab == "electors":
 		_build_electors_view(vb)
-	else:
+	elif _crowns_tab == "polities":
 		_build_polities_treaties_view(vb)
+	else:
+		_build_realm_almanac_view(vb)
 
 func _build_electors_view(vb: VBoxContainer) -> void:
 	var hdr := SectionHeader.new()
@@ -573,18 +579,29 @@ func _build_polities_treaties_view(vb: VBoxContainer) -> void:
 		row.add_child(pill)
 
 		if pid != "garamov_domain":
-			for tspec: Array in [["Trade Writ (500)", "trade_writ"], ["Grain Compact (600)", "grain_compact"], ["Non-Aggression (700)", "non_aggression"]]:
+			var treaty_options: Array = [
+				["Trade Writ · 600 SM", "trade_writ"],
+				["Winter Grain · 750 SM", "grain_compact"],
+				["Non-Aggression · 500 SM", "non_aggression"],
+				["Elector Pact · 1,400 SM", "elector_pact"]
+			]
+			for tspec: Array in treaty_options:
 				var tkey: String = str(tspec[1])
+				if tkey == "elector_pact" and not CampaignState.elector_standings.has(pid):
+					continue
 				var has_t: bool = treaties.has(tkey)
+				var check: Dictionary = CampaignState.strategy_engine.can_negotiate_treaty(pid, tkey, rel_map, CampaignState.treasury_sm)
+				var can_offer: bool = bool(check.get("ok", false))
 				var tb := Button.new()
-				tb.text = "Signed" if has_t else str(tspec[0])
-				tb.disabled = has_t
+				tb.text = "Signed" if has_t else (str(tspec[0]) if can_offer else "Unavailable")
+				tb.disabled = has_t or not can_offer
+				tb.tooltip_text = "Already sealed." if has_t else str(check.get("reason", "Diplomatic terms not met."))
 				tb.custom_minimum_size = Vector2(126, 32)
 				tb.add_theme_font_size_override("font_size", 11)
 				if has_t:
 					tb.add_theme_stylebox_override("disabled", UITokens.make_button_style(Color(0.16, 0.28, 0.18, 0.90), UITokens.BRASS_MUTED, 1))
 					tb.add_theme_color_override("font_disabled_color", Color("#D8E6D4"))
-				else:
+				elif can_offer:
 					tb.add_theme_stylebox_override("normal", UITokens.make_button_style(Color(0.16, 0.14, 0.12, 0.98), UITokens.BRASS, 1))
 					tb.add_theme_stylebox_override("hover", UITokens.make_crimson_button_style())
 					tb.add_theme_color_override("font_color", UITokens.IVORY)
@@ -594,6 +611,79 @@ func _build_polities_treaties_view(vb: VBoxContainer) -> void:
 						show_crowns()
 					)
 				row.add_child(tb)
+
+
+func _build_realm_almanac_view(vb: VBoxContainer) -> void:
+	var hdr := SectionHeader.new()
+	vb.add_child(hdr)
+	hdr.configure("THE REALM ALMANAC", "SEVEN LIVING EMPIRES · DISTINCT CROWNS, CULTURES & RECORDED FAITH INSTITUTIONS", true)
+
+	var intro := Label.new()
+	intro.text = "Source-bounded entries. An unrecorded realm-wide faith or custom is marked as unspecified, never treated as proof that local practice does not exist. Valedorn is a kingdom; the Garamov Domain is a protected jurisdiction inside Garam."
+	intro.autowrap_mode = TextServer.AUTOWRAP_WORD
+	UITokens.style_serif_label(intro, 12, UITokens.INK_DARK, true)
+	vb.add_child(intro)
+
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	vb.add_child(scroll)
+
+	var list_vb := VBoxContainer.new()
+	list_vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list_vb.add_theme_constant_override("separation", 8)
+	scroll.add_child(list_vb)
+
+	for realm_v: Variant in Vault.realm_almanac:
+		if typeof(realm_v) != TYPE_DICTIONARY:
+			continue
+		var realm: Dictionary = realm_v as Dictionary
+		var card := PanelContainer.new()
+		card.add_theme_stylebox_override("panel", UITokens.make_vellum_well_style())
+		list_vb.add_child(card)
+
+		var body := VBoxContainer.new()
+		body.add_theme_constant_override("separation", 4)
+		card.add_child(body)
+
+		var title_lbl := Label.new()
+		title_lbl.text = str(realm.get("name", "Uncatalogued Realm"))
+		title_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
+		UITokens.style_display_label(title_lbl, 16, UITokens.INK_DARK)
+		body.add_child(title_lbl)
+
+		var status_lbl := Label.new()
+		status_lbl.text = "%s  ·  CAPITAL / SEAT: %s" % [
+			str(realm.get("politicalStatus", "Status not recorded")),
+			str(realm.get("capital", "Not recorded"))
+		]
+		status_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
+		UITokens.style_mono_label(status_lbl, 10, UITokens.INK_MUTED)
+		body.add_child(status_lbl)
+
+		var geography_lbl := Label.new()
+		geography_lbl.text = "REGIONAL CHARACTER\n%s" % str(realm.get("regionalCharacter", "No summary recorded."))
+		geography_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
+		UITokens.style_serif_label(geography_lbl, 12, UITokens.INK_DARK)
+		body.add_child(geography_lbl)
+
+		var customs_lbl := Label.new()
+		customs_lbl.text = "CIVIC LIFE & CUSTOM\n%s" % str(realm.get("civicCustoms", "No summary recorded."))
+		customs_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
+		UITokens.style_serif_label(customs_lbl, 12, UITokens.INK_DARK)
+		body.add_child(customs_lbl)
+
+		var faith_lbl := Label.new()
+		faith_lbl.text = "FAITH & RELIGIOUS INSTITUTIONS\n%s" % str(realm.get("faithInstitutions", "No institution is recorded."))
+		faith_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
+		UITokens.style_serif_label(faith_lbl, 12, UITokens.INK_DARK, true)
+		body.add_child(faith_lbl)
+
+		var sources: Array = realm.get("sources", []) as Array
+		var source_lbl := Label.new()
+		source_lbl.text = "SOURCES · " + " · ".join(sources)
+		source_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
+		UITokens.style_mono_label(source_lbl, 9, UITokens.INK_MUTED)
+		body.add_child(source_lbl)
 
 func _clear() -> void:
 	for c: Node in _content_box.get_children():
