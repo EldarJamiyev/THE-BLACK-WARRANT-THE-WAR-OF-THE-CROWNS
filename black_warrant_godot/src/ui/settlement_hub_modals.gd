@@ -113,20 +113,28 @@ static func build_hub_sheet(
 			vb.add_child(b_ram)
 			vb.add_child(b_assault)
 		"alleyway":
-			var hdr_al := Label.new()
-			hdr_al.text = "%s · BACK-ALLEY SYNDICATE" % s_name.to_upper()
-			UITokens.style_display_label(hdr_al, 16, UITokens.INK_DARK)
-			vb.add_child(hdr_al)
-			status_lbl.text = "Challenge local criminal gangs in %s and install a companion as alley boss (+85 SM/day)." % s_name
-			vb.add_child(status_lbl)
-			var b_al := _make_action_btn("Seize Back-Alley Syndicate", true)
-			b_al.pressed.connect(func() -> void:
-				var ar: Dictionary = CampaignState.activities_sim.resolve_alleyway_takeover(settlement_id, "tavian_rusk", true)
-				if bool(ar.get("taken", false)):
-					CampaignState.state_changed.emit()
-					status_lbl.text = "Alleyway seized in %s! Tavian Rusk remits +85 SM/day." % s_name
-			)
-			vb.add_child(b_al)
+			var alley_restriction: String = CampaignState.activities_sim.get_alleyway_takeover_restriction_reason(settlement_id)
+			if not alley_restriction.is_empty():
+				status_lbl.text = "SYNDICATE TAKEOVER UNAVAILABLE · " + alley_restriction
+				status_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
+				vb.add_child(status_lbl)
+			else:
+				var hdr_al := Label.new()
+				hdr_al.text = "%s · BACK-ALLEY SYNDICATE" % s_name.to_upper()
+				UITokens.style_display_label(hdr_al, 16, UITokens.INK_DARK)
+				vb.add_child(hdr_al)
+				status_lbl.text = "Challenge local criminal gangs in %s and install a companion as alley boss (+85 SM/day)." % s_name
+				vb.add_child(status_lbl)
+				var b_al := _make_action_btn("Seize Back-Alley Syndicate", true)
+				b_al.pressed.connect(func() -> void:
+					var ar: Dictionary = CampaignState.activities_sim.resolve_alleyway_takeover(settlement_id, "tavian_rusk", true)
+					if bool(ar.get("taken", false)):
+						CampaignState.state_changed.emit()
+						status_lbl.text = "Alleyway seized in %s! Tavian Rusk remits +85 SM/day." % s_name
+					elif not str(ar.get("reason", "")).is_empty():
+						status_lbl.text = str(ar.get("reason", ""))
+				)
+				vb.add_child(b_al)
 		"hideout":
 			var hdr_h := Label.new()
 			hdr_h.text = "%s · OUTLAW HIDEOUT RAID" % s_name.to_upper()
