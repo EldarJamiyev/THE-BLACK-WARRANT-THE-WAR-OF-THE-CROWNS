@@ -2050,7 +2050,7 @@
             "Four of seven Electors are required for recognition; the folio does not decide the claimant.",
             "Named precincts remain subareas of the existing city, not new settlements."
           ],
-          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration. This design-only folio requires no save migration."
         }
       },
       {
@@ -2169,7 +2169,7 @@
             "No new sovereign office, office-holder, second Elector or compulsory state faith is created.",
             "Religious, civil, medical and judicial authority remain distinct."
           ],
-          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration. This design-only folio requires no save migration."
         }
       },
       {
@@ -2283,7 +2283,7 @@
             "The five vertical zones remain precincts within Falcrest, not extra map nodes.",
             "No new garrison, hoist capacity, food reserve or engineering technology is assumed."
           ],
-          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration. This design-only folio requires no save migration."
         }
       },
       {
@@ -2402,7 +2402,7 @@
             "A warrant remains a claim against identified stock or bounded delivery, not unbacked money.",
             "No new grain total, bank monopoly, population or Electoral office is created."
           ],
-          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration. This design-only folio requires no save migration."
         }
       },
       {
@@ -2572,7 +2572,7 @@
             "Hollow Crown remains the existing distinct ancient polity/fortress record, not a new living empire.",
             "The causes and chronology of historical destruction remain limited to the established evidence."
           ],
-          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration. This design-only folio requires no save migration."
         }
       },
       {
@@ -2845,7 +2845,7 @@
             "The Great Khan's court remains mobile and clan consent remains meaningful.",
             "No new horse stock, water resource, permanent settlement or troop establishment is created."
           ],
-          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration. This design-only folio requires no save migration."
         }
       },
       {
@@ -2981,7 +2981,7 @@
             "The Northern Archipelago, non-contact communities and living megafauna remain unverified research questions, not confirmed Day-1 facts.",
             "No new living species, map node, route edge, troop establishment, resource pool or save migration is introduced."
           ],
-          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration.",
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration. This design-only folio requires no save migration.",
           "frontierResearch": {
             "status": "UNVERIFIED_RESEARCH_DOSSIER",
             "geographicBoundary": "The Northern Archipelago is a proposed research horizon beyond the existing known frontier. No coordinates, surveyed coastline, settlement or route are added.",
@@ -3176,7 +3176,7 @@
             "Maelor, Ysara Venn and Odran Vaust remain the established Three Hands; unresolved genealogy stays unresolved.",
             "No new troop establishment, building stock, resource pool, office, settlement, route or save field is created."
           ],
-          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration. This design-only folio requires no save migration."
         }
       },
       {
@@ -3270,7 +3270,7 @@
           "canonGuardrails": [
             "King Rovan III remains ruler of Garam; the Domain's compact-protected authority remains separate."
           ],
-          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration. This design-only folio requires no save migration."
         }
       },
       {
@@ -3376,7 +3376,7 @@
           "canonGuardrails": [
             "No new mine output, industrial resource pool, army supply entitlement or garrison is created."
           ],
-          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration. This design-only folio requires no save migration."
         }
       },
       {
@@ -3485,7 +3485,7 @@
             "Commercial vessels and military craft remain distinct.",
             "No battle, fleet strength, lighthouse dimension or ship access outcome is invented."
           ],
-          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration. This design-only folio requires no save migration."
         }
       },
       {
@@ -3590,7 +3590,7 @@
             "Silvercross remains the capital of Veyrmark under its existing neutrality statute.",
             "Custody, treaty eligibility and political recognition remain separate systems."
           ],
-          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration. This design-only folio requires no save migration."
         }
       },
       {
@@ -3687,7 +3687,7 @@
           "canonGuardrails": [
             "No new army, forest resource pool or universal guest-right guarantee is added."
           ],
-          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration. This design-only folio requires no save migration."
         }
       },
       {
@@ -3781,7 +3781,7 @@
           "canonGuardrails": [
             "All described precincts remain within the existing Stag's Leap settlement and jurisdiction."
           ],
-          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration. This design-only folio requires no save migration."
         }
       },
       {
@@ -3892,7 +3892,7 @@
             "No new route edge, crossing right, delivery, supply stock or military outcome is inferred.",
             "The paired bridgehead design is a blueprint, not a claim that new works have already been built."
           ],
-          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration. This design-only folio requires no save migration."
         },
         "architecturalThesis": "A single existing western bridge settlement whose bastion, stone crossing, timber-route controls and entry-permit obligations form one integrated defensive and civic work."
       },
@@ -4002,7 +4002,7 @@
             "Quillspire remains an existing Ashen settlement; no additional college, office-holder, map node or relay route is created.",
             "Lumenhold, Quillspire and the Great Survey Archive retain distinct institutional functions."
           ],
-          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration. This design-only folio requires no save migration."
         },
         "architecturalThesis": "An Ashen secondary city where the Great Library, Imperial Chancery and Central Relay Hub form a major centre of research, records and administration."
       },
@@ -4100,7 +4100,7 @@
           "canonGuardrails": [
             "The existing island remains one mapped fort; no new port, population or route is created."
           ],
-          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration. This design-only folio requires no save migration."
         },
         "architecturalThesis": "An isolated Skeld sea-cliff fort whose strategic identity is exile custody, exposed anchorage, restricted access and a watch-beacon."
       },
@@ -4196,7 +4196,7 @@
           "canonGuardrails": [
             "No new ship counts, coastal artillery ammunition totals, fortification dimensions or naval battle outcomes are established."
           ],
-          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration. This design-only folio requires no save migration."
         },
         "architecturalThesis": "An existing Skeld strait fortress built around coastal defence towers and a sea-lane checkpoint."
       },
@@ -4293,7 +4293,7 @@
           "canonGuardrails": [
             "No new water source, harvest yield, population or settlement is introduced."
           ],
-          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration. This design-only folio requires no save migration."
         },
         "architecturalThesis": "An Ashen secondary city whose grain warehouses and agricultural irrigation canals define its material and civic identity."
       },
@@ -4389,7 +4389,7 @@
           "canonGuardrails": [
             "No new religious order, office-holder, supernatural practice or political jurisdiction is created."
           ],
-          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration. This design-only folio requires no save migration."
         },
         "architecturalThesis": "An existing Lumenhold town combining a monastic library, infirmary and sanctuary walls."
       },
@@ -4491,7 +4491,7 @@
           "canonGuardrails": [
             "Altai-Bazar remains an existing settlement; no new route edge, water point or trade monopoly is created."
           ],
-          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration. This design-only folio requires no save migration."
         },
         "architecturalThesis": "A permanent Steppe commercial city with caravan yards, clan exchange grounds and an Ordel trade gate; it is not a fixed capital for all steppe peoples."
       },
@@ -4589,7 +4589,7 @@
           "canonGuardrails": [
             "Aurevannis remains the Ashen capital; no new faction, population or military unit is created."
           ],
-          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
+          "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration. This design-only folio requires no save migration."
         },
         "architecturalThesis": "The Ashen capital whose ivory stone, copper-lit avenues, medical academy and paved supply depots express imperial administration and public works."
       }
