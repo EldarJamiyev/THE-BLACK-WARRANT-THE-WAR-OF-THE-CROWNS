@@ -44,7 +44,7 @@ When he returned to the council, he placed the survey claim beside the Whitebarr
 
 ### III. The Warrant
 
-The name had two related but distinct uses. As an epithet, “the Black Warrant” named Eldar Garamov and the reputation he had earned; as an instrument, the Black Warrant was a separate sovereign act—an extraordinary order that had to be deliberately issued, scoped to a defined threat and carried out under its stated limits. His reputation did not itself authorize the order.
+The name had two related but distinct uses. As an epithet, “the Black Warrant” named Eldar Garamov and the reputation he had earned: he brought documented proof, stated lawful terms, refused bribery or political pressure to abandon his duty, and answered continued armed resistance decisively. The name signified the finality of lawful enforcement, not cruelty or punishment of the disarmed. As an instrument, the Black Warrant was a separate sovereign act—an extraordinary order that had to be deliberately issued, scoped to a defined threat and carried out under its stated limits. His reputation did not itself authorize the order.
 
 The Black Warrant was issued as a sovereign wartime execution order against the designated invading force. Its feared maxim was no quarter to armed formations that continued to fight inside the Domain. It was not permission to attack civilians or unrelated noncombatants, nor did it turn an unarmed man already disarmed and placed in custody into an active combatant. The surviving coalition would be given a clear opportunity to lay down its weapons; men who accepted would be registered and held rather than attacked after surrender.
 
