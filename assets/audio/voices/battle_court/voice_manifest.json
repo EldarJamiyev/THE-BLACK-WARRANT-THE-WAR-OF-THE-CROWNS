@@ -1,0 +1,51 @@
+{
+  "version": "1.0",
+  "wave": "wave6",
+  "status": "blocked_invalid_api_key",
+  "provider": "elevenlabs",
+  "env_var_checked": "ELEVENLABS_BACKUP_KEY",
+  "api_check_result": "HTTP 400 invalid_api_key: API key ID stored in .env instead of secret API key starting with sk_. Zero retries burned.",
+  "budget_cap_clips": 40,
+  "budget_cap_chars": 8000,
+  "chars_used": 0,
+  "clips_generated": 0,
+  "preserved_original_clips": [
+    "assets/audio/voices/aliya-greeting.mp3",
+    "assets/audio/voices/cedric-greeting.mp3",
+    "assets/audio/voices/courier-frostgate.mp3",
+    "assets/audio/voices/darius-greeting.mp3",
+    "assets/audio/voices/eldar-greeting.mp3",
+    "assets/audio/voices/isolde-greeting.mp3",
+    "assets/audio/voices/order-charge.mp3",
+    "assets/audio/voices/order-retreat.mp3",
+    "assets/audio/voices/order-shieldwall.mp3",
+    "assets/audio/voices/order-volley.mp3",
+    "assets/audio/voices/rovan-greeting.mp3"
+  ],
+  "planned_lines_ready_for_valid_key": {
+    "battle_orders": [
+      {"id": "order_form_shieldwall", "speaker": "eldar", "text": "Form Shieldwall! Lock oak to iron and hold!"},
+      {"id": "order_loose", "speaker": "eldar", "text": "Loose!"},
+      {"id": "order_cavalry_flank", "speaker": "togrul", "text": "Cavalry, flank! Ride them down before they turn!"},
+      {"id": "order_hold_bridge", "speaker": "cedric", "text": "Hold the Bridge! Not one banner crosses the span!"},
+      {"id": "order_charge", "speaker": "eldar", "text": "Charge! Black Banner forward!"},
+      {"id": "order_stand_fast", "speaker": "korvin", "text": "Stand fast! Watch the flanks and keep the line!"}
+    ],
+    "court_greetings": [
+      {"id": "court_eldar", "speaker": "eldar", "text": "The northern marches keep their own ledger. Speak plainly."},
+      {"id": "court_aliya", "speaker": "aliya", "text": "The riders wait beyond the gate, my lord. What are your orders?"},
+      {"id": "court_cedric", "speaker": "cedric", "text": "Two hundred sworn blades stand ready on the wall."},
+      {"id": "court_togrul", "speaker": "togrul", "text": "A swift horse outruns winter rumors. What word from the pass?"},
+      {"id": "court_korvin", "speaker": "korvin", "text": "The Deep Reach is sealed and accounted for. Your seal is safe."},
+      {"id": "court_serella", "speaker": "serella", "text": "Envoys seldom travel so far without a price tucked in their sleeve."},
+      {"id": "court_alistair", "speaker": "alistair", "text": "Every seal on the table weighs more than gold tonight."}
+    ],
+    "herald_calls": [
+      {"id": "herald_tourney_open", "speaker": "herald", "text": "Make way for the lists! Let steel answer steel under the banner of the realm!"},
+      {"id": "herald_victor", "speaker": "herald", "text": "The yard is won! Honor to the victor and mercy to the fallen!"}
+    ]
+  },
+  "planned_total_lines": 15,
+  "planned_total_chars": 830,
+  "clips": {}
+}

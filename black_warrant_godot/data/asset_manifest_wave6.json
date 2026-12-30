@@ -1,0 +1,2254 @@
+{
+  "schema_version": 1,
+  "wave": "wave6",
+  "summary": {
+    "combat_weapons_total": 16,
+    "combat_weapons_wave6_added": 11,
+    "smithing_parts_total": 12,
+    "mounts_total": 4,
+    "mounts_wave6_added": 3,
+    "siege_engines_total": 3,
+    "sfx_wave6_added": 81,
+    "sfx_dir_total": 87,
+    "sfx_source_breakdown": {
+      "cc0_oga": 65,
+      "cc0_oga_variant": 3,
+      "ffmpeg_procedural": 13
+    },
+    "ambience_wave6_added": 12,
+    "ambience_dir_total": 15,
+    "ambience_source_breakdown": {
+      "cc0_oga": 3,
+      "ffmpeg_procedural": 3,
+      "cc0_oga_variant": 6
+    },
+    "voices_original_preserved": 11,
+    "voices_wave6_status": "blocked_invalid_api_key",
+    "elevenlabs_chars_used": 0,
+    "fal_generations_used": 0
+  },
+  "weapons_combat": [
+    {
+      "id": "wpn_arrow_quiver",
+      "file": "wpn_arrow_quiver.glb",
+      "res_path": "res://assets/models/weapons/wpn_arrow_quiver.glb",
+      "bytes": 7276664,
+      "verts": 1008,
+      "materials": 6,
+      "images": 15,
+      "has_base_color_texture": true,
+      "has_import": true,
+      "min_gltf": [
+        -0.084,
+        -0.062,
+        -0.31
+      ],
+      "max_gltf": [
+        0.084,
+        0.072,
+        0.572
+      ],
+      "skins": 0,
+      "animations": [],
+      "origin_contract": "grip_center_forward_-Z",
+      "wave": "wave6",
+      "license": "CC0-1.0 (Poly Haven PBR maps, procedural Blender 5.3 geometry)"
+    },
+    {
+      "id": "wpn_black_banner_halberd",
+      "file": "wpn_black_banner_halberd.glb",
+      "res_path": "res://assets/models/weapons/wpn_black_banner_halberd.glb",
+      "bytes": 1757652,
+      "verts": 1045,
+      "materials": 1,
+      "images": 3,
+      "has_base_color_texture": true,
+      "has_import": true,
+      "min_gltf": [
+        -0.539,
+        -0.714,
+        -0.021
+      ],
+      "max_gltf": [
+        0.539,
+        1.386,
+        0.021
+      ],
+      "skins": 0,
+      "animations": [],
+      "origin_contract": "grip_center_forward_-Z",
+      "wave": "canonical",
+      "license": "CC-BY-4.0 (see THIRD_PARTY_LICENSES.md)"
+    },
+    {
+      "id": "wpn_cavalry_lance",
+      "file": "wpn_cavalry_lance.glb",
+      "res_path": "res://assets/models/weapons/wpn_cavalry_lance.glb",
+      "bytes": 5477112,
+      "verts": 660,
+      "materials": 5,
+      "images": 12,
+      "has_base_color_texture": true,
+      "has_import": true,
+      "min_gltf": [
+        -0.095,
+        -0.19,
+        -0.62
+      ],
+      "max_gltf": [
+        0.095,
+        0.095,
+        2.46
+      ],
+      "skins": 0,
+      "animations": [],
+      "origin_contract": "grip_center_forward_-Z",
+      "wave": "wave6",
+      "license": "CC0-1.0 (Poly Haven PBR maps, procedural Blender 5.3 geometry)"
+    },
+    {
+      "id": "wpn_garamov_longsword",
+      "file": "wpn_garamov_longsword.glb",
+      "res_path": "res://assets/models/weapons/wpn_garamov_longsword.glb",
+      "bytes": 3207436,
+      "verts": 569,
+      "materials": 1,
+      "images": 4,
+      "has_base_color_texture": true,
+      "has_import": true,
+      "min_gltf": [
+        -0.0274,
+        -0.184,
+        -0.1153
+      ],
+      "max_gltf": [
+        0.0274,
+        0.966,
+        0.1153
+      ],
+      "skins": 0,
+      "animations": [],
+      "origin_contract": "grip_center_forward_-Z",
+      "wave": "canonical",
+      "license": "CC-BY-4.0 (see THIRD_PARTY_LICENSES.md)"
+    },
+    {
+      "id": "wpn_heater_shield",
+      "file": "wpn_heater_shield.glb",
+      "res_path": "res://assets/models/weapons/wpn_heater_shield.glb",
+      "bytes": 5969808,
+      "verts": 2236,
+      "materials": 4,
+      "images": 12,
+      "has_base_color_texture": true,
+      "has_import": true,
+      "min_gltf": [
+        -0.2821,
+        -0.3962,
+        -0.014
+      ],
+      "max_gltf": [
+        0.2821,
+        0.3521,
+        0.165
+      ],
+      "skins": 0,
+      "animations": [],
+      "origin_contract": "grip_center_forward_-Z",
+      "wave": "wave6",
+      "license": "CC0-1.0 (Poly Haven PBR maps, procedural Blender 5.3 geometry)"
+    },
+    {
+      "id": "wpn_heavy_crossbow",
+      "file": "wpn_heavy_crossbow.glb",
+      "res_path": "res://assets/models/weapons/wpn_heavy_crossbow.glb",
+      "bytes": 15777804,
+      "verts": 2398,
+      "materials": 7,
+      "images": 21,
+      "has_base_color_texture": true,
+      "has_import": true,
+      "min_gltf": [
+        -0.43,
+        -0.1612,
+        -0.0615
+      ],
+      "max_gltf": [
+        0.43,
+        0.4835,
+        0.0615
+      ],
+      "skins": 0,
+      "animations": [],
+      "origin_contract": "grip_center_forward_-Z",
+      "wave": "canonical",
+      "license": "CC-BY-4.0 (see THIRD_PARTY_LICENSES.md)"
+    },
+    {
+      "id": "wpn_kite_shield",
+      "file": "wpn_kite_shield.glb",
+      "res_path": "res://assets/models/weapons/wpn_kite_shield.glb",
+      "bytes": 2743800,
+      "verts": 4400,
+      "materials": 3,
+      "images": 9,
+      "has_base_color_texture": true,
+      "has_import": true,
+      "min_gltf": [
+        -0.1946,
+        -0.47,
+        -0.1944
+      ],
+      "max_gltf": [
+        0.1946,
+        0.47,
+        0.1944
+      ],
+      "skins": 0,
+      "animations": [],
+      "origin_contract": "grip_center_forward_-Z",
+      "wave": "canonical",
+      "license": "CC-BY-4.0 (see THIRD_PARTY_LICENSES.md)"
+    },
+    {
+      "id": "wpn_northern_battleaxe",
+      "file": "wpn_northern_battleaxe.glb",
+      "res_path": "res://assets/models/weapons/wpn_northern_battleaxe.glb",
+      "bytes": 3936824,
+      "verts": 648,
+      "materials": 4,
+      "images": 9,
+      "has_base_color_texture": true,
+      "has_import": true,
+      "min_gltf": [
+        -0.025,
+        -0.093,
+        -0.28
+      ],
+      "max_gltf": [
+        0.025,
+        0.245,
+        0.975
+      ],
+      "skins": 0,
+      "animations": [],
+      "origin_contract": "grip_center_forward_-Z",
+      "wave": "wave6",
+      "license": "CC0-1.0 (Poly Haven PBR maps, procedural Blender 5.3 geometry)"
+    },
+    {
+      "id": "wpn_northern_warbow",
+      "file": "wpn_northern_warbow.glb",
+      "res_path": "res://assets/models/weapons/wpn_northern_warbow.glb",
+      "bytes": 5633276,
+      "verts": 846,
+      "materials": 4,
+      "images": 12,
+      "has_base_color_texture": true,
+      "has_import": true,
+      "min_gltf": [
+        -0.024,
+        -0.881,
+        -0.1341
+      ],
+      "max_gltf": [
+        0.024,
+        0.881,
+        0.0211
+      ],
+      "skins": 0,
+      "animations": [],
+      "origin_contract": "grip_center_forward_-Z",
+      "wave": "wave6",
+      "license": "CC0-1.0 (Poly Haven PBR maps, procedural Blender 5.3 geometry)"
+    },
+    {
+      "id": "wpn_poleaxe",
+      "file": "wpn_poleaxe.glb",
+      "res_path": "res://assets/models/weapons/wpn_poleaxe.glb",
+      "bytes": 3328844,
+      "verts": 828,
+      "materials": 3,
+      "images": 9,
+      "has_base_color_texture": true,
+      "has_import": true,
+      "min_gltf": [
+        -0.048,
+        -0.13,
+        -0.68
+      ],
+      "max_gltf": [
+        0.048,
+        0.185,
+        1.52
+      ],
+      "skins": 0,
+      "animations": [],
+      "origin_contract": "grip_center_forward_-Z",
+      "wave": "wave6",
+      "license": "CC0-1.0 (Poly Haven PBR maps, procedural Blender 5.3 geometry)"
+    },
+    {
+      "id": "wpn_rondel_dagger",
+      "file": "wpn_rondel_dagger.glb",
+      "res_path": "res://assets/models/weapons/wpn_rondel_dagger.glb",
+      "bytes": 2736948,
+      "verts": 642,
+      "materials": 3,
+      "images": 6,
+      "has_base_color_texture": true,
+      "has_import": true,
+      "min_gltf": [
+        -0.038,
+        -0.0374,
+        -0.099
+      ],
+      "max_gltf": [
+        0.038,
+        0.0374,
+        0.37
+      ],
+      "skins": 0,
+      "animations": [],
+      "origin_contract": "grip_center_forward_-Z",
+      "wave": "wave6",
+      "license": "CC0-1.0 (Poly Haven PBR maps, procedural Blender 5.3 geometry)"
+    },
+    {
+      "id": "wpn_skeld_round_shield",
+      "file": "wpn_skeld_round_shield.glb",
+      "res_path": "res://assets/models/weapons/wpn_skeld_round_shield.glb",
+      "bytes": 4904172,
+      "verts": 2316,
+      "materials": 4,
+      "images": 12,
+      "has_base_color_texture": true,
+      "has_import": true,
+      "min_gltf": [
+        -0.4046,
+        -0.4046,
+        -0.014
+      ],
+      "max_gltf": [
+        0.4046,
+        0.4046,
+        0.183
+      ],
+      "skins": 0,
+      "animations": [],
+      "origin_contract": "grip_center_forward_-Z",
+      "wave": "wave6",
+      "license": "CC0-1.0 (Poly Haven PBR maps, procedural Blender 5.3 geometry)"
+    },
+    {
+      "id": "wpn_steppe_sabre",
+      "file": "wpn_steppe_sabre.glb",
+      "res_path": "res://assets/models/weapons/wpn_steppe_sabre.glb",
+      "bytes": 2733864,
+      "verts": 550,
+      "materials": 3,
+      "images": 6,
+      "has_base_color_texture": true,
+      "has_import": true,
+      "min_gltf": [
+        -0.016,
+        -0.081,
+        -0.159
+      ],
+      "max_gltf": [
+        0.016,
+        0.081,
+        0.895
+      ],
+      "skins": 0,
+      "animations": [],
+      "origin_contract": "grip_center_forward_-Z",
+      "wave": "wave6",
+      "license": "CC0-1.0 (Poly Haven PBR maps, procedural Blender 5.3 geometry)"
+    },
+    {
+      "id": "wpn_tower_pavise",
+      "file": "wpn_tower_pavise.glb",
+      "res_path": "res://assets/models/weapons/wpn_tower_pavise.glb",
+      "bytes": 4153316,
+      "verts": 1196,
+      "materials": 3,
+      "images": 9,
+      "has_base_color_texture": true,
+      "has_import": true,
+      "min_gltf": [
+        -0.32,
+        -0.72,
+        -0.014
+      ],
+      "max_gltf": [
+        0.32,
+        0.6,
+        0.186
+      ],
+      "skins": 0,
+      "animations": [],
+      "origin_contract": "grip_center_forward_-Z",
+      "wave": "wave6",
+      "license": "CC0-1.0 (Poly Haven PBR maps, procedural Blender 5.3 geometry)"
+    },
+    {
+      "id": "wpn_war_standard",
+      "file": "wpn_war_standard.glb",
+      "res_path": "res://assets/models/weapons/wpn_war_standard.glb",
+      "bytes": 1960960,
+      "verts": 1069,
+      "materials": 2,
+      "images": 4,
+      "has_base_color_texture": true,
+      "has_import": true,
+      "min_gltf": [
+        -0.5904,
+        -0.598,
+        -0.023
+      ],
+      "max_gltf": [
+        0.5904,
+        1.702,
+        0.49
+      ],
+      "skins": 0,
+      "animations": [],
+      "origin_contract": "grip_center_forward_-Z",
+      "wave": "canonical",
+      "license": "CC-BY-4.0 (see THIRD_PARTY_LICENSES.md)"
+    },
+    {
+      "id": "wpn_warhammer",
+      "file": "wpn_warhammer.glb",
+      "res_path": "res://assets/models/weapons/wpn_warhammer.glb",
+      "bytes": 5587952,
+      "verts": 1064,
+      "materials": 4,
+      "images": 12,
+      "has_base_color_texture": true,
+      "has_import": true,
+      "min_gltf": [
+        -0.0293,
+        -0.145,
+        -0.221
+      ],
+      "max_gltf": [
+        0.0293,
+        0.0981,
+        0.7
+      ],
+      "skins": 0,
+      "animations": [],
+      "origin_contract": "grip_center_forward_-Z",
+      "wave": "wave6",
+      "license": "CC0-1.0 (Poly Haven PBR maps, procedural Blender 5.3 geometry)"
+    }
+  ],
+  "smithing_parts": [
+    {
+      "id": "wpn_part_blade_broad",
+      "file": "wpn_part_blade_broad.glb",
+      "res_path": "res://assets/models/weapons/wpn_part_blade_broad.glb",
+      "bytes": 1039404,
+      "verts": 144,
+      "materials": 1,
+      "images": 3,
+      "has_base_color_texture": true,
+      "has_import": true,
+      "min_gltf": [
+        -0.01,
+        -0.038,
+        0
+      ],
+      "max_gltf": [
+        0.01,
+        0.038,
+        0.88
+      ],
+      "skins": 0,
+      "animations": [],
+      "origin_contract": "grip_center_forward_-Z",
+      "license": "CC0-1.0 (Poly Haven PBR maps, procedural Blender 5.3 geometry)",
+      "slot_type": "blade"
+    },
+    {
+      "id": "wpn_part_blade_leaf",
+      "file": "wpn_part_blade_leaf.glb",
+      "res_path": "res://assets/models/weapons/wpn_part_blade_leaf.glb",
+      "bytes": 1039404,
+      "verts": 144,
+      "materials": 1,
+      "images": 3,
+      "has_base_color_texture": true,
+      "has_import": true,
+      "min_gltf": [
+        -0.009,
+        -0.036,
+        0
+      ],
+      "max_gltf": [
+        0.009,
+        0.036,
+        0.78
+      ],
+      "skins": 0,
+      "animations": [],
+      "origin_contract": "grip_center_forward_-Z",
+      "license": "CC0-1.0 (Poly Haven PBR maps, procedural Blender 5.3 geometry)",
+      "slot_type": "blade"
+    },
+    {
+      "id": "wpn_part_blade_long",
+      "file": "wpn_part_blade_long.glb",
+      "res_path": "res://assets/models/weapons/wpn_part_blade_long.glb",
+      "bytes": 1039404,
+      "verts": 144,
+      "materials": 1,
+      "images": 3,
+      "has_base_color_texture": true,
+      "has_import": true,
+      "min_gltf": [
+        -0.009,
+        -0.026,
+        0
+      ],
+      "max_gltf": [
+        0.009,
+        0.026,
+        0.98
+      ],
+      "skins": 0,
+      "animations": [],
+      "origin_contract": "grip_center_forward_-Z",
+      "license": "CC0-1.0 (Poly Haven PBR maps, procedural Blender 5.3 geometry)",
+      "slot_type": "blade"
+    },
+    {
+      "id": "wpn_part_grip_ash",
+      "file": "wpn_part_grip_ash.glb",
+      "res_path": "res://assets/models/weapons/wpn_part_grip_ash.glb",
+      "bytes": 1636668,
+      "verts": 390,
+      "materials": 2,
+      "images": 6,
+      "has_base_color_texture": true,
+      "has_import": true,
+      "min_gltf": [
+        -0.016,
+        -0.0211,
+        -0.092
+      ],
+      "max_gltf": [
+        0.016,
+        0.0211,
+        0.092
+      ],
+      "skins": 0,
+      "animations": [],
+      "origin_contract": "grip_center_forward_-Z",
+      "license": "CC0-1.0 (Poly Haven PBR maps, procedural Blender 5.3 geometry)",
+      "slot_type": "grip"
+    },
+    {
+      "id": "wpn_part_grip_iron",
+      "file": "wpn_part_grip_iron.glb",
+      "res_path": "res://assets/models/weapons/wpn_part_grip_iron.glb",
+      "bytes": 2072932,
+      "verts": 390,
+      "materials": 2,
+      "images": 6,
+      "has_base_color_texture": true,
+      "has_import": true,
+      "min_gltf": [
+        -0.0165,
+        -0.0218,
+        -0.092
+      ],
+      "max_gltf": [
+        0.0165,
+        0.0218,
+        0.092
+      ],
+      "skins": 0,
+      "animations": [],
+      "origin_contract": "grip_center_forward_-Z",
+      "license": "CC0-1.0 (Poly Haven PBR maps, procedural Blender 5.3 geometry)",
+      "slot_type": "grip"
+    },
+    {
+      "id": "wpn_part_grip_leather",
+      "file": "wpn_part_grip_leather.glb",
+      "res_path": "res://assets/models/weapons/wpn_part_grip_leather.glb",
+      "bytes": 2727740,
+      "verts": 390,
+      "materials": 2,
+      "images": 6,
+      "has_base_color_texture": true,
+      "has_import": true,
+      "min_gltf": [
+        -0.0171,
+        -0.0226,
+        -0.092
+      ],
+      "max_gltf": [
+        0.0171,
+        0.0226,
+        0.092
+      ],
+      "skins": 0,
+      "animations": [],
+      "origin_contract": "grip_center_forward_-Z",
+      "license": "CC0-1.0 (Poly Haven PBR maps, procedural Blender 5.3 geometry)",
+      "slot_type": "grip"
+    },
+    {
+      "id": "wpn_part_guard_cross",
+      "file": "wpn_part_guard_cross.glb",
+      "res_path": "res://assets/models/weapons/wpn_part_guard_cross.glb",
+      "bytes": 1654220,
+      "verts": 448,
+      "materials": 1,
+      "images": 3,
+      "has_base_color_texture": true,
+      "has_import": true,
+      "min_gltf": [
+        -0.014,
+        -0.133,
+        -0.014
+      ],
+      "max_gltf": [
+        0.014,
+        0.133,
+        0.014
+      ],
+      "skins": 0,
+      "animations": [],
+      "origin_contract": "grip_center_forward_-Z",
+      "license": "CC0-1.0 (Poly Haven PBR maps, procedural Blender 5.3 geometry)",
+      "slot_type": "guard"
+    },
+    {
+      "id": "wpn_part_guard_ring",
+      "file": "wpn_part_guard_ring.glb",
+      "res_path": "res://assets/models/weapons/wpn_part_guard_ring.glb",
+      "bytes": 1672744,
+      "verts": 952,
+      "materials": 1,
+      "images": 3,
+      "has_base_color_texture": true,
+      "has_import": true,
+      "min_gltf": [
+        -0.0485,
+        -0.1,
+        -0.012
+      ],
+      "max_gltf": [
+        0.0485,
+        0.1,
+        0.018
+      ],
+      "skins": 0,
+      "animations": [],
+      "origin_contract": "grip_center_forward_-Z",
+      "license": "CC0-1.0 (Poly Haven PBR maps, procedural Blender 5.3 geometry)",
+      "slot_type": "guard"
+    },
+    {
+      "id": "wpn_part_guard_winged",
+      "file": "wpn_part_guard_winged.glb",
+      "res_path": "res://assets/models/weapons/wpn_part_guard_winged.glb",
+      "bytes": 1036904,
+      "verts": 70,
+      "materials": 1,
+      "images": 3,
+      "has_base_color_texture": true,
+      "has_import": true,
+      "min_gltf": [
+        -0.018,
+        -0.133,
+        0
+      ],
+      "max_gltf": [
+        0.018,
+        0.133,
+        0.048
+      ],
+      "skins": 0,
+      "animations": [],
+      "origin_contract": "grip_center_forward_-Z",
+      "license": "CC0-1.0 (Poly Haven PBR maps, procedural Blender 5.3 geometry)",
+      "slot_type": "guard"
+    },
+    {
+      "id": "wpn_part_pommel_hawk",
+      "file": "wpn_part_pommel_hawk.glb",
+      "res_path": "res://assets/models/weapons/wpn_part_pommel_hawk.glb",
+      "bytes": 1037156,
+      "verts": 78,
+      "materials": 1,
+      "images": 3,
+      "has_base_color_texture": true,
+      "has_import": true,
+      "min_gltf": [
+        -0.018,
+        -0.0496,
+        -0.068
+      ],
+      "max_gltf": [
+        0.018,
+        0.0168,
+        0
+      ],
+      "skins": 0,
+      "animations": [],
+      "origin_contract": "grip_center_forward_-Z",
+      "license": "CC0-1.0 (Poly Haven PBR maps, procedural Blender 5.3 geometry)",
+      "slot_type": "pommel"
+    },
+    {
+      "id": "wpn_part_pommel_scent",
+      "file": "wpn_part_pommel_scent.glb",
+      "res_path": "res://assets/models/weapons/wpn_part_pommel_scent.glb",
+      "bytes": 1036748,
+      "verts": 64,
+      "materials": 1,
+      "images": 3,
+      "has_base_color_texture": true,
+      "has_import": true,
+      "min_gltf": [
+        -0.026,
+        -0.026,
+        -0.072
+      ],
+      "max_gltf": [
+        0.026,
+        0.026,
+        0
+      ],
+      "skins": 0,
+      "animations": [],
+      "origin_contract": "grip_center_forward_-Z",
+      "license": "CC0-1.0 (Poly Haven PBR maps, procedural Blender 5.3 geometry)",
+      "slot_type": "pommel"
+    },
+    {
+      "id": "wpn_part_pommel_wheel",
+      "file": "wpn_part_pommel_wheel.glb",
+      "res_path": "res://assets/models/weapons/wpn_part_pommel_wheel.glb",
+      "bytes": 1647096,
+      "verts": 218,
+      "materials": 1,
+      "images": 3,
+      "has_base_color_texture": true,
+      "has_import": true,
+      "min_gltf": [
+        -0.019,
+        -0.032,
+        -0.058
+      ],
+      "max_gltf": [
+        0.019,
+        0.032,
+        0.006
+      ],
+      "skins": 0,
+      "animations": [],
+      "origin_contract": "grip_center_forward_-Z",
+      "license": "CC0-1.0 (Poly Haven PBR maps, procedural Blender 5.3 geometry)",
+      "slot_type": "pommel"
+    }
+  ],
+  "mounts": [
+    {
+      "id": "mortuus_destrier",
+      "file": "mortuus_destrier.glb",
+      "res_path": "res://assets_3d/mounts/mortuus_destrier.glb",
+      "bytes": 2786652,
+      "verts": 7939,
+      "materials": 4,
+      "images": 12,
+      "has_base_color_texture": true,
+      "has_import": true,
+      "min_gltf": [
+        -0.3141,
+        -0.0006,
+        -1.1075
+      ],
+      "max_gltf": [
+        0.3141,
+        1.9499,
+        1.107
+      ],
+      "skins": 0,
+      "animations": [],
+      "wave": "canonical",
+      "license": "CC-BY-4.0 (Armored Horse by naminoff; Wave 6 tack CC0 Poly Haven PBR)",
+      "grounded_ok": true
+    },
+    {
+      "id": "mount_caravan_sumpter",
+      "file": "mount_caravan_sumpter.glb",
+      "res_path": "res://assets_3d/mounts/mount_caravan_sumpter.glb",
+      "bytes": 4861640,
+      "verts": 8299,
+      "materials": 7,
+      "images": 21,
+      "has_base_color_texture": true,
+      "has_import": true,
+      "min_gltf": [
+        -0.5344,
+        0,
+        -1.0743
+      ],
+      "max_gltf": [
+        0.5344,
+        1.8335,
+        1.0738
+      ],
+      "skins": 1,
+      "animations": [
+        "canter",
+        "gallop",
+        "idle",
+        "trot",
+        "walk"
+      ],
+      "wave": "wave6",
+      "license": "CC-BY-4.0 (Armored Horse by naminoff; Wave 6 tack CC0 Poly Haven PBR)",
+      "grounded_ok": true
+    },
+    {
+      "id": "mount_imperial_charger",
+      "file": "mount_imperial_charger.glb",
+      "res_path": "res://assets_3d/mounts/mount_imperial_charger.glb",
+      "bytes": 4085132,
+      "verts": 8357,
+      "materials": 7,
+      "images": 18,
+      "has_base_color_texture": true,
+      "has_import": true,
+      "min_gltf": [
+        -0.3901,
+        0,
+        -1.1518
+      ],
+      "max_gltf": [
+        0.3901,
+        2.083,
+        1.16
+      ],
+      "skins": 1,
+      "animations": [
+        "canter",
+        "gallop",
+        "idle",
+        "trot",
+        "walk"
+      ],
+      "wave": "wave6",
+      "license": "CC-BY-4.0 (Armored Horse by naminoff; Wave 6 tack CC0 Poly Haven PBR)",
+      "grounded_ok": true
+    },
+    {
+      "id": "mount_steppe_courser",
+      "file": "mount_steppe_courser.glb",
+      "res_path": "res://assets_3d/mounts/mount_steppe_courser.glb",
+      "bytes": 3609632,
+      "verts": 8357,
+      "materials": 6,
+      "images": 18,
+      "has_base_color_texture": true,
+      "has_import": true,
+      "min_gltf": [
+        -0.3874,
+        0,
+        -1.0854
+      ],
+      "max_gltf": [
+        0.3874,
+        1.9895,
+        1.0849
+      ],
+      "skins": 1,
+      "animations": [
+        "canter",
+        "gallop",
+        "idle",
+        "trot",
+        "walk"
+      ],
+      "wave": "wave6",
+      "license": "CC-BY-4.0 (Armored Horse by naminoff; Wave 6 tack CC0 Poly Haven PBR)",
+      "grounded_ok": true
+    }
+  ],
+  "siege_engines": [
+    {
+      "id": "siege_battering_ram",
+      "file": "siege_battering_ram.glb",
+      "res_path": "res://assets_3d/siege/siege_battering_ram.glb",
+      "bytes": 2948280,
+      "verts": 1332,
+      "materials": 3,
+      "images": 9,
+      "has_base_color_texture": true,
+      "has_import": true,
+      "min_gltf": [
+        -1.33,
+        0,
+        -2.35
+      ],
+      "max_gltf": [
+        1.33,
+        3.1427,
+        3.04
+      ],
+      "skins": 0,
+      "animations": [],
+      "wave": "wave6",
+      "license": "CC0-1.0 (Poly Haven PBR maps, procedural Blender 5.3 geometry)",
+      "grounded_ok": true
+    },
+    {
+      "id": "siege_tower",
+      "file": "siege_tower.glb",
+      "res_path": "res://assets_3d/siege/siege_tower.glb",
+      "bytes": 3028496,
+      "verts": 3648,
+      "materials": 3,
+      "images": 9,
+      "has_base_color_texture": true,
+      "has_import": true,
+      "min_gltf": [
+        -2.23,
+        0,
+        -2.21
+      ],
+      "max_gltf": [
+        2.23,
+        9.3365,
+        2.3552
+      ],
+      "skins": 0,
+      "animations": [],
+      "wave": "wave6",
+      "license": "CC0-1.0 (Poly Haven PBR maps, procedural Blender 5.3 geometry)",
+      "grounded_ok": true
+    },
+    {
+      "id": "siege_trebuchet",
+      "file": "siege_trebuchet.glb",
+      "res_path": "res://assets_3d/siege/siege_trebuchet.glb",
+      "bytes": 5253996,
+      "verts": 1488,
+      "materials": 4,
+      "images": 12,
+      "has_base_color_texture": true,
+      "has_import": true,
+      "min_gltf": [
+        -1.5,
+        0,
+        -3.4271
+      ],
+      "max_gltf": [
+        1.5,
+        4.7568,
+        2.6
+      ],
+      "skins": 0,
+      "animations": [],
+      "wave": "wave6",
+      "license": "CC0-1.0 (Poly Haven PBR maps, procedural Blender 5.3 geometry)",
+      "grounded_ok": true
+    }
+  ],
+  "sfx": [
+    {
+      "file": "steel_clash_01.ogg",
+      "path": "assets/audio/sfx/steel_clash_01.ogg",
+      "event": "steel_clash",
+      "source_type": "cc0_oga",
+      "source_title": "20 Sword Sound Effects (Attacks and Clashes)",
+      "source_url": "https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes",
+      "license": "CC0-1.0",
+      "duration_s": 0.581,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "steel_clash_02.ogg",
+      "path": "assets/audio/sfx/steel_clash_02.ogg",
+      "event": "steel_clash",
+      "source_type": "cc0_oga",
+      "source_title": "20 Sword Sound Effects (Attacks and Clashes)",
+      "source_url": "https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes",
+      "license": "CC0-1.0",
+      "duration_s": 1.065,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "steel_clash_03.ogg",
+      "path": "assets/audio/sfx/steel_clash_03.ogg",
+      "event": "steel_clash",
+      "source_type": "cc0_oga",
+      "source_title": "20 Sword Sound Effects (Attacks and Clashes)",
+      "source_url": "https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes",
+      "license": "CC0-1.0",
+      "duration_s": 0.529,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "steel_clash_04.ogg",
+      "path": "assets/audio/sfx/steel_clash_04.ogg",
+      "event": "steel_clash",
+      "source_type": "cc0_oga",
+      "source_title": "20 Sword Sound Effects (Attacks and Clashes)",
+      "source_url": "https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes",
+      "license": "CC0-1.0",
+      "duration_s": 0.975,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "chamber_parry_01.ogg",
+      "path": "assets/audio/sfx/chamber_parry_01.ogg",
+      "event": "chamber_parry",
+      "source_type": "cc0_oga",
+      "source_title": "RPG Sound Pack",
+      "source_url": "https://opengameart.org/content/rpg-sound-pack",
+      "license": "CC0-1.0",
+      "duration_s": 0.577,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "chamber_parry_02.ogg",
+      "path": "assets/audio/sfx/chamber_parry_02.ogg",
+      "event": "chamber_parry",
+      "source_type": "cc0_oga",
+      "source_title": "RPG Sound Pack",
+      "source_url": "https://opengameart.org/content/rpg-sound-pack",
+      "license": "CC0-1.0",
+      "duration_s": 0.404,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "chamber_parry_03.ogg",
+      "path": "assets/audio/sfx/chamber_parry_03.ogg",
+      "event": "chamber_parry",
+      "source_type": "cc0_oga",
+      "source_title": "RPG Sound Pack",
+      "source_url": "https://opengameart.org/content/rpg-sound-pack",
+      "license": "CC0-1.0",
+      "duration_s": 0.573,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "sword_swing_01.ogg",
+      "path": "assets/audio/sfx/sword_swing_01.ogg",
+      "event": "sword_swing",
+      "source_type": "cc0_oga",
+      "source_title": "RPG Sound Pack",
+      "source_url": "https://opengameart.org/content/rpg-sound-pack",
+      "license": "CC0-1.0",
+      "duration_s": 0.229,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "sword_swing_02.ogg",
+      "path": "assets/audio/sfx/sword_swing_02.ogg",
+      "event": "sword_swing",
+      "source_type": "cc0_oga",
+      "source_title": "RPG Sound Pack",
+      "source_url": "https://opengameart.org/content/rpg-sound-pack",
+      "license": "CC0-1.0",
+      "duration_s": 0.146,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "sword_swing_03.ogg",
+      "path": "assets/audio/sfx/sword_swing_03.ogg",
+      "event": "sword_swing",
+      "source_type": "cc0_oga",
+      "source_title": "RPG Sound Pack",
+      "source_url": "https://opengameart.org/content/rpg-sound-pack",
+      "license": "CC0-1.0",
+      "duration_s": 0.133,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "sword_swing_04.ogg",
+      "path": "assets/audio/sfx/sword_swing_04.ogg",
+      "event": "sword_swing",
+      "source_type": "cc0_oga_variant",
+      "source_title": "RPG Sound Pack",
+      "source_url": "https://opengameart.org/content/rpg-sound-pack",
+      "license": "CC0-1.0",
+      "duration_s": 0.208,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "blade_draw_01.ogg",
+      "path": "assets/audio/sfx/blade_draw_01.ogg",
+      "event": "blade_draw",
+      "source_type": "cc0_oga",
+      "source_title": "RPG Sound Pack",
+      "source_url": "https://opengameart.org/content/rpg-sound-pack",
+      "license": "CC0-1.0",
+      "duration_s": 0.479,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "blade_draw_02.ogg",
+      "path": "assets/audio/sfx/blade_draw_02.ogg",
+      "event": "blade_draw",
+      "source_type": "cc0_oga",
+      "source_title": "RPG Sound Pack",
+      "source_url": "https://opengameart.org/content/rpg-sound-pack",
+      "license": "CC0-1.0",
+      "duration_s": 0.424,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "blade_sheathe_01.ogg",
+      "path": "assets/audio/sfx/blade_sheathe_01.ogg",
+      "event": "blade_sheathe",
+      "source_type": "cc0_oga",
+      "source_title": "50 RPG sound effects",
+      "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+      "license": "CC0-1.0",
+      "duration_s": 0.277,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "blade_sheathe_02.ogg",
+      "path": "assets/audio/sfx/blade_sheathe_02.ogg",
+      "event": "blade_sheathe",
+      "source_type": "cc0_oga",
+      "source_title": "50 RPG sound effects",
+      "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+      "license": "CC0-1.0",
+      "duration_s": 0.477,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "shield_wood_thud_01.ogg",
+      "path": "assets/audio/sfx/shield_wood_thud_01.ogg",
+      "event": "shield_wood_thud",
+      "source_type": "cc0_oga",
+      "source_title": "10 Impact/Shield Blocks",
+      "source_url": "https://opengameart.org/content/10-impactshield-blocks",
+      "license": "CC0-1.0",
+      "duration_s": 0.708,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "shield_wood_thud_02.ogg",
+      "path": "assets/audio/sfx/shield_wood_thud_02.ogg",
+      "event": "shield_wood_thud",
+      "source_type": "cc0_oga",
+      "source_title": "10 Impact/Shield Blocks",
+      "source_url": "https://opengameart.org/content/10-impactshield-blocks",
+      "license": "CC0-1.0",
+      "duration_s": 0.708,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "shield_wood_thud_03.ogg",
+      "path": "assets/audio/sfx/shield_wood_thud_03.ogg",
+      "event": "shield_wood_thud",
+      "source_type": "cc0_oga",
+      "source_title": "10 Impact/Shield Blocks",
+      "source_url": "https://opengameart.org/content/10-impactshield-blocks",
+      "license": "CC0-1.0",
+      "duration_s": 0.702,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "shield_wood_thud_04.ogg",
+      "path": "assets/audio/sfx/shield_wood_thud_04.ogg",
+      "event": "shield_wood_thud",
+      "source_type": "cc0_oga",
+      "source_title": "10 Impact/Shield Blocks",
+      "source_url": "https://opengameart.org/content/10-impactshield-blocks",
+      "license": "CC0-1.0",
+      "duration_s": 0.932,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "shield_bash_01.ogg",
+      "path": "assets/audio/sfx/shield_bash_01.ogg",
+      "event": "shield_bash",
+      "source_type": "cc0_oga",
+      "source_title": "100 CC0 SFX",
+      "source_url": "https://opengameart.org/content/100-cc0-sfx",
+      "license": "CC0-1.0",
+      "duration_s": 0.474,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "shield_bash_02.ogg",
+      "path": "assets/audio/sfx/shield_bash_02.ogg",
+      "event": "shield_bash",
+      "source_type": "cc0_oga",
+      "source_title": "100 CC0 SFX",
+      "source_url": "https://opengameart.org/content/100-cc0-sfx",
+      "license": "CC0-1.0",
+      "duration_s": 0.637,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "heavy_thud_01.ogg",
+      "path": "assets/audio/sfx/heavy_thud_01.ogg",
+      "event": "heavy_thud",
+      "source_type": "cc0_oga",
+      "source_title": "RPG Sound Pack",
+      "source_url": "https://opengameart.org/content/rpg-sound-pack",
+      "license": "CC0-1.0",
+      "duration_s": 0.408,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "heavy_thud_02.ogg",
+      "path": "assets/audio/sfx/heavy_thud_02.ogg",
+      "event": "heavy_thud",
+      "source_type": "cc0_oga",
+      "source_title": "50 RPG sound effects",
+      "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+      "license": "CC0-1.0",
+      "duration_s": 0.415,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "bow_draw_01.ogg",
+      "path": "assets/audio/sfx/bow_draw_01.ogg",
+      "event": "bow_draw",
+      "source_type": "cc0_oga",
+      "source_title": "50 RPG sound effects",
+      "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+      "license": "CC0-1.0",
+      "duration_s": 0.661,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "bow_draw_02.ogg",
+      "path": "assets/audio/sfx/bow_draw_02.ogg",
+      "event": "bow_draw",
+      "source_type": "cc0_oga",
+      "source_title": "50 RPG sound effects",
+      "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+      "license": "CC0-1.0",
+      "duration_s": 0.83,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "bow_release_01.ogg",
+      "path": "assets/audio/sfx/bow_release_01.ogg",
+      "event": "bow_release",
+      "source_type": "ffmpeg_procedural",
+      "source_title": "FFmpeg 9.1 Physical Synthesis",
+      "source_url": "local://tools/audio/normalize_audio_wave6.py",
+      "license": "CC0-1.0",
+      "duration_s": 0.28,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "bow_release_02.ogg",
+      "path": "assets/audio/sfx/bow_release_02.ogg",
+      "event": "bow_release",
+      "source_type": "ffmpeg_procedural",
+      "source_title": "FFmpeg 9.1 Physical Synthesis",
+      "source_url": "local://tools/audio/normalize_audio_wave6.py",
+      "license": "CC0-1.0",
+      "duration_s": 0.28,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "bow_release_03.ogg",
+      "path": "assets/audio/sfx/bow_release_03.ogg",
+      "event": "bow_release",
+      "source_type": "ffmpeg_procedural",
+      "source_title": "FFmpeg 9.1 Physical Synthesis",
+      "source_url": "local://tools/audio/normalize_audio_wave6.py",
+      "license": "CC0-1.0",
+      "duration_s": 0.28,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "arrow_whiz_01.ogg",
+      "path": "assets/audio/sfx/arrow_whiz_01.ogg",
+      "event": "arrow_whiz",
+      "source_type": "ffmpeg_procedural",
+      "source_title": "FFmpeg 9.1 Physical Synthesis",
+      "source_url": "local://tools/audio/normalize_audio_wave6.py",
+      "license": "CC0-1.0",
+      "duration_s": 0.36,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "arrow_whiz_02.ogg",
+      "path": "assets/audio/sfx/arrow_whiz_02.ogg",
+      "event": "arrow_whiz",
+      "source_type": "ffmpeg_procedural",
+      "source_title": "FFmpeg 9.1 Physical Synthesis",
+      "source_url": "local://tools/audio/normalize_audio_wave6.py",
+      "license": "CC0-1.0",
+      "duration_s": 0.36,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "arrow_whiz_03.ogg",
+      "path": "assets/audio/sfx/arrow_whiz_03.ogg",
+      "event": "arrow_whiz",
+      "source_type": "ffmpeg_procedural",
+      "source_title": "FFmpeg 9.1 Physical Synthesis",
+      "source_url": "local://tools/audio/normalize_audio_wave6.py",
+      "license": "CC0-1.0",
+      "duration_s": 0.36,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "arrow_hit_wood_01.ogg",
+      "path": "assets/audio/sfx/arrow_hit_wood_01.ogg",
+      "event": "arrow_hit_wood",
+      "source_type": "cc0_oga",
+      "source_title": "RPG Sound Pack",
+      "source_url": "https://opengameart.org/content/rpg-sound-pack",
+      "license": "CC0-1.0",
+      "duration_s": 0.313,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "arrow_hit_wood_02.ogg",
+      "path": "assets/audio/sfx/arrow_hit_wood_02.ogg",
+      "event": "arrow_hit_wood",
+      "source_type": "cc0_oga",
+      "source_title": "80 CC0 RPG SFX",
+      "source_url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+      "license": "CC0-1.0",
+      "duration_s": 0.542,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "footstep_stone_01.ogg",
+      "path": "assets/audio/sfx/footstep_stone_01.ogg",
+      "event": "footstep_stone",
+      "source_type": "cc0_oga",
+      "source_title": "50 RPG sound effects",
+      "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+      "license": "CC0-1.0",
+      "duration_s": 0.249,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "footstep_stone_02.ogg",
+      "path": "assets/audio/sfx/footstep_stone_02.ogg",
+      "event": "footstep_stone",
+      "source_type": "cc0_oga",
+      "source_title": "50 RPG sound effects",
+      "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+      "license": "CC0-1.0",
+      "duration_s": 0.282,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "footstep_stone_03.ogg",
+      "path": "assets/audio/sfx/footstep_stone_03.ogg",
+      "event": "footstep_stone",
+      "source_type": "cc0_oga",
+      "source_title": "50 RPG sound effects",
+      "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+      "license": "CC0-1.0",
+      "duration_s": 0.253,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "footstep_stone_04.ogg",
+      "path": "assets/audio/sfx/footstep_stone_04.ogg",
+      "event": "footstep_stone",
+      "source_type": "cc0_oga",
+      "source_title": "50 RPG sound effects",
+      "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+      "license": "CC0-1.0",
+      "duration_s": 0.291,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "footstep_mud_01.ogg",
+      "path": "assets/audio/sfx/footstep_mud_01.ogg",
+      "event": "footstep_mud",
+      "source_type": "cc0_oga",
+      "source_title": "50 RPG sound effects",
+      "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+      "license": "CC0-1.0",
+      "duration_s": 0.323,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "footstep_mud_02.ogg",
+      "path": "assets/audio/sfx/footstep_mud_02.ogg",
+      "event": "footstep_mud",
+      "source_type": "cc0_oga",
+      "source_title": "50 RPG sound effects",
+      "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+      "license": "CC0-1.0",
+      "duration_s": 0.276,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "footstep_mud_03.ogg",
+      "path": "assets/audio/sfx/footstep_mud_03.ogg",
+      "event": "footstep_mud",
+      "source_type": "cc0_oga",
+      "source_title": "50 RPG sound effects",
+      "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+      "license": "CC0-1.0",
+      "duration_s": 0.253,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "footstep_mud_04.ogg",
+      "path": "assets/audio/sfx/footstep_mud_04.ogg",
+      "event": "footstep_mud",
+      "source_type": "cc0_oga",
+      "source_title": "50 RPG sound effects",
+      "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+      "license": "CC0-1.0",
+      "duration_s": 0.278,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "footstep_sand_01.ogg",
+      "path": "assets/audio/sfx/footstep_sand_01.ogg",
+      "event": "footstep_sand",
+      "source_type": "cc0_oga",
+      "source_title": "50 RPG sound effects",
+      "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+      "license": "CC0-1.0",
+      "duration_s": 0.256,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "footstep_sand_02.ogg",
+      "path": "assets/audio/sfx/footstep_sand_02.ogg",
+      "event": "footstep_sand",
+      "source_type": "cc0_oga",
+      "source_title": "50 RPG sound effects",
+      "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+      "license": "CC0-1.0",
+      "duration_s": 0.215,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "footstep_sand_03.ogg",
+      "path": "assets/audio/sfx/footstep_sand_03.ogg",
+      "event": "footstep_sand",
+      "source_type": "cc0_oga",
+      "source_title": "Footsteps Leather, Cloth, Armor",
+      "source_url": "https://opengameart.org/content/footsteps-leather-cloth-armor",
+      "license": "CC0-1.0",
+      "duration_s": 0.248,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "footstep_sand_04.ogg",
+      "path": "assets/audio/sfx/footstep_sand_04.ogg",
+      "event": "footstep_sand",
+      "source_type": "cc0_oga",
+      "source_title": "Footsteps Leather, Cloth, Armor",
+      "source_url": "https://opengameart.org/content/footsteps-leather-cloth-armor",
+      "license": "CC0-1.0",
+      "duration_s": 0.25,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "footstep_wood_01.ogg",
+      "path": "assets/audio/sfx/footstep_wood_01.ogg",
+      "event": "footstep_wood",
+      "source_type": "cc0_oga",
+      "source_title": "80 CC0 RPG SFX",
+      "source_url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+      "license": "CC0-1.0",
+      "duration_s": 0.263,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "footstep_wood_02.ogg",
+      "path": "assets/audio/sfx/footstep_wood_02.ogg",
+      "event": "footstep_wood",
+      "source_type": "cc0_oga",
+      "source_title": "80 CC0 RPG SFX",
+      "source_url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+      "license": "CC0-1.0",
+      "duration_s": 0.326,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "footstep_wood_03.ogg",
+      "path": "assets/audio/sfx/footstep_wood_03.ogg",
+      "event": "footstep_wood",
+      "source_type": "cc0_oga",
+      "source_title": "80 CC0 RPG SFX",
+      "source_url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+      "license": "CC0-1.0",
+      "duration_s": 0.259,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "footstep_wood_04.ogg",
+      "path": "assets/audio/sfx/footstep_wood_04.ogg",
+      "event": "footstep_wood",
+      "source_type": "cc0_oga",
+      "source_title": "80 CC0 RPG SFX",
+      "source_url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+      "license": "CC0-1.0",
+      "duration_s": 0.204,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "footstep_water_01.ogg",
+      "path": "assets/audio/sfx/footstep_water_01.ogg",
+      "event": "footstep_water",
+      "source_type": "cc0_oga",
+      "source_title": "Footsteps Leather, Cloth, Armor",
+      "source_url": "https://opengameart.org/content/footsteps-leather-cloth-armor",
+      "license": "CC0-1.0",
+      "duration_s": 0.25,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "footstep_water_02.ogg",
+      "path": "assets/audio/sfx/footstep_water_02.ogg",
+      "event": "footstep_water",
+      "source_type": "cc0_oga",
+      "source_title": "Footsteps Leather, Cloth, Armor",
+      "source_url": "https://opengameart.org/content/footsteps-leather-cloth-armor",
+      "license": "CC0-1.0",
+      "duration_s": 0.185,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "armor_rattle_01.ogg",
+      "path": "assets/audio/sfx/armor_rattle_01.ogg",
+      "event": "armor_rattle",
+      "source_type": "cc0_oga",
+      "source_title": "RPG Sound Pack",
+      "source_url": "https://opengameart.org/content/rpg-sound-pack",
+      "license": "CC0-1.0",
+      "duration_s": 0.5,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "armor_rattle_02.ogg",
+      "path": "assets/audio/sfx/armor_rattle_02.ogg",
+      "event": "armor_rattle",
+      "source_type": "cc0_oga",
+      "source_title": "RPG Sound Pack",
+      "source_url": "https://opengameart.org/content/rpg-sound-pack",
+      "license": "CC0-1.0",
+      "duration_s": 0.583,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "armor_rattle_03.ogg",
+      "path": "assets/audio/sfx/armor_rattle_03.ogg",
+      "event": "armor_rattle",
+      "source_type": "cc0_oga",
+      "source_title": "RPG Sound Pack",
+      "source_url": "https://opengameart.org/content/rpg-sound-pack",
+      "license": "CC0-1.0",
+      "duration_s": 0.725,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "hoof_gallop_01.ogg",
+      "path": "assets/audio/sfx/hoof_gallop_01.ogg",
+      "event": "hoof_gallop",
+      "source_type": "ffmpeg_procedural",
+      "source_title": "FFmpeg 9.1 Physical Synthesis",
+      "source_url": "local://tools/audio/normalize_audio_wave6.py",
+      "license": "CC0-1.0",
+      "duration_s": 0.85,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "hoof_gallop_02.ogg",
+      "path": "assets/audio/sfx/hoof_gallop_02.ogg",
+      "event": "hoof_gallop",
+      "source_type": "ffmpeg_procedural",
+      "source_title": "FFmpeg 9.1 Physical Synthesis",
+      "source_url": "local://tools/audio/normalize_audio_wave6.py",
+      "license": "CC0-1.0",
+      "duration_s": 0.85,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "hoof_gallop_03.ogg",
+      "path": "assets/audio/sfx/hoof_gallop_03.ogg",
+      "event": "hoof_gallop",
+      "source_type": "ffmpeg_procedural",
+      "source_title": "FFmpeg 9.1 Physical Synthesis",
+      "source_url": "local://tools/audio/normalize_audio_wave6.py",
+      "license": "CC0-1.0",
+      "duration_s": 0.85,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "war_horn_01.ogg",
+      "path": "assets/audio/sfx/war_horn_01.ogg",
+      "event": "war_horn",
+      "source_type": "ffmpeg_procedural",
+      "source_title": "FFmpeg 9.1 Physical Synthesis",
+      "source_url": "local://tools/audio/normalize_audio_wave6.py",
+      "license": "CC0-1.0",
+      "duration_s": 2.4,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "war_horn_02.ogg",
+      "path": "assets/audio/sfx/war_horn_02.ogg",
+      "event": "war_horn",
+      "source_type": "ffmpeg_procedural",
+      "source_title": "FFmpeg 9.1 Physical Synthesis",
+      "source_url": "local://tools/audio/normalize_audio_wave6.py",
+      "license": "CC0-1.0",
+      "duration_s": 2.4,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "anvil_hammer_01.ogg",
+      "path": "assets/audio/sfx/anvil_hammer_01.ogg",
+      "event": "anvil_hammer",
+      "source_type": "cc0_oga",
+      "source_title": "RPG Sound Pack",
+      "source_url": "https://opengameart.org/content/rpg-sound-pack",
+      "license": "CC0-1.0",
+      "duration_s": 0.572,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "anvil_hammer_02.ogg",
+      "path": "assets/audio/sfx/anvil_hammer_02.ogg",
+      "event": "anvil_hammer",
+      "source_type": "cc0_oga",
+      "source_title": "RPG Sound Pack",
+      "source_url": "https://opengameart.org/content/rpg-sound-pack",
+      "license": "CC0-1.0",
+      "duration_s": 0.583,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "coin_clink_01.ogg",
+      "path": "assets/audio/sfx/coin_clink_01.ogg",
+      "event": "coin_clink",
+      "source_type": "cc0_oga",
+      "source_title": "RPG Sound Pack",
+      "source_url": "https://opengameart.org/content/rpg-sound-pack",
+      "license": "CC0-1.0",
+      "duration_s": 0.604,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "coin_clink_02.ogg",
+      "path": "assets/audio/sfx/coin_clink_02.ogg",
+      "event": "coin_clink",
+      "source_type": "cc0_oga",
+      "source_title": "RPG Sound Pack",
+      "source_url": "https://opengameart.org/content/rpg-sound-pack",
+      "license": "CC0-1.0",
+      "duration_s": 1.0,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "parchment_unfold_01.ogg",
+      "path": "assets/audio/sfx/parchment_unfold_01.ogg",
+      "event": "parchment_unfold",
+      "source_type": "cc0_oga",
+      "source_title": "RPG Sound Pack",
+      "source_url": "https://opengameart.org/content/rpg-sound-pack",
+      "license": "CC0-1.0",
+      "duration_s": 0.458,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "parchment_unfold_02.ogg",
+      "path": "assets/audio/sfx/parchment_unfold_02.ogg",
+      "event": "parchment_unfold",
+      "source_type": "cc0_oga",
+      "source_title": "80 CC0 RPG SFX",
+      "source_url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+      "license": "CC0-1.0",
+      "duration_s": 0.723,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "wax_seal_01.ogg",
+      "path": "assets/audio/sfx/wax_seal_01.ogg",
+      "event": "wax_seal",
+      "source_type": "cc0_oga",
+      "source_title": "50 RPG sound effects",
+      "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+      "license": "CC0-1.0",
+      "duration_s": 0.446,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "wax_seal_02.ogg",
+      "path": "assets/audio/sfx/wax_seal_02.ogg",
+      "event": "wax_seal",
+      "source_type": "cc0_oga_variant",
+      "source_title": "50 RPG sound effects",
+      "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+      "license": "CC0-1.0",
+      "duration_s": 0.49,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "door_oak_creak_01.ogg",
+      "path": "assets/audio/sfx/door_oak_creak_01.ogg",
+      "event": "door_oak_creak",
+      "source_type": "cc0_oga",
+      "source_title": "RPG Sound Pack",
+      "source_url": "https://opengameart.org/content/rpg-sound-pack",
+      "license": "CC0-1.0",
+      "duration_s": 1.0,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "door_oak_creak_02.ogg",
+      "path": "assets/audio/sfx/door_oak_creak_02.ogg",
+      "event": "door_oak_creak",
+      "source_type": "cc0_oga",
+      "source_title": "50 RPG sound effects",
+      "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+      "license": "CC0-1.0",
+      "duration_s": 0.338,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "siege_gate_shatter_01.ogg",
+      "path": "assets/audio/sfx/siege_gate_shatter_01.ogg",
+      "event": "siege_gate_shatter",
+      "source_type": "cc0_oga",
+      "source_title": "100 CC0 SFX",
+      "source_url": "https://opengameart.org/content/100-cc0-sfx",
+      "license": "CC0-1.0",
+      "duration_s": 0.562,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "siege_gate_shatter_02.ogg",
+      "path": "assets/audio/sfx/siege_gate_shatter_02.ogg",
+      "event": "siege_gate_shatter",
+      "source_type": "cc0_oga_variant",
+      "source_title": "100 CC0 SFX",
+      "source_url": "https://opengameart.org/content/100-cc0-sfx",
+      "license": "CC0-1.0",
+      "duration_s": 0.628,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "hearth_crackle_01.ogg",
+      "path": "assets/audio/sfx/hearth_crackle_01.ogg",
+      "event": "hearth_crackle",
+      "source_type": "cc0_oga",
+      "source_title": "80 CC0 RPG SFX",
+      "source_url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+      "license": "CC0-1.0",
+      "duration_s": 1.057,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "hearth_crackle_02.ogg",
+      "path": "assets/audio/sfx/hearth_crackle_02.ogg",
+      "event": "hearth_crackle",
+      "source_type": "cc0_oga",
+      "source_title": "80 CC0 RPG SFX",
+      "source_url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+      "license": "CC0-1.0",
+      "duration_s": 1.072,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "wind_gust_01.ogg",
+      "path": "assets/audio/sfx/wind_gust_01.ogg",
+      "event": "wind_gust",
+      "source_type": "ffmpeg_procedural",
+      "source_title": "FFmpeg 9.1 Physical Synthesis",
+      "source_url": "local://tools/audio/normalize_audio_wave6.py",
+      "license": "CC0-1.0",
+      "duration_s": 1.8,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "wind_gust_02.ogg",
+      "path": "assets/audio/sfx/wind_gust_02.ogg",
+      "event": "wind_gust",
+      "source_type": "ffmpeg_procedural",
+      "source_title": "FFmpeg 9.1 Physical Synthesis",
+      "source_url": "local://tools/audio/normalize_audio_wave6.py",
+      "license": "CC0-1.0",
+      "duration_s": 1.8,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "torch_whoosh_01.ogg",
+      "path": "assets/audio/sfx/torch_whoosh_01.ogg",
+      "event": "torch_whoosh",
+      "source_type": "cc0_oga",
+      "source_title": "80 CC0 RPG SFX",
+      "source_url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+      "license": "CC0-1.0",
+      "duration_s": 1.1,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "torch_whoosh_02.ogg",
+      "path": "assets/audio/sfx/torch_whoosh_02.ogg",
+      "event": "torch_whoosh",
+      "source_type": "cc0_oga",
+      "source_title": "80 CC0 RPG SFX",
+      "source_url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+      "license": "CC0-1.0",
+      "duration_s": 1.1,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "banner_flap_01.ogg",
+      "path": "assets/audio/sfx/banner_flap_01.ogg",
+      "event": "banner_flap",
+      "source_type": "cc0_oga",
+      "source_title": "50 RPG sound effects",
+      "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+      "license": "CC0-1.0",
+      "duration_s": 0.661,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "banner_flap_02.ogg",
+      "path": "assets/audio/sfx/banner_flap_02.ogg",
+      "event": "banner_flap",
+      "source_type": "cc0_oga",
+      "source_title": "50 RPG sound effects",
+      "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+      "license": "CC0-1.0",
+      "duration_s": 0.415,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "ui_confirm_01.ogg",
+      "path": "assets/audio/sfx/ui_confirm_01.ogg",
+      "event": "ui_confirm",
+      "source_type": "cc0_oga",
+      "source_title": "RPG Sound Pack",
+      "source_url": "https://opengameart.org/content/rpg-sound-pack",
+      "license": "CC0-1.0",
+      "duration_s": 0.309,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "file": "ui_cancel_01.ogg",
+      "path": "assets/audio/sfx/ui_cancel_01.ogg",
+      "event": "ui_cancel",
+      "source_type": "cc0_oga",
+      "source_title": "50 RPG sound effects",
+      "source_url": "https://opengameart.org/content/50-rpg-sound-effects",
+      "license": "CC0-1.0",
+      "duration_s": 0.231,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    }
+  ],
+  "sfx_by_event": {
+    "anvil_hammer": [
+      "assets/audio/sfx/anvil_hammer_01.ogg",
+      "assets/audio/sfx/anvil_hammer_02.ogg"
+    ],
+    "armor_rattle": [
+      "assets/audio/sfx/armor_rattle_01.ogg",
+      "assets/audio/sfx/armor_rattle_02.ogg",
+      "assets/audio/sfx/armor_rattle_03.ogg"
+    ],
+    "arrow_hit_wood": [
+      "assets/audio/sfx/arrow_hit_wood_01.ogg",
+      "assets/audio/sfx/arrow_hit_wood_02.ogg"
+    ],
+    "arrow_whiz": [
+      "assets/audio/sfx/arrow_whiz_01.ogg",
+      "assets/audio/sfx/arrow_whiz_02.ogg",
+      "assets/audio/sfx/arrow_whiz_03.ogg"
+    ],
+    "banner_flap": [
+      "assets/audio/sfx/banner_flap_01.ogg",
+      "assets/audio/sfx/banner_flap_02.ogg"
+    ],
+    "blade_draw": [
+      "assets/audio/sfx/blade_draw_01.ogg",
+      "assets/audio/sfx/blade_draw_02.ogg"
+    ],
+    "blade_sheathe": [
+      "assets/audio/sfx/blade_sheathe_01.ogg",
+      "assets/audio/sfx/blade_sheathe_02.ogg"
+    ],
+    "bow_draw": [
+      "assets/audio/sfx/bow_draw_01.ogg",
+      "assets/audio/sfx/bow_draw_02.ogg"
+    ],
+    "bow_release": [
+      "assets/audio/sfx/bow_release_01.ogg",
+      "assets/audio/sfx/bow_release_02.ogg",
+      "assets/audio/sfx/bow_release_03.ogg"
+    ],
+    "chamber_parry": [
+      "assets/audio/sfx/chamber_parry_01.ogg",
+      "assets/audio/sfx/chamber_parry_02.ogg",
+      "assets/audio/sfx/chamber_parry_03.ogg"
+    ],
+    "coin_clink": [
+      "assets/audio/sfx/coin_clink_01.ogg",
+      "assets/audio/sfx/coin_clink_02.ogg"
+    ],
+    "door_oak_creak": [
+      "assets/audio/sfx/door_oak_creak_01.ogg",
+      "assets/audio/sfx/door_oak_creak_02.ogg"
+    ],
+    "footstep_mud": [
+      "assets/audio/sfx/footstep_mud_01.ogg",
+      "assets/audio/sfx/footstep_mud_02.ogg",
+      "assets/audio/sfx/footstep_mud_03.ogg",
+      "assets/audio/sfx/footstep_mud_04.ogg"
+    ],
+    "footstep_sand": [
+      "assets/audio/sfx/footstep_sand_01.ogg",
+      "assets/audio/sfx/footstep_sand_02.ogg",
+      "assets/audio/sfx/footstep_sand_03.ogg",
+      "assets/audio/sfx/footstep_sand_04.ogg"
+    ],
+    "footstep_stone": [
+      "assets/audio/sfx/footstep_stone_01.ogg",
+      "assets/audio/sfx/footstep_stone_02.ogg",
+      "assets/audio/sfx/footstep_stone_03.ogg",
+      "assets/audio/sfx/footstep_stone_04.ogg"
+    ],
+    "footstep_water": [
+      "assets/audio/sfx/footstep_water_01.ogg",
+      "assets/audio/sfx/footstep_water_02.ogg"
+    ],
+    "footstep_wood": [
+      "assets/audio/sfx/footstep_wood_01.ogg",
+      "assets/audio/sfx/footstep_wood_02.ogg",
+      "assets/audio/sfx/footstep_wood_03.ogg",
+      "assets/audio/sfx/footstep_wood_04.ogg"
+    ],
+    "hearth_crackle": [
+      "assets/audio/sfx/hearth_crackle_01.ogg",
+      "assets/audio/sfx/hearth_crackle_02.ogg"
+    ],
+    "heavy_thud": [
+      "assets/audio/sfx/heavy_thud_01.ogg",
+      "assets/audio/sfx/heavy_thud_02.ogg"
+    ],
+    "hoof_gallop": [
+      "assets/audio/sfx/hoof_gallop_01.ogg",
+      "assets/audio/sfx/hoof_gallop_02.ogg",
+      "assets/audio/sfx/hoof_gallop_03.ogg"
+    ],
+    "parchment_unfold": [
+      "assets/audio/sfx/parchment_unfold_01.ogg",
+      "assets/audio/sfx/parchment_unfold_02.ogg"
+    ],
+    "shield_bash": [
+      "assets/audio/sfx/shield_bash_01.ogg",
+      "assets/audio/sfx/shield_bash_02.ogg"
+    ],
+    "shield_wood_thud": [
+      "assets/audio/sfx/shield_wood_thud_01.ogg",
+      "assets/audio/sfx/shield_wood_thud_02.ogg",
+      "assets/audio/sfx/shield_wood_thud_03.ogg",
+      "assets/audio/sfx/shield_wood_thud_04.ogg"
+    ],
+    "siege_gate_shatter": [
+      "assets/audio/sfx/siege_gate_shatter_01.ogg",
+      "assets/audio/sfx/siege_gate_shatter_02.ogg"
+    ],
+    "steel_clash": [
+      "assets/audio/sfx/steel_clash_01.ogg",
+      "assets/audio/sfx/steel_clash_02.ogg",
+      "assets/audio/sfx/steel_clash_03.ogg",
+      "assets/audio/sfx/steel_clash_04.ogg"
+    ],
+    "sword_swing": [
+      "assets/audio/sfx/sword_swing_01.ogg",
+      "assets/audio/sfx/sword_swing_02.ogg",
+      "assets/audio/sfx/sword_swing_03.ogg",
+      "assets/audio/sfx/sword_swing_04.ogg"
+    ],
+    "torch_whoosh": [
+      "assets/audio/sfx/torch_whoosh_01.ogg",
+      "assets/audio/sfx/torch_whoosh_02.ogg"
+    ],
+    "ui_cancel": [
+      "assets/audio/sfx/ui_cancel_01.ogg"
+    ],
+    "ui_confirm": [
+      "assets/audio/sfx/ui_confirm_01.ogg"
+    ],
+    "war_horn": [
+      "assets/audio/sfx/war_horn_01.ogg",
+      "assets/audio/sfx/war_horn_02.ogg"
+    ],
+    "wax_seal": [
+      "assets/audio/sfx/wax_seal_01.ogg",
+      "assets/audio/sfx/wax_seal_02.ogg"
+    ],
+    "wind_gust": [
+      "assets/audio/sfx/wind_gust_01.ogg",
+      "assets/audio/sfx/wind_gust_02.ogg"
+    ]
+  },
+  "ambience": [
+    {
+      "slot": "keep_hearth",
+      "file": "keep_hearth.ogg",
+      "path": "assets/audio/ambience/keep_hearth.ogg",
+      "source_type": "cc0_oga",
+      "source_title": "Fireplace Sound loop",
+      "source_url": "https://opengameart.org/content/fireplace-sound-loop",
+      "license": "CC0-1.0",
+      "duration_s": 16.0,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "slot": "spring_rain",
+      "file": "spring_rain.ogg",
+      "path": "assets/audio/ambience/spring_rain.ogg",
+      "source_type": "cc0_oga",
+      "source_title": "Rain (loopable)",
+      "source_url": "https://opengameart.org/content/rain-loopable",
+      "license": "CC0-1.0",
+      "duration_s": 16.0,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "slot": "forest_canopy",
+      "file": "forest_canopy.ogg",
+      "path": "assets/audio/ambience/forest_canopy.ogg",
+      "source_type": "cc0_oga",
+      "source_title": "Forest Ambience",
+      "source_url": "https://opengameart.org/content/forest-ambience",
+      "license": "CC0-1.0",
+      "duration_s": 16.0,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "slot": "winter_blizzard",
+      "file": "winter_blizzard.ogg",
+      "path": "assets/audio/ambience/winter_blizzard.ogg",
+      "source_type": "ffmpeg_procedural",
+      "source_title": "FFmpeg 9.1 Procedural Bed",
+      "source_url": "local://tools/audio/normalize_audio_wave6.py",
+      "license": "CC0-1.0",
+      "duration_s": 16.0,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "slot": "autumn_wind",
+      "file": "autumn_wind.ogg",
+      "path": "assets/audio/ambience/autumn_wind.ogg",
+      "source_type": "cc0_oga_variant",
+      "source_title": "Forest Ambience",
+      "source_url": "https://opengameart.org/content/forest-ambience",
+      "license": "CC0-1.0",
+      "duration_s": 16.0,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "slot": "summer_meadow",
+      "file": "summer_meadow.ogg",
+      "path": "assets/audio/ambience/summer_meadow.ogg",
+      "source_type": "cc0_oga_variant",
+      "source_title": "Forest Ambience",
+      "source_url": "https://opengameart.org/content/forest-ambience",
+      "license": "CC0-1.0",
+      "duration_s": 16.0,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "slot": "greybridge_river",
+      "file": "greybridge_river.ogg",
+      "path": "assets/audio/ambience/greybridge_river.ogg",
+      "source_type": "cc0_oga_variant",
+      "source_title": "Rain (loopable)",
+      "source_url": "https://opengameart.org/content/rain-loopable",
+      "license": "CC0-1.0",
+      "duration_s": 16.0,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "slot": "steppe_wind",
+      "file": "steppe_wind.ogg",
+      "path": "assets/audio/ambience/steppe_wind.ogg",
+      "source_type": "ffmpeg_procedural",
+      "source_title": "FFmpeg 9.1 Procedural Bed",
+      "source_url": "local://tools/audio/normalize_audio_wave6.py",
+      "license": "CC0-1.0",
+      "duration_s": 16.0,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "slot": "siege_camp",
+      "file": "siege_camp.ogg",
+      "path": "assets/audio/ambience/siege_camp.ogg",
+      "source_type": "cc0_oga_variant",
+      "source_title": "Fireplace Sound loop",
+      "source_url": "https://opengameart.org/content/fireplace-sound-loop",
+      "license": "CC0-1.0",
+      "duration_s": 16.0,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "slot": "tavern_crowd",
+      "file": "tavern_crowd.ogg",
+      "path": "assets/audio/ambience/tavern_crowd.ogg",
+      "source_type": "cc0_oga_variant",
+      "source_title": "80 CC0 RPG SFX",
+      "source_url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+      "license": "CC0-1.0",
+      "duration_s": 16.0,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "slot": "alley_night",
+      "file": "alley_night.ogg",
+      "path": "assets/audio/ambience/alley_night.ogg",
+      "source_type": "cc0_oga_variant",
+      "source_title": "Rain (loopable)",
+      "source_url": "https://opengameart.org/content/rain-loopable",
+      "license": "CC0-1.0",
+      "duration_s": 16.0,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    },
+    {
+      "slot": "cathedral_vault",
+      "file": "cathedral_vault.ogg",
+      "path": "assets/audio/ambience/cathedral_vault.ogg",
+      "source_type": "ffmpeg_procedural",
+      "source_title": "FFmpeg 9.1 Procedural Bed",
+      "source_url": "local://tools/audio/normalize_audio_wave6.py",
+      "license": "CC0-1.0",
+      "duration_s": 16.0,
+      "target_lufs": -14.0,
+      "sample_rate_hz": 44100
+    }
+  ],
+  "ambience_by_slot": {
+    "keep_hearth": "assets/audio/ambience/keep_hearth.ogg",
+    "spring_rain": "assets/audio/ambience/spring_rain.ogg",
+    "forest_canopy": "assets/audio/ambience/forest_canopy.ogg",
+    "winter_blizzard": "assets/audio/ambience/winter_blizzard.ogg",
+    "autumn_wind": "assets/audio/ambience/autumn_wind.ogg",
+    "summer_meadow": "assets/audio/ambience/summer_meadow.ogg",
+    "greybridge_river": "assets/audio/ambience/greybridge_river.ogg",
+    "steppe_wind": "assets/audio/ambience/steppe_wind.ogg",
+    "siege_camp": "assets/audio/ambience/siege_camp.ogg",
+    "tavern_crowd": "assets/audio/ambience/tavern_crowd.ogg",
+    "alley_night": "assets/audio/ambience/alley_night.ogg",
+    "cathedral_vault": "assets/audio/ambience/cathedral_vault.ogg"
+  },
+  "voices": {
+    "status": "blocked_invalid_api_key",
+    "manifest_path": "assets/audio/voices/battle_court/voice_manifest.json",
+    "preserved_original_count": 11,
+    "elevenlabs_chars_used": 0,
+    "api_note": "HTTP 400 invalid_api_key: API key ID stored in .env instead of secret API key starting with sk_. Zero retries burned."
+  }
+}
