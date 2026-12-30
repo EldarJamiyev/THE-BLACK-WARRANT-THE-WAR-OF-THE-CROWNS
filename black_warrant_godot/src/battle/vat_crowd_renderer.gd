@@ -32,6 +32,9 @@ var _vat_manifest: Dictionary = {}
 var _observer_pos: Vector3 = Vector3(0.0, 4.0, 28.0)
 var _active_vat_count: int = 0
 var _using_baked_vat: bool = false
+var _step_tick: int = 0
+var _dirty_grid: bool = true
+var _dirty_mm: bool = true
 
 
 func _ready() -> void:
@@ -308,12 +311,20 @@ func apply_unit_damage(unit_id: int, dmg: float) -> bool:
 func step_crowd(delta: float, height_sampler: Callable = Callable()) -> void:
 	if units.is_empty():
 		return
+	_step_tick += 1
+	var moved_any: bool = false
 	for i: int in range(units.size()):
 		var u: Dictionary = units[i]
-		u["flash"] = maxf(0.0, float(u.get("flash", 0.0)) - delta * 6.0)
+		var fl: float = float(u.get("flash", 0.0))
+		if fl > 0.0:
+			u["flash"] = maxf(0.0, fl - delta * 6.0)
+			moved_any = true
 		if bool(u["dead"]):
-			u["phase"] = minf(0.99, float(u["phase"]) + delta * 1.1)
-			units[i] = u
+			var ph: float = float(u["phase"])
+			if ph < 0.99:
+				u["phase"] = minf(0.99, ph + delta * 1.1)
+				units[i] = u
+				moved_any = true
 			continue
 		var pos: Vector3 = u["pos"] as Vector3
 		var is_f: bool = bool(u["friendly"])
@@ -322,14 +333,24 @@ func step_crowd(delta: float, height_sampler: Callable = Callable()) -> void:
 		if absf(dz) > 1.8:
 			pos.z += signf(dz) * minf(absf(dz), 3.1 * delta)
 			u["clip"] = AnimClip.CHARGE if absf(dz) > 16.0 else AnimClip.WALK
+			if height_sampler.is_valid():
+				pos.y = float(height_sampler.call(pos.x, pos.z))
+			u["pos"] = pos
+			moved_any = true
 		else:
-			u["clip"] = AnimClip.ATTACK
-		if height_sampler.is_valid():
-			pos.y = float(height_sampler.call(pos.x, pos.z))
-		u["pos"] = pos
+			if int(u.get("clip", AnimClip.IDLE)) != AnimClip.ATTACK:
+				u["clip"] = AnimClip.ATTACK
+				moved_any = true
 		units[i] = u
-	rebuild_spatial_grid()
-	sync_multimeshes()
+	if moved_any:
+		_dirty_grid = true
+		_dirty_mm = true
+	if _dirty_grid and ((_step_tick % 2) == 0 or _spatial_grid.is_empty()):
+		rebuild_spatial_grid()
+		_dirty_grid = false
+	if _dirty_mm:
+		sync_multimeshes()
+		_dirty_mm = false
 
 
 func _sync_batch(mmi: MultiMeshInstance3D, indices: Array[int]) -> int:

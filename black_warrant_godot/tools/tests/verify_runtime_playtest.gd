@@ -215,9 +215,25 @@ func _run_pillar_duel3d() -> void:
 	var sh_up: float = absf(sh.global_transform.basis.y.normalized().dot(Vector3.UP)) if sh_rb else 1.0
 	_record("Duel3D", "duel_death_drop_physics", sw_rb and sh_rb and sw_y <= 0.22 and sh_y <= 0.22 and sw_up <= 0.35 and sh_up <= 0.35,
 		"sword(rb=%s,y=%.3f,up=%.3f) shield(rb=%s,y=%.3f,up=%.3f)" % [str(sw_rb), sw_y, sw_up, str(sh_rb), sh_y, sh_up])
-	if sw != null and is_instance_valid(sw): sw.free()
-	if sh != null and is_instance_valid(sh): sh.free()
+	if sw != null and is_instance_valid(sw): _safe_free_dropped_weapon(sw)
+	if sh != null and is_instance_valid(sh): _safe_free_dropped_weapon(sh)
 	duel.call("end_duel_and_hide"); duel.free(); await process_frame
+
+func _safe_free_dropped_weapon(node: Node) -> void:
+	var stk: Array[Node] = [node]
+	while not stk.is_empty():
+		var cur: Node = stk.pop_back() as Node
+		if cur is MeshInstance3D:
+			var mi: MeshInstance3D = cur as MeshInstance3D
+			mi.material_override = null
+			if mi.mesh != null:
+				for si: int in range(mi.mesh.get_surface_count()):
+					mi.set_surface_override_material(si, null)
+		for ch: Node in cur.get_children():
+			stk.append(ch)
+	if node.get_parent() != null:
+		node.get_parent().remove_child(node)
+	node.free()
 
 func _run_pillar_battle3d() -> void:
 	var battle_script: GDScript = load("res://scripts/battle_3d.gd") as GDScript

@@ -156,10 +156,10 @@ func apply_graphics_profile(prof: Dictionary) -> void:
 			DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if shadow_tier <= 2
 			else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 		)
-		var dists: Array[float] = [56.0, 74.0, 125.0, 185.0]
+		var dists: Array[float] = [44.0, 52.0, 110.0, 175.0]
 		_battle_sun.directional_shadow_max_distance = dists[clampi(shadow_tier, 0, 3)]
 	if _grass_mmi != null:
-		var grass_ranges: Array[float] = [46.0, 66.0, 84.0, 110.0]
+		var grass_ranges: Array[float] = [38.0, 56.0, 78.0, 110.0]
 		_grass_mmi.visibility_range_end = grass_ranges[clampi(tier - 1, 0, 3)]
 		_grass_mmi.visibility_range_end_margin = 8.0
 		_grass_mmi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
@@ -649,6 +649,15 @@ func _build_field_banners_and_barricades() -> void:
 	var iron_mat: StandardMaterial3D = Vault.make_pbr_material("forged_steel", Color(0.24, 0.26, 0.30), Vector3(1.5, 1.5, 1.5), true, 0.42, 0.75)
 	var cape_sh: Shader = load("res://shaders/cape_cloth.gdshader") as Shader
 
+	var pnode_disable_shadows := func(n_root: Node) -> void:
+		var stk: Array[Node] = [n_root]
+		while not stk.is_empty():
+			var cur_n: Node = stk.pop_back() as Node
+			if cur_n is GeometryInstance3D:
+				(cur_n as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			for ch_n: Node in cur_n.get_children():
+				stk.append(ch_n)
+
 	# Artist-Sculpted Timber Fence Barricades set cleanly on dry banks (ZERO CylinderMesh stakes or floating river poles!)
 	for fspec: Array in [
 		[Vector3(-7.4, 0.0, 12.2), 14.0],
@@ -663,6 +672,7 @@ func _build_field_banners_and_barricades() -> void:
 		if fn != null:
 			fn.position = Vector3(fp.x, _gorge_height(fp.x, fp.z) - 0.04, fp.z)
 			fn.rotation_degrees.y = float(fspec[1])
+			pnode_disable_shadows.call(fn)
 			add_child(fn)
 
 	# Genuine Artist-Sculpted Battlefield Tents, Supply Wagons, Siege Ballistae, Campfires, Barrels & Crates!
@@ -685,6 +695,7 @@ func _build_field_banners_and_barricades() -> void:
 			pnode.position = Vector3(pv.x, _gorge_height(pv.x, pv.z) + pv.y, pv.z)
 			pnode.scale = Vector3.ONE * float(prop_spec[2])
 			pnode.rotation_degrees.y = float(prop_spec[3])
+			pnode_disable_shadows.call(pnode)
 			add_child(pnode)
 
 	# Tall Wind-Rippled Heraldic War Standards grounded firmly on dry bridgehead soil (subdivided >= 100 verts!)
@@ -883,21 +894,14 @@ func _build_arena() -> void:
 	add_child(sun)
 	_battle_sun = sun
 
-	# Cool river-bounce fill lights illuminating the bridge under-arch & shadow bank (zero crushed-black walls!)
+	# Single cool river-bounce fill light illuminating bridge under-arch & shadow bank (merged to cut cluster light cost)
 	var arch_bounce := OmniLight3D.new()
-	arch_bounce.light_color = Color(0.74, 0.84, 0.94)
-	arch_bounce.light_energy = 1.48
-	arch_bounce.omni_range = 32.0
-	arch_bounce.omni_attenuation = 0.42
-	arch_bounce.position = Vector3(0.0, 3.2, 0.0)
+	arch_bounce.light_color = Color(0.72, 0.82, 0.93)
+	arch_bounce.light_energy = 1.65
+	arch_bounce.omni_range = 30.0
+	arch_bounce.omni_attenuation = 0.44
+	arch_bounce.position = Vector3(1.2, 2.8, -1.5)
 	add_child(arch_bounce)
-	var under_arch_fill := OmniLight3D.new()
-	under_arch_fill.light_color = Color(0.68, 0.78, 0.88)
-	under_arch_fill.light_energy = 0.85
-	under_arch_fill.omni_range = 28.0
-	under_arch_fill.omni_attenuation = 0.48
-	under_arch_fill.position = Vector3(4.5, 1.8, -6.0)
-	add_child(under_arch_fill)
 
 	# Impassable riverbank water exclusion walls flanking east/west of the widened 9.2m stone bridge
 	var ground_body := StaticBody3D.new()
@@ -1017,7 +1021,7 @@ func _build_arena() -> void:
 		var bl := OmniLight3D.new()
 		bl.light_color = Color(1.0, 0.58, 0.22)
 		bl.light_energy = 1.0
-		bl.omni_range = 10.5
+		bl.omni_range = 8.0
 		bl.position = bp_g + Vector3(0.0, 2.25, 0.0)
 		add_child(bl)
 		_brazier_lights.append(bl)
@@ -1567,6 +1571,7 @@ func _build_wide_cobbled_arch_bridge() -> Node3D:
 	deck_mi.name = "GreybridgeCobbleDeck3D"
 	deck_mi.mesh = deck_st.commit()
 	deck_mi.material_override = cobble_mat
+	deck_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	root_b.add_child(deck_mi)
 
 	var stone_mi := MeshInstance3D.new()
@@ -1581,31 +1586,32 @@ func _build_wide_cobbled_arch_bridge() -> Node3D:
 	cope_mi.material_override = coping_mat
 	root_b.add_child(cope_mi)
 
-	var post_st := SurfaceTool.new()
-	post_st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	# Batch all 4 corner parapet posts into 1 SurfaceTool draw call (saves 3 DCs!)
+	var all_posts_st := SurfaceTool.new()
+	all_posts_st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var pw: float = 0.44
 	var ph: float = 0.775
 	var p_corners: Array[Vector3] = [
 		Vector3(-pw, -ph, -pw), Vector3(pw, -ph, -pw), Vector3(pw, -ph, pw), Vector3(-pw, -ph, pw),
 		Vector3(-pw * 0.92, ph, -pw * 0.92), Vector3(pw * 0.92, ph, -pw * 0.92), Vector3(pw * 0.92, ph, pw * 0.92), Vector3(-pw * 0.92, ph, pw * 0.92)
 	]
-	for pq: Array in [[4, 5, 6, 7], [3, 2, 1, 0], [0, 1, 5, 4], [2, 3, 7, 6], [3, 0, 4, 7], [1, 2, 6, 5]]:
-		post_st.set_uv(Vector2(0, 0)); post_st.add_vertex(p_corners[int(pq[0])])
-		post_st.set_uv(Vector2(1, 0)); post_st.add_vertex(p_corners[int(pq[1])])
-		post_st.set_uv(Vector2(1, 1)); post_st.add_vertex(p_corners[int(pq[2])])
-		post_st.set_uv(Vector2(0, 0)); post_st.add_vertex(p_corners[int(pq[0])])
-		post_st.set_uv(Vector2(1, 1)); post_st.add_vertex(p_corners[int(pq[2])])
-		post_st.set_uv(Vector2(0, 1)); post_st.add_vertex(p_corners[int(pq[3])])
-	post_st.generate_normals()
-	var post_mesh: ArrayMesh = post_st.commit()
 	for bp_z: float in [_bridge_z_min - 1.0, _bridge_z_max + 1.0]:
 		var by_c: float = _compute_smooth_arch_y(bp_z)
 		for sgn_b: float in [-1.0, 1.0]:
-			var post := MeshInstance3D.new()
-			post.mesh = post_mesh
-			post.material_override = coping_mat
-			post.position = Vector3(sgn_b * (half_w + 0.30), by_c + 0.72, bp_z)
-			root_b.add_child(post)
+			var off := Vector3(sgn_b * (half_w + 0.30), by_c + 0.72, bp_z)
+			for pq: Array in [[4, 5, 6, 7], [3, 2, 1, 0], [0, 1, 5, 4], [2, 3, 7, 6], [3, 0, 4, 7], [1, 2, 6, 5]]:
+				all_posts_st.set_uv(Vector2(0, 0)); all_posts_st.add_vertex(p_corners[int(pq[0])] + off)
+				all_posts_st.set_uv(Vector2(1, 0)); all_posts_st.add_vertex(p_corners[int(pq[1])] + off)
+				all_posts_st.set_uv(Vector2(1, 1)); all_posts_st.add_vertex(p_corners[int(pq[2])] + off)
+				all_posts_st.set_uv(Vector2(0, 0)); all_posts_st.add_vertex(p_corners[int(pq[0])] + off)
+				all_posts_st.set_uv(Vector2(1, 1)); all_posts_st.add_vertex(p_corners[int(pq[2])] + off)
+				all_posts_st.set_uv(Vector2(0, 1)); all_posts_st.add_vertex(p_corners[int(pq[3])] + off)
+	all_posts_st.generate_normals()
+	var posts_mi := MeshInstance3D.new()
+	posts_mi.name = "GreybridgeParapetPosts3D"
+	posts_mi.mesh = all_posts_st.commit()
+	posts_mi.material_override = coping_mat
+	root_b.add_child(posts_mi)
 	return root_b
 
 func _collect_bridge_roadway_profile(_bridge_node: Node3D) -> void:
