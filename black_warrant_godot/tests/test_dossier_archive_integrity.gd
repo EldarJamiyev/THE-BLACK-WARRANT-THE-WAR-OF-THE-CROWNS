@@ -877,7 +877,7 @@ func test_all_character_aptitudes_have_seven_explanations_and_a_calibration_clas
 	var raw: String = FileAccess.get_file_as_string("res://data/characters.json")
 	var parsed: Dictionary = JSON.parse_string(raw) as Dictionary
 	var methodology: Dictionary = parsed.get("dossierStatMethodology", {}) as Dictionary
-	assert_eq(int(methodology.get("schemaVersion", 0)), 1, "The aptitude methodology must be versioned.")
+	assert_eq(int(methodology.get("schemaVersion", 0)), 2, "The complete roster reassessment methodology must be versioned.")
 	assert_true(str(methodology.get("status", "")).contains("not campaign"), "The profile must be explicitly separated from campaign simulation.")
 	var keys: Array[String] = ["honour", "command", "martial", "diplomacy", "intrigue", "stewardship", "resolve"]
 	assert_eq(Vault.characters.size(), 134)
@@ -886,6 +886,7 @@ func test_all_character_aptitudes_have_seven_explanations_and_a_calibration_clas
 		var cid: String = str(ch.get("id", ""))
 		var stats: Dictionary = ch.get("dossierStats", {}) as Dictionary
 		var rationales: Dictionary = ch.get("dossierStatsRationales", {}) as Dictionary
+		assert_eq(int(ch.get("dossierStatsReassessmentVersion", 0)), 2, "%s must be included in the complete v2 reassessment." % cid)
 		assert_eq(stats.size(), keys.size(), "%s must have exactly seven editorial attributes." % cid)
 		assert_eq(rationales.size(), keys.size(), "%s must explain all seven attributes." % cid)
 		assert_true(["source-backed", "authored-development", "identity-and-office-only"].has(str(ch.get("dossierStatsEvidenceClass", ""))), "%s needs an evidence class." % cid)
@@ -894,8 +895,10 @@ func test_all_character_aptitudes_have_seven_explanations_and_a_calibration_clas
 			assert_gte(score, 0, "%s.%s must be non-negative." % [cid, key])
 			assert_lte(score, 99, "%s.%s must not exceed the established human ceiling." % [cid, key])
 			var rationale: String = str(rationales.get(key, ""))
-			assert_gte(rationale.length(), 90, "%s.%s needs a meaningful explanation." % [cid, key])
-			assert_true(rationale.begins_with("%d/100" % score) or rationale.begins_with("50/100"), "%s.%s explanation must match its displayed score." % [cid, key])
+			assert_gte(rationale.length(), 150, "%s.%s needs a complete evidence-led explanation." % [cid, key])
+			assert_true(rationale.begins_with("%d/100" % score), "%s.%s explanation must match its displayed score." % [cid, key])
+			assert_true(rationale.contains("Subject: %s." % str(ch.get("name", ""))), "%s.%s must identify the assessed character." % [cid, key])
+			assert_true(rationale.contains("Measure:") and rationale.contains("Evidence:") and rationale.contains("Why:") and rationale.contains("Confidence:"), "%s.%s must define, evidence and qualify its assessment." % [cid, key])
 		if str(ch.get("dossierStatsEvidenceClass", "")) == "identity-and-office-only":
 			for key: String in keys:
 				assert_eq(int(stats.get(key, -1)), 50, "Office-only identities stay unassessed at the neutral midpoint.")
@@ -904,6 +907,20 @@ func test_all_character_aptitudes_have_seven_explanations_and_a_calibration_clas
 	for key: String in keys:
 		assert_eq(int((eldar.get("dossierStats", {}) as Dictionary).get(key, -1)), 99, "Eldar's peak-human dossier canon must remain 99/100.")
 	assert_eq((Vault.characters_by_id.get("vhalzareth", {}) as Dictionary).get("dossierStatsEvidenceClass", ""), "identity-and-office-only")
+	var aliya: Dictionary = Vault.characters_by_id.get("aliya_jamiyeva", {}) as Dictionary
+	var aliya_stats: Dictionary = aliya.get("dossierStats", {}) as Dictionary
+	assert_eq(int(aliya_stats.get("honour", -1)), 82, "Aliya's honour must reflect her recorded integrity and independence.")
+	assert_eq(int(aliya_stats.get("command", -1)), 77, "Aliya's command must reflect her bounded civil-regency remit.")
+	assert_eq(int(aliya_stats.get("martial", -1)), 50, "Aliya's martial rating must remain neutral without personal combat evidence.")
+	assert_eq(int(aliya_stats.get("diplomacy", -1)), 76, "Aliya's diplomacy must reflect civil representation without claiming proven treaty mastery.")
+	assert_eq(int(aliya_stats.get("intrigue", -1)), 55, "Aliya's intrigue must not be invented from discretion alone.")
+	assert_eq(int(aliya_stats.get("stewardship", -1)), 78, "Aliya's stewardship must reflect her bounded accounts and stores remit.")
+	assert_eq(int(aliya_stats.get("resolve", -1)), 78, "Aliya's resolve must reflect her documented patience and confidence.")
+	assert_true(str((aliya.get("dossierStatsRationales", {}) as Dictionary).get("command", "")).to_lower().contains("first civil regent"), "Aliya's command rationale must cite her bounded civil-regency responsibility.")
+	assert_true(str((aliya.get("dossierStatsRationales", {}) as Dictionary).get("martial", "")).contains("No direct martial feat"), "Aliya's neutral martial rating must not be presented as a weakness.")
+	var odran: Dictionary = Vault.characters_by_id.get("odran_voss", {}) as Dictionary
+	assert_eq(int((odran.get("dossierStats", {}) as Dictionary).get("intrigue", -1)), 96, "Odran's source-handling and counterintelligence profile must be recognised.")
+	assert_eq(int((odran.get("dossierStats", {}) as Dictionary).get("martial", -1)), 35, "Odran's intelligence office must not be mistaken for personal combat mastery.")
 
 
 func test_court_and_dossier_render_all_seven_aptitudes_with_explanations() -> void:

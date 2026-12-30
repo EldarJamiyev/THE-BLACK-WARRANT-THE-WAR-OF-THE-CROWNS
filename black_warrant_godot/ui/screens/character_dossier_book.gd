@@ -655,7 +655,7 @@ func _make_dossier_stat_assessment(ch: Dictionary) -> Control:
 
 	root.add_child(_make_crimson_ribbon("II. Recorded Aptitudes & Evidence"))
 	var intro := Label.new()
-	intro.text = "Seven separate editorial estimates, calibrated against the character's recorded office, specialisms and biography. They are not canon abilities or campaign-simulation inputs. Select the explanation beneath each score to understand its scope and evidence."
+	intro.text = "Full-roster reassessment: every one of the 134 registered characters has seven separately reviewed editorial scores. Each card defines the attribute, cites this character's biography or bounded office evidence, explains why it supports the score, and states confidence. These are not canon abilities or campaign-simulation inputs."
 	intro.autowrap_mode = TextServer.AUTOWRAP_WORD
 	UITokens.style_serif_label(intro, 11, UITokens.INK_MUTED, true)
 	root.add_child(intro)
@@ -678,7 +678,7 @@ func _make_dossier_stat_assessment(ch: Dictionary) -> Control:
 		var key: String = str(pair[1])
 		var score: int = int(stats.get(key, 50))
 		var item := PanelContainer.new()
-		item.custom_minimum_size = Vector2(0, 104)
+		item.custom_minimum_size = Vector2(0, 164)
 		item.add_theme_stylebox_override("panel", UITokens.make_vellum_sheet_style())
 		grid.add_child(item)
 
@@ -705,6 +705,7 @@ func _make_dossier_stat_assessment(ch: Dictionary) -> Control:
 		reason_lbl.text = str(rationales.get(key, "No individual evidence note is recorded for this aptitude."))
 		reason_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
 		reason_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		reason_lbl.custom_minimum_size = Vector2(0, 112)
 		UITokens.style_serif_label(reason_lbl, 10, UITokens.INK_MUTED, true)
 		item_root.add_child(reason_lbl)
 

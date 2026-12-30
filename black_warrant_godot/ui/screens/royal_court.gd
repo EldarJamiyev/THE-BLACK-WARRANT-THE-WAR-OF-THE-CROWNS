@@ -233,15 +233,21 @@ func _build_columns() -> void:
 
 	_stats_explain_box = PanelContainer.new()
 	_stats_explain_box.add_theme_stylebox_override("panel", UITokens.make_vellum_well_style())
-	_stats_explain_box.custom_minimum_size = Vector2(0, 132)
+	_stats_explain_box.custom_minimum_size = Vector2(0, 188)
 	_stats_explain_box.visible = false
 	rv.add_child(_stats_explain_box)
+	var stats_explain_scroll := ScrollContainer.new()
+	stats_explain_scroll.custom_minimum_size = Vector2(0, 176)
+	stats_explain_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	stats_explain_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	_stats_explain_box.add_child(stats_explain_scroll)
 	_stats_explain_lbl = Label.new()
 	_stats_explain_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
 	_stats_explain_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_stats_explain_lbl.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_stats_explain_lbl.custom_minimum_size = Vector2(0, 0)
 	UITokens.style_serif_label(_stats_explain_lbl, 11, UITokens.INK_DARK)
-	_stats_explain_box.add_child(_stats_explain_lbl)
+	stats_explain_scroll.add_child(_stats_explain_lbl)
 
 	_parley_log = RichTextLabel.new()
 	_parley_log.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -512,7 +518,7 @@ func _build_stats_explanation_text(ch: Dictionary) -> String:
 	]:
 		var key: String = str(pair[1])
 		rows.append("%s · %d/100\n%s" % [str(pair[0]), int(st.get(key, 50)), str(rationales.get(key, "No individual evidence note is recorded."))])
-	return "Editorial profile only. Scores do not affect campaign simulation, combat, trust, or relationships.\n\n" + "\n\n".join(rows)
+	return "FULL-ROSTER REASSESSMENT · 134 CHARACTERS · SEVEN ATTRIBUTES. These editorial ratings are not campaign-simulation inputs. Each entry defines the measure, cites this character's record, explains the score, and states its confidence limit.\n\n" + "\n\n".join(rows)
 
 
 func _set_stats_explanation_visible(expanded: bool) -> void:
