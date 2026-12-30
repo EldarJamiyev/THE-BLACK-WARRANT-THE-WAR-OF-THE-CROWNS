@@ -300,6 +300,28 @@ func populate(ch: Dictionary) -> void:
 	trust_bar.custom_minimum_size = Vector2(140, 12)
 	tvb.add_child(trust_bar)
 
+	# Seven directed relationship axes remain independent and can differ by direction.
+	var relationship_panel := PanelContainer.new()
+	relationship_panel.add_theme_stylebox_override("panel", UITokens.make_vellum_well_style())
+	rv.add_child(relationship_panel)
+	var relationship_vb := VBoxContainer.new()
+	relationship_vb.add_theme_constant_override("separation", 6)
+	relationship_panel.add_child(relationship_vb)
+	var relationship_hdr := Label.new()
+	relationship_hdr.text = "DIRECTED RELATIONSHIP PROFILE"
+	UITokens.style_display_label(relationship_hdr, 14, UITokens.INK_DARK)
+	relationship_vb.add_child(relationship_hdr)
+	var relationship_note := Label.new()
+	relationship_note.text = "Each direction is independent. UNRATED means no numeric baseline or recorded event exists for that axis."
+	relationship_note.autowrap_mode = TextServer.AUTOWRAP_WORD
+	UITokens.style_serif_label(relationship_note, 11, UITokens.INK_MUTED, true)
+	relationship_vb.add_child(relationship_note)
+	var direction_hb := HBoxContainer.new()
+	direction_hb.add_theme_constant_override("separation", 8)
+	relationship_vb.add_child(direction_hb)
+	direction_hb.add_child(_make_relationship_direction_card("ELDAR → %s" % cname.to_upper(), "eldar_garamov", cid))
+	direction_hb.add_child(_make_relationship_direction_card("%s → ELDAR" % cname.to_upper(), cid, "eldar_garamov"))
+
 	# Dark-Slate Epistemic Panel with Crimson Ribbon II + Wax Seal
 	var epi_panel := PanelContainer.new()
 	epi_panel.add_theme_stylebox_override("panel", UITokens.make_oak_bar_style(false))
@@ -438,6 +460,54 @@ func populate(ch: Dictionary) -> void:
 		UITokens.style_ui_label(desc, 12, UITokens.IVORY)
 		mhb.add_child(desc)
 		rv.add_child(mcard)
+
+func _make_relationship_direction_card(title_text: String, source_id: String, target_id: String) -> PanelContainer:
+	var card := PanelContainer.new()
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	card.add_theme_stylebox_override("panel", UITokens.make_oak_bar_style(false))
+	var body := VBoxContainer.new()
+	body.add_theme_constant_override("separation", 4)
+	card.add_child(body)
+	var title_lbl := Label.new()
+	title_lbl.text = title_text
+	title_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
+	UITokens.style_mono_label(title_lbl, 10, UITokens.BRASS_BRIGHT)
+	body.add_child(title_lbl)
+	var axes: Array = [
+		["Trust", "trust"],
+		["Standing", "standing"],
+		["Deterrence", "deterrence"],
+		["Respect", "respect"],
+		["Loyalty", "loyalty"],
+		["Affection", "affection"],
+		["Resentment", "resentment"]
+	]
+	for axis_v: Variant in axes:
+		var axis_row: Array = axis_v as Array
+		var key: String = str(axis_row[1])
+		var value: int = int(CampaignState.get_relationship_axis_value(source_id, target_id, key))
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 5)
+		body.add_child(row)
+		var name_lbl := Label.new()
+		name_lbl.text = str(axis_row[0])
+		name_lbl.custom_minimum_size = Vector2(76, 0)
+		UITokens.style_ui_label(name_lbl, 10, UITokens.IVORY)
+		row.add_child(name_lbl)
+		var value_lbl := Label.new()
+		value_lbl.text = "UNRATED" if value < 0 else "%d/100" % value
+		value_lbl.custom_minimum_size = Vector2(62, 0)
+		value_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		UITokens.style_mono_label(value_lbl, 10, UITokens.IVORY_MUTED)
+		row.add_child(value_lbl)
+		var bar: ProgressBar = UITokens.make_brass_progress_bar(float(maxi(0, value)))
+		bar.custom_minimum_size = Vector2(0, 7)
+		bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		bar.show_percentage = false
+		bar.visible = value >= 0
+		row.add_child(bar)
+	return card
+
 
 func _resolve_character_trust(ch: Dictionary, cid: String, is_eldar: bool) -> int:
 	if is_eldar:
