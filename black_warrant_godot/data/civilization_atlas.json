@@ -2985,7 +2985,7 @@
           "frontierResearch": {
             "status": "UNVERIFIED_RESEARCH_DOSSIER",
             "geographicBoundary": "The Northern Archipelago is a proposed research horizon beyond the existing known frontier. No coordinates, surveyed coastline, settlement or route are added.",
-            "contactStatus": "No non-contact human community is established as a confirmed Day-1 fact. Future reports must identify their source, language uncertainty, consent and limits of observation.",
+            "contactStatus": "Contact status is not established as a confirmed Day-1 fact. No northern community is authenticated in the current record; any future report must retain its source, confidence, cultural interpretation and consent boundaries.",
             "ecologicalStatus": "No prehistoric species is established as a confirmed living population. The reference bank is a design inspiration, not an in-world species register.",
             "inspirationGroups": [
               "Large herbivores: sauropod-scale and horned/armoured grazer inspirations, redesigned for a coherent biome.",
