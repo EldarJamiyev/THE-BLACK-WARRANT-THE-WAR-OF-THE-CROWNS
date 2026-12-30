@@ -58,7 +58,8 @@
         "mina_pell",
         "cassander_ordel",
         "lysa_quill",
-        "verena_bargewell"
+        "verena_bargewell",
+        "hakon_strom"
       ],
       "locationIds": [
         "goldmere",
@@ -480,7 +481,9 @@
       "characterId": "hakon_strom",
       "publicBiography": "Hakon's maritime responsibilities remain distinct from Goldmere's grain authority. Shipping capacity, safe passage and physical delivery are not interchangeable.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "two_weights"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     }
   ]
