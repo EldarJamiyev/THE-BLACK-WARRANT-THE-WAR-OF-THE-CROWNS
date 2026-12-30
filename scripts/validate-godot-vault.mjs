@@ -43,7 +43,7 @@ const familyOwners = Array.isArray(companionsDoc.owners) ? companionsDoc.owners 
 if (chars.length < 128) fail(`Expected >= 128 characters, found ${chars.length}`);
 if (settlements.length < 120) fail(`Expected >= 120 settlements, found ${settlements.length}`);
 if (polities.length < 13) fail(`Expected >= 13 polities, found ${polities.length}`);
-if (cards.length < 1131) fail(`Expected >= 1131 Story Cards, found ${cards.length}`);
+if (cards.length < 1137) fail(`Expected >= 1137 Story Cards, found ${cards.length}`);
 if (Number(cardsDoc.total) !== cards.length) fail(`Story Card total ${cardsDoc.total} does not match loaded records ${cards.length}`);
 if (tracks.length < 40) fail(`Expected >= 40 MP3 tracks, found ${tracks.length}`);
 

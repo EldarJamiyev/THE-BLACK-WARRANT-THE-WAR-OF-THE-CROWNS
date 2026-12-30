@@ -31,7 +31,7 @@ func _card(record_id: String) -> Dictionary:
 
 func test_six_volumes_add_only_six_historical_archive_cards_and_no_characters() -> void:
 	assert_eq(Vault.characters.size(), 134, "The relationship expansion must reuse existing characters.")
-	assert_eq(Vault.story_cards.size(), 1131, "Six read-only Archive records extend the vault to 1,131.")
+	assert_eq(Vault.story_cards.size(), 1137, "Six read-only Archive records extend the vault to 1,137.")
 	for record_id_v: Variant in EXPECTED_RECORDS.keys():
 		var record_id: String = str(record_id_v)
 		var card: Dictionary = _card(record_id)
@@ -96,4 +96,4 @@ func test_historical_collection_does_not_change_campaign_or_save_contract() -> v
 	for record_id: String in EXPECTED_RECORDS.keys():
 		assert_false(state_source.contains(record_id), "Archive-only ID must not become a CampaignState trigger: %s" % record_id)
 	assert_eq(Vault.characters.size(), 134)
-	assert_eq(Vault.story_cards.size(), 1131)
+	assert_eq(Vault.story_cards.size(), 1137)
