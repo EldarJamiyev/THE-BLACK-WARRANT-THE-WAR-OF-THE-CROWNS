@@ -1053,7 +1053,7 @@ func _format_landmark_polity_context(site_ids: Array[String]) -> String:
 	if relation_parts.is_empty():
 		return ""
 	var heading: String = "LIVE POLITY RELATION: " if relation_parts.size() == 1 else "LIVE POLITY RELATIONS: "
-	return heading + " | ".join(relation_parts)
+	return heading + relation_parts.join(" | ")
 
 
 func _format_deep_reach_survey_context() -> String:
