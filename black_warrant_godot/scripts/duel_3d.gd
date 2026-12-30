@@ -17,6 +17,7 @@ var duel_ai: DuelTacticalAI = DuelTacticalAI.new()
 var hit_feel: HitFeelDirector = null
 var vfx_pool: VfxPool = null
 
+var _active_forged_weapon: Dictionary = {}
 var _duel_spec: Dictionary = {}
 var _arena_bodies: Array[StaticBody3D] = []
 var _brazier_lights: Array[OmniLight3D] = []
@@ -484,6 +485,20 @@ func _set_arena_collision_enabled(enabled: bool) -> void:
 		if is_instance_valid(b):
 			b.collision_layer = 1 if enabled else 0
 
+func start_tournament_round(bracket_spec: Dictionary) -> void:
+	## Thin multi-round Arena Tournament entry point forwarding round loadout & bracket metadata into Duel3D.
+	var spec: Dictionary = bracket_spec.duplicate(true)
+	spec["is_spar"] = true
+	spec["is_tournament"] = true
+	start_duel(spec)
+	var lr: String = str(spec.get("loadout_right", ""))
+	var ll: String = str(spec.get("loadout_left", ""))
+	if eldar != null and not lr.is_empty():
+		eldar.equip_weapon_id(lr)
+		eldar.equip_weapon_id(ll)
+	var rname: String = str(spec.get("round_name", "Tournament Round"))
+	combat_callout.emit("TOURNAMENT: %s" % rname.to_upper(), UITokens.BRASS_BRIGHT)
+
 func start_duel(spec: Dictionary) -> void:
 	_duel_spec = spec.duplicate(true)
 	var is_spar: bool = bool(spec.get("is_spar", false))
@@ -543,6 +558,11 @@ func start_duel(spec: Dictionary) -> void:
 		opp_rig.apply_character_regalia(opp_arch)
 	opp_rig.equip_weapon(WeaponData.make_preset("wpn_garamov_longsword"))
 	opp_rig.equip_weapon(WeaponData.make_preset("wpn_kite_shield"))
+	if CampaignState != null and CampaignState.has_method("get_equipped_forged_weapon"):
+		var fw: Variant = CampaignState.call("get_equipped_forged_weapon")
+		_active_forged_weapon = (fw as Dictionary).duplicate(true) if fw is Dictionary else {}
+	else:
+		_active_forged_weapon.clear()
 	opp_combat.reset(opp_hp, true)
 	duel_ai.configure_for_opponent(opp_id if not opp_id.is_empty() else opp_name, is_spar)
 	if hit_feel != null:
@@ -734,7 +754,15 @@ func _on_eldar_swing_tick(blade_base: Vector3, blade_tip: Vector3, attack_dir: i
 	var seg: Vector3 = blade_tip - blade_base
 	var t_proj: float = clampf((opp_center - blade_base).dot(seg) / maxf(0.001, seg.length_squared()), 0.0, 1.0)
 	var closest: Vector3 = blade_base + seg * t_proj
-	if closest.distance_to(opp_center) > 0.92:
+	var reach_bonus: float = 0.0
+	var dmg_mult: float = 1.0
+	if not _active_forged_weapon.is_empty():
+		var fstats: Dictionary = _active_forged_weapon.get("stats", {}) as Dictionary
+		var f_reach: float = float(fstats.get("reach_m", 1.0))
+		reach_bonus = clampf(f_reach - 1.0, -0.15, 0.45)
+		var f_cut: float = float(fstats.get("cut_damage", 34.0))
+		dmg_mult = clampf(f_cut / 34.0, 0.80, 1.85)
+	if closest.distance_to(opp_center) > (0.92 + reach_bonus):
 		return
 
 	eldar.combat_state.hit_registered_this_swing = true
@@ -742,7 +770,7 @@ func _on_eldar_swing_tick(blade_base: Vector3, blade_tip: Vector3, attack_dir: i
 	var opp_fwd: Vector3 = opp_root.global_transform.basis.z.normalized()
 	var frontal: bool = opp_fwd.dot(to_attacker) > 0.15
 	var ss_mult: float = DirectionalCombatState.compute_sweetspot_multiplier(t_proj)
-	var adj_dmg: float = dmg * ss_mult
+	var adj_dmg: float = dmg * ss_mult * dmg_mult
 	var res: Dictionary = opp_combat.evaluate_incoming_hit(attack_dir as DirectionalCombatState.AttackDir, adj_dmg, frontal)
 	var outcome: String = str(res.get("outcome", "hit"))
 
