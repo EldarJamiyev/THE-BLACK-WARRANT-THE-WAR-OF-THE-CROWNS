@@ -51,9 +51,10 @@ static func resolve_dispatch_choice(cs: Node, choice: Dictionary) -> void:
 	if not el.is_empty() and cs.elector_standings.has(el):
 		var rec: Dictionary = cs.elector_standings[el]
 		rec["standing"] = min(100, int(rec["standing"]) + 18)
-		if int(rec["standing"]) >= 75 and not bool(rec["pledged"]):
-			rec["pledged"] = true
-			cs.electors_pledged += 1
+		# Generic story context may improve diplomatic regard, but it is never
+		# an Electoral petition or a formal decision by the office. Recognition
+		# is recorded only through request_elector_recognition().
+
 	if choice.has("stratum"):
 		var sidx: int = int(choice["stratum"])
 		if sidx >= 0 and sidx < cs.deep_reach_survey_pct.size():

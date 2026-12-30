@@ -123,3 +123,21 @@ func test_unlanded_campaign_starts_without_elector_recognition() -> void:
 	assert_eq(CampaignState.electors_pledged, 0)
 	assert_eq(CampaignState.elector_standings.size(), 7)
 	assert_true(CampaignState.deserialize_state(backup))
+
+func test_generic_story_standing_delta_never_creates_an_elector_vote() -> void:
+	var backup: Dictionary = CampaignState.serialize_state()
+	CampaignState.start_new_campaign_mode(CampaignOriginPresets.MODE_CANONICAL, "garam")
+	var offers: Array[Dictionary] = []
+	var capture: Callable = func(payload: Dictionary) -> void:
+		offers.append(payload.duplicate(true))
+	CampaignState.dispatch_offered.connect(capture)
+	var rec: Dictionary = CampaignState.elector_standings["western_houses"] as Dictionary
+	rec["standing"] = 60
+	CampaignState.resolve_dispatch_choice({"elector": "western_houses", "note": "A generic political reference changes only standing."})
+	assert_eq(int(rec.get("standing", 0)), 78)
+	assert_false(bool(rec.get("petitioned", false)))
+	assert_false(bool(rec.get("pledged", false)), "Generic story standing is not a formal Electoral decision.")
+	assert_eq(CampaignState.electors_pledged, 0)
+	assert_eq(offers.size(), 0)
+	CampaignState.dispatch_offered.disconnect(capture)
+	assert_true(CampaignState.deserialize_state(backup))
