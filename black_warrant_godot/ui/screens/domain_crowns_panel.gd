@@ -1053,7 +1053,7 @@ func _format_landmark_polity_context(site_ids: Array[String]) -> String:
 	if relation_parts.is_empty():
 		return ""
 	var heading: String = "LIVE POLITY RELATION: " if relation_parts.size() == 1 else "LIVE POLITY RELATIONS: "
-	return heading + relation_parts.join(" | ")
+	return heading + _join_landmark_parts(relation_parts, " | ")
 
 
 func _format_deep_reach_survey_context() -> String:
@@ -1064,7 +1064,16 @@ func _format_deep_reach_survey_context() -> String:
 	var parts: PackedStringArray = PackedStringArray()
 	for index: int in range(mini(layer_names.size(), survey.size())):
 		parts.append("%s %d%%" % [layer_names[index], clampi(int(survey[index]), 0, 100)])
-	return " · ".join(parts)
+	return _join_landmark_parts(parts, " · ")
+
+
+func _join_landmark_parts(parts: PackedStringArray, delimiter: String) -> String:
+	var combined: String = ""
+	for index: int in range(parts.size()):
+		if index > 0:
+			combined += delimiter
+		combined += parts[index]
+	return combined
 
 
 func _format_active_march_context() -> String:
