@@ -279,6 +279,14 @@ func _build_duel_arena() -> void:
 		w_col.position = w_pos
 		w_col.rotation.y = w_rot
 		curtain_body.add_child(w_col)
+		var w_occ := OccluderInstance3D.new()
+		w_occ.name = "DuelWallOcc_%d" % wi
+		var w_bx := BoxOccluder3D.new()
+		w_bx.size = Vector3(seg_len_w, 7.6, 1.2)
+		w_occ.occluder = w_bx
+		w_occ.position = w_pos
+		w_occ.rotation.y = w_rot
+		curtain_body.add_child(w_occ)
 		# Procedural stone corner bastion turret sealing every wall seam cleanly!
 		_append_stone_drum(wall_st, 1.18, 1.32, 8.8, 12, Vector3(cos(a0) * wall_r, 4.4, sin(a0) * wall_r), true)
 	wall_st.generate_normals()
