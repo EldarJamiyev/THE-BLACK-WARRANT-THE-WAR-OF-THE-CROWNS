@@ -44,23 +44,29 @@ func test_dual_deck_2_5s_crossfade_and_lpf_sweep() -> void:
 	var mid_cutoff: float = float(dir.get("current_lpf_cutoff_hz"))
 	assert_lt(mid_cutoff, 16500.0, "LPF sweeps down during crossfade transition")
 
-	# Complete crossfade to full lock
+	# Complete crossfade to full lock: _process & LPF must shut down cleanly on BattleClimax/KeepCourt!
 	dir.call("step_crossfade", 1.30)
 	assert_false(bool(dir.get("crossfade_active")), "Crossfade finishes cleanly after 2.5s")
+	assert_false(dir.is_processing(), "AudioDirector disables _process() when steady-state")
+	var m_idx: int = AudioServer.get_bus_index("Music")
+	assert_true(AudioServer.is_bus_bypassing_effects(m_idx), "Music bus LPF bypassed when steady-state on KeepCourt")
 
 	# Escalate to BattleClimax with high combat heat
 	var battle_pl: String = str(dir.call("update_from_scene", "Battle3D", 0.90))
 	assert_eq(battle_pl, "BattleClimax", "Battle3D at high heat maps to BattleClimax")
 	assert_true(bool(dir.get("crossfade_active")), "Scene escalation starts fresh crossfade")
+	assert_true(dir.is_processing(), "AudioDirector wakes _process() during crossfade")
 	dir.call("step_crossfade", 2.55)
 	var battle_cutoff: float = float(dir.get("current_lpf_cutoff_hz"))
 	assert_gt(battle_cutoff, 18000.0, "BattleClimax opens LPF wide for full clarity")
+	assert_true(AudioServer.is_bus_bypassing_effects(m_idx), "BattleClimax steady-state bypasses LPF DSP")
 
-	# Escalate to TensionParley and verify darker LPF contour
+	# Escalate to TensionParley and verify darker LPF contour enables filter
 	var parley_pl: String = str(dir.call("update_from_scene", "parley", 0.0))
 	assert_eq(parley_pl, "TensionParley", "Parley state maps to TensionParley")
 	dir.call("step_crossfade", 2.6)
 	assert_lt(float(dir.get("current_lpf_cutoff_hz")), 6000.0, "TensionParley narrows LPF for intimate tension")
+	assert_false(AudioServer.is_bus_bypassing_effects(m_idx), "TensionParley enables LPF DSP")
 
 	dir.call("shutdown_and_release")
 	assert_eq(int(dir.call("get_cached_stream_count")), 0, "shutdown_and_release clears MP3 stream cache")
@@ -87,13 +93,17 @@ func test_audio_bus_topology_and_keep_reverb_routing() -> void:
 			has_reverb = true
 	assert_true(has_reverb, "KeepReverb bus must include AudioEffectReverb")
 
-	# Confirm automatic interior/exterior bus routing on AudioManager
+	# Confirm automatic interior/exterior bus routing AND DSP bypass on AudioManager
 	AudioManager.set_interior_mode(true)
 	assert_eq(AudioManager.sfx_player.bus, &"KeepReverb", "Interior mode routes SFX through KeepReverb")
 	assert_eq(AudioManager.ambient_player.bus, &"KeepReverb", "Interior mode routes Ambience through KeepReverb")
+	assert_false(AudioServer.is_bus_bypassing_effects(rev_idx), "Interior mode enables KeepReverb DSP")
+	assert_false(AudioServer.is_bus_mute(rev_idx), "Interior mode unmutes KeepReverb")
 	AudioManager.set_interior_mode(false)
 	assert_eq(AudioManager.sfx_player.bus, &"SFX_Combat", "Outdoor mode bypasses KeepReverb on SFX")
 	assert_eq(AudioManager.ambient_player.bus, &"Ambience", "Outdoor mode bypasses KeepReverb on Ambience")
+	assert_true(AudioServer.is_bus_bypassing_effects(rev_idx), "Outdoor mode bypasses KeepReverb DSP")
+	assert_true(AudioServer.is_bus_mute(rev_idx), "Outdoor mode mutes KeepReverb bus")
 
 
 func test_spatial_foley_bank_pool_synthesis_and_events() -> void:
