@@ -979,3 +979,27 @@ func test_public_character_bearings_are_registered_and_do_not_mutate_campaign_st
 	assert_true(dossier_source.contains("Character Bearings · Public Role & Priorities"))
 	assert_true(dossier_source.contains("PUBLIC MANDATE"))
 	assert_true(dossier_source.contains("INDEPENDENT PRIORITY"))
+
+
+func test_public_character_bearings_personalize_generic_parley_without_mutating_campaign_state() -> void:
+	var character_ids: Array[String] = ["aliya_jamiyeva", "togrul_garamov", "odran_voss"]
+	var before: Dictionary = CampaignState.serialize_state()
+	for character_id: String in character_ids:
+		var character: Dictionary = Vault.characters_by_id.get(character_id, {}) as Dictionary
+		var profile: Dictionary = Vault.get_character_narrative_profile(character_id)
+		assert_false(character.is_empty(), "The public-bearing test character must be registered: %s" % character_id)
+		assert_false(profile.is_empty(), "The public-bearing profile must be present: %s" % character_id)
+		var reply: String = CampaignState.generate_offline_parley_reply(character, "What is the matter you are weighing?", "")
+		for field_name: String in ["publicMandate", "independentPriority", "visiblePressure"]:
+			var public_value: String = str(profile.get(field_name, "")).strip_edges().trim_suffix(".")
+			assert_false(public_value.is_empty(), "%s needs its approved public field %s." % [character_id, field_name])
+			assert_true(reply.contains(public_value), "%s's ordinary parley must reflect %s." % [character_id, field_name])
+		assert_false(reply.contains("4,200 SM"), "Public bearings must not disclose Cassian's protected surety.")
+		assert_false(reply.contains("Veiled Court"), "Public bearings must not disclose protected source compartments.")
+	assert_eq(CampaignState.serialize_state(), before, "Public-bearing parley must remain read-only.")
+
+	var odran: Dictionary = Vault.characters_by_id.get("odran_voss", {}) as Dictionary
+	var authored_reply: String = CampaignState.generate_offline_parley_reply(odran, "What can you say about the Field Names Ledger?", "custody_rivalry")
+	assert_true(authored_reply.to_lower().contains("fragment is incomplete"), "Authored evidence-specific parley must retain priority over generic public bearings.")
+	assert_false(authored_reply.contains("My public mandate:"), "Generic bearings must not replace authored topic responses.")
+	assert_eq(CampaignState.SAVE_VERSION, 7, "Read-only bearings must not require a save migration.")
