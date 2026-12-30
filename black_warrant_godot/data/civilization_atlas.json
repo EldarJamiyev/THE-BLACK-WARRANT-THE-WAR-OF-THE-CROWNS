@@ -2936,8 +2936,14 @@
           "Muster and route references only; no new army, lord or battle is established."
         ],
         "physicalAndPoliticalLimits": [
+          "No additional army, battle, office-holder or lord is created by this profile.",
+          "Muster yards, observation towers and forest roads remain within the existing Stag's Leap settlement and Thornwald military jurisdiction.",
+          "Timber, fodder, visibility and road access remain constrained by forest condition, weather and labour."
+        ],
+        "sourceReferences": [
           "WORLD_GUIDE.md",
-          "black_warrant_godot/data/locations.json"
+          "black_warrant_godot/data/locations.json",
+          "WORLD_ATLAS_SEVEN_EMPIRES.md"
         ]
       }
     ]
