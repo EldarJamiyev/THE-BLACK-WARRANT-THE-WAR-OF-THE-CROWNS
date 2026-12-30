@@ -3789,7 +3789,6 @@
         "name": "Greybridge Bastion — The Great Western Span",
         "settlementId": "greybridge",
         "classification": "monumental_bridge_fortress",
-        "thesis": "A single existing western bridge settlement whose bastion, stone crossing, timber-route controls and entry-permit obligations form one integrated defensive and civic work.",
         "visualIdentity": "Pale weathered river stone, deep bridge arches, two differentiated proposed bridgehead masses, inspection markers, guarded approach roads and restrained planted terraces.",
         "historicalLayers": [
           "The existing western stone bridge and bastion controlling Crowglass Forest timber routes.",
@@ -3894,14 +3893,14 @@
             "The paired bridgehead design is a blueprint, not a claim that new works have already been built."
           ],
           "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
-        }
+        },
+        "architecturalThesis": "A single existing western bridge settlement whose bastion, stone crossing, timber-route controls and entry-permit obligations form one integrated defensive and civic work."
       },
       {
         "id": "quillspire",
         "name": "Quillspire — The City of Nine Ledgers",
         "settlementId": "quillspire",
         "classification": "imperial_scholarly_city",
-        "thesis": "An Ashen secondary city where the Great Library, Imperial Chancery and Central Relay Hub form a major centre of research, records and administration.",
         "visualIdentity": "Pale stone reading galleries, ordered courtyards, relay towers, manuscript halls and the disciplined geometry of an imperial scholarly city.",
         "historicalLayers": [
           "The existing City of Nine Ledgers identity.",
@@ -4004,14 +4003,14 @@
             "Lumenhold, Quillspire and the Great Survey Archive retain distinct institutional functions."
           ],
           "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
-        }
+        },
+        "architecturalThesis": "An Ashen secondary city where the Great Library, Imperial Chancery and Central Relay Hub form a major centre of research, records and administration."
       },
       {
         "id": "island_of_exiles",
         "name": "Island of Exiles — The Salt-Chain Rock",
         "settlementId": "island_of_exiles",
         "classification": "sea_cliff_exile_fortress",
-        "thesis": "An isolated Skeld sea-cliff fort whose strategic identity is exile custody, exposed anchorage, restricted access and a watch-beacon.",
         "visualIdentity": "Dark coastal rock, wind-scoured stone, narrow landing works, a guarded anchorage and a high beacon visible over rough water.",
         "historicalLayers": [
           "The existing Exile Citadel and its registered fort status.",
@@ -4102,14 +4101,14 @@
             "The existing island remains one mapped fort; no new port, population or route is created."
           ],
           "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
-        }
+        },
+        "architecturalThesis": "An isolated Skeld sea-cliff fort whose strategic identity is exile custody, exposed anchorage, restricted access and a watch-beacon."
       },
       {
         "id": "iron_tide",
         "name": "Iron-Tide Fortress — The Strait Chain",
         "settlementId": "iron_tide",
         "classification": "strait_defence_fortress",
-        "thesis": "An existing Skeld strait fortress built around coastal defence towers and a sea-lane checkpoint.",
         "visualIdentity": "Low dark coastal masonry, iron fittings, sea-facing towers, protected inner courts and a clearly legible channel checkpoint.",
         "historicalLayers": [
           "The existing Central Strait fort record.",
@@ -4198,14 +4197,14 @@
             "No new ship counts, coastal artillery ammunition totals, fortification dimensions or naval battle outcomes are established."
           ],
           "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
-        }
+        },
+        "architecturalThesis": "An existing Skeld strait fortress built around coastal defence towers and a sea-lane checkpoint."
       },
       {
         "id": "solis_vane",
         "name": "Solis-Vane — The Southern Granary",
         "settlementId": "solis_vane",
         "classification": "irrigated_granary_city",
-        "thesis": "An Ashen secondary city whose grain warehouses and agricultural irrigation canals define its material and civic identity.",
         "visualIdentity": "Warm pale stone, shaded colonnades, courtyard buildings, grain-store masses and visible irrigation channels integrated into the urban plan.",
         "historicalLayers": [
           "The existing Southern Granary identity.",
@@ -4295,14 +4294,14 @@
             "No new water source, harvest yield, population or settlement is introduced."
           ],
           "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
-        }
+        },
+        "architecturalThesis": "An Ashen secondary city whose grain warehouses and agricultural irrigation canals define its material and civic identity."
       },
       {
         "id": "saints_rest_abbey",
         "name": "Saint's Rest Abbey — The Silent Scriptorium",
         "settlementId": "saints_rest",
         "classification": "monastic_library_hospice_town",
-        "thesis": "An existing Lumenhold town combining a monastic library, infirmary and sanctuary walls.",
         "visualIdentity": "Pale stone sanctuary walls, quiet cloisters, a compact bell tower, library galleries and an infirmary court.",
         "historicalLayers": [
           "The existing Silent Scriptorium settlement identity.",
@@ -4391,14 +4390,14 @@
             "No new religious order, office-holder, supernatural practice or political jurisdiction is created."
           ],
           "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
-        }
+        },
+        "architecturalThesis": "An existing Lumenhold town combining a monastic library, infirmary and sanctuary walls."
       },
       {
         "id": "altai_bazar",
         "name": "Altai-Bazar — The Market of Ten Banners",
         "settlementId": "altai_bazar",
         "classification": "steppe_caravan_market_city",
-        "thesis": "A permanent Steppe commercial city with caravan yards, clan exchange grounds and an Ordel trade gate; it is not a fixed capital for all steppe peoples.",
         "visualIdentity": "Open-horizon market courts, banner-marked exchange yards, shaded pavilions, caravan compounds, timber galleries and durable stone wells.",
         "historicalLayers": [
           "The existing permanent caravan-city record.",
@@ -4493,14 +4492,14 @@
             "Altai-Bazar remains an existing settlement; no new route edge, water point or trade monopoly is created."
           ],
           "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
-        }
+        },
+        "architecturalThesis": "A permanent Steppe commercial city with caravan yards, clan exchange grounds and an Ordel trade gate; it is not a fixed capital for all steppe peoples."
       },
       {
         "id": "aurevannis",
         "name": "Aurevannis — The Ivory Imperial Capital",
         "settlementId": "aurevannis",
         "classification": "imperial_administrative_capital",
-        "thesis": "The Ashen capital whose ivory stone, copper-lit avenues, medical academy and paved supply depots express imperial administration and public works.",
         "visualIdentity": "Ivory stone avenues, copper lighting, monumental but measured civic buildings, medical-academy courts and paved supply approaches.",
         "historicalLayers": [
           "The existing Ashen imperial-capital identity.",
@@ -4591,7 +4590,8 @@
             "Aurevannis remains the Ashen capital; no new faction, population or military unit is created."
           ],
           "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration."
-        }
+        },
+        "architecturalThesis": "The Ashen capital whose ivory stone, copper-lit avenues, medical academy and paved supply depots express imperial administration and public works."
       }
     ]
   }
