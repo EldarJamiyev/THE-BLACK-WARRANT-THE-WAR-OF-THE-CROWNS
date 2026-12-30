@@ -98,9 +98,15 @@ func test_living_civilization_atlas_calendar_geography_and_family_companions() -
 	var atlas: Dictionary = Vault.civilization_atlas
 	assert_eq((atlas.get("realms", []) as Array).size(), 13, "The supplement must preserve all thirteen registered political entities.")
 	var calendar: Dictionary = atlas.get("calendar", {}) as Dictionary
-	assert_eq(int(calendar.get("daysPerYear", 0)), 84)
-	assert_eq(int(calendar.get("daysPerMonth", 0)), 7)
+	assert_eq(int(calendar.get("daysPerYear", 0)), 365)
+	assert_eq(int(calendar.get("daysPerSeason", 0)), 91)
 	assert_eq((calendar.get("months", []) as Array).size(), 12)
+	assert_eq((calendar.get("monthLengths", []) as Array).size(), 12)
+	var month_day_total: int = 0
+	for length_v: Variant in calendar.get("monthLengths", []) as Array:
+		month_day_total += int(length_v)
+	assert_eq(month_day_total, 364, "Four 91-day seasons are followed by one intercalary Crownrest day.")
+	assert_eq(str(calendar.get("intercalaryDay", "")), "Crownrest")
 	assert_eq((atlas.get("languages", []) as Array).size(), 11)
 	assert_true((atlas.get("smallfolkAndCivicLife", {}) as Dictionary).has("pressureChannels"))
 	assert_eq(((atlas.get("maritimeDoctrine", {}) as Dictionary).get("vesselTypes", []) as Array).size(), 4)
@@ -124,11 +130,20 @@ func test_living_civilization_atlas_calendar_geography_and_family_companions() -
 	assert_eq(int(opening.get("year", 0)), 1)
 	assert_eq(str(opening.get("month", "")), "Redleaf")
 	assert_eq(int(opening.get("day", 0)), 1)
-	CampaignState.campaign_day = 8
+	CampaignState.campaign_day = 31
 	var second_period: Dictionary = CampaignState.get_campaign_calendar_date()
 	assert_eq(str(second_period.get("month", "")), "Longdusk")
 	assert_eq(int(second_period.get("day", 0)), 1)
-	CampaignState.campaign_day = 85
+	CampaignState.campaign_day = 92
+	var winter_period: Dictionary = CampaignState.get_campaign_calendar_date()
+	assert_eq(str(winter_period.get("month", "")), "Snowhold")
+	assert_eq(str(winter_period.get("season", "")), "Winter")
+	assert_eq(int(winter_period.get("day", 0)), 1)
+	CampaignState.campaign_day = 365
+	var year_turn: Dictionary = CampaignState.get_campaign_calendar_date()
+	assert_true(bool(year_turn.get("is_intercalary", false)))
+	assert_eq(str(year_turn.get("month", "")), "Crownrest")
+	CampaignState.campaign_day = 366
 	var second_year: Dictionary = CampaignState.get_campaign_calendar_date()
 	assert_eq(int(second_year.get("year", 0)), 2)
 	assert_eq(str(second_year.get("month", "")), "Redleaf")
