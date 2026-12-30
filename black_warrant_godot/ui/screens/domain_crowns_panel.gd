@@ -841,14 +841,15 @@ func _build_architectural_atlas_view(vb: VBoxContainer) -> void:
 				if Vault.settlements_by_id.has(linked_id) and not button_ids.has(linked_id):
 					button_ids.append(linked_id)
 		for target_id: String in button_ids:
-			var target: Dictionary = Vault.settlements_by_id.get(target_id, {}) as Dictionary
+			var focus_id: String = target_id
+			var target: Dictionary = Vault.settlements_by_id.get(focus_id, {}) as Dictionary
 			var focus_btn := Button.new()
-			focus_btn.text = "LOCATE · %s" % str(target.get("name", target_id)).to_upper()
+			focus_btn.text = "LOCATE · %s" % str(target.get("name", focus_id)).to_upper()
 			focus_btn.custom_minimum_size = Vector2(0, 34)
 			focus_btn.add_theme_stylebox_override("normal", UITokens.make_vellum_well_style())
 			focus_btn.add_theme_color_override("font_color", UITokens.INK_DARK)
 			focus_btn.pressed.connect(func() -> void:
-				locate_settlement_requested.emit(target_id)
+				locate_settlement_requested.emit(focus_id)
 			)
 			body.add_child(focus_btn)
 
