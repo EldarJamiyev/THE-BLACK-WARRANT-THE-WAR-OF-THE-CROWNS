@@ -83,3 +83,45 @@ All external code and 3D/texture/audio assets integrated into `black_warrant_god
 - **Tent** (`fa46028e8d3849399ba5271df07ed99c`, by `Musaev H.N.` → `assets_3d/props/medieval_tent.glb`, `assets_3d/settlements/steppe_citadel.glb`, `assets_3d/parties/party_warband.glb`) — **CC-BY-4.0**
 - **Camp Fire** (`ebb469d5ea764316b3f443e22efa94c0`, by `madking` → `assets_3d/props/camp_fire.glb`, `assets_3d/settlements/steppe_citadel.glb`, `assets_3d/parties/party_warband.glb`) — **CC-BY-4.0**
 - **Desert Fortress Dome Rings** (`23cdc662122c434d9d6bf2045ed9342e`, by `Nicolai Kilstrup` → `assets_3d/props/steppe_dome_fort.glb` & `assets_3d/settlements/steppe_citadel.glb`) — **CC-BY-4.0**
+
+## Wave 6 Arsenal, Smithing Parts, Cultural Mounts, Siege Engines & CC0 Audio Bank (Added 2026-12-30)
+
+### CC0-1.0 Poly Haven PBR Material Suites (1K JPG, embedded in Wave 6 weapon/part/mount/siege GLBs)
+- **Source:** Poly Haven (https://polyhaven.com/) — **License: CC0-1.0 (Public Domain)**
+  - `dark_wood` (https://polyhaven.com/a/dark_wood)
+  - `fine_grained_wood` (https://polyhaven.com/a/fine_grained_wood)
+  - `brown_planks_04` (https://polyhaven.com/a/brown_planks_04)
+  - `rough_wood` (https://polyhaven.com/a/rough_wood)
+  - `metal_plate` (https://polyhaven.com/a/metal_plate)
+  - `metal_plate_02` (https://polyhaven.com/a/metal_plate_02)
+  - `rusty_metal_02` (https://polyhaven.com/a/rusty_metal_02)
+  - `brown_leather` (https://polyhaven.com/a/brown_leather)
+  - `leather_red_02` (https://polyhaven.com/a/leather_red_02 — rough/normal maps)
+  - `poly_wool_herringbone` (https://polyhaven.com/a/poly_wool_herringbone)
+  - `hessian_230` (https://polyhaven.com/a/hessian_230)
+  - `fabric_pattern_07` (https://polyhaven.com/a/fabric_pattern_07 — rough/normal maps)
+
+### Wave 6 Derived Rigged Mounts (CC-BY-4.0 Base + CC0 PBR Tack)
+- `assets_3d/mounts/mount_steppe_courser.glb`, `assets_3d/mounts/mount_imperial_charger.glb`, `assets_3d/mounts/mount_caravan_sumpter.glb` — **Derived from Armored Horse** (`98c3f1c40a6b422dba76bf5403e0a3d8`, by `naminoff`, https://sketchfab.com/3d-models/armored-horse-98c3f1c40a6b422dba76bf5403e0a3d8) — **CC-BY-4.0**; cultural barding/tack/packs, 25-bone quadruped armature, and 5 gait actions (`idle`, `walk`, `trot`, `canter`, `gallop`) authored via `tools/blender/build_wave6_arsenal_and_mounts.py` using CC0-1.0 Poly Haven PBR textures.
+
+### Wave 6 Original Procedural Weapons, Smithing Parts & Siege Engines (CC0-1.0 PBR Maps)
+- **11 Combat Weapons & Shields** (`black_warrant_godot/assets/models/weapons/wpn_{northern_warbow,arrow_quiver,cavalry_lance,warhammer,poleaxe,northern_battleaxe,steppe_sabre,rondel_dagger,heater_shield,skeld_round_shield,tower_pavise}.glb`), **12 Modular Smithing Parts** (`wpn_part_{blade_{long,broad,leaf},guard_{cross,ring,winged},grip_{leather,iron,ash},pommel_{wheel,scent,hawk}}.glb`), and **3 Siege Engines** (`black_warrant_godot/assets_3d/siege/siege_{trebuchet,battering_ram,tower}.glb`) — authored via `tools/blender/build_wave6_arsenal_and_mounts.py` using CC0-1.0 Poly Haven PBR maps.
+
+### Wave 6 CC0-1.0 OpenGameArt Studio Foley SFX & Ambience (`assets/audio/sfx/*.ogg`, `assets/audio/ambience/*.ogg`, normalized `-14 LUFS`, `44.1 kHz` via FFmpeg 9.1)
+All 10 source packs verified **CC0-1.0 (Public Domain)** prior to download into ephemeral `../_ref/` (deleted post-extraction). Packs containing non-CC0 licenses (e.g., `Horse Gallop Loop`) were rejected and NOT downloaded.
+- **RPG Sound Pack** — **CC0-1.0** (https://opengameart.org/content/rpg-sound-pack)
+- **20 Sword Sound Effects (Attacks and Clashes)** — **CC0-1.0** (https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes)
+- **10 Impact/Shield Blocks** — **CC0-1.0** (https://opengameart.org/content/10-impactshield-blocks)
+- **80 CC0 RPG SFX** — **CC0-1.0** (https://opengameart.org/content/80-cc0-rpg-sfx)
+- **50 RPG Sound Effects** — **CC0-1.0** (https://opengameart.org/content/50-rpg-sound-effects)
+- **Fireplace Sound Loop** — **CC0-1.0** (https://opengameart.org/content/fireplace-sound-loop)
+- **Rain (Loopable)** — **CC0-1.0** (https://opengameart.org/content/rain-loopable)
+- **Fire Crackling** — **CC0-1.0** (https://opengameart.org/content/fire-crackling)
+- **Forest Ambience** — **CC0-1.0** (https://opengameart.org/content/forest-ambience)
+- **Footsteps Leather, Cloth, Armor** — **CC0-1.0** (https://opengameart.org/content/footsteps-leather-cloth-armor)
+- **100 CC0 SFX** — **CC0-1.0** (https://opengameart.org/content/100-cc0-sfx)
+- Specific slots lacking a matching CC0 keyword sample (e.g., `war_horn`, `footstep_water`, `arrow_whiz`, `bow_draw`, `bow_release`, `siege_gate_shatter`, `wind_gust`, or `hoof_gallop`) use FFmpeg 9.1 physical noise/harmonic synthesis marked explicitly as `"source_type": "ffmpeg_procedural"` in `black_warrant_godot/data/asset_manifest_wave6.json`.
+
+### Wave 6 Tactical & Court Voice Pipeline (`assets/audio/voices/battle_court/`)
+- All 11 original clips in `assets/audio/voices/` are preserved untouched.
+- ElevenLabs API call skipped with `0` chars billed: `ELEVENLABS_BACKUP_KEY` in `.env` returned `HTTP 400 invalid_api_key` (key ID present rather than secret `sk_...` API key). Full line manifest queued in `assets/audio/voices/battle_court/voice_manifest.json` (`15` lines, `830` chars planned, well under `40` clips / `8,000` chars cap).
