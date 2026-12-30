@@ -864,6 +864,7 @@ func test_black_warrant_epithet_and_doctrine_are_distinct_and_dossier_linked() -
 
 	var dossier := CharacterDossierBook.new()
 	var linked_cards: Array = dossier._find_character_archive_cards(eldar)
+	dossier.free()
 	var visible_doctrine: bool = false
 	for card_v: Variant in linked_cards:
 		var card: Dictionary = card_v as Dictionary
