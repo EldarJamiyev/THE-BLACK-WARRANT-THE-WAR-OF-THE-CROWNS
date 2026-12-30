@@ -10,6 +10,8 @@ var polities: Array = []
 var polities_by_id: Dictionary = {}
 var realm_almanac: Array = []
 var civilization_atlas: Dictionary = {}
+var historical_biographies: Dictionary = {}
+var historical_biographies_by_character: Dictionary = {}
 var family_companions_by_character: Dictionary = {}
 var routes: Array = []
 var deep_reach_layers: Array = []
@@ -43,6 +45,15 @@ func _load_json_vault() -> void:
 	var almanac_data: Dictionary = _read_json("res://data/realm_almanac.json")
 	realm_almanac = almanac_data.get("realms", []) as Array
 	civilization_atlas = _read_json("res://data/civilization_atlas.json")
+	historical_biographies = _read_json("res://data/historical_biographies.json")
+	historical_biographies_by_character.clear()
+	for biography_v: Variant in historical_biographies.get("dossiers", []) as Array:
+		if typeof(biography_v) != TYPE_DICTIONARY:
+			continue
+		var biography: Dictionary = biography_v as Dictionary
+		var biography_character_id: String = str(biography.get("characterId", ""))
+		if not biography_character_id.is_empty() and characters_by_id.has(biography_character_id):
+			historical_biographies_by_character[biography_character_id] = biography.duplicate(true)
 	var companion_data: Dictionary = _read_json("res://data/family_companions.json")
 	family_companions_by_character.clear()
 	for owner_v: Variant in companion_data.get("owners", []) as Array:
@@ -77,6 +88,9 @@ func _load_json_vault() -> void:
 
 func get_family_companions(character_id: String) -> Array:
 	return (family_companions_by_character.get(character_id, []) as Array).duplicate(true)
+
+func get_historical_biography(character_id: String) -> Dictionary:
+	return (historical_biographies_by_character.get(character_id, {}) as Dictionary).duplicate(true)
 
 func resolve_repo_asset(rel_path: String) -> String:
 	var clean := rel_path.strip_edges()
