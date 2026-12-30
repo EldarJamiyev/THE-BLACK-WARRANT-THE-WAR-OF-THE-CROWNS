@@ -2,6 +2,7 @@ class_name DomainCrownsPanel
 extends VBoxContainer
 
 signal open_character_requested(character_id: String)
+signal locate_settlement_requested(settlement_id: String)
 ## DomainCrownsPanel — Crafted Royal Ledger matching domain.jpeg + Full 13-Polity Diplomacy Hall:
 ## Domain: 4 Dark-Slate Metric Cards, Aged Vellum 5-Stratum Deep Reach with Roman Medallions (I-V),
 ## Sepia Cutaway, 31 Watch Stations & Blackthorne Academy (Master Edran Thalen), Grain Convoy Footer.
@@ -313,7 +314,8 @@ func show_crowns() -> void:
 	for spec: Array in [
 		["Seven Electors (%d / %d Pledged)" % [CampaignState.electors_pledged, CampaignState.electors_total], "electors"],
 		["All 13 Polities & Treaties", "polities"],
-		["Cultures & Faiths", "almanac"]
+		["Cultures & Faiths", "almanac"],
+		["Architecture & Landmarks", "architecture"]
 	]:
 		var tb := Button.new()
 		tb.text = str(spec[0])
@@ -335,6 +337,8 @@ func show_crowns() -> void:
 		_build_electors_view(vb)
 	elif _crowns_tab == "polities":
 		_build_polities_treaties_view(vb)
+	elif _crowns_tab == "architecture":
+		_build_architectural_atlas_view(vb)
 	else:
 		_build_realm_almanac_view(vb)
 
@@ -740,6 +744,98 @@ func _build_realm_almanac_view(vb: VBoxContainer) -> void:
 				])
 
 	_append_atlas_registers(list_vb)
+
+
+func _build_architectural_atlas_view(vb: VBoxContainer) -> void:
+	var atlas: Dictionary = Vault.civilization_atlas.get("architecturalAtlas", {}) as Dictionary
+	var entries: Array = atlas.get("entries", []) as Array
+	var hdr := SectionHeader.new()
+	vb.add_child(hdr)
+	hdr.configure("THE ARCHITECTURAL & STRATEGIC ATLAS", "%d EXISTING SETTLEMENTS, LANDMARKS & HISTORICAL SUBSITES · READ-ONLY CANON REGISTER" % entries.size(), true)
+
+	var intro := Label.new()
+	intro.text = "Architecture is recorded through its materials, historical layers, maintenance burden, jurisdiction and dependencies. Named precincts are descriptive subareas unless an existing settlement record says otherwise. Selecting a mapped site focuses the existing strategic atlas; no coordinates or routes are created here."
+	intro.autowrap_mode = TextServer.AUTOWRAP_WORD
+	UITokens.style_serif_label(intro, 12, UITokens.INK_DARK, true)
+	vb.add_child(intro)
+
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	vb.add_child(scroll)
+	var list_vb := VBoxContainer.new()
+	list_vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list_vb.add_theme_constant_override("separation", 9)
+	scroll.add_child(list_vb)
+
+	for entry_v: Variant in entries:
+		if typeof(entry_v) != TYPE_DICTIONARY:
+			continue
+		var entry: Dictionary = entry_v as Dictionary
+		var card := PanelContainer.new()
+		card.add_theme_stylebox_override("panel", UITokens.make_vellum_well_style())
+		list_vb.add_child(card)
+		var body := VBoxContainer.new()
+		body.add_theme_constant_override("separation", 5)
+		card.add_child(body)
+
+		var title_lbl := Label.new()
+		title_lbl.text = str(entry.get("name", "Uncatalogued Structure"))
+		title_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
+		UITokens.style_display_label(title_lbl, 17, UITokens.INK_DARK)
+		body.add_child(title_lbl)
+
+		var status_lbl := Label.new()
+		status_lbl.text = "%s  ·  %s" % [
+			str(entry.get("classification", "architectural reference")).replace("_", " ").to_upper(),
+			str(entry.get("settlementId", "")).is_empty() and "HISTORICAL / NETWORK SUBSITE" or "EXISTING SETTLEMENT · " + str(entry.get("settlementId", "")).to_upper()
+		]
+		status_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
+		UITokens.style_mono_label(status_lbl, 9, UITokens.INK_MUTED)
+		body.add_child(status_lbl)
+
+		_add_atlas_detail(body, "ARCHITECTURAL IDENTITY", str(entry.get("architecturalThesis", "")))
+		_add_atlas_detail(body, "VISUAL LANGUAGE", str(entry.get("visualIdentity", "")))
+		_add_atlas_detail(body, "HISTORICAL LAYERS", _format_governance_items(entry.get("historicalLayers", []) as Array))
+		_add_atlas_detail(body, "LANDMARKS & STRUCTURES", _format_governance_items(entry.get("architecture", []) as Array))
+		var districts: Array = entry.get("districts", []) as Array
+		if not districts.is_empty():
+			_add_atlas_detail(body, "PRECINCTS · NOT NEW SETTLEMENTS", _format_governance_items(districts))
+		_add_atlas_detail(body, "INSTITUTIONS & RESPONSIBILITY", _format_governance_items(entry.get("institutions", []) as Array))
+		_add_atlas_detail(body, "STRATEGIC DEPENDENCIES", _format_governance_items(entry.get("strategicDependencies", []) as Array))
+		_add_atlas_detail(body, "EXISTING GAMEPLAY CONNECTIONS", _format_governance_items(entry.get("gameplayConnections", []) as Array))
+		_add_atlas_detail(body, "PHYSICAL & POLITICAL LIMITS", _format_governance_items(entry.get("physicalAndPoliticalLimits", []) as Array))
+
+		var settlement_id: String = str(entry.get("settlementId", ""))
+		var linked_ids: Array = entry.get("linkedSettlementIds", []) as Array
+		var button_ids: Array[String] = []
+		if not settlement_id.is_empty() and Vault.settlements_by_id.has(settlement_id):
+			button_ids.append(settlement_id)
+		else:
+			for linked_v: Variant in linked_ids:
+				var linked_id: String = str(linked_v)
+				if Vault.settlements_by_id.has(linked_id) and not button_ids.has(linked_id):
+					button_ids.append(linked_id)
+		for target_id: String in button_ids:
+			var target: Dictionary = Vault.settlements_by_id.get(target_id, {}) as Dictionary
+			var focus_btn := Button.new()
+			focus_btn.text = "LOCATE · %s" % str(target.get("name", target_id)).to_upper()
+			focus_btn.custom_minimum_size = Vector2(0, 34)
+			focus_btn.add_theme_stylebox_override("normal", UITokens.make_vellum_button_style())
+			focus_btn.add_theme_color_override("font_color", UITokens.INK_DARK)
+			focus_btn.pressed.connect(func() -> void:
+				locate_settlement_requested.emit(target_id)
+			)
+			body.add_child(focus_btn)
+
+		var sources: Array = entry.get("sourceReferences", []) as Array
+		_add_atlas_detail(body, "CANON SOURCES", _format_governance_items(sources))
+
+	if entries.is_empty():
+		var empty := Label.new()
+		empty.text = "No architectural records are loaded. Existing settlement data remains unchanged."
+		empty.autowrap_mode = TextServer.AUTOWRAP_WORD
+		UITokens.style_serif_label(empty, 12, UITokens.INK_MUTED)
+		list_vb.add_child(empty)
 
 func _format_governance_items(items: Array) -> String:
 	var lines: PackedStringArray = PackedStringArray()
