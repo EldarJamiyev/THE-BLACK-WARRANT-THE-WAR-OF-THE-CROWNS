@@ -621,3 +621,33 @@ The wider circles proposed for continued development are the Field Eyes (Torren,
 All six manuscripts are retrospective and end before Campaign Day 1 · Late Autumn · 06:00. Archive access is not NPC knowledge. No protected betrayal, new active character, location, office, resource, route, present-day scene, quest, mission, authored post-opening campaign event, dispatch, choice, Chronicle mutation, relationship-score change, NPC memory or save field is added. Eldar's peak-human canon, Aliya–Eldar marriage, Toğrul's exclusive 100/100 directed loyalty, Toğrul's non-Banner status, all military totals, Domain sovereignty and the lawful five-stratum Deep Reach remain unchanged.
 
 Full manuscripts: [LXXIV](../manuscript/character-development/expanded-journeys/74-the-weight-that-six-men-measured.md), [LXXV](../manuscript/character-development/expanded-journeys/75-the-names-beneath-the-linen.md), [LXXVI](../manuscript/character-development/expanded-journeys/76-the-flag-that-was-read-sideways.md), [LXXVII](../manuscript/character-development/expanded-journeys/77-the-letters-that-never-became-an-alliance.md), [LXXVIII](../manuscript/character-development/expanded-journeys/78-the-seven-refusals.md), [LXXIX](../manuscript/character-development/expanded-journeys/79-the-price-of-an-honest-invoice.md).
+
+
+## Supplemental Relationship Web LXXX–LXXXIII
+
+The following descriptive dossier links are supported by the four retrospective manuscripts. They identify professional pressure and distinct remits, not automatic friendship, loyalty, faction membership or relationship-score movement.
+
+| Relationship | Descriptive foundation | Boundary |
+|---|---|---|
+| Captain Maeron Dusk ↔ Lord Chamberlain Othric Pell | Crown Guard admission and royal-household scheduling remain separate acts. | A prepared audience is not proof of entry or consent. |
+| Captain Maeron Dusk ↔ Lady Beatrice Fenwick | Physical entry and social precedence protect different boundaries. | Neither office grants the other’s authority. |
+| Captain Maeron Dusk ↔ Lord Lucien Veyne | Strategic interpretation depends on a verified security record. | Lucien cannot replace Guard authority or manufacture evidence. |
+| Lord Chamberlain Othric Pell ↔ Lady Beatrice Fenwick | Audience timing and formal precedence can conflict. | A correct schedule does not settle the dignity of a reception. |
+| Lady Beatrice Fenwick ↔ Master Garran Holt | Protocol and physical access are distinct. | A proper introduction does not grant a room or key. |
+| Master Garran Holt ↔ Lord Lucien Veyne | Household access and strategic interpretation require separate records. | A key handover is not political permission. |
+| Abbess Celeste Morn ↔ Arch-Prelate Solon Vane | Practical almonry capacity and doctrinal interpretation are distinct responsibilities. | Neither office promises aid beyond its resources or jurisdiction. |
+| Arch-Prelate Solon Vane ↔ Pontiff-King Aurelian IX | Canonist interpretation informs the senior ecclesiastical authority. | Solon does not replace the Pontiff-King’s constitutional remit. |
+| Abbess Celeste Morn ↔ Sela Fen | Relief provision and clinical care meet at material limits. | A supply list or medical note does not guarantee recovery. |
+| Lord Brennan Oakhart ↔ Mistress Rowena Briar | Seasonal stewardship and guild production must account for household labour. | No land title or timber contract changes. |
+| Mistress Rowena Briar ↔ Dorrik Vask | Separate guilds face related labour and safe-production pressures. | No common contract, output figure or merged inspection is created. |
+| Mara Venn ↔ Rellan Quist | Market measures and independent freight capacity reveal different parts of winter burden. | No common transaction, culprit or new route is implied. |
+| Mara Venn ↔ Verena Bargewell | Market supply and carrier handling describe different parts of the work. | Neither controls the other’s records or jurisdiction. |
+| Helena of Veyrmark ↔ Ilyan Serat | Neutrality-chancery wording and comparative legal interpretation preserve translation limits. | Neither can create a missing dispatch or consent. |
+| Grand Duke Othmar ↔ Ilyan Serat | Authorised political position and interpretation of wording remain distinct. | Interpretation cannot create approval. |
+| Grand Duke Othmar ↔ Albrecht Silvermint | Diplomatic language about financial continuity is not a banking instrument. | No credit, guarantee or collateral is promised. |
+
+Arven Talm’s existing links to Celeste and Solon remain unchanged; the new volume does not repeat or enlarge his single established East Lantern Steps speech incident. Vaelora Varkhan is linked to the public Archive history but receives no relationship edge or private knowledge from a document that was never dispatched. Ilyan Serat remains distinct from Ilyan Sorell. Existing Rellan–Verena, Rellan–Dorrik and Verena–Dorrik connections remain the LXXIX commercial/professional links; LXXXII adds no second invoice narrative.
+
+The seven directed axes remain trust, standing, deterrence, respect, loyalty, affection and resentment. These retrospective records do not initialize or modify any of them, and Archive access is not NPC knowledge. No face-to-face meeting is inferred solely from appearing in the same retrospective collection.
+
+Full manuscripts: [LXXX](../manuscript/character-development/expanded-journeys/80-the-man-who-counted-the-doors.md), [LXXXI](../manuscript/character-development/expanded-journeys/81-the-faith-that-had-no-answer.md), [LXXXII](../manuscript/character-development/expanded-journeys/82-the-stewards-winter.md), [LXXXIII](../manuscript/character-development/expanded-journeys/83-the-unsent-assurance.md).
