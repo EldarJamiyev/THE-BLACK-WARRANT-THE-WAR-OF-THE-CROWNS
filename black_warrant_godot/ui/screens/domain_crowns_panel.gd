@@ -797,6 +797,27 @@ func _build_architectural_atlas_view(vb: VBoxContainer) -> void:
 		UITokens.style_mono_label(status_lbl, 9, UITokens.INK_MUTED)
 		body.add_child(status_lbl)
 
+		var live_lines: PackedStringArray = PackedStringArray()
+		if not profile_settlement_id.is_empty():
+			var live_settlement: Dictionary = Vault.settlements_by_id.get(profile_settlement_id, {}) as Dictionary
+			if not live_settlement.is_empty():
+				live_lines.append("Population: %s · Registered garrison: %s · Polity: %s" % [
+					UITokens.format_int(int(live_settlement.get("population", 0))),
+					UITokens.format_int(int(live_settlement.get("garrison", 0))),
+					Vault.get_polity_name(str(live_settlement.get("polityId", "")))
+				])
+		else:
+			for linked_v: Variant in entry.get("linkedSettlementIds", []) as Array:
+				var linked_settlement: Dictionary = Vault.settlements_by_id.get(str(linked_v), {}) as Dictionary
+				if not linked_settlement.is_empty():
+					live_lines.append("%s · %s residents · %s garrison" % [
+						str(linked_settlement.get("name", linked_v)),
+						UITokens.format_int(int(linked_settlement.get("population", 0))),
+						UITokens.format_int(int(linked_settlement.get("garrison", 0)))
+					])
+		if not live_lines.is_empty():
+			_add_atlas_detail(body, "EXISTING SETTLEMENT REGISTER · READ-ONLY", "\n".join(live_lines))
+
 		_add_atlas_detail(body, "ARCHITECTURAL IDENTITY", str(entry.get("architecturalThesis", "")))
 		_add_atlas_detail(body, "VISUAL LANGUAGE", str(entry.get("visualIdentity", "")))
 		_add_atlas_detail(body, "HISTORICAL LAYERS", _format_governance_items(entry.get("historicalLayers", []) as Array))
