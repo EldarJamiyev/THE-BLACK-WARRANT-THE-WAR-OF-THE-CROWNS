@@ -782,20 +782,6 @@ func create_initial_relationship_state() -> Dictionary:
 			"basis": "ELDAR_GARAMOV_CANON.md — Toğrul's immutable directed personal loyalty to Eldar.",
 			"history": []
 		},
-		"eldar_garamov|aliya_jamiyeva": {
-			"source_id": "eldar_garamov",
-			"target_id": "aliya_jamiyeva",
-			"axes": {"affection": 100},
-			"basis": "ELDAR_GARAMOV_CANON.md and relationship matrix — freely chosen, exceptionally profound marriage.",
-			"history": []
-		},
-		"aliya_jamiyeva|eldar_garamov": {
-			"source_id": "aliya_jamiyeva",
-			"target_id": "eldar_garamov",
-			"axes": {"affection": 100},
-			"basis": "ELDAR_GARAMOV_CANON.md and relationship matrix — freely chosen, exceptionally profound marriage.",
-			"history": []
-		}
 	}
 	return state
 
