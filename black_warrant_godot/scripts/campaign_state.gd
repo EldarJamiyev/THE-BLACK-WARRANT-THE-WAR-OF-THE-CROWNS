@@ -5240,24 +5240,39 @@ func apply_battle_outcome(victory: bool, enemy_name: String, friendly_losses: in
 	state_changed.emit()
 
 func get_campaign_calendar_date() -> Dictionary:
-	## Relative campaign calendar only; never assigns an absolute historical year or pre-opening date.
+	## Relative display derived from the live DynastyManager contract; no absolute historical date is assigned.
 	var spec: Dictionary = Vault.civilization_atlas.get("calendar", {}) as Dictionary
-	var days_per_year: int = maxi(1, int(spec.get("daysPerYear", 84)))
-	var days_per_month: int = maxi(1, int(spec.get("daysPerMonth", 7)))
+	var days_per_year: int = maxi(1, int(spec.get("daysPerYear", 365)))
+	var days_per_season: int = maxi(1, int(spec.get("daysPerSeason", 91)))
 	var months: Array = spec.get("months", []) as Array
+	var month_lengths: Array = spec.get("monthLengths", []) as Array
+	var seasons: Array = spec.get("seasons", []) as Array
 	var elapsed: int = maxi(0, campaign_day - 1)
-	var year: int = int(floor(float(elapsed) / float(days_per_year))) + 1
+	var year: int = int(elapsed / days_per_year) + 1
 	var day_of_year: int = elapsed % days_per_year
-	var month_index: int = int(floor(float(day_of_year) / float(days_per_month)))
-	var month_name: String = str(months[month_index]) if month_index >= 0 and month_index < months.size() else "Day %d" % (day_of_year + 1)
+	var remaining_days: int = day_of_year
+	var month_index: int = -1
+	var month_day: int = 1
+	for index: int in range(mini(months.size(), month_lengths.size())):
+		var month_length: int = maxi(1, int(month_lengths[index]))
+		if remaining_days < month_length:
+			month_index = index
+			month_day = remaining_days + 1
+			break
+		remaining_days -= month_length
+	var month_name: String = str(months[month_index]) if month_index >= 0 else str(spec.get("intercalaryDay", "Crownrest"))
+	var season_index: int = mini(int(day_of_year / days_per_season), seasons.size() - 1)
+	var season_name: String = str(seasons[season_index]) if day_of_year < days_per_season * seasons.size() and season_index >= 0 else str(spec.get("intercalaryDay", "Crownrest"))
 	return {
 		"era": str(spec.get("abbreviation", "CR")),
 		"year": year,
 		"month": month_name,
 		"month_index": month_index,
-		"day": (day_of_year % days_per_month) + 1,
+		"day": month_day,
 		"day_of_year": day_of_year + 1,
-		"days_per_year": days_per_year
+		"days_per_year": days_per_year,
+		"season": season_name,
+		"is_intercalary": month_index < 0
 	}
 
 func get_campaign_calendar_label() -> String:
