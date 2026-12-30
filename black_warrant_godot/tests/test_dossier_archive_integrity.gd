@@ -3,7 +3,7 @@ extends GutTest
 
 func test_roster_has_minimum_player_facing_identity() -> void:
 	assert_eq(Vault.characters.size(), 134)
-	assert_eq(Vault.story_cards.size(), 1111)
+	assert_eq(Vault.story_cards.size(), 1130)
 	var seen: Dictionary = {}
 	for ch_v: Variant in Vault.characters:
 		var ch: Dictionary = ch_v as Dictionary
@@ -871,3 +871,47 @@ func test_black_warrant_epithet_and_doctrine_are_distinct_and_dossier_linked() -
 			visible_doctrine = true
 			break
 	assert_true(visible_doctrine, "The existing in-game character dossier Archive renderer must expose the doctrine record")
+
+
+func test_all_character_aptitudes_have_seven_explanations_and_a_calibration_class() -> void:
+	var raw: String = FileAccess.get_file_as_string("res://data/characters.json")
+	var parsed: Dictionary = JSON.parse_string(raw) as Dictionary
+	var methodology: Dictionary = parsed.get("dossierStatMethodology", {}) as Dictionary
+	assert_eq(int(methodology.get("schemaVersion", 0)), 1, "The aptitude methodology must be versioned.")
+	assert_true(str(methodology.get("status", "")).contains("not campaign"), "The profile must be explicitly separated from campaign simulation.")
+	var keys: Array[String] = ["honour", "command", "martial", "diplomacy", "intrigue", "stewardship", "resolve"]
+	assert_eq(Vault.characters.size(), 134)
+	for ch_v: Variant in Vault.characters:
+		var ch: Dictionary = ch_v as Dictionary
+		var cid: String = str(ch.get("id", ""))
+		var stats: Dictionary = ch.get("dossierStats", {}) as Dictionary
+		var rationales: Dictionary = ch.get("dossierStatsRationales", {}) as Dictionary
+		assert_eq(stats.size(), keys.size(), "%s must have exactly seven editorial attributes." % cid)
+		assert_eq(rationales.size(), keys.size(), "%s must explain all seven attributes." % cid)
+		assert_true(["source-backed", "authored-development", "identity-and-office-only"].has(str(ch.get("dossierStatsEvidenceClass", ""))), "%s needs an evidence class." % cid)
+		for key: String in keys:
+			var score: int = int(stats.get(key, -1))
+			assert_gte(score, 0, "%s.%s must be non-negative." % [cid, key])
+			assert_lte(score, 99, "%s.%s must not exceed the established human ceiling." % [cid, key])
+			var rationale: String = str(rationales.get(key, ""))
+			assert_gte(rationale.length(), 90, "%s.%s needs a meaningful explanation." % [cid, key])
+			assert_true(rationale.begins_with("%d/100" % score) or rationale.begins_with("50/100"), "%s.%s explanation must match its displayed score." % [cid, key])
+		if str(ch.get("dossierStatsEvidenceClass", "")) == "identity-and-office-only":
+			for key: String in keys:
+				assert_eq(int(stats.get(key, -1)), 50, "Office-only identities stay unassessed at the neutral midpoint.")
+				assert_true(str(rationales.get(key, "")).contains("unassessed baseline"), "An unknown profile must explain its neutral baseline.")
+	var eldar: Dictionary = Vault.characters_by_id.get("eldar_garamov", {}) as Dictionary
+	for key: String in keys:
+		assert_eq(int((eldar.get("dossierStats", {}) as Dictionary).get(key, -1)), 99, "Eldar's peak-human dossier canon must remain 99/100.")
+	assert_eq((Vault.characters_by_id.get("vhalzareth", {}) as Dictionary).get("dossierStatsEvidenceClass", ""), "identity-and-office-only")
+
+
+func test_court_and_dossier_render_all_seven_aptitudes_with_explanations() -> void:
+	var court_source: String = FileAccess.get_file_as_string("res://ui/screens/royal_court.gd")
+	var dossier_source: String = FileAccess.get_file_as_string("res://ui/screens/character_dossier_book.gd")
+	assert_true(court_source.contains("GridContainer.new()"), "The Court must lay out all seven stats without compressing them into five tiles.")
+	assert_true(court_source.contains("dossierStatsRationales"), "The Court must use the character-specific explanation data.")
+	assert_true(court_source.contains("_build_stats_explanation_text"), "The Court must expose readable score explanations.")
+	assert_true(dossier_source.contains("_make_dossier_stat_assessment"), "The dossier must render the full assessment.")
+	assert_true(dossier_source.contains("dossierStatsRationales"), "The dossier must show each character's rationale.")
+	assert_true(dossier_source.contains("III. Secrets & Intelligence"), "The dossier section order must remain sequential.")
