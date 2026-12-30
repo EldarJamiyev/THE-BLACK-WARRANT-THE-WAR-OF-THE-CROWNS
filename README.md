@@ -18,6 +18,7 @@
 <p>
 <a href="#start-the-game"><strong>START THE GAME</strong></a> &nbsp; · &nbsp;
 <a href="./docs/source-documents/The_Black_Warrant_The_War_of_the_Crowns.md"><strong>READ BOOK I</strong></a> &nbsp; · &nbsp;
+<a href="./docs/The_Black_Warrant_Imperial_Historical_Ledger_Pre_Day1.md"><strong>IMPERIAL HISTORICAL LEDGER</strong></a> &nbsp; · &nbsp;
 <a href="./STORY_GUIDE.md"><strong>STORY GUIDE</strong></a> &nbsp; · &nbsp;
 <a href="./CHARACTER_GUIDE.md"><strong>CHARACTERS</strong></a> &nbsp; · &nbsp;
 <a href="./WORLD_GUIDE.md"><strong>WORLD ATLAS</strong></a>
@@ -76,6 +77,18 @@ The thirteen political entities, seven living empires, settlement network, route
 </td>
 </tr>
 </table>
+
+## The Imperial Historical Ledger — essential pre-campaign archive
+
+<a href="./docs/The_Black_Warrant_Imperial_Historical_Ledger_Pre_Day1.md"><strong>OPEN THE COMPLETE IMPERIAL HISTORICAL LEDGER →</strong></a>
+
+The **[Imperial Historical Ledger](./docs/The_Black_Warrant_Imperial_Historical_Ledger_Pre_Day1.md)** is a core historical and continuity reference for *The Black Warrant: The War of the Crowns*. It consolidates the sourced history of the world strictly before Campaign Day 1 into **nine volumes and 1,141 pages**. It should be read alongside the binding canon and consulted before making changes to lore, chronology, characters, families, relationships, political institutions, wars, geography, settlements, routes, the Garamov Domain or the Deep Reach.
+
+Its coverage includes the constitutional foundations and fall of Elyrath; the thirteen political entities and seven living empires; the surveyed settlements and corridors; the five Deep Reach strata; House Garamov and the Second Founding; pre-Day-1 wars and military records; 134 biographical dossiers; twenty witness testimonies with provenance and evidence adjudication; 1,111 archival story-card dockets; and the pre-campaign historical chronicles and crisis registers.
+
+**Treat it as an important required research stop before editing historical or worldbuilding material.** Preserve its evidence labels: canon-verified records, archival records, attributed testimony, provisional estimates, disputed entries and sealed records are not interchangeable. Do not silently convert a disputed claim, estimate, rumour or a witness's interpretation into established canon. The ledger's historical cutoff is **Campaign Day 1 · Late Autumn · 06:00**, when King Aldric III dies; the playable campaign begins at that boundary.
+
+The ledger's **1,111 archival story-card dockets** are a documentary archive count, not the current runtime story_cards.json count. The runtime dataset is separately listed in [Canonical data and source files](#canonical-data-and-source-files); use the committed JSON data when checking current in-game records and counts. The ledger is a historical source and continuity reference, not permission to overwrite binding project instructions, established canon invariants or current runtime state.
 
 ## The opening: Dawn Watch
 
@@ -368,10 +381,11 @@ The reader-facing Markdown guides are editorial views of the world and its histo
 
 1. [<code>AGENTS.md</code>](./AGENTS.md) — non-negotiable project, technical and canon invariants.
 2. [<code>AI_CONTEXT_INDEX.md</code>](./AI_CONTEXT_INDEX.md) — navigation to authoritative files and implementation locations.
-3. [<code>ELDAR_GARAMOV_CANON.md</code>](./ELDAR_GARAMOV_CANON.md) — binding Eldar, family, Domain and institutional canon.
-4. [<code>WORLD_ATLAS_SEVEN_EMPIRES.md</code>](./WORLD_ATLAS_SEVEN_EMPIRES.md) — the seven empires and continental political structure.
-5. [<code>STORY_GUIDE.md</code>](./STORY_GUIDE.md), [<code>CHARACTER_GUIDE.md</code>](./CHARACTER_GUIDE.md) and [<code>WORLD_GUIDE.md</code>](./WORLD_GUIDE.md) — reader-facing guides.
-6. [<code>manuscript/INDEX.md</code>](./manuscript/INDEX.md) — manuscript and expanded-journey index.
+3. [**The Imperial Historical Ledger**](./docs/The_Black_Warrant_Imperial_Historical_Ledger_Pre_Day1.md) — required sourced historical cross-reference for pre-Day-1 chronology, people, relationships, institutions, wars, testimony, geography and continuity; preserve its provenance and disputed-status labels.
+4. [<code>ELDAR_GARAMOV_CANON.md</code>](./ELDAR_GARAMOV_CANON.md) — binding Eldar, family, Domain and institutional canon.
+5. [<code>WORLD_ATLAS_SEVEN_EMPIRES.md</code>](./WORLD_ATLAS_SEVEN_EMPIRES.md) — the seven empires and continental political structure.
+6. [<code>STORY_GUIDE.md</code>](./STORY_GUIDE.md), [<code>CHARACTER_GUIDE.md</code>](./CHARACTER_GUIDE.md) and [<code>WORLD_GUIDE.md</code>](./WORLD_GUIDE.md) — reader-facing guides.
+7. [<code>manuscript/INDEX.md</code>](./manuscript/INDEX.md) — manuscript and expanded-journey index.
 
 ## Technical architecture
 
