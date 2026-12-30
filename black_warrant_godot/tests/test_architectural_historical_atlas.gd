@@ -1,5 +1,6 @@
 extends GutTest
 ## Regression coverage for the architectural atlas, Monolith ice-wall specification and retrospective biography register.
+const _LandmarkSilhouettes := preload("res://src/overworld/landmark_silhouette_builder.gd")
 
 func test_architectural_profiles_reference_only_existing_settlements() -> void:
 	var atlas: Dictionary = Vault.civilization_atlas.get("architecturalAtlas", {}) as Dictionary
@@ -172,6 +173,50 @@ func test_volume_xci_is_retrospective_and_links_only_existing_characters() -> vo
 	assert_true(record_found, "Volume XCI must be searchable through the existing Royal Archive.")
 	assert_eq(Vault.characters.size(), 134, "The biography collection must not add runtime characters.")
 	assert_eq(CampaignState.SAVE_VERSION, 7, "Retrospective lore must not require a save migration.")
+
+
+
+func test_native_landmark_silhouettes_use_existing_sites_and_low_draw_call_groups() -> void:
+	var expected_ids: Array[String] = [
+		"valedorn_city", "aurevannis", "blackthorne_ward", "rimegard", "falcrest",
+		"grey_pass_bastion", "blackfen", "moat_ashcombe", "the_monolith",
+		"frostspire_bastion", "greysea_rampart", "rimewatch_fort", "northmark_depot",
+		"goldmere", "ironvale", "cinderforge", "ironcrag_hold", "quillspire",
+		"lumenhold", "krakens_reach", "reefwatch_light", "five_mouths",
+		"cloudbridge_city", "tiravel", "silvercross", "ordu_tengir", "altai_bazar",
+		"thornhall", "stags_leap", "island_of_exiles", "elyrath_ruins",
+		"saints_rest", "snowveil_abbey", "solis_vane", "iron_tide",
+		"hollow_crown_citadel", "eagle_roost"
+	]
+	var original_settlements: int = Vault.settlements.size()
+	var original_routes: int = Vault.routes.size()
+	var original_characters: int = Vault.characters.size()
+	var original_day: int = CampaignState.campaign_day
+	var original_save_version: int = CampaignState.SAVE_VERSION
+	var harness := Node3D.new()
+
+	for settlement_id: String in expected_ids:
+		assert_true(Vault.settlements_by_id.has(settlement_id), "Landmark must use an existing settlement: " + settlement_id)
+		var seat := Node3D.new()
+		harness.add_child(seat)
+		var piece_count: int = _LandmarkSilhouettes.build(seat, settlement_id)
+		assert_gt(piece_count, 0, "Landmark silhouette must produce visible geometry: " + settlement_id)
+		var draw_groups: int = 0
+		for child: Node in seat.get_children():
+			assert_true(child is MultiMeshInstance3D, "Silhouette groups must use MultiMesh: " + settlement_id)
+			var multi: MultiMesh = (child as MultiMeshInstance3D).multimesh
+			assert_true(multi != null)
+			assert_gt(multi.instance_count, 0)
+			draw_groups += 1
+		assert_true(draw_groups <= 5, "A landmark must use at most five grouped primitive/material draws: " + settlement_id)
+		seat.free()
+
+	harness.free()
+	assert_eq(Vault.settlements.size(), original_settlements)
+	assert_eq(Vault.routes.size(), original_routes)
+	assert_eq(Vault.characters.size(), original_characters)
+	assert_eq(CampaignState.campaign_day, original_day)
+	assert_eq(CampaignState.SAVE_VERSION, original_save_version)
 
 
 func _find_architectural_profile(atlas: Dictionary, profile_id: String) -> Dictionary:
