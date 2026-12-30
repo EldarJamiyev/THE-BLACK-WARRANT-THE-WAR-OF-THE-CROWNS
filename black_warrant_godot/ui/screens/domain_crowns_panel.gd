@@ -973,13 +973,13 @@ func _format_landmark_campaign_context(entry: Dictionary) -> String:
 			var veyrmark_relation: Dictionary = CampaignState.polity_relations.get("veyrmark", {}) as Dictionary
 			if not veyrmark_relation.is_empty():
 				var treaties: Array = veyrmark_relation.get("treaties", []) as Array
-				lines.append("VEYRMark RELATION: standing %d · %s · %d recorded treaties." % [
+				lines.append("Veyrmark RELATION: standing %d · %s · %d recorded treaties." % [
 					int(veyrmark_relation.get("standing", 0)),
 					str(veyrmark_relation.get("stance", "unrecorded")),
 					treaties.size()
 				])
 			else:
-				lines.append("VEYRMark RELATION: no live relation record is loaded.")
+				lines.append("Veyrmark RELATION: no live relation record is loaded.")
 		"greybridge_bastion":
 			var crossing: Dictionary = CampaignState.black_stair_rivalry
 			var crossing_status: String = str(crossing.get("status", "not_started"))
