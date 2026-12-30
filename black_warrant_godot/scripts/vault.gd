@@ -11,6 +11,7 @@ var polities_by_id: Dictionary = {}
 var realm_almanac: Array = []
 var civilization_atlas: Dictionary = {}
 var historical_biographies: Dictionary = {}
+var character_narrative_profiles_by_character: Dictionary = {}
 var historical_biographies_by_character: Dictionary = {}
 var family_companions_by_character: Dictionary = {}
 var routes: Array = []
@@ -40,6 +41,16 @@ func _load_json_vault() -> void:
 	characters = cdata.get("characters", [])
 	for c in characters:
 		characters_by_id[str(c.get("id", ""))] = c
+
+	var narrative_data: Dictionary = _read_json("res://data/character_narrative_profiles.json")
+	character_narrative_profiles_by_character.clear()
+	for profile_v: Variant in narrative_data.get("profiles", []) as Array:
+		if typeof(profile_v) != TYPE_DICTIONARY:
+			continue
+		var profile: Dictionary = profile_v as Dictionary
+		var profile_character_id: String = str(profile.get("characterId", "")).strip_edges()
+		if not profile_character_id.is_empty() and characters_by_id.has(profile_character_id):
+			character_narrative_profiles_by_character[profile_character_id] = profile.duplicate(true)
 
 	var ldata := _read_json("res://data/locations.json")
 	var almanac_data: Dictionary = _read_json("res://data/realm_almanac.json")
@@ -91,6 +102,9 @@ func get_family_companions(character_id: String) -> Array:
 
 func get_historical_biography(character_id: String) -> Dictionary:
 	return (historical_biographies_by_character.get(character_id, {}) as Dictionary).duplicate(true)
+
+func get_character_narrative_profile(character_id: String) -> Dictionary:
+	return (character_narrative_profiles_by_character.get(character_id, {}) as Dictionary).duplicate(true)
 
 func resolve_repo_asset(rel_path: String) -> String:
 	var clean := rel_path.strip_edges()

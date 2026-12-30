@@ -163,6 +163,44 @@ func populate(ch: Dictionary) -> void:
 		UITokens.style_serif_label(note, 12, UITokens.INK_MUTED, true)
 		lv.add_child(note)
 
+	# Public-safe character bearings: current mandate and priorities, never private motives.
+	var narrative_profile: Dictionary = Vault.get_character_narrative_profile(cid)
+	if not narrative_profile.is_empty():
+		var bearings_panel := PanelContainer.new()
+		bearings_panel.add_theme_stylebox_override("panel", UITokens.make_vellum_well_style())
+		lv.add_child(bearings_panel)
+		var bearings_vb := VBoxContainer.new()
+		bearings_vb.add_theme_constant_override("separation", 7)
+		bearings_panel.add_child(bearings_vb)
+		bearings_vb.add_child(_make_crimson_ribbon("Character Bearings · Public Role & Priorities"))
+		var bearings_note := Label.new()
+		bearings_note.text = "A public-facing account of this person's remit and current priorities. It does not disclose private knowledge, hidden motives or unchosen outcomes."
+		bearings_note.autowrap_mode = TextServer.AUTOWRAP_WORD
+		UITokens.style_serif_label(bearings_note, 11, UITokens.INK_MUTED, true)
+		bearings_vb.add_child(bearings_note)
+		for bearing_spec_v: Variant in [
+			["PUBLIC MANDATE", "publicMandate"],
+			["INDEPENDENT PRIORITY", "independentPriority"],
+			["VISIBLE PRESSURE", "visiblePressure"],
+			["DECISION APPROACH", "decisionApproach"]
+		]:
+			var bearing_spec: Array = bearing_spec_v as Array
+			var bearing_value: String = str(narrative_profile.get(str(bearing_spec[1]), "")).strip_edges()
+			if bearing_value.is_empty():
+				continue
+			var bearing_row := VBoxContainer.new()
+			bearing_row.add_theme_constant_override("separation", 2)
+			bearings_vb.add_child(bearing_row)
+			var bearing_label := Label.new()
+			bearing_label.text = str(bearing_spec[0])
+			UITokens.style_mono_label(bearing_label, 9, UITokens.BRASS)
+			bearing_row.add_child(bearing_label)
+			var bearing_text := Label.new()
+			bearing_text.text = bearing_value
+			bearing_text.autowrap_mode = TextServer.AUTOWRAP_WORD
+			UITokens.style_serif_label(bearing_text, 12, UITokens.INK_DARK)
+			bearing_row.add_child(bearing_text)
+
 
 	var historical_biography: Dictionary = Vault.get_historical_biography(cid)
 	if not historical_biography.is_empty():

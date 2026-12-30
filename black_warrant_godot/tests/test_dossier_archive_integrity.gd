@@ -945,3 +945,37 @@ func test_court_and_dossier_render_all_eight_aptitudes_with_explanations() -> vo
 	assert_true(dossier_source.contains("dossierStatsRationales"), "The dossier must show each character's rationale.")
 	assert_true(dossier_source.contains("INTELLIGENCE"), "The character dossier must render the Intelligence evidence card.")
 	assert_true(dossier_source.contains("III. Secrets & Intelligence"), "The dossier section order must remain sequential.")
+
+
+func test_public_character_bearings_are_registered_and_do_not_mutate_campaign_state() -> void:
+	var profiles: Dictionary = Vault.character_narrative_profiles_by_character
+	assert_true(profiles.size() >= 65, "The priority cast and institutional leads need public-facing bearings.")
+	var seen: Dictionary = {}
+	for id_v: Variant in profiles.keys():
+		var character_id: String = str(id_v)
+		assert_false(seen.has(character_id), "Narrative profile IDs must be unique: %s" % character_id)
+		seen[character_id] = true
+		assert_true(Vault.characters_by_id.has(character_id), "Every bearing must resolve to a canonical character: %s" % character_id)
+		var profile: Dictionary = Vault.get_character_narrative_profile(character_id)
+		for field_name: String in ["publicMandate", "independentPriority", "visiblePressure", "decisionApproach"]:
+			assert_false(str(profile.get(field_name, "")).strip_edges().is_empty(), "%s needs %s." % [character_id, field_name])
+		for forbidden_field: String in ["secret", "privateSecret", "hiddenMotive", "futureOutcome", "authorOnly", "relationshipDelta", "campaignChoice"]:
+			assert_false(profile.has(forbidden_field), "%s must not expose author-only or state-changing data." % character_id)
+
+	var eldar: Dictionary = Vault.get_character_narrative_profile("eldar_garamov")
+	assert_true(str(eldar.get("publicMandate", "")).contains("Compact"))
+	assert_true(str(eldar.get("decisionApproach", "")).contains("evidence"))
+	var togrul: Dictionary = Vault.get_character_narrative_profile("togrul_garamov")
+	assert_true(str(togrul.get("publicMandate", "")).contains("household champion"))
+	assert_eq(CampaignState.get_relationship_axis_value("togrul_garamov", "eldar_garamov", "loyalty"), 100)
+	assert_eq(CampaignState.SAVE_VERSION, 7, "Read-only character bearings must not require a save migration.")
+
+	var before: Dictionary = CampaignState.serialize_state()
+	Vault.get_character_narrative_profile("aliya_jamiyeva")
+	Vault.get_character_narrative_profile("severic_nhal")
+	assert_eq(CampaignState.serialize_state(), before, "Reading character bearings must not mutate campaign state.")
+
+	var dossier_source: String = FileAccess.get_file_as_string("res://ui/screens/character_dossier_book.gd")
+	assert_true(dossier_source.contains("Character Bearings · Public Role & Priorities"))
+	assert_true(dossier_source.contains("PUBLIC MANDATE"))
+	assert_true(dossier_source.contains("INDEPENDENT PRIORITY"))

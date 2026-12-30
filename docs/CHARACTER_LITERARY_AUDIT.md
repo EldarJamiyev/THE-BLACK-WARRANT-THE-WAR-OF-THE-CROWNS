@@ -13,6 +13,16 @@ The development target is **narrative causality across a character’s life**: e
 
 This is an initial evidence-based baseline, not a claim that every line of all 100 biographies or every manuscript scene has already received a complete literary edit.
 
+## Integrated comparative literary standard — 31 December 2026
+
+The [Original Character & Storytelling Superiority Blueprint](./CHARACTER_STORYTELLING_SUPERIORITY_BLUEPRINT.md) consolidates the character, family, faction and gameplay programme. Its “10×” language is an aspiration for exceptional execution, not a numerical claim or authorization to inflate abilities.
+
+The new comparative assessment uses a proposed **100-point** rubric: psychological complexity; independent agency; historical depth; relationships and emotional development; distinctive voice; moral decisions; choice and consequence; development and payoff; institutional integration; originality and memorability (10 points each). Suggested editorial targets are 90/100 for principal characters and 85/100 for major supporting characters, with no dimension below 7/10. These are proposed gates until the relevant prose and playthroughs are independently reviewed.
+
+Scores must be based on finished scenes and playable behaviour, not profile length, word count, title, combat statistics or automated presence tests. A superiority claim requires comparable finished samples, multiple independent editorial readings and evidence of original voice, believable contradiction, consequential choices and lasting aftermath.
+
+The Godot implementation adds a read-only, public-safe character-bearing layer to the existing dossier. It describes public mandate, independent priority, visible pressure and decision approach; it creates no private NPC knowledge, relationship delta, campaign choice, story-state field or save migration. Existing dialogue, memory, event and knowledge-boundary contracts remain authoritative.
+
 ## Evidence inspected
 
 | Source | Verified foundation | Development implication |
