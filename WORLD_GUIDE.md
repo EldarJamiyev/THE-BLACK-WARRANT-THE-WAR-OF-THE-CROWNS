@@ -1828,3 +1828,12 @@ The table reproduces the current route edges. A distance is not an ETA, and the 
 ---
 
 *All values are drawn from [locations.json](./black_warrant_godot/data/locations.json). The structured file remains the source of truth.*
+
+
+## Architectural and historical subsite register
+
+The in-game Architecture & Landmarks folios are sourced from `black_warrant_godot/data/civilization_atlas.json` → `architecturalAtlas`. They add descriptive precincts and historical layers to existing mapped settlements without creating new settlement IDs, coordinates or route edges. Their in-game presentation links to existing settlement records for live population/garrison facts and strategic-map focus.
+
+The register includes the principal seats, existing strategic works and historical subsites. Bitterglass Custody Gallery remains a walled-off upper gallery inside the existing flooded Bitterglass Mine, not a separate settlement, map pin or Deep Reach entrance. The Northern Crown Corridor remains a schematic network over existing roads and crossings, not a newly surveyed route.
+
+The Monolith's principal central escarpment is 1,000 feet high and made entirely of solid glacial ice within the existing 300-mile northern defence line. It has no masonry core; its height varies along glacier and bedrock transitions, and it remains vulnerable to creep, fractures, heat and meltwater. Existing garrison and population figures remain unchanged.
