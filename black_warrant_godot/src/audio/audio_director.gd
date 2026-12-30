@@ -25,6 +25,12 @@ const PLAYLIST_BASE_CUTOFF_HZ: Dictionary = {
 	"DuelTension": 19500.0, "BattleClimax": 19500.0, "SiegeAndDirge": 6800.0,
 }
 
+const AMBIENCE_SLOT_IDS: Array[String] = [
+	"keep_hearth", "winter_blizzard", "autumn_wind", "spring_rain",
+	"summer_meadow", "greybridge_river", "forest_canopy", "steppe_wind",
+	"siege_camp", "tavern_crowd", "alley_night", "cathedral_vault",
+]
+const INTERIOR_AMBIENCE_SLOTS: Array[String] = ["keep_hearth", "tavern_crowd", "cathedral_vault"]
 const MAX_CACHED_STREAMS: int = 2
 const LPF_ACTIVE_THRESHOLD_HZ: float = 18500.0
 
@@ -56,16 +62,10 @@ var _events_node: Node = null
 var _rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
-	_rng.randomize()
-	_cache_autoloads()
-	_ensure_music_bus_lpf()
-	_create_decks()
-	_connect_events()
-	set_process(false)
+	_rng.randomize(); _cache_autoloads(); _ensure_music_bus_lpf(); _create_decks(); _connect_events(); set_process(false)
 
 func _exit_tree() -> void:
-	_disconnect_events()
-	shutdown_and_release()
+	_disconnect_events(); shutdown_and_release()
 
 func _cache_autoloads() -> void:
 	if not is_inside_tree():
@@ -83,59 +83,37 @@ func _ensure_music_bus_lpf() -> void:
 	for i: int in range(AudioServer.get_bus_effect_count(_music_bus_idx)):
 		var fx: AudioEffect = AudioServer.get_bus_effect(_music_bus_idx, i)
 		if fx is AudioEffectLowPassFilter:
-			_lpf_effect = fx as AudioEffectLowPassFilter
-			_lpf_effect_idx = i
-			AudioServer.set_bus_effect_enabled(_music_bus_idx, _lpf_effect_idx, false)
-			AudioServer.set_bus_bypass_effects(_music_bus_idx, true)
+			_lpf_effect = fx as AudioEffectLowPassFilter; _lpf_effect_idx = i
+			AudioServer.set_bus_effect_enabled(_music_bus_idx, _lpf_effect_idx, false); AudioServer.set_bus_bypass_effects(_music_bus_idx, true)
 			return
-	var lpf := AudioEffectLowPassFilter.new()
-	lpf.cutoff_hz = MAX_CUTOFF_HZ
-	lpf.resonance = 0.25
-	_lpf_effect_idx = AudioServer.get_bus_effect_count(_music_bus_idx)
-	AudioServer.add_bus_effect(_music_bus_idx, lpf)
-	AudioServer.set_bus_effect_enabled(_music_bus_idx, _lpf_effect_idx, false)
-	AudioServer.set_bus_bypass_effects(_music_bus_idx, true)
+	var lpf := AudioEffectLowPassFilter.new(); lpf.cutoff_hz = MAX_CUTOFF_HZ; lpf.resonance = 0.25
+	_lpf_effect_idx = AudioServer.get_bus_effect_count(_music_bus_idx); AudioServer.add_bus_effect(_music_bus_idx, lpf)
+	AudioServer.set_bus_effect_enabled(_music_bus_idx, _lpf_effect_idx, false); AudioServer.set_bus_bypass_effects(_music_bus_idx, true)
 	_lpf_effect = lpf
 
 func _create_decks() -> void:
 	if deck_a == null:
-		deck_a = AudioStreamPlayer.new()
-		deck_a.name = "ScoreDeckA"
-		deck_a.bus = &"Music"
-		deck_a.volume_db = target_volume_db
-		deck_a.finished.connect(_on_deck_finished.bind(true))
-		add_child(deck_a)
+		deck_a = AudioStreamPlayer.new(); deck_a.name = "ScoreDeckA"; deck_a.bus = &"Music"; deck_a.volume_db = target_volume_db
+		deck_a.finished.connect(_on_deck_finished.bind(true)); add_child(deck_a)
 	if deck_b == null:
-		deck_b = AudioStreamPlayer.new()
-		deck_b.name = "ScoreDeckB"
-		deck_b.bus = &"Music"
-		deck_b.volume_db = -80.0
-		deck_b.finished.connect(_on_deck_finished.bind(false))
-		add_child(deck_b)
+		deck_b = AudioStreamPlayer.new(); deck_b.name = "ScoreDeckB"; deck_b.bus = &"Music"; deck_b.volume_db = -80.0
+		deck_b.finished.connect(_on_deck_finished.bind(false)); add_child(deck_b)
 
 func _connect_events() -> void:
-	if _events_node == null: return
-	for pair: Array in [
-		["keep_mode_requested", _on_keep_mode_requested],
-		["parley_requested", _on_parley_requested],
-		["battle_requested", _on_battle_requested],
-		["duel_requested", _on_duel_requested],
-		["archive_requested", _on_archive_requested],
-	]:
+	if _events_node == null:
+		return
+	for pair: Array in [["keep_mode_requested", _on_keep_mode_requested], ["parley_requested", _on_parley_requested], ["battle_requested", _on_battle_requested], ["duel_requested", _on_duel_requested], ["archive_requested", _on_archive_requested]]:
 		var sig: String = str(pair[0]); var cb: Callable = pair[1] as Callable
-		if _events_node.has_signal(sig) and not _events_node.is_connected(sig, cb): _events_node.connect(sig, cb)
+		if _events_node.has_signal(sig) and not _events_node.is_connected(sig, cb):
+			_events_node.connect(sig, cb)
 
 func _disconnect_events() -> void:
-	if _events_node == null or not is_instance_valid(_events_node): return
-	for pair: Array in [
-		["keep_mode_requested", _on_keep_mode_requested],
-		["parley_requested", _on_parley_requested],
-		["battle_requested", _on_battle_requested],
-		["duel_requested", _on_duel_requested],
-		["archive_requested", _on_archive_requested],
-	]:
+	if _events_node == null or not is_instance_valid(_events_node):
+		return
+	for pair: Array in [["keep_mode_requested", _on_keep_mode_requested], ["parley_requested", _on_parley_requested], ["battle_requested", _on_battle_requested], ["duel_requested", _on_duel_requested], ["archive_requested", _on_archive_requested]]:
 		var sig: String = str(pair[0]); var cb: Callable = pair[1] as Callable
-		if _events_node.has_signal(sig) and _events_node.is_connected(sig, cb): _events_node.disconnect(sig, cb)
+		if _events_node.has_signal(sig) and _events_node.is_connected(sig, cb):
+			_events_node.disconnect(sig, cb)
 
 static func get_playlist_names() -> Array[String]:
 	return ["KeepCourt", "OverworldMarch", "TensionParley", "DuelTension", "BattleClimax", "SiegeAndDirge"]
@@ -170,6 +148,45 @@ static func find_playlist_for_track(song_index: int) -> String:
 		if get_playlist_indices(pname).has(song_index):
 			return pname
 	return "OverworldMarch"
+
+static func get_ambience_slot_ids() -> Array[String]:
+	return AMBIENCE_SLOT_IDS.duplicate()
+
+static func is_interior_ambience_slot(slot_id: String) -> bool:
+	return slot_id.strip_edges().to_lower() in INTERIOR_AMBIENCE_SLOTS
+
+static func resolve_ambience_slot(mood: String, season: String = "", biome: String = "") -> String:
+	var m: String = mood.strip_edges().to_lower()
+	if m in AMBIENCE_SLOT_IDS:
+		return m
+	var b: String = biome.strip_edges().to_lower()
+	if m in ["court", "keep", "keep3d", "hall", "royal_court"]:
+		return "keep_hearth"
+	if m == "cathedral":
+		return "cathedral_vault"
+	if m == "tavern":
+		return "tavern_crowd"
+	if m in ["alley", "night_alley"]:
+		return "alley_night"
+	if m in ["siege", "siege3d", "war", "battle", "battle3d"]:
+		return "siege_camp"
+	if b.contains("river") or b.contains("greybridge") or b.contains("bridge"):
+		return "greybridge_river"
+	if b.contains("forest") or b.contains("pine") or b.contains("wood"):
+		return "forest_canopy"
+	if b.contains("steppe") or b.contains("desert") or b.contains("arid"):
+		return "steppe_wind"
+	match season.strip_edges().to_lower():
+		"winter":
+			return "winter_blizzard"
+		"autumn", "late_autumn":
+			return "autumn_wind"
+		"spring":
+			return "spring_rain"
+		"summer":
+			return "summer_meadow"
+		_:
+			return "winter_blizzard"
 
 static func map_mood_to_playlist(mood: String, heat: float = 0.0) -> String:
 	var m: String = mood.strip_edges().to_lower()
