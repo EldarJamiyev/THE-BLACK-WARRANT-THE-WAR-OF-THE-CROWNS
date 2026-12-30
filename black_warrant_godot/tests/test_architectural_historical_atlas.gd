@@ -37,12 +37,13 @@ func test_landmark_blueprints_cover_flagship_sites_without_creating_world_state(
 	var atlas: Dictionary = Vault.civilization_atlas.get("architecturalAtlas", {}) as Dictionary
 	var entries: Array = atlas.get("entries", []) as Array
 	assert_eq(entries.size(), 27, "Landmark expansion must use the bounded 27-profile atlas.")
+	assert_eq(required_ids.size(), 22, "Every flagship folio must receive a design charter.")
 	var required_ids: Array[String] = [
 		"blackthorne_keep", "greybridge_bastion", "hollow_crown_citadel", "ordu_tengir",
 		"silvercross", "valedorn_city", "falcrest", "goldmere", "krakens_reach",
 		"the_monolith", "lumenhold", "quillspire", "ironvale", "rimegard",
 		"island_of_exiles", "iron_tide", "solis_vane", "saints_rest_abbey",
-		"altai_bazar", "aurevannis"
+		"altai_bazar", "aurevannis", "thornhall", "stags_leap"
 	]
 	for profile_id: String in required_ids:
 		var profile: Dictionary = _find_architectural_profile(atlas, profile_id)
