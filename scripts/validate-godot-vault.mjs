@@ -193,10 +193,11 @@ assertEldarNinetyNine('dossierStats', expectedStatKeys);
 // Evidence-calibrated editorial aptitude data: complete, bounded, and kept out of campaign simulation.
 const aptitudeKeys = ['honour', 'command', 'martial', 'diplomacy', 'intrigue', 'stewardship', 'resolve'];
 const aptitudeMethod = charsDoc.dossierStatMethodology;
-if (aptitudeMethod?.schemaVersion !== 1 || !String(aptitudeMethod.status || '').includes('not campaign')) {
+if (aptitudeMethod?.schemaVersion !== 2 || !String(aptitudeMethod.status || '').includes('not campaign-simulation inputs')) {
   fail('Character dossier aptitude methodology must be versioned and explicitly non-simulation.');
 }
 for (const character of chars) {
+  if (character.dossierStatsReassessmentVersion !== 2) fail(`Character ${character.id} was not included in the full v2 aptitude reassessment.`);
   if (!character.dossierStats || !character.dossierStatsRationales) fail(`Character ${character.id} is missing its aptitude profile or explanations.`);
   if (!['source-backed', 'authored-development', 'identity-and-office-only'].includes(character.dossierStatsEvidenceClass)) {
     fail(`Character ${character.id} has no valid aptitude evidence class.`);
@@ -205,7 +206,11 @@ for (const character of chars) {
     const value = Number(character.dossierStats[key]);
     const rationale = String(character.dossierStatsRationales[key] || '');
     if (!Number.isInteger(value) || value < 0 || value > 99) fail(`Character ${character.id} has an invalid ${key} aptitude score: ${character.dossierStats[key]}.`);
-    if (rationale.length < 90 || !rationale.startsWith(`${value}/100`)) fail(`Character ${character.id} needs a score-matched ${key} explanation.`);
+    if (rationale.length < 150 || !rationale.startsWith(`${value}/100`)) fail(`Character ${character.id} needs a score-matched ${key} explanation.`);
+    for (const marker of ['Subject:', 'Measure:', 'Evidence:', 'Why:', 'Confidence:']) {
+      if (!rationale.includes(marker)) fail(`Character ${character.id} has an incomplete ${key} evidence explanation (missing ${marker}).`);
+    }
+    if (!rationale.includes(`Subject: ${character.name}.`)) fail(`Character ${character.id} has a non-specific ${key} explanation.`);
     if (character.dossierStatsEvidenceClass === 'identity-and-office-only' && (value !== 50 || !rationale.includes('unassessed baseline'))) {
       fail(`Identity-and-office-only character ${character.id} must retain a transparent unassessed 50/100 baseline.`);
     }
