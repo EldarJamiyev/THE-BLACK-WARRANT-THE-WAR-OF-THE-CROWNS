@@ -371,3 +371,28 @@ static func _make_radial_tex(c0: Color, c1: Color, c2: Color, sz: int) -> Gradie
 	var ft := GradientTexture2D.new(); ft.gradient = fg; ft.fill = GradientTexture2D.FILL_RADIAL
 	ft.fill_from = Vector2(0.5, 0.5); ft.fill_to = Vector2(0.5, 0.0); ft.width = sz; ft.height = sz
 	return ft
+
+const CULTURE_IDS: Array[String] = ["garam", "ashen", "steppe", "avarra", "skeld", "ordel", "thornwald", "valedorn"]
+const CULTURE_PROFILES: Dictionary = {
+	"garam": { "tint": Color(0.84, 0.86, 0.90), "scale": Vector3(1.0, 1.06, 1.0), "rough": 0.90 }, "ashen": { "tint": Color(0.92, 0.80, 0.78), "scale": Vector3(1.04, 1.12, 1.04), "rough": 0.86 },
+	"steppe": { "tint": Color(1.00, 0.90, 0.72), "scale": Vector3(1.08, 0.88, 1.08), "rough": 0.92 }, "avarra": { "tint": Color(0.86, 0.92, 0.96), "scale": Vector3(1.02, 0.98, 1.02), "rough": 0.84 },
+	"skeld": { "tint": Color(0.76, 0.80, 0.86), "scale": Vector3(1.05, 0.96, 1.05), "rough": 0.92 }, "ordel": { "tint": Color(0.82, 0.87, 0.86), "scale": Vector3(0.98, 1.08, 0.98), "rough": 0.88 },
+	"thornwald": { "tint": Color(0.82, 0.90, 0.78), "scale": Vector3(1.00, 0.94, 1.00), "rough": 0.90 }, "valedorn": { "tint": Color(0.98, 0.93, 0.82), "scale": Vector3(1.06, 1.10, 1.06), "rough": 0.85 },
+}
+
+const POLITY_TO_CULTURE: Dictionary = {
+	"garam": "garam", "garamov_domain": "garam", "marcher": "garam",
+	"ashen": "ashen", "veyrmark": "ashen", "steppe": "steppe",
+	"avarran": "avarra", "avarra": "avarra", "skeld": "skeld",
+	"ordel": "ordel", "hollow_crown": "ordel", "thornwald": "thornwald",
+	"valedorn": "valedorn", "lumenhold": "valedorn",
+}
+
+static func resolve_settlement_culture(s: Dictionary) -> String:
+	var pid: String = str(s.get("polityId", "")).strip_edges().to_lower()
+	if POLITY_TO_CULTURE.has(pid):
+		return str(POLITY_TO_CULTURE[pid])
+	return CULTURE_IDS[abs(str(s.get("id", "")).hash()) % CULTURE_IDS.size()]
+
+static func get_culture_profile(culture_id: String) -> Dictionary:
+	return CULTURE_PROFILES.get(culture_id, CULTURE_PROFILES["garam"]) as Dictionary

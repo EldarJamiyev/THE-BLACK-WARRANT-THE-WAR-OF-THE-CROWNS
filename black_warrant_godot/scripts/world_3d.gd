@@ -4,6 +4,8 @@ extends Node3D
 
 const _WeatherDirectorScript := preload("res://src/visuals/weather_season_director.gd")
 const _WorldProps := preload("res://src/overworld/world_props_builder.gd")
+const _BiomeScatterScript := preload("res://src/overworld/proton_biome_scatter.gd")
+const _WarIndicatorsScript := preload("res://src/overworld/overworld_war_indicators.gd")
 
 signal settlement_clicked(settlement_id: String)
 signal settlement_right_clicked(settlement_id: String)
@@ -71,6 +73,9 @@ var weather_director: Node = null
 var travel_controller: OverworldTravelController = null
 var party_sim: WorldPartySim = null
 var settlement_markers: SettlementMarkers = null
+var biome_scatter: Node3D = null
+var war_indicators: Node3D = null
+var _settlement_cultures: Dictionary = {}
 var _inspector_occluder_rect: Rect2 = Rect2()
 var _last_raven_tick_ms: int = 0
 var _last_label_tick_ms: int = 0
@@ -92,6 +97,10 @@ func _ready() -> void:
 	_raven_mmi = _WorldProps.build_soaring_ravens(self, _settlement_positions.get("blackthorne_keep", Vector3.ZERO) as Vector3, _raven_orbits)
 	_valley_mist_particles = _WorldProps.build_alpine_valley_mist(self, bk_pos)
 	_WorldProps.build_ridge_occluders(self, WORLD_W, WORLD_H, Callable(self, "_sample_surface_y"))
+	biome_scatter = _BiomeScatterScript.new(); biome_scatter.name = "ProtonBiomeScatter"; add_child(biome_scatter)
+	biome_scatter.call("build_biome_chunks", height_img, river_img, _steppe_zones, _settlement_footprints, WORLD_W, WORLD_H, Callable(self, "uv_to_world"))
+	war_indicators = _WarIndicatorsScript.new(); war_indicators.name = "OverworldWarIndicators"; add_child(war_indicators)
+	war_indicators.call("setup", _settlement_positions, Callable(self, "_is_ocean_water_at_world"))
 
 	settlement_markers = SettlementMarkers.new(); settlement_markers.name = "SettlementMarkers"; add_child(settlement_markers)
 	travel_controller = OverworldTravelController.new(); travel_controller.name = "OverworldTravelController"; add_child(travel_controller)
@@ -422,6 +431,9 @@ func _build_settlements_3d() -> void:
 		if bool(spec["steppe"]):
 			_steppe_zones.append(pos)
 		_settlement_positions[sid] = pos
+		var cult_id: String = _WorldProps.resolve_settlement_culture(sd)
+		_settlement_cultures[sid] = cult_id
+		var cult_prof: Dictionary = _WorldProps.get_culture_profile(cult_id)
 
 		var node := Node3D.new(); node.name = "Seat_" + sid; node.position = pos
 		var yaw_deg: float = 0.0 if (sid in ["blackthorne_keep", "frostgate", "greybridge", "widows_notch", "krakens_reach"]) else float(abs(sid.hash()) % 360)
@@ -464,6 +476,8 @@ func _build_settlements_3d() -> void:
 			custom_glb = _get_biome_settlement_prefab(str(spec["prefab"]), float(spec["span"]), 0.0 if is_coastal_seat else 0.16)
 			if custom_glb == null:
 				custom_glb = _make_stylized_keep(pol_col, is_cap, slope_drop)
+			custom_glb.scale *= cult_prof["scale"] as Vector3
+			_grade_settlement_albedo(custom_glb, cult_prof["tint"] as Color, float(cult_prof["rough"]))
 			var is_hero_seat: bool = sid in ["valedorn_city", "aurevannis", "krakens_reach", "rimegard"]
 			_WorldProps.set_shadow_and_range_recursive(custom_glb, is_hero_seat, 0.0 if (is_cap or is_hero_seat) else 62.0)
 			if is_cap:
@@ -769,6 +783,8 @@ func _process(delta: float) -> void:
 		_last_winter_applied = CampaignState.winter_blend; terrain_mat.set_shader_parameter("winter_amount", CampaignState.winter_blend)
 	if travel_controller != null:
 		travel_controller.update_travel(delta, title_orbit_mode, cam_dist); army_node = travel_controller.army_node
+	if war_indicators != null:
+		war_indicators.call("update_indicators", delta, army_node, CampaignState.black_banner_active, visible and not title_orbit_mode)
 	if camera != null and camera.attributes is CameraAttributesPractical:
 		(camera.attributes as CameraAttributesPractical).dof_blur_far_enabled = title_orbit_mode and _profile_dof
 		(camera.attributes as CameraAttributesPractical).dof_blur_near_enabled = false
@@ -819,6 +835,9 @@ func get_spline_sdf_resolution() -> Vector2i:
 		return Vector2i.ZERO
 	var img: Image = Image.load_from_file(sdf_abs)
 	return Vector2i(img.get_width(), img.get_height()) if img != null else Vector2i.ZERO
+
+func get_settlement_culture_map() -> Dictionary:
+	return _settlement_cultures.duplicate()
 
 func _update_screen_labels() -> void:
 	if settlement_markers == null or labels_layer == null or camera == null:
