@@ -94,6 +94,68 @@ func test_all_four_existing_treaties_are_represented_with_canonical_costs() -> v
 	assert_eq(int(engine.get_treaty_spec("elector_pact").get("cost_sm", 0)), 1400)
 
 
+func test_living_civilization_atlas_calendar_geography_and_family_companions() -> void:
+	var atlas: Dictionary = Vault.civilization_atlas
+	assert_eq((atlas.get("realms", []) as Array).size(), 13, "The supplement must preserve all thirteen registered political entities.")
+	var calendar: Dictionary = atlas.get("calendar", {}) as Dictionary
+	assert_eq(int(calendar.get("daysPerYear", 0)), 84)
+	assert_eq(int(calendar.get("daysPerMonth", 0)), 7)
+	assert_eq((calendar.get("months", []) as Array).size(), 12)
+	assert_eq((atlas.get("languages", []) as Array).size(), 11)
+	assert_true((atlas.get("smallfolkAndCivicLife", {}) as Dictionary).has("pressureChannels"))
+	assert_eq(((atlas.get("maritimeDoctrine", {}) as Dictionary).get("vesselTypes", []) as Array).size(), 4)
+	assert_true((atlas.get("bankingAndCredit", {}) as Dictionary).has("gameplayRules"))
+	assert_true((atlas.get("intelligenceAndEvidence", {}) as Dictionary).has("rules"))
+	assert_true((atlas.get("publicHealthAndRecovery", {}) as Dictionary).has("outbreakRules"))
+	assert_true((atlas.get("warAndOccupation", {}) as Dictionary).has("stages"))
+	assert_true((atlas.get("legitimacyAndPublicConfidence", {}) as Dictionary).has("distinctMeasures"))
+	assert_true((atlas.get("historicalMemory", {}) as Dictionary).has("editorialRules"))
+	var river_count: int = 0
+	for feature_v: Variant in atlas.get("geographicFeatures", []) as Array:
+		if feature_v is Dictionary and str((feature_v as Dictionary).get("type", "")) == "river_system":
+			river_count += 1
+	assert_eq(river_count, 18)
+
+	var original_day: int = CampaignState.campaign_day
+	var save_version: int = CampaignState.SAVE_VERSION
+	CampaignState.campaign_day = 1
+	var opening: Dictionary = CampaignState.get_campaign_calendar_date()
+	assert_eq(str(opening.get("era", "")), "CR")
+	assert_eq(int(opening.get("year", 0)), 1)
+	assert_eq(str(opening.get("month", "")), "Redleaf")
+	assert_eq(int(opening.get("day", 0)), 1)
+	CampaignState.campaign_day = 8
+	var second_period: Dictionary = CampaignState.get_campaign_calendar_date()
+	assert_eq(str(second_period.get("month", "")), "Longdusk")
+	assert_eq(int(second_period.get("day", 0)), 1)
+	CampaignState.campaign_day = 85
+	var second_year: Dictionary = CampaignState.get_campaign_calendar_date()
+	assert_eq(int(second_year.get("year", 0)), 2)
+	assert_eq(str(second_year.get("month", "")), "Redleaf")
+	assert_eq(int(second_year.get("day", 0)), 1)
+	assert_eq(CampaignState.SAVE_VERSION, save_version, "Relative calendar labels must not require a save migration.")
+	CampaignState.campaign_day = original_day
+
+	var eldar_animals: Array = Vault.get_family_companions("eldar_garamov")
+	var serella_animals: Array = Vault.get_family_companions("serella_garamov")
+	var togrul_animals: Array = Vault.get_family_companions("togrul_garamov")
+	var darian_animals: Array = Vault.get_family_companions("darian_garamov")
+	assert_eq(eldar_animals.size(), 2, "Eldar retains Mortuus and Vargan.")
+	assert_eq(serella_animals.size(), 1, "Serella has one distinct non-magical companion.")
+	assert_eq(togrul_animals.size(), 1, "Toğrul has one distinct non-magical companion.")
+	assert_eq(darian_animals.size(), 1, "Darian has one age-appropriate animal companion.")
+	assert_eq(str((eldar_animals[1] as Dictionary).get("id", "")), "vargan")
+	assert_eq(str((serella_animals[0] as Dictionary).get("id", "")), "cinder")
+	assert_eq(str((togrul_animals[0] as Dictionary).get("id", "")), "brann")
+	assert_eq(str((darian_animals[0] as Dictionary).get("id", "")), "rowan")
+
+	var activities := SettlementActivitiesSim.new()
+	var blocked: Dictionary = activities.resolve_alleyway_takeover("blackthorne_ward", "tavian_rusk", true)
+	assert_false(bool(blocked.get("taken", false)))
+	assert_false(str(blocked.get("reason", "")).is_empty())
+	assert_true(activities.get_alleyway_takeover_restriction_reason("aurevannis").is_empty())
+
+
 func _find_realm(realm_id: String) -> Dictionary:
 	for realm_v: Variant in Vault.realm_almanac:
 		var realm: Dictionary = realm_v as Dictionary
