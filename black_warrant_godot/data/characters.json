@@ -624,7 +624,8 @@
       "archiveRecordIds": [
         "ext_1023",
         "ext_1055",
-        "ext_1079"
+        "ext_1079",
+        "ext_1107"
       ],
       "dossierStats": {
         "honour": 82,
@@ -641,6 +642,20 @@
         "Garamov Domain service",
         "Campaign Day 1 responsibilities",
         "Exclusive scope: formal household protocol, precedence, seating, receptions and ceremony sequence; not practical personal attendance or literary companionship."
+      ],
+      "relationships": [
+        {
+          "targetId": "maeron_dusk",
+          "description": "Physical entry and social precedence protect different boundaries; neither office can substitute for the other."
+        },
+        {
+          "targetId": "othric_pell",
+          "description": "Audience timing and formal precedence can conflict; a correct schedule does not settle the dignity of a reception."
+        },
+        {
+          "targetId": "garran_holt",
+          "description": "Protocol and physical access are distinct: a proper introduction does not grant a room or key."
+        }
       ]
     },
     {
@@ -937,7 +952,8 @@
       "primaryArchiveRecordId": "ext_510",
       "archiveRecordIds": [
         "ext_510",
-        "ext_618"
+        "ext_618",
+        "ext_1107"
       ],
       "dossierStats": {
         "honour": 80,
@@ -954,6 +970,16 @@
         "Garamov Domain service",
         "Campaign Day 1 responsibilities",
         "Exclusive scope: strategic and political synthesis, scenario assessment and delegated negotiation; Odran owns human-source operations and counterintelligence; Torren owns field reconnaissance and physical courier escort."
+      ],
+      "relationships": [
+        {
+          "targetId": "maeron_dusk",
+          "description": "Strategic interpretation cannot replace the Crown Guard’s verified admission record or security authority."
+        },
+        {
+          "targetId": "garran_holt",
+          "description": "Household access and strategic interpretation require separate records; a key handover is not political permission."
+        }
       ]
     },
     {
@@ -1310,7 +1336,8 @@
       "primaryArchiveRecordId": "ext_492",
       "archiveRecordIds": [
         "ext_492",
-        "ext_610"
+        "ext_610",
+        "ext_1107"
       ],
       "dossierStats": {
         "honour": 75,
@@ -1327,6 +1354,16 @@
         "Garamov Domain service",
         "Campaign Day 1 responsibilities",
         "Exclusive scope: Keep operations, civilian access, keys, watch administration and household scheduling; not armed-force command, treasury, stock certification or specialist clinical/engineering decisions."
+      ],
+      "relationships": [
+        {
+          "targetId": "beatrice_fenwick",
+          "description": "Protocol and physical access are distinct: a proper introduction does not grant a room or key."
+        },
+        {
+          "targetId": "lucien_veyne",
+          "description": "Household access and strategic interpretation require separate records; a key handover is not political permission."
+        }
       ]
     },
     {
@@ -2288,7 +2325,7 @@
       "atBlackthorneDay1": false,
       "isEldar": false,
       "artPath": "assets/art/characters/Abbess Celeste Morn.jpg",
-      "summary": "Head of the Merciful Lantern Almoners · Saint's Rest Abbey is recorded as cleric within Theocracy of Lumenhold; current seat: Saint's Rest Abbey. The in-game register does not yet contain a longer verified biography.",
+      "summary": "Abbess Celeste Morn leads the Merciful Lantern Almoners at Saint’s Rest Abbey. Her work concerns practical relief, careful distribution, the dignity of those seeking help and an honest account of what the abbey can provide. She does not establish doctrine for the whole Church or command an armed force.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -2301,11 +2338,12 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
+      "biography": "ABBESS CELESTE MORN — THE MERCIFUL LANTERN ALMONERS\n\nCeleste Morn leads the Merciful Lantern Almoners at Saint’s Rest Abbey. Her responsibilities are practical: coordinating the abbey’s charitable work, preserving the dignity of people who seek aid, and keeping requests distinct from what can actually be supplied. She understands that a kind promise can become a second injury when the storehouse cannot fulfil it.\n\nCeleste prefers relief that can be repeated tomorrow to a public gesture that empties the cupboard today. She asks what is available, what is already committed, who is responsible for distribution and which requests remain unmet. She does not treat a list of applicants as proof that every person has received assistance. Nor does she regard an accurate refusal as an excuse to become indifferent.\n\nHer strongest conviction is that charity must not turn a person’s need into another institution’s display. She resists descriptions that make recipients sound ungrateful when a portion is insufficient, and she dislikes appeals that promise resources beyond the almonry’s authority. Her firmness can be mistaken for coldness, especially by people who want an answer before she has checked the stores.\n\nCeleste’s office is not the senior canonist’s doctrinal authority, the Pontiff-King’s constitutional authority or a physician’s clinical judgment. She cannot promise a cure, command a militia, speak for every parishioner or guarantee that the abbey can shelter every applicant. Her record must distinguish need, offer, actual delivery and unmet request.\n\nThe histories of the Merciful Lantern Almoners leave her with a difficult standard: be generous without being theatrical, precise without humiliating, and honest without allowing an institution’s limits to become an excuse for abandoning the person who asked.",
       "biographyStatus": "identity-and-office-only",
       "primaryArchiveRecordId": "ext_1026",
       "archiveRecordIds": [
-        "ext_1026"
+        "ext_1026",
+        "ext_1108"
       ],
       "dossierStats": {
         "honour": 85,
@@ -2321,6 +2359,16 @@
         "Religious office",
         "Pastoral duties",
         "Institutional service"
+      ],
+      "relationships": [
+        {
+          "targetId": "arch_prelate_solon",
+          "description": "Practical almonry capacity and doctrinal interpretation are distinct ecclesiastical responsibilities."
+        },
+        {
+          "targetId": "sela_fen",
+          "description": "Relief provision and clinical care meet at material limits; neither a supply list nor a medical note guarantees recovery."
+        }
       ]
     },
     {
@@ -2335,7 +2383,7 @@
       "atBlackthorneDay1": false,
       "isEldar": false,
       "artPath": "assets/art/characters/Arch-Prelate Solon Vane — Senior Canonist of the Orthodox Lantern Wing · Lumenhold.jpg",
-      "summary": "Senior Canonist of the Orthodox Lantern Wing · Lumenhold is recorded as cleric within Theocracy of Lumenhold; current seat: Lumenhold. The in-game register does not yet contain a longer verified biography.",
+      "summary": "Arch-Prelate Solon Vane is a senior canonist of Lumenhold’s Orthodox Lantern Wing. His established remit concerns doctrinal interpretation and the careful limits of ecclesiastical language; he does not replace medical, judicial, charitable or constitutional authority.",
       "quote": "",
       "stats": {
         "honour": 72,
@@ -2348,11 +2396,12 @@
       },
       "traits": [],
       "peakCanon": null,
-      "biography": "",
+      "biography": "ARCH-PRELATE SOLON VANE — THE ORTHODOX LANTERN WING\n\nArch-Prelate Solon Vane is a senior canonist of Lumenhold’s Orthodox Lantern Wing. His work concerns doctrinal interpretation and the meaning of ecclesiastical language. He takes exact wording seriously because a statement made for one purpose can be repeated as though it were a judgment on another.\n\nSolon distinguishes doctrine from medical explanation, sanctuary obligation from judicial ruling, pastoral counsel from material assistance, and sincere conviction from proof of an event. He resists the use of religious authority as a shortcut around evidence or the constitutional responsibilities of another office. A canonist may explain what an institution believes; that does not make him a physician, judge, almoner or sovereign.\n\nHis strength is discipline of language. His weakness is an occasional belief that a precise qualification will protect a statement from misuse. It will not always do so. A correct sentence can be repeated without its limits, and a careful answer may fail to meet the grief or fear behind a question. Solon can recognise the distinction and still struggle to respond warmly when a person asks for certainty he cannot honestly give.\n\nSolon’s senior status does not make every cleric his subordinate in every practical matter. Abbess Celeste retains the responsibilities of the Merciful Lantern Almoners; Arven Talm remains a lay preacher rather than an ordained canonist; Sela Fen retains clinical judgment in her medical work; and Aurelian IX retains the Pontiff-King’s constitutional and ecclesiastical authority.\n\nSolon does not claim supernatural proof, promise miracles or treat faith as immunity from human limits. His responsibility is to preserve the integrity of the doctrine he is authorised to interpret while admitting where doctrine cannot answer a question of medicine, supply, law or personal suffering.",
       "biographyStatus": "identity-and-office-only",
       "primaryArchiveRecordId": "ext_1027",
       "archiveRecordIds": [
-        "ext_1027"
+        "ext_1027",
+        "ext_1108"
       ],
       "dossierStats": {
         "honour": 85,
@@ -2368,6 +2417,16 @@
         "Religious office",
         "Pastoral duties",
         "Institutional service"
+      ],
+      "relationships": [
+        {
+          "targetId": "sister_celeste_morn",
+          "description": "Practical almonry capacity and doctrinal interpretation are distinct ecclesiastical responsibilities."
+        },
+        {
+          "targetId": "aurelian_ix",
+          "description": "Canonist interpretation informs but does not replace the Pontiff-King’s constitutional and ecclesiastical authority."
+        }
       ]
     },
     {
@@ -2401,7 +2460,8 @@
       "archiveRecordIds": [
         "ext_1012",
         "ext_1013",
-        "ext_1097"
+        "ext_1097",
+        "ext_1108"
       ],
       "dossierStats": {
         "honour": 82,
@@ -2577,7 +2637,8 @@
       "primaryArchiveRecordId": "ext_480",
       "archiveRecordIds": [
         "ext_480",
-        "ext_601"
+        "ext_601",
+        "ext_1107"
       ],
       "dossierStats": {
         "honour": 75,
@@ -2593,6 +2654,20 @@
         "Commander of the Crown Guard office",
         "Valedorn Crownlands service",
         "Campaign Day 1 responsibilities"
+      ],
+      "relationships": [
+        {
+          "targetId": "othric_pell",
+          "description": "Crown Guard admission and royal-household scheduling remain separate acts; a prepared audience is not proof of entry or consent."
+        },
+        {
+          "targetId": "beatrice_fenwick",
+          "description": "Physical entry and social precedence protect different boundaries; neither office can substitute for the other."
+        },
+        {
+          "targetId": "lucien_veyne",
+          "description": "Strategic interpretation cannot replace the Crown Guard’s verified admission record or security authority."
+        }
       ]
     },
     {
@@ -2881,7 +2956,8 @@
       "primaryArchiveRecordId": "ext_1020",
       "archiveRecordIds": [
         "ext_1020",
-        "ext_1106"
+        "ext_1106",
+        "ext_1109"
       ],
       "dossierStats": {
         "honour": 70,
@@ -2908,6 +2984,10 @@
         {
           "targetId": "rellan_quist",
           "description": "Brokerage and guild production require contract language that does not erase the labour."
+        },
+        {
+          "targetId": "rowena_briar",
+          "description": "Timber and charcoal production and Ironvein guild output share labour-safety pressures but retain separate guilds and inspections."
         }
       ]
     },
@@ -2941,7 +3021,8 @@
       "primaryArchiveRecordId": "ext_1029",
       "archiveRecordIds": [
         "ext_1029",
-        "ext_1084"
+        "ext_1084",
+        "ext_1110"
       ],
       "dossierStats": {
         "honour": 76,
@@ -2957,6 +3038,12 @@
         "Negotiation",
         "Envoy relations",
         "Treaty process"
+      ],
+      "relationships": [
+        {
+          "targetId": "ilyan_serat",
+          "description": "Neutrality-chancery wording and comparative legal interpretation preserve the limits of translation; neither can supply a missing dispatch or consent."
+        }
       ]
     },
     {
@@ -3494,7 +3581,8 @@
         "ext_540",
         "ext_635",
         "ext_1075",
-        "ext_1105"
+        "ext_1105",
+        "ext_1110"
       ],
       "dossierStats": {
         "honour": 77,
@@ -3519,6 +3607,14 @@
         {
           "targetId": "cedric_ashbourne",
           "description": "Diplomatic recognition and regional consent preserve the limits of represented authority."
+        },
+        {
+          "targetId": "ilyan_serat",
+          "description": "A ruler’s authorised position and an interpreter’s account of its wording remain distinct; interpretation cannot create approval."
+        },
+        {
+          "targetId": "albrecht_silvermint",
+          "description": "Diplomatic language about financial continuity is not a banking instrument, guarantee or credit commitment."
         }
       ]
     },
@@ -3603,7 +3699,8 @@
         "ext_1032",
         "ext_1061",
         "ext_1084",
-        "ext_1106"
+        "ext_1106",
+        "ext_1109"
       ],
       "dossierStats": {
         "honour": 75,
@@ -3632,6 +3729,10 @@
         {
           "targetId": "mina_pell",
           "description": "Commercial receipt and carrier evidence distinguish usable goods from proof of movement."
+        },
+        {
+          "targetId": "mara_venn",
+          "description": "A market’s usable supply and a carrier guild’s handling record answer different questions about the people who make delivery possible."
         }
       ]
     },
@@ -3980,7 +4081,8 @@
       "archiveRecordIds": [
         "ext_1036",
         "ext_1080",
-        "ext_1093"
+        "ext_1093",
+        "ext_1110"
       ],
       "dossierStats": {
         "honour": 80,
@@ -3996,6 +4098,16 @@
         "Research",
         "Interpretation",
         "Documentary context"
+      ],
+      "relationships": [
+        {
+          "targetId": "helena_veyrmark",
+          "description": "Neutrality-chancery wording and comparative legal interpretation preserve the limits of translation; neither can supply a missing dispatch or consent."
+        },
+        {
+          "targetId": "othmar_veyrmark",
+          "description": "A ruler’s authorised position and an interpreter’s account of its wording remain distinct; interpretation cannot create approval."
+        }
       ]
     },
     {
@@ -4723,7 +4835,8 @@
       "primaryArchiveRecordId": "ext_1042",
       "archiveRecordIds": [
         "ext_1042",
-        "ext_1084"
+        "ext_1084",
+        "ext_1109"
       ],
       "dossierStats": {
         "honour": 73,
@@ -4739,6 +4852,12 @@
         "Senior Forest Vassal of Stag's Leap office",
         "Thornwald Empire service",
         "Campaign Day 1 responsibilities"
+      ],
+      "relationships": [
+        {
+          "targetId": "rowena_briar",
+          "description": "Seasonal land stewardship and guild production must account for household labour without transferring either office’s authority."
+        }
       ]
     },
     {
@@ -4771,7 +4890,8 @@
       "primaryArchiveRecordId": "ext_462",
       "archiveRecordIds": [
         "ext_462",
-        "ext_592"
+        "ext_592",
+        "ext_1107"
       ],
       "dossierStats": {
         "honour": 71,
@@ -4787,6 +4907,16 @@
         "Lord Chamberlain office",
         "Valedorn Crownlands service",
         "Campaign Day 1 responsibilities"
+      ],
+      "relationships": [
+        {
+          "targetId": "maeron_dusk",
+          "description": "Crown Guard admission and royal-household scheduling remain separate acts; a prepared audience is not proof of entry or consent."
+        },
+        {
+          "targetId": "beatrice_fenwick",
+          "description": "Audience timing and formal precedence can conflict; a correct schedule does not settle the dignity of a reception."
+        }
       ]
     },
     {
@@ -5052,7 +5182,8 @@
       "archiveRecordIds": [
         "ext_1001",
         "ext_1005",
-        "ext_1082"
+        "ext_1082",
+        "ext_1109"
       ],
       "dossierStats": {
         "honour": 84,
@@ -5068,6 +5199,16 @@
         "Civilian coordination",
         "Petition work",
         "Community needs"
+      ],
+      "relationships": [
+        {
+          "targetId": "rellan_quist",
+          "description": "Market measures and independent freight capacity reveal different parts of the winter burden; no common transaction or culprit is implied."
+        },
+        {
+          "targetId": "verena_bargewell",
+          "description": "A market’s usable supply and a carrier guild’s handling record answer different questions about the people who make delivery possible."
+        }
       ]
     },
     {
@@ -5211,7 +5352,8 @@
         "ext_1043",
         "ext_1085",
         "ext_1095",
-        "ext_1106"
+        "ext_1106",
+        "ext_1110"
       ],
       "dossierStats": {
         "honour": 73,
@@ -5236,6 +5378,10 @@
         {
           "targetId": "mina_pell",
           "description": "Banking records and merchant receipt separate cleared funds from usable goods."
+        },
+        {
+          "targetId": "othmar_veyrmark",
+          "description": "Diplomatic language about financial continuity is not a banking instrument, guarantee or credit commitment."
         }
       ]
     },
@@ -5533,7 +5679,8 @@
       "primaryArchiveRecordId": "ext_1045",
       "archiveRecordIds": [
         "ext_1045",
-        "ext_1084"
+        "ext_1084",
+        "ext_1109"
       ],
       "dossierStats": {
         "honour": 71,
@@ -5549,6 +5696,16 @@
         "Guild governance",
         "Labour interests",
         "Production oversight"
+      ],
+      "relationships": [
+        {
+          "targetId": "brennan_oakhart",
+          "description": "Seasonal land stewardship and guild production must account for household labour without transferring either office’s authority."
+        },
+        {
+          "targetId": "dorrik_vask",
+          "description": "Timber and charcoal production and Ironvein guild output share labour-safety pressures but retain separate guilds and inspections."
+        }
       ]
     },
     {
@@ -5584,7 +5741,8 @@
         "ext_1046",
         "ext_1073",
         "ext_1075",
-        "ext_1105"
+        "ext_1105",
+        "ext_1108"
       ],
       "dossierStats": {
         "honour": 74,
@@ -5605,6 +5763,10 @@
         {
           "targetId": "lysa_quill",
           "description": "Ecclesiastical authority and civic representation distinguish moral position from a city mandate or legal finding."
+        },
+        {
+          "targetId": "arch_prelate_solon",
+          "description": "Canonist interpretation informs but does not replace the Pontiff-King’s constitutional and ecclesiastical authority."
         }
       ]
     },
@@ -6024,7 +6186,8 @@
       "archiveRecordIds": [
         "ext_1002",
         "ext_1006",
-        "ext_1106"
+        "ext_1106",
+        "ext_1109"
       ],
       "dossierStats": {
         "honour": 74,
@@ -6053,6 +6216,10 @@
         {
           "targetId": "dorrik_vask",
           "description": "Brokerage and guild production require contract language that does not erase the labour."
+        },
+        {
+          "targetId": "mara_venn",
+          "description": "Market measures and independent freight capacity reveal different parts of the winter burden; no common transaction or culprit is implied."
         }
       ]
     },
@@ -6341,7 +6508,8 @@
       "primaryArchiveRecordId": "ext_375",
       "archiveRecordIds": [
         "ext_375",
-        "ext_549"
+        "ext_549",
+        "ext_1108"
       ],
       "dossierStats": {
         "honour": 70,
@@ -6357,6 +6525,12 @@
         "Medical practice",
         "Patient care",
         "Recovery"
+      ],
+      "relationships": [
+        {
+          "targetId": "sister_celeste_morn",
+          "description": "Relief provision and clinical care meet at material limits; neither a supply list nor a medical note guarantees recovery."
+        }
       ]
     },
     {
@@ -6682,7 +6856,8 @@
       "primaryArchiveRecordId": "ext_538",
       "archiveRecordIds": [
         "ext_538",
-        "ext_633"
+        "ext_633",
+        "ext_1110"
       ],
       "dossierStats": {
         "honour": 73,
