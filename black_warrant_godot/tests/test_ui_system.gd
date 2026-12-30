@@ -175,7 +175,7 @@ func test_title_screen_uses_valedorn_franchise_game_and_book_identity() -> void:
 		var label: Label = node_v as Label
 		labels[label.text] = true
 	assert_true(labels.has("THE VALEDORN CHRONICLE · BOOK I"), "Franchise and book identity must lead the title screen")
-	assert_true(labels.has("THE BLACK\\nWARRANT"), "The Black Warrant must remain the primary game title")
+	assert_true(labels.has("THE BLACK\nWARRANT"), "The Black Warrant must remain the primary game title")
 	assert_true(labels.has("THE WAR OF THE CROWNS"), "The War of the Crowns must remain the opening story subtitle")
 	screen.queue_free()
 	await get_tree().process_frame
