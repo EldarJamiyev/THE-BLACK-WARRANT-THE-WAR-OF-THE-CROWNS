@@ -350,3 +350,16 @@ Volume LXXIII is retrospective biography and pre-campaign past-history only. It 
 - In-game presentation: `black_warrant_godot/ui/screens/domain_crowns_panel.gd` extends the existing Cultures & Faiths view with atlas, customs, geography, institutions and scenario records. `black_warrant_godot/data/story_cards.json` adds ext_1111–ext_1129 as reference-only Archive entries, not dispatches.
 - Canon correction: `black_warrant_godot/src/world_sim/settlement_activities_sim.gd` and `black_warrant_godot/src/ui/settlement_hub_modals.gd` block organized alley-syndicate takeover inside every Garamov Domain settlement; the existing outside-settlement activity remains.
 - The river/shoreline gazetteer deliberately adds names without claiming unverified coordinates, polygons, route edges or new settlement nodes. Map geometry must be reconciled against the existing river raster and authoritative geography before labels are pinned to the rendered world.
+
+
+
+## Volumes LXXXV–XC — Six retrospective histories
+
+- **LXXXV — The Crown's Last Ordinary Winter:** King Aldric III, Queen Marielle Valemont, Queen Dowager Elenora, Queen Isolde Valemont, Lord Chamberlain Othric Pell and High Justiciar Edwyn Marr. Household accounting, distinct family identities, palace protocol and judicial independence.
+- **LXXXVI — The Muster That Arrived on Paper:** King Rovan III, Hadran Keld, Torsten Frostmane, Severan Korr, Halric Voss and Oswin Ironholt. Muster readiness, local obligations, industrial supply and separate military command.
+- **LXXXVII — The Well Was Shared, the Herds Were Not:** Arslan Temur, Khasar Tegin, Tumar Bek, Edran Sarven and Saran Temur. Seasonal water and pasture, remount fitness, safe conduct and lawful fosterage.
+- **LXXXVIII — Power and the Price of Being Obeyed:** Darius Varkhan, Seraphine Varkhan, Vaelora Varkhan, Severic Nhal, Mira Solen and Veyra Sorn. Centralization, household influence, human intermediary limits, Avarran chancery and Valedorn grievance; no shared conspiracy.
+- **LXXXIX — The Pass That Could Not Be Owned:** Yseld Avarenne, Caelia Varden and Corin Avarenne. Grey Pass, a defended crossing, engineering qualification and the limits of sovereign and technical authority.
+- **XC — The Name Before the Claim:** Edric Aldricson, Tomas Veyr, Roderic Vael, Maerwynn Solmere, Edrin Vale and Kerran Vale. Genealogy, legal recognition, custody, endorsement and competing sources of legitimacy; no succession outcome.
+
+**Godot integration:** Public, read-only Royal Archive records ext_1131–ext_1136 link to 32 existing dossiers through archiveRecordIds. Thirty-two existing biographies receive targeted retrospective addenda, including new source-bounded biographies for Aldric III and Marielle Valemont. Eleven directed descriptive relationship links use the existing dossier Relationships panel. No new character, location, route, office, force, resource, CampaignState field, relationship score, NPC memory, present-day scene, quest, mission, authored campaign event, dispatch, choice, Chronicle mutation or save migration is created. The roster remains 134; the combined Archive contains 1,137 records including Volume LXXXIV's governance record ext_1130; SAVE_VERSION remains 7. All six histories end before Campaign Day 1 · Late Autumn · 06:00.
