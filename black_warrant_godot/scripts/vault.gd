@@ -8,6 +8,7 @@ var settlements: Array = []
 var settlements_by_id: Dictionary = {}
 var polities: Array = []
 var polities_by_id: Dictionary = {}
+var realm_almanac: Array = []
 var routes: Array = []
 var deep_reach_layers: Array = []
 var domain_survey: Dictionary = {}
@@ -37,6 +38,8 @@ func _load_json_vault() -> void:
 		characters_by_id[str(c.get("id", ""))] = c
 
 	var ldata := _read_json("res://data/locations.json")
+	var almanac_data: Dictionary = _read_json("res://data/realm_almanac.json")
+	realm_almanac = almanac_data.get("realms", []) as Array
 	polities = ldata.get("polities", [])
 	for p in polities:
 		polities_by_id[str(p.get("id", ""))] = p
