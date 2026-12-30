@@ -655,7 +655,7 @@ func _make_dossier_stat_assessment(ch: Dictionary) -> Control:
 
 	root.add_child(_make_crimson_ribbon("II. Recorded Aptitudes & Evidence"))
 	var intro := Label.new()
-	intro.text = "Full-roster reassessment: every one of the 134 registered characters has seven separately reviewed editorial scores. Each card defines the attribute, cites this character's biography or bounded office evidence, explains why it supports the score, and states confidence. These are not canon abilities or campaign-simulation inputs."
+	intro.text = "Full-roster reassessment: every one of the 134 registered characters has eight separately reviewed editorial scores. Each card defines the attribute, cites this character's biography or bounded office evidence, explains why it supports the score, and states confidence. These are not canon abilities or campaign-simulation inputs."
 	intro.autowrap_mode = TextServer.AUTOWRAP_WORD
 	UITokens.style_serif_label(intro, 11, UITokens.INK_MUTED, true)
 	root.add_child(intro)
@@ -663,7 +663,7 @@ func _make_dossier_stat_assessment(ch: Dictionary) -> Control:
 	var stats: Dictionary = ch.get("dossierStats", ch.get("stats", {})) as Dictionary
 	var rationales: Dictionary = ch.get("dossierStatsRationales", {}) as Dictionary
 	var definitions: Array = [
-		["HONOUR", "honour"], ["COMMAND", "command"], ["MARTIAL", "martial"],
+		["HONOUR", "honour"], ["COMMAND", "command"], ["MARTIAL", "martial"], ["INTELLIGENCE", "intelligence"],
 		["DIPLOMACY", "diplomacy"], ["INTRIGUE", "intrigue"],
 		["STEWARDSHIP", "stewardship"], ["RESOLVE", "resolve"]
 	]
@@ -715,8 +715,8 @@ func _make_dossier_stat_assessment(ch: Dictionary) -> Control:
 func _summarize_top_stats(ch: Dictionary) -> String:
 	var st_raw: Variant = ch.get("dossierStats", ch.get("stats", {}))
 	var st: Dictionary = st_raw as Dictionary if typeof(st_raw) == TYPE_DICTIONARY else {}
-	return "Honour %d · Command %d · Martial %d · Diplomacy %d · Intrigue %d · Stewardship %d · Resolve %d" % [
-		int(st.get("honour", 65)), int(st.get("command", 65)), int(st.get("martial", 65)),
+	return "Honour %d · Command %d · Martial %d · Intelligence %d · Diplomacy %d · Intrigue %d · Stewardship %d · Resolve %d" % [
+		int(st.get("honour", 65)), int(st.get("command", 65)), int(st.get("martial", 65)), int(st.get("intelligence", 65)),
 		int(st.get("diplomacy", 65)), int(st.get("intrigue", 65)),
 		int(st.get("stewardship", 65)), int(st.get("resolve", 65))
 	]
