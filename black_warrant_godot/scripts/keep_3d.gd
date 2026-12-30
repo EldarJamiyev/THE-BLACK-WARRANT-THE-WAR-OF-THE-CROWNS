@@ -569,7 +569,12 @@ func _spawn_eldar_and_court() -> void:
 func enter_keep() -> void:
 	active = true; visible = true
 	_set_keep_particles_emitting(true); _set_keep_collision_enabled(true)
+	if phantom_cam != null:
+		phantom_cam.call("release_framing")
 	eldar.position = Vector3(0.0, 0.028, 6.2); eldar.rig.rotation_degrees.y = 180.0
+	if eldar.camera != null:
+		eldar.camera.transform = Transform3D.IDENTITY
+		eldar.camera.fov = EldarController.BASE_FOV
 	eldar.active_control = true; eldar.set_keep_mouse_captured(true); eldar.camera.make_current()
 	if living_court != null:
 		living_court.call("refresh_skeleton_lod_now", eldar)
@@ -616,6 +621,8 @@ func verify_keep_locked_e_target_aliya() -> Dictionary:
 func exit_keep() -> void:
 	active = false; visible = false
 	_set_keep_particles_emitting(false); _set_keep_collision_enabled(false)
+	if phantom_cam != null:
+		phantom_cam.call("release_framing")
 	if living_court != null:
 		living_court.call("reset_on_exit", eldar)
 	eldar.active_control = false; eldar.set_keep_mouse_captured(false)

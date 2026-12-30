@@ -35,7 +35,7 @@ func _ready() -> void:
 	set_process(false)
 
 func _exit_tree() -> void:
-	shutdown()
+	shutdown(true)
 
 func setup(host_parent: Node3D, p_camera: Camera3D) -> bool:
 	target_camera = p_camera
@@ -58,6 +58,10 @@ func _mount_live_phantom_cameras(host_parent: Node3D) -> void:
 	var host_node: Node = Node.new()
 	host_node.name = "PhantomCameraHost"
 	host_node.set_script(host_script)
+	host_node.set("host_layers", 0)
+	host_node.process_mode = Node.PROCESS_MODE_DISABLED
+	host_node.set_process(false)
+	host_node.set_physics_process(false)
 	target_camera.add_child(host_node)
 	_pcam_host = host_node
 
@@ -65,7 +69,6 @@ func _mount_live_phantom_cameras(host_parent: Node3D) -> void:
 		var pcam := Node3D.new()
 		pcam.name = str(spec[0])
 		pcam.set_script(pcam_script)
-		pcam.set("priority", 0)
 		host_parent.add_child(pcam)
 		match int(spec[1]):
 			0:
@@ -74,6 +77,14 @@ func _mount_live_phantom_cameras(host_parent: Node3D) -> void:
 				_pcam_dive = pcam
 			_:
 				_pcam_punch = pcam
+
+func _set_host_active(enabled: bool) -> void:
+	if _pcam_host == null or not is_instance_valid(_pcam_host):
+		return
+	_pcam_host.set("host_layers", 1 if enabled else 0)
+	_pcam_host.process_mode = Node.PROCESS_MODE_INHERIT if enabled else Node.PROCESS_MODE_DISABLED
+	_pcam_host.set_process(enabled)
+	_pcam_host.set_physics_process(enabled)
 
 func frame_dialogue_ots(speaker_pos: Vector3, listener_pos: Vector3, blend_sec: float = 0.45) -> bool:
 	var to_speaker: Vector3 = speaker_pos - listener_pos
@@ -90,6 +101,7 @@ func frame_dialogue_ots(speaker_pos: Vector3, listener_pos: Vector3, blend_sec: 
 	last_cam_pos = desired_cam
 	last_target_pos = look_at_pt
 	_clear_pcam_priorities()
+	_set_host_active(true)
 	if _pcam_dialogue != null and is_instance_valid(_pcam_dialogue):
 		_pcam_dialogue.look_at_from_position(desired_cam, look_at_pt, Vector3.UP)
 		_pcam_dialogue.set("priority", 25)
@@ -104,6 +116,7 @@ func dive_war_table(table_pos: Vector3, duration_sec: float = 0.72) -> bool:
 	last_cam_pos = dive_pos
 	last_target_pos = table_pos + Vector3(0.0, 0.95, 0.0)
 	_clear_pcam_priorities()
+	_set_host_active(true)
 	if _pcam_dive != null and is_instance_valid(_pcam_dive):
 		_pcam_dive.look_at_from_position(high_pos, last_target_pos, Vector3.UP)
 		_pcam_dive.set("priority", 30)
@@ -127,6 +140,7 @@ func trigger_impact_punch(world_pos: Vector3, intensity: float = 1.0, fov_delta:
 	active_mode = "combat_punch"
 	punch_count += 1
 	if _pcam_punch != null and is_instance_valid(_pcam_punch) and target_camera != null:
+		_set_host_active(true)
 		var back_dir: Vector3 = (target_camera.global_position - world_pos).normalized()
 		if back_dir.length_squared() < 0.01:
 			back_dir = Vector3.BACK
@@ -160,20 +174,28 @@ func _process(delta: float) -> void:
 
 func release_framing() -> void:
 	_kill_tween()
+	_set_host_active(false)
 	_clear_pcam_priorities()
 	_punch_timer = 0.0
 	current_fov_offset = 0.0
 	current_dolly_offset = 0.0
 	if target_camera != null and is_instance_valid(target_camera):
+		target_camera.top_level = false
+		target_camera.transform = Transform3D.IDENTITY
 		target_camera.fov = base_fov
 	active_mode = "gameplay"
 	set_process(false)
-	framing_mode_changed.emit(active_mode)
+	if is_inside_tree():
+		framing_mode_changed.emit(active_mode)
 
 func _clear_pcam_priorities() -> void:
+	if not is_inside_tree():
+		return
 	for p_var: Variant in [_pcam_dialogue, _pcam_dive, _pcam_punch]:
-		if p_var != null and is_instance_valid(p_var):
-			(p_var as Node).set("priority", 0)
+		if p_var != null and is_instance_valid(p_var) and (p_var as Node).is_inside_tree():
+			var n: Node = p_var as Node
+			if int(n.get("priority")) != 0:
+				n.set("priority", 0)
 
 func _kill_tween() -> void:
 	if _active_tween != null and _active_tween.is_valid():
@@ -192,11 +214,25 @@ func get_current_fov_offset() -> float:
 func get_current_dolly_offset() -> float:
 	return current_dolly_offset
 
-func shutdown() -> void:
-	release_framing()
-	for p_var: Variant in [_pcam_dialogue, _pcam_dive, _pcam_punch, _pcam_host]:
-		if p_var != null and is_instance_valid(p_var):
-			(p_var as Node).queue_free()
+func shutdown(from_exit_tree: bool = false) -> void:
+	_kill_tween()
+	_set_host_active(false)
+	_punch_timer = 0.0
+	current_fov_offset = 0.0
+	current_dolly_offset = 0.0
+	if target_camera != null and is_instance_valid(target_camera):
+		target_camera.top_level = false
+		target_camera.transform = Transform3D.IDENTITY
+		target_camera.fov = base_fov
+	active_mode = "gameplay"
+	set_process(false)
+	if not from_exit_tree:
+		for p_var: Variant in [_pcam_dialogue, _pcam_dive, _pcam_punch, _pcam_host]:
+			if p_var != null and is_instance_valid(p_var):
+				var n: Node = p_var as Node
+				if n.get_parent() != null and n.get_parent().is_inside_tree():
+					n.get_parent().remove_child(n)
+				n.queue_free()
 	_pcam_dialogue = null
 	_pcam_dive = null
 	_pcam_punch = null
