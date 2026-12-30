@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "description": "Selected animal companions of House Garamov. All are ordinary living animals with individual care, temperament and physical limits; no magical bond, automatic combat bonus or supernatural behaviour is implied.",
+  "owners": [
+    {
+      "characterId": "eldar_garamov",
+      "companions": [
+        {
+          "id": "mortuus",
+          "name": "Mortuus",
+          "species": "Northern war destrier",
+          "role": "War mount",
+          "description": "A towering black northern destrier in cold slate-steel barding. Trained for controlled mounted warfare and winter mountain travel; his strength does not remove the need for rest, feed, hoof care or safe footing.",
+          "temperament": "Steady, highly trained and responsive to familiar handling.",
+          "care": "Regular feed and water, hoof inspection, tack fitting, rest after hard riding and careful winter footing.",
+          "gameplayStatus": "Existing canonical companion; existing mount systems retain authority."
+        },
+        {
+          "id": "vargan",
+          "name": "Vargan",
+          "species": "Scarred black highland wolf",
+          "role": "Animal companion",
+          "description": "Eldar's established scarred black highland wolf. The bond is grounded in familiarity, consistent handling, training and trust; Vargan is not a supernatural creature or a battlefield weapon.",
+          "temperament": "Wary with strangers, familiar with Eldar and the Keep's daily rhythms.",
+          "care": "Specialist feeding, secure resting space, veterinary attention, controlled movement and respect for the animal's limits.",
+          "gameplayStatus": "Existing canonical companion; no magical bond or guaranteed tracking success."
+        }
+      ]
+    },
+    {
+      "characterId": "serella_garamov",
+      "companions": [
+        {
+          "id": "cinder",
+          "name": "Cinder",
+          "species": "Trained northern kestrel",
+          "role": "Hunting and observation bird",
+          "description": "A compact, dark-backed kestrel handled by Serella for ordinary falconry. The bird is useful for short-range hunting and familiar outdoor routines, not reliable military intelligence or long-distance message delivery.",
+          "temperament": "Alert, independent and responsive to familiar glove and feeding cues.",
+          "care": "Daily weighing and feeding, clean jesses, safe housing, weather checks and rest after flight.",
+          "gameplayStatus": "New family companion introduced in the dossier; no scouting bonus is granted."
+        }
+      ]
+    },
+    {
+      "characterId": "togrul_garamov",
+      "companions": [
+        {
+          "id": "brann",
+          "name": "Brann",
+          "species": "Large brindled highland hound",
+          "role": "Household and tracking dog",
+          "description": "A broad-headed, heavy-coated highland hound selected for scent work, guarding the household yard and remaining calm under familiar handling. Brann is not a wolf and cannot guarantee a track through weather, water or hard stone.",
+          "temperament": "Patient with known handlers, alert around unfamiliar movement and difficult to redirect when overexcited.",
+          "care": "Daily exercise, controlled introductions, grooming, veterinary checks and careful handling around visitors.",
+          "gameplayStatus": "New family companion introduced in the dossier; no combat or tracking bonus is granted."
+        }
+      ]
+    },
+    {
+      "characterId": "darian_garamov",
+      "companions": [
+        {
+          "id": "rowan",
+          "name": "Rowan",
+          "species": "Young bay highland pony",
+          "role": "Young rider's companion",
+          "description": "A sure-footed bay pony used for supervised riding and ordinary stable work. Rowan is still young and is not a warhorse, courier mount or substitute for a trained destrier.",
+          "temperament": "Curious, gentle with familiar handlers and unsettled by sudden noise.",
+          "care": "Age-appropriate feed, patient handling, hoof care, gradual training and no forced long-distance travel.",
+          "gameplayStatus": "New family companion introduced in the dossier; no travel or combat bonus is granted."
+        }
+      ]
+    }
+  ],
+  "invariant": "Vargan remains uniquely bound to Eldar in the established canon. Serella's, Toğrul's and Darian's companions are separate animals, not additional wolves. Animal welfare and realistic physical limitations take precedence over decorative or tactical use."
+}

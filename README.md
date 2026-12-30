@@ -34,7 +34,7 @@
 <table>
 <tr>
 <td align="center" width="16.66%"><h2>134</h2><strong>Character records</strong><br /><sub>Godot data vault</sub></td>
-<td align="center" width="16.66%"><h2>1,111</h2><strong>Story cards</strong><br /><sub>Archive data</sub></td>
+<td align="center" width="16.66%"><h2>1,130</h2><strong>Story cards</strong><br /><sub>Archive data</sub></td>
 <td align="center" width="16.66%"><h2>120</h2><strong>Settlements</strong><br /><sub>Registered nodes</sub></td>
 <td align="center" width="16.66%"><h2>190</h2><strong>Routes</strong><br /><sub>Mapped connections</sub></td>
 <td align="center" width="16.66%"><h2>13</h2><strong>Political entities</strong><br /><sub>Continental register</sub></td>
@@ -400,7 +400,7 @@ The dossier interface distinguishes recorded information from beliefs, rumours a
 
 The in-game archive exposes the structured canon vault through searchable and semantic collections. Its records include characters, places, institutions, political and legal material, historical events, military information and campaign-related entries. Individual records retain their provenance and links to Chronicle material where supplied.
 
-The archive's current source dataset contains **1,084 story cards**. That is a record count, not a claim that 1,084 separate quests are available.
+The archive's current source dataset contains **1,130 story cards**. That is a record count, not a claim that 1,084 separate quests are available.
 
 ### 07 · Domain, infrastructure and the Deep Reach
 
@@ -418,7 +418,7 @@ The campaign state connects the world systems and records player decisions.
 - Facts, beliefs and rumours kept in an Epistemic Separation ledger.
 - Academy and watch-station readiness.
 - Conditional dispatches, story choices and saved obligation ledgers.
-- Save data with <code>SAVE_VERSION = 6</code> and migration support for earlier save versions.
+- Save data with <code>SAVE_VERSION = 7</code> and migration support for earlier save versions.
 
 A story choice is not an automatic vote, troop deployment, legal judgement or change in another character's loyalties. The campaign records the specific state and consequence that the choice authorizes.
 

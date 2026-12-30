@@ -1,0 +1,1061 @@
+{
+  "schemaVersion": 1,
+  "title": "The Living Atlas — Cultures, Waters, Laws and Institutions",
+  "scope": "Supplement to the thirteen-polity atlas. New cultural material is in-world setting canon; geographical names are regional gazetteer names, not fabricated coordinates or surveyed borders. The catalogue creates no additional polity, settlement, route, office-holder or troop establishment.",
+  "calendar": {
+    "id": "campaign_reckoning",
+    "name": "Campaign Reckoning",
+    "abbreviation": "CR",
+    "anchor": "Campaign Day 1 · Late Autumn · 06:00",
+    "daysPerYear": 365,
+    "daysPerSeason": 91,
+    "monthsPerSeason": 3,
+    "months": [
+      "Redleaf",
+      "Longdusk",
+      "Deepfrost",
+      "Snowhold",
+      "Nightturn",
+      "Frostwane",
+      "Thawwake",
+      "Seedtime",
+      "Greenrise",
+      "Highsun",
+      "Hayfall",
+      "Grainwane"
+    ],
+    "monthLengths": [
+      30,
+      30,
+      31,
+      30,
+      30,
+      31,
+      30,
+      30,
+      31,
+      30,
+      30,
+      31
+    ],
+    "seasons": [
+      "Late Autumn",
+      "Winter",
+      "Spring",
+      "Summer"
+    ],
+    "intercalaryDay": "Crownrest",
+    "openingDate": {
+      "year": 1,
+      "month": 0,
+      "day": 1,
+      "season": "Late Autumn",
+      "hour": 6
+    },
+    "rule": "A relative campaign clock only. CR Year 1 begins at the playable Campaign Day 1 opening, which is Redleaf 1 in Late Autumn. The live DynastyManager contract is 365 days per year and four 91-day seasons. Twelve named months are grouped three per season (30, 30 and 31 days), followed by one intercalary Crownrest day at year-end. This is a campaign-relative date, not an absolute historical year or a device for assigning pre-opening birthdays or regnal dates. The calendar display does not change the existing DynastyManager age or save logic. Characters know only dates and events they have received through credible communication."
+  },
+  "realms": [
+    {
+      "id": "garam",
+      "name": "Garam Empire",
+      "culturalIdentity": "The Hearths of the North",
+      "language": "Garamic — a clipped northern speech with compound place-names and a strong oral tradition of boundary, household and service vocabulary.",
+      "languageSeed": {
+        "script": "Runic and clerkly alphabets coexist; carved marks are used for short memorial and boundary inscriptions.",
+        "wordOrder": "Subject–verb–object in formal prose; compact possessive compounds are common.",
+        "lexicon": {
+          "kar": "stone",
+          "vael": "hearth",
+          "threnn": "oath",
+          "mor": "winter",
+          "gar": "hold"
+        }
+      },
+      "religiousTradition": "The Hearthward Observances are a family of local household and ancestral rites, not a single imperial church. Their keepers preserve memorial names, winter obligations and household ceremonies. Beliefs differ between valleys and noble households; no supernatural event is established as fact.",
+      "rites": "Names of the dead are read at the first deep frost; households keep a winter account of dependants, fuel and food; burial is normally in marked ground near the community, with memorial stones maintained by kin.",
+      "civicInstitutions": "Household elders, town councils, garrison law, winter storekeepers and local record clerks. The Crown's imperial courts coexist with protected local compacts, including the Garamov Domain.",
+      "lawAndKinship": "Household obligation and sworn service carry substantial social weight. Succession still depends on the applicable charter and lawful recognition; custom alone does not override the Garamov Compacts.",
+      "everydayLife": "Timber, wool, iron, salt, preserved food, sledges and winter stores dominate material life. Travel is seasonal and often stops when passes close.",
+      "historicalTensions": "Imperial unity versus local charter rights; winter supply dependence; frontier security; veterans' obligations after long service.",
+      "sourceStatus": "Creative cultural expansion consistent with the northern climate and documented Garam institutions; not an assertion of one universal faith."
+    },
+    {
+      "id": "garamov_domain",
+      "name": "Garamov Domain",
+      "culturalIdentity": "The Measured Hearths",
+      "language": "Domain Garamic legal register — a local form of Garamic used in the First and Second Compacts, survey ledgers and High Court instruments.",
+      "languageSeed": {
+        "script": "Clerkly hand with numbered survey marks; boundary names retain older spoken forms.",
+        "wordOrder": "Formal legal clauses prefer named parties, action, condition and remedy in that order.",
+        "lexicon": {
+          "measure": "authenticated boundary or quantity",
+          "writ": "a scoped lawful instrument",
+          "hearth": "a household and its dependants",
+          "witness": "a person giving attributed testimony",
+          "compact": "a reciprocal binding settlement"
+        }
+      },
+      "religiousTradition": "No separate state faith is established. Household Hearthward practices, visiting clerics and private belief coexist. Church office, civil jurisdiction and the Seven Electors remain institutionally distinct.",
+      "rites": "Family memorial observances, winter remembrances and locally kept burial grounds. No new priesthood, shrine estate or religious jurisdiction is granted by this catalogue.",
+      "civicInstitutions": "The Seven Hearths' customary memory, Domain High Court, Great Survey Archive, local councils, Blackthorne Academy, infirmary and lawful compact offices.",
+      "lawAndKinship": "The First and Second Garamov Compacts govern internal law. Serella remains the established House heir; Darian is acknowledged but is not automatically legitimized or made heir. Civil regency and military command remain separate.",
+      "everydayLife": "A surveyed alpine jurisdiction with farms, mills, mines, workshops, archives, roads and severe winter logistics. Residents retain lawful holdings and customary rights; House authority does not turn every field into private property.",
+      "historicalTensions": "Protecting a closed frontier while sustaining lawful trade outside it; preserving the Survey; balancing civil welfare, Banner readiness and finite imports.",
+      "sourceStatus": "Binding Domain safeguards are unchanged. This entry adds no new entrance, settlement, force, office or state faith."
+    },
+    {
+      "id": "ashen",
+      "name": "Ashen Empire",
+      "culturalIdentity": "The Ordered Provinces",
+      "language": "Ashen Court Tongue — a prestige language of administration, scholarship, engineering and formal correspondence; provincial dialects remain strong.",
+      "languageSeed": {
+        "script": "Brush-calligraphy and block-carved public inscriptions; technical vocabulary is standardized in imperial schools.",
+        "wordOrder": "Subject–object–verb is preferred in formal legal and scholarly registers.",
+        "lexicon": {
+          "shen": "measure",
+          "orai": "record",
+          "veth": "bridge",
+          "sai": "public duty",
+          "keth": "province"
+        }
+      },
+      "religiousTradition": "The Concord of the Measured Lamp is a philosophical-ritual tradition found among some scholarly and civic communities. It treats the lamp as a symbol of disciplined study and public responsibility, not a source of supernatural power. It is not proven to be the only Ashen faith.",
+      "rites": "Public readings of civic obligations, memorial lists for engineers and soldiers, and household observances at the change of administrative year.",
+      "civicInstitutions": "Imperial academies, engineering bureaux, tax registers, road depots, provincial courts and licensed scholarly houses.",
+      "lawAndKinship": "Written instruments and administrative precedent are influential, but local consent and provincial custom remain political realities. A register is evidence, not an automatic verdict.",
+      "everydayLife": "Large cities, paper and ink trades, workshops, roads, canals, public works and provincial supply depots. Administrative reach can exceed the centre's ability to understand local conditions.",
+      "historicalTensions": "Central order versus provincial consent; bureaucratic accuracy versus political convenience; the cost of overextension.",
+      "sourceStatus": "A newly defined philosophical tradition; does not change the Ashen Empire's political structure or make its phoenix-and-quill heraldry supernatural."
+    },
+    {
+      "id": "steppe",
+      "name": "Eastern Steppe Empire",
+      "culturalIdentity": "The Moving Hearths",
+      "language": "Tengiri — a steppe language with vowel harmony, portable oral formulae and clan-specific names for pasture, wells, horses and obligation.",
+      "languageSeed": {
+        "script": "A mobile court hand used on leather, wood and paper; clan marks remain distinct from a single imperial script.",
+        "wordOrder": "Subject–object–verb in formal speech; spoken clauses often omit known subjects.",
+        "lexicon": {
+          "teng": "open sky",
+          "suu": "water",
+          "at": "horse",
+          "orda": "assembly camp",
+          "bek": "sworn leader"
+        }
+      },
+      "religiousTradition": "The Sky-and-Water Covenant is a broad family of clan observances concerning ancestors, hospitality, pasture, water and reciprocal obligation. Its rites are human customs and beliefs, not evidence of supernatural intervention. Clans retain distinct practice.",
+      "rites": "Seasonal remembrance of ancestors, shared meals after a safe water crossing, naming ceremonies and public recitation of obligations owed between host and guest.",
+      "civicInstitutions": "Clan councils, witness assemblies, well-keepers, remount stewards, caravan factors and the seasonal assembly at Ordu-Tengir. The Khan's court remains mobile.",
+      "lawAndKinship": "Hospitality and reciprocal witness obligations carry weight. Clan autonomy, inheritance and the Khan's authority must be negotiated; an assembly seat is not a permanent city administration.",
+      "everydayLife": "Pasture cycles, remounts, felt, leather, salt, caravan trade, seasonal migration and negotiated access to wells shape the economy.",
+      "historicalTensions": "Clan autonomy versus imperial coordination; pasture and water access; the cost of concentrating horse and remount stocks in one theatre.",
+      "sourceStatus": "Extends existing confederated, clan-led canon without inventing a uniform single tribe or fixed nomad capital."
+    },
+    {
+      "id": "avarran",
+      "name": "Avarran High Empire",
+      "culturalIdentity": "The Oaths of the High Pass",
+      "language": "Avarran High Speech — a formal highland language with precise terms for pass rights, bridge loads, watch rotations and inherited duties.",
+      "languageSeed": {
+        "script": "Stone-cut inscriptions for charters and memorials; ink registers for tolls, engineering and court procedure.",
+        "wordOrder": "Subject–verb–object in common speech; legal instruments prefer condition-before-exception.",
+        "lexicon": {
+          "var": "pass",
+          "ael": "watch",
+          "dren": "bridge",
+          "tor": "oath",
+          "sarn": "stone"
+        }
+      },
+      "religiousTradition": "The High Pass Oath is a set of local devotional customs among some pass communities and knightly households. It associates guardianship with public duty, shelter and the care of travellers; no miraculous protection is asserted.",
+      "rites": "Annual inspection of memorial plaques, oath renewals before the opening of major passes and communal remembrance of those lost to avalanche or bridge failure.",
+      "civicInstitutions": "Pass councils, hereditary lords, engineering colleges, watchtower captains, toll offices and elite knightly households.",
+      "lawAndKinship": "Pass rights and hereditary obligations are negotiated through charters and local courts. A lord's title does not erase the duties owed to road users and communities.",
+      "everydayLife": "Cliff fortresses, engineered bridges, narrow roads, mule trains, quarries and highland farming. Weather and bridge capacity define strategic reach.",
+      "historicalTensions": "Inherited privileges versus central reform; competing pass claims; the maintenance cost of layered defences.",
+      "sourceStatus": "A regional tradition, not a universal Avarran state church. The existing knightly and engineering institutions remain."
+    },
+    {
+      "id": "ordel",
+      "name": "Ordel River Empire",
+      "culturalIdentity": "The Three Harvests",
+      "language": "Ordelic — a river-trade language with rich vocabulary for gauge readings, landing rights, freight, flood stages, mills and grain grades.",
+      "languageSeed": {
+        "script": "Ledger hand and merchant shorthand used at weighhouses, ferries and granaries.",
+        "wordOrder": "Subject–verb–object; quantities and dates are repeated in formal cargo clauses.",
+        "lexicon": {
+          "oru": "river",
+          "neth": "grain",
+          "sela": "gauge",
+          "varen": "landing",
+          "dovar": "receipt"
+        }
+      },
+      "religiousTradition": "The Three Harvests observance is a set of agricultural and river-community rites marking sowing, first cutting and the closing of stores. It includes remembrance of floods and relief obligations; it does not claim that rivers answer prayers.",
+      "rites": "Public weighing at harvest, flood memorials, shared meals after the first safe crossing and alms collection before winter storage.",
+      "civicInstitutions": "River courts, lock and sluice authorities, mill guilds, ferry operators, weighhouses, granary councils and downstream commissioners.",
+      "lawAndKinship": "Water access, navigation rights and delivery obligations are separately recorded. An upstream promise cannot guarantee downstream delivery without measurements and operational control.",
+      "everydayLife": "Fertile floodplains, barges, bridges, fisheries, mills, timber, grain markets and lock maintenance. Flood, drought and blockades can all disrupt the food system.",
+      "historicalTensions": "Upstream authority versus downstream need; toll disputes; merchant credit; grain security and river engineering.",
+      "sourceStatus": "Expands existing Ordel water, trade and harvest themes without changing any authenticated watershed geometry."
+    },
+    {
+      "id": "skeld",
+      "name": "Skeld Maritime Empire",
+      "culturalIdentity": "The Tideward Houses",
+      "language": "Skeldic — a maritime language shaped by sounding terms, wind direction, rigging, harbour law, vessel condition and crew duty.",
+      "languageSeed": {
+        "script": "Shipboard marks, harbour tallies and a formal port register; pilot signs vary by coast.",
+        "wordOrder": "Subject–verb–object in ordinary speech; navigational commands use short fixed phrases.",
+        "lexicon": {
+          "skel": "keel",
+          "naut": "safe channel",
+          "harn": "harbour",
+          "vask": "sounding",
+          "rund": "crew share"
+        }
+      },
+      "religiousTradition": "The Tideward Houses are coastal and household observances concerned with safe return, remembrance of lost sailors, fair division of salvage and obligations to shipmates. Belief differs by island and harbour; no sea spirit or miracle is established as fact.",
+      "rites": "Harbour memorial boards, land burials for recovered sailors, shared meals before a long voyage and public reading of the names of crews lost at sea.",
+      "civicInstitutions": "Harbour courts, pilot guilds, shipwright yards, salt works, admiralty offices, island councils and the Sea-Empress's naval administration.",
+      "lawAndKinship": "Surrender, salvage, privateering, wreck claims and harbour jurisdiction are contested legal fields. A captain's warrant does not create inland sovereignty.",
+      "everydayLife": "Longships, cogs, fishing fleets, ropewalks, ship timber, salt, iron fittings, repair yards and seasonal sailing windows.",
+      "historicalTensions": "Naval authority versus island autonomy; privateering versus piracy; fleet readiness, timber supply and the rights of coastal communities.",
+      "sourceStatus": "A cultural framework for the existing Skeld archipelago; it creates no additional island settlement or ship count."
+    },
+    {
+      "id": "thornwald",
+      "name": "Thornwald Empire",
+      "culturalIdentity": "The Old Bough Customs",
+      "language": "Thornish — a woodland and coastal language with dense vocabulary for timber rights, kin groups, safe lodging, hunting boundaries and seasonal roads.",
+      "languageSeed": {
+        "script": "Carved house marks and a regional clerkly hand; oral genealogies remain important in local disputes.",
+        "wordOrder": "Subject–object–verb in older legal formulae; flexible word order in common speech.",
+        "lexicon": {
+          "thorn": "boundary grove",
+          "bryn": "guest",
+          "wold": "woodland",
+          "haeth": "hearth duty",
+          "merr": "timber right"
+        }
+      },
+      "religiousTradition": "The Old Bough customs are local household and woodland observances centred on remembrance, stewardship and hospitality. They are not a single centrally governed church and do not make forests supernatural.",
+      "rites": "Memorial trees are marked and maintained by families; harvest and timber-cutting seasons have local opening customs; burial grounds are kept outside working timber plots.",
+      "civicInstitutions": "Forest wardens, household elders, timber guilds, local courts, charcoal communities, coastal councils and noble houses.",
+      "lawAndKinship": "Thornwald Guest Right protects a recognized guest under declared terms and a responsible host. The protection is a legal and customary obligation, not magic or an unlimited guarantee of safety.",
+      "everydayLife": "Woodland roads, charcoal, timber, shipbuilding supply, heavy infantry, storm coasts and scattered settlements.",
+      "historicalTensions": "Timber rights versus naval demand; local customary law versus imperial orders; feuds, safe conduct and the cost of sheltering a rival.",
+      "sourceStatus": "Deepens the existing Thornwald Guest Right and forest identity without creating a continent-wide identical custom."
+    },
+    {
+      "id": "valedorn",
+      "name": "Valedorn Crownlands",
+      "culturalIdentity": "The Crownlands of the Lion Seat",
+      "language": "Valedorn Common — the principal language of High Court procedure and cross-realm diplomacy, with regional registers and legal forms.",
+      "languageSeed": {
+        "script": "Crown chancery hand for warrants and charters; city guilds retain their own merchant hands.",
+        "wordOrder": "Subject–verb–object, with formal instruments naming authority, scope, parties and expiry.",
+        "lexicon": {
+          "crown": "public sovereignty",
+          "seal": "authentication mark",
+          "voice": "chartered representation",
+          "writ": "scoped authority",
+          "recognition": "lawful acceptance"
+        }
+      },
+      "religiousTradition": "The Church of First Light is influential in Valedorn and holds one of the Seven Elector offices, but Valedorn remains a kingdom and does not impose one creed on every subject or constituent realm.",
+      "rites": "Coronation oaths, public memorial services, city feast days and formal readings of royal charters. Church rites and Crown law are separate acts.",
+      "civicInstitutions": "High Court, Crown Chancery, chartered-city assemblies, royal household, Seven Elector offices and the independent Church of First Light.",
+      "lawAndKinship": "Occupation of the palace, possession of seals, hereditary claim and recognition by four of the Seven Electors remain distinct legal and political questions.",
+      "everydayLife": "A dense capital, guild wards, royal stores, courts, river trade, scribes, craftsmen and competing patronage networks.",
+      "historicalTensions": "The succession crisis; city representation; the balance between royal apparatus and lawful recognition; the influence of the Church.",
+      "sourceStatus": "Valedorn remains a kingdom and the High Capital, not an eighth empire."
+    },
+    {
+      "id": "veyrmark",
+      "name": "Principality of Veyrmark",
+      "culturalIdentity": "The Silvercross Compact",
+      "language": "Veyr Cant — a commercial register used for bills, clearing instruments, safe-conduct wording and cross-border negotiation.",
+      "languageSeed": {
+        "script": "Notarial hand with standardized figures, dates, seals and duplicate-copy marks.",
+        "wordOrder": "Clause-led legal prose; party, consideration, condition and maturity must be explicit.",
+        "lexicon": {
+          "assay": "tested metal content",
+          "maturity": "date an obligation falls due",
+          "surety": "named guarantee",
+          "duplicate": "separately held copy",
+          "default": "failure to meet an obligation"
+        }
+      },
+      "religiousTradition": "Silvercross hosts several congregations and household traditions. No single realm-wide faith is established by the current record; neutral commercial status is not religious uniformity.",
+      "rites": "Merchant guild memorials, household observances and charitable relief are local rather than a single state calendar.",
+      "civicInstitutions": "Banking houses, clearing tables, notarial offices, safe-conduct authorities, commercial courts and the princely administration.",
+      "lawAndKinship": "The exact wording, custody, maturity, collateral and authority behind an instrument matter. A draft is not an authorised dispatch; an interpretation is not a signed guarantee.",
+      "everydayLife": "Assay houses, warehouses, inns, exchanges, translators, couriers and neutral meeting rooms.",
+      "historicalTensions": "Commercial neutrality under pressure; sovereign debt; clearing-house liquidity; the danger of mistaking financial influence for political sovereignty.",
+      "sourceStatus": "Does not establish a monopoly bank or a single upper banking conspiracy."
+    },
+    {
+      "id": "lumenhold",
+      "name": "Theocracy of Lumenhold",
+      "culturalIdentity": "The First Light Communion",
+      "language": "Lumen Court Latin — a formal ecclesiastical register for canon, sanctuary rulings, liturgy and theological correspondence; local vernaculars remain in use.",
+      "languageSeed": {
+        "script": "Illuminated chancery and plain parish hands; legal copies identify author, seal, custody and date.",
+        "wordOrder": "Subject–verb–object in common translation; canon formulae often place jurisdiction and exception first.",
+        "lexicon": {
+          "sanctum": "recognized sanctuary",
+          "canon": "ecclesiastical rule",
+          "almonry": "charitable store and relief office",
+          "witness": "attributed testimony",
+          "concord": "institutional agreement"
+        }
+      },
+      "religiousTradition": "The Church of First Light is the principal ecclesiastical institution of Lumenhold. The Orthodox Lantern Wing and Merciful Lantern Almoners retain different duties. Doctrine is human belief and interpretation; no supernatural mechanism is established.",
+      "rites": "Public worship, sanctuary petitions, memorial liturgies, seasonal alms and doctrinal instruction. Medical treatment and civil adjudication remain separate responsibilities.",
+      "civicInstitutions": "Pontiff-King, canonists, sanctuary officers, almoners, infirmaries, parish clergy and Church courts with defined jurisdiction.",
+      "lawAndKinship": "Sanctuary does not automatically decide guilt, create civil immunity or invalidate a separate court's lawful jurisdiction. Authority must be tested against the applicable charter.",
+      "everydayLife": "Pilgrims, clerical schools, manuscript copying, infirmaries, almonries, hostels and public charitable stores.",
+      "historicalTensions": "Doctrinal interpretation versus pastoral need; sanctuary versus civil jurisdiction; clerical authority versus the independent Elector role.",
+      "sourceStatus": "Preserves the established Church of First Light and its distinct institutional wings."
+    },
+    {
+      "id": "marcher",
+      "name": "The Marcher League",
+      "culturalIdentity": "The Chartered Marches",
+      "language": "Marcher Speech — a family of border dialects and bilingual trade registers rather than one perfectly uniform tongue.",
+      "languageSeed": {
+        "script": "Local charter hands, market tallies and military road signs vary by member community.",
+        "wordOrder": "Varies by district; formal league documents use Valedorn Common with local witnesses.",
+        "lexicon": {
+          "march": "frontier district",
+          "ward": "local duty",
+          "toll": "lawful passage payment",
+          "league": "shared compact",
+          "appeal": "request for review"
+        }
+      },
+      "religiousTradition": "Member communities maintain local congregations and household practice. The League has no established single faith or uniform religious authority.",
+      "rites": "Local harvest, muster, burial and market observances differ by chartered community.",
+      "civicInstitutions": "Member councils, marcher captains, road wardens, local courts, toll authorities and a limited league assembly.",
+      "lawAndKinship": "Shared defence or trade agreements do not erase local consent, jurisdiction or representation. A league officer cannot presume authority over a member's private land or court.",
+      "everydayLife": "Roadside markets, fortified wayhouses, toll bridges, mixed agricultural and woodland communities and border garrisons.",
+      "historicalTensions": "Common defence versus member autonomy; fair tolls; representation; the burden of hosting armies.",
+      "sourceStatus": "The League remains decentralized; no unitary empire or uniform custom is created."
+    },
+    {
+      "id": "hollow_crown",
+      "name": "Hollow Crown Citadel",
+      "culturalIdentity": "The Unsettled Northern Record",
+      "language": "No common language or settled linguistic community is authenticated for the Citadel's wider territory. Border interpreters report partial northern dialects, but attribution remains uncertain.",
+      "languageSeed": {
+        "script": "No authoritative script or standard is established.",
+        "wordOrder": "Unclassified; no grammar or lexicon is asserted.",
+        "lexicon": {}
+      },
+      "religiousTradition": "No realm-wide religious institution is established. Reports of rites, corpse-markers or supernatural claims must be treated as testimony or rumour, not objective fact.",
+      "rites": "Unknown. No mass custom, burial practice or religious office is entered as established history.",
+      "civicInstitutions": "The Citadel is a known stronghold and political entity; its present authority, population, internal factions and administrative reach remain unconfirmed.",
+      "lawAndKinship": "No general code of law or inheritance custom is authenticated. Any claim of authority must be established by direct evidence.",
+      "everydayLife": "The wider society and settlement pattern remain unresolved. Do not populate the surrounding territory by inference from the fortress alone.",
+      "historicalTensions": "Questions of current authority, the legacy of Elyrath, the Seven Seals and the meaning of the Severed Legions remain evidence-led.",
+      "sourceStatus": "This entry deliberately preserves uncertainty; Hollow Crown is not automatically a Wildling state or a renamed Free Folk society."
+    }
+  ],
+  "languages": [
+    {
+      "id": "garamic",
+      "name": "Garamic",
+      "realmId": "garam",
+      "status": "regional language seed",
+      "note": "Northern household and compact vocabulary; local Domain legal forms are separately preserved."
+    },
+    {
+      "id": "ashen_court",
+      "name": "Ashen Court Tongue",
+      "realmId": "ashen",
+      "status": "prestige and administrative language seed",
+      "note": "Scholarship, engineering and imperial administration; provincial dialects remain."
+    },
+    {
+      "id": "tengiri",
+      "name": "Tengiri",
+      "realmId": "steppe",
+      "status": "clan language seed",
+      "note": "Vowel harmony and mobile oral formulae; dialect differences reflect clan and route."
+    },
+    {
+      "id": "avarran_high",
+      "name": "Avarran High Speech",
+      "realmId": "avarran",
+      "status": "formal highland language seed",
+      "note": "Pass charters, engineering vocabulary and inherited duties."
+    },
+    {
+      "id": "ordelic",
+      "name": "Ordelic",
+      "realmId": "ordel",
+      "status": "river-trade language seed",
+      "note": "Water measurements, freight, landings, mills and receipts."
+    },
+    {
+      "id": "skeldic",
+      "name": "Skeldic",
+      "realmId": "skeld",
+      "status": "maritime language seed",
+      "note": "Soundings, rigging, tide, harbour law and crew obligations."
+    },
+    {
+      "id": "thornish",
+      "name": "Thornish",
+      "realmId": "thornwald",
+      "status": "woodland and coastal language seed",
+      "note": "Timber rights, Guest Right, kinship and seasonal roads."
+    },
+    {
+      "id": "valedorn_common",
+      "name": "Valedorn Common",
+      "realmId": "valedorn",
+      "status": "cross-realm chancery language",
+      "note": "Shared diplomatic register; not a replacement for regional languages."
+    },
+    {
+      "id": "veyr_cant",
+      "name": "Veyr Cant",
+      "realmId": "veyrmark",
+      "status": "commercial register",
+      "note": "Bills, clearing, maturity, collateral and safe-conduct."
+    },
+    {
+      "id": "lumen_court",
+      "name": "Lumen Court Latin",
+      "realmId": "lumenhold",
+      "status": "ecclesiastical register",
+      "note": "Canon, sanctuary and theological correspondence."
+    },
+    {
+      "id": "marcher_speech",
+      "name": "Marcher Speech",
+      "realmId": "marcher",
+      "status": "dialect family",
+      "note": "Member communities retain different speech and scripts."
+    }
+  ],
+  "geographicFeatures": [
+    {
+      "id": "river_whiteglass",
+      "name": "Whiteglass Run",
+      "type": "river_system",
+      "region": "Garam",
+      "role": "Snowmelt and upland water supply; seasonal crossings and ice conditions influence northern travel.",
+      "geometryStatus": "regional gazetteer name; no new coordinates assigned"
+    },
+    {
+      "id": "river_rimewater",
+      "name": "Rimewater",
+      "type": "river_system",
+      "region": "Garam",
+      "role": "Connects forest and market country with winter transport and mill sites.",
+      "geometryStatus": "regional gazetteer name; no new coordinates assigned"
+    },
+    {
+      "id": "river_greywash",
+      "name": "Greywash",
+      "type": "river_system",
+      "region": "Garamov Domain",
+      "role": "The watercourse associated with the Greybridge region; flooding and bridge repair remain local operational risks.",
+      "geometryStatus": "regional gazetteer name; must be reconciled to the existing river raster before map labelling"
+    },
+    {
+      "id": "river_crownwater",
+      "name": "Crownwater",
+      "type": "river_system",
+      "region": "Valedorn Crownlands",
+      "role": "A proposed regional name for the capital's wider water network; no new city or crossing is implied.",
+      "geometryStatus": "regional gazetteer name; no new coordinates assigned"
+    },
+    {
+      "id": "river_aurean",
+      "name": "Aurean River",
+      "type": "river_system",
+      "region": "Ashen",
+      "role": "A major administrative and freight corridor serving provincial roads and engineered crossings.",
+      "geometryStatus": "regional gazetteer name; no new coordinates assigned"
+    },
+    {
+      "id": "river_nine_arches",
+      "name": "Nine-Arches River",
+      "type": "river_system",
+      "region": "Ashen",
+      "role": "A river corridor remembered for engineered bridges and toll stations.",
+      "geometryStatus": "regional gazetteer name; no new coordinates assigned"
+    },
+    {
+      "id": "river_kharun",
+      "name": "Kharun River",
+      "type": "river_system",
+      "region": "Eastern Steppe",
+      "role": "A seasonal water route with wells and grazing approaches; access depends on flow and clan consent.",
+      "geometryStatus": "regional gazetteer name; no new coordinates assigned"
+    },
+    {
+      "id": "river_saltblue",
+      "name": "Blue Salt Run",
+      "type": "river_system",
+      "region": "Eastern Steppe",
+      "role": "A dryland watercourse whose reliable wells and seasonal reaches matter more than its mapped line.",
+      "geometryStatus": "regional gazetteer name; no new coordinates assigned"
+    },
+    {
+      "id": "river_falcons_run",
+      "name": "Falcon's Run",
+      "type": "river_system",
+      "region": "Avarra",
+      "role": "A steep highland watercourse with bridges and pass-side settlements.",
+      "geometryStatus": "regional gazetteer name; no new coordinates assigned"
+    },
+    {
+      "id": "river_highpass",
+      "name": "Highpass River",
+      "type": "river_system",
+      "region": "Avarra",
+      "role": "A pass-fed river with flood and bridge-capacity implications.",
+      "geometryStatus": "regional gazetteer name; no new coordinates assigned"
+    },
+    {
+      "id": "river_ordel",
+      "name": "Great Ordel",
+      "type": "river_system",
+      "region": "Ordel",
+      "role": "The principal river network; existing Ordel river, lock, gauge and freight canon remains authoritative.",
+      "geometryStatus": "existing region; new display name requires source reconciliation"
+    },
+    {
+      "id": "river_reedwater",
+      "name": "Reedwater",
+      "type": "river_system",
+      "region": "Ordel",
+      "role": "A lowland tributary and wetland corridor affecting fisheries, ferries and floodplain agriculture.",
+      "geometryStatus": "regional gazetteer name; no new coordinates assigned"
+    },
+    {
+      "id": "river_millrun",
+      "name": "Millrun",
+      "type": "river_system",
+      "region": "Ordel",
+      "role": "A mill and barge feeder; water rights and maintenance are locally negotiated.",
+      "geometryStatus": "regional gazetteer name; no new coordinates assigned"
+    },
+    {
+      "id": "river_tidefall",
+      "name": "Tidefall",
+      "type": "river_system",
+      "region": "Skeld",
+      "role": "An island freshwater system whose mouth and harbour access are tide-sensitive.",
+      "geometryStatus": "regional gazetteer name; no new coordinates assigned"
+    },
+    {
+      "id": "river_stormvein",
+      "name": "Stormvein",
+      "type": "river_system",
+      "region": "Skeld",
+      "role": "A steep coastal river with seasonal runoff and limited inland navigability.",
+      "geometryStatus": "regional gazetteer name; no new coordinates assigned"
+    },
+    {
+      "id": "river_thornflow",
+      "name": "Thornflow",
+      "type": "river_system",
+      "region": "Thornwald",
+      "role": "A forest river supporting mills and timber movement; felling and slope stability are connected.",
+      "geometryStatus": "regional gazetteer name; no new coordinates assigned"
+    },
+    {
+      "id": "river_blackleaf",
+      "name": "Blackleaf",
+      "type": "river_system",
+      "region": "Thornwald",
+      "role": "A woodland watercourse with wet roads and seasonal crossings.",
+      "geometryStatus": "regional gazetteer name; no new coordinates assigned"
+    },
+    {
+      "id": "river_silverstream",
+      "name": "Silverstream",
+      "type": "river_system",
+      "region": "Veyrmark",
+      "role": "A commercial water corridor around the Silvercross trading hinterland.",
+      "geometryStatus": "regional gazetteer name; no new coordinates assigned"
+    },
+    {
+      "id": "bay_ironwake",
+      "name": "Ironwake Bay",
+      "type": "bay",
+      "region": "Skeld",
+      "role": "A sheltered naval anchorage with repair, provisioning and customs significance.",
+      "geometryStatus": "regional name only; not yet drawn as shoreline geometry"
+    },
+    {
+      "id": "sound_krakens",
+      "name": "Kraken Sound",
+      "type": "sound",
+      "region": "Skeld",
+      "role": "A difficult approach whose tides, soundings and pilot knowledge shape fleet movement.",
+      "geometryStatus": "regional name only; not yet drawn as shoreline geometry"
+    },
+    {
+      "id": "strait_white_salt",
+      "name": "White Salt Strait",
+      "type": "strait",
+      "region": "Skeld and Eastern Steppe approaches",
+      "role": "A strategic passage between maritime and caravan trade spheres; jurisdiction and safe passage require separate agreements.",
+      "geometryStatus": "regional name only; exact endpoints unresolved"
+    },
+    {
+      "id": "gulf_thawmark",
+      "name": "Thawmark Gulf",
+      "type": "gulf",
+      "region": "Northern coastal waters",
+      "role": "A seasonal shipping area where ice, wind and supply timing matter.",
+      "geometryStatus": "regional name only; not yet drawn as shoreline geometry"
+    },
+    {
+      "id": "cape_blackfen",
+      "name": "Cape Blackfen",
+      "type": "cape",
+      "region": "Western Crownlands",
+      "role": "A coastal navigation reference near western commercial approaches.",
+      "geometryStatus": "regional name only; exact placement unresolved"
+    },
+    {
+      "id": "isles_crownswake",
+      "name": "Crownwake Isles",
+      "type": "island_group",
+      "region": "Skeld Archipelago",
+      "role": "A named island group for future regional map sheets; no settlement or territorial count is added.",
+      "geometryStatus": "regional name only; island polygons must follow the existing Skeld archipelago geometry"
+    }
+  ],
+  "institutions": [
+    {
+      "id": "continental_collegium",
+      "name": "The Collegium of Measures and Care",
+      "type": "loose network of independent colleges",
+      "scope": "Cross-realm scholarly, medical, engineering, surveying and translation schools.",
+      "limits": "Not celibate, not a single sovereign authority and not a monopoly on learning. Members answer to their own charters and jurisdictions; a scholar's note is not automatically a medical or legal verdict.",
+      "gameplayUse": "Research, medical capacity, road and bridge engineering, translation, archival authentication and competing professional standards."
+    },
+    {
+      "id": "lion_household_guard",
+      "name": "The Lion Household Guard",
+      "type": "Valedorn royal household guard",
+      "scope": "Protects the person and household of the lawful High Sovereign and the High Palace.",
+      "limits": "A professional guard institution, not a fixed seven-knight copy. Its authority depends on the lawful office-holder and warrant; it cannot cast Elector votes or command constituent imperial armies.",
+      "gameplayUse": "Palace security, escort duty, ceremonial guard, emergency evacuation and contested command during an interregnum."
+    },
+    {
+      "id": "frontier_watch_compacts",
+      "name": "The Frontier Watch Compacts",
+      "type": "regional frontier service traditions",
+      "scope": "Distinct local watch, signal and patrol institutions across the northern and mountain frontiers.",
+      "limits": "Not one continent-wide life-sworn order. Existing Garamov Wardens, 31 watch stations and the Black Banner retain separate establishments and legal duties.",
+      "gameplayUse": "Patrol readiness, warning time, watch rotation, signal quality and local frontier jurisdiction."
+    },
+    {
+      "id": "harbour_courts",
+      "name": "The Harbour Courts",
+      "type": "regional maritime jurisdictions",
+      "scope": "Port, pilotage, salvage, crew wage, wreck, privateering and surrender disputes.",
+      "limits": "No single court controls every coast. Port jurisdiction cannot create inland sovereignty.",
+      "gameplayUse": "Port access, convoy papers, salvage, blockade, piracy and privateering decisions."
+    }
+  ],
+  "legalCustoms": [
+    {
+      "id": "thornwald_guest_right",
+      "name": "Thornwald Guest Right",
+      "scope": "A recognized guest under declared terms receives protection from the responsible host for the stated duration.",
+      "limits": "The host must be identified; scope and expiry are recorded; it is custom and law, not invulnerability. It does not erase a separate lawful warrant outside the protected terms."
+    },
+    {
+      "id": "trial_of_arms",
+      "name": "Trial of Arms",
+      "scope": "A jurisdiction may recognize a tightly limited combat contest as a procedural form in a specified class of legal dispute.",
+      "limits": "It is not a truth detector, does not prove factual innocence, and cannot be assumed valid across the continent. Use requires a verified local charter, proper court and defined appeal rules."
+    },
+    {
+      "id": "marriage_instruments",
+      "name": "Marriage and Household Instruments",
+      "scope": "Marriage contracts can define property, dowry, residence, guardianship, alliance obligations and the rights of children.",
+      "limits": "Marriage does not guarantee affection, political loyalty or automatic inheritance. Consent, jurisdiction and enforceable wording remain separate questions."
+    },
+    {
+      "id": "acknowledgement_and_legitimacy",
+      "name": "Acknowledgement and Legitimacy",
+      "scope": "Acknowledgement records parentage; legitimization is a distinct legal act; inheritance order depends on applicable law and authenticated instruments.",
+      "limits": "Darian's acknowledged status and Serella's established heir position remain unchanged unless a separate lawful High Court act is established."
+    },
+    {
+      "id": "fosterage_and_wardship",
+      "name": "Fosterage and Diplomatic Wardship",
+      "scope": "A child may be fostered by agreement for education, alliance or protection; a political hostage is held under a distinct coercive arrangement.",
+      "limits": "Do not conflate Edran Sarven's established fosterage with hostage custody. The terms, guardians, consent, return conditions and legal status must be recorded."
+    }
+  ],
+  "maritimeDoctrine": {
+    "vesselTypes": [
+      {
+        "id": "coastal_longship",
+        "name": "Coastal longship",
+        "role": "Fast patrol, boarding and shallow-water movement.",
+        "limits": "Limited cargo and endurance; vulnerable to prolonged heavy weather."
+      },
+      {
+        "id": "merchant_cog",
+        "name": "Merchant cog",
+        "role": "Bulk cargo, grain, timber and long-distance trade.",
+        "limits": "Slower to manoeuvre and needs secure harbour or convoy protection."
+      },
+      {
+        "id": "oared_galley",
+        "name": "Oared war galley",
+        "role": "Harbour assault, controlled coastal combat and boarding support.",
+        "limits": "Crew- and supply-intensive; range and seaworthiness are seasonal."
+      },
+      {
+        "id": "armed_escort",
+        "name": "Armed escort",
+        "role": "Convoy protection, patrol and anti-piracy duty.",
+        "limits": "A limited escort cannot guarantee a whole sea lane is safe."
+      }
+    ],
+    "combatFactors": [
+      "crew condition",
+      "hull integrity",
+      "weather and visibility",
+      "pilot knowledge and soundings",
+      "provisions and fresh water",
+      "harbour access",
+      "wind and current",
+      "commander experience",
+      "boarding equipment and missile stores"
+    ],
+    "legalDistinctions": [
+      "state naval action",
+      "privateering under a valid commission",
+      "piracy without lawful authority",
+      "salvage",
+      "wrecking",
+      "surrender and ransom"
+    ],
+    "rule": "Naval outcomes must use existing Skeld geography and real ship, crew, weather, route and port constraints. This catalogue does not create a fleet, ship count, port or battle result."
+  },
+  "frontierScenario": {
+    "id": "northern_displacement",
+    "title": "The Northern Displacement",
+    "status": "sandbox scenario seed; not a pre-Day-1 historical event and not automatically active",
+    "premise": "An isolated northern population may move south after a sequence of crop failures, local conflict, trade interruption and severe winter. Refugees include families, traders, veterans, local guides and potentially armed groups; they are not a single uniform faction.",
+    "possiblePressures": [
+      "sanctuary and admission policy",
+      "grain and fuel allocation",
+      "quarantine and disease assessment",
+      "local employment and housing",
+      "border inspection and safe conduct",
+      "merchant price changes",
+      "armed escort and disarmament",
+      "rumours, false testimony and genuine security threats"
+    ],
+    "supernaturalRule": "Corpse-walking and similar claims remain rumour, mistaken identification, staged intimidation or deliberate deception. No undead or supernatural threat exists.",
+    "activationRule": "Requires a player- or world-simulation trigger with named source evidence, origin, scale, route and affected settlements. No historical fact, population total, battle or leader is preselected."
+  },
+  "smallfolkAndCivicLife": {
+    "occupations": [
+      "farmers and tenants",
+      "millers and carriers",
+      "miners and smelters",
+      "guild artisans and apprentices",
+      "merchants and factors",
+      "innkeepers and ferry keepers",
+      "healers and almoners",
+      "teachers and clerks",
+      "fishers and shipwrights",
+      "roadwrights and watch families"
+    ],
+    "pressureChannels": [
+      "grain and fuel prices",
+      "wages and employment",
+      "tax assessment",
+      "road and ferry access",
+      "military requisition",
+      "quarantine and disease",
+      "local justice",
+      "guild and market restrictions",
+      "war displacement"
+    ],
+    "rule": "Civic pressure must emerge from recorded local conditions and player actions. Do not invent universal public opinion scores or treat a riot, rumour or petition as proof of a conspiracy."
+  },
+  "ballads": [
+    {
+      "id": "winter_accounts",
+      "title": "The Winter Accounts",
+      "tradition": "Garam",
+      "use": "A household remembrance song about stores, neighbours and the cost of a closed pass.",
+      "status": "original in-world ballad title; no melody asserted"
+    },
+    {
+      "id": "the_bridge_kept",
+      "title": "The Bridge That Kept",
+      "tradition": "Ordel",
+      "use": "A work song used by bridge and lock crews, with verses changed after floods and repairs.",
+      "status": "original in-world ballad title; no melody asserted"
+    },
+    {
+      "id": "salt_in_the_rope",
+      "title": "Salt in the Rope",
+      "tradition": "Skeld",
+      "use": "A sailors' song about crew shares, weather and the obligation to return for the missing.",
+      "status": "original in-world sea song title; no melody asserted"
+    },
+    {
+      "id": "the_guest_at_dusk",
+      "title": "The Guest at Dusk",
+      "tradition": "Thornwald",
+      "use": "A story-ballad about the obligations and danger of sheltering a rival under Guest Right.",
+      "status": "original in-world ballad title; no melody asserted"
+    },
+    {
+      "id": "four_seals",
+      "title": "The Four Seals",
+      "tradition": "Valedorn",
+      "use": "A political street song about lawful recognition, written in competing versions by rival city wards.",
+      "status": "original in-world political ballad title; no melody asserted"
+    },
+    {
+      "id": "road_to_silvercross",
+      "title": "The Road to Silvercross",
+      "tradition": "Veyrmark",
+      "use": "A merchant's travelling song about debt, safe-conduct and a promise that must be written precisely.",
+      "status": "original in-world ballad title; no melody asserted"
+    }
+  ],
+  "minorHouses": [
+    {
+      "id": "house_varnholt",
+      "name": "House Varnholt",
+      "realmId": "garam",
+      "rank": "minor northern house",
+      "words": "Keep the Hearth, Keep the Word.",
+      "arms": "A white gate above a dark red field.",
+      "seatStatus": "not yet assigned to a mapped settlement",
+      "limits": "No registered character, land grant, army or political office is created by this heraldic reference."
+    },
+    {
+      "id": "house_qorvash",
+      "name": "House Qorvash",
+      "realmId": "ashen",
+      "rank": "minor provincial house",
+      "words": "Measure Before Command.",
+      "arms": "A bronze balance beneath a black quill.",
+      "seatStatus": "not yet assigned to a mapped settlement",
+      "limits": "No registered character, land grant, army or political office is created by this heraldic reference."
+    },
+    {
+      "id": "clan_oryk",
+      "name": "Clan Oryk",
+      "realmId": "steppe",
+      "rank": "steppe clan",
+      "words": "Water Is Shared, Word Is Kept.",
+      "arms": "Three blue strokes above a horse-head mark.",
+      "seatStatus": "mobile; no permanent settlement assigned",
+      "limits": "A clan is not a landed House and receives no automatic army or vote."
+    },
+    {
+      "id": "house_sarnai",
+      "name": "House Sarnai",
+      "realmId": "avarran",
+      "rank": "minor pass-holding house",
+      "words": "The Pass Is Not Ours Alone.",
+      "arms": "A silver falcon over a split grey ridge.",
+      "seatStatus": "not yet assigned to a mapped settlement",
+      "limits": "No registered character, pass grant or garrison is created by this heraldic reference."
+    },
+    {
+      "id": "house_haveron",
+      "name": "House Haveron",
+      "realmId": "ordel",
+      "rank": "minor river gentry",
+      "words": "Count What Arrives.",
+      "arms": "A green reed over a gold measure-line.",
+      "seatStatus": "not yet assigned to a mapped settlement",
+      "limits": "No river right, lock, town, character or trade monopoly is created."
+    },
+    {
+      "id": "house_skeldvar",
+      "name": "House Skeldvar",
+      "realmId": "skeld",
+      "rank": "minor maritime house",
+      "words": "Soundings Before Sails.",
+      "arms": "A black keel beneath a pale starboard lantern.",
+      "seatStatus": "not yet assigned to a mapped island",
+      "limits": "No ship count, island polygon, harbour or admiralty office is created."
+    },
+    {
+      "id": "house_briarholt",
+      "name": "House Briarholt",
+      "realmId": "thornwald",
+      "rank": "minor woodland house",
+      "words": "Shelter Has Its Price.",
+      "arms": "A silver branch across a dark green field.",
+      "seatStatus": "not yet assigned to a mapped settlement",
+      "limits": "No forest estate, Guest Right jurisdiction or registered character is created."
+    }
+  ],
+  "bankingAndCredit": {
+    "title": "Competing Credit Houses and the Price of Trust",
+    "institutions": "Veyrmark's assay houses, clearing tables, notarial offices and independent banking families coexist with regional merchants, lenders and sovereign treasuries. Albrecht Silvermint's lawful banking practice remains distinct from Severic Nhal's shadow-credit methods.",
+    "instruments": [
+      "bills of exchange",
+      "promissory notes",
+      "secured advances",
+      "merchant-factor credit",
+      "cargo insurance and risk-sharing",
+      "sovereign obligations with recorded maturity"
+    ],
+    "gameplayRules": [
+      "A draft is not a signed guarantee.",
+      "A lender's offer is not a delivered advance.",
+      "Collateral must be named, valued and legally reachable.",
+      "A default changes reputation and future liquidity; it does not automatically transfer sovereignty.",
+      "Different notes held by the same buyer are not separate creditors.",
+      "A clearing-house failure may affect unrelated merchants without proving a conspiracy."
+    ],
+    "guardrails": "Do not invent a single bank monopoly, a hidden upper banking hierarchy, an unrecorded creditor or a new Domain sovereign debt. Preserve the opening fiscal and credit baselines."
+  },
+  "intelligenceAndEvidence": {
+    "title": "Human Intelligence and the Discipline of Evidence",
+    "sources": [
+      "adult merchants and carriers",
+      "clerks and notaries",
+      "household staff and stewards",
+      "pilots, guides and road wardens",
+      "prisoners and returned envoys",
+      "documents held by independent custodians"
+    ],
+    "rules": [
+      "A source has a position, access, motive and exposure risk.",
+      "Direct observation, hearsay, interpretation and forged material remain distinct.",
+      "Two copies from the same originating hand are not independent witnesses.",
+      "Rumour can change behaviour before it is verified, but never becomes fact by repetition.",
+      "False identity requires a material opportunity, not magical disguise.",
+      "Children are not an institutional spy corps; protect minors from intelligence recruitment."
+    ],
+    "gameplayUse": "Existing Odran Voss intelligence, the epistemic ledger and party rumours remain authoritative systems. This framework gives story and UI authors a shared method for source quality and counter-intelligence.",
+    "guardrails": "No omniscient spy network, universal secret master, automatic NPC knowledge or replacement for the existing epistemic separation model."
+  },
+  "publicHealthAndRecovery": {
+    "title": "Disease, Quarantine and the Work of Recovery",
+    "carePrinciples": [
+      "clean water and waste management",
+      "ventilation and separation of sick quarters",
+      "clinical observation and attributed medical records",
+      "medicine, food, fuel and trained caregivers",
+      "quarantine with stated authority, scope, review and expiry",
+      "recovery time, disability and return-to-work limits"
+    ],
+    "outbreakRules": [
+      "An outbreak is not active until a source, location, exposure path and observed symptoms are established.",
+      "Exposure, incubation, illness, treatment, recovery and death are distinct states.",
+      "A physician may state uncertainty; no diagnosis guarantees a result.",
+      "Quarantine has real costs to households, trade, garrisons and food supply.",
+      "Religious alms and sanctuary duties do not replace clinical care or civil authority."
+    ],
+    "gameplayUse": "Future outbreaks should use the existing settlement, economy, party and medical roles. No outbreak, casualty total or quarantine is created by this reference entry.",
+    "guardrails": "No supernatural disease, guaranteed cure, invented outbreak at Campaign Day 1 or use of illness as gratuitous shock."
+  },
+  "warAndOccupation": {
+    "title": "Surrender, Occupation and Reconstruction",
+    "stages": [
+      "field engagement resolved",
+      "fortress or crossing captured",
+      "roads and supply corridors secured",
+      "local authority's surrender terms authenticated",
+      "prisoners and hostages registered separately",
+      "temporary occupation administration funded",
+      "food, health, labour and market continuity restored",
+      "local court and civil responsibilities re-established",
+      "withdrawal or lawful settlement recorded"
+    ],
+    "principles": [
+      "A victory is not territorial control.",
+      "An occupying commander does not acquire lawful title merely by holding a castle.",
+      "Occupation requires troops, pay, supply, interpreters, local cooperation and time.",
+      "Civil requisitions must be recorded and compensated where the law requires.",
+      "Prisoner status, ransom, trial, release and hostage status are different legal categories.",
+      "A garrison cannot replace the institutions needed to govern a region."
+    ],
+    "gameplayUse": "Use existing battles, siege, settlement, economy, party, diplomacy and Chronicle systems; outcomes must be player-directed and physically/logistically supportable.",
+    "guardrails": "Do not script a predetermined post-Day-1 campaign, alter the Domain's protected jurisdiction or create unrecorded troop totals."
+  },
+  "legitimacyAndPublicConfidence": {
+    "title": "Legitimacy, Confidence and the Cost of Rule",
+    "distinctMeasures": [
+      {
+        "id": "lawful_title",
+        "label": "Lawful title",
+        "meaning": "Whether the applicable law and authenticated instruments recognize the claimant's right to hold office."
+      },
+      {
+        "id": "popular_trust",
+        "label": "Popular trust",
+        "meaning": "Whether ordinary households believe the administration acts credibly and fairly."
+      },
+      {
+        "id": "noble_support",
+        "label": "Noble support",
+        "meaning": "Whether influential houses will cooperate, contribute or recognize the ruler."
+      },
+      {
+        "id": "military_confidence",
+        "label": "Military confidence",
+        "meaning": "Whether soldiers believe orders, payroll, command and supply are dependable."
+      },
+      {
+        "id": "religious_standing",
+        "label": "Religious standing",
+        "meaning": "Whether relevant religious institutions recognize or oppose a policy or office."
+      },
+      {
+        "id": "economic_confidence",
+        "label": "Economic confidence",
+        "meaning": "Whether merchants, workers and lenders trust obligations, money and administration."
+      },
+      {
+        "id": "fear",
+        "label": "Fear",
+        "meaning": "Compliance produced by expected punishment; it is not consent or legitimacy."
+      }
+    ],
+    "rules": "These dimensions are different and must not be silently collapsed into one reputation score. A petition is not an Elector vote, control of the palace is not lawful recognition, and fear is not support.",
+    "guardrails": "The High Throne still requires four of the Seven Electors. This reference does not assign new campaign scores or pledges."
+  },
+  "historicalMemory": {
+    "title": "The Many Voices of the Historical Record",
+    "traditions": [
+      "court chancery chronicles",
+      "temple and almonry registers",
+      "merchant and guild books",
+      "military muster and pay rolls",
+      "family genealogies and household memorials",
+      "port logs, soundings and shipyard accounts",
+      "village testimony and oral memory"
+    ],
+    "editorialRules": [
+      "A narrator sees only what they witness, receive or can credibly infer.",
+      "A sincere recollection may be mistaken without being a lie.",
+      "An official register may omit a cost without making the omitted event unreal.",
+      "Different regions may interpret the same war through different institutional interests.",
+      "Authentication, provenance, copy history and bias remain visible in the Royal Archive."
+    ],
+    "gameplayUse": "Supports in-world encyclopedia entries and limited-perspective historical writing while the existing Royal Archive remains the source-linked record system.",
+    "guardrails": "No omniscient narrator may silently overwrite authenticated canon; disputed history remains disputed."
+  }
+}

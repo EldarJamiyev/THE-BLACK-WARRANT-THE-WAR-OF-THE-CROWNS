@@ -703,6 +703,208 @@ func _build_realm_almanac_view(vb: VBoxContainer) -> void:
 		UITokens.style_mono_label(source_lbl, 9, UITokens.INK_MUTED)
 		body.add_child(source_lbl)
 
+		var cultural: Dictionary = _find_civilization_realm(str(realm.get("id", "")))
+		if not cultural.is_empty():
+			_add_atlas_detail(body, "LANGUAGE & SCRIPT", str(cultural.get("language", "")))
+			_add_atlas_detail(body, "RITES, BURIAL & MEMORY", str(cultural.get("rites", "")))
+			_add_atlas_detail(body, "LAW, HOUSEHOLD & INHERITANCE", str(cultural.get("lawAndKinship", "")))
+			_add_atlas_detail(body, "HISTORICAL PRESSURES", str(cultural.get("historicalTensions", "")))
+
+	_append_atlas_registers(list_vb)
+
+func _find_civilization_realm(realm_id: String) -> Dictionary:
+	for realm_v: Variant in Vault.civilization_atlas.get("realms", []) as Array:
+		if typeof(realm_v) != TYPE_DICTIONARY:
+			continue
+		var realm: Dictionary = realm_v as Dictionary
+		if str(realm.get("id", "")) == realm_id:
+			return realm
+	return {}
+
+func _add_atlas_detail(parent: VBoxContainer, heading: String, detail: String) -> void:
+	if detail.strip_edges().is_empty():
+		return
+	var lbl := Label.new()
+	lbl.text = "%s\n%s" % [heading, detail]
+	lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
+	UITokens.style_serif_label(lbl, 11, UITokens.INK_DARK)
+	parent.add_child(lbl)
+
+func _append_atlas_registers(parent: VBoxContainer) -> void:
+	var atlas: Dictionary = Vault.civilization_atlas
+	var calendar: Dictionary = atlas.get("calendar", {}) as Dictionary
+	var month_names: Array = calendar.get("months", []) as Array
+	var calendar_hdr := SectionHeader.new()
+	parent.add_child(calendar_hdr)
+	calendar_hdr.configure("CAMPAIGN RECKONING", "RELATIVE SIMULATION CALENDAR · NO ABSOLUTE HISTORICAL YEAR ASSIGNED", false)
+	var calendar_lbl := Label.new()
+	calendar_lbl.text = "%d-day campaign year · four %d-day seasons · %d named months and one intercalary day. Opening: %s %d · %s · %02d:00. The campaign clock does not rewrite historical dates, birthdays or pre-opening regnal years." % [
+		int(calendar.get("daysPerYear", 365)),
+		int(calendar.get("daysPerSeason", 91)),
+		month_names.size(),
+		str((calendar.get("openingDate", {}) as Dictionary).get("month", "Redleaf")),
+		int((calendar.get("openingDate", {}) as Dictionary).get("day", 1)),
+		str((calendar.get("openingDate", {}) as Dictionary).get("season", "Late Autumn")),
+		int((calendar.get("openingDate", {}) as Dictionary).get("hour", 6))
+	]
+	calendar_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
+	UITokens.style_serif_label(calendar_lbl, 11, UITokens.INK_DARK, true)
+	parent.add_child(calendar_lbl)
+
+	var geography: Array = atlas.get("geographicFeatures", []) as Array
+	var geo_hdr := SectionHeader.new()
+	parent.add_child(geo_hdr)
+	geo_hdr.configure("NAMED WATERWAYS & COASTAL FEATURES", "%d REGIONAL GAZETTEER ENTRIES · NO UNSURVEYED COORDINATES OR ROUTES CREATED" % geography.size(), false)
+	for feature_v: Variant in geography:
+		if typeof(feature_v) != TYPE_DICTIONARY:
+			continue
+		var feature: Dictionary = feature_v as Dictionary
+		var label := Label.new()
+		label.text = "%s · %s / %s\n%s\n%s" % [
+			str(feature.get("name", "Unnamed feature")).to_upper(),
+			str(feature.get("type", "feature")).replace("_", " ").to_upper(),
+			str(feature.get("region", "region not recorded")),
+			str(feature.get("role", "")),
+			str(feature.get("geometryStatus", "No coordinate status recorded."))
+		]
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD
+		UITokens.style_serif_label(label, 11, UITokens.INK_DARK)
+		parent.add_child(label)
+
+	var languages: Array = atlas.get("languages", []) as Array
+	var language_hdr := SectionHeader.new()
+	parent.add_child(language_hdr)
+	language_hdr.configure("LANGUAGES, DIALECTS & SCRIBAL REGISTERS", "%d DISTINCT LANGUAGE SEEDS · TRANSLATION UNCERTAINTY RETAINED" % languages.size(), false)
+	for language_v: Variant in languages:
+		if typeof(language_v) != TYPE_DICTIONARY:
+			continue
+		var language: Dictionary = language_v as Dictionary
+		_add_atlas_detail(parent, str(language.get("name", "Uncatalogued tongue")) + " · " + str(language.get("status", "")), str(language.get("note", "")))
+
+	var civic: Dictionary = atlas.get("smallfolkAndCivicLife", {}) as Dictionary
+	var civic_hdr := SectionHeader.new()
+	parent.add_child(civic_hdr)
+	civic_hdr.configure("SMALLFOLK, GUILDS & THE LIFE OF SETTLEMENTS", "CIVIC PRESSURES ARE GROUNDED IN LOCAL CONDITIONS · NO DEFAULT PUBLIC-OPINION SCORE", false)
+	_add_atlas_detail(parent, "OCCUPATIONS", str(civic.get("occupations", [])))
+	_add_atlas_detail(parent, "PRESSURE CHANNELS", str(civic.get("pressureChannels", [])))
+	_add_atlas_detail(parent, "SIMULATION RULE", str(civic.get("rule", "")))
+
+	var maritime: Dictionary = atlas.get("maritimeDoctrine", {}) as Dictionary
+	var maritime_hdr := SectionHeader.new()
+	parent.add_child(maritime_hdr)
+	maritime_hdr.configure("SKELD & THE MARITIME REALMS · SEA LAW AND FLEETS", "VESSEL CLASSES, HARBOUR JURISDICTION & PHYSICAL NAVAL LIMITS", false)
+	for vessel_v: Variant in maritime.get("vesselTypes", []) as Array:
+		if typeof(vessel_v) != TYPE_DICTIONARY:
+			continue
+		var vessel: Dictionary = vessel_v as Dictionary
+		_add_atlas_detail(parent, str(vessel.get("name", "Vessel")) + " · " + str(vessel.get("role", "")), str(vessel.get("limits", "")))
+	_add_atlas_detail(parent, "NAVAL COMBAT FACTORS", str(maritime.get("combatFactors", [])))
+	_add_atlas_detail(parent, "MARITIME LEGAL DISTINCTIONS", str(maritime.get("legalDistinctions", [])))
+	_add_atlas_detail(parent, "NAVAL GEOGRAPHY RULE", str(maritime.get("rule", "")))
+
+	var institutions: Array = atlas.get("institutions", []) as Array
+	var inst_hdr := SectionHeader.new()
+	parent.add_child(inst_hdr)
+	inst_hdr.configure("SCHOLARLY, CIVIC & HOUSEHOLD INSTITUTIONS", "%d SOURCE-BOUNDED INSTITUTIONAL ENTRIES" % institutions.size(), false)
+	for institution_v: Variant in institutions:
+		if typeof(institution_v) != TYPE_DICTIONARY:
+			continue
+		var institution: Dictionary = institution_v as Dictionary
+		_add_atlas_detail(parent, str(institution.get("name", "Institution")) + " · " + str(institution.get("type", "")), str(institution.get("scope", "")) + " LIMIT: " + str(institution.get("limits", "")) + " GAMEPLAY: " + str(institution.get("gameplayUse", "")))
+
+	var laws: Array = atlas.get("legalCustoms", []) as Array
+	var law_hdr := SectionHeader.new()
+	parent.add_child(law_hdr)
+	law_hdr.configure("MARRIAGE, GUEST RIGHT & LEGAL CUSTOMS", "%d CUSTOMS WITH EXPLICIT JURISDICTIONAL LIMITS" % laws.size(), false)
+	for law_v: Variant in laws:
+		if typeof(law_v) != TYPE_DICTIONARY:
+			continue
+		var law: Dictionary = law_v as Dictionary
+		_add_atlas_detail(parent, str(law.get("name", "Custom")), str(law.get("scope", "")) + " LIMIT: " + str(law.get("limits", "")))
+
+	var houses: Array = atlas.get("minorHouses", []) as Array
+	var houses_hdr := SectionHeader.new()
+	parent.add_child(houses_hdr)
+	houses_hdr.configure("MINOR HOUSES & HERALDRY", "%d HOUSE OR CLAN REFERENCES · NO UNREGISTERED SEATS OR TROOPS" % houses.size(), false)
+	for house_v: Variant in houses:
+		if typeof(house_v) != TYPE_DICTIONARY:
+			continue
+		var house: Dictionary = house_v as Dictionary
+		_add_atlas_detail(parent, str(house.get("name", "House")) + " · " + str(house.get("rank", "")), "Words: " + str(house.get("words", "")) + " Arms: " + str(house.get("arms", "")) + " Seat: " + str(house.get("seatStatus", "")) + " " + str(house.get("limits", "")))
+
+	var ballads: Array = atlas.get("ballads", []) as Array
+	var songs_hdr := SectionHeader.new()
+	parent.add_child(songs_hdr)
+	songs_hdr.configure("BALLADS & THE MEMORY OF THE REALMS", "%d ORIGINAL IN-WORLD SONG TRADITIONS · NO EXISTING MUSIC FILES REPLACED" % ballads.size(), false)
+	for ballad_v: Variant in ballads:
+		if typeof(ballad_v) != TYPE_DICTIONARY:
+			continue
+		var ballad: Dictionary = ballad_v as Dictionary
+		_add_atlas_detail(parent, str(ballad.get("title", "Ballad")) + " · " + str(ballad.get("tradition", "")), str(ballad.get("use", "")) + " " + str(ballad.get("status", "")))
+
+	var banking: Dictionary = atlas.get("bankingAndCredit", {}) as Dictionary
+	var banking_hdr := SectionHeader.new()
+	parent.add_child(banking_hdr)
+	banking_hdr.configure("BANKING HOUSES, CREDIT & SOVEREIGN DEBT", "COMPETING INSTITUTIONS · NO CONTINENT-WIDE MONOPOLY", false)
+	_add_atlas_detail(parent, str(banking.get("title", "Banking and Credit")), str(banking.get("institutions", "")))
+	_add_atlas_detail(parent, "RECORDED INSTRUMENTS", str(banking.get("instruments", [])))
+	_add_atlas_detail(parent, "CREDIT RULES", str(banking.get("gameplayRules", [])))
+	_add_atlas_detail(parent, "FISCAL GUARDRAILS", str(banking.get("guardrails", "")))
+
+	var intelligence: Dictionary = atlas.get("intelligenceAndEvidence", {}) as Dictionary
+	var intelligence_hdr := SectionHeader.new()
+	parent.add_child(intelligence_hdr)
+	intelligence_hdr.configure("HUMAN INTELLIGENCE & EVIDENCE", "SOURCE ACCESS, MOTIVE, EXPOSURE AND INDEPENDENT CUSTODY", false)
+	_add_atlas_detail(parent, str(intelligence.get("title", "Intelligence and Evidence")), str(intelligence.get("sources", [])))
+	_add_atlas_detail(parent, "EVIDENCE RULES", str(intelligence.get("rules", [])))
+	_add_atlas_detail(parent, "EXISTING GAMEPLAY", str(intelligence.get("gameplayUse", "")))
+	_add_atlas_detail(parent, "INTELLIGENCE GUARDRAILS", str(intelligence.get("guardrails", "")))
+
+	var health: Dictionary = atlas.get("publicHealthAndRecovery", {}) as Dictionary
+	var health_hdr := SectionHeader.new()
+	parent.add_child(health_hdr)
+	health_hdr.configure("MEDICINE, DISEASE & QUARANTINE", "PUBLIC HEALTH REFERENCE · NO OUTBREAK IS AUTOMATICALLY ACTIVE", false)
+	_add_atlas_detail(parent, str(health.get("title", "Public Health")), str(health.get("carePrinciples", [])))
+	_add_atlas_detail(parent, "OUTBREAK RULES", str(health.get("outbreakRules", [])))
+	_add_atlas_detail(parent, "GAMEPLAY BOUNDARY", str(health.get("gameplayUse", "")))
+	_add_atlas_detail(parent, "MEDICAL GUARDRAILS", str(health.get("guardrails", "")))
+
+	var occupation: Dictionary = atlas.get("warAndOccupation", {}) as Dictionary
+	var occupation_hdr := SectionHeader.new()
+	parent.add_child(occupation_hdr)
+	occupation_hdr.configure("WAR, SURRENDER & OCCUPATION", "VICTORY IS NOT THE SAME AS LAWFUL TERRITORIAL CONTROL", false)
+	_add_atlas_detail(parent, str(occupation.get("title", "Occupation")), str(occupation.get("stages", [])))
+	_add_atlas_detail(parent, "ADMINISTRATION PRINCIPLES", str(occupation.get("principles", [])))
+	_add_atlas_detail(parent, "GAMEPLAY INTEGRATION", str(occupation.get("gameplayUse", "")))
+	_add_atlas_detail(parent, "OCCUPATION GUARDRAILS", str(occupation.get("guardrails", "")))
+
+	var legitimacy: Dictionary = atlas.get("legitimacyAndPublicConfidence", {}) as Dictionary
+	var legitimacy_hdr := SectionHeader.new()
+	parent.add_child(legitimacy_hdr)
+	legitimacy_hdr.configure("LEGITIMACY & PUBLIC CONFIDENCE", "LAWFUL TITLE, CONSENT, SUPPORT AND FEAR ARE DISTINCT", false)
+	for measure_v: Variant in legitimacy.get("distinctMeasures", []) as Array:
+		if typeof(measure_v) != TYPE_DICTIONARY:
+			continue
+		var measure: Dictionary = measure_v as Dictionary
+		_add_atlas_detail(parent, str(measure.get("label", "Measure")), str(measure.get("meaning", "")))
+	_add_atlas_detail(parent, "POLITICAL RULES", str(legitimacy.get("rules", "")))
+	_add_atlas_detail(parent, "SUCCESSION GUARDRAILS", str(legitimacy.get("guardrails", "")))
+
+	var history: Dictionary = atlas.get("historicalMemory", {}) as Dictionary
+	var history_hdr := SectionHeader.new()
+	parent.add_child(history_hdr)
+	history_hdr.configure("HISTORICAL ENCYCLOPEDIA & COMPETING ACCOUNTS", "LIMITED VIEWPOINTS · PROVENANCE · DISPUTED INTERPRETATION", false)
+	_add_atlas_detail(parent, str(history.get("title", "Historical Memory")), str(history.get("traditions", [])))
+	_add_atlas_detail(parent, "EDITORIAL RULES", str(history.get("editorialRules", [])))
+	_add_atlas_detail(parent, "ARCHIVE RELATIONSHIP", str(history.get("gameplayUse", "")))
+	_add_atlas_detail(parent, "HISTORICAL GUARDRAIL", str(history.get("guardrails", "")))
+
+	var frontier: Dictionary = atlas.get("frontierScenario", {}) as Dictionary
+	var frontier_hdr := SectionHeader.new()
+	parent.add_child(frontier_hdr)
+	frontier_hdr.configure(str(frontier.get("title", "Northern Frontier Scenario")).to_upper(), str(frontier.get("status", "Unclassified")), false)
+	_add_atlas_detail(parent, "SCENARIO PREMISE", str(frontier.get("premise", "")) + " PRESSURES: " + str(frontier.get("possiblePressures", [])) + " SUPERNATURAL RULE: " + str(frontier.get("supernaturalRule", "")) + " ACTIVATION: " + str(frontier.get("activationRule", "")))
+
 func _clear() -> void:
 	for c: Node in _content_box.get_children():
 		c.queue_free()
