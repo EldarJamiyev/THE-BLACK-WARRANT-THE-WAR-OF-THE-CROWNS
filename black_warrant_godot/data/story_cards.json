@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "total": 1111,
+  "total": 1130,
   "cards": [
     {
       "id": 1,
@@ -13591,6 +13591,332 @@
       ],
       "locationIds": [],
       "recordKind": "historical-biography",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1111",
+      "tier": "extended",
+      "title": "Campaign Reckoning — The Relative Year",
+      "type": "Calendar and Timekeeping",
+      "keys": "Campaign Reckoning — The Relative Year Calendar and Timekeeping",
+      "entry": "The Campaign Reckoning (CR) is a relative game calendar anchored at Campaign Day 1 · Late Autumn · 06:00. Its existing simulation scale is 84 days per campaign year, divided into twelve named seven-day periods: Redleaf, Longdusk, Deepfrost, Snowhold, Thawwake, Seedtime, Greenrise, Highsun, Hayfall, Grainwane, Leafturn and Nightturn. CR 1, Redleaf 1 is the opening campaign date. This is not an absolute historical year, does not assign pre-opening dates or birthdays, and does not override local weather. The game continues to show Campaign Day alongside the relative date. Ages continue to follow the existing DynastyManager simulation clock; no additional age rule is created.",
+      "entityIds": [],
+      "locationIds": [
+        "blackthorne_keep"
+      ],
+      "recordKind": "institutional-reference",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1112",
+      "tier": "extended",
+      "title": "The Rivers and Waters of the Thirteen Polities",
+      "type": "Geographic Gazetteer",
+      "keys": "The Rivers and Waters of the Thirteen Polities Geographic Gazetteer",
+      "entry": "The Living Atlas introduces regional names for eighteen river systems and six additional bays, sounds, straits, capes and island references. The names provide a consistent geographic vocabulary for regional history, trade and future cartography. They are not coordinates, new settlements, legal boundaries or route edges. Where the existing river raster does not yet identify an individual curve with an authenticated name, the feature remains a regional gazetteer reference until geometry can be reconciled. The Great Garamov Survey and existing 565 km Domain boundary remain authoritative.",
+      "entityIds": [],
+      "locationIds": [],
+      "recordKind": "geographic-reference",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1113",
+      "tier": "extended",
+      "title": "Seven Empires, Seven Religious Traditions",
+      "type": "Religious and Cultural Institutions",
+      "keys": "Seven Empires, Seven Religious Traditions Religious and Cultural Institutions",
+      "entry": "The Living Atlas records the Hearthward Observances in Garam; the Concord of the Measured Lamp among some Ashen scholarly communities; the Sky-and-Water Covenant among some Steppe clans; the High Pass Oath customs in Avarra; the Three Harvests observances in Ordel; the Tideward Houses of Skeld; and the Old Bough customs in Thornwald. These are human beliefs, rites and institutions. Local congregations differ; none establishes magic, miracles or supernatural intervention. The Church of First Light remains the principal ecclesiastical institution of Lumenhold and one of the Seven Elector offices, not a universal church imposed on all realms.",
+      "entityIds": [
+        "aurelian_ix",
+        "arch_prelate_solon",
+        "sister_celeste_morn"
+      ],
+      "locationIds": [
+        "lumenhold",
+        "thornhall",
+        "ordu_tengir"
+      ],
+      "recordKind": "institutional-reference",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1114",
+      "tier": "extended",
+      "title": "The Collegium of Measures and Care",
+      "type": "Scholarly and Medical Institution",
+      "keys": "The Collegium of Measures and Care Scholarly and Medical Institution",
+      "entry": "The Collegium is a loose network of independent medical, engineering, surveying, translation and historical colleges. It is neither celibate nor a monopoly, and it does not command local courts or certify every claim. Its members may disagree over evidence, treatment and professional standards. A physician's note is not a legal verdict; an engineer's estimate is not a delivered repair; a historical copy is not automatically an authenticated original. Its gameplay role is to support research, care capacity, engineering, translation and archival review where a local charter permits.",
+      "entityIds": [
+        "sela_fen",
+        "arch_prelate_solon",
+        "edran_thalen"
+      ],
+      "locationIds": [
+        "lumenhold",
+        "blackthorne_keep"
+      ],
+      "recordKind": "institutional-reference",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1115",
+      "tier": "extended",
+      "title": "The Lion Household Guard",
+      "type": "Valedorn Royal Institution",
+      "keys": "The Lion Household Guard Valedorn Royal Institution",
+      "entry": "The Lion Household Guard is a professional household institution responsible for protection of the lawful High Sovereign and the High Palace. It is not a fixed seven-knight imitation of another realm's guard, does not cast Elector votes and does not command the armies of the constituent empires. Its authority depends on a recognized office-holder and a valid warrant. During an interregnum, rival claims to command the guard are separate from lawful recognition of the High Throne.",
+      "entityIds": [
+        "isolde_valemont",
+        "edric_aldricson"
+      ],
+      "locationIds": [
+        "valedorn_city"
+      ],
+      "recordKind": "institutional-reference",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1116",
+      "tier": "extended",
+      "title": "Trial of Arms, Guest Right and the Limits of Custom",
+      "type": "Regional Legal Traditions",
+      "keys": "Trial of Arms, Guest Right and the Limits of Custom Regional Legal Traditions",
+      "entry": "Thornwald Guest Right protects a recognized guest under declared terms and a named responsible host; it is law and custom, not invulnerability. Some jurisdictions may recognize a narrowly defined Trial of Arms only where a valid local charter and proper court permit it. A combat result cannot reveal factual innocence or establish truth by itself. Marriage, acknowledgement, legitimization, inheritance and fosterage are also distinct legal questions. No single custom is automatically valid across all thirteen polities.",
+      "entityIds": [],
+      "locationIds": [
+        "thornhall",
+        "valedorn_city"
+      ],
+      "recordKind": "legal-reference",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1117",
+      "tier": "extended",
+      "title": "Marriage, Legitimacy and the Household Compact",
+      "type": "Family and Succession Law",
+      "keys": "Marriage, Legitimacy and the Household Compact Family and Succession Law",
+      "entry": "A marriage instrument can define dowry, property, residence, guardianship, alliance obligations and the rights of children, but it cannot guarantee affection or political loyalty. Acknowledgement of parentage is distinct from legitimization; inheritance follows the applicable law and authenticated instruments. Darian Garamov remains Eldar's acknowledged natural son, not an automatic heir. Serella remains the established House heir unless a separate lawful High Court act changes the order. Civil regency does not command the Black Banner.",
+      "entityIds": [
+        "serella_garamov",
+        "darian_garamov",
+        "aliya_jamiyeva",
+        "eldar_garamov"
+      ],
+      "locationIds": [
+        "blackthorne_keep"
+      ],
+      "recordKind": "legal-reference",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1118",
+      "tier": "extended",
+      "title": "Fosterage, Wardship and Diplomatic Hostages",
+      "type": "Dynastic and Diplomatic Customs",
+      "keys": "Fosterage, Wardship and Diplomatic Hostages Dynastic and Diplomatic Customs",
+      "entry": "Fosterage by agreement is an arrangement for upbringing, education or reciprocal household ties; a political hostage is held under a distinct coercive arrangement. The two must never be conflated. Every wardship or hostage instrument requires named guardians, custody terms, legal status, access, duration, return conditions and evidence of consent or coercion. Edran Sarven's established fosterage remains separate from hostage custody. A family surname alone does not prove kinship or entitlement.",
+      "entityIds": [
+        "edran_sarven",
+        "tavren_sarven",
+        "lucien_veyne"
+      ],
+      "locationIds": [
+        "tiravel",
+        "blackthorne_keep"
+      ],
+      "recordKind": "legal-reference",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1119",
+      "tier": "extended",
+      "title": "Minor Houses and the Regional Heraldic Register",
+      "type": "Noble Houses and Heraldry",
+      "keys": "Minor Houses and the Regional Heraldic Register Noble Houses and Heraldry",
+      "entry": "The heraldic register adds limited reference entries for House Varnholt, House Qorvash, Clan Oryk, House Sarnai, House Haveron, House Skeldvar and House Briarholt. Each has original words and arms, but no new mapped seat, character, army, office, territorial grant or Elector vote is created. Steppe Clan Oryk remains a clan, not a landed House. Any future land, title, marriage, command or family link requires a separate canonical record and geographical reconciliation.",
+      "entityIds": [],
+      "locationIds": [],
+      "recordKind": "heraldic-reference",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1120",
+      "tier": "extended",
+      "title": "The Tongues of the Seven Realms",
+      "type": "Languages and Translation",
+      "keys": "The Tongues of the Seven Realms Languages and Translation",
+      "entry": "The Living Atlas defines seed profiles for Garamic, Ashen Court Tongue, Tengiri, Avarran High Speech, Ordelic, Skeldic and Thornish, alongside the Valedorn Common chancery register and specialized Veyr Cant and Lumen Court registers. Each profile has a limited script, sound and vocabulary foundation. They are not yet a complete fluent translation engine; specialist dialects remain local, and a translator must disclose uncertainty. Similar words across languages do not prove that legal obligations are identical.",
+      "entityIds": [
+        "ilyan_serat"
+      ],
+      "locationIds": [
+        "silvercross",
+        "ordu_tengir"
+      ],
+      "recordKind": "cultural-reference",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1121",
+      "tier": "extended",
+      "title": "Skeld Sea Law, Fleets and the Harbour Courts",
+      "type": "Maritime Institutions",
+      "keys": "Skeld Sea Law, Fleets and the Harbour Courts Maritime Institutions",
+      "entry": "Skeld's maritime world distinguishes state naval action, commissioned privateering, piracy, salvage, wrecking, surrender and ransom. Harbour courts, pilot guilds, shipwrights and island councils hold distinct responsibilities. Longships, merchant cogs, oared galleys and armed escorts have different roles and limitations. Fleet readiness depends on hull condition, crew, provisions, pilots, soundings, weather and port access. This record creates no ship count, fleet, battle or automatic right to blockade an inland settlement.",
+      "entityIds": [
+        "ysra_hald",
+        "freya_skarsdottir",
+        "berric_kest"
+      ],
+      "locationIds": [
+        "krakens_reach"
+      ],
+      "recordKind": "maritime-reference",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1122",
+      "tier": "extended",
+      "title": "The Grey Pennon and the Price of a Contract",
+      "type": "Mercenary Companies",
+      "keys": "The Grey Pennon and the Price of a Contract Mercenary Companies",
+      "entry": "Grey Pennon is an independent contract-based military company under Berric Kest. It has no fixed standing strength and begins the Day-1 campaign without an active contract. A credible deployment requires an actual dated muster, equipment, advance payment or bond, provisions, transport, lawful route and willingness to serve. The company may perform, renegotiate, refuse, withdraw or default; it cannot be promised to two employers at once. It is not a branch of the Black Banner.",
+      "entityIds": [
+        "berric_kest"
+      ],
+      "locationIds": [
+        "thornwall_keep",
+        "silvercross"
+      ],
+      "recordKind": "military-reference",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1123",
+      "tier": "extended",
+      "title": "The Northern Displacement — A Human Frontier Scenario",
+      "type": "Sandbox Scenario Architecture",
+      "keys": "The Northern Displacement — A Human Frontier Scenario Sandbox Scenario Architecture",
+      "entry": "This is a non-canonical scenario seed, not a pre-Day-1 historical event and not an automatically active campaign crisis. A northern population may move south after failed harvests, conflict, trade interruption and severe winter. Refugees may include families, traders, former soldiers, guides and armed groups with different motives. Possible gameplay pressures include sanctuary, grain and fuel allocation, housing, quarantine, border inspection, false rumours and local security. Reports of walking corpses remain rumour, mistaken identity or staged intimidation; no undead or supernatural threat exists.",
+      "entityIds": [],
+      "locationIds": [
+        "hollow_crown_citadel",
+        "frostgate_outer_hall"
+      ],
+      "recordKind": "scenario-reference",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1124",
+      "tier": "extended",
+      "title": "Smallfolk, Guilds and the Pressure of a Living City",
+      "type": "Civic and Economic Institutions",
+      "keys": "Smallfolk, Guilds and the Pressure of a Living City Civic and Economic Institutions",
+      "entry": "Farmers, tenants, millers, carriers, miners, artisans, apprentices, merchants, innkeepers, ferrymen, healers, teachers, shipwrights and watch families experience policy through prices, wages, land access, requisition, road closures, justice and disease. Civic pressure must emerge from recorded local conditions and player actions; no universal public-opinion score or riot is presumed. An urban disturbance is not evidence of a single hidden conspiracy. This record provides the social framework for future settlement-level simulation.",
+      "entityIds": [
+        "mara_venn",
+        "rellan_quist",
+        "verena_bargewell",
+        "sela_fen"
+      ],
+      "locationIds": [
+        "blackthorne_ward",
+        "valedorn_city"
+      ],
+      "recordKind": "institutional-reference",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1125",
+      "tier": "extended",
+      "title": "Disease, Quarantine and the Work of Recovery",
+      "type": "Medical and Public Health Reference",
+      "keys": "Disease, Quarantine and the Work of Recovery Medical and Public Health Reference",
+      "entry": "Disease is a material risk shaped by crowding, sanitation, water, transport, food, camp conditions and access to care. Future outbreak simulation must distinguish exposure, incubation, symptoms, treatment, recovery, quarantine and uncertainty. Physicians can report observations but do not guarantee prognosis; religious alms, civil orders and clinical care have separate authority. No outbreak, casualty total or quarantine is declared active by this reference record.",
+      "entityIds": [
+        "sela_fen",
+        "mistress_elowen"
+      ],
+      "locationIds": [
+        "blackthorne_ward",
+        "lumenhold"
+      ],
+      "recordKind": "medical-reference",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1126",
+      "tier": "extended",
+      "title": "Occupation, Surrender and the Work After Victory",
+      "type": "Military and Civil Administration",
+      "keys": "Occupation, Surrender and the Work After Victory Military and Civil Administration",
+      "entry": "A field victory does not automatically establish control of a region. Campaign resolution must distinguish defeated field forces, captured fortresses, secured supply routes, local surrender, occupation administration, prisoner status, restoration of food and trade, public order and lawful recognition. Occupation requires personnel, supplies, local cooperation and time. The Black Banner's combat quality does not make it an unlimited police, garrison or civil administration.",
+      "entityIds": [
+        "cedric_ravenshield",
+        "aldwin_crowe",
+        "harlan_wycliffe"
+      ],
+      "locationIds": [
+        "greybridge",
+        "blackthorne_keep"
+      ],
+      "recordKind": "military-reference",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1127",
+      "tier": "extended",
+      "title": "Songs of the Seven Realms",
+      "type": "Oral Culture and Ballads",
+      "keys": "Songs of the Seven Realms Oral Culture and Ballads",
+      "entry": "The Living Atlas introduces original in-world ballad traditions: The Winter Accounts, The Bridge That Kept, Salt in the Rope, The Guest at Dusk, The Four Seals and The Road to Silvercross. Their subject matter can change by region, performer and political moment. The records provide song identities and intended uses, not a claim that a protected existing music file has been replaced or that a melody is already recorded.",
+      "entityIds": [],
+      "locationIds": [
+        "blackthorne_keep",
+        "krakens_reach",
+        "silvercross"
+      ],
+      "recordKind": "cultural-reference",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1128",
+      "tier": "extended",
+      "title": "Animals of House Garamov — Care Before Use",
+      "type": "Household and Animal Welfare",
+      "keys": "Animals of House Garamov — Care Before Use Household and Animal Welfare",
+      "entry": "Mortuus and Vargan remain Eldar's established companions. The dossier register also records Serella's kestrel Cinder, Toğrul's brindled highland hound Brann and Darian's young bay pony Rowan. These are distinct living animals with individual care, temperaments and physical limits. Vargan remains uniquely associated with Eldar. No animal grants supernatural awareness, guaranteed tracking, automatic battle strength or immunity from injury.",
+      "entityIds": [
+        "eldar_garamov",
+        "serella_garamov",
+        "togrul_garamov",
+        "darian_garamov"
+      ],
+      "locationIds": [
+        "blackthorne_keep"
+      ],
+      "recordKind": "character-reference",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1129",
+      "tier": "extended",
+      "title": "Legitimacy, Consent and Public Confidence",
+      "type": "Political Institutions",
+      "keys": "Legitimacy, Consent and Public Confidence Political Institutions",
+      "entry": "Lawful title, public trust, noble support, military confidence, religious standing and economic confidence are different concepts. A claimant may control the palace without recognition; a popular petition is not an Elector vote; fear is not consent; and a military victory is not lawful succession. The High Throne still requires four of the Seven Electors. No new score, pledge or succession result is created by this reference.",
+      "entityIds": [
+        "isolde_valemont",
+        "edric_aldricson",
+        "maerwynn_solmere",
+        "roderic_vael",
+        "tomas_veyr"
+      ],
+      "locationIds": [
+        "valedorn_city"
+      ],
+      "recordKind": "institutional-reference",
       "visibility": "public"
     }
   ]
