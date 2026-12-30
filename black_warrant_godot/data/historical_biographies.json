@@ -180,301 +180,394 @@
       "characterId": "isolde_valemont",
       "publicBiography": "Isolde's capital authority grew through the distinction between royal instruction and the municipal work required to carry it out. The city's chartered institutions remain independent where the law says they are; her control of the royal precinct does not settle High Throne recognition.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "crownward"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "edwyn_marr",
       "publicBiography": "Edwyn's judicial history concerns the difference between a properly submitted record and an administrative paper that merely looks complete. His office cannot repair civic infrastructure or substitute for municipal authority.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "crownward"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "edrin_vale",
       "publicBiography": "Edrin's heraldic practice separates family tradition, recorded genealogy and legally recognised title. His registers preserve provenance; they do not decide a judicial question.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "crownward"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "lysa_quill",
       "publicBiography": "Lysa's municipal work is grounded in the practical meaning of charter rights: markets, drainage, repairs, measures and the authority to challenge an office that exceeds its mandate.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "crownward",
+        "two_weights"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "maeron_dusk",
       "publicBiography": "Maeron's security history is built around controlled access and the distinction between a royal household's safety and a ruler's personal convenience. His guard does not acquire judicial authority.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "crownward"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "garrick_vane",
       "publicBiography": "Garrick's institutional loyalty is shaped by the distinction between a Crown and the person who temporarily occupies it. His claimant allegiance remains unspecified.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "crownward"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "aurelian_ix",
       "publicBiography": "Aurelian's theocratic responsibility joins religious credibility to finite charitable capacity. His spiritual office does not make every sanctuary, legal or supply question answerable by doctrine.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "lumenhold_meal"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "arch_prelate_solon",
       "publicBiography": "Solon's canonist practice developed around distinctions between doctrine, medical explanation, sanctuary, legal judgment and material relief. Exact language cannot replace evidence.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "lumenhold_meal"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "arven_talm",
       "publicBiography": "Arven's common-born understanding of public speech is rooted in the bakehouse and parish kitchen of Beren and Sella Talm. His established East Lantern Steps misunderstanding remains the single recorded formative speech incident.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "lumenhold_meal"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "sister_celeste_morn",
       "publicBiography": "Celeste's relief work distinguishes need, offer, allocation and actual delivery. Her charity is deliberately practical and does not promise what the storehouse cannot provide.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "lumenhold_meal"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "yseld_avarenne",
       "publicBiography": "Yseld's mountain authority carries the recorded cost of the Grey Pass retreat. The decision saved the main force but left a garrison surrounded; the official and family accounts remain distinct.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "scaffold_account"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "caelia_varden",
       "publicBiography": "Caelia's defensive history is anchored in the crossing that allowed a settlement to evacuate. Her surviving shield records service and loss, not an uncomplicated victory.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "scaffold_account"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "renna_vale",
       "publicBiography": "Renna's engineering practice depends on measurements, retaining-wall inspection, drainage records and realistic load qualification. The known wall failure remains the established technical setback.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "scaffold_account"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "mira_solen",
       "publicBiography": "Mira's Avarran chancery work distinguishes an original instruction, receipt mark, copied summary and prospective clarification. Her office remains Avarran.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "scaffold_account"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "corin_avarenne",
       "publicBiography": "Corin's past includes the specific qualification error in which foot passage did not certify a loaded cart. No gallery project or cargo disaster is inferred.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "scaffold_account"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "elsbeth_goldmere",
       "publicBiography": "Elsbeth's stewardship separates harvested grain, accepted stock, exportable surplus and a fulfilled delivery. Her tenants' winter reserves remain distinct from political promises.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "two_weights",
+        "mileposts_arrival"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "mina_pell",
       "publicBiography": "Mina's transport history separates contracted freight, loaded cargo, lock clearance and delivered stock. Her family's barges remain privately operated.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "two_weights",
+        "river_other_bank"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "cassander_ordel",
       "publicBiography": "Cassander's financial responsibilities distinguish a treasury entry, a contractual obligation and a completed delivery. Paperwork alone does not prove theft or double payment.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "two_weights",
+        "river_other_bank"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "talia_ordel",
       "publicBiography": "Talia's river authority is constrained by the competing needs of navigation, flood management, mills, embankments and downstream fields.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "river_other_bank"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "jorin_vass",
       "publicBiography": "Jorin's established retreat saved an army from encirclement while leaving an outer market town exposed. Operational correctness and human accountability remain separate burdens.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "river_other_bank"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "dain_orrow",
       "publicBiography": "Dain's knowledge of ropes, boats, cargo and current gives him a practical perspective on crossings. His established flood evacuation remains the basis of his reputation.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "river_other_bank"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "vhalzareth",
       "publicBiography": "The surviving record links Vhalzareth to the Forgotten First Empire and Hollow Crown, but does not confirm his complete private history or present authority. Unknowns remain explicit.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "archive_broken_crown"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "pale_marshal",
       "publicBiography": "The Pale Marshal's history is bounded by disputed records of the Severed Legions. Their actual surviving strength and his complete authority remain unconfirmed.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "archive_broken_crown"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "mirelle_ashcombe",
       "publicBiography": "Mirelle's authority over Blackfen's bridge and toll works is inseparable from maintenance. The crossing makes her barony strategically valuable but does not grant a continental army.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "marsh_crossing"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "veyra_sorn",
       "publicBiography": "Veyra's grievances can be justified while particular methods still harm innocents. Her support does not establish a universal Blackfen mandate or an outside patron.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "marsh_crossing"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "rellan_quist",
       "publicBiography": "Rellan understands illicit cargo, evaded tariffs and misleading commercial descriptions. His information is partial and his choices expose him to commercial risk.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "marsh_crossing",
+        "mileposts_arrival"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "arslan_temur",
       "publicBiography": "Arslan's seasonal court must coordinate the confederation without turning the assembly ground into a permanent capital. Clan autonomy and central records remain in tension.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "court_moves"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "saran_temur",
       "publicBiography": "Saran's administrative work preserves the difference between a headcount, a witnessed allocation and proof that every household or animal received its share.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "court_moves"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "tumar_bek",
       "publicBiography": "Tumar's refusal to certify an incomplete water record is a substantive political objection, not proof of rebellion or permanent surrender of local rights.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "court_moves"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "khasar_tegin",
       "publicBiography": "Khasar's history values mobility and safe conduct while exposing the cost of leaving responsibility to others after a successful passage.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "court_moves"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "edran_sarven",
       "publicBiography": "Edran's lawful fostering in an Ordel household did not erase his birth family, constitute captivity or create a territorial claim.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "court_moves"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "tavren_sarven",
       "publicBiography": "Tavren's work and family responsibilities remain separate from the inheritance of House Sarven. His contribution does not create an army or independent territory.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "court_moves"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "valric_thornwall",
       "publicBiography": "Valric's frontier perspective concerns disciplined scouting, local approaches and the cost of maintaining a northern watch across difficult terrain.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "watch_built_again"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "torsten_frostmane",
       "publicBiography": "Torsten's northern responsibilities require him to distinguish listed personnel and supplies from those actually ready for duty under weather and transport constraints.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "watch_built_again"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "serella_garamov",
       "publicBiography": "Serella preserves the Field Names Ledger's fragments with provenance discipline. The value of a family record does not make every incomplete copy self-authenticating.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "names_above_water"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "togrul_garamov",
       "publicBiography": "Toğrul's response to the family's losses remains within the established history, including the non-fatal assault on the Custody Warden's signing hand. His loyalty to Eldar remains immutable.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "names_above_water"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "eldar_garamov",
       "publicBiography": "Eldar's response to family loss and institutional abuse does not erase his discipline or his refusal to invent a traitor where silence alone proves no motive.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "names_above_water"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "rovan_iii",
       "publicBiography": "Rovan's northern responsibility is constrained by the cost of maintaining the Monolith and by the separate command of the Garam Imperial Army and the Black Banner.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "watch_built_again"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "hadran_keld",
       "publicBiography": "Hadran's command responsibility distinguishes liability, reporting, equipment, readiness and the actual ability of units to move. His authority remains within Garam's chain of command.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "watch_built_again",
+        "mileposts_arrival"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "oswin_ironholt",
       "publicBiography": "Oswin's industrial and Electoral responsibilities do not create military command. Ore, fuel, skilled labour, finished goods and delivery remain separate measures.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "mileposts_arrival"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "severan_korr",
       "publicBiography": "Severan's Ashen military record remains within the Ashen chain of command and is not merged with Garam's northern garrisons or the Severed Legions.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "watch_built_again"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "halric_voss",
       "publicBiography": "Halric's military authority remains bounded by his established command and custody responsibilities. A record discrepancy is not proof of guilt.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "watch_built_again",
+        "mileposts_arrival"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
       "characterId": "verena_bargewell",
       "publicBiography": "Verena's freight interests depend on contracts, vessel availability, crews, harbour conditions and the difference between a promised cargo movement and a completed delivery.",
       "archiveRecordId": "ext_1137",
-      "collectionIds": [],
+      "collectionIds": [
+        "two_weights"
+      ],
       "knowledgeBoundary": "Public-safe historical summary only. Private authorial motives, disputed evidence and undisclosed relationships are not granted to the character or exposed as starting NPC memory."
     },
     {
