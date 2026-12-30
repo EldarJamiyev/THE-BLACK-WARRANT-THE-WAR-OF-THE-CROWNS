@@ -290,6 +290,57 @@ func test_landmark_context_surfaces_existing_route_politics_and_operational_data
 	panel.free()
 
 
+func test_greybridge_folio_only_surfaces_its_two_black_stair_decisions() -> void:
+	var panel: DomainCrownsPanel = _DomainPanelScene.instantiate() as DomainCrownsPanel
+	var untouched: Dictionary = {"stage": 0, "pending_stage": -1, "choice_history": []}
+	var untouched_context: String = panel._format_greybridge_campaign_context(untouched)
+	assert_true(untouched_context.contains("No Greybridge-specific decision is recorded"))
+	assert_false(untouched_context.contains("HISTORICAL THREAD"))
+
+	var bridge_pending: Dictionary = {"stage": 0, "pending_stage": 0, "choice_history": []}
+	var bridge_pending_context: String = panel._format_greybridge_campaign_context(bridge_pending)
+	assert_true(bridge_pending_context.contains("GREYBRIDGE STRUCTURAL DECISION: Awaiting player resolution."))
+
+	var mid_chain: Dictionary = {
+		"stage": 4,
+		"pending_stage": -1,
+		"choice_history": [
+			{"stage": 0, "choice_id": "bridge_low_load_trial"},
+			{"stage": 1, "choice_id": "access_civilian_relief"},
+			{"stage": 2, "choice_id": "grain_preserve"}
+		]
+	}
+	var mid_chain_context: String = panel._format_greybridge_campaign_context(mid_chain)
+	assert_true(mid_chain_context.contains("GREYBRIDGE STRUCTURAL DECISION: bounded low-load test authorized."))
+	assert_false(mid_chain_context.contains("stage 4"))
+	assert_false(mid_chain_context.contains("OPERATIONAL_FOLLOW_THROUGH"))
+
+	var gate_pending: Dictionary = {
+		"stage": 5,
+		"pending_stage": 5,
+		"choice_history": [{"stage": 0, "choice_id": "bridge_independent_audit"}]
+	}
+	var gate_pending_context: String = panel._format_greybridge_campaign_context(gate_pending)
+	assert_true(gate_pending_context.contains("GREYBRIDGE STRUCTURAL DECISION: independent structural-and-traffic audit funded."))
+	assert_true(gate_pending_context.contains("FROSTGATE / GREYBRIDGE GATE DECISION: Awaiting player resolution."))
+
+	var completed: Dictionary = {
+		"stage": 12,
+		"pending_stage": -1,
+		"choice_history": [
+			{"stage": 0, "choice_id": "bridge_hold"},
+			{"stage": 5, "choice_id": "gate_independent_review"},
+			{"stage": 8, "choice_id": "corin_draining_plan"}
+		]
+	}
+	var completed_context: String = panel._format_greybridge_campaign_context(completed)
+	assert_true(completed_context.contains("GREYBRIDGE STRUCTURAL DECISION: existing crossing restriction retained."))
+	assert_true(completed_context.contains("FROSTGATE / GREYBRIDGE GATE DECISION: independent gate review requested."))
+	assert_false(completed_context.contains("stage 12"))
+	assert_true(completed_context.contains("unrelated stages are not attributed to Greybridge"))
+	panel.free()
+
+
 func _find_architectural_profile(atlas: Dictionary, profile_id: String) -> Dictionary:
 	for entry_v: Variant in atlas.get("entries", []) as Array:
 		if entry_v is Dictionary and str((entry_v as Dictionary).get("id", "")) == profile_id:
