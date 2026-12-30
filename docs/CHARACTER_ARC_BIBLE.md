@@ -11,6 +11,14 @@ Every principal character needs an identity beyond their relationship to Eldar; 
 
 A coherent arc may involve growth, deterioration, hardening, reconciliation, renewed purpose, refusal to change or conscious acceptance of cost. Movement—or deliberate resistance to movement—must be earned.
 
+## Integrated original-character excellence programme
+
+The merged authoring and gameplay standard is maintained in [Original Character & Storytelling Superiority Blueprint](./CHARACTER_STORYTELLING_SUPERIORITY_BLUEPRINT.md). It applies ADD / DEEPEN / ADAPT / REJECT to the principal cast, wider ensemble and eight institutional story programmes.
+
+**Delivery rule:** existing chapters and journey volumes are foundations, not material to pad or overwrite. Every new claim remains a development target until supported by source-aware scenes and accepted into the correct chronology. Eldar's peak-human canon, the Day-1 boundary, the seven relationship axes, knowledge restrictions and separate civil/military authorities remain binding.
+
+The current Godot dossier receives only public-safe character bearings. Private motives, protected inquiries, unchosen branches and author-only arc instructions are not exposed to characters or players. Story consequences continue through the existing campaign event, relationship, memory, Chronicle and save systems; no parallel story or relationship engine is introduced.
+
 ## Tier I — Principal arcs
 
 ### Eldar Garamov — The Unconquered

@@ -233,3 +233,12 @@ Toğrul adds a distinct physical and emotional presence to the Garamov circle wi
 The ensemble should show Eldar's authority as an earned sibling bond and authenticated command relationship, never supernatural control; Serella's ability to challenge her younger brother without becoming his commander; Aliya's independent civil authority and right to define her own relationship with Toğrul; Cassian's genuine family familiarity without granting Toğrul unearned access to the hidden debt inquiry; Cedric's need to keep military command clear while recognising Toğrul's distinct household assignment; and Hadrik's equipment work and the material limits of Toğrul's exceptional physical frame.
 
 A strong Toğrul scene allows him to want to continue after an exercise has ended, hear Eldar's order to stop and obey while the anger remains. The character does not become a universal solution. He cannot command the Black Banner, hold every approach, replace a formation or settle a political dispute. His role becomes more compelling when the story demonstrates what he cannot decide as clearly as what he can do.
+
+
+## Integrated cross-faction storytelling standard
+
+The [Original Character & Storytelling Superiority Blueprint](../../docs/CHARACTER_STORYTELLING_SUPERIORITY_BLUEPRINT.md) adds eight linked but independent programmes: House Garamov; House Valemont; House Varkhan; House Hald and Skeld; the Temur confederation; the Black Banner; Grey Pennon; and Valedorn's contested High Throne.
+
+Each faction must have an independent objective, lawful authority, resource model, internal disagreement, public constituency and limits. Cross-faction scenes must be caused by a credible channel—meeting, courier, contract, treaty, public record or direct observation—and must show who bears the cost. No single conspiracy explains every conflict; not every disagreement becomes a feud; and no institution acts outside its remit merely to force a dramatic meeting.
+
+The current Godot dossier exposes only concise public bearings for the profiled cast. Full scene mandates remain authoring guidance. Any playable branch must use the existing story-dispatch pipeline, preserve the Day-1 boundary, record the actual player-selected option and carry consequences through existing memory, relationships, Chronicle and save/load paths.

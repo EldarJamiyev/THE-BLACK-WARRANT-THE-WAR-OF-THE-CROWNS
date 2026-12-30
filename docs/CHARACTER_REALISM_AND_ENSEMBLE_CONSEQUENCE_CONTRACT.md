@@ -133,3 +133,16 @@ A roster title, family relationship, rank, proximity to Eldar or historical job 
 The Campaign Day 3 *Eleven-Sack Variance* dispatch puts the boundaries under material pressure. The handover roll and physical store tally disagree; neither discrepancy nor an unverified yield estimate proves theft. The player commissions an independent reweigh for 12 SM, places a separately recorded two-tonne reserve order for 18 SM, or holds the provisional account open. On Day 7 the independent count returns with cause undetermined, the order is physically received and added to stores only after inspection, or the held account remains provisional. Treasury expenditure changes only through the selected choice; an order does not become grain in storage before receipt. The selected branch is saved in campaign state, recorded in the Chronicle and reflected in later parley only according to each character's knowledge. Mathias cannot authorize expenditure, Garran cannot certify the books, Ysabet cannot certify physical stock, Benedict cannot redirect Banner payroll and Hugh cannot claim a harvest estimate is a Keep delivery.
 
 The Royal Court **Office** parley topic exposes each registered character's decision boundary. It uses the existing dialogue, relationship, dispatch, Chronicle and save architecture; it is not a new quest system, personality meter, authority mechanic or automatic player action. Tests must prove the branch and costs survive save/load and pre-v5 saves default safely to no selected choice.
+
+
+## 11. Comparative literary quality and superiority acceptance
+
+Use the [Original Character & Storytelling Superiority Blueprint](./CHARACTER_STORYTELLING_SUPERIORITY_BLUEPRINT.md) as the consolidated scope and tier map. Apply ADD, DEEPEN, ADAPT and REJECT before proposing new narrative material.
+
+A major character scene must demonstrate an independent desire, the viewpoint's actual knowledge, a legitimate contradiction, at least two defensible actions, a consequential choice, a visible cost and later acknowledgement. An institutional scene must identify authority, constituency, material constraint, source of evidence and the person or group that bears the result.
+
+The proposed 100-point assessment has ten equally weighted dimensions: psychology; agency; history; relationships; voice; moral choices; consequences; development/payoff; institutional integration; originality/impact. Scores are provisional until human editorial review of completed prose and relevant gameplay. Automated tests validate coverage and state safety, not literary quality.
+
+The Godot Character Bearings panel is public-safe and read-only. It must not reveal private secrets, hidden motives, untriggered branches, source compartments or author-only text. It must not change CampaignState, directed relationships, character knowledge, troop or resource totals, legal authority, Chronicle history or SAVE_VERSION.
+
+No authored story is permitted beyond the established Campaign Day 1 boundary unless the existing project rules separately classify it as ordinary player-directed simulation. Preserve all chronology, family, military, jurisdictional, evidence and non-supernatural invariants.

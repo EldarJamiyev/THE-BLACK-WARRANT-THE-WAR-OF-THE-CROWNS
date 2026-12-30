@@ -1,0 +1,546 @@
+{
+  "schemaVersion": 1,
+  "description": "Public-safe character bearings for existing canonical Godot dossier entries. These are descriptive summaries, not new history, secrets, relationship values, campaign events or predicted outcomes.",
+  "profileCount": 77,
+  "profiles": [
+    {
+      "characterId": "eldar_garamov",
+      "publicMandate": "Protect the Compact-protected Domain, its people and lawful institutions.",
+      "independentPriority": "Keep public authority accountable while preserving private family life and others' agency.",
+      "visiblePressure": "Defence, justice, resources and family responsibilities compete for finite time, information and logistics.",
+      "decisionApproach": "Weighs law, evidence, people and material cost; listens to credible dissent."
+    },
+    {
+      "characterId": "aliya_jamiyeva",
+      "publicMandate": "Exercise civil authority over treasury, courts, granaries, customs and administration under the Standing Regency Writ.",
+      "independentPriority": "Protect public welfare and household continuity without surrendering independent judgment or identity.",
+      "visiblePressure": "Civil needs can compete with security, stores and fiscal limits; her remit is real but not military.",
+      "decisionApproach": "Tests proposals against lawful authority, deliverable resources and the people who bear the cost."
+    },
+    {
+      "characterId": "serella_garamov",
+      "publicMandate": "Maintain the Dynastic Register, House records and constitutional continuity.",
+      "independentPriority": "Preserve family truth while retaining a life and judgment beyond her archival office.",
+      "visiblePressure": "Memory, affection, precedent and evidentiary proof may point in different directions.",
+      "decisionApproach": "Separates record, custom, testimony and legal authority; corrects a premise without theatrics."
+    },
+    {
+      "characterId": "togrul_garamov",
+      "publicMandate": "Serve as House Garamov's personal household champion and protect the household when lawfully assigned.",
+      "independentPriority": "Turn specialist violence into reliable protection through judgment, restraint and responsibility.",
+      "visiblePressure": "Aggression can intimidate allies; the household role confers no general command.",
+      "decisionApproach": "Acts directly and quietly; recognizes the boundary between a personal task and an officer's command."
+    },
+    {
+      "characterId": "cassian_garamov",
+      "publicMandate": "Maintain family standing and socially useful commercial connections within his personal, non-delegated remit.",
+      "independentPriority": "Remain significant to his family while making choices he can defend to himself and others.",
+      "visiblePressure": "Personal access is not treaty authority; private obligations can conflict with family trust and accountability.",
+      "decisionApproach": "Reads status, introductions and terms carefully; direct admission may be difficult when pride is engaged."
+    },
+    {
+      "characterId": "cedric_ravenshield",
+      "publicMandate": "Preserve Black Banner command continuity and coordinate senior officers under delegated military authority.",
+      "independentPriority": "Protect the people and standards entrusted to him while giving honest counsel to the sovereign.",
+      "visiblePressure": "Readiness, recovery, command cohesion and loyalty can pull in different directions.",
+      "decisionApproach": "Turns orders into feasible deployments, states operational risk and offers a workable alternative."
+    },
+    {
+      "characterId": "lucien_veyne",
+      "publicMandate": "Provide strategic and political counsel by interpreting reports, incentives and consequences.",
+      "independentPriority": "Keep his models useful without mistaking analysis for certainty or control over people.",
+      "visiblePressure": "An elegant plan may omit local knowledge, human cost or missing information.",
+      "decisionApproach": "Names assumptions, weighs competing explanations and revises when evidence changes."
+    },
+    {
+      "characterId": "odran_voss",
+      "publicMandate": "Protect informants, assess sources and conduct human-source intelligence and counterintelligence.",
+      "independentPriority": "Preserve source safety and evidentiary integrity while answering legitimate security needs.",
+      "visiblePressure": "Urgency can demand action before corroboration; secrecy can damage accountability if overused.",
+      "decisionApproach": "Separates observation, source, corroboration, inference and unresolved identity."
+    },
+    {
+      "characterId": "severic_nhal",
+      "publicMandate": "Operate as a discreet commercial-intelligence intermediary through deniable contacts and limited disclosures.",
+      "independentPriority": "Preserve leverage and personal position while navigating the consequences of divided obligations.",
+      "visiblePressure": "His access and reach are bounded; intermediaries and collateral obligations create exposure.",
+      "decisionApproach": "Uses compartmentalized information and indirect pressure; proven defeats can damage standing and channels."
+    },
+    {
+      "characterId": "kael_draven",
+      "publicMandate": "Lead assigned Black Banner assault operations within the established command structure.",
+      "independentPriority": "Remain effective while accepting responsibility for the people who execute his plans.",
+      "visiblePressure": "Tactical initiative can conflict with mission limits, terrain, cohesion and soldiers' costs.",
+      "decisionApproach": "Speaks economically, tests plans against field conditions and uses controlled provocation."
+    },
+    {
+      "characterId": "aldwin_crowe",
+      "publicMandate": "Direct Black Banner field deployments, readiness, collective drill and formation discipline.",
+      "independentPriority": "Make the Banner dependable without making soldiers expendable or the institution dependent on one person.",
+      "visiblePressure": "Standards, training time, readiness and recovery consume finite capacity.",
+      "decisionApproach": "Uses practical standards and after-action learning; challenges risk with concrete alternatives."
+    },
+    {
+      "characterId": "seraphine_ashford",
+      "publicMandate": "Command her assigned Black Banner cavalry formation and maintain its discipline and readiness.",
+      "independentPriority": "Earn authority through service while protecting professional standards under pressure.",
+      "visiblePressure": "Cavalry readiness, field risk and other officers' decisions create competing obligations.",
+      "decisionApproach": "Direct and disciplined; challenges plans that expose soldiers without sufficient operational reason."
+    },
+    {
+      "characterId": "garrick_vane",
+      "publicMandate": "Serve as Valedorn's champion while defending the lawful limits of royal authority.",
+      "independentPriority": "Keep personal honour intact when institutions and claimants disagree about service.",
+      "visiblePressure": "Procedure can be lawful yet insufficient to protect people when institutions fail.",
+      "decisionApproach": "Measures an oath against its wording and consequences; refuses to treat rank as proof of right."
+    },
+    {
+      "characterId": "rovan_iii",
+      "publicMandate": "Rule Garam and uphold its obligations within the wider constitutional order.",
+      "independentPriority": "Preserve the Crown's duties while respecting the Compact and neighbouring sovereign interests.",
+      "visiblePressure": "Frontier security, imperial resources and another ruler's lawful autonomy can compete.",
+      "decisionApproach": "Prefers direct obligations, explicit limits and honourable negotiation over arbitrary access."
+    },
+    {
+      "characterId": "isolde_valemont",
+      "publicMandate": "Maintain incumbent authority in Valedorn while seeking recognition required for the High Throne.",
+      "independentPriority": "Secure a defensible political settlement without confusing possession of the capital with constitutional recognition.",
+      "visiblePressure": "The Seven Electors, competing claims, court institutions and public expectations are independent centres of power.",
+      "decisionApproach": "Builds coalitions, tests concessions and weighs institutional leverage against opposition costs."
+    },
+    {
+      "characterId": "elenora_valemont",
+      "publicMandate": "Preserve the royal household's continuity and advocate for her son through her lawful position.",
+      "independentPriority": "Protect family memory and maternal responsibility without claiming knowledge she did not witness.",
+      "visiblePressure": "Personal testimony, grief, political memory and documentary proof have different weight.",
+      "decisionApproach": "Distinguishes what she saw, what was reported and what she inferred."
+    },
+    {
+      "characterId": "edric_aldricson",
+      "publicMandate": "Present and substantiate his hereditary claim while learning practical governance.",
+      "independentPriority": "Become a political person in his own right rather than only the bearer of a succession argument.",
+      "visiblePressure": "Lineage, law, recognition, experience and coalition support are distinct requirements.",
+      "decisionApproach": "Seeks precedent and authenticated wording; learns to listen beyond affirming supporters."
+    },
+    {
+      "characterId": "roderic_vael",
+      "publicMandate": "Advance a model of enforceable central order and continental security.",
+      "independentPriority": "Show that coordination can protect people without destroying regional liberty.",
+      "visiblePressure": "Central command can solve fragmentation while imposing costs on local jurisdictions.",
+      "decisionApproach": "Blunt and practical; relies on enforceable commitments and must confront central power's limits."
+    },
+    {
+      "characterId": "darius_varkhan",
+      "publicMandate": "Govern the Ashen Empire through centralized administration, infrastructure and professional military institutions.",
+      "independentPriority": "Prevent disorder while determining when obedience has displaced legitimate consent.",
+      "visiblePressure": "Public works and conquest can coexist; expansion consumes resources and provincial confidence.",
+      "decisionApproach": "Connects policy to state capacity and security, but must confront when order becomes coercion."
+    },
+    {
+      "characterId": "seraphine_varkhan",
+      "publicMandate": "Exercise court influence through patronage, appointments and diplomacy alongside the imperial household.",
+      "independentPriority": "Preserve imperial stability while retaining independent judgment about expansion's cost.",
+      "visiblePressure": "Affection, patronage and political disagreement can coexist; influence is not command of every office.",
+      "decisionApproach": "Reads relationships and long-term institutional cost; uses measured intervention."
+    },
+    {
+      "characterId": "tomas_veyr",
+      "publicMandate": "Represent a coalition of towns, guilds, merchants, veterans and reform-minded supporters.",
+      "independentPriority": "Turn public popularity and reform promises into an implementable programme.",
+      "visiblePressure": "Supporters share grievances but may disagree about pace, taxation, oversight and who bears the cost.",
+      "decisionApproach": "Uses persuasion and coalition-building; tests rhetoric against budgets, institutions and dissent."
+    },
+    {
+      "characterId": "veyra_sorn",
+      "publicMandate": "Lead the People's Rising and articulate its political demands.",
+      "independentPriority": "Turn opposition to existing authority into a legitimate, workable public order.",
+      "visiblePressure": "A movement contains competing remedies; winning support does not create administrative capacity.",
+      "decisionApproach": "Negotiates with constituents, dissenters and practical constraints rather than relying on symbols."
+    },
+    {
+      "characterId": "arslan_temur",
+      "publicMandate": "Maintain the Eastern Steppe confederation through protection, access, seasonal agreements and credible leadership.",
+      "independentPriority": "Keep smaller households heard while preserving common order among powerful clans.",
+      "visiblePressure": "Water turns, pasture, remounts, distance and assembly timing make formally equal rules unequal in practice.",
+      "decisionApproach": "Checks whether an agreement is physically usable by those expected to obey it."
+    },
+    {
+      "characterId": "ysra_hald",
+      "publicMandate": "Govern Skeld's maritime empire and balance fleet, port, trade and captain interests.",
+      "independentPriority": "Make maritime power sustainable without disguising coercion as commerce.",
+      "visiblePressure": "Past raiding, tribute, surrendered vessels, port confidence and captain independence shape policy.",
+      "decisionApproach": "Combines sea-lane security with enforceable rules, while confronting earlier harm."
+    },
+    {
+      "characterId": "eira_hald",
+      "publicMandate": "Develop as Skeld's heir and navigator beyond established charts.",
+      "independentPriority": "Build an independent identity through navigation, judgment and service rather than inheritance alone.",
+      "visiblePressure": "Heirship may conflict with exploration, maritime duty and captains' interests.",
+      "decisionApproach": "Observes routes, weather, vessel limits and crew needs; brings navigator's evidence to politics."
+    },
+    {
+      "characterId": "aurelian_ix",
+      "publicMandate": "Exercise Elector authority and govern Lumenhold while upholding the Church of First Light's obligations.",
+      "independentPriority": "Keep sincere conviction distinct from political expediency and evidentiary judgment.",
+      "visiblePressure": "Sanctuary, doctrine, jurisdiction and High Throne recognition are connected but not interchangeable.",
+      "decisionApproach": "Requires the relevant charter and evidence; refuses to turn faith or charity into a purchased vote."
+    },
+    {
+      "characterId": "aldric_iii",
+      "publicMandate": "Historical King of Valedorn whose reign and death form the opening succession context.",
+      "independentPriority": "Be understood as a ruler with a full life and political record, not merely a crisis trigger.",
+      "visiblePressure": "The historical record distinguishes personal memory, testimony, office and unresolved evidence.",
+      "decisionApproach": "Assess through authenticated reign history and attributed testimony; do not invent final words or motives."
+    },
+    {
+      "characterId": "bastian_harrow",
+      "publicMandate": "Former Lord Marshal whose actions shaped the Frostgate execution and Bitterglass custody apparatus.",
+      "independentPriority": "Be portrayed through documented choices, command responsibility and consequences of coercive authority.",
+      "visiblePressure": "The source record does not authorize invented patrons, sponsors or unrecorded custody facts.",
+      "decisionApproach": "Reconstruct decisions from established evidence, not a convenient villain template."
+    },
+    {
+      "characterId": "berric_kest",
+      "publicMandate": "Command the independent Grey Pennon Free Company and retain final contract authority.",
+      "independentPriority": "Keep the company independent while meeting obligations to members and counterparties.",
+      "visiblePressure": "Muster, equipment, provisions, payment bond, transport and lawful route must be verified; no standing strength is assumed.",
+      "decisionApproach": "Treats a contract as a chain of obligations before, during and after deployment."
+    },
+    {
+      "characterId": "hadrik_stonehand",
+      "publicMandate": "Maintain armor, weapons and Frostgate command responsibilities within his remit.",
+      "independentPriority": "Preserve craft standards and teach practical judgment rather than relying on reputation.",
+      "visiblePressure": "Materials, inspection, repair time and fit affect readiness.",
+      "decisionApproach": "Inspects the object and its use; values serviceability over ornamental display."
+    },
+    {
+      "characterId": "edran_thalen",
+      "publicMandate": "Lead Blackthorne Academy and the Seven Courts as First Preceptor.",
+      "independentPriority": "Help students become competent through deliberate correction and patient instruction.",
+      "visiblePressure": "Potential, knowledge and safe practical mastery develop at different speeds.",
+      "decisionApproach": "Observes the obstacle in a student's method and teaches without humiliation."
+    },
+    {
+      "characterId": "ysabet_marlowe",
+      "publicMandate": "Oversee House Garamov treasury, revenues, debts, contracts and payroll.",
+      "independentPriority": "Keep the household solvent while ensuring financial promises can be met.",
+      "visiblePressure": "Forecast, commitment, payment, delivery and usable stock are different states.",
+      "decisionApproach": "Requests a traceable account and refuses to describe unavailable funds as received."
+    },
+    {
+      "characterId": "mistress_elowen",
+      "publicMandate": "Lead clinical medicine and patient care at Blackthorne Keep.",
+      "independentPriority": "Protect life while respecting patient welfare, judgment and recovery limits.",
+      "visiblePressure": "Triage capacity, supplies, consent and fitness for duty constrain decisions.",
+      "decisionApproach": "Prioritizes clinical evidence and the patient's condition over rank or military urgency."
+    },
+    {
+      "characterId": "corvin_hale",
+      "publicMandate": "Serve as Valedorn's senior physician and scholar-practitioner.",
+      "independentPriority": "Preserve professional judgment while navigating royal expectation and historical testimony.",
+      "visiblePressure": "A physician's memory is personal testimony, not an all-seeing archive.",
+      "decisionApproach": "Distinguishes examination, observation, report and inference."
+    },
+    {
+      "characterId": "mirena_vaust",
+      "publicMandate": "Lead Queen Isolde's royal intelligence function.",
+      "independentPriority": "Protect the Queen's position while keeping sources and assessments bounded by evidence.",
+      "visiblePressure": "Information access, source safety, court politics and false certainty all matter.",
+      "decisionApproach": "Compartmentalizes sources and reports uncertainty; does not inherit another realm's network."
+    },
+    {
+      "characterId": "hadran_keld",
+      "publicMandate": "Command Garam's conventional imperial army as Grand Constable.",
+      "independentPriority": "Maintain professional force capacity while respecting the Crown's obligations and limits.",
+      "visiblePressure": "Muster, readiness, logistics and the Domain's separate force accounting remain distinct.",
+      "decisionApproach": "Translates imperial orders into force requirements without absorbing the Black Banner."
+    },
+    {
+      "characterId": "severan_korr",
+      "publicMandate": "Command Ashen imperial formations as Marshal of the Legions.",
+      "independentPriority": "Protect operational standards and the empire's ability to sustain campaigns.",
+      "visiblePressure": "Professional troops depend on transport, supply, replacement and political authorization.",
+      "decisionApproach": "Uses formal command, disciplined preparation and accountable deployment."
+    },
+    {
+      "characterId": "cedric_ashbourne",
+      "publicMandate": "Represent and coordinate the Western Houses through their actual obligations and mandates.",
+      "independentPriority": "Preserve noble autonomy while deciding when collective action is worth its cost.",
+      "visiblePressure": "A paramount's seal cannot create consent from houses without authorization.",
+      "decisionApproach": "Negotiates through signatory authority and recognizes dissent as a constraint."
+    },
+    {
+      "characterId": "lysa_quill",
+      "publicMandate": "Represent the Chartered Cities and their interests in Valedorn's Electoral process.",
+      "independentPriority": "Secure enforceable protections for towns without treating urban support as one opinion.",
+      "visiblePressure": "Guilds, citizens, magistrates and trade interests may disagree about remedies.",
+      "decisionApproach": "Tests promises against charter wording, representation and implementation."
+    },
+    {
+      "characterId": "othmar_veyrmark",
+      "publicMandate": "Rule autonomous Veyrmark and exercise its Electoral responsibility.",
+      "independentPriority": "Preserve neutrality and autonomy while meeting obligations created by trade and pressure.",
+      "visiblePressure": "A sovereign's public position does not settle interpretation of every agreement.",
+      "decisionApproach": "Uses precise terms, jurisdictional limits and written undertakings."
+    },
+    {
+      "characterId": "oswin_ironholt",
+      "publicMandate": "Represent Ironvale's foundries and Electoral responsibilities.",
+      "independentPriority": "Protect production and local interests while assessing political commitments.",
+      "visiblePressure": "Industrial capacity depends on inputs, labour, fuel, transport and accepted orders.",
+      "decisionApproach": "Measures policy against production capacity and enforceable supply."
+    },
+    {
+      "characterId": "mirelle_ashcombe",
+      "publicMandate": "Govern Blackfen and protect its causeway and local jurisdiction.",
+      "independentPriority": "Remain an independent political actor while managing affection, obligations and regional security.",
+      "visiblePressure": "A valuable crossing does not erase local authority or its costs.",
+      "decisionApproach": "Speaks candidly, sets terms and distinguishes admiration from consent."
+    },
+    {
+      "characterId": "amara_garam",
+      "publicMandate": "Develop as Rimegard's winter reformer and royal heir.",
+      "independentPriority": "Make reform practical for households and provincial storekeepers rather than ceremonial.",
+      "visiblePressure": "A reserve total is not the same as deliverable stock in a district.",
+      "decisionApproach": "Requires audited quantities, route capacity and a clear account of who bears a levy."
+    },
+    {
+      "characterId": "nadir_varkhan",
+      "publicMandate": "Prepare for Ashen treasury responsibilities as the imperial heir.",
+      "independentPriority": "Balance dynastic expectation with fiscal realism and public obligations.",
+      "visiblePressure": "Military ambition, credit, provincial revenue and cash flow may diverge.",
+      "decisionApproach": "Examines cost and timing before endorsing policy."
+    },
+    {
+      "characterId": "corin_avarenne",
+      "publicMandate": "Serve as Falcrest's highland heir and Pass-Guard warden.",
+      "independentPriority": "Protect pass communities while learning imperial coordination.",
+      "visiblePressure": "Mountain movement, weather, engineering limits and local rights constrain orders.",
+      "decisionApproach": "Uses terrain and route evidence rather than treating a map as access."
+    },
+    {
+      "characterId": "tumar_bek",
+      "publicMandate": "Represent clan interests in the Eastern Steppe grazing league.",
+      "independentPriority": "Preserve household access and clan standing within the confederation.",
+      "visiblePressure": "Pasture lines and water schedules can be equal on paper yet unusable at a distance.",
+      "decisionApproach": "Negotiates from actual access, season, distance and household needs."
+    },
+    {
+      "characterId": "saran_temur",
+      "publicMandate": "Prepare for Ordu-Tengir heirship and the work of keeping clans heard.",
+      "independentPriority": "Build authority through judgment and service rather than assuming inheritance is consent.",
+      "visiblePressure": "A seasonal assembly cannot resolve every practical dispute from one fixed seat.",
+      "decisionApproach": "Listens to clan evidence and checks how an agreement works on the ground."
+    },
+    {
+      "characterId": "dragomir_vukovic",
+      "publicMandate": "Lead the River Marches and help coordinate the Marcher League.",
+      "independentPriority": "Keep regional cooperation credible without claiming authority over every free town.",
+      "visiblePressure": "River access, tolls, escorts and local mandates are distributed among institutions.",
+      "decisionApproach": "Builds coalitions through bounded agreements and specific commitments."
+    },
+    {
+      "characterId": "torsten_frostmane",
+      "publicMandate": "Represent Frostspire and northern assembly interests.",
+      "independentPriority": "Protect local communities while keeping regional obligations visible to larger authorities.",
+      "visiblePressure": "Northern security and assembly consent are affected by winter access and limited supplies.",
+      "decisionApproach": "Uses local testimony and explicit assembly mandates."
+    },
+    {
+      "characterId": "dorrik_vask",
+      "publicMandate": "Lead the Ironvein guilds and represent production interests.",
+      "independentPriority": "Preserve guild standards while delivering work that can be inspected and paid for.",
+      "visiblePressure": "Raw material, fuel, output, receipts and completed delivery are not interchangeable.",
+      "decisionApproach": "Distinguishes promised work from completed, measured and accepted work."
+    },
+    {
+      "characterId": "sister_celeste_morn",
+      "publicMandate": "Lead the Merciful Lantern Almoners and their charitable obligations.",
+      "independentPriority": "Protect recipients' dignity while keeping charity distinct from political purchase.",
+      "visiblePressure": "Sanctuary capacity, alms, food and institutional authority are finite.",
+      "decisionApproach": "Uses practical care and accountable distribution rather than ceremonial promises."
+    },
+    {
+      "characterId": "arch_prelate_solon",
+      "publicMandate": "Serve as senior canonist of the Orthodox Lantern Wing.",
+      "independentPriority": "Preserve doctrine and institutional procedure while engaging with disagreement and sanctuary duties.",
+      "visiblePressure": "Religious authority cannot replace a civil court's jurisdiction or a Charter's wording.",
+      "decisionApproach": "Interprets doctrine through its own rules and acknowledges ecclesiastical limits."
+    },
+    {
+      "characterId": "renna_vale",
+      "publicMandate": "Engineer Avarran roads and pass infrastructure.",
+      "independentPriority": "Make routes safe and usable while explaining the constraints beneath a map line.",
+      "visiblePressure": "Grade, drainage, bridge capacity, weather and maintenance determine passability.",
+      "decisionApproach": "Works from measurements, material limits and inspected conditions."
+    },
+    {
+      "characterId": "korvin_varga",
+      "publicMandate": "Direct the lawful five-stratum Deep Reach subsurface engineering service.",
+      "independentPriority": "Protect measured underground works and records.",
+      "visiblePressure": "Drainage, structural safety, survey custody and authorized access remain distinct.",
+      "decisionApproach": "Uses engineering measurements and documented inspections; creates no unregistered Domain entrance."
+    },
+    {
+      "characterId": "edric_stoneward",
+      "publicMandate": "Lead Black Banner field and siege engineering within his remit.",
+      "independentPriority": "Deliver practical engineering support while preserving the distinction between design, transport and safe execution.",
+      "visiblePressure": "Tools, materials, crews, load limits and field conditions constrain each work order.",
+      "decisionApproach": "Tests structure and actual use before declaring it ready."
+    },
+    {
+      "characterId": "garran_veld",
+      "publicMandate": "Serve as Thornwald's champion and public martial representative.",
+      "independentPriority": "Make personal reputation answerable to duty toward the people and institutions represented.",
+      "visiblePressure": "A champion's skill does not confer political command or solve realm logistics.",
+      "decisionApproach": "Acts through disciplined martial service, not assumed authority."
+    },
+    {
+      "characterId": "torren_reed",
+      "publicMandate": "Command Black Banner scouts and field reconnaissance.",
+      "independentPriority": "Provide timely field information without confusing observation with strategic judgment.",
+      "visiblePressure": "Scouting has finite billets, route risk and incomplete sightlines.",
+      "decisionApproach": "Reports what was observed, when and by whom; leaves source analysis to the intelligence office."
+    },
+    {
+      "characterId": "tavian_rusk",
+      "publicMandate": "Maintain Black Banner field rolls and senior enlisted continuity.",
+      "independentPriority": "Ensure each name, duty and obligation is accurately recorded.",
+      "visiblePressure": "A roster entry is not proof of presence, readiness, payment or completed service.",
+      "decisionApproach": "Checks names, attendance, equipment and recorded obligations separately."
+    },
+    {
+      "characterId": "mara_venn",
+      "publicMandate": "Maintain fair market weights and grain measures as a civilian clerk.",
+      "independentPriority": "Protect public trust by refusing to turn a disputed measurement into an accusation without proof.",
+      "visiblePressure": "Moisture, sampling, scales, timing and record custody can explain discrepancies.",
+      "decisionApproach": "Keeps both readings, records method and distinguishes a shortfall from theft."
+    },
+    {
+      "characterId": "aveline_dorr",
+      "publicMandate": "Speak for the Seven Hearths as a community advocate.",
+      "independentPriority": "Represent local interests without claiming one voice signs for everyone.",
+      "visiblePressure": "Households may agree on a problem but disagree about its remedy.",
+      "decisionApproach": "Makes the limits of her mandate explicit and carries dissent into the record."
+    },
+    {
+      "characterId": "halric_sorne",
+      "publicMandate": "Serve as First Justiciar of the Garamov High Court.",
+      "independentPriority": "Protect judicial independence and due process when the sovereign's interests are implicated.",
+      "visiblePressure": "Evidence, jurisdiction, custody and remedy require separate competent findings.",
+      "decisionApproach": "States what the record supports and refuses to turn suspicion into judgment."
+    },
+    {
+      "characterId": "eveline_rosenthal",
+      "publicMandate": "Represent House Garamov within delegated diplomatic authority and maintain an independent household.",
+      "independentPriority": "Balance diplomatic responsibility, family life and personal affection without becoming a political instrument.",
+      "visiblePressure": "A personal relationship, parental obligation and an envoy's delegated authority are separate matters.",
+      "decisionApproach": "Uses social fluency and precise delegation; can disagree candidly without turning affection into leverage."
+    },
+    {
+      "characterId": "darian_garamov",
+      "publicMandate": "Grow as Eldar's acknowledged son through education, family and supervised training.",
+      "independentPriority": "Be valued for judgment and character rather than treated only as a dynastic symbol.",
+      "visiblePressure": "Age, experience and legal status set real limits on authority and responsibility.",
+      "decisionApproach": "Asks questions, learns patiently and develops independent judgment under adult supervision."
+    },
+    {
+      "characterId": "harlan_wycliffe",
+      "publicMandate": "Coordinate Black Banner quartermaster work and the Great Survey custody remit.",
+      "independentPriority": "Turn operational plans into supplies and routes that can actually support them.",
+      "visiblePressure": "Orders, stocks, transport, arrival, inspection and readiness are separate states.",
+      "decisionApproach": "Uses inventories, route capacity and delivery confirmation rather than optimistic totals."
+    },
+    {
+      "characterId": "garran_holt",
+      "publicMandate": "Maintain Blackthorne Keep operations and chief stewardship.",
+      "independentPriority": "Keep the household and seat functioning without claiming every specialist office.",
+      "visiblePressure": "Maintenance, staffing, access and procurement compete for time and funds.",
+      "decisionApproach": "Coordinates practical work and refers decisions to the office with lawful authority."
+    },
+    {
+      "characterId": "jorin_vass",
+      "publicMandate": "Command Ordel flotillas and river operations.",
+      "independentPriority": "Keep movement and river security reliable while respecting local schedules and obligations.",
+      "visiblePressure": "Water levels, lock capacity, cargo order and downstream requirements affect operations.",
+      "decisionApproach": "Works from measured flow, schedule and vessel capacity."
+    },
+    {
+      "characterId": "mina_pell",
+      "publicMandate": "Represent Ordel transport-guild interests as a commercial heir.",
+      "independentPriority": "Build a credible commercial future while learning the difference between access and delivery.",
+      "visiblePressure": "Cargo, carriage, berth, timing, credit and acceptance may belong to different parties.",
+      "decisionApproach": "Tracks who promised, moved, received and accepted each consignment."
+    },
+    {
+      "characterId": "elsbeth_goldmere",
+      "publicMandate": "Exercise Goldmere's Electoral role and stewardship of its granaries.",
+      "independentPriority": "Protect local food security while considering wider political commitments.",
+      "visiblePressure": "Stored grain is not automatically transportable, released or accepted by another district.",
+      "decisionApproach": "Requires quantities, custody, route and delivery to be separately verified."
+    },
+    {
+      "characterId": "maerwynn_solmere",
+      "publicMandate": "Advance the disputed elder-line claim through documented evidence and lawful process.",
+      "independentPriority": "Preserve personal ambition without allowing evidence to become merely a political instrument.",
+      "visiblePressure": "Registry loss, incomplete documents and competing interpretations do not prove a claim.",
+      "decisionApproach": "Distinguishes original record, copy, testimony and legal sufficiency."
+    },
+    {
+      "characterId": "vaelora_varkhan",
+      "publicMandate": "Maintain the Ashen imperial household's dynastic and political continuity.",
+      "independentPriority": "Protect family standing while deciding when private influence should remain bounded.",
+      "visiblePressure": "Household authority, imperial office and public policy are different forms of power.",
+      "decisionApproach": "Uses personal relationships and precedent without claiming to command every institution."
+    },
+    {
+      "characterId": "freya_skarsdottir",
+      "publicMandate": "Lead Saltspire slipway craft and shipwright production.",
+      "independentPriority": "Keep the maritime industrial base reliable while defending workers and standards.",
+      "visiblePressure": "Hull materials, labour, timber, repair slots and launch capacity constrain fleet plans.",
+      "decisionApproach": "Inspects the work and names maintenance cost before promising capacity."
+    },
+    {
+      "characterId": "hakon_strom",
+      "publicMandate": "Command the Iron-Boom Fleet and Skeld naval operations.",
+      "independentPriority": "Protect maritime security while balancing crews, harbour access and commercial confidence.",
+      "visiblePressure": "Ships, crews, maintenance, weather and port schedules determine available force.",
+      "decisionApproach": "Plans from vessel readiness and harbour conditions rather than nominal fleet totals."
+    },
+    {
+      "characterId": "zahra_khalid",
+      "publicMandate": "Administer Ashen chancery and treasury responsibilities as Grand Vizier.",
+      "independentPriority": "Keep imperial obligations legible while reconciling fiscal and administrative demands.",
+      "visiblePressure": "An imperial order does not create cash, stock, transport or local compliance automatically.",
+      "decisionApproach": "Uses audited accounts, specific authority and enforceable terms."
+    },
+    {
+      "characterId": "rowena_briar",
+      "publicMandate": "Coordinate Thornwald timber and charcoal factors.",
+      "independentPriority": "Protect the supply chain and the workers and forests on which it depends.",
+      "visiblePressure": "Timber rights, charcoal output, transport and seasonal access are distinct constraints.",
+      "decisionApproach": "Tracks provenance, output, pricing and accepted delivery."
+    },
+    {
+      "characterId": "brennan_oakhart",
+      "publicMandate": "Represent senior forest-vassal interests within the Thornwald Moot.",
+      "independentPriority": "Protect local stewardship while meeting collective realm obligations.",
+      "visiblePressure": "Moot consent and estate capacity cannot be assumed from a central decree.",
+      "decisionApproach": "Uses local testimony and explicit commitments."
+    },
+    {
+      "characterId": "haldor_skarn",
+      "publicMandate": "Represent Sea-Wolf Cove and preserve the harbour Articles.",
+      "independentPriority": "Balance harbour independence with maritime safety and obligations to crews and traders.",
+      "visiblePressure": "A harbour rule must work for actual vessels, weather and users.",
+      "decisionApproach": "Applies written Articles to practical harbour conditions and hears disputes."
+    },
+    {
+      "characterId": "ilyan_serat",
+      "publicMandate": "Interpret and compare legal instruments as the Two-Ledger Witness.",
+      "independentPriority": "Protect accuracy when different records use similar words for different obligations.",
+      "visiblePressure": "A translation, copy, interpretation and authenticated original carry different weight.",
+      "decisionApproach": "Sets competing texts beside one another and identifies exactly where certainty ends."
+    }
+  ]
+}
