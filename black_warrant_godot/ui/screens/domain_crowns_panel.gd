@@ -673,6 +673,27 @@ func _build_realm_almanac_view(vb: VBoxContainer) -> void:
 		UITokens.style_display_label(title_lbl, 16, UITokens.INK_DARK)
 		body.add_child(title_lbl)
 
+		var preview_settlement: Dictionary = {}
+		if not profile_settlement_id.is_empty():
+			preview_settlement = Vault.settlements_by_id.get(profile_settlement_id, {}) as Dictionary
+		else:
+			for linked_preview_v: Variant in entry.get("linkedSettlementIds", []) as Array:
+				var linked_preview: Dictionary = Vault.settlements_by_id.get(str(linked_preview_v), {}) as Dictionary
+				if not linked_preview.is_empty():
+					preview_settlement = linked_preview
+					break
+		var preview_art_path: String = str(preview_settlement.get("artPath", "")).strip_edges()
+		var preview_resource_path: String = "res://" + preview_art_path if not preview_art_path.is_empty() else ""
+		if not preview_resource_path.is_empty() and ResourceLoader.exists(preview_resource_path):
+			var preview_image := TextureRect.new()
+			preview_image.texture = load(preview_resource_path) as Texture2D
+			preview_image.custom_minimum_size = Vector2(0, 156)
+			preview_image.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			preview_image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			preview_image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+			preview_image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			body.add_child(preview_image)
+
 		var status_lbl := Label.new()
 		status_lbl.text = "%s  ·  CAPITAL / SEAT: %s" % [
 			str(realm.get("politicalStatus", "Status not recorded")),
@@ -829,6 +850,9 @@ func _build_architectural_atlas_view(vb: VBoxContainer) -> void:
 		_add_atlas_detail(body, "STRATEGIC DEPENDENCIES", _format_governance_items(entry.get("strategicDependencies", []) as Array))
 		_add_atlas_detail(body, "EXISTING GAMEPLAY CONNECTIONS", _format_governance_items(entry.get("gameplayConnections", []) as Array))
 		_add_atlas_detail(body, "PHYSICAL & POLITICAL LIMITS", _format_governance_items(entry.get("physicalAndPoliticalLimits", []) as Array))
+		var landmark_program: Dictionary = entry.get("landmarkProgram", {}) as Dictionary
+		if not landmark_program.is_empty():
+			_add_landmark_program(body, landmark_program)
 
 		var settlement_id: String = str(entry.get("settlementId", ""))
 		var linked_ids: Array = entry.get("linkedSettlementIds", []) as Array
@@ -862,6 +886,54 @@ func _build_architectural_atlas_view(vb: VBoxContainer) -> void:
 		empty.autowrap_mode = TextServer.AUTOWRAP_WORD
 		UITokens.style_serif_label(empty, 12, UITokens.INK_MUTED)
 		list_vb.add_child(empty)
+
+
+func _add_landmark_program(parent: VBoxContainer, program: Dictionary) -> void:
+	var charter := PanelContainer.new()
+	charter.add_theme_stylebox_override("panel", UITokens.make_vellum_well_style())
+	parent.add_child(charter)
+	var charter_body := VBoxContainer.new()
+	charter_body.add_theme_constant_override("separation", 5)
+	charter.add_child(charter_body)
+
+	var eyebrow := Label.new()
+	eyebrow.text = "LANDMARK DEVELOPMENT CHARTER · DESIGN INTENT"
+	eyebrow.autowrap_mode = TextServer.AUTOWRAP_WORD
+	UITokens.style_mono_label(eyebrow, 9, UITokens.INK_MUTED)
+	charter_body.add_child(eyebrow)
+
+	var signature := Label.new()
+	signature.text = str(program.get("signatureVisual", "Signature visual not recorded."))
+	signature.autowrap_mode = TextServer.AUTOWRAP_WORD
+	UITokens.style_display_label(signature, 13, UITokens.INK_DARK)
+	charter_body.add_child(signature)
+
+	_add_atlas_detail(charter_body, "HISTORICAL MEANING", str(program.get("historicalMeaning", "")))
+	var decisions: Dictionary = program.get("designDecisions", {}) as Dictionary
+	for decision_key: String in ["ADD", "DEEPEN", "ADAPT", "REJECT"]:
+		var items: Array = decisions.get(decision_key, []) as Array
+		if not items.is_empty():
+			_add_atlas_detail(charter_body, decision_key + " · DEVELOPMENT DECISION", _format_governance_items(items))
+
+	_add_atlas_detail(charter_body, "EXISTING LIVE GAMEPLAY CONNECTIONS", _format_governance_items(program.get("existingGameplayHooks", []) as Array))
+	_add_atlas_detail(charter_body, "CANON GUARDRAILS", _format_governance_items(program.get("canonGuardrails", []) as Array))
+
+	var frontier: Dictionary = program.get("frontierResearch", {}) as Dictionary
+	if not frontier.is_empty():
+		_add_atlas_detail(charter_body, "NORTHERN FRONTIER · UNVERIFIED RESEARCH ONLY", "%s\nContact: %s\nEcology: %s" % [
+			str(frontier.get("geographicBoundary", "")),
+			str(frontier.get("contactStatus", "")),
+			str(frontier.get("ecologicalStatus", ""))
+		])
+		_add_atlas_detail(charter_body, "EVIDENCE GATES", _format_governance_items(frontier.get("evidenceGates", []) as Array))
+		_add_atlas_detail(charter_body, "ECOLOGICAL INSPIRATION · NOT A CONFIRMED SPECIES REGISTER", _format_governance_items(frontier.get("inspirationGroups", []) as Array))
+
+	var boundary := Label.new()
+	boundary.text = str(program.get("implementationBoundary", "Design reference only."))
+	boundary.autowrap_mode = TextServer.AUTOWRAP_WORD
+	UITokens.style_mono_label(boundary, 9, UITokens.INK_MUTED)
+	charter_body.add_child(boundary)
+
 
 func _format_governance_items(items: Array) -> String:
 	var lines: PackedStringArray = PackedStringArray()
