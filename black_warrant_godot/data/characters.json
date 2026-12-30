@@ -8831,7 +8831,7 @@
   "dossierStatMethodology": {
     "schemaVersion": 1,
     "title": "Evidence-calibrated editorial aptitude assessment",
-    "status": "Editorial profile only. These scores are not canon-established abilities, relationship/trust values, or inputs to campaign simulation.",
+    "status": "Editorial profile only. These scores are not campaign-simulation attributes, canon-established abilities, or relationship/trust values.",
     "scale": "0–100",
     "bands": [
       {
