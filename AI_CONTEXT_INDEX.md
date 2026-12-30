@@ -363,3 +363,18 @@ Volume LXXIII is retrospective biography and pre-campaign past-history only. It 
 - **XC — The Name Before the Claim:** Edric Aldricson, Tomas Veyr, Roderic Vael, Maerwynn Solmere, Edrin Vale and Kerran Vale. Genealogy, legal recognition, custody, endorsement and competing sources of legitimacy; no succession outcome.
 
 **Godot integration:** Public, read-only Royal Archive records ext_1131–ext_1136 link to 32 existing dossiers through archiveRecordIds. Thirty-two existing biographies receive targeted retrospective addenda, including new source-bounded biographies for Aldric III and Marielle Valemont. Eleven directed descriptive relationship links use the existing dossier Relationships panel. No new character, location, route, office, force, resource, CampaignState field, relationship score, NPC memory, present-day scene, quest, mission, authored campaign event, dispatch, choice, Chronicle mutation or save migration is created. The roster remains 134; the combined Archive contains 1,137 records including Volume LXXXIV's governance record ext_1130; SAVE_VERSION remains 7. All six histories end before Campaign Day 1 · Late Autumn · 06:00.
+
+
+## Volume XCI — The Architecture of Obligation
+
+- **Retrospective manuscript:** `manuscript/character-development/expanded-journeys/91-the-architecture-of-obligation.md`
+- **Architectural/strategic profiles:** `black_warrant_godot/data/civilization_atlas.json` → `architecturalAtlas.entries` (19 profiles; descriptive precincts, historical layers, maintenance/dependency limits and gameplay links).
+- **Existing settlement cross-links:** `black_warrant_godot/data/locations.json` → `architecturalProfileId` (17 existing settlement records; no new IDs, coordinates or routes).
+- **Public retrospective character summaries:** `black_warrant_godot/data/historical_biographies.json` (44 existing dossier characters across 11 past-history collections).
+- **Public read-only Royal Archive record:** `black_warrant_godot/data/story_cards.json` → `ext_1137`; linked through existing `archiveRecordIds`.
+- **In-game location folios:** `black_warrant_godot/ui/screens/domain_crowns_panel.gd` → Architecture & Landmarks tab; existing settlement Locate actions are connected in `black_warrant_godot/scripts/main_ui.gd`.
+- **Dossier display:** `black_warrant_godot/scripts/vault.gd` loads the biography index; `black_warrant_godot/ui/screens/character_dossier_book.gd` exposes only public-safe retrospective summaries.
+- **Validation:** `scripts/validate-godot-vault.mjs` and `black_warrant_godot/tests/test_architectural_historical_atlas.gd` cover profile provenance, Monolith material/height, mapped-site boundaries, Archive linkage and save-version stability.
+
+The 1,000-foot Monolith specification applies to the principal central escarpment of the existing 300-mile defence line. The engineered wall body is solid glacial ice without a masonry core; height varies at natural glacier, ridge and bedrock transitions. Ice creep, fracture, heat, meltwater and maintenance remain physical constraints. Existing garrison and population figures remain unchanged. Bitterglass remains an unmapped historical subsite within the existing flooded mine. No new character, location, route, polity, office, force, resource, relationship score, NPC memory, present-day scene, mission, quest, campaign event, dispatch, choice, CampaignState field or save migration is introduced. All history ends before Campaign Day 1 · Late Autumn · 06:00.
+
