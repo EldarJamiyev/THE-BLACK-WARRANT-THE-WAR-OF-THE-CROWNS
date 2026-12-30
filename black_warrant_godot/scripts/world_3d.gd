@@ -1734,10 +1734,16 @@ func verify_alpine_keep_solid() -> bool:
 	var sz: Vector3 = (res["aabb"] as AABB).size
 	return sz.y > 1.2 and sz.x > 0.8
 
+var _last_raven_tick_ms: int = 0
+var _last_label_tick_ms: int = 0
+var _cached_cam_wp: Vector3 = Vector3(0.0, 30.0, 30.0)
+var _last_winter_applied: float = -1.0
+
 func _process(delta: float) -> void:
 	if not visible:
 		return
-	var t := Time.get_ticks_msec() * 0.001
+	var t_ms: int = Time.get_ticks_msec()
+	var t := float(t_ms) * 0.001
 
 	# Flicker watch-brazier firelights gently & modulate dynamic Nordic time-of-day lighting
 	for i in range(_beacon_lights.size()):
@@ -1769,19 +1775,20 @@ func _process(delta: float) -> void:
 		else:
 			_selection_ring.visible = false
 
-	# Animate subtle distant northern ravens with strict >= 25m camera-clearance exclusion (zero black diamond photobombs)
-	if _raven_mmi != null and _raven_mmi.multimesh != null:
+	# Animate subtle distant northern ravens throttled to 30Hz (zero redundant per-frame transform uploads)
+	if _raven_mmi != null and _raven_mmi.multimesh != null and (t_ms - _last_raven_tick_ms >= 33):
+		_last_raven_tick_ms = t_ms
 		if _raven_mmi.physics_interpolation_mode != Node.PHYSICS_INTERPOLATION_MODE_OFF:
 			_raven_mmi.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 		var mm: MultiMesh = _raven_mmi.multimesh
-		var cam_wp: Vector3 = camera.global_position if camera != null else Vector3(0.0, 30.0, 30.0)
+		_cached_cam_wp = camera.global_position if camera != null else Vector3(0.0, 30.0, 30.0)
 		for i: int in range(_raven_orbits.size()):
 			var o: Dictionary = _raven_orbits[i]
 			var ang: float = float(o["phase"]) + t * float(o["spd"])
 			var rad: float = float(o["rad"])
 			var ctr: Vector3 = o["center"] as Vector3
-			var pos_b := Vector3(ctr.x + cos(ang) * rad, minf(ctr.y + sin(ang * 2.0) * 0.35, cam_wp.y - 4.5), ctr.z + sin(ang) * rad)
-			if pos_b.distance_to(cam_wp) < 25.0 or title_orbit_mode:
+			var pos_b := Vector3(ctr.x + cos(ang) * rad, minf(ctr.y + sin(ang * 2.0) * 0.35, _cached_cam_wp.y - 4.5), ctr.z + sin(ang) * rad)
+			if pos_b.distance_to(_cached_cam_wp) < 25.0 or title_orbit_mode:
 				mm.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ZERO), pos_b))
 				continue
 			var tangent := Vector3(-sin(ang), 0.0, cos(ang)).normalized()
@@ -1797,8 +1804,9 @@ func _process(delta: float) -> void:
 		party_sim.step_simulation(delta * float(maxi(0, CampaignState.speed)) if CampaignState.speed > 0 else 0.0, p_pos, sim_active)
 		party_sim.visible = not title_orbit_mode
 
-	# Sync winter snow shader with campaign state
-	if terrain_mat != null and float(terrain_mat.get_shader_parameter("winter_amount")) < 0.85:
+	# Sync winter snow shader ONLY when CampaignState.winter_blend actually changes (avoids GPU uniform churn!)
+	if terrain_mat != null and absf(CampaignState.winter_blend - _last_winter_applied) > 0.002:
+		_last_winter_applied = CampaignState.winter_blend
 		terrain_mat.set_shader_parameter("winter_amount", CampaignState.winter_blend)
 
 	# Update mounted Eldar & Mortuus warband + Catmull-Rom brass route preview
@@ -1865,7 +1873,9 @@ func _process(delta: float) -> void:
 		snow_particles.emitting = (cam_dist < 42.0) and (cam_target.z < 12.0 or CampaignState.is_winter)
 	if _valley_mist_particles != null and is_instance_valid(_valley_mist_particles):
 		_valley_mist_particles.emitting = visible and (not title_orbit_mode) and (_profile_tier >= 2) and (cam_dist < 48.0)
-	_update_screen_labels()
+	if t_ms - _last_label_tick_ms >= 33:
+		_last_label_tick_ms = t_ms
+		_update_screen_labels()
 
 func bind_labels_layer(ctrl: Control) -> void:
 	labels_layer = ctrl
