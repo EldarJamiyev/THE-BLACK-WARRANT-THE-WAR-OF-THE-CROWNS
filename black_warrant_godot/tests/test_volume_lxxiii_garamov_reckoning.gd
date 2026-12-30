@@ -19,7 +19,7 @@ func _archive_card() -> Dictionary:
 
 func test_volume_lxxiii_links_only_the_three_existing_garamov_dossiers() -> void:
 	assert_eq(Vault.characters.size(), 134, "Volume LXXIII must not add runtime characters.")
-	assert_eq(Vault.story_cards.size(), 1111, "The new read-only historical record extends the Archive to 1,111 cards.")
+	assert_eq(Vault.story_cards.size(), 1130, "The new read-only historical record extends the Archive to 1,130 cards.")
 	var card: Dictionary = _archive_card()
 	assert_false(card.is_empty(), "Volume LXXIII must have a Royal Archive record.")
 	assert_eq(card.get("entityIds", []), EXPECTED_IDS)
