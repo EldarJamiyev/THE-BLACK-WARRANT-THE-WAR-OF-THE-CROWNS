@@ -909,9 +909,9 @@ func test_all_character_aptitudes_have_seven_explanations_and_a_calibration_clas
 	assert_eq((Vault.characters_by_id.get("vhalzareth", {}) as Dictionary).get("dossierStatsEvidenceClass", ""), "identity-and-office-only")
 	var aliya: Dictionary = Vault.characters_by_id.get("aliya_jamiyeva", {}) as Dictionary
 	var aliya_stats: Dictionary = aliya.get("dossierStats", {}) as Dictionary
-	assert_eq(aliya_stats, {"honour": 84, "command": 77, "martial": 50, "diplomacy": 82, "intrigue": 58, "stewardship": 85, "resolve": 84}, "Aliya's civil-regency profile must reflect her lawful remit without inventing combat command.")
-	assert_true(str((aliya.get("dossierStatsRationales", {}) as Dictionary).get("command", "")).contains("First Civil Regent"), "Aliya's command rationale must cite her bounded civil-regency responsibility.")
-	assert_true(str((aliya.get("dossierStatsRationales", {}) as Dictionary).get("martial", "")).contains("no distinct biographical feat") or str((aliya.get("dossierStatsRationales", {}) as Dictionary).get("martial", "")).contains("No distinct biographical feat"), "Aliya's neutral martial rating must not be presented as a weakness.")
+	assert_eq(aliya_stats, {"honour": 82, "command": 77, "martial": 50, "diplomacy": 76, "intrigue": 55, "stewardship": 78, "resolve": 78}, "Aliya's civil-regency profile must reflect her lawful remit without inventing combat command.")
+	assert_true(str((aliya.get("dossierStatsRationales", {}) as Dictionary).get("command", "")).to_lower().contains("first civil regent"), "Aliya's command rationale must cite her bounded civil-regency responsibility.")
+	assert_true(str((aliya.get("dossierStatsRationales", {}) as Dictionary).get("martial", "")).contains("No direct martial feat"), "Aliya's neutral martial rating must not be presented as a weakness.")
 	var odran: Dictionary = Vault.characters_by_id.get("odran_voss", {}) as Dictionary
 	assert_eq(int((odran.get("dossierStats", {}) as Dictionary).get("intrigue", -1)), 96, "Odran's source-handling and counterintelligence profile must be recognised.")
 	assert_eq(int((odran.get("dossierStats", {}) as Dictionary).get("martial", -1)), 35, "Odran's intelligence office must not be mistaken for personal combat mastery.")
