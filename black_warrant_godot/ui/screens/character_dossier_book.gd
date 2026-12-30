@@ -2,7 +2,7 @@ class_name CharacterDossierBook
 extends HBoxContainer
 ## CharacterDossierBook — Illuminated 2-Page Open Book Character Dossier:
 ## Left Page: Dark-Oak Portrait Plaque, Crimson Ribbon "I. Biography & Personality", Sworn Companions / Canonical Standing, Footer CTAs.
-## Right Page: Live Trust & Loyalty Standing, Crimson Ribbon "II. Secrets & Intelligence (Epistemic Separation)", Chronicle & Story-Card Mentions, Historical Milestones.
+## Right Page: Live Trust & Loyalty Standing, Crimson Ribbon "III. Secrets & Intelligence (Epistemic Separation)", Chronicle & Story-Card Mentions, Historical Milestones.
 
 signal back_requested()
 signal locate_on_atlas_requested(settlement_id: String)
@@ -202,6 +202,9 @@ func populate(ch: Dictionary) -> void:
 		lv.add_child(spec_flow)
 		for item: Variant in specialisms:
 			spec_flow.add_child(_make_vellum_tag(str(item).to_upper()))
+
+	# Seven-attribute evidence assessment shared with the Royal Court.
+	lv.add_child(_make_dossier_stat_assessment(ch))
 
 	# Sworn Companions / Canonical House Standing Strip
 	var comp_hdr := Label.new()
@@ -622,6 +625,71 @@ func _truncate_clean(txt: String, max_len: int) -> String:
 	if last_space > 20:
 		return slice.substr(0, last_space) + "..."
 	return slice + "..."
+
+func _make_dossier_stat_assessment(ch: Dictionary) -> Control:
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", UITokens.make_vellum_well_style())
+	var root := VBoxContainer.new()
+	root.add_theme_constant_override("separation", 7)
+	panel.add_child(root)
+
+	root.add_child(_make_crimson_ribbon("II. Recorded Aptitudes & Evidence"))
+	var intro := Label.new()
+	intro.text = "Seven separate editorial estimates, calibrated against the character's recorded office, specialisms and biography. They are not canon abilities or campaign-simulation inputs. Select the explanation beneath each score to understand its scope and evidence."
+	intro.autowrap_mode = TextServer.AUTOWRAP_WORD
+	UITokens.style_serif_label(intro, 11, UITokens.INK_MUTED, true)
+	root.add_child(intro)
+
+	var stats: Dictionary = ch.get("dossierStats", ch.get("stats", {})) as Dictionary
+	var rationales: Dictionary = ch.get("dossierStatsRationales", {}) as Dictionary
+	var definitions: Array = [
+		["HONOUR", "honour"], ["COMMAND", "command"], ["MARTIAL", "martial"],
+		["DIPLOMACY", "diplomacy"], ["INTRIGUE", "intrigue"],
+		["STEWARDSHIP", "stewardship"], ["RESOLVE", "resolve"]
+	]
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 8)
+	root.add_child(grid)
+
+	for pair_v: Variant in definitions:
+		var pair: Array = pair_v as Array
+		var key: String = str(pair[1])
+		var score: int = int(stats.get(key, 50))
+		var item := PanelContainer.new()
+		item.custom_minimum_size = Vector2(0, 104)
+		item.add_theme_stylebox_override("panel", UITokens.make_vellum_sheet_style())
+		grid.add_child(item)
+
+		var item_root := VBoxContainer.new()
+		item_root.add_theme_constant_override("separation", 4)
+		item.add_child(item_root)
+
+		var header := HBoxContainer.new()
+		header.add_theme_constant_override("separation", 6)
+		item_root.add_child(header)
+
+		var name_lbl := Label.new()
+		name_lbl.text = str(pair[0])
+		name_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		UITokens.style_display_label(name_lbl, 12, UITokens.INK_DARK)
+		header.add_child(name_lbl)
+
+		var value_lbl := Label.new()
+		value_lbl.text = "%d / 100" % score
+		UITokens.style_mono_label(value_lbl, 12, UITokens.INK_DARK)
+		header.add_child(value_lbl)
+
+		var reason_lbl := Label.new()
+		reason_lbl.text = str(rationales.get(key, "No individual evidence note is recorded for this aptitude."))
+		reason_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
+		reason_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		UITokens.style_serif_label(reason_lbl, 10, UITokens.INK_MUTED, true)
+		item_root.add_child(reason_lbl)
+
+	return panel
+
 
 func _summarize_top_stats(ch: Dictionary) -> String:
 	var st_raw: Variant = ch.get("dossierStats", ch.get("stats", {}))
