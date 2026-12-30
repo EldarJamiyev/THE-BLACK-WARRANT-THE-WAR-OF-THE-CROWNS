@@ -1,5 +1,5 @@
 extends Node
-## Vault — Clean Crown-Jewels Loader for Characters, Locations, 1,111 Story Cards, 40 Songs & 240+ Artworks.
+## Vault — Clean Crown-Jewels Loader for Characters, Locations, 1,130 Story Cards, 40 Songs & 240+ Artworks.
 
 var repo_root: String = ""
 var characters: Array = []
@@ -9,6 +9,8 @@ var settlements_by_id: Dictionary = {}
 var polities: Array = []
 var polities_by_id: Dictionary = {}
 var realm_almanac: Array = []
+var civilization_atlas: Dictionary = {}
+var family_companions_by_character: Dictionary = {}
 var routes: Array = []
 var deep_reach_layers: Array = []
 var domain_survey: Dictionary = {}
@@ -40,6 +42,17 @@ func _load_json_vault() -> void:
 	var ldata := _read_json("res://data/locations.json")
 	var almanac_data: Dictionary = _read_json("res://data/realm_almanac.json")
 	realm_almanac = almanac_data.get("realms", []) as Array
+	civilization_atlas = _read_json("res://data/civilization_atlas.json")
+	var companion_data: Dictionary = _read_json("res://data/family_companions.json")
+	family_companions_by_character.clear()
+	for owner_v: Variant in companion_data.get("owners", []) as Array:
+		if typeof(owner_v) != TYPE_DICTIONARY:
+			continue
+		var owner: Dictionary = owner_v as Dictionary
+		var character_id: String = str(owner.get("characterId", ""))
+		var companions: Array = owner.get("companions", []) as Array
+		if not character_id.is_empty() and not companions.is_empty():
+			family_companions_by_character[character_id] = companions.duplicate(true)
 	polities = ldata.get("polities", [])
 	for p in polities:
 		polities_by_id[str(p.get("id", ""))] = p
@@ -61,6 +74,9 @@ func _load_json_vault() -> void:
 	print("[Vault] Loaded %d characters, %d settlements, %d polities, %d story cards, %d songs." % [
 		characters.size(), settlements.size(), polities.size(), story_cards.size(), songs.size()
 	])
+
+func get_family_companions(character_id: String) -> Array:
+	return (family_companions_by_character.get(character_id, []) as Array).duplicate(true)
 
 func resolve_repo_asset(rel_path: String) -> String:
 	var clean := rel_path.strip_edges()
