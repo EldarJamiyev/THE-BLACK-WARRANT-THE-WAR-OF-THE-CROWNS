@@ -982,7 +982,7 @@ func test_public_character_bearings_are_registered_and_do_not_mutate_campaign_st
 
 
 func test_public_character_bearings_personalize_generic_parley_without_mutating_campaign_state() -> void:
-	var character_ids: Array[String] = ["aliya_jamiyeva", "togrul_garamov", "odran_voss"]
+	var character_ids: Array[String] = ["eldar_garamov", "aliya_jamiyeva", "togrul_garamov", "odran_voss"]
 	var before: Dictionary = CampaignState.serialize_state()
 	for character_id: String in character_ids:
 		var character: Dictionary = Vault.characters_by_id.get(character_id, {}) as Dictionary
@@ -997,6 +997,12 @@ func test_public_character_bearings_personalize_generic_parley_without_mutating_
 		assert_false(reply.contains("4,200 SM"), "Public bearings must not disclose Cassian's protected surety.")
 		assert_false(reply.contains("Veiled Court"), "Public bearings must not disclose protected source compartments.")
 	assert_eq(CampaignState.serialize_state(), before, "Public-bearing parley must remain read-only.")
+
+	var eldar: Dictionary = Vault.characters_by_id.get("eldar_garamov", {}) as Dictionary
+	var eldar_opening: String = CampaignState.generate_offline_parley_reply(eldar, "", "")
+	assert_true(eldar_opening.contains("Honour without vanity"), "Eldar's established Dawn Watch opening must remain intact.")
+	var eldar_electoral: String = CampaignState.generate_offline_parley_reply(eldar, "What is the Electors' position?", "high_throne")
+	assert_true(eldar_electoral.contains("Four of the Seven Electors"), "Eldar's specific political questions must reach the authored topic response.")
 
 	var odran: Dictionary = Vault.characters_by_id.get("odran_voss", {}) as Dictionary
 	var authored_reply: String = CampaignState.generate_offline_parley_reply(odran, "What can you say about the Field Names Ledger?", "custody_rivalry")
