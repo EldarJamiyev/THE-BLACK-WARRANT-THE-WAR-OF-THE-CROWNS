@@ -909,7 +909,13 @@ func test_all_character_aptitudes_have_seven_explanations_and_a_calibration_clas
 	assert_eq((Vault.characters_by_id.get("vhalzareth", {}) as Dictionary).get("dossierStatsEvidenceClass", ""), "identity-and-office-only")
 	var aliya: Dictionary = Vault.characters_by_id.get("aliya_jamiyeva", {}) as Dictionary
 	var aliya_stats: Dictionary = aliya.get("dossierStats", {}) as Dictionary
-	assert_eq(aliya_stats, {"honour": 82, "command": 77, "martial": 50, "diplomacy": 76, "intrigue": 55, "stewardship": 78, "resolve": 78}, "Aliya's civil-regency profile must reflect her lawful remit without inventing combat command.")
+	assert_eq(int(aliya_stats.get("honour", -1)), 82, "Aliya's honour must reflect her recorded integrity and independence.")
+	assert_eq(int(aliya_stats.get("command", -1)), 77, "Aliya's command must reflect her bounded civil-regency remit.")
+	assert_eq(int(aliya_stats.get("martial", -1)), 50, "Aliya's martial rating must remain neutral without personal combat evidence.")
+	assert_eq(int(aliya_stats.get("diplomacy", -1)), 76, "Aliya's diplomacy must reflect civil representation without claiming proven treaty mastery.")
+	assert_eq(int(aliya_stats.get("intrigue", -1)), 55, "Aliya's intrigue must not be invented from discretion alone.")
+	assert_eq(int(aliya_stats.get("stewardship", -1)), 78, "Aliya's stewardship must reflect her bounded accounts and stores remit.")
+	assert_eq(int(aliya_stats.get("resolve", -1)), 78, "Aliya's resolve must reflect her documented patience and confidence.")
 	assert_true(str((aliya.get("dossierStatsRationales", {}) as Dictionary).get("command", "")).to_lower().contains("first civil regent"), "Aliya's command rationale must cite her bounded civil-regency responsibility.")
 	assert_true(str((aliya.get("dossierStatsRationales", {}) as Dictionary).get("martial", "")).contains("No direct martial feat"), "Aliya's neutral martial rating must not be presented as a weakness.")
 	var odran: Dictionary = Vault.characters_by_id.get("odran_voss", {}) as Dictionary
