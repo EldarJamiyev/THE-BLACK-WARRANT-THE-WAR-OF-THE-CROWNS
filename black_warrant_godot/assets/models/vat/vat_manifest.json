@@ -1,128 +1,197 @@
 {
-  "version": 1,
+  "version": 2,
+  "archetype_count": 6,
+  "clips_template": {
+    "idle": { "start_row": 0, "frame_count": 12, "loop": true, "fps": 12.0 },
+    "walk": { "start_row": 12, "frame_count": 12, "loop": true, "fps": 12.0 },
+    "run": { "start_row": 24, "frame_count": 12, "loop": true, "fps": 12.0 },
+    "charge": { "start_row": 36, "frame_count": 12, "loop": true, "fps": 16.0 },
+    "attack": { "start_row": 48, "frame_count": 14, "loop": true, "fps": 12.0 },
+    "shield_raise": { "start_row": 62, "frame_count": 10, "loop": true, "fps": 12.0 },
+    "death": { "start_row": 72, "frame_count": 16, "loop": false, "fps": 12.0 }
+  },
   "archetypes": {
     "black_banner_infantry": {
       "archetype": "black_banner_infantry",
+      "culture": "garam",
+      "friendly_default": true,
       "source_glb": "char_black_banner_infantry.glb",
       "lod_glb": "res://assets/models/vat/black_banner_infantry_lod.glb",
       "vat_pos_tex": "res://assets/models/vat/black_banner_infantry_vat_pos.png",
       "tex_width": 2371,
       "tex_height": 88,
-      "delta_min": [
-        -0.86153,
-        -1.61751,
-        -1.35393
-      ],
-      "delta_max": [
-        0.85728,
-        0.71874,
-        0.92903
-      ],
+      "delta_min": [-0.86153, -1.61751, -1.35393],
+      "delta_max": [0.85728, 0.71874, 0.92903],
+      "base_color": [0.24, 0.27, 0.32],
+      "trim_color": [0.46, 0.14, 0.12],
+      "roughness_bias": 0.04,
+      "metallic_bias": 0.08,
+      "scale_profile": [1.00, 1.02, 1.00],
       "clips": {
-        "idle": {
-          "start_row": 0,
-          "frame_count": 12,
-          "loop": true,
-          "fps": 12.0
-        },
-        "walk": {
-          "start_row": 12,
-          "frame_count": 12,
-          "loop": true,
-          "fps": 12.0
-        },
-        "run": {
-          "start_row": 24,
-          "frame_count": 12,
-          "loop": true,
-          "fps": 12.0
-        },
-        "charge": {
-          "start_row": 36,
-          "frame_count": 12,
-          "loop": true,
-          "fps": 16.0
-        },
-        "attack": {
-          "start_row": 48,
-          "frame_count": 14,
-          "loop": true,
-          "fps": 12.0
-        },
-        "shield_raise": {
-          "start_row": 62,
-          "frame_count": 10,
-          "loop": true,
-          "fps": 12.0
-        },
-        "death": {
-          "start_row": 72,
-          "frame_count": 16,
-          "loop": false,
-          "fps": 12.0
-        }
+        "idle": { "start_row": 0, "frame_count": 12, "loop": true, "fps": 12.0 },
+        "walk": { "start_row": 12, "frame_count": 12, "loop": true, "fps": 12.0 },
+        "run": { "start_row": 24, "frame_count": 12, "loop": true, "fps": 12.0 },
+        "charge": { "start_row": 36, "frame_count": 12, "loop": true, "fps": 16.0 },
+        "attack": { "start_row": 48, "frame_count": 14, "loop": true, "fps": 12.0 },
+        "shield_raise": { "start_row": 62, "frame_count": 10, "loop": true, "fps": 12.0 },
+        "death": { "start_row": 72, "frame_count": 16, "loop": false, "fps": 12.0 }
       }
     },
-    "hostile_vanguard": {
-      "archetype": "hostile_vanguard",
+    "black_banner_crossbow": {
+      "archetype": "black_banner_crossbow",
+      "culture": "garam",
+      "friendly_default": true,
+      "source_glb": "char_blackthorne_crossbow.glb",
+      "lod_glb": "res://assets/models/vat/black_banner_infantry_lod.glb",
+      "vat_pos_tex": "res://assets/models/vat/black_banner_infantry_vat_pos.png",
+      "tex_width": 2371,
+      "tex_height": 88,
+      "delta_min": [-0.86153, -1.61751, -1.35393],
+      "delta_max": [0.85728, 0.71874, 0.92903],
+      "base_color": [0.22, 0.21, 0.20],
+      "trim_color": [0.48, 0.38, 0.24],
+      "roughness_bias": 0.14,
+      "metallic_bias": -0.10,
+      "scale_profile": [0.95, 0.96, 0.95],
+      "clips": {
+        "idle": { "start_row": 0, "frame_count": 12, "loop": true, "fps": 12.0 },
+        "walk": { "start_row": 12, "frame_count": 12, "loop": true, "fps": 12.0 },
+        "run": { "start_row": 24, "frame_count": 12, "loop": true, "fps": 12.0 },
+        "charge": { "start_row": 36, "frame_count": 12, "loop": true, "fps": 16.0 },
+        "attack": { "start_row": 48, "frame_count": 14, "loop": true, "fps": 12.0 },
+        "shield_raise": { "start_row": 62, "frame_count": 10, "loop": true, "fps": 12.0 },
+        "death": { "start_row": 72, "frame_count": 16, "loop": false, "fps": 12.0 }
+      }
+    },
+    "ashen_legionary": {
+      "archetype": "ashen_legionary",
+      "culture": "ashen",
+      "friendly_default": false,
       "source_glb": "char_hostile_vanguard.glb",
       "lod_glb": "res://assets/models/vat/hostile_vanguard_lod.glb",
       "vat_pos_tex": "res://assets/models/vat/hostile_vanguard_vat_pos.png",
       "tex_width": 2371,
       "tex_height": 88,
-      "delta_min": [
-        -0.86153,
-        -1.61751,
-        -1.35393
-      ],
-      "delta_max": [
-        0.85728,
-        0.71874,
-        0.92903
-      ],
+      "delta_min": [-0.86153, -1.61751, -1.35393],
+      "delta_max": [0.85728, 0.71874, 0.92903],
+      "base_color": [0.40, 0.22, 0.18],
+      "trim_color": [0.54, 0.42, 0.24],
+      "roughness_bias": 0.02,
+      "metallic_bias": 0.12,
+      "scale_profile": [1.02, 1.03, 1.02],
       "clips": {
-        "idle": {
-          "start_row": 0,
-          "frame_count": 12,
-          "loop": true,
-          "fps": 12.0
-        },
-        "walk": {
-          "start_row": 12,
-          "frame_count": 12,
-          "loop": true,
-          "fps": 12.0
-        },
-        "run": {
-          "start_row": 24,
-          "frame_count": 12,
-          "loop": true,
-          "fps": 12.0
-        },
-        "charge": {
-          "start_row": 36,
-          "frame_count": 12,
-          "loop": true,
-          "fps": 16.0
-        },
-        "attack": {
-          "start_row": 48,
-          "frame_count": 14,
-          "loop": true,
-          "fps": 12.0
-        },
-        "shield_raise": {
-          "start_row": 62,
-          "frame_count": 10,
-          "loop": true,
-          "fps": 12.0
-        },
-        "death": {
-          "start_row": 72,
-          "frame_count": 16,
-          "loop": false,
-          "fps": 12.0
-        }
+        "idle": { "start_row": 0, "frame_count": 12, "loop": true, "fps": 12.0 },
+        "walk": { "start_row": 12, "frame_count": 12, "loop": true, "fps": 12.0 },
+        "run": { "start_row": 24, "frame_count": 12, "loop": true, "fps": 12.0 },
+        "charge": { "start_row": 36, "frame_count": 12, "loop": true, "fps": 16.0 },
+        "attack": { "start_row": 48, "frame_count": 14, "loop": true, "fps": 12.0 },
+        "shield_raise": { "start_row": 62, "frame_count": 10, "loop": true, "fps": 12.0 },
+        "death": { "start_row": 72, "frame_count": 16, "loop": false, "fps": 12.0 }
+      }
+    },
+    "steppe_horse_archer": {
+      "archetype": "steppe_horse_archer",
+      "culture": "eastern_steppe",
+      "friendly_default": false,
+      "source_glb": "char_hostile_vanguard.glb",
+      "lod_glb": "res://assets/models/vat/hostile_vanguard_lod.glb",
+      "vat_pos_tex": "res://assets/models/vat/hostile_vanguard_vat_pos.png",
+      "tex_width": 2371,
+      "tex_height": 88,
+      "delta_min": [-0.86153, -1.61751, -1.35393],
+      "delta_max": [0.85728, 0.71874, 0.92903],
+      "base_color": [0.48, 0.36, 0.21],
+      "trim_color": [0.30, 0.20, 0.14],
+      "roughness_bias": 0.20,
+      "metallic_bias": -0.14,
+      "scale_profile": [1.08, 1.12, 1.22],
+      "clips": {
+        "idle": { "start_row": 0, "frame_count": 12, "loop": true, "fps": 12.0 },
+        "walk": { "start_row": 12, "frame_count": 12, "loop": true, "fps": 12.0 },
+        "run": { "start_row": 24, "frame_count": 12, "loop": true, "fps": 12.0 },
+        "charge": { "start_row": 36, "frame_count": 12, "loop": true, "fps": 16.0 },
+        "attack": { "start_row": 48, "frame_count": 14, "loop": true, "fps": 12.0 },
+        "shield_raise": { "start_row": 62, "frame_count": 10, "loop": true, "fps": 12.0 },
+        "death": { "start_row": 72, "frame_count": 16, "loop": false, "fps": 12.0 }
+      }
+    },
+    "skeld_huscarl": {
+      "archetype": "skeld_huscarl",
+      "culture": "skeld",
+      "friendly_default": false,
+      "source_glb": "char_hostile_vanguard.glb",
+      "lod_glb": "res://assets/models/vat/hostile_vanguard_lod.glb",
+      "vat_pos_tex": "res://assets/models/vat/hostile_vanguard_vat_pos.png",
+      "tex_width": 2371,
+      "tex_height": 88,
+      "delta_min": [-0.86153, -1.61751, -1.35393],
+      "delta_max": [0.85728, 0.71874, 0.92903],
+      "base_color": [0.24, 0.33, 0.38],
+      "trim_color": [0.42, 0.40, 0.34],
+      "roughness_bias": 0.00,
+      "metallic_bias": 0.14,
+      "scale_profile": [1.08, 1.07, 1.06],
+      "clips": {
+        "idle": { "start_row": 0, "frame_count": 12, "loop": true, "fps": 12.0 },
+        "walk": { "start_row": 12, "frame_count": 12, "loop": true, "fps": 12.0 },
+        "run": { "start_row": 24, "frame_count": 12, "loop": true, "fps": 12.0 },
+        "charge": { "start_row": 36, "frame_count": 12, "loop": true, "fps": 16.0 },
+        "attack": { "start_row": 48, "frame_count": 14, "loop": true, "fps": 12.0 },
+        "shield_raise": { "start_row": 62, "frame_count": 10, "loop": true, "fps": 12.0 },
+        "death": { "start_row": 72, "frame_count": 16, "loop": false, "fps": 12.0 }
+      }
+    },
+    "northern_levy": {
+      "archetype": "northern_levy",
+      "culture": "thornwald",
+      "friendly_default": true,
+      "source_glb": "char_black_banner_infantry.glb",
+      "lod_glb": "res://assets/models/vat/black_banner_infantry_lod.glb",
+      "vat_pos_tex": "res://assets/models/vat/black_banner_infantry_vat_pos.png",
+      "tex_width": 2371,
+      "tex_height": 88,
+      "delta_min": [-0.86153, -1.61751, -1.35393],
+      "delta_max": [0.85728, 0.71874, 0.92903],
+      "base_color": [0.26, 0.30, 0.23],
+      "trim_color": [0.36, 0.30, 0.22],
+      "roughness_bias": 0.24,
+      "metallic_bias": -0.22,
+      "scale_profile": [0.95, 0.96, 0.95],
+      "clips": {
+        "idle": { "start_row": 0, "frame_count": 12, "loop": true, "fps": 12.0 },
+        "walk": { "start_row": 12, "frame_count": 12, "loop": true, "fps": 12.0 },
+        "run": { "start_row": 24, "frame_count": 12, "loop": true, "fps": 12.0 },
+        "charge": { "start_row": 36, "frame_count": 12, "loop": true, "fps": 16.0 },
+        "attack": { "start_row": 48, "frame_count": 14, "loop": true, "fps": 12.0 },
+        "shield_raise": { "start_row": 62, "frame_count": 10, "loop": true, "fps": 12.0 },
+        "death": { "start_row": 72, "frame_count": 16, "loop": false, "fps": 12.0 }
+      }
+    },
+    "hostile_vanguard": {
+      "archetype": "hostile_vanguard",
+      "alias_of": "ashen_legionary",
+      "culture": "ashen",
+      "friendly_default": false,
+      "source_glb": "char_hostile_vanguard.glb",
+      "lod_glb": "res://assets/models/vat/hostile_vanguard_lod.glb",
+      "vat_pos_tex": "res://assets/models/vat/hostile_vanguard_vat_pos.png",
+      "tex_width": 2371,
+      "tex_height": 88,
+      "delta_min": [-0.86153, -1.61751, -1.35393],
+      "delta_max": [0.85728, 0.71874, 0.92903],
+      "base_color": [0.40, 0.22, 0.18],
+      "trim_color": [0.54, 0.42, 0.24],
+      "roughness_bias": 0.02,
+      "metallic_bias": 0.12,
+      "scale_profile": [1.02, 1.03, 1.02],
+      "clips": {
+        "idle": { "start_row": 0, "frame_count": 12, "loop": true, "fps": 12.0 },
+        "walk": { "start_row": 12, "frame_count": 12, "loop": true, "fps": 12.0 },
+        "run": { "start_row": 24, "frame_count": 12, "loop": true, "fps": 12.0 },
+        "charge": { "start_row": 36, "frame_count": 12, "loop": true, "fps": 16.0 },
+        "attack": { "start_row": 48, "frame_count": 14, "loop": true, "fps": 12.0 },
+        "shield_raise": { "start_row": 62, "frame_count": 10, "loop": true, "fps": 12.0 },
+        "death": { "start_row": 72, "frame_count": 16, "loop": false, "fps": 12.0 }
       }
     }
   }

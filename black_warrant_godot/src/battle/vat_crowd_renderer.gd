@@ -1,34 +1,34 @@
 class_name VATCrowdRenderer
 extends Node3D
-## VATCrowdRenderer — Distance-Tiered 250-400+ Soldier 60+ FPS Baked-VAT Crowd Engine.
-## Near units (< 35.0m) use full 28-bone Skeleton3D rigs; distant crowd ranks (>= 35.0m) render
-## via 2 GPU-instanced MultiMeshInstance3D batches driven by Blender-baked Vertex Animation Textures
-## (`res://assets/models/vat/` + `vat_crowd.gdshader`) with INSTANCE_CUSTOM clip selection
-## (Idle/Walk/Run/Charge/Attack/ShieldRaise/Death), cultural PBR gear tinting, and an O(1) 2D
-## Spatial Hash Grid for neighbor/arrow/melee queries.
+## VATCrowdRenderer — Wave 8 6-Culture Multi-Archetype Baked-VAT Crowd Engine (350-500+ soldiers @ 60+ FPS).
+## Renders up to 6 distinct cultural archetypes via 1 MultiMeshInstance3D draw call each (<= 6 DC total!),
+## driven by Blender-baked VAT atlases (`res://assets/models/vat/` + `vat_crowd.gdshader`) with
+## 7 animation clips, cultural PBR armor/roughness profiles, < 35.0m Skeleton3D handoff API,
+## and an O(1) dirty-tracked 2D Spatial Hash Grid.
 
 const NEAR_RIG_RADIUS_M: float = 35.0
 const CELL_SIZE_M: float = 3.0
 const VAT_MANIFEST_PATH: String = "res://assets/models/vat/vat_manifest.json"
 const _SkeletonLOD := preload("res://src/rigging/skeleton_lod_manager.gd")
 
-enum AnimClip {
-	IDLE = 0,
-	WALK = 1,
-	RUN = 2,
-	CHARGE = 3,
-	ATTACK = 4,
-	SHIELD_RAISE = 5,
-	DEATH = 6
-}
+const ARCHETYPE_IDS: Array[String] = [
+	"black_banner_infantry",
+	"black_banner_crossbow",
+	"ashen_legionary",
+	"steppe_horse_archer",
+	"skeld_huscarl",
+	"northern_levy"
+]
+
+enum AnimClip { IDLE = 0, WALK = 1, RUN = 2, CHARGE = 3, ATTACK = 4, SHIELD_RAISE = 5, DEATH = 6 }
 
 var units: Array[Dictionary] = []
 var _spatial_grid: Dictionary = {}
-var _friendly_mmi: MultiMeshInstance3D = null
-var _enemy_mmi: MultiMeshInstance3D = null
-var _friendly_indices: Array[int] = []
-var _enemy_indices: Array[int] = []
+var _arch_mmis: Dictionary = {}
+var _arch_indices: Dictionary = {}
+var _arch_scales: Dictionary = {}
 var _vat_manifest: Dictionary = {}
+var _mesh_cache: Dictionary = {}
 var _observer_pos: Vector3 = Vector3(0.0, 4.0, 28.0)
 var _active_vat_count: int = 0
 var _using_baked_vat: bool = false
@@ -54,17 +54,39 @@ func get_active_vat_count() -> int:
 	return _active_vat_count
 
 
+func get_archetype_ids() -> Array[String]:
+	return ARCHETYPE_IDS.duplicate()
+
+
+func get_archetype_draw_call_count() -> int:
+	var dc: int = 0
+	for aid: String in ARCHETYPE_IDS:
+		var mmi: MultiMeshInstance3D = _arch_mmis.get(aid) as MultiMeshInstance3D
+		if mmi != null and mmi.multimesh != null and mmi.multimesh.instance_count > 0:
+			dc += 1
+	return dc
+
+
+func get_archetype_counts() -> Dictionary:
+	var out: Dictionary = {}
+	for aid: String in ARCHETYPE_IDS:
+		var idxs: Array = _arch_indices.get(aid, []) as Array
+		out[aid] = idxs.size()
+	return out
+
+
 func _load_vat_manifest() -> void:
 	_vat_manifest.clear()
 	if not FileAccess.file_exists(VAT_MANIFEST_PATH):
 		return
-	var txt: String = FileAccess.get_file_as_string(VAT_MANIFEST_PATH)
-	var parsed: Variant = JSON.parse_string(txt)
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(VAT_MANIFEST_PATH))
 	if parsed is Dictionary:
 		_vat_manifest = (parsed as Dictionary).get("archetypes", {}) as Dictionary
 
 
 func _extract_lod_mesh_and_albedo(glb_path: String) -> Dictionary:
+	if _mesh_cache.has(glb_path):
+		return _mesh_cache[glb_path] as Dictionary
 	var out: Dictionary = {"mesh": null, "albedo": null}
 	var inst: Node3D = WeaponSocketRig.load_glb_instance(glb_path)
 	if inst == null:
@@ -83,13 +105,13 @@ func _extract_lod_mesh_and_albedo(glb_path: String) -> Dictionary:
 		for ch: Node in cur.get_children():
 			stack.append(ch)
 	inst.free()
+	_mesh_cache[glb_path] = out
 	return out
 
 
 func _build_archetype_material(arch_key: String, fallback_albedo: Texture2D) -> ShaderMaterial:
 	var mat: ShaderMaterial = ShaderMaterial.new()
-	var sh: Shader = ResourceLoader.load("res://shaders/vat_crowd.gdshader") as Shader
-	mat.shader = sh
+	mat.shader = ResourceLoader.load("res://shaders/vat_crowd.gdshader") as Shader
 	if fallback_albedo != null:
 		mat.set_shader_parameter("albedo_tex", fallback_albedo)
 		mat.set_shader_parameter("has_albedo_tex", true)
@@ -109,6 +131,14 @@ func _build_archetype_material(arch_key: String, fallback_albedo: Texture2D) -> 
 			mat.set_shader_parameter("vat_delta_min", Vector3(float(dmin[0]), float(dmin[1]), float(dmin[2])))
 			mat.set_shader_parameter("vat_delta_max", Vector3(float(dmax[0]), float(dmax[1]), float(dmax[2])))
 		mat.set_shader_parameter("vat_tex_height", float(arch.get("tex_height", 88)))
+		var bc: Array = arch.get("base_color", [0.28, 0.29, 0.31]) as Array
+		var tc: Array = arch.get("trim_color", [0.42, 0.34, 0.24]) as Array
+		if bc.size() == 3:
+			mat.set_shader_parameter("culture_base_tint", Vector3(float(bc[0]), float(bc[1]), float(bc[2])))
+		if tc.size() == 3:
+			mat.set_shader_parameter("culture_trim_tint", Vector3(float(tc[0]), float(tc[1]), float(tc[2])))
+		mat.set_shader_parameter("culture_roughness_bias", float(arch.get("roughness_bias", 0.0)))
+		mat.set_shader_parameter("culture_metallic_bias", float(arch.get("metallic_bias", 0.0)))
 		var clips: Dictionary = arch.get("clips", {}) as Dictionary
 		var cmap: Dictionary = {
 			"idle": "clip_idle", "walk": "clip_walk", "run": "clip_run",
@@ -122,124 +152,151 @@ func _build_archetype_material(arch_key: String, fallback_albedo: Texture2D) -> 
 	return mat
 
 
-func _create_archetype_mmi(node_name: String, arch_key: String, fallback_glb: String) -> MultiMeshInstance3D:
-	var arch: Dictionary = _vat_manifest.get(arch_key, {}) as Dictionary
-	var glb_path: String = str(arch.get("lod_glb", fallback_glb))
-	if not ResourceLoader.exists(glb_path):
-		glb_path = fallback_glb
-	var extracted: Dictionary = _extract_lod_mesh_and_albedo(glb_path)
-	var mesh_res: Mesh = extracted["mesh"] as Mesh
-	var albedo_tex: Texture2D = extracted["albedo"] as Texture2D
-	var mat: ShaderMaterial = _build_archetype_material(arch_key, albedo_tex)
-
-	var mm: MultiMesh = MultiMesh.new()
-	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.use_colors = true
-	mm.use_custom_data = true
-	if mesh_res != null:
-		mm.mesh = mesh_res
-	var mmi: MultiMeshInstance3D = MultiMeshInstance3D.new()
-	mmi.name = node_name
-	mmi.multimesh = mm
-	mmi.material_override = mat
-	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(mmi)
-	return mmi
-
-
 func _build_crowd_multimeshes() -> void:
-	_friendly_mmi = _create_archetype_mmi(
-		"FriendlyVATCrowdMMI",
-		"black_banner_infantry",
-		"res://assets/models/characters/char_black_banner_infantry.glb"
-	)
-	_enemy_mmi = _create_archetype_mmi(
-		"EnemyVATCrowdMMI",
-		"hostile_vanguard",
-		"res://assets/models/characters/char_hostile_vanguard.glb"
-	)
+	_arch_mmis.clear()
+	_arch_indices.clear()
+	_arch_scales.clear()
+	for aid: String in ARCHETYPE_IDS:
+		var arch: Dictionary = _vat_manifest.get(aid, {}) as Dictionary
+		var fallback: String = (
+			"res://assets/models/characters/char_black_banner_infantry.glb"
+			if aid.begins_with("black_banner") or aid == "northern_levy"
+			else "res://assets/models/characters/char_hostile_vanguard.glb"
+		)
+		var glb_path: String = str(arch.get("lod_glb", fallback))
+		if not ResourceLoader.exists(glb_path):
+			glb_path = fallback
+		var extracted: Dictionary = _extract_lod_mesh_and_albedo(glb_path)
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_colors = true
+		mm.use_custom_data = true
+		if extracted["mesh"] != null:
+			mm.mesh = extracted["mesh"] as Mesh
+		var mmi := MultiMeshInstance3D.new()
+		mmi.name = "VAT_%s_MMI" % aid
+		mmi.multimesh = mm
+		mmi.material_override = _build_archetype_material(aid, extracted["albedo"] as Texture2D)
+		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(mmi)
+		_arch_mmis[aid] = mmi
+		_arch_indices[aid] = []
+		var sp: Array = arch.get("scale_profile", [1.0, 1.0, 1.0]) as Array
+		_arch_scales[aid] = Vector3(float(sp[0]), float(sp[1]), float(sp[2])) if sp.size() == 3 else Vector3.ONE
 
 
 func set_observer_position(obs_pos: Vector3) -> void:
 	_observer_pos = obs_pos
 
 
-func spawn_large_battle_crowd(friendly_count: int, enemy_count: int, enemy_culture: String = "ashen", height_sampler: Callable = Callable()) -> void:
+func _reset_buffers() -> void:
 	units.clear()
-	_friendly_indices.clear()
-	_enemy_indices.clear()
-	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
-	rng.seed = 2026300
+	for aid: String in ARCHETYPE_IDS:
+		(_arch_indices[aid] as Array).clear()
 
-	var friendly_palette: Array[Color] = [
-		Color(0.24, 0.27, 0.32), Color(0.30, 0.26, 0.22), Color(0.34, 0.30, 0.25), Color(0.20, 0.24, 0.28)
-	]
-	var enemy_palette: Array[Color] = _palette_for_culture(enemy_culture)
+
+func _append_unit(aid: String, is_friendly: bool, group_id: int, pos: Vector3, yaw: float, clip_id: int, rng: RandomNumberGenerator, col: Color) -> void:
+	var idx: int = units.size()
+	var sc_p: Vector3 = _arch_scales.get(aid, Vector3.ONE) as Vector3
+	var sy_jit: float = rng.randf_range(0.95, 1.06)
+	units.append({
+		"id": idx,
+		"archetype": aid,
+		"friendly": is_friendly,
+		"group": group_id,
+		"pos": pos,
+		"yaw": yaw,
+		"hp": 110.0 if is_friendly else 96.0,
+		"dead": false,
+		"clip": clip_id,
+		"phase": rng.randf(),
+		"speed": rng.randf_range(8.2, 11.4),
+		"scale_x": sc_p.x,
+		"scale_y": sc_p.y * sy_jit,
+		"scale_z": sc_p.z,
+		"flash": 0.0,
+		"color": col
+	})
+	(_arch_indices[aid] as Array).append(idx)
+
+
+func _commit_multimesh_sizes() -> void:
+	for aid: String in ARCHETYPE_IDS:
+		var mmi: MultiMeshInstance3D = _arch_mmis.get(aid) as MultiMeshInstance3D
+		if mmi != null and mmi.multimesh != null:
+			mmi.multimesh.instance_count = (_arch_indices[aid] as Array).size()
+	rebuild_spatial_grid()
+	_dirty_grid = false
+	_dirty_mm = false
+	sync_multimeshes()
+
+
+func spawn_multi_culture_crowd(counts_by_arch: Dictionary, height_sampler: Callable = Callable()) -> void:
+	_reset_buffers()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 2026800
+	var seq: int = 0
+	for aid: String in ARCHETYPE_IDS:
+		var cnt: int = maxi(0, int(counts_by_arch.get(aid, 0)))
+		var arch: Dictionary = _vat_manifest.get(aid, {}) as Dictionary
+		var is_f: bool = bool(arch.get("friendly_default", aid.begins_with("black_banner")))
+		var bc: Array = arch.get("base_color", [0.3, 0.3, 0.3]) as Array
+		var base_col := Color(float(bc[0]), float(bc[1]), float(bc[2])) if bc.size() == 3 else Color(0.3, 0.3, 0.3)
+		for i: int in range(cnt):
+			var slot: Vector3 = FormationController.compute_slot_offset("shieldwall" if is_f else "line", i, cnt, 1.55)
+			var lane_x: float = ((seq % 3) - 1) * 14.0
+			var pos := Vector3(slot.x + lane_x * 0.45, 0.0, (20.0 + slot.z) if is_f else (-22.0 - slot.z))
+			if height_sampler.is_valid():
+				pos.y = float(height_sampler.call(pos.x, pos.z))
+			var clip_id: int = (AnimClip.SHIELD_RAISE if (i % 3 == 0) else AnimClip.IDLE) if is_f else (AnimClip.WALK if (i % 2 == 0) else AnimClip.IDLE)
+			var jit := Color(clampf(base_col.r + rng.randf_range(-0.04, 0.04), 0.10, 0.72), clampf(base_col.g + rng.randf_range(-0.04, 0.04), 0.10, 0.72), clampf(base_col.b + rng.randf_range(-0.04, 0.04), 0.10, 0.72))
+			_append_unit(aid, is_f, 1 if (i % 4 != 3) else 2, pos, 0.0 if is_f else PI, clip_id, rng, jit)
+		seq += 1
+	_commit_multimesh_sizes()
+
+
+func spawn_large_battle_crowd(friendly_count: int, enemy_count: int, enemy_culture: String = "ashen", height_sampler: Callable = Callable()) -> void:
+	_reset_buffers()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 2026300
+	var f_pal: Array[Color] = [Color(0.24, 0.27, 0.32), Color(0.30, 0.26, 0.22), Color(0.26, 0.30, 0.23), Color(0.20, 0.24, 0.28)]
+	var e_pal: Array[Color] = _palette_for_culture(enemy_culture)
+	var e_primary: String = "ashen_legionary"
+	if enemy_culture == "eastern_steppe":
+		e_primary = "steppe_horse_archer"
+	elif enemy_culture == "skeld":
+		e_primary = "skeld_huscarl"
+	elif enemy_culture == "thornwald":
+		e_primary = "northern_levy"
 
 	for i: int in range(friendly_count):
 		var slot: Vector3 = FormationController.compute_slot_offset("shieldwall", i, friendly_count, 1.55)
-		var pos: Vector3 = Vector3(slot.x, 0.0, 20.0 + slot.z)
+		var pos := Vector3(slot.x, 0.0, 20.0 + slot.z)
 		if height_sampler.is_valid():
 			pos.y = float(height_sampler.call(pos.x, pos.z))
-		var idx: int = units.size()
-		units.append({
-			"id": idx,
-			"friendly": true,
-			"group": 1 if (i % 4 != 3) else 2,
-			"pos": pos,
-			"yaw": 0.0,
-			"hp": 110.0,
-			"dead": false,
-			"clip": AnimClip.SHIELD_RAISE if (i % 3 == 0) else AnimClip.IDLE,
-			"phase": rng.randf(),
-			"speed": rng.randf_range(8.5, 11.5),
-			"scale_y": rng.randf_range(0.95, 1.06),
-			"flash": 0.0,
-			"color": friendly_palette[i % friendly_palette.size()]
-		})
-		_friendly_indices.append(idx)
+		var aid_f: String = "black_banner_crossbow" if (i % 4 == 3) else ("northern_levy" if (i % 5 == 4) else "black_banner_infantry")
+		_append_unit(aid_f, true, 1 if (i % 4 != 3) else 2, pos, 0.0, AnimClip.SHIELD_RAISE if (i % 3 == 0) else AnimClip.IDLE, rng, f_pal[i % f_pal.size()])
 
 	for j: int in range(enemy_count):
 		var slot_e: Vector3 = FormationController.compute_slot_offset("line", j, enemy_count, 1.55)
-		var pos_e: Vector3 = Vector3(slot_e.x, 0.0, -22.0 - slot_e.z)
+		var pos_e := Vector3(slot_e.x, 0.0, -22.0 - slot_e.z)
 		if height_sampler.is_valid():
 			pos_e.y = float(height_sampler.call(pos_e.x, pos_e.z))
-		var idx_e: int = units.size()
-		units.append({
-			"id": idx_e,
-			"friendly": false,
-			"group": 1 if (j % 4 != 3) else 2,
-			"pos": pos_e,
-			"yaw": PI,
-			"hp": 96.0,
-			"dead": false,
-			"clip": AnimClip.WALK if (j % 2 == 0) else AnimClip.IDLE,
-			"phase": rng.randf(),
-			"speed": rng.randf_range(8.0, 11.0),
-			"scale_y": rng.randf_range(0.94, 1.07),
-			"flash": 0.0,
-			"color": enemy_palette[j % enemy_palette.size()]
-		})
-		_enemy_indices.append(idx_e)
-
-	if _friendly_mmi != null and _friendly_mmi.multimesh != null:
-		_friendly_mmi.multimesh.instance_count = _friendly_indices.size()
-	if _enemy_mmi != null and _enemy_mmi.multimesh != null:
-		_enemy_mmi.multimesh.instance_count = _enemy_indices.size()
-	rebuild_spatial_grid()
-	sync_multimeshes()
+		var aid_e: String = "steppe_horse_archer" if (j % 5 == 4 and enemy_culture != "skeld") else ("skeld_huscarl" if (j % 5 == 3) else e_primary)
+		_append_unit(aid_e, false, 1 if (j % 4 != 3) else 2, pos_e, PI, AnimClip.WALK if (j % 2 == 0) else AnimClip.IDLE, rng, e_pal[j % e_pal.size()])
+	_commit_multimesh_sizes()
 
 
 func _palette_for_culture(culture_id: String) -> Array[Color]:
 	match culture_id:
 		"eastern_steppe":
-			return [Color(0.56, 0.42, 0.24), Color(0.44, 0.34, 0.20), Color(0.52, 0.26, 0.18), Color(0.36, 0.32, 0.24)]
+			return [Color(0.50, 0.38, 0.22), Color(0.42, 0.32, 0.20), Color(0.46, 0.26, 0.18), Color(0.36, 0.32, 0.24)]
 		"skeld":
-			return [Color(0.28, 0.36, 0.42), Color(0.34, 0.38, 0.34), Color(0.42, 0.34, 0.26), Color(0.24, 0.30, 0.36)]
+			return [Color(0.26, 0.34, 0.40), Color(0.34, 0.38, 0.34), Color(0.40, 0.34, 0.26), Color(0.24, 0.30, 0.36)]
 		"thornwald":
 			return [Color(0.22, 0.34, 0.22), Color(0.30, 0.36, 0.20), Color(0.34, 0.28, 0.20), Color(0.20, 0.28, 0.22)]
 		_:
-			return [Color(0.44, 0.22, 0.18), Color(0.34, 0.25, 0.21), Color(0.38, 0.34, 0.30), Color(0.46, 0.26, 0.19)]
+			return [Color(0.42, 0.22, 0.18), Color(0.34, 0.25, 0.21), Color(0.38, 0.34, 0.30), Color(0.44, 0.26, 0.19)]
 
 
 func _cell_key(pos: Vector3) -> Vector2i:
@@ -265,19 +322,28 @@ func query_nearby_units(center: Vector3, radius_m: float) -> Array[int]:
 	var r_sq: float = radius_m * radius_m
 	for dz: int in range(-r_cells, r_cells + 1):
 		for dx: int in range(-r_cells, r_cells + 1):
-			var ck: Vector2i = Vector2i(c0.x + dx, c0.y + dz)
+			var ck := Vector2i(c0.x + dx, c0.y + dz)
 			if not _spatial_grid.has(ck):
 				continue
 			for idx_v: Variant in (_spatial_grid[ck] as Array):
 				var idx: int = int(idx_v)
-				var upos: Vector3 = units[idx]["pos"] as Vector3
-				if upos.distance_squared_to(center) <= r_sq:
+				if (units[idx]["pos"] as Vector3).distance_squared_to(center) <= r_sq:
 					out.append(idx)
 	return out
 
 
 func get_neighbor_ids(pos: Vector3, radius_m: float) -> Array[int]:
 	return query_nearby_units(pos, radius_m)
+
+
+func get_near_rig_candidates(max_count: int = 24) -> Array[int]:
+	var near_ids: Array[int] = query_nearby_units(_observer_pos, NEAR_RIG_RADIUS_M)
+	near_ids.sort_custom(func(a: int, b: int) -> bool:
+		return (units[a]["pos"] as Vector3).distance_squared_to(_observer_pos) < (units[b]["pos"] as Vector3).distance_squared_to(_observer_pos)
+	)
+	if near_ids.size() > max_count:
+		near_ids.resize(max_count)
+	return near_ids
 
 
 func set_unit_clip(unit_id: int, clip_id: int) -> void:
@@ -289,6 +355,7 @@ func set_unit_clip(unit_id: int, clip_id: int) -> void:
 		u["dead"] = true
 		u["hp"] = 0.0
 	units[unit_id] = u
+	_dirty_mm = true
 
 
 func apply_unit_damage(unit_id: int, dmg: float) -> bool:
@@ -304,7 +371,9 @@ func apply_unit_damage(unit_id: int, dmg: float) -> bool:
 		u["dead"] = true
 		u["clip"] = AnimClip.DEATH
 		u["phase"] = 0.0
+		_dirty_grid = true
 	units[unit_id] = u
+	_dirty_mm = true
 	return true
 
 
@@ -323,12 +392,11 @@ func step_crowd(delta: float, height_sampler: Callable = Callable()) -> void:
 			var ph: float = float(u["phase"])
 			if ph < 0.99:
 				u["phase"] = minf(0.99, ph + delta * 1.1)
-				units[i] = u
 				moved_any = true
+			units[i] = u
 			continue
 		var pos: Vector3 = u["pos"] as Vector3
-		var is_f: bool = bool(u["friendly"])
-		var target_z: float = -2.0 if is_f else 2.0
+		var target_z: float = -2.0 if bool(u["friendly"]) else 2.0
 		var dz: float = target_z - pos.z
 		if absf(dz) > 1.8:
 			pos.z += signf(dz) * minf(absf(dz), 3.1 * delta)
@@ -337,10 +405,9 @@ func step_crowd(delta: float, height_sampler: Callable = Callable()) -> void:
 				pos.y = float(height_sampler.call(pos.x, pos.z))
 			u["pos"] = pos
 			moved_any = true
-		else:
-			if int(u.get("clip", AnimClip.IDLE)) != AnimClip.ATTACK:
-				u["clip"] = AnimClip.ATTACK
-				moved_any = true
+		elif int(u.get("clip", AnimClip.IDLE)) != AnimClip.ATTACK:
+			u["clip"] = AnimClip.ATTACK
+			moved_any = true
 		units[i] = u
 	if moved_any:
 		_dirty_grid = true
@@ -353,22 +420,18 @@ func step_crowd(delta: float, height_sampler: Callable = Callable()) -> void:
 		_dirty_mm = false
 
 
-func _sync_batch(mmi: MultiMeshInstance3D, indices: Array[int]) -> int:
+func _sync_batch(mmi: MultiMeshInstance3D, indices: Array) -> int:
 	if mmi == null or mmi.multimesh == null:
 		return 0
 	var mm: MultiMesh = mmi.multimesh
 	var vis_cnt: int = 0
 	for bi: int in range(indices.size()):
-		var u: Dictionary = units[indices[bi]]
+		var u: Dictionary = units[int(indices[bi])]
 		var pos: Vector3 = u["pos"] as Vector3
-		var sy: float = float(u.get("scale_y", 1.0))
-		var b: Basis = Basis(Vector3.UP, float(u["yaw"])).scaled(Vector3(1.0, sy, 1.0))
+		var b: Basis = Basis(Vector3.UP, float(u["yaw"])).scaled(Vector3(float(u.get("scale_x", 1.0)), float(u.get("scale_y", 1.0)), float(u.get("scale_z", 1.0))))
 		mm.set_instance_transform(bi, Transform3D(b, pos))
 		mm.set_instance_color(bi, u["color"] as Color)
-		mm.set_instance_custom_data(
-			bi,
-			Color(float(u["phase"]), float(u.get("clip", AnimClip.IDLE)), float(u["speed"]), float(u.get("flash", 0.0)))
-		)
+		mm.set_instance_custom_data(bi, Color(float(u["phase"]), float(u.get("clip", AnimClip.IDLE)), float(u["speed"]), float(u.get("flash", 0.0))))
 		if pos.distance_to(_observer_pos) >= NEAR_RIG_RADIUS_M:
 			vis_cnt += 1
 	return vis_cnt
@@ -376,8 +439,8 @@ func _sync_batch(mmi: MultiMeshInstance3D, indices: Array[int]) -> int:
 
 func sync_multimeshes() -> void:
 	var vat_total: int = 0
-	vat_total += _sync_batch(_friendly_mmi, _friendly_indices)
-	vat_total += _sync_batch(_enemy_mmi, _enemy_indices)
+	for aid: String in ARCHETYPE_IDS:
+		vat_total += _sync_batch(_arch_mmis.get(aid) as MultiMeshInstance3D, _arch_indices.get(aid, []) as Array)
 	_active_vat_count = vat_total
 	_SkeletonLOD.set_vat_troop_count(_active_vat_count)
 
