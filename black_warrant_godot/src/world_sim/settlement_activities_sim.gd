@@ -56,7 +56,18 @@ func resolve_tournament_round(player_won: bool) -> Dictionary:
 		"next_round": TOURNAMENT_ROUNDS[next_r]
 	}
 
+func get_alleyway_takeover_restriction_reason(settlement_id: String) -> String:
+	var settlement: Dictionary = Vault.settlements_by_id.get(settlement_id, {}) as Dictionary
+	if settlement.is_empty():
+		return "unknown_settlement"
+	if str(settlement.get("polityId", "")) == "garamov_domain":
+		return "The Garamov Domain's compact-protected civic order has no established organized criminal underworld; syndicate takeover is not available inside the Domain."
+	return ""
+
 func resolve_alleyway_takeover(settlement_id: String, boss_companion_id: String, player_won: bool) -> Dictionary:
+	var restriction: String = get_alleyway_takeover_restriction_reason(settlement_id)
+	if not restriction.is_empty():
+		return {"ok": false, "taken": false, "reason": restriction}
 	if not player_won:
 		return {"ok": false, "taken": false}
 	var alley: Dictionary = {
