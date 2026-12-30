@@ -27,6 +27,8 @@ const locsDoc = readJson('locations.json');
 const cardsDoc = readJson('story_cards.json');
 const songsDoc = readJson('songs.json');
 const almanacDoc = readJson('realm_almanac.json');
+const civilizationDoc = readJson('civilization_atlas.json');
+const companionsDoc = readJson('family_companions.json');
 
 const chars = Array.isArray(charsDoc.characters) ? charsDoc.characters : [];
 const settlements = Array.isArray(locsDoc.settlements) ? locsDoc.settlements : [];
@@ -34,11 +36,15 @@ const polities = Array.isArray(locsDoc.polities) ? locsDoc.polities : [];
 const cards = Array.isArray(cardsDoc.cards) ? cardsDoc.cards : [];
 const tracks = Array.isArray(songsDoc.songs) ? songsDoc.songs : (Array.isArray(songsDoc.tracks) ? songsDoc.tracks : []);
 const realms = Array.isArray(almanacDoc.realms) ? almanacDoc.realms : [];
+const cultureRealms = Array.isArray(civilizationDoc.realms) ? civilizationDoc.realms : [];
+const geographicFeatures = Array.isArray(civilizationDoc.geographicFeatures) ? civilizationDoc.geographicFeatures : [];
+const familyOwners = Array.isArray(companionsDoc.owners) ? companionsDoc.owners : [];
 
 if (chars.length < 128) fail(`Expected >= 128 characters, found ${chars.length}`);
 if (settlements.length < 120) fail(`Expected >= 120 settlements, found ${settlements.length}`);
 if (polities.length < 13) fail(`Expected >= 13 polities, found ${polities.length}`);
-if (cards.length < 1063) fail(`Expected >= 1063 Story Cards, found ${cards.length}`);
+if (cards.length < 1130) fail(`Expected >= 1130 Story Cards, found ${cards.length}`);
+if (Number(cardsDoc.total) !== cards.length) fail(`Story Card total ${cardsDoc.total} does not match loaded records ${cards.length}`);
 if (tracks.length < 40) fail(`Expected >= 40 MP3 tracks, found ${tracks.length}`);
 
 if (almanacDoc.schemaVersion !== 1 || realms.length !== 13) {
@@ -63,6 +69,94 @@ if (!/kingdom/i.test(valedorn.politicalStatus) || /one of the seven living empir
 }
 const domain = realms.find((realm) => realm.id === 'garamov_domain');
 if (!/not an eighth empire/i.test(domain.politicalStatus)) fail('Garamov Domain must remain a protected jurisdiction inside Garam, not an eighth empire.');
+
+
+// Validate the expanded civilization atlas without promoting its regional gazetteer
+// names into surveyed geometry, new routes, settlements or political entities.
+if (civilizationDoc.schemaVersion !== 1) fail(`Expected civilization atlas schema v1, found ${civilizationDoc.schemaVersion}`);
+const calendar = civilizationDoc.calendar || {};
+const monthNames = Array.isArray(calendar.months) ? calendar.months : [];
+if (Number(calendar.daysPerYear) !== 84 || Number(calendar.daysPerMonth) !== 7 || monthNames.length !== 12) {
+  fail('Campaign Reckoning must remain an 84-day simulation year with twelve seven-day periods.');
+}
+if (new Set(monthNames).size !== 12) fail('Campaign Reckoning month names must be unique.');
+if (Number(calendar.openingDate?.year) !== 1 || Number(calendar.openingDate?.month) !== 0 || Number(calendar.openingDate?.day) !== 1) {
+  fail('Campaign Reckoning CR 1 Redleaf 1 must align with Campaign Day 1.');
+}
+if (cultureRealms.length !== 13) fail(`Expected 13 source-bounded civilization entries, found ${cultureRealms.length}`);
+const cultureIds = new Set();
+for (const realm of cultureRealms) {
+  if (!realm || typeof realm.id !== 'string' || !realm.id.trim()) fail('Civilization atlas has a realm without an id.');
+  if (cultureIds.has(realm.id)) fail(`Duplicate civilization atlas realm id: ${realm.id}`);
+  cultureIds.add(realm.id);
+  if (!realm.name || !realm.language || !realm.religiousTradition || !realm.rites || !realm.lawAndKinship || !realm.sourceStatus) {
+    fail(`Civilization atlas realm ${realm.id} is missing cultural or source-boundary detail.`);
+  }
+}
+for (const polity of polities) {
+  if (!cultureIds.has(polity.id)) fail(`Civilization atlas missing registered polity: ${polity.id}`);
+}
+const featureIds = new Set();
+for (const feature of geographicFeatures) {
+  if (!feature || typeof feature.id !== 'string' || !feature.name || !feature.geometryStatus) {
+    fail('Geographic gazetteer entry is missing a stable id, name or geometry status.');
+  }
+  if (featureIds.has(feature.id)) fail(`Duplicate geographic gazetteer id: ${feature.id}`);
+  featureIds.add(feature.id);
+}
+const riverCount = geographicFeatures.filter((feature) => feature.type === 'river_system').length;
+if (riverCount < 18) fail(`Expected at least 18 named river-system gazetteer entries, found ${riverCount}`);
+const languages = Array.isArray(civilizationDoc.languages) ? civilizationDoc.languages : [];
+if (languages.length < 11) fail(`Expected at least 11 distinct language/register seeds, found ${languages.length}`);
+for (const language of languages) {
+  if (!language.id || !language.name || !language.status || !language.note) fail('Language register contains an incomplete entry.');
+}
+for (const [key, fields] of Object.entries({
+  smallfolkAndCivicLife: ['occupations', 'pressureChannels', 'rule'],
+  maritimeDoctrine: ['vesselTypes', 'combatFactors', 'legalDistinctions', 'rule'],
+  bankingAndCredit: ['institutions', 'instruments', 'gameplayRules', 'guardrails'],
+  intelligenceAndEvidence: ['sources', 'rules', 'gameplayUse', 'guardrails'],
+  publicHealthAndRecovery: ['carePrinciples', 'outbreakRules', 'gameplayUse', 'guardrails'],
+  warAndOccupation: ['stages', 'principles', 'gameplayUse', 'guardrails'],
+  legitimacyAndPublicConfidence: ['distinctMeasures', 'rules', 'guardrails'],
+  historicalMemory: ['traditions', 'editorialRules', 'gameplayUse', 'guardrails']
+})) {
+  const section = civilizationDoc[key];
+  if (!section || fields.some((field) => section[field] == null)) fail(`Civilization atlas section ${key} is incomplete.`);
+}
+
+const characterIds = new Set(chars.map((character) => character.id));
+const settlementIds = new Set(settlements.map((settlement) => settlement.id));
+const polityIds = new Set(polities.map((polity) => polity.id));
+const newAtlasCards = cards.filter((card) => /^ext_11(1[1-9]|2[0-9])$/.test(String(card.id)));
+if (newAtlasCards.length !== 19) fail(`Expected 19 Living Atlas Archive records, found ${newAtlasCards.length}`);
+for (const card of newAtlasCards) {
+  for (const entityId of card.entityIds || []) {
+    if (!characterIds.has(entityId)) fail(`Living Atlas Archive record ${card.id} references unknown character ${entityId}`);
+  }
+  for (const locationId of card.locationIds || []) {
+    if (!settlementIds.has(locationId) && !polityIds.has(locationId)) {
+      fail(`Living Atlas Archive record ${card.id} references unknown location or polity ${locationId}`);
+    }
+  }
+}
+const requiredCompanionOwners = ['eldar_garamov', 'serella_garamov', 'togrul_garamov', 'darian_garamov'];
+const companionOwnerIds = new Set();
+const companionIds = new Set();
+for (const owner of familyOwners) {
+  if (!characterIds.has(owner.characterId)) fail(`Family companion owner is not a registered character: ${owner.characterId}`);
+  if (companionOwnerIds.has(owner.characterId)) fail(`Duplicate family companion owner: ${owner.characterId}`);
+  companionOwnerIds.add(owner.characterId);
+  for (const companion of owner.companions || []) {
+    if (!companion.id || !companion.name || !companion.species || !companion.care) fail(`Incomplete animal companion record for ${owner.characterId}`);
+    if (companionIds.has(companion.id)) fail(`Duplicate family companion id: ${companion.id}`);
+    companionIds.add(companion.id);
+  }
+}
+for (const ownerId of requiredCompanionOwners) {
+  if (!companionOwnerIds.has(ownerId)) fail(`Family companion register missing required House Garamov member: ${ownerId}`);
+}
+if (!companionIds.has('vargan') || !companionIds.has('mortuus')) fail('Eldar companion invariants Mortuus and Vargan must remain registered.');
 
 // Verify every Eldar-facing stat uses the 99/100 human ceiling
 const eldar = chars.find((c) => c.id === 'eldar_garamov' || /eldar garamov/i.test(c.name || ''));
@@ -110,6 +204,8 @@ for (const character of chars) {
     }
   }
 }
+
+
 
 if (!String(charsDoc.eldarCanon || '').includes('99/100')) {
   fail('characters.json eldarCanon must describe Eldar at 99/100.');
@@ -163,5 +259,5 @@ if (jpgCount < 240) {
 }
 
 console.log(
-  `✓ Godot Vault verified: ${chars.length} chars (Eldar 99/100), ${settlements.length} settlements, ${polities.length} polities, ${cards.length} Story Cards, ${tracks.length} MP3s, ${realms.length} source-backed realm almanac entries, ${jpgCount} canonical JPGs.`
+  `✓ Godot Vault verified: ${chars.length} chars (Eldar 99/100), ${settlements.length} settlements, ${polities.length} polities, ${cards.length} Story Cards, ${tracks.length} MP3s, ${realms.length} realm almanac entries, ${cultureRealms.length} civilization entries, ${riverCount} named river systems, ${companionIds.size} family animals, ${jpgCount} canonical JPGs.`
 );
