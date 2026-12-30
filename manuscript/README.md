@@ -299,3 +299,11 @@ The [supplementary character-history volume XXI — The Rooms Behind the Crowns]
 ## Ten-character campaign story — Volume LXI
 
 [**LXI — The Ten Witnesses**](./character-development/expanded-journeys/61-the-ten-witnesses.md) adds three location-gated player decisions for Torvan Keld, Alistair Penrose, Hugh Fenmere, Edric Stoneward, Garrick Morn, Caelia Varden, Khasar Tegin, Dain Orrow, Haakon Greywake and Ilyan Serat. The champion follow-ups are gated behind the existing Weir and Ford and Four Ledgers chains; no troop, grain, horse, ship, route, office, treaty, relationship score or legal outcome is created. The state is additive to save version 6.
+
+
+## Architectural and retrospective past-history expansion — Volume XCI
+
+[**XCI — The Architecture of Obligation**](./character-development/expanded-journeys/91-the-architecture-of-obligation.md) expands the histories of existing characters through the lived institutions and maintenance burdens of the existing world. Eleven collections connect capital administration, religious relief, cliff engineering, grain warrants, river works, wetland crossings, seasonal Steppe assembly, the northern ice rampart, ancient records, Bitterglass custody and the continental road network. These are retrospective histories only; no present-day encounter, quest, mission, authored campaign event, dispatch or post-opening outcome is added.
+
+The Monolith's principal escarpment is specified as 1,000 feet of solid glacial ice within the 300-mile northern defence line. It is not a uniform-height wall, has no masonry core, and remains physically vulnerable to creep, fracture, heat and meltwater. Bitterglass remains a historical upper-gallery subsite inside the existing flooded mine and receives no settlement ID or Deep Reach entrance.
+

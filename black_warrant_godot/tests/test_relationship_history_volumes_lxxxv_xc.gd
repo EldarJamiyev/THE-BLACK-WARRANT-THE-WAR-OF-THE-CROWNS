@@ -54,7 +54,7 @@ func _card(record_id: String) -> Dictionary:
 
 func test_six_volumes_add_only_read_only_historical_cards_and_existing_dossiers() -> void:
 	assert_eq(Vault.characters.size(), 134, "No new active character is introduced.")
-	assert_eq(Vault.story_cards.size(), 1137, "Six public history records extend the Archive from 1,131 to 1,137.")
+	assert_eq(Vault.story_cards.size(), 1138, "Six public history records extend the Archive from 1,131 to 1,138.")
 	for record_id_v: Variant in EXPECTED_RECORDS.keys():
 		var record_id: String = str(record_id_v)
 		var card: Dictionary = _card(record_id)
@@ -127,4 +127,4 @@ func test_no_campaign_state_or_relationship_score_mutation_and_existing_renderer
 	assert_true(archive_source.contains("_record_provenance_note"))
 	assert_false(Vault.characters_by_id.has("ilyan_sorell"), "Ilyan Serat must remain a separate identity from Ilyan Sorell.")
 	assert_eq(Vault.characters.size(), 134)
-	assert_eq(Vault.story_cards.size(), 1137)
+	assert_eq(Vault.story_cards.size(), 1138)

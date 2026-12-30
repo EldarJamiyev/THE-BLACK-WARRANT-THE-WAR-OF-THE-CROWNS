@@ -26,7 +26,7 @@ A chapter is registered as complete only when its current file exists on main, e
 | [15 — Aldwin Crowe](./15-aldwin-crowe-the-memory-that-must-serve.md) | Aldwin Crowe | 14,279 | complete |
 | [15B — Aldwin Crowe — The Hours That Do Not Belong to the Banner](./15b-aldwin-crowe-the-hours-that-do-not-belong-to-the-banner.md) | Aldwin Crowe | 10,312 | complete |
 | [16 — Hadrik Stonehand](./16-hadrik-stonehand-the-honest-weight-of-iron.md) | Hadrik Stonehand | 16,379 | complete |
-| [17 — King Rovan III](./17-king-rovan-iii-the-crown-and-the-watch.md) | King Rovan III | 17,313 | complete |
+| [17 — King Rovan III](./17-king-rovan-iii-the-crown-and-the-watch.md) | King Rovan III | 17,382 | complete |
 | [18 — Duke Roderic Vael — The Measure of Central Order](./18-roderic-vael-the-measure-of-central-order.md) | Duke Roderic Vael | 17,579 | complete |
 | [19 — Toğrul Garamov — The Black Thorn](./19-togrul-garamov-the-black-thorn.md) | Toğrul Garamov | 12,243 | complete |
 | [20 — Veyra Sorn — The Ashen Voice](./20-veyra-sorn-the-ashen-voice.md) | Veyra Sorn | 10,578 | complete |
@@ -39,7 +39,7 @@ A chapter is registered as complete only when its current file exists on main, e
 | [27 — Ilyan Serat — The Price of a Final Word](./27-ilyan-serat-the-price-of-a-final-word.md) | Ilyan Serat | 11,305 | complete |
 | [28 — Jarl Haldor Skarn — The Harbour That Remains Open](./28-haldor-skarn-the-harbour-that-remains-open.md) | Jarl Haldor Skarn | 14,390 | complete |
 
-**Current register total:** 30/30 files meet the 10,001-word minimum; **393,589** whitespace-delimited words across the 30 registered chapter files; 0 missing and 0 below threshold. Counts are recorded from the post-expansion UTF-8 Markdown files.
+**Current register total:** 30/30 files meet the 10,001-word minimum; **393,658** whitespace-delimited words across the 30 registered chapter files; 0 missing and 0 below threshold. Counts are recorded from the post-expansion UTF-8 Markdown files.
 
 **Aldwin companion note:** Chapter 15B is a separate personal-life viewpoint expansion. It complements, and does not replace or rewrite, Chapter 15's established founding, recruitment and institutional-memory account.
 

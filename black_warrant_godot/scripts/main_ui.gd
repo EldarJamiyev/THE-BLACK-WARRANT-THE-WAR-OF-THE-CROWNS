@@ -821,6 +821,14 @@ func _open_archive_screen() -> void:
 func _open_domain_screen(show_crowns: bool) -> void:
 	var scr: DomainCrownsPanel = DOMAIN_SCN.instantiate() as DomainCrownsPanel
 	scr.open_character_requested.connect(_open_elector_character_dossier_by_id)
+	scr.locate_settlement_requested.connect(func(sid: String) -> void:
+		_close_modal()
+		if keep_hud.visible:
+			_set_keep_mode(false)
+		CampaignState.selected_settlement_id = sid
+		world_3d.focus_settlement(sid, false)
+		settlement_inspector.inspect_settlement(sid)
+	)
 	_active_domain_screen = scr
 	if show_crowns:
 		_open_modal("FOREIGN CROWNS", "SEVEN ELECTORS OF VALEDORN · HIGH THRONE SUCCESSION", scr)

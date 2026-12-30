@@ -10,7 +10,7 @@
 
 ## The office and its boundaries
 
-Leif Halvorsson is the Monolith’s one Lord Commander. He holds direct operational authority over its garrison, watch rotations, section commanders, repair priorities, beacon procedures and emergency deployments. The Monolith is a 300-mile defence network of rampart sections, forts, earthworks, watchtowers and natural barriers—not a single uninterrupted wall. Leif’s immediate command sector covers forty miles of stone and exposed approaches.
+Leif Halvorsson is the Monolith’s one Lord Commander. He holds direct operational authority over its garrison, watch rotations, section commanders, repair priorities, beacon procedures and emergency deployments. The Monolith is a 300-mile northern defensive line centred on a principal, continuous wall of solid glacial ice. Its central escarpment rises 1,000 feet; the profile varies where the ice joins natural glaciers, ridges and bedrock anchor sectors. The wall body has no masonry core; forts, watchtowers, galleries and earthworks are separate support works. Leif’s immediate command sector covers forty miles of ice face and exposed approaches.
 
 King Rovan III remains sovereign of Garam and determines imperial strategic commitments. Grand Constable Hadran Keld commands the Garam Imperial Army and is Leif’s formal military superior for imperial orders. Marquess Valric Thornwall remains Warden of the North, with political authority over marcher roads, refugee corridors, regional levies, forestry rights and the Marcher League. Leif commands the Monolith only. He does not acquire Valric’s political jurisdiction, Hadran’s army command, or authority over the independent Garamov Domain.
 

@@ -163,6 +163,21 @@ func populate(ch: Dictionary) -> void:
 		UITokens.style_serif_label(note, 12, UITokens.INK_MUTED, true)
 		lv.add_child(note)
 
+
+	var historical_biography: Dictionary = Vault.get_historical_biography(cid)
+	if not historical_biography.is_empty():
+		lv.add_child(_make_crimson_ribbon("II. Historical Biography & Past Stories"))
+		var historical_lbl := Label.new()
+		historical_lbl.text = str(historical_biography.get("publicBiography", "")).strip_edges()
+		historical_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
+		UITokens.style_serif_label(historical_lbl, 13, UITokens.INK_DARK)
+		lv.add_child(historical_lbl)
+		var boundary_lbl := Label.new()
+		boundary_lbl.text = "RETROSPECTIVE RECORD · %s · PUBLIC-SAFE SUMMARY. Private authorial motives and unresolved evidence are not treated as starting character knowledge." % str(historical_biography.get("archiveRecordId", "ARCHIVE REFERENCE"))
+		boundary_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
+		UITokens.style_mono_label(boundary_lbl, 9, UITokens.INK_MUTED)
+		lv.add_child(boundary_lbl)
+
 	# Canonical Quote Plaque (when present on character record)
 	var quote_txt: String = str(ch.get("quote", "")).strip_edges()
 	if not quote_txt.is_empty():

@@ -29,6 +29,7 @@ const songsDoc = readJson('songs.json');
 const almanacDoc = readJson('realm_almanac.json');
 const civilizationDoc = readJson('civilization_atlas.json');
 const companionsDoc = readJson('family_companions.json');
+const historicalBiographiesDoc = readJson('historical_biographies.json');
 
 const chars = Array.isArray(charsDoc.characters) ? charsDoc.characters : [];
 const settlements = Array.isArray(locsDoc.settlements) ? locsDoc.settlements : [];
@@ -43,7 +44,7 @@ const familyOwners = Array.isArray(companionsDoc.owners) ? companionsDoc.owners 
 if (chars.length < 128) fail(`Expected >= 128 characters, found ${chars.length}`);
 if (settlements.length < 120) fail(`Expected >= 120 settlements, found ${settlements.length}`);
 if (polities.length < 13) fail(`Expected >= 13 polities, found ${polities.length}`);
-if (cards.length < 1137) fail(`Expected >= 1137 Story Cards, found ${cards.length}`);
+if (cards.length < 1138) fail(`Expected >= 1138 Story Cards, found ${cards.length}`);
 if (Number(cardsDoc.total) !== cards.length) fail(`Story Card total ${cardsDoc.total} does not match loaded records ${cards.length}`);
 if (tracks.length < 40) fail(`Expected >= 40 MP3 tracks, found ${tracks.length}`);
 
@@ -211,6 +212,111 @@ for (const card of newAtlasCards) {
       fail(`Living Atlas Archive record ${card.id} references unknown location or polity ${locationId}`);
     }
   }
+}
+
+ 
+// Architectural Atlas: existing locations only, with explicit physical boundaries.
+const architecturalAtlas = civilizationDoc.architecturalAtlas || {};
+const architecturalEntries = Array.isArray(architecturalAtlas.entries) ? architecturalAtlas.entries : [];
+if (architecturalAtlas.schemaVersion !== 1 || architecturalEntries.length < 18) {
+  fail(`Expected schema-v1 Architectural Atlas with at least 18 profiles, found ${architecturalEntries.length}`);
+}
+const architecturalIds = new Set();
+for (const profile of architecturalEntries) {
+  if (!profile?.id || !profile?.name || !profile?.architecturalThesis || !profile?.visualIdentity) {
+    fail('Architectural Atlas profile is missing its identity, thesis or visual language.');
+  }
+  if (architecturalIds.has(profile.id)) fail(`Duplicate architectural profile id: ${profile.id}`);
+  architecturalIds.add(profile.id);
+  if (!Array.isArray(profile.historicalLayers) || !profile.historicalLayers.length
+    || !Array.isArray(profile.architecture) || !profile.architecture.length
+    || !Array.isArray(profile.sourceReferences) || !profile.sourceReferences.length) {
+    fail(`Architectural Atlas profile ${profile.id} lacks historical, structural or source detail.`);
+  }
+  if (profile.settlementId) {
+    if (!settlementIds.has(profile.settlementId)) fail(`Architectural profile ${profile.id} references missing settlement ${profile.settlementId}`);
+    const settlement = settlements.find((entry) => entry.id === profile.settlementId);
+    if (settlement.architecturalProfileId !== profile.id) fail(`Settlement ${profile.settlementId} is not linked back to architectural profile ${profile.id}`);
+  }
+  for (const linkedId of profile.linkedSettlementIds || []) {
+    if (!settlementIds.has(linkedId)) fail(`Architectural profile ${profile.id} links unknown settlement ${linkedId}`);
+  }
+}
+for (const settlement of settlements) {
+  if (settlement.architecturalProfileId && !architecturalIds.has(settlement.architecturalProfileId)) {
+    fail(`Settlement ${settlement.id} references unknown architecture profile ${settlement.architecturalProfileId}`);
+  }
+}
+const monolithProfile = architecturalEntries.find((entry) => entry.id === 'the_monolith');
+const monolithSettlement = settlements.find((entry) => entry.id === 'the_monolith');
+if (!monolithProfile || Number(monolithProfile.wallHeightFeet) !== 1000
+  || Number(monolithProfile.defensiveLineMiles) !== 300
+  || monolithProfile.wallBodyIsSolidIce !== true
+  || monolithProfile.masonryCore !== false
+  || !/solid glacial ice/i.test(String(monolithProfile.wallMaterial || ''))
+  || !/1000-foot|1,000-foot|1,000 feet/i.test(String(monolithProfile.heightQualification || ''))) {
+  fail('Monolith must be a 1,000-foot principal escarpment of solid glacial ice across the existing 300-mile defence line, without a masonry core.');
+}
+if (!monolithSettlement || !/1,000-foot|1000-foot/i.test(String(monolithSettlement.description || ''))
+  || !/solid glacial ice/i.test(String(monolithSettlement.summary || ''))) {
+  fail('Monolith settlement description is not synchronized with its solid-ice design.');
+}
+const bitterglassProfile = architecturalEntries.find((entry) => entry.id === 'bitterglass_custody_gallery');
+if (!bitterglassProfile || bitterglassProfile.settlementId || (bitterglassProfile.linkedSettlementIds || []).length) {
+  fail('Bitterglass Custody Gallery must remain an unmapped historical subsite inside the existing flooded mine.');
+}
+const corridorProfile = architecturalEntries.find((entry) => entry.id === 'northern_crown_corridor');
+if (!corridorProfile || corridorProfile.settlementId || (corridorProfile.linkedSettlementIds || []).length < 5) {
+  fail('Northern Crown Corridor must remain a schematic transport network linked only to existing settlement IDs.');
+}
+
+// Volume XCI retrospective biographies: public-safe dossier summaries, no runtime cast expansion.
+const historicalBiographies = historicalBiographiesDoc || {};
+const historicalDossiers = Array.isArray(historicalBiographies.dossiers) ? historicalBiographies.dossiers : [];
+const historicalCollections = Array.isArray(historicalBiographies.collections) ? historicalBiographies.collections : [];
+const historicalIds = new Set();
+if (historicalBiographies.schemaVersion !== 1 || historicalDossiers.length !== 44 || historicalCollections.length !== 11
+  || !String(historicalBiographies.timelineBoundary || '').includes('Campaign Day 1')) {
+  fail('Volume XCI must contain 44 existing-character dossier summaries, 11 retrospective collections and a Day-1 cutoff.');
+}
+for (const collection of historicalCollections) {
+  if (!collection?.id || !collection?.title || historicalIds.has(collection.id)) fail('Historical biography collection IDs must be present and unique.');
+  historicalIds.add(collection.id);
+  for (const characterId of collection.characterIds || []) {
+    if (!characterIds.has(characterId)) fail(`Historical collection ${collection.id} references unknown character ${characterId}`);
+  }
+  for (const locationId of collection.locationIds || []) {
+    if (!settlementIds.has(locationId)) fail(`Historical collection ${collection.id} references unknown settlement ${locationId}`);
+  }
+}
+const historicalDossierIds = new Set();
+for (const dossier of historicalDossiers) {
+  if (!dossier?.characterId || !characterIds.has(dossier.characterId) || historicalDossierIds.has(dossier.characterId)) {
+    fail(`Historical dossier references an unknown or duplicate character: ${dossier?.characterId}`);
+  }
+  historicalDossierIds.add(dossier.characterId);
+  if (!String(dossier.publicBiography || '').trim() || !String(dossier.archiveRecordId || '').trim()) {
+    fail(`Historical dossier ${dossier.characterId} is missing its public biography or Archive link.`);
+  }
+  if (!Array.isArray(dossier.collectionIds) || !dossier.collectionIds.length
+    || dossier.collectionIds.some((collectionId) => !historicalIds.has(collectionId))) {
+    fail(`Historical dossier ${dossier.characterId} is not linked to a known past-history collection.`);
+  }
+  const character = chars.find((entry) => entry.id === dossier.characterId);
+  if (!(character.archiveRecordIds || []).includes('ext_1137')) {
+    fail(`Volume XCI Archive link missing from existing dossier: ${dossier.characterId}`);
+  }
+}
+const architectureBiographyCard = cards.find((card) => String(card.id) === 'ext_1137');
+const expectedBiographyEntities = [...historicalDossierIds];
+if (!architectureBiographyCard || architectureBiographyCard.recordKind !== 'historical-biography'
+  || architectureBiographyCard.visibility !== 'public'
+  || JSON.stringify(architectureBiographyCard.entityIds) !== JSON.stringify(expectedBiographyEntities)
+  || architectureBiographyCard.stages || architectureBiographyCard.choices || architectureBiographyCard.dispatch) {
+  fail('Volume XCI must be one public, read-only Archive record linked to exactly the 44 existing dossier characters.');
+}
+for (const locationId of architectureBiographyCard.locationIds || []) {
+  if (!settlementIds.has(locationId)) fail(`Volume XCI Archive record references unknown mapped location ${locationId}`);
 }
 const requiredCompanionOwners = ['eldar_garamov', 'serella_garamov', 'togrul_garamov', 'darian_garamov'];
 const companionOwnerIds = new Set();
