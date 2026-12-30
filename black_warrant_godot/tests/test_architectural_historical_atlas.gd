@@ -1,0 +1,103 @@
+extends GutTest
+## Regression coverage for the architectural atlas, Monolith ice-wall specification and retrospective biography register.
+
+func test_architectural_profiles_reference_only_existing_settlements() -> void:
+	var atlas: Dictionary = Vault.civilization_atlas.get("architecturalAtlas", {}) as Dictionary
+	assert_eq(int(atlas.get("schemaVersion", 0)), 1)
+	var entries: Array = atlas.get("entries", []) as Array
+	assert_true(entries.size() >= 18, "The Architectural Atlas must cover the planned existing locations and subsites.")
+
+	var seen: Dictionary = {}
+	for entry_v: Variant in entries:
+		assert_true(entry_v is Dictionary)
+		var entry: Dictionary = entry_v as Dictionary
+		var profile_id: String = str(entry.get("id", ""))
+		assert_false(profile_id.is_empty())
+		assert_false(seen.has(profile_id), "Architectural profile IDs must be unique.")
+		seen[profile_id] = true
+		assert_false(str(entry.get("architecturalThesis", "")).is_empty())
+		assert_gt((entry.get("historicalLayers", []) as Array).size(), 0)
+		assert_gt((entry.get("architecture", []) as Array).size(), 0)
+		assert_gt((entry.get("sourceReferences", []) as Array).size(), 0)
+
+		var settlement_id: String = str(entry.get("settlementId", ""))
+		if not settlement_id.is_empty():
+			assert_true(Vault.settlements_by_id.has(settlement_id), "Profile must resolve to an existing settlement.")
+			var settlement: Dictionary = Vault.settlements_by_id.get(settlement_id, {}) as Dictionary
+			assert_eq(str(settlement.get("architecturalProfileId", "")), profile_id)
+		for linked_v: Variant in entry.get("linkedSettlementIds", []) as Array:
+			assert_true(Vault.settlements_by_id.has(str(linked_v)), "A linked location must already exist.")
+
+	assert_eq(Vault.settlements.size(), 120, "The architectural atlas must not create settlements.")
+	assert_eq(Vault.routes.size(), 190, "The architectural atlas must not create route edges.")
+
+
+func test_monolith_is_a_grounded_thousand_foot_solid_ice_escapement() -> void:
+	var atlas: Dictionary = Vault.civilization_atlas.get("architecturalAtlas", {}) as Dictionary
+	var monolith: Dictionary = _find_architectural_profile(atlas, "the_monolith")
+	assert_false(monolith.is_empty())
+	assert_eq(int(monolith.get("wallHeightFeet", 0)), 1000)
+	assert_eq(int(monolith.get("defensiveLineMiles", 0)), 300)
+	assert_true(bool(monolith.get("wallBodyIsSolidIce", false)))
+	assert_false(bool(monolith.get("masonryCore", true)))
+	assert_true(str(monolith.get("wallMaterial", "")).to_lower().contains("solid glacial ice"))
+	assert_gt((monolith.get("engineeringConstraints", []) as Array).size(), 0)
+
+	var settlement: Dictionary = Vault.settlements_by_id.get("the_monolith", {}) as Dictionary
+	assert_false(settlement.is_empty())
+	assert_true(str(settlement.get("description", "")).contains("1,000-foot"))
+	assert_true(str(settlement.get("summary", "")).to_lower().contains("solid glacial ice"))
+	assert_eq(int(settlement.get("garrison", 0)), 3200)
+	assert_eq(int(settlement.get("population", 0)), 14000)
+
+
+func test_bitterglass_remains_a_historical_subsite_not_a_map_node() -> void:
+	var atlas: Dictionary = Vault.civilization_atlas.get("architecturalAtlas", {}) as Dictionary
+	var bitterglass: Dictionary = _find_architectural_profile(atlas, "bitterglass_custody_gallery")
+	assert_false(bitterglass.is_empty())
+	assert_true(str(bitterglass.get("settlementId", "")).is_empty())
+	assert_eq((bitterglass.get("linkedSettlementIds", []) as Array).size(), 0)
+	assert_false(Vault.settlements_by_id.has("bitterglass_custody_gallery"))
+	var bitterglass_dependencies: Array = bitterglass.get("strategicDependencies", []) as Array
+	assert_true(bitterglass_dependencies.has("No registered Deep Reach entrance"))
+
+
+func test_volume_xci_is_retrospective_and_links_only_existing_characters() -> void:
+	var history: Dictionary = Vault.historical_biographies
+	assert_eq(int(history.get("schemaVersion", 0)), 1)
+	assert_true(str(history.get("timelineBoundary", "")).contains("Campaign Day 1"))
+	var collections: Array = history.get("collections", []) as Array
+	var dossiers: Array = history.get("dossiers", []) as Array
+	assert_eq(collections.size(), 11)
+	assert_eq(dossiers.size(), 44)
+
+	for dossier_v: Variant in dossiers:
+		var dossier: Dictionary = dossier_v as Dictionary
+		var character_id: String = str(dossier.get("characterId", ""))
+		assert_true(Vault.characters_by_id.has(character_id), "No new runtime character may be created.")
+		assert_true(str(dossier.get("publicBiography", "")).length() > 100)
+		assert_true((dossier.get("collectionIds", []) as Array).size() > 0)
+		var character: Dictionary = Vault.characters_by_id.get(character_id, {}) as Dictionary
+		assert_true((character.get("archiveRecordIds", []) as Array).has("ext_1137"))
+		assert_eq(str(dossier.get("archiveRecordId", "")), "ext_1137")
+
+	var record_found: bool = false
+	for card_v: Variant in Vault.story_cards:
+		var card: Dictionary = card_v as Dictionary
+		if str(card.get("id", "")) == "ext_1137":
+			record_found = true
+			assert_eq(str(card.get("recordKind", "")), "historical-biography")
+			assert_eq(str(card.get("visibility", "")), "public")
+			assert_false(card.has("stages"))
+			assert_false(card.has("choices"))
+			assert_false(card.has("dispatch"))
+	assert_true(record_found, "Volume XCI must be searchable through the existing Royal Archive.")
+	assert_eq(Vault.characters.size(), 134, "The biography collection must not add runtime characters.")
+	assert_eq(CampaignState.SAVE_VERSION, 7, "Retrospective lore must not require a save migration.")
+
+
+func _find_architectural_profile(atlas: Dictionary, profile_id: String) -> Dictionary:
+	for entry_v: Variant in atlas.get("entries", []) as Array:
+		if entry_v is Dictionary and str((entry_v as Dictionary).get("id", "")) == profile_id:
+			return entry_v as Dictionary
+	return {}

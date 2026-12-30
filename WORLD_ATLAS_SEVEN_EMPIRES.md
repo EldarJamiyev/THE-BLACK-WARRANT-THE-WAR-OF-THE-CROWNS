@@ -568,7 +568,7 @@ Terrain is functional: Avarran Highlands and passes; Blackfen marshes and causew
 
 The following sites have distinct Atlas entries and schematic map references. Their engineering is grounded: none is magical, indestructible, or capable of impossible effects, and dimensions or exact positions remain approximate unless surveyed.
 
-- **The Monolith (The Great Northern Rampart):** a 300-mile frontier defence zone of rampart sections, forts, earthworks and natural barriers; its masonry sections are roughly 35–50 feet high rather than a continuous 700-foot wall.
+- **The Monolith (The Great Northern Rampart):** a 300-mile northern defensive line centred on a principal, continuous wall of solid glacial ice. Its central escarpment rises 1,000 feet; the profile varies where the ice joins natural glaciers, ridges and bedrock anchor sectors. The engineered wall body contains no masonry core. Forts, earthworks, watchtowers, cut inspection galleries and beacon stations are separate support works. Ice creep, fracture propagation, heat exposure and meltwater remain structural risks; the wall is neither indestructible nor self-maintaining.
 - **The Sun-Dial Citadel of Ordu-Tengir:** a seasonal assembly precinct, gnomon tower, wells and caravan records; dust, night and clan mobility still constrain reconnaissance.
 - **The Broken Arch of Tiravel:** a narrow surviving aqueduct arch adapted into a guarded bridge-gate; a collapse would obstruct local movement as well as an attacker.
 - **The Grand Sounding-Post at Blackfen:** a fog-signal and watch tower using agreed horn codes, not supernatural acoustic surveillance.

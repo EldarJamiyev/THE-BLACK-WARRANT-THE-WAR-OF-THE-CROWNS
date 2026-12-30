@@ -542,7 +542,8 @@
         "togrul_garamov",
         "tavian_rusk",
         "halric_sorne"
-      ]
+      ],
+      "architecturalProfileId": "blackthorne_keep"
     },
     {
       "id": "frostgate",
@@ -688,7 +689,8 @@
         "torvan_keld",
         "bastian_harrow",
         "corvin_garamov"
-      ]
+      ],
+      "architecturalProfileId": "rimegard"
     },
     {
       "id": "the_monolith",
@@ -706,10 +708,12 @@
       "isDomainInterior": false,
       "isCrossing": false,
       "artPath": "assets/art/locations/the-monolith.jpg",
-      "summary": "Layered northern rampart sections, earthworks, and watch-forts guarding Garam's northern reach.",
+      "summary": "The Great Northern Rampart: a principal 1,000-foot escarpment of solid glacial ice within Garam's 300-mile northern defence line, supported by existing forts, watch stations, anchor works and winter supply.",
       "presentCharacters": [
         "valric_thornwall"
-      ]
+      ],
+      "architecturalProfileId": "the_monolith",
+      "description": "A 300-mile northern defensive line centred on a principal, continuous 1,000-foot-high wall of solid glacial ice. Its central escarpment rises to 1,000 feet; forts, beacon stations, ice galleries and supply works anchor the line. Height varies with natural glaciers and bedrock sectors."
     },
     {
       "id": "valedorn_city",
@@ -747,7 +751,8 @@
         "severic_nhal",
         "evelia_rosethorne",
         "kerran_vale"
-      ]
+      ],
+      "architecturalProfileId": "valedorn_city"
     },
     {
       "id": "blackfen",
@@ -770,7 +775,8 @@
         "mirelle_ashcombe",
         "veyra_sorn",
         "rellan_quist"
-      ]
+      ],
+      "architecturalProfileId": "blackfen"
     },
     {
       "id": "goldmere",
@@ -791,7 +797,8 @@
       "summary": "Fertile agricultural breadbasket under Countess Elsbeth—whose weighhouses and grain convoys sustain cities and winter realms across the continent.",
       "presentCharacters": [
         "elsbeth_goldmere"
-      ]
+      ],
+      "architecturalProfileId": "goldmere"
     },
     {
       "id": "ironvale",
@@ -812,7 +819,8 @@
       "summary": "Water-powered bellows and trip-hammers of Lord Oswin Ironholt—primary source of smelted iron, plate harness repairs, and siege hardware.",
       "presentCharacters": [
         "oswin_ironholt"
-      ]
+      ],
+      "architecturalProfileId": "ironvale"
     },
     {
       "id": "lumenhold",
@@ -835,7 +843,8 @@
         "aurelian_ix",
         "arch_prelate_solon",
         "arven_talm"
-      ]
+      ],
+      "architecturalProfileId": "lumenhold"
     },
     {
       "id": "aurevannis",
@@ -888,7 +897,8 @@
         "tumar_bek",
         "tavren_sarven",
         "edran_sarven"
-      ]
+      ],
+      "architecturalProfileId": "ordu_tengir"
     },
     {
       "id": "falcrest",
@@ -913,7 +923,8 @@
         "renna_vale",
         "corin_avarenne",
         "mira_solen"
-      ]
+      ],
+      "architecturalProfileId": "falcrest"
     },
     {
       "id": "tiravel",
@@ -939,7 +950,8 @@
         "mina_pell",
         "cassander_ordel",
         "savin_merrow"
-      ]
+      ],
+      "architecturalProfileId": "tiravel"
     },
     {
       "id": "krakens_reach",
@@ -963,7 +975,8 @@
         "eira_hald",
         "haakon_greywake",
         "hakon_strom"
-      ]
+      ],
+      "architecturalProfileId": "krakens_reach"
     },
     {
       "id": "thornhall",
@@ -988,7 +1001,8 @@
         "garran_veld",
         "sela_fen",
         "rowena_briar"
-      ]
+      ],
+      "architecturalProfileId": "thornhall"
     },
     {
       "id": "silvercross",
@@ -1012,7 +1026,8 @@
         "helena_veyrmark",
         "albrecht_silvermint",
         "ilyan_serat"
-      ]
+      ],
+      "architecturalProfileId": "silvercross"
     },
     {
       "id": "elyrath_ruins",
@@ -1031,7 +1046,8 @@
       "isCrossing": false,
       "artPath": "assets/art/locations/Elyrath Ruins — Sunken First Seat.jpeg",
       "summary": "Shattered terraced capital of Vhalzareth's Forgotten First Empire, broken after eleven winters of coalition attrition led in part by river-captain Orren of the Low Fords—primary evidence source for the unresolved Seven Seals.",
-      "presentCharacters": []
+      "presentCharacters": [],
+      "architecturalProfileId": "elyrath_ruins"
     },
     {
       "id": "hollow_crown_citadel",
@@ -1053,7 +1069,8 @@
       "presentCharacters": [
         "vhalzareth",
         "pale_marshal"
-      ]
+      ],
+      "architecturalProfileId": "hollow_crown_citadel"
     },
     {
       "id": "blackthorne_ward",
@@ -2393,7 +2410,8 @@
       "summary": "Stag's Leap Keep (The Thunder-Hold) — Secondary City in Northern Deepwood. Pop 34,000, Garrison 3,200. Garran Veld's Muster Citadel, Valedorn Approach.",
       "presentCharacters": [
         "brennan_oakhart"
-      ]
+      ],
+      "architecturalProfileId": "stags_leap"
     },
     {
       "id": "rainshadow",
