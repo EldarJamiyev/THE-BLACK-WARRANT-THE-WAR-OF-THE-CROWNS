@@ -661,22 +661,19 @@ func _build_realm_almanac_view(vb: VBoxContainer) -> void:
 		body.add_child(status_lbl)
 
 		var geography_lbl := Label.new()
-		geography_lbl.text = "REGIONAL CHARACTER
-%s" % str(realm.get("regionalCharacter", "No summary recorded."))
+		geography_lbl.text = "REGIONAL CHARACTER\n%s" % str(realm.get("regionalCharacter", "No summary recorded."))
 		geography_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
 		UITokens.style_serif_label(geography_lbl, 12, UITokens.INK_DARK)
 		body.add_child(geography_lbl)
 
 		var customs_lbl := Label.new()
-		customs_lbl.text = "CIVIC LIFE & CUSTOM
-%s" % str(realm.get("civicCustoms", "No summary recorded."))
+		customs_lbl.text = "CIVIC LIFE & CUSTOM\n%s" % str(realm.get("civicCustoms", "No summary recorded."))
 		customs_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
 		UITokens.style_serif_label(customs_lbl, 12, UITokens.INK_DARK)
 		body.add_child(customs_lbl)
 
 		var faith_lbl := Label.new()
-		faith_lbl.text = "FAITH & RELIGIOUS INSTITUTIONS
-%s" % str(realm.get("faithInstitutions", "No institution is recorded."))
+		faith_lbl.text = "FAITH & RELIGIOUS INSTITUTIONS\n%s" % str(realm.get("faithInstitutions", "No institution is recorded."))
 		faith_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
 		UITokens.style_serif_label(faith_lbl, 12, UITokens.INK_DARK, true)
 		body.add_child(faith_lbl)
