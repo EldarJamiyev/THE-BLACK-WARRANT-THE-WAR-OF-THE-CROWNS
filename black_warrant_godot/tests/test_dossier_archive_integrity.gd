@@ -836,3 +836,38 @@ func test_ledger_of_borrowed_voices_archive_record_links_six_existing_dossiers()
 		var character: Dictionary = Vault.characters_by_id[character_id] as Dictionary
 		assert_true((character.get("archiveRecordIds", []) as Array).has("ext_1099"), "%s must expose Volume LXXII in its dossier." % character_id)
 		assert_false(str(character.get("primaryArchiveRecordId", "")).is_empty(), "Existing primary Archive identity must remain unchanged: %s" % character_id)
+
+ 
+func test_black_warrant_epithet_and_doctrine_are_distinct_and_dossier_linked() -> void:
+	var eldar: Dictionary = Vault.characters_by_id.get("eldar_garamov", {}) as Dictionary
+	assert_false(eldar.is_empty(), "Eldar's canonical dossier must exist")
+	assert_true((eldar.get("archiveRecordIds", []) as Array).has("ext_403"), "Eldar's dossier must expose the distinct Black Warrant doctrine record")
+	assert_eq(str(eldar.get("primaryArchiveRecordId", "")), "ext_548", "Eldar's primary Archive identity must remain unchanged")
+
+	var doctrine: Dictionary = {}
+	for card_v: Variant in Vault.story_cards:
+		var card: Dictionary = card_v as Dictionary
+		if str(card.get("id", "")) == "ext_403":
+			doctrine = card
+			break
+	assert_false(doctrine.is_empty(), "The sovereign Black Warrant doctrine must remain in the in-game Archive")
+	assert_eq(str(doctrine.get("title", "")), "Black Warrant — Sovereign Wartime Doctrine")
+	assert_eq(str(doctrine.get("type", "")), "World Lore / Doctrine")
+	assert_true((doctrine.get("entityIds", []) as Array).has("eldar_garamov"), "The doctrine must be discoverable from Eldar's character record")
+	var entry: String = str(doctrine.get("entry", ""))
+	assert_true(entry.contains("public epithet"), "The character epithet and the sovereign order must be distinguished")
+	assert_true(entry.contains("designated armed formations that continue fighting inside the Domain"), "No-quarter scope must remain limited to armed formations still fighting inside the Domain")
+	assert_true(entry.contains("Civilians, unarmed persons and unrelated noncombatants are not targets"), "Civilians and noncombatants must remain protected")
+	assert_true(entry.contains("those who surrender are disarmed, registered and protected under custody rules"), "Surrender must end active-target status and provide custody protection")
+	assert_true(entry.contains("Ordinary service in the enemy host is not proof of individual guilt"), "Individual guilt must remain evidence-based")
+	assert_true(entry.contains("1,000 sworn members"), "The doctrine must preserve the Banner's authorised strength limit")
+
+	var dossier := CharacterDossierBook.new()
+	var linked_cards: Array = dossier._find_character_archive_cards(eldar)
+	var visible_doctrine: bool = false
+	for card_v: Variant in linked_cards:
+		var card: Dictionary = card_v as Dictionary
+		if str(card.get("id", "")) == "ext_403":
+			visible_doctrine = true
+			break
+	assert_true(visible_doctrine, "The existing in-game character dossier Archive renderer must expose the doctrine record")
