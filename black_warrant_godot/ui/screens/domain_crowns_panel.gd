@@ -673,14 +673,15 @@ func _build_realm_almanac_view(vb: VBoxContainer) -> void:
 		UITokens.style_display_label(title_lbl, 16, UITokens.INK_DARK)
 		body.add_child(title_lbl)
 
+		var capital_name: String = str(realm.get("capital", "")).strip_edges()
 		var preview_settlement: Dictionary = {}
-		if not profile_settlement_id.is_empty():
-			preview_settlement = Vault.settlements_by_id.get(profile_settlement_id, {}) as Dictionary
-		else:
-			for linked_preview_v: Variant in entry.get("linkedSettlementIds", []) as Array:
-				var linked_preview: Dictionary = Vault.settlements_by_id.get(str(linked_preview_v), {}) as Dictionary
-				if not linked_preview.is_empty():
-					preview_settlement = linked_preview
+		if not capital_name.is_empty():
+			for settlement_v: Variant in Vault.settlements:
+				if typeof(settlement_v) != TYPE_DICTIONARY:
+					continue
+				var settlement_candidate: Dictionary = settlement_v as Dictionary
+				if str(settlement_candidate.get("name", "")).strip_edges().to_lower() == capital_name.to_lower():
+					preview_settlement = settlement_candidate
 					break
 		var preview_art_path: String = str(preview_settlement.get("artPath", "")).strip_edges()
 		var preview_resource_path: String = "res://" + preview_art_path if not preview_art_path.is_empty() else ""
