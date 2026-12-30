@@ -5,7 +5,7 @@ func test_architectural_profiles_reference_only_existing_settlements() -> void:
 	var atlas: Dictionary = Vault.civilization_atlas.get("architecturalAtlas", {}) as Dictionary
 	assert_eq(int(atlas.get("schemaVersion", 0)), 1)
 	var entries: Array = atlas.get("entries", []) as Array
-	assert_true(entries.size() >= 18, "The Architectural Atlas must cover the planned existing locations and subsites.")
+	assert_true(entries.size() >= 27, "The Architectural Atlas must cover the expanded existing-location folios and subsites.")
 
 	var seen: Dictionary = {}
 	for entry_v: Variant in entries:
@@ -30,6 +30,53 @@ func test_architectural_profiles_reference_only_existing_settlements() -> void:
 
 	assert_eq(Vault.settlements.size(), 120, "The architectural atlas must not create settlements.")
 	assert_eq(Vault.routes.size(), 190, "The architectural atlas must not create route edges.")
+
+
+
+func test_landmark_blueprints_cover_flagship_sites_without_creating_world_state() -> void:
+	var atlas: Dictionary = Vault.civilization_atlas.get("architecturalAtlas", {}) as Dictionary
+	var entries: Array = atlas.get("entries", []) as Array
+	assert_eq(entries.size(), 27, "Landmark expansion must use the bounded 27-profile atlas.")
+	var required_ids: Array[String] = [
+		"blackthorne_keep", "greybridge_bastion", "hollow_crown_citadel", "ordu_tengir",
+		"silvercross", "valedorn_city", "falcrest", "goldmere", "krakens_reach",
+		"the_monolith", "lumenhold", "quillspire", "ironvale", "rimegard",
+		"island_of_exiles", "iron_tide", "solis_vane", "saints_rest_abbey",
+		"altai_bazar", "aurevannis"
+	]
+	for profile_id: String in required_ids:
+		var profile: Dictionary = _find_architectural_profile(atlas, profile_id)
+		assert_false(profile.is_empty(), "Required landmark profile must exist: " + profile_id)
+		var program: Dictionary = profile.get("landmarkProgram", {}) as Dictionary
+		assert_eq(int(program.get("schemaVersion", 0)), 1)
+		assert_eq(str(program.get("status", "")), "DESIGN_BLUEPRINT_READ_ONLY")
+		assert_eq((program.get("qualityAxes", []) as Array).size(), 10)
+		assert_false(str(program.get("signatureVisual", "")).is_empty())
+		assert_false(str(program.get("historicalMeaning", "")).is_empty())
+		var decisions: Dictionary = program.get("designDecisions", {}) as Dictionary
+		for decision_key: String in ["ADD", "DEEPEN", "ADAPT", "REJECT"]:
+			assert_gt((decisions.get(decision_key, []) as Array).size(), 0, "%s must have %s decisions." % [profile_id, decision_key])
+		assert_gt((program.get("existingGameplayHooks", []) as Array).size(), 0)
+		assert_gt((program.get("canonGuardrails", []) as Array).size(), 0)
+		assert_true(str(program.get("implementationBoundary", "")).contains("no save migration"))
+
+	for settlement_id: String in ["greybridge", "quillspire", "island_of_exiles", "iron_tide", "solis_vane", "saints_rest", "altai_bazar", "aurevannis"]:
+		assert_true(Vault.settlements_by_id.has(settlement_id), "New folio must link an existing settlement.")
+		var settlement: Dictionary = Vault.settlements_by_id.get(settlement_id, {}) as Dictionary
+		assert_false(str(settlement.get("architecturalProfileId", "")).is_empty())
+
+	var monolith: Dictionary = _find_architectural_profile(atlas, "the_monolith")
+	var monolith_program: Dictionary = monolith.get("landmarkProgram", {}) as Dictionary
+	var frontier: Dictionary = monolith_program.get("frontierResearch", {}) as Dictionary
+	assert_eq(str(frontier.get("status", "")), "UNVERIFIED_RESEARCH_DOSSIER")
+	assert_true(str(frontier.get("contactStatus", "")).contains("not established"))
+	assert_true(str(frontier.get("ecologicalStatus", "")).contains("No prehistoric species"))
+	assert_gt((frontier.get("evidenceGates", []) as Array).size(), 0)
+
+	assert_eq(Vault.settlements.size(), 120, "Landmark blueprints must not add settlements.")
+	assert_eq(Vault.routes.size(), 190, "Landmark blueprints must not add route edges.")
+	assert_eq(Vault.characters.size(), 134, "Landmark blueprints must not add characters.")
+	assert_eq(CampaignState.SAVE_VERSION, 7, "The read-only design layer must not require a save migration.")
 
 
 func test_monolith_is_a_grounded_thousand_foot_solid_ice_escapement() -> void:
