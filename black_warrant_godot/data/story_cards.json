@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "total": 1107,
+  "total": 1111,
   "cards": [
     {
       "id": 1,
@@ -13513,6 +13513,79 @@
         "mina_pell",
         "verena_bargewell",
         "dorrik_vask"
+      ],
+      "locationIds": [],
+      "recordKind": "historical-biography",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1107",
+      "tier": "extended",
+      "title": "The Man Who Counted the Doors — Five Lives at the Threshold",
+      "type": "Historical Biography · Five Existing Dossiers · Pre-Campaign Access History",
+      "keys": "The Man Who Counted the Doors; Maeron Dusk; Othric Pell; Beatrice Fenwick; Garran Holt; Lucien Veyne; access; protocol; audience; security; authority; reception",
+      "entry": "THE MAN WHO COUNTED THE DOORS\nFIVE EXISTING DOSSIERS · PRE-CAMPAIGN HISTORY\n\nA retrospective history of five separate responsibilities around admission, scheduling, precedence, household access and strategic interpretation. A prepared list is not an arrival; a gate entry is not an audience; a seat is not an endorsement; a key is not political permission. Maeron retains Crown Guard security, Othric the royal household schedule, Beatrice formal precedence, Garran Keep access and Lucien strategic synthesis. The accounts do not establish a conspiracy, a new visit or a political decision. The full authorial history is Volume LXXX.",
+      "entityIds": [
+        "maeron_dusk",
+        "othric_pell",
+        "beatrice_fenwick",
+        "garran_holt",
+        "lucien_veyne"
+      ],
+      "locationIds": [],
+      "recordKind": "historical-biography",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1108",
+      "tier": "extended",
+      "title": "The Faith That Had No Answer — Five Lives of Conviction and Care",
+      "type": "Historical Biography · Five Existing Dossiers · Pre-Campaign Faith and Relief History",
+      "keys": "The Faith That Had No Answer; Celeste Morn; Solon Vane; Aurelian IX; Arven Talm; Sela Fen; sanctuary; relief; charity; canonist; lay preacher; field surgeon; faith; medicine",
+      "entry": "THE FAITH THAT HAD NO ANSWER\nFIVE EXISTING DOSSIERS · PRE-CAMPAIGN HISTORY\n\nA retrospective account of institutional conviction and finite care. The Merciful Lantern Almoners distinguish requests from aid actually delivered; the Orthodox Lantern Wing distinguishes doctrine from medicine and law; Lumenhold’s ruler preserves constitutional independence; a lay preacher guards the limits of public language; and a field surgeon refuses to call scarcity or prayer a cure. No miracle, diagnosis, patient outcome, militia, Church bloc or Elector vote is established. Arven’s East Lantern Steps incident remains his single formative public-speech misunderstanding. Celeste and Solon’s dossier biographies are expanded from their established offices without invented ages or family histories. The full history is Volume LXXXI.",
+      "entityIds": [
+        "sister_celeste_morn",
+        "arch_prelate_solon",
+        "aurelian_ix",
+        "arven_talm",
+        "sela_fen"
+      ],
+      "locationIds": [],
+      "recordKind": "historical-biography",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1109",
+      "tier": "extended",
+      "title": "The Steward’s Winter — Six Lives Beneath the Season",
+      "type": "Historical Biography · Six Existing Dossiers · Pre-Campaign Labour and Winter History",
+      "keys": "The Steward’s Winter; Brennan Oakhart; Rowena Briar; Mara Venn; Rellan Quist; Verena Bargewell; Dorrik Vask; winter; labour; stewardship; production; freight; market; guild; safety",
+      "entry": "THE STEWARD’S WINTER\nSIX EXISTING DOSSIERS · PRE-CAMPAIGN HISTORY\n\nA retrospective study of winter burden across land stewardship, timber and charcoal production, market measurement, independent freight, carrier labour and guild output. The six histories ask who bears the work hidden by a seasonal plan without repeating the earlier Thornwald bank, kiln, grain-discrepancy or invoice histories. No theft, corruption, common project, new contract, debt, production figure, route or resource is established. The characters remain within their separate offices and jurisdictions; the account does not prove that all six met or exchanged information. The full authorial history is Volume LXXXII.",
+      "entityIds": [
+        "brennan_oakhart",
+        "rowena_briar",
+        "mara_venn",
+        "rellan_quist",
+        "verena_bargewell",
+        "dorrik_vask"
+      ],
+      "locationIds": [],
+      "recordKind": "historical-biography",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1110",
+      "tier": "extended",
+      "title": "The Unsent Assurance — Five Lives Around an Unreceived Letter",
+      "type": "Historical Biography · Five Existing Dossiers · Pre-Campaign Correspondence History",
+      "keys": "The Unsent Assurance; Helena of Veyrmark; Othmar; Ilyan Serat; Albrecht Silvermint; Vaelora Varkhan; diplomacy; neutrality; translation; draft; dispatch; credit; assurance; correspondence",
+      "entry": "THE UNSENT ASSURANCE\nFIVE EXISTING DOSSIERS · PRE-CAMPAIGN HISTORY\n\nA retrospective correspondence history centred on an unapproved draft that never entered dispatch. It distinguishes intended wording from authorised text, a clean copy from a sealed document, and preparation from delivery or receipt. The public account does not expose the unreceived wording or private motives. No treaty, alliance, credit promise, surety, electoral commitment or accepted assurance is established. Ilyan Serat is the comparative jurist and interpreter, distinct from Ilyan Sorell. Vaelora Varkhan receives no knowledge from an undispatched draft. The full authorial history is Volume LXXXIII.",
+      "entityIds": [
+        "helena_veyrmark",
+        "othmar_veyrmark",
+        "ilyan_serat",
+        "albrecht_silvermint",
+        "vaelora_varkhan"
       ],
       "locationIds": [],
       "recordKind": "historical-biography",
