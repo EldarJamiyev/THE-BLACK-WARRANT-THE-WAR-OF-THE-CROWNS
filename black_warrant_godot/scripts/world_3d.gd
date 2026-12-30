@@ -4,6 +4,12 @@ extends Node3D
 
 const _WeatherDirectorScript := preload("res://src/visuals/weather_season_director.gd")
 const _WorldProps := preload("res://src/overworld/world_props_builder.gd")
+const _LandmarkSilhouettes := preload("res://src/overworld/landmark_silhouette_builder.gd")
+const LANDMARK_HERO_SEAT_IDS: Array[String] = [
+	"blackthorne_keep", "frostgate", "greybridge", "widows_notch",
+	"valedorn_city", "aurevannis", "krakens_reach", "rimegard",
+	"the_monolith", "falcrest", "goldmere", "lumenhold", "quillspire", "silvercross", "elyrath_ruins"
+]
 const _BiomeScatterScript := preload("res://src/overworld/proton_biome_scatter.gd")
 const _WarIndicatorsScript := preload("res://src/overworld/overworld_war_indicators.gd")
 
@@ -404,6 +410,10 @@ func _classify_settlement_biome_prefab(s: Dictionary) -> Dictionary:
 		return { "prefab": "naval_harbor_with_docks", "span": 8.4 if sid == "krakens_reach" else (5.6 if (is_cap or pop >= 40000) else 3.6), "foot": 5.6, "coastal": true, "steppe": false }
 	if is_steppe:
 		return { "prefab": "steppe_citadel", "span": 3.1 if is_cap else 2.3, "foot": 3.6, "coastal": false, "steppe": true }
+	if sid == "cloudbridge_city":
+		return { "prefab": "river_capital_walled", "span": 3.2, "foot": 3.8, "coastal": false, "steppe": false }
+	if sid == "ironcrag_hold":
+		return { "prefab": "alpine_keep", "span": 2.8, "foot": 3.0, "coastal": false, "steppe": false }
 	if sid == "valedorn" or sid == "valedorn_city" or sid == "aurevannis":
 		return { "prefab": "imperial_capital_cathedral", "span": 4.4, "foot": 5.2, "coastal": false, "steppe": false }
 	if is_cap or pop >= 50000 or sid == "tiravel" or sid == "thornhall" or sid == "rimegard" or sid == "lumenhold":
@@ -478,7 +488,7 @@ func _build_settlements_3d() -> void:
 				custom_glb = _make_stylized_keep(pol_col, is_cap, slope_drop)
 			custom_glb.scale *= cult_prof["scale"] as Vector3
 			_grade_settlement_albedo(custom_glb, cult_prof["tint"] as Color, float(cult_prof["rough"]))
-			var is_hero_seat: bool = sid in ["valedorn_city", "aurevannis", "krakens_reach", "rimegard"]
+			var is_hero_seat: bool = sid in LANDMARK_HERO_SEAT_IDS
 			_WorldProps.set_shadow_and_range_recursive(custom_glb, is_hero_seat, 0.0 if (is_cap or is_hero_seat) else 62.0)
 			if is_cap:
 				node.add_child(_make_beacon_light(Color(1.0, 0.78, 0.46), 1.15, 5.5, 28.0, 12.0, Vector3(0.0, 1.6, 0.0)))
@@ -493,6 +503,9 @@ func _build_settlements_3d() -> void:
 			if sid == "greybridge" or sid == "widows_notch":
 				_WorldProps.set_shadow_and_range_recursive(custom_glb, true, 120.0)
 			node.add_child(custom_glb)
+		var landmark_instances: int = _LandmarkSilhouettes.build(node, sid)
+		if landmark_instances > 0:
+			node.set_meta("landmark_signature_instances", landmark_instances)
 	for k: String in _biome_prefab_cache.keys():
 		var pn: Node3D = _biome_prefab_cache[k] as Node3D
 		if is_instance_valid(pn):
@@ -548,7 +561,8 @@ func _setup_camera_and_snow() -> void:
 	var holder_w: Node = get_node_or_null("Settlements3D")
 	if holder_w != null:
 		for child_w: Node in holder_w.get_children():
-			weather_director.call("register_exterior_meshes", child_w, child_w.name in ["Seat_blackthorne_keep", "Seat_frostgate", "Seat_greybridge", "Seat_widows_notch", "Seat_valedorn_city", "Seat_aurevannis", "Seat_krakens_reach", "Seat_rimegard"])
+			var settlement_id: String = child_w.name.trim_prefix("Seat_")
+			weather_director.call("register_exterior_meshes", child_w, settlement_id in LANDMARK_HERO_SEAT_IDS)
 	if army_node != null and is_instance_valid(army_node):
 		weather_director.call("attach_cold_breath_emitter", army_node, Vector3(0.0, 1.45, 0.25))
 		weather_director.call("register_exterior_meshes", army_node, false)
@@ -580,7 +594,7 @@ func apply_graphics_profile(prof: Dictionary) -> void:
 		var non_hero_vis: float = 34.0 if tier <= 1 else (44.0 if tier == 2 else 74.0)
 		for child_s: Node in holder_s.get_children():
 			var sn: String = child_s.name
-			if not (sn in ["Seat_blackthorne_keep", "Seat_frostgate", "Seat_greybridge", "Seat_widows_notch", "Seat_valedorn_city", "Seat_aurevannis", "Seat_krakens_reach", "Seat_rimegard"]):
+			if not (sn.trim_prefix("Seat_") in LANDMARK_HERO_SEAT_IDS):
 				_WorldProps.set_shadow_and_range_recursive(child_s, false, non_hero_vis)
 			elif tier <= 1 and sn != "Seat_blackthorne_keep":
 				_WorldProps.set_shadow_and_range_recursive(child_s, false, 0.0)
