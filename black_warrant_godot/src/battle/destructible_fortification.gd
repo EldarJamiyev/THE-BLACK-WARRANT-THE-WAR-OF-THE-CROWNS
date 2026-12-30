@@ -93,6 +93,31 @@ static func trigger_phantom_punch(host: Node, intensity: float, kind: String = "
 				return true
 	return false
 
+static func compute_boulder_shockwave(impact_pos: Vector3, radius: float, force: float, bodies: Array[Node3D]) -> Dictionary:
+	## Computes radial shockwave impulses & stagger count on nearby defenders/rigid chunks.
+	var r: float = maxf(0.5, radius)
+	var affected: int = 0
+	for n: Node3D in bodies:
+		if n == null or not is_instance_valid(n):
+			continue
+		var diff: Vector3 = n.global_position - impact_pos
+		var d: float = diff.length()
+		if d > r:
+			continue
+		var falloff: float = clampf(1.0 - (d / r), 0.1, 1.0)
+		var dir_n: Vector3 = diff.normalized() if d > 0.01 else Vector3.UP
+		var impulse: Vector3 = (dir_n + Vector3(0.0, 0.45, 0.0)).normalized() * (force * falloff)
+		if n is RigidBody3D and not (n as RigidBody3D).freeze:
+			(n as RigidBody3D).apply_central_impulse(impulse)
+		affected += 1
+	return {
+		"impact_pos": impact_pos,
+		"radius": r,
+		"force": force,
+		"affected_count": affected,
+		"scorch_decal": true
+	}
+
 static func append_beveled_block(st: SurfaceTool, size: Vector3, xf: Transform3D, bevel_top: float = 0.94) -> void:
 	var hx: float = size.x * 0.5
 	var hy: float = size.y * 0.5

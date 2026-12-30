@@ -16,6 +16,7 @@ var battle_cam: Camera3D
 var player_eldar: EldarController = null
 var mortuus: MountController3D = null
 var vat_crowd: Node3D = null
+var command_wheel: CommandWheel3D = null
 var formation_ctrl: FormationController = FormationController.new()
 var morale_fsm: MoraleRoutingFSM = MoraleRoutingFSM.new()
 var commander_ai: BattleCommanderAI = BattleCommanderAI.new()
@@ -109,6 +110,10 @@ func _ready() -> void:
 	vat_crowd = VATCrowdRendererScript.new() as Node3D
 	vat_crowd.name = "VATCrowdRenderer"
 	add_child(vat_crowd)
+
+	command_wheel = CommandWheel3D.new()
+	command_wheel.name = "TacticalCommandWheel3D"
+	add_child(command_wheel)
 
 	water_physics.configure_river(0.0, _bridge_half_width, _bridge_z_max)
 
@@ -1478,10 +1483,10 @@ func start_battle(enemy_name: String, biome_id: String = BIOME_GREYBRIDGE) -> vo
 			s.rig.apply_character_regalia(&"hostile")
 		idx += 1
 	_starting_enemy_count = enemy_positions.size()
-	# Spawn 240+ GPU-instanced distant VAT crowd soldiers (>= 35m LOD boundary -> 260+ total troops!)
+	# Spawn 360 GPU-instanced distant VAT crowd soldiers (>= 35m LOD boundary -> 381 >= 350 total troops!)
 	if vat_crowd != null and vat_crowd.has_method("spawn_large_battle_crowd"):
 		var culture_id: String = "eastern_steppe" if biome_id == BIOME_STEPPE else ("skeld" if biome_id == BIOME_FOREST_ROAD else "ashen")
-		vat_crowd.call("spawn_large_battle_crowd", 120, 120, culture_id, Callable(self, "sample_walkable_height"))
+		vat_crowd.call("spawn_large_battle_crowd", 180, 180, culture_id, Callable(self, "sample_walkable_height"))
 		var friendly_res: int = 0 if not practice_skirmish_mode else 64
 		var enemy_res: int = 0 if not practice_skirmish_mode else 64
 		morale_fsm.reset(friendly_res, enemy_res, 88.0, 76.0)
