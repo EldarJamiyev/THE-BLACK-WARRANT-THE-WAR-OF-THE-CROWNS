@@ -76,10 +76,17 @@ if (!/not an eighth empire/i.test(domain.politicalStatus)) fail('Garamov Domain 
 if (civilizationDoc.schemaVersion !== 1) fail(`Expected civilization atlas schema v1, found ${civilizationDoc.schemaVersion}`);
 const calendar = civilizationDoc.calendar || {};
 const monthNames = Array.isArray(calendar.months) ? calendar.months : [];
-if (Number(calendar.daysPerYear) !== 84 || Number(calendar.daysPerMonth) !== 7 || monthNames.length !== 12) {
-  fail('Campaign Reckoning must remain an 84-day simulation year with twelve seven-day periods.');
+const monthLengths = Array.isArray(calendar.monthLengths) ? calendar.monthLengths.map(Number) : [];
+const namedMonthDays = monthLengths.reduce((total, length) => total + length, 0);
+if (Number(calendar.daysPerYear) !== 365 || Number(calendar.daysPerSeason) !== 91 || monthNames.length !== 12) {
+  fail('Campaign Reckoning must follow the 365-day DynastyManager year and four 91-day seasons.');
 }
-if (new Set(monthNames).size !== 12) fail('Campaign Reckoning month names must be unique.');
+if (new Set(monthNames).size !== 12 || monthLengths.length !== 12 || monthLengths.some((length) => !Number.isInteger(length) || length <= 0)) {
+  fail('Campaign Reckoning must have twelve unique, positively sized named months.');
+}
+if (namedMonthDays !== 364 || calendar.intercalaryDay !== 'Crownrest') {
+  fail('Campaign Reckoning must include 364 named-month days and one intercalary Crownrest day.');
+}
 if (Number(calendar.openingDate?.year) !== 1 || Number(calendar.openingDate?.month) !== 0 || Number(calendar.openingDate?.day) !== 1) {
   fail('Campaign Reckoning CR 1 Redleaf 1 must align with Campaign Day 1.');
 }
