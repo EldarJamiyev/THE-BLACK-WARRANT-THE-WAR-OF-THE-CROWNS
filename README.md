@@ -418,7 +418,7 @@ The campaign state connects the world systems and records player decisions.
 - Facts, beliefs and rumours kept in an Epistemic Separation ledger.
 - Academy and watch-station readiness.
 - Conditional dispatches, story choices and saved obligation ledgers.
-- Save data with <code>SAVE_VERSION = 6</code> and migration support for earlier save versions.
+- Save data with <code>SAVE_VERSION = 7</code> and migration support for earlier save versions.
 
 A story choice is not an automatic vote, troop deployment, legal judgement or change in another character's loyalties. The campaign records the specific state and consequence that the choice authorizes.
 
