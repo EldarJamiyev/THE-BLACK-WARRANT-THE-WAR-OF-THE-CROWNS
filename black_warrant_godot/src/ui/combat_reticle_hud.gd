@@ -30,6 +30,10 @@ var _fps_dot_only: bool = false
 var _ranged_mode: bool = false
 var _ranged_tightness: float = 0.0
 var _ranged_reloading: bool = false
+var _weapon_sheathed: bool = false
+var _chamber_parry_window: bool = false
+var _stamina_ratio: float = 1.0
+var _pulse_time: float = 0.0
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -238,11 +242,18 @@ func show_callout(text_msg: String, col: Color = UITokens.BRASS_BRIGHT) -> void:
 	if text_msg.contains("PARRY") or text_msg.contains("GUARD"):
 		_parry_flash = 1.0
 
+func set_weapon_sheathed(sheathed: bool) -> void:
+	_weapon_sheathed = sheathed
+	if _reticle_canvas != null:
+		_reticle_canvas.queue_redraw()
+
 func sync_combat_state(cs: DirectionalCombatState, fps_mode: bool, opp_hp_ratio: float = -1.0) -> void:
 	if cs == null:
 		return
 	_active_dir = int(cs.selected_dir if cs.phase == DirectionalCombatState.CombatPhase.IDLE else (cs.block_dir if cs.phase == DirectionalCombatState.CombatPhase.BLOCKING else cs.active_dir))
 	_phase = int(cs.phase)
+	_chamber_parry_window = cs.is_in_chamber_parry_window()
+	_stamina_ratio = cs.get_posture_ratio()
 	if _bar_hp != null:
 		_bar_hp.max_value = cs.max_hp
 		_bar_hp.value = cs.hp
@@ -286,6 +297,7 @@ func sync_mount_and_ranged(mount_ctrl: MountController3D, ranged_ctrl: RangedWea
 		_reticle_canvas.queue_redraw()
 
 func _process(delta: float) -> void:
+	_pulse_time += delta
 	if _callout_timer > 0.0:
 		_callout_timer = maxf(0.0, _callout_timer - delta)
 		if _callout_lbl != null:
@@ -294,14 +306,18 @@ func _process(delta: float) -> void:
 				_callout_lbl.visible = false
 	if _parry_flash > 0.0:
 		_parry_flash = maxf(0.0, _parry_flash - delta * 3.5)
-		if _reticle_canvas != null:
-			_reticle_canvas.queue_redraw()
+	if (_chamber_parry_window or _stamina_ratio < 0.28) and _reticle_canvas != null and visible:
+		_reticle_canvas.queue_redraw()
+	elif _parry_flash > 0.0 and _reticle_canvas != null:
+		_reticle_canvas.queue_redraw()
 
 func _draw_reticle() -> void:
 	if _reticle_canvas == null or not visible:
 		return
 	var c: Vector2 = _reticle_canvas.size * 0.5
 	var center_col: Color = Color(0.95, 0.96, 1.0, 0.95) if _parry_flash > 0.1 else Color(0.88, 0.74, 0.40, 0.90)
+	if _weapon_sheathed:
+		return
 	_reticle_canvas.draw_circle(c, 2.5, center_col)
 	if _fps_dot_only or not _combat_visible:
 		return
@@ -317,14 +333,21 @@ func _draw_reticle() -> void:
 		_reticle_canvas.draw_line(c + Vector2(0, gap), c + Vector2(0, gap + tick), rcol, 2.0)
 		return
 
-	# High-Visibility 4-Direction Amber-Gold / Steel Radial Combat Reticle (Left=0, Right=1, Overhead=2, Thrust=3)
+	# High-Visibility 4-Direction Burnished-Gold / Steel Radial Reticle (pulses gold on chamber, red on low stamina)
 	var shadow_col := Color(0.04, 0.03, 0.02, 0.72)
+	var pulse: float = 0.5 + 0.5 * sin(_pulse_time * 16.0)
 	var dim_col := Color(0.84, 0.72, 0.44, 0.42)
-	var lit_col: Color = Color(0.98, 0.99, 1.0, 1.0) if _parry_flash > 0.1 else (
-		Color(1.0, 0.44, 0.30, 0.98) if _phase == int(DirectionalCombatState.CombatPhase.ACTIVE)
-		else (Color(0.68, 0.88, 1.0, 0.98) if _phase == int(DirectionalCombatState.CombatPhase.BLOCKING)
-		else Color(1.0, 0.84, 0.36, 0.98))
-	)
+	var lit_col: Color = Color(1.0, 0.84, 0.36, 0.98)
+	if _parry_flash > 0.1:
+		lit_col = Color(0.98, 0.99, 1.0, 1.0)
+	elif _chamber_parry_window:
+		lit_col = Color(0.98, 0.80, 0.28, 1.0).lerp(Color(1.0, 0.94, 0.68, 1.0), pulse)
+	elif _stamina_ratio < 0.28:
+		lit_col = Color(0.86, 0.24, 0.20, 0.95).lerp(Color(1.0, 0.42, 0.32, 0.98), pulse)
+	elif _phase == int(DirectionalCombatState.CombatPhase.ACTIVE):
+		lit_col = Color(1.0, 0.44, 0.30, 0.98)
+	elif _phase == int(DirectionalCombatState.CombatPhase.BLOCKING):
+		lit_col = Color(0.68, 0.88, 1.0, 0.98)
 	var r: float = 34.0 if _phase == int(DirectionalCombatState.CombatPhase.CHAMBER) else 28.0
 	var s: float = 11.0
 	var chevrons: Array = [

@@ -18,8 +18,10 @@ const GEAR_SPEEDS: Dictionary = {
 	Gait.CANTER: 9.8,
 	Gait.GALLOP: 13.8
 }
-const COUCH_MIN_SPEED: float = 10.2
-const TRAMPLE_MIN_SPEED: float = 9.0
+const COUCH_MIN_SPEED: float = 9.5
+const TRAMPLE_MIN_SPEED: float = 7.5
+const LANCE_RECOVERY_SEC: float = 1.65
+const REAR_DURATION_SEC: float = 0.65
 const GRAVITY: float = 18.0
 const MORTUUS_GLB_PATH: String = "res://assets_3d/mounts/mortuus_destrier.glb"
 
@@ -27,12 +29,16 @@ var horse_name: String = "Mortuus"
 var horse_hp: float = 220.0
 var horse_max_hp: float = 220.0
 var is_dead: bool = false
+var is_rearing: bool = false
+var is_braking: bool = false
 var current_gait: int = Gait.HALT
 var current_speed: float = 0.0
 var rider: EldarController = null
 var couched_lance_active: bool = false
+var lance_shatter_cd: float = 0.0
 var saddle_seat: Node3D = null
 var horse_visual: Node3D = null
+var water_physics: WaterFordPhysics = null
 
 var _yaw: float = 0.0
 var _stride_phase: float = 0.0
@@ -40,9 +46,12 @@ var _last_w_tap_ms: int = -1000
 var _last_s_tap_ms: int = -1000
 var _couch_cd: float = 0.0
 var _trample_cd: float = 0.0
+var _rear_timer: float = 0.0
+var _last_safe_pos: Vector3 = Vector3.ZERO
 var _visual_base_y: float = 0.0
 var is_wading: bool = false
 var _water_splash_fx: GPUParticles3D = null
+var _brake_dust_fx: GPUParticles3D = null
 
 const RIDER_PELVIS_OFFSET_Y: float = 0.88
 const SHALLOW_WATER_Y: float = -0.35
@@ -70,6 +79,36 @@ func _ready() -> void:
 
 	_build_destrier_visual()
 	_build_water_splash_fx()
+	_build_brake_dust_fx()
+	if water_physics == null:
+		water_physics = WaterFordPhysics.new()
+
+func _build_brake_dust_fx() -> void:
+	_brake_dust_fx = GPUParticles3D.new()
+	_brake_dust_fx.name = "MortuusBrakeDustFX"
+	_brake_dust_fx.amount = 18
+	_brake_dust_fx.lifetime = 0.45
+	_brake_dust_fx.emitting = false
+	var pm := ParticleProcessMaterial.new()
+	pm.direction = Vector3(0.0, 0.65, 0.75)
+	pm.spread = 42.0
+	pm.initial_velocity_min = 0.8
+	pm.initial_velocity_max = 2.4
+	pm.gravity = Vector3(0.0, -3.5, 0.0)
+	pm.scale_min = 0.16
+	pm.scale_max = 0.34
+	_brake_dust_fx.process_material = pm
+	var q := QuadMesh.new()
+	q.size = Vector2(0.28, 0.28)
+	var qm := StandardMaterial3D.new()
+	qm.albedo_color = Color(0.68, 0.60, 0.48, 0.42)
+	qm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	qm.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	qm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	q.material = qm
+	_brake_dust_fx.draw_pass_1 = q
+	_brake_dust_fx.position = Vector3(0.0, 0.14, 0.42)
+	add_child(_brake_dust_fx)
 
 func _build_water_splash_fx() -> void:
 	_water_splash_fx = GPUParticles3D.new()
@@ -149,6 +188,8 @@ static func step_throttle_gear(cur_gait: int, delta_gear: int) -> int:
 	return clampi(cur_gait + delta_gear, Gait.REVERSE, Gait.GALLOP)
 
 func get_gait_label() -> String:
+	if is_rearing:
+		return "REAR"
 	match current_gait:
 		Gait.REVERSE: return "BACK"
 		Gait.HALT: return "HALT"
@@ -157,6 +198,17 @@ func get_gait_label() -> String:
 		Gait.CANTER: return "CANTER"
 		Gait.GALLOP: return "GALLOP"
 	return "HALT"
+
+func trigger_obstacle_rear() -> void:
+	is_rearing = true
+	_rear_timer = REAR_DURATION_SEC
+	current_gait = Gait.HALT
+	current_speed = 0.0
+	couched_lance_active = false
+
+func notify_lance_hit_shatter() -> void:
+	couched_lance_active = false
+	lance_shatter_cd = LANCE_RECOVERY_SEC
 
 func is_mounted() -> bool:
 	return rider != null and is_instance_valid(rider)
@@ -170,8 +222,13 @@ func reset_mount(spawn_pos: Vector3, yaw_rad: float = 0.0) -> void:
 	current_speed = 0.0
 	couched_lance_active = false
 	_yaw = yaw_rad
-	rotation = Vector3(0.0, _yaw, 0.0)
+	basis = TransformOracle.basis_from_forward_up(-Basis(Vector3.UP, _yaw).z, Vector3.UP)
 	position = spawn_pos
+	_last_safe_pos = spawn_pos
+	is_rearing = false
+	is_braking = false
+	_rear_timer = 0.0
+	lance_shatter_cd = 0.0
 	velocity = Vector3.ZERO
 	if horse_visual != null:
 		horse_visual.rotation = Vector3.ZERO
@@ -230,7 +287,7 @@ func dismount_rider() -> bool:
 	return true
 
 func toggle_couched_lance() -> bool:
-	if not is_mounted() or current_speed < COUCH_MIN_SPEED:
+	if not is_mounted() or current_speed <= COUCH_MIN_SPEED or lance_shatter_cd > 0.0:
 		couched_lance_active = false
 		return false
 	couched_lance_active = not couched_lance_active
@@ -278,8 +335,13 @@ func _physics_process(delta: float) -> void:
 		return
 	_couch_cd = maxf(0.0, _couch_cd - delta)
 	_trample_cd = maxf(0.0, _trample_cd - delta)
+	lance_shatter_cd = maxf(0.0, lance_shatter_cd - delta)
+	if is_rearing:
+		_rear_timer = maxf(0.0, _rear_timer - delta)
+		if _rear_timer <= 0.0:
+			is_rearing = false
 
-	if is_mounted():
+	if is_mounted() and not is_rearing:
 		var steer: float = Input.get_axis(&"move_right", &"move_left")
 		if Input.is_key_pressed(KEY_W) and current_gait < Gait.GALLOP:
 			if absf(current_speed - compute_gear_target_speed(current_gait)) < 0.8:
@@ -289,21 +351,32 @@ func _physics_process(delta: float) -> void:
 		# Realistic turn inertia: agile at Walk/Trot, wide sweeping arc at Gallop!
 		var turn_rate: float = lerpf(2.35, 0.95, clampf(absf(current_speed) / 13.8, 0.0, 1.0))
 		_yaw += steer * turn_rate * delta
-		rotation.y = _yaw
-	else:
+		basis = TransformOracle.slerp_basis(basis, TransformOracle.basis_from_forward_up(-Basis(Vector3.UP, _yaw).z, Vector3.UP), 1.0 - exp(-18.0 * delta))
+	elif not is_mounted():
 		current_gait = Gait.HALT
 
 	var target_spd: float = compute_gear_target_speed(current_gait)
-	is_wading = global_position.y <= SHALLOW_WATER_Y
+	var drag_mult: float = water_physics.get_drag_multiplier(global_position) if water_physics != null else 1.0
+	is_wading = water_physics.is_shallow_ford(global_position) if water_physics != null else (global_position.y <= SHALLOW_WATER_Y)
 	if is_wading:
-		target_spd *= 0.65
+		target_spd *= WaterFordPhysics.SHALLOW_FORD_DRAG_MULT
+	elif drag_mult <= 0.0:
+		target_spd = 0.0
 	if _water_splash_fx != null:
 		_water_splash_fx.emitting = is_wading and absf(current_speed) > 0.6
+
+	is_braking = (current_speed > 6.0 and target_spd < current_speed - 2.0)
+	if _brake_dust_fx != null:
+		_brake_dust_fx.emitting = is_braking and not is_wading
+
 	var accel: float = 8.5 if target_spd > current_speed else 12.0
+	var prev_spd: float = current_speed
 	current_speed = move_toward(current_speed, target_spd, accel * delta)
 
-	# Auto-couch lance when Galloping with polearm equipped or deactivate if speed drops
-	if current_speed < COUCH_MIN_SPEED - 1.5:
+	# Auto-couch lance when Galloping (> 9.5 m/s) or drop if speed falls below threshold
+	if current_speed > COUCH_MIN_SPEED and is_mounted() and lance_shatter_cd <= 0.0 and not is_rearing and prev_spd <= COUCH_MIN_SPEED:
+		couched_lance_active = true
+	elif current_speed <= COUCH_MIN_SPEED - 0.8 or lance_shatter_cd > 0.0:
 		couched_lance_active = false
 
 	var fwd: Vector3 = -Basis(Vector3.UP, _yaw).z
@@ -313,14 +386,34 @@ func _physics_process(delta: float) -> void:
 		velocity.y -= GRAVITY * delta
 	move_and_slide()
 
-	# Organic gallop bob, pitch & banking motion on visual charger
+	# Hard deep-water barrier (> 0.70m depth): neither player nor AI can ride underwater!
+	if water_physics != null:
+		var wc: Dictionary = water_physics.clamp_actor_position(global_position, _last_safe_pos)
+		if bool(wc["blocked"]):
+			global_position = wc["pos"] as Vector3
+			current_speed = minf(current_speed, 0.0)
+			current_gait = Gait.HALT
+			velocity = Vector3.ZERO
+		else:
+			_last_safe_pos = global_position
+	elif global_position.y < DEEP_WATER_Y:
+		global_position.y = DEEP_WATER_Y
+		current_speed = 0.0
+		velocity = Vector3.ZERO
+
+	# Obstacle Rear when colliding head-on with solid wall/parapet at high speed
+	if is_mounted() and prev_spd > 8.5 and is_on_wall() and not is_rearing:
+		trigger_obstacle_rear()
+
+	# Organic gallop bob, rearing pitch & TransformOracle turn-radius banking
 	if horse_visual != null:
 		var spd_n: float = clampf(absf(current_speed) / 13.8, 0.0, 1.0)
 		_stride_phase += delta * lerpf(1.5, 13.5, spd_n)
 		horse_visual.position.y = _visual_base_y + absf(sin(_stride_phase)) * 0.12 * spd_n
-		horse_visual.rotation.x = sin(_stride_phase) * 0.07 * spd_n
+		var target_pitch: float = 0.56 if is_rearing else (sin(_stride_phase) * 0.07 * spd_n - (0.12 if is_braking else 0.0))
+		horse_visual.rotation.x = lerpf(horse_visual.rotation.x, target_pitch, 1.0 - exp(-10.0 * delta))
 		var steer_bank: float = Input.get_axis(&"move_right", &"move_left") if is_mounted() else 0.0
-		horse_visual.rotation.z = lerpf(horse_visual.rotation.z, steer_bank * 0.14 * spd_n, 1.0 - exp(-8.0 * delta))
+		horse_visual.rotation.z = lerpf(horse_visual.rotation.z, steer_bank * 0.16 * spd_n, 1.0 - exp(-8.0 * delta))
 
 	if is_mounted():
 		_sync_rider_to_saddle()
