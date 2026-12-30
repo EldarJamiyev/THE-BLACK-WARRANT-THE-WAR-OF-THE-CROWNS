@@ -7,23 +7,44 @@
     "name": "Campaign Reckoning",
     "abbreviation": "CR",
     "anchor": "Campaign Day 1 · Late Autumn · 06:00",
-    "daysPerYear": 84,
-    "monthsPerYear": 12,
-    "daysPerMonth": 7,
+    "daysPerYear": 365,
+    "daysPerSeason": 91,
+    "monthsPerSeason": 3,
     "months": [
       "Redleaf",
       "Longdusk",
       "Deepfrost",
       "Snowhold",
+      "Nightturn",
+      "Frostwane",
       "Thawwake",
       "Seedtime",
       "Greenrise",
       "Highsun",
       "Hayfall",
-      "Grainwane",
-      "Leafturn",
-      "Nightturn"
+      "Grainwane"
     ],
+    "monthLengths": [
+      30,
+      30,
+      31,
+      30,
+      30,
+      31,
+      30,
+      30,
+      31,
+      30,
+      30,
+      31
+    ],
+    "seasons": [
+      "Late Autumn",
+      "Winter",
+      "Spring",
+      "Summer"
+    ],
+    "intercalaryDay": "Crownrest",
     "openingDate": {
       "year": 1,
       "month": 0,
@@ -31,7 +52,7 @@
       "season": "Late Autumn",
       "hour": 6
     },
-    "rule": "A relative campaign clock only. CR Year 1 begins at the playable Day-1 opening; it assigns no absolute historical year, birthday or pre-opening regnal date. The 84-day campaign year is the existing simulation timescale used by DynastyManager, not a claim that the world's biological year lasts 84 days. Regional weather remains determined by local season and climate, not by the month label. Characters know only dates and events they have received through credible communication."
+    "rule": "A relative campaign clock only. CR Year 1 begins at the playable Campaign Day 1 opening, which is Redleaf 1 in Late Autumn. The live DynastyManager contract is 365 days per year and four 91-day seasons. Twelve named months are grouped three per season (30, 30 and 31 days), followed by one intercalary Crownrest day at year-end. This is a campaign-relative date, not an absolute historical year or a device for assigning pre-opening birthdays or regnal dates. The calendar display does not change the existing DynastyManager age or save logic. Characters know only dates and events they have received through credible communication."
   },
   "realms": [
     {
