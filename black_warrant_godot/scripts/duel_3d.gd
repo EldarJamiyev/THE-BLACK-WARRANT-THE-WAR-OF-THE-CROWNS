@@ -13,6 +13,8 @@ var eldar: EldarController = null
 var opp_rig: WeaponSocketRig = null
 var opp_root: Node3D = null
 var opp_combat: DirectionalCombatState = DirectionalCombatState.new()
+var duel_ai: DuelTacticalAI = DuelTacticalAI.new()
+var hit_feel: HitFeelDirector = null
 var vfx_pool: VfxPool = null
 
 var _duel_spec: Dictionary = {}
@@ -43,7 +45,69 @@ func _ready() -> void:
 	vfx_pool = VfxPool.new()
 	vfx_pool.name = "DuelVfxPool"
 	add_child(vfx_pool)
+	hit_feel = HitFeelDirector.new()
+	hit_feel.name = "DuelHitFeelDirector"
+	add_child(hit_feel)
 	_set_arena_collision_enabled(false)
+
+func _append_beveled_block(st: SurfaceTool, size: Vector3, xf: Transform3D) -> void:
+	var hx: float = size.x * 0.5
+	var hy: float = size.y * 0.5
+	var hz: float = size.z * 0.5
+	var c: Array[Vector3] = [
+		xf * Vector3(-hx, -hy, -hz), xf * Vector3(hx, -hy, -hz),
+		xf * Vector3(hx, -hy, hz), xf * Vector3(-hx, -hy, hz),
+		xf * Vector3(-hx, hy, -hz), xf * Vector3(hx, hy, -hz),
+		xf * Vector3(hx, hy, hz), xf * Vector3(-hx, hy, hz)
+	]
+	var quads: Array = [
+		[4, 5, 6, 7], [3, 2, 1, 0],
+		[0, 1, 5, 4], [2, 3, 7, 6],
+		[3, 0, 4, 7], [1, 2, 6, 5]
+	]
+	for q: Array in quads:
+		var v0: Vector3 = c[int(q[0])]
+		var v1: Vector3 = c[int(q[1])]
+		var v2: Vector3 = c[int(q[2])]
+		var v3: Vector3 = c[int(q[3])]
+		st.set_uv(Vector2(0.0, 0.0)); st.add_vertex(v0)
+		st.set_uv(Vector2(1.0, 0.0)); st.add_vertex(v1)
+		st.set_uv(Vector2(1.0, 1.0)); st.add_vertex(v2)
+		st.set_uv(Vector2(0.0, 0.0)); st.add_vertex(v0)
+		st.set_uv(Vector2(1.0, 1.0)); st.add_vertex(v2)
+		st.set_uv(Vector2(0.0, 1.0)); st.add_vertex(v3)
+
+func _append_stone_drum(st: SurfaceTool, r_top: float, r_bot: float, height: float, segs: int, center: Vector3, cap_ends: bool = true) -> void:
+	var hy: float = height * 0.5
+	for i: int in range(segs):
+		var a0: float = float(i) * TAU / float(segs)
+		var a1: float = float(i + 1) * TAU / float(segs)
+		var p0t := center + Vector3(cos(a0) * r_top, hy, sin(a0) * r_top)
+		var p1t := center + Vector3(cos(a1) * r_top, hy, sin(a1) * r_top)
+		var p1b := center + Vector3(cos(a1) * r_bot, -hy, sin(a1) * r_bot)
+		var p0b := center + Vector3(cos(a0) * r_bot, -hy, sin(a0) * r_bot)
+		var u0: float = float(i) / float(segs)
+		var u1: float = float(i + 1) / float(segs)
+		st.set_uv(Vector2(u0, 0.0)); st.add_vertex(p0t)
+		st.set_uv(Vector2(u1, 0.0)); st.add_vertex(p1t)
+		st.set_uv(Vector2(u1, 1.0)); st.add_vertex(p1b)
+		st.set_uv(Vector2(u0, 0.0)); st.add_vertex(p0t)
+		st.set_uv(Vector2(u1, 1.0)); st.add_vertex(p1b)
+		st.set_uv(Vector2(u0, 1.0)); st.add_vertex(p0b)
+		if cap_ends:
+			st.set_uv(Vector2(0.5, 0.5)); st.add_vertex(center + Vector3(0.0, hy, 0.0))
+			st.set_uv(Vector2(u1, 0.0)); st.add_vertex(p1t)
+			st.set_uv(Vector2(u0, 0.0)); st.add_vertex(p0t)
+			st.set_uv(Vector2(0.5, 0.5)); st.add_vertex(center + Vector3(0.0, -hy, 0.0))
+			st.set_uv(Vector2(u0, 1.0)); st.add_vertex(p0b)
+			st.set_uv(Vector2(u1, 1.0)); st.add_vertex(p1b)
+
+func _build_masonry_slab_mesh(size: Vector3) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	_append_beveled_block(st, size, Transform3D.IDENTITY)
+	st.generate_normals()
+	return st.commit()
 
 func _build_duel_arena() -> void:
 	# Warm sunlit northern courtyard directional light (-46 deg elevation clears the 5.6m curtain walls!) + skylight bounce fill
@@ -201,16 +265,12 @@ func _build_duel_arena() -> void:
 		var mid_a: float = (a0 + a1) * 0.5
 		var w_rot: float = -mid_a + PI * 0.5
 		var w_pos := Vector3(cos(mid_a) * wall_r, 3.8, sin(mid_a) * wall_r)
-		# Overlapping solid masonry wall slab (double-sided + thick 1.4m) + Layer-1 collider (0% void across 360 deg!)
-		var wb := BoxMesh.new()
-		wb.size = Vector3(seg_len_w, 7.6, 1.45)
-		wall_st.append_from(wb, 0, Transform3D(Basis(Vector3.UP, w_rot), w_pos))
+		# Overlapping solid masonry wall slab (procedural ArrayMesh, double-sided + thick 1.45m) + Layer-1 collider
+		_append_beveled_block(wall_st, Vector3(seg_len_w, 7.6, 1.45), Transform3D(Basis(Vector3.UP, w_rot), w_pos))
 		# Crenelated battlement merlons atop every curtain segment
 		for m_off: float in [-2.2, 0.0, 2.2]:
-			var merl := BoxMesh.new()
-			merl.size = Vector3(1.15, 1.25, 1.50)
 			var m_local := Basis(Vector3.UP, w_rot) * Vector3(m_off, 4.35, 0.0)
-			wall_st.append_from(merl, 0, Transform3D(Basis(Vector3.UP, w_rot), w_pos + m_local))
+			_append_beveled_block(wall_st, Vector3(1.15, 1.25, 1.50), Transform3D(Basis(Vector3.UP, w_rot), w_pos + m_local))
 		var w_col := CollisionShape3D.new()
 		var w_cs := BoxShape3D.new()
 		w_cs.size = Vector3(seg_len_w + 0.5, 8.2, 1.55)
@@ -218,13 +278,9 @@ func _build_duel_arena() -> void:
 		w_col.position = w_pos
 		w_col.rotation.y = w_rot
 		curtain_body.add_child(w_col)
-		# Cylindrical stone corner bastion turret sealing every wall seam cleanly!
-		var tur := CylinderMesh.new()
-		tur.top_radius = 1.18
-		tur.bottom_radius = 1.32
-		tur.height = 8.8
-		tur.radial_segments = 12
-		wall_st.append_from(tur, 0, Transform3D(Basis.IDENTITY, Vector3(cos(a0) * wall_r, 4.4, sin(a0) * wall_r)))
+		# Procedural stone corner bastion turret sealing every wall seam cleanly!
+		_append_stone_drum(wall_st, 1.18, 1.32, 8.8, 12, Vector3(cos(a0) * wall_r, 4.4, sin(a0) * wall_r), true)
+	wall_st.generate_normals()
 	var curtain_mi := MeshInstance3D.new()
 	curtain_mi.name = "DuelCurtainWallMesh3D"
 	curtain_mi.mesh = wall_st.commit()
@@ -235,17 +291,14 @@ func _build_duel_arena() -> void:
 	add_child(curtain_body)
 	_arena_bodies.append(curtain_body)
 
-	# Continuous 360-degree outer hillside horizon enclosure outside the walls (guarantees zero grey sky void at any elevation)
+	# Continuous 360-degree outer hillside horizon enclosure outside the walls (procedural ArrayMesh, zero sky void)
 	var outer_hills := MeshInstance3D.new()
 	outer_hills.name = "DuelOuterHillsideBackdrop3D"
-	var oh_m := CylinderMesh.new()
-	oh_m.top_radius = 48.0
-	oh_m.bottom_radius = 44.0
-	oh_m.height = 18.0
-	oh_m.radial_segments = 36
-	oh_m.cap_top = false
-	oh_m.cap_bottom = false
-	outer_hills.mesh = oh_m
+	var oh_st := SurfaceTool.new()
+	oh_st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	_append_stone_drum(oh_st, 48.0, 44.0, 18.0, 36, Vector3.ZERO, false)
+	oh_st.generate_normals()
+	outer_hills.mesh = oh_st.commit()
 	var oh_mat: StandardMaterial3D = Vault.make_pbr_material("granite_cliff", Color(0.28, 0.31, 0.30), Vector3(0.08, 0.08, 0.08), true, 0.95)
 	oh_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	outer_hills.material_override = oh_mat
@@ -263,17 +316,13 @@ func _build_duel_arena() -> void:
 		add_child(gate_inst)
 	var gate_doors := MeshInstance3D.new()
 	gate_doors.name = "ClosedPortcullisDoors3D"
-	var gd_m := BoxMesh.new()
-	gd_m.size = Vector3(4.6, 5.2, 0.36)
-	gate_doors.mesh = gd_m
+	gate_doors.mesh = _build_masonry_slab_mesh(Vector3(4.6, 5.2, 0.36))
 	gate_doors.material_override = oak_mat
 	gate_doors.position = Vector3(0.0, 2.6, -(wall_r - 0.20))
 	add_child(gate_doors)
 	for bar_x: float in [-1.6, -0.8, 0.0, 0.8, 1.6]:
 		var pbar := MeshInstance3D.new()
-		var pbm := BoxMesh.new()
-		pbm.size = Vector3(0.10, 5.0, 0.44)
-		pbar.mesh = pbm
+		pbar.mesh = _build_masonry_slab_mesh(Vector3(0.10, 5.0, 0.44))
 		pbar.material_override = iron_gate_mat
 		pbar.position = Vector3(bar_x, 2.5, -(wall_r - 0.36))
 		add_child(pbar)
@@ -495,6 +544,9 @@ func start_duel(spec: Dictionary) -> void:
 	opp_rig.equip_weapon(WeaponData.make_preset("wpn_garamov_longsword"))
 	opp_rig.equip_weapon(WeaponData.make_preset("wpn_kite_shield"))
 	opp_combat.reset(opp_hp, true)
+	duel_ai.configure_for_opponent(opp_id if not opp_id.is_empty() else opp_name, is_spar)
+	if hit_feel != null:
+		hit_feel.reset_director()
 	opp_rig.set_combat_upper_body_pose(true, int(opp_combat.phase), int(opp_combat.selected_dir), 0.0, true)
 
 	if opp_rig != null:
@@ -676,6 +728,8 @@ func verify_combat_weapon_and_cape_integrity() -> Dictionary:
 func _on_eldar_swing_tick(blade_base: Vector3, blade_tip: Vector3, attack_dir: int, dmg: float) -> void:
 	if not active or _duel_ended or opp_root == null:
 		return
+	if hit_feel != null:
+		hit_feel.push_blade_smear_sample(blade_base, blade_tip)
 	var opp_center: Vector3 = opp_root.global_position + Vector3(0.0, 1.15, 0.0)
 	var seg: Vector3 = blade_tip - blade_base
 	var t_proj: float = clampf((opp_center - blade_base).dot(seg) / maxf(0.001, seg.length_squared()), 0.0, 1.0)
@@ -687,20 +741,28 @@ func _on_eldar_swing_tick(blade_base: Vector3, blade_tip: Vector3, attack_dir: i
 	var to_attacker: Vector3 = (eldar.global_position - opp_root.global_position).normalized()
 	var opp_fwd: Vector3 = opp_root.global_transform.basis.z.normalized()
 	var frontal: bool = opp_fwd.dot(to_attacker) > 0.15
-	var res: Dictionary = opp_combat.evaluate_incoming_hit(attack_dir as DirectionalCombatState.AttackDir, dmg, frontal)
+	var ss_mult: float = DirectionalCombatState.compute_sweetspot_multiplier(t_proj)
+	var adj_dmg: float = dmg * ss_mult
+	var res: Dictionary = opp_combat.evaluate_incoming_hit(attack_dir as DirectionalCombatState.AttackDir, adj_dmg, frontal)
 	var outcome: String = str(res.get("outcome", "hit"))
 
-	if outcome == "perfect_parry":
-		eldar.combat_state.apply_stagger(float(res.get("stagger_attacker", 0.75)))
-		_hitstop_timer = HITSTOP_DURATION
+	if outcome == "chamber_parry" or outcome == "perfect_parry":
+		eldar.combat_state.apply_stagger(float(res.get("stagger_attacker", 0.85)))
+		_hitstop_timer = hit_feel.trigger_hitstop(0.85) if hit_feel != null else HITSTOP_DURATION
 		eldar.add_camera_shake(0.28)
+		if hit_feel != null:
+			hit_feel.apply_trauma(0.58, to_attacker)
+			hit_feel.spawn_parry_sparks(closest, 1.0)
 		if vfx_pool != null:
 			vfx_pool.spawn_spark(closest)
 		AudioManager.play_sfx("sword-draw")
-		combat_callout.emit("PARRIED!", Color(0.95, 0.65, 0.55))
+		combat_callout.emit("CHAMBER PARRIED!" if outcome == "chamber_parry" else "PARRIED!", Color(0.98, 0.86, 0.44))
 	elif outcome == "blocked":
-		_hitstop_timer = HITSTOP_DURATION * 0.75
+		_hitstop_timer = hit_feel.trigger_hitstop(0.35) if hit_feel != null else HITSTOP_DURATION * 0.75
 		eldar.add_camera_shake(0.14)
+		if hit_feel != null:
+			hit_feel.apply_trauma(0.28, to_attacker)
+			hit_feel.spawn_shield_splinters(closest, 0.65)
 		if vfx_pool != null:
 			vfx_pool.spawn_spark(closest)
 		AudioManager.play_sfx("sword-draw")
@@ -709,21 +771,27 @@ func _on_eldar_swing_tick(blade_base: Vector3, blade_tip: Vector3, attack_dir: i
 		_stat_guard_breaks += 1
 		_stat_hits_landed += 1
 		_stat_damage_dealt += float(res.get("damage", 0.0))
-		_hitstop_timer = HITSTOP_DURATION * 1.2
+		_hitstop_timer = hit_feel.trigger_hitstop(1.0) if hit_feel != null else HITSTOP_DURATION * 1.2
 		eldar.add_camera_shake(0.32)
 		_cheer_timer = 1.6
+		if hit_feel != null:
+			hit_feel.apply_trauma(0.68, -to_attacker)
+			hit_feel.spawn_shield_splinters(closest, 1.0)
 		if vfx_pool != null:
 			vfx_pool.spawn_spark(closest)
 		Events.damage_dealt.emit(opp_center + Vector3(0, 0.6, 0), float(res.get("damage", 0.0)), true, true)
 		AudioManager.play_sfx("sword-draw")
 		combat_callout.emit("GUARD BROKEN!", UITokens.BRASS_BRIGHT)
 	elif outcome == "hit":
-		var dealt: float = float(res.get("damage", dmg))
+		var dealt: float = float(res.get("damage", adj_dmg))
 		_stat_hits_landed += 1
 		_stat_damage_dealt += dealt
-		_hitstop_timer = HITSTOP_DURATION
+		_hitstop_timer = hit_feel.trigger_hitstop(clampf(dealt / 50.0, 0.25, 1.0)) if hit_feel != null else HITSTOP_DURATION
 		eldar.add_camera_shake(0.22)
 		_cheer_timer = 1.2
+		if hit_feel != null:
+			hit_feel.apply_trauma(0.45, -to_attacker)
+			hit_feel.spawn_parry_sparks(closest, 0.72)
 		if opp_rig != null:
 			opp_rig.trigger_hit_flash()
 		if vfx_pool != null:
@@ -778,6 +846,13 @@ func _physics_process(delta: float) -> void:
 			sp.position.y = bounce
 
 	if _duel_ended:
+		if opp_rig != null:
+			var sw_d: Node3D = opp_rig.get_dropped_right_weapon()
+			var sh_d: Node3D = opp_rig.get_dropped_left_weapon()
+			if sw_d is RigidBody3D:
+				HitFeelDirector.settle_dropped_weapon_body(sw_d as RigidBody3D, 0.0)
+			if sh_d is RigidBody3D:
+				HitFeelDirector.settle_dropped_weapon_body(sh_d as RigidBody3D, 0.0)
 		_end_delay -= delta
 		if _end_delay <= 0.0:
 			active = false
@@ -817,31 +892,21 @@ func _physics_process(delta: float) -> void:
 		combat_callout.emit("YIELDED THE RING", Color(0.95, 0.55, 0.50))
 
 func _step_duelist_ai(delta: float) -> void:
-	opp_combat.step(delta)
-	_ai_decision_timer = maxf(0.0, _ai_decision_timer - delta)
-	_ai_feint_cd = maxf(0.0, _ai_feint_cd - delta)
-	if _ai_block_timer > 0.0:
-		_ai_block_timer = maxf(0.0, _ai_block_timer - delta)
-		if _ai_block_timer <= 0.0:
-			opp_combat.end_block()
-
 	var to_player: Vector3 = eldar.global_position - opp_root.global_position
 	to_player.y = 0.0
 	var dist: float = to_player.length()
 	var dir_p: Vector3 = to_player.normalized() if dist > 0.01 else Vector3.BACK
-	var desired_yaw: float = atan2(dir_p.x, dir_p.z)
-	opp_root.rotation.y = lerp_angle(opp_root.rotation.y, desired_yaw, 1.0 - exp(-9.5 * delta))
-
-	# Footwork: advance into duel range (1.85m), circle-strafe organically, back off if staggered
-	var move_v := Vector3.ZERO
-	if opp_combat.phase != DirectionalCombatState.CombatPhase.STAGGERED:
-		var strafe: Vector3 = Vector3(-dir_p.z, 0.0, dir_p.x) * _ai_strafe_sign
-		if dist > 2.35:
-			move_v = dir_p * 3.8 + strafe * 0.7
-		elif dist < 1.35:
-			move_v = -dir_p * 2.2 + strafe * 1.4
-		else:
-			move_v = strafe * 1.8
+	opp_root.basis = TransformOracle.slerp_basis(
+		opp_root.basis,
+		TransformOracle.basis_from_forward_up(-dir_p, Vector3.UP),
+		1.0 - exp(-9.5 * delta)
+	)
+	if _ai_decision_timer > 0.0:
+		_ai_decision_timer = maxf(0.0, _ai_decision_timer - delta)
+		duel_ai._decision_timer = maxf(duel_ai._decision_timer, _ai_decision_timer)
+	var ai_out: Dictionary = duel_ai.step_decision(delta, opp_combat, eldar.combat_state, dist, dir_p)
+	var move_v: Vector3 = ai_out.get("move_vel", Vector3.ZERO) as Vector3
+	if move_v.length_squared() > 0.01:
 		opp_root.position += move_v * delta
 		var op_xz := Vector2(opp_root.position.x, opp_root.position.z)
 		if op_xz.length() > RING_RADIUS - 0.65:
@@ -851,35 +916,7 @@ func _step_duelist_ai(delta: float) -> void:
 	if opp_rig != null:
 		opp_rig.update_locomotion_blend(clampf(move_v.length() / 4.5, 0.0, 1.0))
 
-	# Active tactical duelist guard: raises shield promptly against telegraphed player strikes & counters!
-	if (eldar.combat_state.phase == DirectionalCombatState.CombatPhase.CHAMBER or eldar.combat_state.phase == DirectionalCombatState.CombatPhase.ACTIVE) and dist < 3.0 and opp_combat.phase == DirectionalCombatState.CombatPhase.IDLE and _ai_block_timer <= 0.0:
-		if randf() < 0.72:
-			opp_combat.begin_block(eldar.combat_state.active_dir)
-			_ai_block_timer = 0.56
-
-	# Readable 4-directional telegraphed chamber -> occasional feint -> active counter cadence (20-35s duels!)
-	if opp_combat.phase == DirectionalCombatState.CombatPhase.IDLE and dist < 2.65 and _ai_decision_timer <= 0.0:
-		var dirs: Array[DirectionalCombatState.AttackDir] = [
-			DirectionalCombatState.AttackDir.LEFT,
-			DirectionalCombatState.AttackDir.RIGHT,
-			DirectionalCombatState.AttackDir.OVERHEAD,
-			DirectionalCombatState.AttackDir.THRUST
-		]
-		var chosen: DirectionalCombatState.AttackDir = dirs[randi() % dirs.size()]
-		if opp_combat.begin_chamber(chosen):
-			_ai_chamber_hold = randf_range(0.40, 0.52) # Readable windup so player can time RMB Perfect Parry!
-			_ai_strafe_sign = -_ai_strafe_sign if randf() < 0.45 else _ai_strafe_sign
-			_ai_decision_timer = randf_range(0.58, 0.96)
-	elif opp_combat.phase == DirectionalCombatState.CombatPhase.CHAMBER:
-		# Occasional feint switch
-		if _ai_feint_cd <= 0.0 and opp_combat.phase_time > 0.22 and randf() < 0.14:
-			opp_combat.cancel_feint(false)
-			opp_combat.begin_chamber(((int(opp_combat.active_dir) + 1) % 4) as DirectionalCombatState.AttackDir)
-			_ai_chamber_hold = 0.44
-			_ai_feint_cd = 4.2
-		elif opp_combat.phase_time >= _ai_chamber_hold:
-			opp_combat.release_swing()
-	elif opp_combat.phase == DirectionalCombatState.CombatPhase.ACTIVE and not opp_combat.hit_registered_this_swing:
+	if opp_combat.phase == DirectionalCombatState.CombatPhase.ACTIVE and not opp_combat.hit_registered_this_swing:
 		if dist < 2.30:
 			opp_combat.hit_registered_this_swing = true
 			var to_opp: Vector3 = (opp_root.global_position - eldar.global_position).normalized()
@@ -888,29 +925,36 @@ func _step_duelist_ai(delta: float) -> void:
 			var res: Dictionary = eldar.combat_state.evaluate_incoming_hit(opp_combat.active_dir, 22.0, frontal)
 			var outcome: String = str(res.get("outcome", "hit"))
 			var spark_p: Vector3 = eldar.global_position + Vector3(0.0, 1.2, 0.0) + eldar_fwd * 0.55
-			if outcome == "perfect_parry":
+			if outcome == "perfect_parry" or outcome == "chamber_parry":
 				_stat_perfect_parries += 1
 				opp_combat.apply_stagger(float(res.get("stagger_attacker", 0.85)))
-				_hitstop_timer = HITSTOP_DURATION * 1.25
+				_hitstop_timer = hit_feel.trigger_hitstop(0.88) if hit_feel != null else HITSTOP_DURATION * 1.25
 				eldar.add_camera_shake(0.30)
 				_cheer_timer = 1.6
 				if eldar.fps_viewmodel != null:
 					eldar.fps_viewmodel.trigger_parry_punch()
+				if hit_feel != null:
+					hit_feel.apply_trauma(0.55, -to_opp)
+					hit_feel.spawn_parry_sparks(spark_p, 1.0)
 				if vfx_pool != null:
 					vfx_pool.spawn_spark(spark_p)
 				AudioManager.play_sfx("sword-draw")
-				combat_callout.emit("PERFECT PARRY!", Color(0.95, 0.96, 1.0))
+				combat_callout.emit("CHAMBER PARRY!" if outcome == "chamber_parry" else "PERFECT PARRY!", Color(0.98, 0.88, 0.44))
 			elif outcome == "blocked":
-				_hitstop_timer = HITSTOP_DURATION * 0.7
+				_hitstop_timer = hit_feel.trigger_hitstop(0.32) if hit_feel != null else HITSTOP_DURATION * 0.7
 				eldar.add_camera_shake(0.16)
+				if hit_feel != null:
+					hit_feel.spawn_shield_splinters(spark_p, 0.70)
 				if vfx_pool != null:
 					vfx_pool.spawn_spark(spark_p)
 				AudioManager.play_sfx("sword-draw")
 				combat_callout.emit("BLOCKED", Color(0.76, 0.84, 0.94))
 			elif outcome == "hit" or outcome == "guard_broken":
 				var dealt: float = float(res.get("damage", 22.0))
-				_hitstop_timer = HITSTOP_DURATION
+				_hitstop_timer = hit_feel.trigger_hitstop(0.60) if hit_feel != null else HITSTOP_DURATION
 				eldar.add_camera_shake(0.34)
+				if hit_feel != null:
+					hit_feel.apply_trauma(0.62, -to_opp)
 				if eldar.rig != null:
 					eldar.rig.trigger_hit_flash()
 				if vfx_pool != null:
