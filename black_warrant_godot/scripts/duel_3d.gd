@@ -793,6 +793,7 @@ func _on_eldar_swing_tick(blade_base: Vector3, blade_tip: Vector3, attack_dir: i
 			vfx_pool.spawn_spark(closest)
 		AudioManager.play_sfx("sword-draw")
 		combat_callout.emit("CHAMBER PARRIED!" if outcome == "chamber_parry" else "PARRIED!", Color(0.98, 0.86, 0.44))
+		DestructibleFortification.trigger_phantom_punch(self, 0.52, "chamber_parry")
 	elif outcome == "blocked":
 		_hitstop_timer = hit_feel.trigger_hitstop(0.35) if hit_feel != null else HITSTOP_DURATION * 0.75
 		eldar.add_camera_shake(0.14)
@@ -920,6 +921,7 @@ func _physics_process(delta: float) -> void:
 			opp_root.rotation_degrees.x = -88.0
 			opp_root.position.y = 0.14
 		combat_callout.emit("HONOR DUEL VICTORY!", UITokens.BRASS_BRIGHT)
+		DestructibleFortification.trigger_phantom_punch(self, 0.82, "tournament_ko")
 		AudioManager.play_sfx("war-horn")
 	elif eldar.combat_state.hp <= 0.0:
 		_duel_ended = true
