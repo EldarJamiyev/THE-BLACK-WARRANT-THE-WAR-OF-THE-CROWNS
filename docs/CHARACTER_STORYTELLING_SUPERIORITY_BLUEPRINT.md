@@ -140,6 +140,7 @@ The current Godot game remains authoritative. The public-facing Character Bearin
 - The existing character registry remains the single identity source.
 - The public-bearing dataset may refer only to registered character IDs and may contain only public-safe text.
 - The dossier may display public mandate, independent priority, visible pressure and decision approach.
+- Generic offline parley may use the same public mandate, independent priority and visible pressure only after all authored topic-specific, jurisdiction and operational replies have had priority. It personalizes an otherwise-unmatched clarification; it does not create an event, grant new knowledge, alter relationships or mutate campaign state.
 - No private secret, hidden source, protected inquiry, untriggered branch, author-only motive or predicted outcome is displayed or passed to an NPC.
 - Existing story modules remain the only authored-event dispatch path.
 - Existing directed relationship axes, memory, Chronicle, Archive and save/load mechanisms remain authoritative.

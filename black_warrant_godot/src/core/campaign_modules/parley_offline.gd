@@ -57,12 +57,12 @@ static func generate_offline_parley_reply(cs: Node, character: Dictionary, playe
 			"edran_thalen": return "Edran sets the examination board flat: \"Eleven strong marks do not erase the twelfth. An honest weakness can be taught; a false pass only conceals it.\""
 			"darian_garamov": return "Darian glances at the blunted practice sword: \"I won the points. I did not become Garrick Vane, and I know the difference. Show me the part of my footwork that still fails.\""
 
-	if cid == "eldar_garamov":
-		if q.is_empty() and key.is_empty():
-			return "\"Honour without vanity. Strength without arrogance. Loyalty without blindness.\" Grand Duke Eldar Garamov reviews the 565-kilometer frontier ledger (Watch Readiness %d%% · Academy Tier %d) with unhurried precision." % [
-				cs.watch_station_readiness, cs.academy_training_level
-			]
-		return "Grand Duke Eldar Garamov weighs the matter in quiet command: \"Every writ along our 565 km frontier is answered by steel, grain, and lawful seal—not rumor.\""
+	# Preserve Eldar's established Dawn Watch opening without short-circuiting
+	# authored topic replies or the public-safe bearings used for ordinary questions.
+	if cid == "eldar_garamov" and q.is_empty() and key.is_empty():
+		return "\"Honour without vanity. Strength without arrogance. Loyalty without blindness.\" Grand Duke Eldar Garamov reviews the 565-kilometer frontier ledger (Watch Readiness %d%% · Academy Tier %d) with unhurried precision." % [
+			cs.watch_station_readiness, cs.academy_training_level
+		]
 
 	var tone_phrase: String = "with steadfast loyalty" if trust >= 80 else ("with measured respect" if trust >= 50 else "with guarded caution")
 	var rel: Dictionary = cs.polity_relations.get(polity_id, {}) as Dictionary
@@ -147,7 +147,19 @@ static func generate_offline_parley_reply(cs: Node, character: Dictionary, playe
 			cname, tone_phrase, cs.hour_of_day, cs.campaign_day, cs.season
 		]
 
-	# Distinct in-character clarification for unrecognized / garbled free-text input (never echoes generic grain bio!)
+	# Public-safe literary bearings personalize otherwise-unmatched parley without
+	# exposing private motives, author-only material or untriggered story branches.
+	var public_bearing: Dictionary = Vault.get_character_narrative_profile(cid)
+	if not public_bearing.is_empty():
+		var public_mandate: String = str(public_bearing.get("publicMandate", "")).strip_edges().trim_suffix(".")
+		var independent_priority: String = str(public_bearing.get("independentPriority", "")).strip_edges().trim_suffix(".")
+		var visible_pressure: String = str(public_bearing.get("visiblePressure", "")).strip_edges().trim_suffix(".")
+		if not public_mandate.is_empty() and not independent_priority.is_empty() and not visible_pressure.is_empty():
+			return "%s considers the question %s: \"My public mandate: %s. My present priority: %s. The immediate pressure: %s. Bring me a specific event or record, and I will answer within what can be established.\"" % [
+				cname, tone_phrase, public_mandate, independent_priority, visible_pressure
+			]
+
+	# Preserve the established fallback for records without an approved public bearing.
 	return "%s inclines their head %s over the parchment ledger: \"Your meaning on '%s' is unclear, Your Sovereign Highness—ask of winter grain, the Seven Electors, the Black Banner, treaties, or Korvin Varga's Deep Reach.\"" % [
 		cname, tone_phrase, player_line.strip_edges().substr(0, 42)
 	]
