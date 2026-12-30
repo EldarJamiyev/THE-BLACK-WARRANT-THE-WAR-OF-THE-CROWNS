@@ -61,7 +61,7 @@ func _build_ui() -> void:
 	crest_row.add_child(ic)
 
 	var kicker := Label.new()
-	kicker.text = "HOUSE GARAMOV · THE VALEDORN CHRONICLE"
+	kicker.text = "THE VALEDORN CHRONICLE · BOOK I"
 	UITokens.style_ui_label(kicker, 13, UITokens.BRASS_BRIGHT)
 	crest_row.add_child(kicker)
 
