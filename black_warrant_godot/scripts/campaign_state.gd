@@ -4837,6 +4837,24 @@ func negotiate_treaty(polity_id: String, treaty_type: String) -> bool:
 	elif polity_id == "marcher":
 		adjust_character_trust("dragomir_vukovic", 5, "House Garamov sealed %s with the Marcher League." % tlabel)
 
+	# Successful treaty work can change regard and respect for the named negotiating counterpart.
+	# It does not automatically create affection, loyalty, a personal alliance or an Elector vote.
+	var counterpart_id: String = ""
+	match polity_id:
+		"valedorn":
+			counterpart_id = "isolde_valemont"
+		"garam":
+			counterpart_id = "rovan_iii"
+		"veyrmark":
+			counterpart_id = "othmar_veyrmark"
+		"lumenhold":
+			counterpart_id = "arch_prelate_solon"
+		"marcher":
+			counterpart_id = "dragomir_vukovic"
+	if not counterpart_id.is_empty() and Vault.characters_by_id.has(counterpart_id):
+		adjust_relationship_axis("eldar_garamov", counterpart_id, "standing", 1, "House Garamov and %s concluded %s." % [pname, tlabel])
+		adjust_relationship_axis("eldar_garamov", counterpart_id, "respect", 2, "A negotiated %s was sealed with %s." % [tlabel, pname])
+
 	var rel_rec: Dictionary = polity_relations.get(polity_id, {}) as Dictionary
 	add_chronicle("Treaty Sealed: %s concluded with %s (-%d SM · Standing %d · %s)." % [
 		tlabel, pname, cost_sm, int(rel_rec.get("standing", 0)), str(rel_rec.get("stance", "Neutral"))
@@ -4902,10 +4920,11 @@ func adjust_character_trust(char_id: String, delta: int, reason: String) -> void
 	var current_val: int = int(character_trust.get(char_id, 50))
 	var updated_val: int = clampi(current_val + delta, 0, 100)
 	character_trust[char_id] = updated_val
+	var relationship_target_id: String = "rovan_iii" if char_id in ["rovan_garam", "rovan_iii"] else char_id
 	# The legacy trust score is the directed Eldar -> character trust axis, not a proxy for the other six axes.
-	if strategy_engine.get_relationship_value(directed_relationships, "eldar_garamov", char_id, "trust") < 0:
-		strategy_engine.set_relationship_value(directed_relationships, "eldar_garamov", char_id, "trust", current_val, campaign_day, "")
-	strategy_engine.set_relationship_value(directed_relationships, "eldar_garamov", char_id, "trust", updated_val, campaign_day, reason)
+	if strategy_engine.get_relationship_value(directed_relationships, "eldar_garamov", relationship_target_id, "trust") < 0:
+		strategy_engine.set_relationship_value(directed_relationships, "eldar_garamov", relationship_target_id, "trust", current_val, campaign_day, "")
+	strategy_engine.set_relationship_value(directed_relationships, "eldar_garamov", relationship_target_id, "trust", updated_val, campaign_day, reason)
 	if not reason.is_empty():
 		strategy_engine.record_epistemic_entry(epistemic_ledger, char_id, "facts", reason)
 		strategy_engine.record_epistemic_entry(epistemic_ledger, "eldar_garamov", "facts", reason)
