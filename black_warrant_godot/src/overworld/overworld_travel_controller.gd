@@ -8,8 +8,11 @@ signal travel_status_changed(speed_kmh: float, target_name: String, paused: bool
 
 const WORLD_W: float = 320.0
 const WORLD_H: float = 160.0
-const MIN_MARCH_KMH: float = 3.2
-const MAX_MARCH_KMH: float = 7.8
+const MIN_MARCH_KMH: float = 4.2
+const MAX_MARCH_KMH: float = 7.5
+const ROAD_SAMPLE_STEP_M: float = 0.75
+const ROAD_Y_OFFSET_M: float = 0.12
+const MAX_PASSABLE_SLOPE_DEG: float = 28.0
 
 var army_node: Node3D = null
 var _party_lod_close: Node3D = null
@@ -191,8 +194,71 @@ func eval_catmull_rom_road(a_id: String, b_id: String, t_val: float) -> Vector3:
 	if _is_ocean(pos):
 		pos.y = 0.14
 	else:
-		pos.y = maxf(0.24, _sample_y(pos.x, pos.z))
+		pos.y = maxf(0.24, _sample_y(pos.x, pos.z)) + ROAD_Y_OFFSET_M
 	return pos
+
+func sample_slope_deg_at(wx: float, wz: float, probe_m: float = 0.75) -> float:
+	var h_l: float = _sample_y(wx - probe_m, wz)
+	var h_r: float = _sample_y(wx + probe_m, wz)
+	var h_d: float = _sample_y(wx, wz - probe_m)
+	var h_u: float = _sample_y(wx, wz + probe_m)
+	var gx: float = (h_r - h_l) / maxf(0.1, probe_m * 2.0)
+	var gz: float = (h_u - h_d) / maxf(0.1, probe_m * 2.0)
+	return rad_to_deg(atan(sqrt(gx * gx + gz * gz)))
+
+func clamp_to_passable_slope(prev_pt: Vector3, next_pt: Vector3, max_slope_deg: float = MAX_PASSABLE_SLOPE_DEG) -> Vector3:
+	if _is_ocean(next_pt):
+		return next_pt
+	var horiz_d: float = Vector2(next_pt.x - prev_pt.x, next_pt.z - prev_pt.z).length()
+	if horiz_d < 0.05:
+		return next_pt
+	var step_slope_deg: float = rad_to_deg(atan(absf(next_pt.y - prev_pt.y) / horiz_d))
+	if step_slope_deg <= max_slope_deg:
+		return next_pt
+	var max_rise: float = tan(deg_to_rad(max_slope_deg)) * horiz_d
+	var clamped_y: float = prev_pt.y + signf(next_pt.y - prev_pt.y) * max_rise
+	return Vector3(next_pt.x, maxf(0.24 + ROAD_Y_OFFSET_M, clamped_y), next_pt.z)
+
+func sample_road_polyline(a_id: String, b_id: String, step_m: float = ROAD_SAMPLE_STEP_M) -> Array[Vector3]:
+	var pts: Array[Vector3] = []
+	if not _settlement_positions.has(a_id) or not _settlement_positions.has(b_id):
+		return pts
+	var p_start: Vector3 = _settlement_positions[a_id] as Vector3
+	var p_end: Vector3 = _settlement_positions[b_id] as Vector3
+	var seg_len: float = Vector2(p_end.x - p_start.x, p_end.z - p_start.z).length()
+	var steps: int = clampi(int(ceilf(seg_len / maxf(0.25, step_m))), 16, 160)
+	var prev_pt := Vector3.ZERO
+	for i: int in range(steps + 1):
+		var raw_pt: Vector3 = eval_catmull_rom_road(a_id, b_id, float(i) / float(steps))
+		if i > 0:
+			raw_pt = clamp_to_passable_slope(prev_pt, raw_pt, MAX_PASSABLE_SLOPE_DEG)
+		prev_pt = raw_pt
+		pts.append(raw_pt)
+	return pts
+
+static func compute_real_march_speed_kmh(
+	terrain_tag: String,
+	on_road: bool,
+	paused: bool,
+	cavalry_ratio: float = 0.25,
+	cargo_ratio: float = 0.20,
+	wounded_ratio: float = 0.0
+) -> float:
+	## Decouples real-world marching speed (4.2–7.5 km/h; 0.0 km/h paused) from time-scale (1x/2x/3x).
+	if paused:
+		return 0.0
+	var base: float = 5.4
+	if on_road:
+		base += 0.95
+	var low_t: String = terrain_tag.to_lower()
+	if low_t.contains("mountain") or low_t.contains("snow"):
+		base -= 1.05
+	elif low_t.contains("forest"):
+		base -= 0.55
+	var cav_bonus: float = clampf(cavalry_ratio, 0.0, 1.0) * 1.45
+	var cargo_pen: float = clampf(cargo_ratio, 0.0, 1.0) * 0.85
+	var wound_pen: float = clampf(wounded_ratio, 0.0, 1.0) * 0.70
+	return clampf(base + cav_bonus - cargo_pen - wound_pen, MIN_MARCH_KMH, MAX_MARCH_KMH)
 
 func _compute_terrain_and_speed_factor(world_pos: Vector3, on_road: bool) -> Dictionary:
 	var tag: String = "Open"
@@ -368,7 +434,8 @@ func _update_multi_hop_march_path_visual(cur_a: String, cur_b: String, cur_prog:
 		var start_t: float = float(hop[2])
 		var p_start: Vector3 = _settlement_positions.get(ha, Vector3.ZERO) as Vector3
 		var p_end: Vector3 = _settlement_positions.get(hb, Vector3.ZERO) as Vector3
-		var segs: int = clampi(int(ceilf(p_start.distance_to(p_end) / 0.75)), 24, 96)
+		var segs: int = clampi(int(ceilf(p_start.distance_to(p_end) / ROAD_SAMPLE_STEP_M)), 24, 128)
+		var prev_seg_pt := Vector3.ZERO
 		for i: int in range(segs + 1):
 			if i == 0 and not raw_pts.is_empty():
 				continue
@@ -380,7 +447,10 @@ func _update_multi_hop_march_path_visual(cur_a: String, cur_b: String, cur_prog:
 					var push_v: Vector2 = to_fg.normalized() * 2.45
 					pt.x = fg_pos.x + push_v.x
 					pt.z = fg_pos.z + push_v.y
-					pt.y = maxf(0.24, _sample_y(pt.x, pt.z))
+					pt.y = maxf(0.24, _sample_y(pt.x, pt.z)) + ROAD_Y_OFFSET_M
+			if i > 0:
+				pt = clamp_to_passable_slope(prev_seg_pt, pt, MAX_PASSABLE_SLOPE_DEG)
+			prev_seg_pt = pt
 			raw_pts.append(pt)
 	if raw_pts.size() < 2:
 		return

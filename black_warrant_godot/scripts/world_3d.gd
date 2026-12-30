@@ -1889,6 +1889,13 @@ func set_inspector_occluder_rect(r: Rect2) -> void:
 	if settlement_markers != null:
 		settlement_markers.set_inspector_occluder_rect(r)
 
+func get_spline_sdf_resolution() -> Vector2i:
+	var sdf_abs: String = ProjectSettings.globalize_path("res://assets/textures/world_spline_sdf.png")
+	if not FileAccess.file_exists(sdf_abs):
+		return Vector2i.ZERO
+	var img: Image = Image.load_from_file(sdf_abs)
+	return Vector2i(img.get_width(), img.get_height()) if img != null else Vector2i.ZERO
+
 func _update_screen_labels() -> void:
 	if settlement_markers == null or labels_layer == null or camera == null:
 		return

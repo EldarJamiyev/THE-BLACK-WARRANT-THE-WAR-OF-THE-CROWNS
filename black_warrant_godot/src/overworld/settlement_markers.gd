@@ -12,6 +12,10 @@ var labels_layer: Control = null
 var _settlement_labels: Dictionary = {}
 var _party_badges: Dictionary = {}
 var _inspector_occluder_rect: Rect2 = Rect2()
+var _last_overlap_count: int = 0
+
+func get_last_overlap_count() -> int:
+	return _last_overlap_count
 
 func set_inspector_occluder_rect(r: Rect2) -> void:
 	_inspector_occluder_rect = r
@@ -152,7 +156,8 @@ func _update_party_badges(
 					continue
 				var b_col: Color = Color(0.84, 0.24, 0.22, 0.92) if bool(p.get("is_hostile", false)) else Color(0.62, 0.52, 0.34, 0.80)
 				var badge: PanelContainer = _ensure_party_badge(pid, b_col)
-				(badge.get_node("CountLbl") as Label).text = "%d" % int(p.get("strength", 24))
+				var pname_short: String = str(p.get("name", pid)).substr(0, 18)
+				(badge.get_node("CountLbl") as Label).text = "%s · %d" % [pname_short, int(p.get("strength", 24))]
 				var sp_ai: Vector2 = camera.unproject_position(wp + Vector3(0.0, 0.95, 0.0))
 				var r_ai := Rect2(sp_ai.x - badge.size.x * 0.5, sp_ai.y - badge.size.y - 4.0, badge.size.x, badge.size.y)
 				var vis_ai: bool = (r_ai.position.x > 8.0 and r_ai.position.y > 72.0 and r_ai.end.x < vp.x - 8.0 and r_ai.end.y < vp.y - 68.0)
@@ -228,28 +233,8 @@ func update_labels(
 		return int(a["priority"]) > int(b["priority"])
 	)
 
-	# Iterative 2D AABB repulsion (4 passes) so nearby keeps/towns never stack labels
-	var n: int = candidates.size()
-	for _iter: int in range(4):
-		for i: int in range(n):
-			var ri: Rect2 = candidates[i]["rect"] as Rect2
-			for j: int in range(i + 1, n):
-				var rj: Rect2 = candidates[j]["rect"] as Rect2
-				var grown: Rect2 = ri.grow(4.0)
-				if not grown.intersects(rj):
-					continue
-				var overlap: Rect2 = grown.intersection(rj)
-				var dy: float = overlap.size.y * 0.55 + 1.0
-				var push_dir: float = -1.0 if rj.get_center().y < ri.get_center().y else 1.0
-				if str(candidates[i]["sid"]) == "blackthorne_keep":
-					rj.position.y += push_dir * dy * 2.0
-				else:
-					ri.position.y -= push_dir * dy * 0.5
-					rj.position.y += push_dir * dy * 1.2
-				ri.position.y = clampf(ri.position.y, 62.0, maxf(62.0, vp.y - 54.0 - ri.size.y))
-				rj.position.y = clampf(rj.position.y, 62.0, maxf(62.0, vp.y - 54.0 - rj.size.y))
-				candidates[i]["rect"] = ri
-				candidates[j]["rect"] = rj
+	# 4-pass iterative 2D AABB repulsion so nearby keeps/towns never stack labels
+	_last_overlap_count = run_label_repulsion_pass(candidates, vp)
 
 	var placed: Array[Rect2] = []
 	for c: Dictionary in candidates:
@@ -268,3 +253,33 @@ func update_labels(
 		p.position = r.position
 		p.modulate = Color(1.0, 1.0, 1.0, float(c["alpha"]))
 		p.visible = true
+
+static func run_label_repulsion_pass(candidates: Array[Dictionary], vp: Vector2, passes: int = 4) -> int:
+	var n: int = candidates.size()
+	for _iter: int in range(maxi(1, passes)):
+		for i: int in range(n):
+			var ri: Rect2 = candidates[i]["rect"] as Rect2
+			for j: int in range(i + 1, n):
+				var rj: Rect2 = candidates[j]["rect"] as Rect2
+				var grown: Rect2 = ri.grow(4.0)
+				if not grown.intersects(rj):
+					continue
+				var overlap: Rect2 = grown.intersection(rj)
+				var dy: float = overlap.size.y * 0.65 + 2.0
+				var push_dir: float = -1.0 if rj.get_center().y < ri.get_center().y else 1.0
+				if str(candidates[i].get("sid", "")) == "blackthorne_keep":
+					rj.position.y += push_dir * (overlap.size.y + 4.0)
+				else:
+					ri.position.y -= push_dir * dy * 0.55
+					rj.position.y += push_dir * (overlap.size.y + 2.0)
+				ri.position.y = clampf(ri.position.y, 62.0, maxf(62.0, vp.y - 54.0 - ri.size.y))
+				rj.position.y = clampf(rj.position.y, 62.0, maxf(62.0, vp.y - 54.0 - rj.size.y))
+				candidates[i]["rect"] = ri
+				candidates[j]["rect"] = rj
+	var remaining: int = 0
+	for a: int in range(n):
+		var ra: Rect2 = candidates[a]["rect"] as Rect2
+		for b: int in range(a + 1, n):
+			if ra.intersects(candidates[b]["rect"] as Rect2):
+				remaining += 1
+	return remaining
