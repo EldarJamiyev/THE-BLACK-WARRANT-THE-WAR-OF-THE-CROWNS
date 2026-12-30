@@ -738,10 +738,10 @@ func _append_atlas_registers(parent: VBoxContainer) -> void:
 	parent.add_child(calendar_hdr)
 	calendar_hdr.configure("CAMPAIGN RECKONING", "RELATIVE SIMULATION CALENDAR · NO ABSOLUTE HISTORICAL YEAR ASSIGNED", false)
 	var calendar_lbl := Label.new()
-	calendar_lbl.text = "%d-day campaign year · %d named periods · %d days per period. Opening: %s %d · %s · %02d:00. The campaign clock does not rewrite historical dates, birthdays or pre-opening regnal years." % [
-		int(calendar.get("daysPerYear", 84)),
+	calendar_lbl.text = "%d-day campaign year · four %d-day seasons · %d named months and one intercalary day. Opening: %s %d · %s · %02d:00. The campaign clock does not rewrite historical dates, birthdays or pre-opening regnal years." % [
+		int(calendar.get("daysPerYear", 365)),
+		int(calendar.get("daysPerSeason", 91)),
 		month_names.size(),
-		int(calendar.get("daysPerMonth", 7)),
 		str((calendar.get("openingDate", {}) as Dictionary).get("month", "Redleaf")),
 		int((calendar.get("openingDate", {}) as Dictionary).get("day", 1)),
 		str((calendar.get("openingDate", {}) as Dictionary).get("season", "Late Autumn")),
