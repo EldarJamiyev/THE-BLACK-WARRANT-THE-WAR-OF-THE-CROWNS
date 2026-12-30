@@ -68,8 +68,10 @@ The existing Foreign Crowns / Cultures & Faiths screen's Architecture & Landmark
 - Existing gameplay hooks and canon guardrails.
 - Northern frontier research status and evidence gates for the Monolith.
 - Existing Locate actions focused on the existing strategic-map settlement.
+- Native strategic-map landmark silhouettes built by `black_warrant_godot/src/overworld/landmark_silhouette_builder.gd` and mounted by `black_warrant_godot/scripts/world_3d.gd` for 37 existing settlement IDs. Each location groups repeated primitive geometry into at most five MultiMesh/material draw groups.
+- Existing bespoke Blackthorne Keep, Frostgate, Greybridge and Widow's Notch GLB models remain intact. Cloudbridge and Ironcrag receive correctly scaled city/fortress bases instead of generic hamlet markers.
 
-The displayed programme is explicitly `DESIGN_BLUEPRINT_READ_ONLY`. A proposed tower, gallery, garden, bridgehead or memorial is not represented as already constructed. The tab does not operate a new construction queue or create campaign state.
+The detailed programme remains explicitly `DESIGN_BLUEPRINT_READ_ONLY`: the strategic-map silhouettes are location-scale visual identifiers, not claims that full walkable city interiors or every proposed building have been completed. They create no settlement, route, collision-driven gameplay system, construction queue or campaign state.
 
 ## Story integration
 
