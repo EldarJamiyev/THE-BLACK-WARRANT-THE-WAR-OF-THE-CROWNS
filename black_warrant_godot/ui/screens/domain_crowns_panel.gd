@@ -729,6 +729,15 @@ func _build_realm_almanac_view(vb: VBoxContainer) -> void:
 			_add_atlas_detail(body, "CONSTITUENCY LENSES · NOT A UNIVERSAL OPINION", _format_governance_items(lens_lines))
 			_add_atlas_detail(body, "GOVERNANCE LIMIT", str(governance_profile.get("abuseBoundary", "")))
 			_add_atlas_detail(body, "EXISTING GAMEPLAY CONNECTION", str(governance_profile.get("gameplayImplications", "")))
+			var current_relation: Dictionary = CampaignState.polity_relations.get(str(realm.get("id", "")), {}) as Dictionary
+			if not current_relation.is_empty():
+				var live_treaties: Array = current_relation.get("treaties", []) as Array
+				var treaty_summary: String = "No treaty recorded." if live_treaties.is_empty() else _format_governance_items(live_treaties)
+				_add_atlas_detail(body, "CURRENT POLITY RELATION · LIVE CAMPAIGN STATE", "Standing: %d · %s\nTreaties: %s" % [
+					int(current_relation.get("standing", 0)),
+					str(current_relation.get("stance", "Unrecorded")),
+					treaty_summary
+				])
 
 	_append_atlas_registers(list_vb)
 

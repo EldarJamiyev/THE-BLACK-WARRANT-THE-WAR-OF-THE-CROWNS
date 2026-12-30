@@ -110,6 +110,8 @@ func test_existing_realm_almanac_exposes_governance_without_campaign_state_or_sa
 	assert_true(panel_source.contains("GOVERNANCE & SOCIAL CONTROL"))
 	assert_true(panel_source.contains("_find_governance_profile"))
 	assert_true(panel_source.contains("CONSTITUENCY LENSES"))
+	assert_true(panel_source.contains("CURRENT POLITY RELATION · LIVE CAMPAIGN STATE"))
+	assert_true(panel_source.contains("CampaignState.polity_relations"))
 	assert_eq(CampaignState.SAVE_VERSION, 7)
 	var state: Dictionary = CampaignState.serialize_state()
 	assert_false(state.has("governanceAndSocialControl"))
