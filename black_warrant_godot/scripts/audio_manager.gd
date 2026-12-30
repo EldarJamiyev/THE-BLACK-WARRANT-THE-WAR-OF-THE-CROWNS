@@ -7,6 +7,7 @@ signal track_changed(title: String, mood: String)
 const _AudioDirectorScript := preload("res://src/audio/audio_director.gd")
 const _SpatialFoleyScript := preload("res://src/audio/spatial_foley_bank.gd")
 const UI_CLICK_COOLDOWN_MS: int = 85
+const MAX_SFX_CACHE: int = 6
 
 var music_player: AudioStreamPlayer
 var ambient_player: AudioStreamPlayer
@@ -33,10 +34,13 @@ var _ui_click_checked: bool = false
 var _last_ui_click_ms: int = 0
 var _sfx_cache: Dictionary = {}
 var _ambience_cache: Dictionary = {}
+var _reverb_bus_idx: int = -1
+var _reverb_effect_idx: int = -1
 var _events_node: Node = null
 
 func _ready() -> void:
 	configure_audio_buses()
+	_cache_reverb_bus()
 
 	audio_director = _AudioDirectorScript.new()
 	audio_director.name = "AudioDirector"
@@ -74,6 +78,19 @@ func _ready() -> void:
 	if _events_node != null and _events_node.has_signal("keep_mode_requested"):
 		if not _events_node.is_connected("keep_mode_requested", set_interior_mode):
 			_events_node.connect("keep_mode_requested", set_interior_mode)
+
+	# Default to outdoor mode so KeepReverb AudioEffectReverb DSP is bypassed on boot/Title/World3D!
+	set_interior_mode(false)
+
+func _cache_reverb_bus() -> void:
+	_reverb_bus_idx = AudioServer.get_bus_index("KeepReverb")
+	_reverb_effect_idx = -1
+	if _reverb_bus_idx == -1:
+		return
+	for i: int in range(AudioServer.get_bus_effect_count(_reverb_bus_idx)):
+		if AudioServer.get_bus_effect(_reverb_bus_idx, i) is AudioEffectReverb:
+			_reverb_effect_idx = i
+			return
 
 func _exit_tree() -> void:
 	if _events_node != null and is_instance_valid(_events_node) and _events_node.has_signal("keep_mode_requested"):
@@ -114,9 +131,20 @@ static func configure_audio_buses() -> void:
 			rev.dry = 0.88
 			rev.hipass = 0.08
 			AudioServer.add_bus_effect(rev_idx, rev)
+		# Keep stone-hall reverb bypassed until an interior scene explicitly activates it
+		AudioServer.set_bus_effect_enabled(rev_idx, 0, false)
+		AudioServer.set_bus_bypass_effects(rev_idx, true)
+		AudioServer.set_bus_mute(rev_idx, true)
 
 func set_interior_mode(is_interior: bool) -> void:
 	interior_reverb_active = is_interior
+	if _reverb_bus_idx == -1:
+		_cache_reverb_bus()
+	if _reverb_bus_idx != -1:
+		if _reverb_effect_idx != -1:
+			AudioServer.set_bus_effect_enabled(_reverb_bus_idx, _reverb_effect_idx, is_interior)
+		AudioServer.set_bus_bypass_effects(_reverb_bus_idx, not is_interior)
+		AudioServer.set_bus_mute(_reverb_bus_idx, not is_interior)
 	if spatial_foley != null and spatial_foley.has_method("set_interior_reverb"):
 		spatial_foley.call("set_interior_reverb", is_interior)
 	if sfx_player != null:
@@ -167,6 +195,7 @@ func play_ambience_for_mood(mood: String) -> void:
 		if stream == null:
 			return
 		stream.loop = true
+		_ambience_cache.clear()
 		_ambience_cache[chosen_key] = stream
 	current_ambience_id = chosen_key
 
@@ -222,6 +251,9 @@ func play_sfx(sfx_id: String) -> void:
 		stream = AudioStreamMP3.load_from_file(abs_path)
 		if stream == null:
 			return
+		if _sfx_cache.size() >= MAX_SFX_CACHE:
+			var oldest_sfx: Variant = _sfx_cache.keys()[0]
+			_sfx_cache.erase(oldest_sfx)
 		_sfx_cache[sfx_id] = stream
 	sfx_player.stream = stream
 	sfx_player.pitch_scale = randf_range(0.95, 1.05)
@@ -300,6 +332,11 @@ func shutdown_and_release() -> void:
 	_ui_click_stream = null
 	_sfx_cache.clear()
 	_ambience_cache.clear()
+	if _reverb_bus_idx != -1:
+		if _reverb_effect_idx != -1:
+			AudioServer.set_bus_effect_enabled(_reverb_bus_idx, _reverb_effect_idx, false)
+		AudioServer.set_bus_bypass_effects(_reverb_bus_idx, true)
+		AudioServer.set_bus_mute(_reverb_bus_idx, true)
 
 func _on_director_playlist_changed(playlist_name: String, track_idx: int, track_title: String) -> void:
 	current_track_index = track_idx

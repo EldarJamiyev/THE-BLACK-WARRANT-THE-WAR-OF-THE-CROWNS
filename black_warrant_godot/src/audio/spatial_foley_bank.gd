@@ -6,6 +6,7 @@ extends Node
 
 const DEFAULT_POOL_SIZE: int = 16
 const SAMPLE_RATE_HZ: int = 22050
+const MAX_CACHED_STREAMS: int = 12
 
 const REAL_SFX_ALIASES: Dictionary = {
 	"shield_wood_thud": "shieldwall-clash",
@@ -56,13 +57,22 @@ var _pool_cursor: int = 0
 var _stream_cache: Dictionary = {}
 var _vault_node: Node = null
 var _events_node: Node = null
+var _has_reverb_bus: bool = false
+var _has_world_bus: bool = false
+var _has_combat_bus: bool = false
 var _rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
 	_rng.seed = 420199
 	_cache_autoloads()
+	_cache_bus_flags()
 	_allocate_pool(pool_size)
 	_connect_events()
+
+func _cache_bus_flags() -> void:
+	_has_reverb_bus = AudioServer.get_bus_index("KeepReverb") != -1
+	_has_world_bus = AudioServer.get_bus_index("SFX_World") != -1
+	_has_combat_bus = AudioServer.get_bus_index("SFX_Combat") != -1
 
 func _exit_tree() -> void:
 	_disconnect_events()
@@ -143,11 +153,11 @@ func set_interior_reverb(is_interior: bool) -> void:
 	interior_reverb_active = is_interior
 
 func _resolve_target_bus(foley_id: String) -> StringName:
-	if interior_reverb_active and AudioServer.get_bus_index("KeepReverb") != -1:
+	if interior_reverb_active and _has_reverb_bus:
 		return &"KeepReverb"
 	if foley_id.begins_with("footstep_") or foley_id in ["hoof_gallop", "hearth_crackle", "wind_gust"]:
-		return &"SFX_World" if AudioServer.get_bus_index("SFX_World") != -1 else &"SFX"
-	return &"SFX_Combat" if AudioServer.get_bus_index("SFX_Combat") != -1 else &"SFX"
+		return &"SFX_World" if _has_world_bus else &"SFX"
+	return &"SFX_Combat" if _has_combat_bus else &"SFX"
 
 func play_foley(foley_id: String, world_pos: Vector3, velocity_norm: float = 0.65, material_tag: String = "") -> AudioStreamPlayer3D:
 	if muted or _emitters.is_empty():
@@ -206,6 +216,9 @@ func get_stream_for_foley(foley_id: String) -> AudioStream:
 	if stream == null:
 		stream = _synthesize_foley_wav(foley_id)
 	if stream != null:
+		if _stream_cache.size() >= MAX_CACHED_STREAMS:
+			var oldest_key: Variant = _stream_cache.keys()[0]
+			_stream_cache.erase(oldest_key)
 		_stream_cache[foley_id] = stream
 	return stream
 

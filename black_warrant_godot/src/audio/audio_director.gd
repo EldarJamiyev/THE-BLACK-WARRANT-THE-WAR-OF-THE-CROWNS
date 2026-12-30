@@ -15,22 +15,18 @@ const EXPECTED_BEAT_SEC: float = 0.50 # 120 BPM alignment quantum for smooth ent
 
 ## Exhaustive partition of canonical song indices 0..39 across 6 intensity playlists (0 orphans, 0 duplicates).
 const PLAYLIST_INDEX_MAP: Dictionary = {
-	"KeepCourt": [0, 1, 4, 6, 8, 13, 14, 18, 27],
-	"OverworldMarch": [7, 9, 10, 25, 26, 31, 36, 39],
-	"TensionParley": [3, 5, 15, 19, 22, 24],
-	"DuelTension": [2, 11, 12, 37, 38],
-	"BattleClimax": [16, 17, 32, 33, 34, 35],
-	"SiegeAndDirge": [20, 21, 23, 28, 29, 30],
+	"KeepCourt": [0, 1, 4, 6, 8, 13, 14, 18, 27], "OverworldMarch": [7, 9, 10, 25, 26, 31, 36, 39],
+	"TensionParley": [3, 5, 15, 19, 22, 24], "DuelTension": [2, 11, 12, 37, 38],
+	"BattleClimax": [16, 17, 32, 33, 34, 35], "SiegeAndDirge": [20, 21, 23, 28, 29, 30],
 }
 
 const PLAYLIST_BASE_CUTOFF_HZ: Dictionary = {
-	"KeepCourt": 16500.0,
-	"OverworldMarch": 19500.0,
-	"TensionParley": 4200.0,
-	"DuelTension": 14800.0,
-	"BattleClimax": 19500.0,
-	"SiegeAndDirge": 6800.0,
+	"KeepCourt": 19500.0, "OverworldMarch": 19500.0, "TensionParley": 4200.0,
+	"DuelTension": 19500.0, "BattleClimax": 19500.0, "SiegeAndDirge": 6800.0,
 }
+
+const MAX_CACHED_STREAMS: int = 2
+const LPF_ACTIVE_THRESHOLD_HZ: float = 18500.0
 
 var deck_a: AudioStreamPlayer = null
 var deck_b: AudioStreamPlayer = null
@@ -51,6 +47,7 @@ var deck_a_gain_linear: float = 1.0
 var deck_b_gain_linear: float = 0.0
 
 var _music_bus_idx: int = -1
+var _lpf_effect_idx: int = -1
 var _lpf_effect: AudioEffectLowPassFilter = null
 var _song_stream_cache: Dictionary = {}
 var _playlist_cursor: Dictionary = {}
@@ -64,6 +61,7 @@ func _ready() -> void:
 	_ensure_music_bus_lpf()
 	_create_decks()
 	_connect_events()
+	set_process(false)
 
 func _exit_tree() -> void:
 	_disconnect_events()
@@ -86,11 +84,17 @@ func _ensure_music_bus_lpf() -> void:
 		var fx: AudioEffect = AudioServer.get_bus_effect(_music_bus_idx, i)
 		if fx is AudioEffectLowPassFilter:
 			_lpf_effect = fx as AudioEffectLowPassFilter
+			_lpf_effect_idx = i
+			AudioServer.set_bus_effect_enabled(_music_bus_idx, _lpf_effect_idx, false)
+			AudioServer.set_bus_bypass_effects(_music_bus_idx, true)
 			return
 	var lpf := AudioEffectLowPassFilter.new()
 	lpf.cutoff_hz = MAX_CUTOFF_HZ
 	lpf.resonance = 0.25
+	_lpf_effect_idx = AudioServer.get_bus_effect_count(_music_bus_idx)
 	AudioServer.add_bus_effect(_music_bus_idx, lpf)
+	AudioServer.set_bus_effect_enabled(_music_bus_idx, _lpf_effect_idx, false)
+	AudioServer.set_bus_bypass_effects(_music_bus_idx, true)
 	_lpf_effect = lpf
 
 func _create_decks() -> void:
@@ -110,32 +114,28 @@ func _create_decks() -> void:
 		add_child(deck_b)
 
 func _connect_events() -> void:
-	if _events_node == null:
-		return
-	if _events_node.has_signal("keep_mode_requested") and not _events_node.is_connected("keep_mode_requested", _on_keep_mode_requested):
-		_events_node.connect("keep_mode_requested", _on_keep_mode_requested)
-	if _events_node.has_signal("parley_requested") and not _events_node.is_connected("parley_requested", _on_parley_requested):
-		_events_node.connect("parley_requested", _on_parley_requested)
-	if _events_node.has_signal("battle_requested") and not _events_node.is_connected("battle_requested", _on_battle_requested):
-		_events_node.connect("battle_requested", _on_battle_requested)
-	if _events_node.has_signal("duel_requested") and not _events_node.is_connected("duel_requested", _on_duel_requested):
-		_events_node.connect("duel_requested", _on_duel_requested)
-	if _events_node.has_signal("archive_requested") and not _events_node.is_connected("archive_requested", _on_archive_requested):
-		_events_node.connect("archive_requested", _on_archive_requested)
+	if _events_node == null: return
+	for pair: Array in [
+		["keep_mode_requested", _on_keep_mode_requested],
+		["parley_requested", _on_parley_requested],
+		["battle_requested", _on_battle_requested],
+		["duel_requested", _on_duel_requested],
+		["archive_requested", _on_archive_requested],
+	]:
+		var sig: String = str(pair[0]); var cb: Callable = pair[1] as Callable
+		if _events_node.has_signal(sig) and not _events_node.is_connected(sig, cb): _events_node.connect(sig, cb)
 
 func _disconnect_events() -> void:
-	if _events_node == null or not is_instance_valid(_events_node):
-		return
-	if _events_node.has_signal("keep_mode_requested") and _events_node.is_connected("keep_mode_requested", _on_keep_mode_requested):
-		_events_node.disconnect("keep_mode_requested", _on_keep_mode_requested)
-	if _events_node.has_signal("parley_requested") and _events_node.is_connected("parley_requested", _on_parley_requested):
-		_events_node.disconnect("parley_requested", _on_parley_requested)
-	if _events_node.has_signal("battle_requested") and _events_node.is_connected("battle_requested", _on_battle_requested):
-		_events_node.disconnect("battle_requested", _on_battle_requested)
-	if _events_node.has_signal("duel_requested") and _events_node.is_connected("duel_requested", _on_duel_requested):
-		_events_node.disconnect("duel_requested", _on_duel_requested)
-	if _events_node.has_signal("archive_requested") and _events_node.is_connected("archive_requested", _on_archive_requested):
-		_events_node.disconnect("archive_requested", _on_archive_requested)
+	if _events_node == null or not is_instance_valid(_events_node): return
+	for pair: Array in [
+		["keep_mode_requested", _on_keep_mode_requested],
+		["parley_requested", _on_parley_requested],
+		["battle_requested", _on_battle_requested],
+		["duel_requested", _on_duel_requested],
+		["archive_requested", _on_archive_requested],
+	]:
+		var sig: String = str(pair[0]); var cb: Callable = pair[1] as Callable
+		if _events_node.has_signal(sig) and _events_node.is_connected(sig, cb): _events_node.disconnect(sig, cb)
 
 static func get_playlist_names() -> Array[String]:
 	return ["KeepCourt", "OverworldMarch", "TensionParley", "DuelTension", "BattleClimax", "SiegeAndDirge"]
@@ -255,6 +255,8 @@ func start_crossfade_to_track(song_index: int, playlist_override: String = "", d
 			in_deck.play()
 
 	active_deck_is_a = not active_deck_is_a
+	_apply_lpf_for_state(0.0)
+	set_process(true)
 	playlist_changed.emit(active_playlist, active_track_index, active_track_title)
 	return loaded_stream != null
 
@@ -278,8 +280,8 @@ func _load_song_stream(song_index: int) -> AudioStreamMP3:
 		return null
 	var stream: AudioStreamMP3 = AudioStreamMP3.load_from_file(abs_path)
 	if stream != null:
-		# Bound cache size so VRAM/RAM stays tight across long sessions
-		if _song_stream_cache.size() >= 6:
+		# Keep only active + incoming deck streams cached to minimize memory footprint
+		if _song_stream_cache.size() >= MAX_CACHED_STREAMS:
 			var oldest_key: Variant = _song_stream_cache.keys()[0]
 			_song_stream_cache.erase(oldest_key)
 		_song_stream_cache[song_index] = stream
@@ -313,6 +315,8 @@ func step_crossfade(delta: float) -> void:
 
 	if t >= 1.0:
 		crossfade_active = false
+		set_process(false)
+		_apply_lpf_for_state(1.0)
 		var finished_out: AudioStreamPlayer = deck_b if active_deck_is_a else deck_a
 		if finished_out != null and is_instance_valid(finished_out):
 			finished_out.stop()
@@ -333,12 +337,17 @@ func _apply_lpf_for_state(fade_progress: float) -> void:
 		current_lpf_cutoff_hz = lerpf(target_hz, TRANSITION_DIP_CUTOFF_HZ, dip_factor * 0.55)
 	else:
 		current_lpf_cutoff_hz = target_hz
+	var want_lpf: bool = (not muted) and (crossfade_active or current_lpf_cutoff_hz < LPF_ACTIVE_THRESHOLD_HZ)
 	if _lpf_effect != null:
 		_lpf_effect.cutoff_hz = current_lpf_cutoff_hz
+	if _music_bus_idx != -1 and _lpf_effect_idx != -1:
+		AudioServer.set_bus_effect_enabled(_music_bus_idx, _lpf_effect_idx, want_lpf)
+		AudioServer.set_bus_bypass_effects(_music_bus_idx, not want_lpf)
 
 func set_muted(is_muted: bool) -> void:
 	muted = is_muted
 	_apply_deck_volumes()
+	_apply_lpf_for_state(0.0)
 
 func set_music_volume_db(vol_db: float) -> void:
 	target_volume_db = clampf(vol_db, -60.0, 6.0)
@@ -352,6 +361,7 @@ func get_active_deck() -> AudioStreamPlayer:
 
 func shutdown_and_release() -> void:
 	crossfade_active = false
+	set_process(false)
 	for p_var: Variant in [deck_a, deck_b]:
 		if is_instance_valid(p_var):
 			var p: AudioStreamPlayer = p_var as AudioStreamPlayer
@@ -363,6 +373,9 @@ func shutdown_and_release() -> void:
 	if _lpf_effect != null:
 		_lpf_effect.cutoff_hz = MAX_CUTOFF_HZ
 		_lpf_effect = null
+	if _music_bus_idx != -1 and _lpf_effect_idx != -1:
+		AudioServer.set_bus_effect_enabled(_music_bus_idx, _lpf_effect_idx, false)
+		AudioServer.set_bus_bypass_effects(_music_bus_idx, true)
 
 func _on_deck_finished(is_a: bool) -> void:
 	if is_a != active_deck_is_a or crossfade_active:
@@ -372,15 +385,11 @@ func _on_deck_finished(is_a: bool) -> void:
 
 func _on_keep_mode_requested(is_keep: bool) -> void:
 	set_intensity_state("KeepCourt" if is_keep else "OverworldMarch", 0.0)
-
 func _on_parley_requested(_character_id: String) -> void:
 	set_intensity_state("TensionParley", 0.25)
-
 func _on_battle_requested(_enemy_name: String) -> void:
 	set_intensity_state("BattleClimax", 0.85)
-
 func _on_duel_requested(_opponent_spec: Dictionary) -> void:
 	set_intensity_state("DuelTension", 0.70)
-
 func _on_archive_requested() -> void:
 	set_intensity_state("TensionParley", 0.10)
