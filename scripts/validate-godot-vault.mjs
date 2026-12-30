@@ -200,6 +200,7 @@ if (aptitudeMethod?.schemaVersion !== 3 || Number(aptitudeMethod.assessmentVersi
 for (const character of chars) {
   if (character.dossierStatsReassessmentVersion !== 3) fail(`Character ${character.id} was not included in the full v3 eight-aptitude reassessment.`);
   if (!character.dossierStats || !character.dossierStatsRationales) fail(`Character ${character.id} is missing its aptitude profile or explanations.`);
+  if (character.stats && Object.prototype.hasOwnProperty.call(character.stats, 'intelligence')) fail(`Character ${character.id} must keep Intelligence in dossierStats only, not campaign runtime stats.`);
   if (Object.keys(character.dossierStats).length !== aptitudeKeys.length || Object.keys(character.dossierStatsRationales).length !== aptitudeKeys.length) fail(`Character ${character.id} must have exactly eight aptitude scores and explanations.`);
   if (!['source-backed', 'authored-development', 'identity-and-office-only'].includes(character.dossierStatsEvidenceClass)) {
     fail(`Character ${character.id} has no valid aptitude evidence class.`);
