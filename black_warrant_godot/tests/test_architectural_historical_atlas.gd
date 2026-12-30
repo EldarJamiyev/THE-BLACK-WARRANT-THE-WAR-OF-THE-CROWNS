@@ -5,7 +5,7 @@ func test_architectural_profiles_reference_only_existing_settlements() -> void:
 	var atlas: Dictionary = Vault.civilization_atlas.get("architecturalAtlas", {}) as Dictionary
 	assert_eq(int(atlas.get("schemaVersion", 0)), 1)
 	var entries: Array = atlas.get("entries", []) as Array
-	assert_gte(entries.size(), 18)
+	assert_true(entries.size() >= 18, "The Architectural Atlas must cover the planned existing locations and subsites.")
 
 	var seen: Dictionary = {}
 	for entry_v: Variant in entries:
@@ -76,7 +76,8 @@ func test_volume_xci_is_retrospective_and_links_only_existing_characters() -> vo
 		assert_true(Vault.characters_by_id.has(character_id), "No new runtime character may be created.")
 		assert_true(str(dossier.get("publicBiography", "")).length() > 100)
 		assert_true((dossier.get("collectionIds", []) as Array).size() > 0)
-		assert_true((Vault.characters_by_id[character_id].get("archiveRecordIds", []) as Array).has("ext_1137"))
+		var character: Dictionary = Vault.characters_by_id.get(character_id, {}) as Dictionary
+		assert_true((character.get("archiveRecordIds", []) as Array).has("ext_1137"))
 		assert_eq(str(dossier.get("archiveRecordId", "")), "ext_1137")
 
 	var record_found: bool = false
