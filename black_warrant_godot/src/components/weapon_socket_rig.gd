@@ -6,6 +6,8 @@ extends Node3D
 
 const MIXAMO_LIB_PATH: String = "res://assets/animations/mixamo_medieval_library.glb"
 const _SkeletonLOD := preload("res://src/rigging/skeleton_lod_manager.gd")
+const _FootIK := preload("res://src/rigging/foot_ik_controller.gd")
+const _ClothSpring := preload("res://src/rigging/cloth_spring_controller.gd")
 
 const ANIM_IDLE: StringName = &"mixamo/idle_combat"
 const ANIM_IDLE_COMBAT: StringName = &"mixamo/idle_combat"
@@ -84,6 +86,8 @@ var _last_attack_trigger_dir: int = -1
 
 var _head_hidden: bool = false
 var _cape_mesh_node: MeshInstance3D = null
+var foot_ik: Node = null
+var cloth_spring: Node = null
 var _mesh_instances: Array[MeshInstance3D] = []
 var _flash_timer: float = 0.0
 var court_adduction_stance: int = -1
@@ -361,9 +365,37 @@ func setup_character(glb_path: String, require_skeleton: bool = true) -> bool:
 		right_socket.on_skeleton_update()
 	if left_socket != null:
 		left_socket.on_skeleton_update()
+	_attach_secondary_rig_controllers()
 	_SkeletonLOD.attach_shadow_proxy_to_rig(self)
 	_SkeletonLOD.register_rig(self)
 	return true
+
+func _attach_secondary_rig_controllers() -> void:
+	if foot_ik != null and is_instance_valid(foot_ik):
+		foot_ik.queue_free()
+	foot_ik = _FootIK.new()
+	foot_ik.name = "FootIKController"
+	add_child(foot_ik)
+	foot_ik.call("setup", self, skeleton)
+
+	if cloth_spring != null and is_instance_valid(cloth_spring):
+		cloth_spring.queue_free()
+	cloth_spring = _ClothSpring.new()
+	cloth_spring.name = "ClothSpringController"
+	add_child(cloth_spring)
+	cloth_spring.call("setup", self, skeleton, _cape_mesh_node)
+
+func set_wind_vector(wind: Vector3) -> void:
+	if cloth_spring != null and is_instance_valid(cloth_spring):
+		cloth_spring.call("set_wind_vector", wind)
+
+func step_secondary_motion(delta: float, observer_pos: Vector3) -> void:
+	if foot_ik != null and is_instance_valid(foot_ik):
+		foot_ik.call("update_grounding", delta, observer_pos, _is_dead_anim)
+	if cloth_spring != null and is_instance_valid(cloth_spring):
+		if _cape_mesh_node != null:
+			cloth_spring.call("set_cape_mesh", _cape_mesh_node)
+		cloth_spring.call("step_spring", delta, observer_pos, _is_dead_anim)
 
 func _attach_mixamo_animation_tree(char_root: Node3D) -> void:
 	_ensure_mixamo_cache_loaded()
