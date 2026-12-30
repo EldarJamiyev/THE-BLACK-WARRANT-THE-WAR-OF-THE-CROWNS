@@ -1,6 +1,7 @@
 extends GutTest
 ## Regression coverage for the architectural atlas, Monolith ice-wall specification and retrospective biography register.
 const _LandmarkSilhouettes := preload("res://src/overworld/landmark_silhouette_builder.gd")
+const _DomainPanelScene: PackedScene = preload("res://ui/screens/domain_crowns_panel.tscn")
 
 func test_architectural_profiles_reference_only_existing_settlements() -> void:
 	var atlas: Dictionary = Vault.civilization_atlas.get("architecturalAtlas", {}) as Dictionary
@@ -83,7 +84,7 @@ func test_landmark_blueprints_cover_flagship_sites_without_creating_world_state(
 
 
 func test_landmark_live_context_reads_current_campaign_state_without_mutation() -> void:
-	var panel: DomainCrownsPanel = DomainCrownsPanel.new()
+	var panel: DomainCrownsPanel = _DomainPanelScene.instantiate() as DomainCrownsPanel
 	var original_day: int = CampaignState.campaign_day
 	var original_treasury: int = CampaignState.treasury_sm
 	var original_grain: int = CampaignState.winter_grain_t
@@ -221,7 +222,7 @@ func test_native_landmark_silhouettes_use_existing_sites_and_low_draw_call_group
 
 
 func test_landmark_context_surfaces_existing_route_politics_and_operational_data() -> void:
-	var panel: DomainCrownsPanel = DomainCrownsPanel.new()
+	var panel: DomainCrownsPanel = _DomainPanelScene.instantiate() as DomainCrownsPanel
 	var original_relations: Dictionary = CampaignState.polity_relations.duplicate(true)
 	var original_watch_readiness: int = CampaignState.watch_station_readiness
 	var original_deep_reach_survey: Array = CampaignState.deep_reach_survey_pct.duplicate(true)
