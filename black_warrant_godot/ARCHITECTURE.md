@@ -40,3 +40,13 @@
 - **Static & Canon:** `godot --headless --check-only` (`0` errors/warnings), `npm run lint`, `npm run verify:canon`, `npm run verify:3d`, `npm run release:check`.
 - **Automated GUT Suite (`res://tests/`):** `test_eldar_canon.gd`, `test_dossier_archive_integrity.gd`, `test_combat_math.gd`, `test_socket_grip.gd` (`< 0.05m`), `test_save_migration.gd` (`v1/v2 -> v3`), `test_ui_system.gd`, `test_grand_strategy_ai.gd`.
 - **Live Playtest Budgets:** `OBJECT_ORPHAN_NODE_COUNT == 0`, `VIEWPORT_DRAW_CALLS_IN_FRAME < 1500`, multi-resolution `--capture-qa` plates inspected side-by-side against `assets/design-refs/`.
+
+
+## Architectural Atlas & Retrospective Biography Register
+
+- `data/civilization_atlas.json` now includes `architecturalAtlas`: 19 source-bounded profiles for existing settlements, strategic structures and historical subsites. Seventeen existing settlement records in `data/locations.json` link through `architecturalProfileId`; the 120 settlements and 190 route edges are unchanged.
+- `data/historical_biographies.json` contains 44 public-safe summaries for existing characters, grouped into 11 retrospective collections. `story_cards.json` includes read-only Archive record `ext_1137`, linked to those existing dossiers. `Vault` loads these records without adding runtime characters, memory, relationship scores or save fields.
+- The Foreign Crowns / Cultures & Faiths screen exposes an Architecture & Landmarks tab; its Locate actions focus existing strategic-map settlements through `main_ui.gd`. The Character Dossier Book displays the public-safe historical summary without exposing private authorial motives as starting NPC knowledge.
+- The Monolith's principal escarpment is 1,000 feet of solid glacial ice within the existing 300-mile defence line; no masonry core is used. Ice creep, fractures, thermal exposure and meltwater remain physical constraints. Existing garrison/population figures and command boundaries are unchanged.
+- Bitterglass Custody Gallery remains an unmapped historical subsite within the flooded Bitterglass Mine; it creates no settlement or Deep Reach entrance. Named precincts are descriptive districts, not new settlement nodes.
+- Regression: `scripts/validate-godot-vault.mjs` checks profile/link provenance, Monolith engineering fields, archive record and dossier linkage. `tests/test_architectural_historical_atlas.gd` verifies existing settlement/route counts, the unmapped Bitterglass boundary, the existing 134-character roster and `SAVE_VERSION = 7`. No save migration or authored post-Day-1 event is added.
