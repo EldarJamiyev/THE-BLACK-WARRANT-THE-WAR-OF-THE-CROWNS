@@ -368,11 +368,14 @@ Volume LXXIII is retrospective biography and pre-campaign past-history only. It 
 ## Volume XCI — The Architecture of Obligation
 
 - **Retrospective manuscript:** `manuscript/character-development/expanded-journeys/91-the-architecture-of-obligation.md`
-- **Architectural/strategic profiles:** `black_warrant_godot/data/civilization_atlas.json` → `architecturalAtlas.entries` (19 profiles; descriptive precincts, historical layers, maintenance/dependency limits and gameplay links).
+- **Architectural/strategic profiles:** `black_warrant_godot/data/civilization_atlas.json` → `architecturalAtlas.entries` (27 profiles; 20 ten-axis landmark design charters, existing-settlement links, design decisions, live gameplay hooks and canon guardrails).
 - **Existing settlement cross-links:** `black_warrant_godot/data/locations.json` → `architecturalProfileId` (17 existing settlement records; no new IDs, coordinates or routes).
 - **Public retrospective character summaries:** `black_warrant_godot/data/historical_biographies.json` (44 existing dossier characters across 11 past-history collections).
 - **Public read-only Royal Archive record:** `black_warrant_godot/data/story_cards.json` → `ext_1137`; linked through existing `archiveRecordIds`.
-- **In-game location folios:** `black_warrant_godot/ui/screens/domain_crowns_panel.gd` → Architecture & Landmarks tab; existing settlement Locate actions are connected in `black_warrant_godot/scripts/main_ui.gd`.
+- **In-game location folios:** `black_warrant_godot/ui/screens/domain_crowns_panel.gd` → Architecture & Landmarks tab with location-art previews, ten-axis landmark charters, ADD/DEEPEN/ADAPT/REJECT decisions, existing gameplay hooks and settlement Locate actions connected in `black_warrant_godot/scripts/main_ui.gd`.
+
+- **Landmark programme:** `docs/SOVEREIGN_LANDMARK_DEVELOPMENT_CHARTER.md` records the GoT benchmark comparisons and the original B.W. architecture decisions. Proposed features are read-only design blueprints, not completed construction.
+- **Monolith frontier boundary:** its Northern Archipelago, possible non-contact communities and prehistoric-fauna inspirations remain unverified research questions. No new location, species, expedition, battle, NPC memory or save state is created.
 - **Dossier display:** `black_warrant_godot/scripts/vault.gd` loads the biography index; `black_warrant_godot/ui/screens/character_dossier_book.gd` exposes only public-safe retrospective summaries.
 - **Validation:** `scripts/validate-godot-vault.mjs` and `black_warrant_godot/tests/test_architectural_historical_atlas.gd` cover profile provenance, Monolith material/height, mapped-site boundaries, Archive linkage and save-version stability.
 
