@@ -982,15 +982,17 @@ func test_public_character_bearings_are_registered_and_do_not_mutate_campaign_st
 
 
 func test_public_character_bearings_personalize_generic_parley_without_mutating_campaign_state() -> void:
-	var character_ids: Array[String] = ["eldar_garamov", "aliya_jamiyeva", "togrul_garamov", "odran_voss"]
+	var profiles: Dictionary = Vault.character_narrative_profiles_by_character
+	assert_gte(profiles.size(), 65, "The priority cast and institutional leads need public-facing bearings.")
 	var before: Dictionary = CampaignState.serialize_state()
-	for character_id: String in character_ids:
+	for id_v: Variant in profiles.keys():
+		var character_id: String = str(id_v)
 		var character: Dictionary = Vault.characters_by_id.get(character_id, {}) as Dictionary
 		var profile: Dictionary = Vault.get_character_narrative_profile(character_id)
 		assert_false(character.is_empty(), "The public-bearing test character must be registered: %s" % character_id)
 		assert_false(profile.is_empty(), "The public-bearing profile must be present: %s" % character_id)
 		var reply: String = CampaignState.generate_offline_parley_reply(character, "What is the matter you are weighing?", "")
-		for field_name: String in ["publicMandate", "independentPriority", "visiblePressure"]:
+		for field_name: String in ["publicMandate", "independentPriority", "visiblePressure", "decisionApproach"]:
 			var public_value: String = str(profile.get(field_name, "")).strip_edges().trim_suffix(".")
 			assert_false(public_value.is_empty(), "%s needs its approved public field %s." % [character_id, field_name])
 			assert_true(reply.contains(public_value), "%s's ordinary parley must reflect %s." % [character_id, field_name])
