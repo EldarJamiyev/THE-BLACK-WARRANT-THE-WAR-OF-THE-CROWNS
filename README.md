@@ -204,10 +204,10 @@ The opening is deliberately asymmetric: people in different places possess diffe
 | Black Banner active central cadre | 200 |
 | Black Banner sworn establishment | 1,000 |
 | Domain security establishment | 700 |
-| Elector pledges recorded by CampaignState | 1 of 7 |
+| Formal Elector recognitions recorded by CampaignState | 0 of 7 |
 | Recognitions required for the High Throne | 4 of 7 |
 
-The 200 active Black Banner members are part of the 1,000 sworn establishment. The separate 700-person Domain security establishment is not part of the Black Banner. These are distinct institutions and must not be added together as one force or treated as interchangeable manpower.
+The 200 active Black Banner members are part of the 1,000 sworn establishment. The separate 700-person Domain security establishment is not part of the Black Banner. These are distinct institutions and must not be added together as one force or treated as interchangeable manpower. The opening Electoral register contains exactly seven offices—Church of First Light, Western Houses, Northern Marches, Goldmere, Veyrmark, Ironvale and Chartered Cities. No formal recognition is recorded at the opening; a delivered petition or diplomatic-standing score is not a vote.
 
 ## Seven empires. One High Throne.
 

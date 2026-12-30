@@ -466,7 +466,7 @@ func step_polities_daily(polities: Array, state: Dictionary) -> Array[String]:
 	var day: int = int(state.get("campaign_day", 1))
 	var is_winter: bool = bool(state.get("is_winter", false))
 	var winter_blend: float = float(state.get("winter_blend", 0.25))
-	var electors_pledged: int = int(state.get("electors_pledged", 1))
+	var electors_pledged: int = int(state.get("electors_pledged", 0))
 	var readiness: int = int(state.get("watch_station_readiness", watch_station_readiness))
 
 	var polity_relations: Dictionary = state.get("polity_relations", {}) as Dictionary
@@ -537,7 +537,7 @@ func step_polities_daily(polities: Array, state: Dictionary) -> Array[String]:
 		)
 		var throne_score: float = clampf(
 			float(base.get("throne_focus", 0.50))
-			+ float(electors_pledged - 1) * 0.08
+			+ float(electors_pledged) * 0.08
 			- (0.30 if has_elector else 0.0)
 			+ wave * 0.06,
 			0.0,

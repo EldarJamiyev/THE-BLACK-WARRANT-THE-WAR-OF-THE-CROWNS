@@ -1,6 +1,8 @@
 extends RefCounted
 ## DiplomacyTreaties — Route logistics, march orders, treaty sealing, trust/relationship axes, and elector envoys.
 
+const _ElectoralCouncil := preload("res://src/core/campaign_modules/electoral_council.gd")
+
 static func compute_march_grain_cost(distance_km: int, is_winter: bool, academy_training_level: int) -> int:
 	if distance_km <= 0:
 		return 0
@@ -193,34 +195,7 @@ static func adjust_relationship_axis(cs: Node, source_id: String, target_id: Str
 	return updated
 
 static func dispatch_elector_envoy(cs: Node, elector_id: String) -> void:
-	if not (cs.elector_standings as Dictionary).has(elector_id):
-		return
-	if int(cs.treasury_sm) < 800:
-		cs.add_chronicle("Insufficient treasury (800 SM required) to dispatch a sealed envoy.")
-		return
-	cs.treasury_sm -= 800
-	var rec: Dictionary = cs.elector_standings[elector_id] as Dictionary
-	rec["standing"] = mini(100, int(rec["standing"]) + 14)
-	if int(rec["standing"]) >= 75 and not bool(rec["pledged"]):
-		rec["pledged"] = true
-		cs.electors_pledged += 1
-		cs.add_chronicle("SEALED PLEDGE: %s now supports House Garamov's High Throne claim (%d / %d Electors)." % [rec["name"], int(cs.electors_pledged), int(cs.electors_total)])
-		if int(cs.electors_pledged) >= int(cs.electors_required):
-			cs.speed = 0
-			cs.dispatch_offered.emit(build_high_throne_acclamation_dispatch())
-	else:
-		cs.add_chronicle("Sealed envoy dispatched to %s (Standing now %d/100)." % [rec["name"], int(rec["standing"])])
-	AudioManager.play_sfx("wax-seal")
-	cs.state_changed.emit()
+	_ElectoralCouncil.dispatch_envoy(cs, elector_id)
 
-static func build_high_throne_acclamation_dispatch() -> Dictionary:
-	return {
-		"id": "high_throne_acclamation",
-		"title": "ACCLAMATION OF THE HIGH THRONE",
-		"subtitle": "Four of Seven Electors Sworn · Lawful Mandate Achieved",
-		"body": "Four of the Seven Electors have affixed their wax seals to Eldar Garamov's warrant. The northern bells of Blackthorne Keep ring across the closed frontier — Valedorn awaits your coronation.",
-		"choices": [
-			{ "label": "Accept the Crown in Lawful Order (+5,000 SM)", "grain": 0, "sm": 5000, "note": "Grand Duke Eldar Garamov accepted the lawful High Throne mandate by 4-of-7 Elector writ." },
-			{ "label": "Continue Securing the Northern Marches (+500 t Grain)", "grain": 500, "sm": 0, "note": "Eldar deferred coronation pomp to reinforce northern winter granaries first (+500 t)." }
-		]
-	}
+static func request_elector_recognition(cs: Node, elector_id: String) -> void:
+	_ElectoralCouncil.request_formal_recognition(cs, elector_id)

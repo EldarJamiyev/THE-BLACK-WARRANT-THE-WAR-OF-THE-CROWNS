@@ -385,7 +385,7 @@ func refresh_state() -> void:
 	chip_banner.set_value("%d / %s" % [CampaignState.black_banner_active, UITokens.format_int(CampaignState.black_banner_sworn)])
 	chip_banner.tooltip_text = "The Black Banner\n%d active central cadre · %d sworn Domain total · %d Frontier Wardens across 31 watch stations." % [CampaignState.black_banner_active, CampaignState.black_banner_sworn, CampaignState.domain_wardens]
 	chip_electors.set_value("%d / %d" % [CampaignState.electors_pledged, CampaignState.electors_total], UITokens.BRASS_BRIGHT)
-	chip_electors.tooltip_text = "High Throne of Valedorn Succession\n%d of %d Electors pledged · 4 of 7 required by law for coronation." % [CampaignState.electors_pledged, CampaignState.electors_total]
+	chip_electors.tooltip_text = "High Throne of Valedorn Succession\n%d of %d formal Electoral recognitions · four are required by law." % [CampaignState.electors_pledged, CampaignState.electors_total]
 	var calendar_date: Dictionary = CampaignState.get_campaign_calendar_date()
 	lbl_date.text = "D%d · %s %d · %s %d · %s · %02d:00" % [CampaignState.campaign_day, str(calendar_date.get("era", "CR")), int(calendar_date.get("year", 1)), str(calendar_date.get("month", "Redleaf")), int(calendar_date.get("day", 1)), CampaignState.season, CampaignState.hour_of_day]
 	lbl_date.tooltip_text = "Campaign Reckoning: relative 365-day years, four 91-day seasons, twelve named months and one intercalary Crownrest day. No absolute historical year is assigned; the existing DynastyManager aging and weather state remain authoritative."
