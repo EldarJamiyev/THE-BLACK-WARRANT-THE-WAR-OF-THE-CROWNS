@@ -625,7 +625,8 @@
       "isCrossing": true,
       "artPath": "assets/art/locations/Greybridge Bastion — Western River Defence · Guardian of the Crossing.jpeg",
       "summary": "Western stone bridge and bastion controlling Crowglass Forest timber routes and western entry permits (1,350 residents). Site of the four-day Greybridge Supply Operation (Eldar age 28), prompting Marshal Severan Korr's note: \"He chose the bridge over the glory.\"",
-      "presentCharacters": []
+      "presentCharacters": [],
+      "architecturalProfileId": "greybridge_bastion"
     },
     {
       "id": "rimewatch_fort",
@@ -871,7 +872,8 @@
         "vaelora_varkhan",
         "mahir_qadren",
         "zahra_khalid"
-      ]
+      ],
+      "architecturalProfileId": "aurevannis"
     },
     {
       "id": "ordu_tengir",
@@ -1752,7 +1754,8 @@
       "summary": "Quillspire (City of Nine Ledgers) — Secondary City in North Ashen. Pop 84,000, Garrison 4,200. Imperial Chancery, Central Relay Hub, Great Library.",
       "presentCharacters": [
         "qadir_al_senn"
-      ]
+      ],
+      "architecturalProfileId": "quillspire"
     },
     {
       "id": "cinderforge",
@@ -1792,7 +1795,8 @@
       "isCrossing": false,
       "artPath": "assets/art/locations/Solis-Vane — Ashen Empire · The Sunward City of the High Plateau.jpeg",
       "summary": "Solis-Vane (The Southern Granary) — Secondary City in Sunlit Plains. Pop 58,000, Garrison 2,800. Imperial Grain Warehouses, Agricultural Irrigation Canals.",
-      "presentCharacters": []
+      "presentCharacters": [],
+      "architecturalProfileId": "solis_vane"
     },
     {
       "id": "copper_bay",
@@ -2003,7 +2007,8 @@
       "isCrossing": false,
       "artPath": "assets/art/locations/Altai-Bazar — Eastern Steppe · The Great Caravan and Horse Market.jpeg",
       "summary": "Altai-Bazar (Market of Ten Banners) — Secondary City in South-West Steppe. Pop 32,000, Garrison 2,400. Permanent Caravan City, Clan Exchange Yards, Ordel Trade Gate.",
-      "presentCharacters": []
+      "presentCharacters": [],
+      "architecturalProfileId": "altai_bazar"
     },
     {
       "id": "temurs_stand",
@@ -2584,7 +2589,8 @@
       "isCrossing": false,
       "artPath": "assets/art/locations/The Island of Exiles — Remote Penal Island and Guarded Landing.jpeg",
       "summary": "Island of Exiles (The Salt-Chain Rock) — Fort in Outer Western Sea. Pop 3,400, Garrison 1,100. Exile Citadel, Storm-Cliff Anchorage, Watch-Beacon.",
-      "presentCharacters": []
+      "presentCharacters": [],
+      "architecturalProfileId": "island_of_exiles"
     },
     {
       "id": "stormkeel",
@@ -2644,7 +2650,8 @@
       "isCrossing": false,
       "artPath": "assets/art/locations/Iron-Tide Fortress — The Iron Coast Defence.jpeg",
       "summary": "Iron-Tide Fortress (The Strait-Chain) — Fort in Central Strait. Pop 8,200, Garrison 2,400. Coastal Artillery Towers, Sea-Lane Checkpoint.",
-      "presentCharacters": []
+      "presentCharacters": [],
+      "architecturalProfileId": "iron_tide"
     },
     {
       "id": "greywake_haven",
@@ -2878,7 +2885,8 @@
       "summary": "Saint's Rest Abbey (The Silent Scriptorium) — Town in East Lumenhold. Pop 12,500, Garrison 550. Monastic Library, Infirmary, Sanctuary Walls.",
       "presentCharacters": [
         "sister_celeste_morn"
-      ]
+      ],
+      "architecturalProfileId": "saints_rest_abbey"
     },
     {
       "id": "belltower_vale",
