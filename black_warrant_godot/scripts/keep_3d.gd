@@ -132,9 +132,18 @@ func apply_graphics_profile(prof: Dictionary) -> void:
 	for pr: ReflectionProbe in _keep_probes:
 		if is_instance_valid(pr):
 			pr.enable_shadows = (shadow_tier >= 3)
+	# Trim distant non-hero hearth/sconce shadows & keep high-density particle ratios crisp yet fast on Intel Arc
 	for gp: GPUParticles3D in _keep_particles:
 		if is_instance_valid(gp):
-			gp.amount_ratio = p_ratio
+			gp.amount_ratio = minf(p_ratio, 0.45) if tier <= 2 else p_ratio
+	for l_i: int in range(_brazier_lights.size()):
+		var bl: OmniLight3D = _brazier_lights[l_i]
+		if is_instance_valid(bl):
+			bl.shadow_enabled = false
+			bl.visible = (tier >= 3) or (l_i < 2)
+	for cl: OmniLight3D in _candle_lights:
+		if is_instance_valid(cl):
+			cl.shadow_enabled = false
 
 func _build_great_hall() -> void:
 	var stone_mat: StandardMaterial3D = Vault.make_pbr_material("castle_stone", Color(0.56, 0.57, 0.60), Vector3(0.28, 0.28, 0.28), true, 0.88, 0.02, 1.10)

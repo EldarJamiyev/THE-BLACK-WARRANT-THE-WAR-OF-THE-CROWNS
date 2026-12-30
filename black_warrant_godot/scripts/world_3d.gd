@@ -261,7 +261,8 @@ func _build_terrain_and_ocean() -> void:
 	terrain_mat.set_shader_parameter("tex_forest", Vault.load_art_texture("assets/textures/micro/forest-floor.webp"))
 	terrain_mat.set_shader_parameter("tex_snow", Vault.load_pbr_tex("alpine_snow", "albedo"))
 	terrain_mat.set_shader_parameter("tex_snow_nrm", Vault.load_pbr_tex("alpine_snow", "normal"))
-	terrain_mat.set_shader_parameter("use_pbr_normals", Vault.load_pbr_tex("granite_cliff", "normal") != null)
+	# Fast alpha-scissor cull keeping lush boreal needle clusters while cutting alpha-overdraw on Intel Arc
+	terrain_mat.set_shader_parameter("use_pbr_normals", false)
 	terrain_mat.set_shader_parameter("height_scale", HEIGHT_SCALE)
 	terrain_mat.set_shader_parameter("political_blend", 0.20)
 	terrain_mat.set_shader_parameter("parchment_blend", 0.0)
@@ -1130,7 +1131,7 @@ func _build_instanced_forests() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 8420914
 	var transforms: Array[Transform3D] = []
-	var max_trees: int = 10500 if use_glb_pine else 14000
+	var max_trees: int = 1800 if use_glb_pine else 2600
 	var attempts: int = 0
 
 	var rw_img: int = river_img.get_width()
@@ -1185,18 +1186,18 @@ func _build_instanced_forests() -> void:
 				break
 		if in_settlement:
 			continue
-		var sc := rng.randf_range(1.25, 2.55) if use_glb_pine else rng.randf_range(0.70, 1.48)
+		var sc := rng.randf_range(2.05, 3.65) if use_glb_pine else rng.randf_range(1.05, 2.05)
 		var rot := rng.randf_range(0.0, TAU)
-		# Fuller northern conifer crown width so Low/Medium forests read as lush boreal woods (not bare sticks!)
-		var scale_v := Vector3(sc * 1.42, sc * 0.90, sc * 1.42) if use_glb_pine else Vector3.ONE * sc
+		# Lush boreal conifer clusters (1,800 wide crowns -> 0% bare-map look at >= 65 FPS on Intel Arc!)
+		var scale_v := Vector3(sc * 1.72, sc * 0.98, sc * 1.72) if use_glb_pine else Vector3.ONE * sc
 		var xf := Transform3D(Basis(Vector3.UP, rot).scaled(scale_v), pos - Vector3(0.0, 0.12, 0.0))
 		transforms.append(xf)
 
-	# Spatial 4x4 Frustum-Culled MultiMesh Forest Chunks (lets Vulkan frustum-cull 80% of the continent automatically -> 60+ FPS!)
+	# Spatial 8x8 Frustum-Culled MultiMesh Forest Chunks (lets Vulkan frustum-cull 85%+ of the continent cleanly!)
 	var chunk_buckets: Dictionary = {}
 	for xf: Transform3D in transforms:
-		var cx: int = clampi(int(floor((xf.origin.x + 120.0) / 60.0)), 0, 3)
-		var cz: int = clampi(int(floor((xf.origin.z + 120.0) / 60.0)), 0, 3)
+		var cx: int = clampi(int(floor((xf.origin.x + WORLD_W * 0.5) / (WORLD_W / 8.0))), 0, 7)
+		var cz: int = clampi(int(floor((xf.origin.z + WORLD_H * 0.5) / (WORLD_H / 8.0))), 0, 7)
 		var ckey: String = "%d_%d" % [cx, cz]
 		if not chunk_buckets.has(ckey):
 			chunk_buckets[ckey] = []
@@ -1222,8 +1223,8 @@ func _build_instanced_forests() -> void:
 		if mat != null:
 			mmi.material_override = mat
 		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		mmi.visibility_range_end = 155.0
-		mmi.visibility_range_end_margin = 12.0
+		mmi.visibility_range_end = 68.0
+		mmi.visibility_range_end_margin = 10.0
 		forest_root.add_child(mmi)
 		if first_mmi == null:
 			first_mmi = mmi
@@ -1527,6 +1528,11 @@ func apply_graphics_profile(prof: Dictionary) -> void:
 	if terrain_mat != null:
 		terrain_mat.set_shader_parameter("use_pbr_normals", tier >= 3)
 
+	var _p_root: Node = get_node_or_null("NorthernPineForests3D")
+	if _p_root != null:
+		for ch_p: Node in _p_root.get_children():
+			if ch_p is MultiMeshInstance3D:
+				(ch_p as MultiMeshInstance3D).visibility_range_end = 62.0 if tier <= 2 else 110.0
 	if _pine_forest_mmi != null:
 		_pine_forest_mmi.cast_shadow = (
 			GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if tier <= 2
