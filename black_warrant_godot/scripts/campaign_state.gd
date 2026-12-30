@@ -118,6 +118,7 @@ var party_follow_active: bool = false
 var travel_gait: String = "Trot"
 var polity_relations: Dictionary = {}
 var character_trust: Dictionary = {}
+var directed_relationships: Dictionary = {}
 var epistemic_ledger: Dictionary = {}
 var watch_station_readiness: int = 92
 var academy_training_level: int = 1
@@ -151,6 +152,8 @@ func _init_strategy_state() -> void:
 	elif not character_trust.has("togrul_garamov"):
 		# Backward-compatible canon migration for saves created before the personal champion registry entry.
 		character_trust["togrul_garamov"] = 100
+	if directed_relationships.is_empty():
+		directed_relationships = strategy_engine.create_initial_relationship_state()
 	if epistemic_ledger.is_empty():
 		epistemic_ledger = strategy_engine.create_initial_epistemic_ledger()
 	elif not epistemic_ledger.has("togrul_garamov"):
@@ -4882,7 +4885,7 @@ func reinforce_watch_stations() -> bool:
 func adjust_character_trust(char_id: String, delta: int, reason: String) -> void:
 	if char_id.is_empty():
 		return
-	if character_trust.is_empty():
+	if character_trust.is_empty() or directed_relationships.is_empty():
 		_init_strategy_state()
 	if char_id == "eldar_garamov":
 		character_trust["eldar_garamov"] = 100
@@ -4899,18 +4902,64 @@ func adjust_character_trust(char_id: String, delta: int, reason: String) -> void
 	var current_val: int = int(character_trust.get(char_id, 50))
 	var updated_val: int = clampi(current_val + delta, 0, 100)
 	character_trust[char_id] = updated_val
+	# The legacy trust score is the directed Eldar -> character trust axis, not a proxy for the other six axes.
+	if strategy_engine.get_relationship_value(directed_relationships, "eldar_garamov", char_id, "trust") < 0:
+		strategy_engine.set_relationship_value(directed_relationships, "eldar_garamov", char_id, "trust", current_val, campaign_day, "")
+	strategy_engine.set_relationship_value(directed_relationships, "eldar_garamov", char_id, "trust", updated_val, campaign_day, reason)
 	if not reason.is_empty():
 		strategy_engine.record_epistemic_entry(epistemic_ledger, char_id, "facts", reason)
-	# Keep canonical King Rovan III IDs synchronized
+		strategy_engine.record_epistemic_entry(epistemic_ledger, "eldar_garamov", "facts", reason)
+	# Keep canonical King Rovan III IDs synchronized.
 	if char_id == "rovan_garam":
 		character_trust["rovan_iii"] = updated_val
+		strategy_engine.set_relationship_value(directed_relationships, "eldar_garamov", "rovan_iii", "trust", updated_val, campaign_day, reason)
 		if not reason.is_empty():
 			strategy_engine.record_epistemic_entry(epistemic_ledger, "rovan_iii", "facts", reason)
 	elif char_id == "rovan_iii":
 		character_trust["rovan_garam"] = updated_val
+		strategy_engine.set_relationship_value(directed_relationships, "eldar_garamov", "rovan_garam", "trust", updated_val, campaign_day, reason)
 		if not reason.is_empty():
 			strategy_engine.record_epistemic_entry(epistemic_ledger, "rovan_garam", "facts", reason)
 	state_changed.emit()
+
+
+func get_relationship_axis_value(source_id: String, target_id: String, axis: String) -> int:
+	if directed_relationships.is_empty():
+		_init_strategy_state()
+	var value: int = strategy_engine.get_relationship_value(directed_relationships, source_id, target_id, axis)
+	if value >= 0:
+		return value
+	# Keep legacy trust readable as one directed axis only; unknown axes remain unrated.
+	if source_id == "eldar_garamov" and axis == "trust":
+		return get_character_trust(target_id)
+	return -1
+
+
+func adjust_relationship_axis(source_id: String, target_id: String, axis: String, delta: int, reason: String) -> int:
+	if source_id.is_empty() or target_id.is_empty() or reason.strip_edges().is_empty():
+		return -1
+	if directed_relationships.is_empty():
+		_init_strategy_state()
+	var result: Dictionary = strategy_engine.adjust_relationship_value(
+		directed_relationships, source_id, target_id, axis, delta, campaign_day, reason
+	)
+	if not bool(result.get("ok", false)):
+		return -1
+	var updated: int = int(result.get("value", -1))
+	if bool(result.get("changed", false)):
+		var source_name: String = str((Vault.characters_by_id.get(source_id, {}) as Dictionary).get("name", source_id.replace("_", " ").capitalize()))
+		var target_name: String = str((Vault.characters_by_id.get(target_id, {}) as Dictionary).get("name", target_id.replace("_", " ").capitalize()))
+		var memory: String = "%s's %s toward %s changed from %d to %d. Cause: %s" % [
+			source_name, axis, target_name, int(result.get("previous", 50)), updated, reason
+		]
+		strategy_engine.record_epistemic_entry(epistemic_ledger, source_id, "facts", memory)
+		strategy_engine.record_epistemic_entry(epistemic_ledger, target_id, "facts", memory)
+		add_chronicle("Relationship recorded: %s → %s · %s %d/100 (%s)." % [
+			source_name, target_name, axis.capitalize(), updated, reason
+		])
+	state_changed.emit()
+	return updated
+
 
 func get_character_epistemic(char_id: String) -> Dictionary:
 	if epistemic_ledger.is_empty():
@@ -5708,6 +5757,7 @@ func serialize_state() -> Dictionary:
 		"chronicle": chronicle.duplicate(),
 		"polity_relations": polity_relations.duplicate(true),
 		"character_trust": character_trust.duplicate(true),
+		"directed_relationships": directed_relationships.duplicate(true),
 		"epistemic_ledger": epistemic_ledger.duplicate(true),
 		"watch_station_readiness": watch_station_readiness,
 		"academy_training_level": academy_training_level,
@@ -5813,6 +5863,10 @@ func deserialize_state(parsed: Dictionary) -> bool:
 		else:
 			character_trust = strategy_engine.create_initial_character_trust()
 		character_trust["eldar_garamov"] = 100
+		if typeof(parsed.get("directed_relationships")) == TYPE_DICTIONARY and not (parsed["directed_relationships"] as Dictionary).is_empty():
+			directed_relationships = (parsed["directed_relationships"] as Dictionary).duplicate(true)
+		else:
+			directed_relationships = strategy_engine.create_initial_relationship_state()
 		if typeof(parsed.get("epistemic_ledger")) == TYPE_DICTIONARY and not (parsed["epistemic_ledger"] as Dictionary).is_empty():
 			epistemic_ledger = (parsed["epistemic_ledger"] as Dictionary).duplicate(true)
 		else:
@@ -5828,6 +5882,7 @@ func deserialize_state(parsed: Dictionary) -> bool:
 		polity_relations = strategy_engine.create_initial_polity_relations(Vault.polities)
 		character_trust = strategy_engine.create_initial_character_trust()
 		epistemic_ledger = strategy_engine.create_initial_epistemic_ledger()
+		directed_relationships = strategy_engine.create_initial_relationship_state()
 		watch_station_readiness = 92
 		academy_training_level = 1
 		strategy_engine.academy_cadets_trained = GrandStrategyEngine.DEFAULT_CADETS_TRAINED
