@@ -944,6 +944,10 @@ func _format_landmark_campaign_context(entry: Dictionary) -> String:
 			lines.append("PLAYER POSITION: %s." % str(player_location.get("name", player_location_id)))
 		if site_ids.has(CampaignState.selected_settlement_id):
 			lines.append("STRATEGIC ATLAS: This site is currently selected.")
+		lines.append("REGISTERED ROUTE EDGES: %d existing connection(s) touch this site or its linked locations." % _count_landmark_route_edges(site_ids))
+		var polity_context: String = _format_landmark_polity_context(site_ids)
+		if not polity_context.is_empty():
+			lines.append(polity_context)
 
 	match str(entry.get("id", "")):
 		"blackthorne_keep":
@@ -956,6 +960,9 @@ func _format_landmark_campaign_context(entry: Dictionary) -> String:
 				UITokens.format_int(CampaignState.black_banner_sworn),
 				UITokens.format_int(CampaignState.domain_wardens)
 			])
+			var deep_reach_context: String = _format_deep_reach_survey_context()
+			if not deep_reach_context.is_empty():
+				lines.append("FIVE-STRATUM DEEP REACH SURVEY: %s." % deep_reach_context)
 		"valedorn_city":
 			lines.append("HIGH THRONE RECOGNITION: %d / %d Electors pledged · %d required." % [
 				CampaignState.electors_pledged,
@@ -970,24 +977,13 @@ func _format_landmark_campaign_context(entry: Dictionary) -> String:
 					int(goldmere_elector.get("standing", 0)),
 					"pledged" if bool(goldmere_elector.get("pledged", false)) else "not pledged"
 				])
-		"silvercross":
-			var veyrmark_relation: Dictionary = CampaignState.polity_relations.get("veyrmark", {}) as Dictionary
-			if not veyrmark_relation.is_empty():
-				var treaties: Array = veyrmark_relation.get("treaties", []) as Array
-				lines.append("Veyrmark RELATION: standing %d · %s · %d recorded treaties." % [
-					int(veyrmark_relation.get("standing", 0)),
-					str(veyrmark_relation.get("stance", "unrecorded")),
-					treaties.size()
-				])
-			else:
-				lines.append("Veyrmark RELATION: no live relation record is loaded.")
 		"greybridge_bastion":
 			var crossing: Dictionary = CampaignState.black_stair_rivalry
 			var crossing_status: String = str(crossing.get("status", "not_started"))
 			if crossing_status == "not_started" and int(crossing.get("stage", 0)) == 0 and int(crossing.get("pending_stage", -1)) < 0:
-				lines.append("GREYBRIDGE CROSSING THREAD: No player decision is recorded in this save.")
+				lines.append("GREYBRIDGE HISTORICAL THREAD: No player decision is recorded in this save.")
 			else:
-				lines.append("GREYBRIDGE CROSSING THREAD: %s · stage %d." % [
+				lines.append("GREYBRIDGE HISTORICAL THREAD: %s · stage %d." % [
 					crossing_status.replace("_", " ").to_upper(),
 					int(crossing.get("stage", 0))
 				])
@@ -1003,11 +999,95 @@ func _format_landmark_campaign_context(entry: Dictionary) -> String:
 			else:
 				lines.append("FOUR LEDGERS · HARBOUR: No player decision is recorded in this save.")
 		"the_monolith":
+			var monolith_settlement: Dictionary = Vault.settlements_by_id.get(profile_settlement_id, {}) as Dictionary
+			lines.append("NORTHERN WATCH READINESS: %d%% across 31 registered watch stations · %s registered garrison · %s residents." % [
+				CampaignState.watch_station_readiness,
+				UITokens.format_int(int(monolith_settlement.get("garrison", 0))),
+				UITokens.format_int(int(monolith_settlement.get("population", 0)))
+			])
 			var frontier_program: Dictionary = (entry.get("landmarkProgram", {}) as Dictionary).get("frontierResearch", {}) as Dictionary
 			if not frontier_program.is_empty():
 				lines.append("NORTHERN FRONTIER: %s. No contact community or living prehistoric species is established by this record." % str(frontier_program.get("status", "Research status unrecorded")).replace("_", " ").to_lower())
+		"northern_crown_corridor":
+			lines.append(_format_active_march_context())
 
 	return "\n".join(lines)
+
+
+func _count_landmark_route_edges(site_ids: Array[String]) -> int:
+	var site_lookup: Dictionary = {}
+	for site_id: String in site_ids:
+		site_lookup[site_id] = true
+	var edge_count: int = 0
+	for route_v: Variant in Vault.routes:
+		if typeof(route_v) != TYPE_DICTIONARY:
+			continue
+		var route: Dictionary = route_v as Dictionary
+		var from_id: String = str(route.get("from", ""))
+		var to_id: String = str(route.get("to", ""))
+		if site_lookup.has(from_id) or site_lookup.has(to_id):
+			edge_count += 1
+	return edge_count
+
+
+func _format_landmark_polity_context(site_ids: Array[String]) -> String:
+	var seen_polities: Dictionary = {}
+	var relation_parts: PackedStringArray = PackedStringArray()
+	for site_id: String in site_ids:
+		var settlement: Dictionary = Vault.settlements_by_id.get(site_id, {}) as Dictionary
+		var polity_id: String = str(settlement.get("polityId", ""))
+		if polity_id.is_empty() or seen_polities.has(polity_id):
+			continue
+		seen_polities[polity_id] = true
+		var relation: Dictionary = CampaignState.polity_relations.get(polity_id, {}) as Dictionary
+		if relation.is_empty():
+			continue
+		var polity_name: String = Vault.get_polity_name(polity_id)
+		var treaties: Array = relation.get("treaties", []) as Array
+		relation_parts.append("%s · standing %d · %s · %d treaties" % [
+			polity_name,
+			int(relation.get("standing", 0)),
+			str(relation.get("stance", "unrecorded")),
+			treaties.size()
+		])
+	if relation_parts.is_empty():
+		return ""
+	var heading: String = "LIVE POLITY RELATION: " if relation_parts.size() == 1 else "LIVE POLITY RELATIONS: "
+	return heading + _join_landmark_parts(relation_parts, " | ")
+
+
+func _format_deep_reach_survey_context() -> String:
+	var layer_names: Array[String] = [
+		"Broken Crown", "Black Flumes", "Sunken Veins", "Iron Veins", "Crownless Deep"
+	]
+	var survey: Array = CampaignState.deep_reach_survey_pct
+	var parts: PackedStringArray = PackedStringArray()
+	for index: int in range(mini(layer_names.size(), survey.size())):
+		parts.append("%s %d%%" % [layer_names[index], clampi(int(survey[index]), 0, 100)])
+	return _join_landmark_parts(parts, " · ")
+
+
+func _join_landmark_parts(parts: PackedStringArray, delimiter: String) -> String:
+	var combined: String = ""
+	for index: int in range(parts.size()):
+		if index > 0:
+			combined += delimiter
+		combined += parts[index]
+	return combined
+
+
+func _format_active_march_context() -> String:
+	var target_id: String = CampaignState.march_target_id
+	if target_id.is_empty():
+		return "ACTIVE MARCH: No movement order is currently underway."
+	var target: Dictionary = Vault.settlements_by_id.get(target_id, {}) as Dictionary
+	var target_name: String = str(target.get("name", target_id))
+	var progress_pct: int = roundi(clampf(CampaignState.march_progress, 0.0, 1.0) * 100.0)
+	return "ACTIVE MARCH: %s · %d%% of current leg · %d route hop(s) queued." % [
+		target_name,
+		progress_pct,
+		CampaignState.active_march_path.size()
+	]
 
 
 func _add_landmark_program(parent: VBoxContainer, program: Dictionary) -> void:

@@ -71,6 +71,21 @@ The existing Foreign Crowns / Cultures & Faiths screen's Architecture & Landmark
 - Native strategic-map landmark silhouettes built by `black_warrant_godot/src/overworld/landmark_silhouette_builder.gd` and mounted by `black_warrant_godot/scripts/world_3d.gd` for 37 existing settlement IDs. Each location groups repeated primitive geometry into at most five MultiMesh/material draw groups.
 - Existing bespoke Blackthorne Keep, Frostgate, Greybridge and Widow's Notch GLB models remain intact. Cloudbridge and Ironcrag receive correctly scaled city/fortress bases instead of generic hamlet markers.
 
+### Live in-game context
+
+The Architecture & Landmarks folio reads current values from the existing campaign and world registries rather than treating a design blueprint as completed construction. Each mapped profile presents:
+
+- Current campaign clock, player position and selected strategic-map location.
+- The number of existing route edges touching the profile's settlement or linked settlements.
+- Current polity standing, stance and treaty count from the existing diplomacy ledger.
+- Current active-march destination, segment progress and queued route hops for the Northern Crown Corridor.
+- Blackthorne's current treasury, winter grain, Black Banner and Domain Warden counts, plus the existing five-stratum Deep Reach survey percentages.
+- Valedorn's current Electoral recognition and Goldmere's existing Elector standing.
+- The Monolith's current watch-readiness percentage alongside its registered garrison and settlement population.
+- Existing Greybridge crossing and Kraken's Reach harbour-ledger summaries where present in the current save.
+
+These are read-only views of existing data. They do not advance time, move the player, alter a route, issue an order, change a relationship, modify a resource or create a new campaign field. Location actions continue to use the existing Locate signal and strategic-map focus. The eleven Volume XCI collections and 44 public-safe biographies remain retrospective; no authored post-Day-1 story chain is activated.
+
 The detailed programme remains explicitly `DESIGN_BLUEPRINT_READ_ONLY`: the strategic-map silhouettes are location-scale visual identifiers, not claims that full walkable city interiors or every proposed building have been completed. They create no settlement, route, collision-driven gameplay system, construction queue or campaign state.
 
 ## Story integration
