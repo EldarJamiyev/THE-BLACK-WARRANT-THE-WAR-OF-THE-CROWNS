@@ -310,3 +310,13 @@ Volume LXXIII is retrospective biography and pre-campaign past-history only. It 
 
 **Godot integration:** Public-safe, read-only Royal Archive records ext_1101–ext_1106 are linked from 35 existing dossiers through `archiveRecordIds`; 37 existing-dossier relationship edges are exposed through the existing navigable Relationships panel. These are descriptive histories only: no relationship score, NPC memory, private knowledge, CampaignState field, dispatch, scene, quest, mission, authored campaign event, choice, Chronicle mutation, new NPC/location/office/resource/route or save migration is added. The 134-character registry remains unchanged; the Archive totals 1,107 records; save version remains 6.
 
+
+
+## Volumes LXXX–LXXXIII — The Relationship Web, continued
+
+- **LXXX — The Man Who Counted the Doors:** Captain Maeron Dusk, Lord Chamberlain Othric Pell, Lady Beatrice Fenwick, Master Garran Holt and Lord Lucien Veyne. Admission, schedule, precedence, household access and strategic interpretation remain separate acts; no audience or conspiracy is invented.
+- **LXXXI — The Faith That Had No Answer:** Abbess Celeste Morn, Arch-Prelate Solon Vane, Pontiff-King Aurelian IX, Arven Talm and Sela Fen. Charity capacity, doctrinal limits, constitutional authority, lay speech and clinical care remain distinct. No miracle, diagnosis, patient outcome, Church bloc or Elector vote is created.
+- **LXXXII — The Steward’s Winter:** Lord Brennan Oakhart, Mistress Rowena Briar, Mara Venn, Rellan Quist, Guildmistress Verena Bargewell and Dorrik Vask. Winter labour and the human burden omitted from seasonal totals; earlier bank, kiln, grain-discrepancy and invoice histories are not repeated or overwritten.
+- **LXXXIII — The Unsent Assurance:** Duchess-Consort Helena of Veyrmark, Grand Duke Othmar, Ilyan Serat, Master Banker Albrecht Silvermint and Empress Dowager Vaelora Varkhan. An unapproved draft never enters dispatch; prepared text is not an authorised message, receipt or assurance. Ilyan Serat is not Ilyan Sorell.
+
+**Godot integration:** Read-only public Archive records ext_1107–ext_1110 connect 21 existing dossiers through `archiveRecordIds`; 32 directed descriptive relationship links use the existing dossier Relationships panel. Celeste Morn and Solon Vane receive restrained public-safe dossier biographies from their established offices, without invented age or family history. The records create no CampaignState field, relationship-axis delta, NPC memory, scene, quest, mission, dispatch, event, choice, Chronicle mutation, new character, location, office, resource, route or save migration. The roster remains 134; the cumulative Archive is 1,111; save version remains 6. All history ends before Campaign Day 1 · Late Autumn · 06:00.
