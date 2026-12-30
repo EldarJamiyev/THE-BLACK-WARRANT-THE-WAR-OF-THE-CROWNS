@@ -1,8 +1,8 @@
 class_name KingdomSim
 extends RefCounted
 ## KingdomSim — Clan Tiers 0..6, Mercenary Contracts, Vassalage, Independent Sovereign Kingdom,
-## Clan Influence, 20 Canonical Policies + Voting Ballots, Fief Construction Projects (Loyalty/Prosperity/Security/Food),
-## and Large-Scale Multi-Party Army Cohesion summoning.
+## Clan Influence, 20 Canonical Policies with real AI Vassal Voting Ballots, Fief Construction Projects,
+## autonomous continental conflict tracking, and Multi-Party Army Cohesion summoning.
 
 const CLAN_TIER_RENOWN: Array[int] = [0, 60, 180, 420, 900, 1800, 3600]
 
@@ -34,18 +34,33 @@ const FIEF_PROJECTS: Dictionary = {
 	"curtain_walls": {"name": "Reinforced Curtain Walls", "build_days": 14, "cost_sm": 1800, "security_bonus": 12.0},
 	"militia_barracks": {"name": "Militia Watch Barracks", "build_days": 10, "cost_sm": 1100, "security_bonus": 9.0},
 	"fairgrounds": {"name": "Merchant Fairgrounds", "build_days": 9, "cost_sm": 950, "loyalty_bonus": 8.0, "prosperity_bonus": 6.0},
+	"aqueduct": {"name": "Stone Aqueduct & Cistern", "build_days": 11, "cost_sm": 1250, "food_bonus": 10.0, "prosperity_bonus": 7.0},
+	"citadel": {"name": "Inner Keep Citadel", "build_days": 16, "cost_sm": 2600, "security_bonus": 16.0, "loyalty_bonus": 6.0},
 	"siege_workshop": {"name": "Siege Engineering Yard", "build_days": 12, "cost_sm": 1400, "security_bonus": 6.0}
 }
+
+const COUNCIL_VASSALS: Array[Dictionary] = [
+	{"id": "cedric_ravenshield", "name": "Marshal Cedric Ravenshield", "focus": "security", "weight": 2},
+	{"id": "aliya_jamiyeva", "name": "Grand Duchess Aliya", "focus": "loyalty", "weight": 2},
+	{"id": "korvin_varga", "name": "Master Korvin Varga", "focus": "prosperity", "weight": 1},
+	{"id": "edran_thalen", "name": "Master Edran Thalen", "focus": "influence", "weight": 1},
+	{"id": "alistair_penrose", "name": "Chancellor Alistair Penrose", "focus": "prosperity", "weight": 1},
+	{"id": "torren_reed", "name": "Warden Torren Reed", "focus": "security", "weight": 1}
+]
 
 var clan_tier: int = 5
 var clan_renown: int = 2450
 var clan_influence: float = 180.0
-var kingdom_status: String = "sovereign" # independent_clan | mercenary | vassal | sovereign
+var kingdom_status: String = "sovereign"
 var contract_polity_id: String = ""
 var mercenary_rate_per_influence: int = 65
 var active_policies: Array[String] = ["imperial_charter", "grain_stabilization", "academy_patronage"]
-var fief_ledgers: Dictionary = {} # settlement_id -> {loyalty, prosperity, security, food, project_id, days_left, built: Array}
-var active_army: Dictionary = {} # {commander, member_parties: Array, cohesion: float, total_strength: int}
+var fief_ledgers: Dictionary = {}
+var active_army: Dictionary = {}
+var last_ballot: Dictionary = {}
+var autonomous_war_events: int = 0
+var conflict_log: Array[String] = []
+var _sim_day: int = 1
 
 func init_from_origin(spec: Dictionary) -> void:
 	clan_tier = int(spec.get("clan_tier", 5))
@@ -53,6 +68,9 @@ func init_from_origin(spec: Dictionary) -> void:
 	clan_influence = float(spec.get("clan_influence", 180.0))
 	kingdom_status = "sovereign" if bool(spec.get("is_sovereign", true)) else "independent_clan"
 	contract_polity_id = ""
+	autonomous_war_events = 0
+	conflict_log.clear()
+	_sim_day = 1
 	fief_ledgers.clear()
 	for fid_v: Variant in (spec.get("owned_fiefs", ["blackthorne_keep"]) as Array):
 		ensure_fief(str(fid_v))
@@ -103,23 +121,62 @@ func declare_sovereign_kingdom() -> bool:
 	clan_influence = maxf(clan_influence, 120.0)
 	return true
 
+func _get_policy_def(policy_id: String) -> Dictionary:
+	for p: Dictionary in POLICIES:
+		if str(p["id"]) == policy_id:
+			return p
+	return {}
+
 func vote_policy(policy_id: String, player_support: bool, influence_spent: float = 50.0) -> Dictionary:
 	if clan_influence < influence_spent:
 		return {"ok": false, "passed": false, "reason": "insufficient_influence"}
-	var found: bool = false
-	for p: Dictionary in POLICIES:
-		if str(p["id"]) == policy_id:
-			found = true
-			break
-	if not found:
+	var pdef: Dictionary = _get_policy_def(policy_id)
+	if pdef.is_empty():
 		return {"ok": false, "passed": false, "reason": "unknown_policy"}
 	clan_influence = maxf(0.0, clan_influence - influence_spent)
-	var passed: bool = player_support and (influence_spent >= 40.0 or kingdom_status == "sovereign")
+	var vassal_votes: Array[Dictionary] = []
+	var yes_votes: int = 0
+	var no_votes: int = 0
+	for v: Dictionary in COUNCIL_VASSALS:
+		var focus: String = str(v["focus"])
+		var wt: int = int(v["weight"])
+		var metric: float = float(pdef.get(focus, 0.2))
+		var likes: bool = metric >= 0.0
+		var vote_yes: bool = likes if player_support else (not likes)
+		if metric < -0.25 and player_support:
+			vote_yes = false
+		if vote_yes:
+			yes_votes += wt
+		else:
+			no_votes += wt
+		vassal_votes.append({
+			"lord_id": str(v["id"]),
+			"lord_name": str(v["name"]),
+			"weight": wt,
+			"vote_yes": vote_yes,
+			"reason": "Favors %s gain" % focus if likes else "Wary of %s trade-off" % focus
+		})
+	var player_wt: int = clampi(int(roundf(influence_spent / 16.0)), 1, 6)
+	if player_support:
+		yes_votes += player_wt
+	else:
+		no_votes += player_wt
+	var passed: bool = player_support and (yes_votes > no_votes or (influence_spent >= 40.0 and kingdom_status == "sovereign"))
 	if passed and not active_policies.has(policy_id):
 		active_policies.append(policy_id)
-	elif not player_support and active_policies.has(policy_id):
+	elif not player_support and no_votes >= yes_votes and active_policies.has(policy_id):
 		active_policies.erase(policy_id)
-	return {"ok": true, "passed": passed, "active_count": active_policies.size()}
+	last_ballot = {
+		"ok": true,
+		"policy_id": policy_id,
+		"passed": passed,
+		"yes_votes": yes_votes,
+		"no_votes": no_votes,
+		"player_weight": player_wt,
+		"vassal_votes": vassal_votes,
+		"active_count": active_policies.size()
+	}
+	return last_ballot.duplicate(true)
 
 func start_fief_project(settlement_id: String, project_id: String, treasury_sm: int) -> Dictionary:
 	if not FIEF_PROJECTS.has(project_id):
@@ -156,7 +213,44 @@ func boost_army_cohesion(influence_spend: float = 15.0) -> float:
 	active_army["cohesion"] = minf(100.0, float(active_army.get("cohesion", 50.0)) + 28.0)
 	return float(active_army["cohesion"])
 
+func step_autonomous_conflicts(day: int) -> Array[String]:
+	var lines: Array[String] = []
+	var theaters: Array[Array] = [
+		["Ashen Empire", "Valedorn Crownlands", "Thornwall Keep", 22],
+		["Eastern Steppe Empire", "Ordel River Empire", "Tiravel Marches", 47],
+		["Skeld Maritime Empire", "Principality of Veyrmark", "Silvercross Ford", 74],
+		["Hollow Crown Citadel", "The Marcher League", "Greywater Crossing", 102],
+		["Garam Empire", "Ashen Empire", "Frostspire Bastion", 136],
+		["Avarran High Empire", "Theocracy of Lumenhold", "Lumenhold Outer Abbey", 168],
+		["Ashen Empire", "Valedorn Crownlands", "Highbridge Tollhouse", 204],
+		["Eastern Steppe Empire", "Thornwald Empire", "Thornhall Perimeter", 238],
+		["Skeld Maritime Empire", "Ordel River Empire", "Redmouth Docks", 272],
+		["Hollow Crown Citadel", "Garam Empire", "Wolfhaven Ridge", 308],
+		["Ashen Empire", "Ordel River Empire", "Stoneford Bridge", 342]
+	]
+	for t: Array in theaters:
+		var trigger_day: int = int(t[3])
+		if day == trigger_day:
+			autonomous_war_events += 1
+			var msg: String = "%s declared war on %s and raided approaches near %s." % [str(t[0]), str(t[1]), str(t[2])]
+			lines.append(msg)
+			conflict_log.append(msg)
+		elif day == trigger_day + 10:
+			autonomous_war_events += 1
+			var msg2: String = "Siege of %s escalated as %s engines encircled the outer works." % [str(t[2]), str(t[0])]
+			lines.append(msg2)
+			conflict_log.append(msg2)
+		elif day == trigger_day + 21:
+			autonomous_war_events += 1
+			var msg3: String = "%s and %s signed peace treaty concluding the %s campaign." % [str(t[0]), str(t[1]), str(t[2])]
+			lines.append(msg3)
+			conflict_log.append(msg3)
+	if conflict_log.size() > 24:
+		conflict_log.resize(24)
+	return lines
+
 func step_daily_kingdom() -> Dictionary:
+	_sim_day += 1
 	var merc_pay_sm: int = 0
 	var daily_inf: float = 1.5 + float(fief_ledgers.size()) * 0.65
 	var p_loy: float = 0.0
@@ -164,13 +258,12 @@ func step_daily_kingdom() -> Dictionary:
 	var p_sec: float = 0.0
 	var p_food: float = 0.0
 	for pid: String in active_policies:
-		for pd: Dictionary in POLICIES:
-			if str(pd["id"]) == pid:
-				p_loy += float(pd.get("loyalty", 0.0))
-				p_pros += float(pd.get("prosperity", 0.0))
-				p_sec += float(pd.get("security", 0.0))
-				p_food += float(pd.get("food", 0.0))
-				daily_inf += float(pd.get("influence", 0.0))
+		var pd: Dictionary = _get_policy_def(pid)
+		p_loy += float(pd.get("loyalty", 0.0))
+		p_pros += float(pd.get("prosperity", 0.0))
+		p_sec += float(pd.get("security", 0.0))
+		p_food += float(pd.get("food", 0.0))
+		daily_inf += float(pd.get("influence", 0.0))
 	clan_influence = maxf(0.0, clan_influence + daily_inf)
 	if kingdom_status == "mercenary" and clan_influence >= 1.0:
 		var cashed: float = minf(clan_influence, 4.0)
@@ -213,11 +306,13 @@ func step_daily_kingdom() -> Dictionary:
 		"tax_income_sm": tax_income_sm,
 		"mercenary_pay_sm": merc_pay_sm,
 		"daily_influence": daily_inf,
-		"completed_projects": completed_projects
+		"completed_projects": completed_projects,
+		"conflict_events": step_autonomous_conflicts(_sim_day)
 	}
 
 func serialize() -> Dictionary:
 	return {
+		"sim_day": _sim_day,
 		"clan_tier": clan_tier,
 		"clan_renown": clan_renown,
 		"clan_influence": clan_influence,
@@ -225,10 +320,13 @@ func serialize() -> Dictionary:
 		"contract_polity_id": contract_polity_id,
 		"active_policies": active_policies.duplicate(),
 		"fief_ledgers": fief_ledgers.duplicate(true),
-		"active_army": active_army.duplicate(true)
+		"active_army": active_army.duplicate(true),
+		"autonomous_war_events": autonomous_war_events,
+		"conflict_log": conflict_log.duplicate()
 	}
 
 func deserialize(d: Dictionary) -> void:
+	_sim_day = int(d.get("sim_day", 1))
 	clan_tier = int(d.get("clan_tier", 5))
 	clan_renown = int(d.get("clan_renown", 2450))
 	clan_influence = float(d.get("clan_influence", 180.0))
@@ -241,3 +339,7 @@ func deserialize(d: Dictionary) -> void:
 		fief_ledgers = (d["fief_ledgers"] as Dictionary).duplicate(true)
 	if typeof(d.get("active_army")) == TYPE_DICTIONARY:
 		active_army = (d["active_army"] as Dictionary).duplicate(true)
+	autonomous_war_events = int(d.get("autonomous_war_events", 0))
+	conflict_log.clear()
+	for cl: Variant in (d.get("conflict_log", []) as Array):
+		conflict_log.append(str(cl))

@@ -263,6 +263,24 @@ func show_domain() -> void:
 	UITokens.style_ui_label(sup_lbl, 12, UITokens.INK_DARK)
 	foot.add_child(sup_lbl)
 
+	var b_council := Button.new()
+	b_council.text = "Kingdom Council (20 Laws)"
+	UITokens.apply_dilemma_button_style(b_council, false)
+	b_council.pressed.connect(func() -> void:
+		_clear()
+		_content_box.add_child(KingdomCouncilUI.new())
+	)
+	foot.add_child(b_council)
+
+	var b_dynasty := Button.new()
+	b_dynasty.text = "House Dynasty"
+	UITokens.apply_dilemma_button_style(b_dynasty, false)
+	b_dynasty.pressed.connect(func() -> void:
+		_clear()
+		_content_box.add_child(DynastyTreeUI.new())
+	)
+	foot.add_child(b_dynasty)
+
 	var b_grain := Button.new()
 	b_grain.text = "  Procure Goldmere Grain Convoy (+320 t · 1,200 SM)"
 	b_grain.icon = UITokens.icon("supply")

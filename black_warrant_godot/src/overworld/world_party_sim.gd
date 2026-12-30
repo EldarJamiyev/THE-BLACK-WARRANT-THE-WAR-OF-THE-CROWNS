@@ -29,6 +29,7 @@ var _caravan_indices: Array[int] = []
 var _settlement_ids: Array[String] = []
 var _dirty_batches: bool = true
 var _snapshot_accum: float = 0.0
+var completed_caravan_runs: int = 0
 
 func setup(settlement_positions: Dictionary, height_sampler: Callable) -> void:
 	_settlement_positions = settlement_positions
@@ -291,6 +292,10 @@ func step_simulation(delta: float, player_pos: Vector3 = Vector3.ZERO, player_ac
 			var old_to: String = to_id
 			p["from_id"] = old_to
 			p["to_id"] = from_id
+			if kind == "caravan":
+				completed_caravan_runs += 1
+				if CampaignState != null and CampaignState.economy_sim != null:
+					CampaignState.economy_sim.record_caravan_delivery(from_id, old_to, "grain", 6)
 			if p_str < 22:
 				p["fsm"] = FSM_RESUPPLY
 				p["strength"] = p_str + 8

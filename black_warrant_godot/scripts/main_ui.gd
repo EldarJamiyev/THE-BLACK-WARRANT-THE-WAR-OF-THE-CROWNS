@@ -247,8 +247,9 @@ func _connect_signals() -> void:
 	settlement_inspector.parley_character_requested.connect(func(cid: String) -> void: _open_court_screen(cid))
 	settlement_inspector.settlement_hub_action_requested.connect(func(sid: String, act_id: String) -> void:
 		settlement_inspector.visible = false
-		var sheet: Control = SettlementHubModals.build_hub_sheet(sid, act_id, _close_modal, _launch_duel)
-		_open_modal("%s · %s" % [sid.replace("_", " ").to_upper(), act_id.to_upper()], "LIVING SETTLEMENT HUB", sheet, true)
+		var sheet: Control = SettlementHubModals.build_hub_sheet(sid, act_id, _close_modal, _launch_duel, _launch_siege, func() -> void: _set_keep_mode(true))
+		var full_size_hub: bool = act_id in ["market", "smithy", "recruit", "troops", "fief", "council", "dynasty"]
+		_open_modal("%s · %s" % [sid.replace("_", " ").to_upper(), act_id.to_upper()], "LIVING SETTLEMENT HUB", sheet, not full_size_hub)
 	)
 
 	battle_hud.order_issued.connect(func(oid: String) -> void: battle_3d.issue_order(oid))
@@ -831,6 +832,34 @@ func _open_settings_screen() -> void:
 	var scr: SettingsScreen = SETTINGS_SCN.instantiate() as SettingsScreen
 	scr.saved_and_closed.connect(_close_modal)
 	_open_modal("GAME & ACCESSIBILITY", "GODOT 4.8 VULKAN FORWARD+ · AUDIO BUSES · CONTROLS", scr)
+
+func _launch_siege(settlement_id: String) -> void:
+	_pulse_scene_fade()
+	_close_modal()
+	if not ResourceLoader.exists("res://src/battle/siege_3d.gd"):
+		return
+	var siege_scr: GDScript = ResourceLoader.load("res://src/battle/siege_3d.gd") as GDScript
+	if siege_scr == null:
+		return
+	var siege_node: Node3D = siege_scr.new() as Node3D
+	if siege_node == null:
+		return
+	get_parent().add_child(siege_node)
+	siege_node.call("start_siege_assault", settlement_id, CampaignState.siege_sim.get_status())
+	if siege_node.has_signal("siege_completed"):
+		siege_node.connect("siege_completed", func(res: Dictionary) -> void:
+			if bool(res.get("victory", false)):
+				CampaignState.kingdom_sim.ensure_fief(settlement_id)
+				CampaignState.add_chronicle("Siege victory at %s!" % settlement_id.replace("_", " ").capitalize())
+			if is_instance_valid(siege_node):
+				siege_node.queue_free()
+			CampaignState.state_changed.emit()
+		)
+	_sync_world_labels_visibility()
+
+func _open_kingdom_council_modal() -> void:
+	var council_ui := KingdomCouncilUI.new()
+	_open_modal("KINGDOM COUNCIL & LAWS", "20 STATUTES · AI VASSAL BALLOTS (vote_policy) · FIEFS · ARMIES", council_ui, false)
 
 func _launch_battle(enemy_name: String, biome_id: String = "") -> void:
 	_pulse_scene_fade()

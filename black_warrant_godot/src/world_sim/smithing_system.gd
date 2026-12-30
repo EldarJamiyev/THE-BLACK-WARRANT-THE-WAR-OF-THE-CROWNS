@@ -1,8 +1,8 @@
 class_name SmithingSystem
 extends RefCounted
 ## SmithingSystem — Modular 3D Weapon Forging (Blade + Crossguard + Grip + Pommel) with length scaling,
-## smelting looted gear into charcoal/iron/steel, smithing skill & stamina tiers, and deterministic
-## geometry-to-physics combat stats (reach, mass, swing_speed, cut_damage, thrust_damage, value_sm).
+## smelting looted gear into charcoal/iron/steel, smithing skill & stamina tiers, persistent equip state,
+## and deterministic geometry-to-physics combat stats (reach, mass, swing_speed, cut_damage, thrust_damage, value_sm).
 
 const BLADES: Array[Dictionary] = [
 	{"id": "bld_arming", "name": "Northern Arming Blade", "tier": 1, "base_len": 0.78, "mass": 0.85, "cut": 32.0, "thrust": 24.0, "steel_cost": 1},
@@ -39,6 +39,7 @@ var materials: Dictionary = {
 	"hardwood": 10
 }
 var forged_weapons: Array[Dictionary] = []
+var equipped_forged_id: String = ""
 
 static func _find_part(list: Array[Dictionary], part_id: String) -> Dictionary:
 	for p: Dictionary in list:
@@ -88,7 +89,7 @@ func refine_charcoal(hardwood_qty: int = 2) -> bool:
 	if int(materials.get("hardwood", 0)) < hardwood_qty or smithing_stamina < 8.0:
 		return false
 	materials["hardwood"] = int(materials["hardwood"]) - hardwood_qty
-	materials["charcoal"] = int(materials.get("charcoal", 0)) + hardwood_qty * 2
+	materials["charcoal"] = int(materials["charcoal"]) + hardwood_qty * 2
 	smithing_stamina = maxf(0.0, smithing_stamina - 8.0)
 	return true
 
@@ -120,6 +121,24 @@ func forge_custom_weapon(custom_name: String, blade_id: String, guard_id: String
 	forged_weapons.append(weapon_rec)
 	return {"ok": true, "weapon": weapon_rec}
 
+func get_forged_by_id(weapon_id: String) -> Dictionary:
+	for w: Dictionary in forged_weapons:
+		if str(w.get("id", "")) == weapon_id:
+			return w.duplicate(true)
+	return {}
+
+func equip_forged(weapon_id: String) -> Dictionary:
+	var rec: Dictionary = get_forged_by_id(weapon_id)
+	if rec.is_empty():
+		return {"ok": false, "reason": "not_found"}
+	equipped_forged_id = weapon_id
+	return {"ok": true, "weapon": rec}
+
+func get_equipped_forged() -> Dictionary:
+	if equipped_forged_id.is_empty():
+		return {}
+	return get_forged_by_id(equipped_forged_id)
+
 func rest_daily_stamina() -> void:
 	smithing_stamina = minf(100.0, smithing_stamina + 45.0)
 
@@ -128,7 +147,8 @@ func serialize() -> Dictionary:
 		"skill": smithing_skill,
 		"stamina": smithing_stamina,
 		"materials": materials.duplicate(true),
-		"forged_weapons": forged_weapons.duplicate(true)
+		"forged_weapons": forged_weapons.duplicate(true),
+		"equipped_forged_id": equipped_forged_id
 	}
 
 func deserialize(d: Dictionary) -> void:
@@ -140,3 +160,4 @@ func deserialize(d: Dictionary) -> void:
 	for w: Variant in (d.get("forged_weapons", []) as Array):
 		if w is Dictionary:
 			forged_weapons.append((w as Dictionary).duplicate(true))
+	equipped_forged_id = str(d.get("equipped_forged_id", ""))
