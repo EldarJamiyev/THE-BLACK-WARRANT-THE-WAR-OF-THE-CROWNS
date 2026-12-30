@@ -1,10 +1,11 @@
 # LXIII — The Ledger Beneath the Salt
-## Aliya Garamov and the Red Ford
+
+> **Campaign Day 1 boundary:** The historical story ends at Campaign Day 1 · Late Autumn · 06:00, when King Aldric III dies and the game begins. This conditional story/design material is preserved in full as an authorial archive, not established in-world history. Former post-opening Campaign Day numbers and runtime intervals are retired; no scene, branch or choice from this volume is narrated, unlocked or resolved as authored story after Day 1. Do not invent a pre-opening occurrence or make an unchosen branch canon. The game continues through player-directed simulation.## Aliya Garamov and the Red Ford
 ### Campaign-contingent story architecture and authored scene sequence
 
 **Viewpoint:** Aliya-limited scenes. Eldar's private response is shown through words and observable action, never interior access.
-**Chronology:** No earlier than Campaign Day 183, after the established age-31 marriage and the Day-1 campaign opening at Eldar's age thirty-two.
-**Runtime:** Three location-gated player decisions, each separated by at least forty-two campaign days.
+**Chronology:** The established marriage precedes Campaign Day 1; the three-stage inquiry remains a non-canonical conditional design archive. The former Day-183 trigger is retired; no inquiry event or branch is established history.
+**Former runtime:** Three location-gated player decisions with forty-two-campaign-day intervals; these gates are retired. Preserve the three-scene order and all branches as archive material only.
 **Status:** Conditional campaign story. Choices record player decisions; no branch presumes a completed transfer, identified captive, legal verdict, public exoneration, or private testimony.
 **Canon authority:** \`ELDAR_GARAMOV_CANON.md\`, \`docs/CHARACTER_RELATIONSHIP_MATRIX.md\`, \`docs/CHARACTER_VOICE_BIBLE.md\`, the existing Aliya and Eldar character records, and the current Godot CampaignState.
 
@@ -45,7 +46,7 @@ No stage begins merely because a date has arrived. The player must also be at th
 ### Stage I — A Line Without a Name
 
 **Location:** Blackthorne Keep  
-**Earliest offer:** Campaign Day 183
+**Former trigger:** Campaign Day 183 (retired; pre-opening scene retained)
 
 Aliya asks the existing archival office to establish the custody chain of the copied extract. The Dynastic Register is not presumed to be the source; the original may belong to an existing civil or legal record. The first decision concerns how the copy will be handled while the origin is checked.
 
@@ -55,12 +56,12 @@ The player can instead protect the obscured names and request a redacted source 
 
 The player can hold the extract until the originating record is supplied. This costs nothing, but the delay is real. No person is named, accused or declared safe merely because the player refuses to guess.
 
-When the decision is recorded, the next stage cannot be offered for forty-two campaign days. The six-week interval represents the time needed for a source return and independent record to travel through the existing channels. It is not a claim that a courier can cross the continent instantly.
+The former forty-two-day interval represented time for a source return and independent record to travel through existing channels; it is retained as relative story timing only, not a campaign-clock unlock. No courier is treated as crossing the continent instantly.
 
 ### Stage II — Three Columns, No Verdict
 
 **Location:** Redmill Market  
-**Earliest offer:** Forty-two campaign days after the Stage I decision
+**Former interval:** Forty-two days after Stage I (retired runtime gate; conditional pre-opening sequence retained)
 
 Mara Venn receives Aliya's request to compare the extract with the market tally she already keeps. Mara does not speak for all market workers, and her record does not become a prisoner register. She can say what was declared and weighed at the scale on the dates her tally covers.
 
@@ -83,7 +84,7 @@ Mara's speech remains economical. She is proud of an honest scale, not eager to 
 ### Stage III — What Love Does Not Authorize
 
 **Location:** Blackthorne Keep  
-**Earliest offer:** Forty-two campaign days after the Stage II decision
+**Former interval:** Forty-two days after Stage II (retired runtime gate; conditional pre-opening sequence retained)
 
 The final review is held in the household chamber, not staged as a public triumph. The player can refer a qualified, redacted record to the existing High Court for 24 Silver Marks. A referral asks the court to decide whether the source and jurisdiction are sufficient for any further lawful process. It is not a finding of guilt, an acquittal, or a promise that the court will accept the case.
 

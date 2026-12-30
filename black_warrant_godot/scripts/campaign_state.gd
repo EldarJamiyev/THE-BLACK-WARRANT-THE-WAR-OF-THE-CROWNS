@@ -411,24 +411,15 @@ func _on_new_day() -> void:
 	for d_line: String in world_dispatches:
 		add_chronicle(d_line)
 
-	# The generic sovereign dispatch modal is exclusive. Pending choices survive daily ticks.
-	if int(winter_broken_measures.get("pending_stage", -1)) >= 0 or int(five_accounts_state.get("pending_stage", -1)) >= 0 or _has_pending_ten_character_story() or int(aliya_salt_mire.get("pending_stage", -1)) >= 0:
-		return
+	# Ordinary player-driven campaign dispatches remain live after the opening.
 	_check_frontier_dispatches()
-	offer_halvar_reckoning_dispatch()
-	offer_eighth_measure_dispatch()
-	offer_valedorn_rivalry_dispatch()
-	offer_four_ledgers_dispatch()
-	offer_black_stair_rivalry_dispatch()
-	offer_sanctuary_cold_war_dispatch()
-	offer_weir_ford_dispatch()
-	offer_three_seal_crisis_dispatch()
-	offer_silver_thaw_dispatch()
-	offer_six_character_cycle_dispatch()
-	offer_winter_broken_measures_dispatch()
-	offer_ten_character_story_dispatch()
-	offer_aliya_salt_mire_dispatch()
-	offer_five_accounts_dispatch()
+	_offer_pre_campaign_story_dispatches()
+
+func _offer_pre_campaign_story_dispatches() -> void:
+	# All authored story chains conclude before Campaign Day 1 · 06:00.
+	# Retain their state/builders for old-save compatibility and the archive,
+	# but never schedule them in the playable campaign.
+	return
 
 func _check_frontier_dispatches() -> void:
 	match campaign_day:
@@ -471,7 +462,8 @@ func _check_frontier_dispatches() -> void:
 				]
 			})
 		5:
-			_offer_cassian_inquiry_dispatch()
+			# Retired pre-opening Cassian story trigger; preserve its evidence and archive data.
+			pass
 		6:
 			speed = 0
 			dispatch_offered.emit({
@@ -520,7 +512,8 @@ func _check_frontier_dispatches() -> void:
 							]
 						})
 		8:
-			_offer_cassian_inquiry_dispatch()
+			# Retired pre-opening Cassian story trigger; preserve its evidence and archive data.
+			pass
 		9:
 			speed = 0
 			dispatch_offered.emit({
@@ -548,7 +541,8 @@ func _check_frontier_dispatches() -> void:
 				]
 			})
 		11:
-			_offer_cassian_inquiry_dispatch()
+			# Retired pre-opening Cassian story trigger; preserve its evidence and archive data.
+			pass
 		12:
 			speed = 0
 			dispatch_offered.emit({
@@ -565,9 +559,11 @@ func _check_frontier_dispatches() -> void:
 
 
 		13:
-			_offer_iron_trinity_dispatch()
+			# Retired pre-opening Iron Trinity story trigger.
+			pass
 		14:
-			_offer_odran_nhal_dispatch()
+			# Retired pre-opening Counter-Watch story trigger.
+			pass
 
 func _offer_iron_trinity_dispatch() -> void:
 	if not str(rivalry_state.get("response", "")).is_empty():
@@ -625,6 +621,7 @@ func _offer_odran_nhal_dispatch() -> void:
 	})
 
 
+const CAMPAIGN_STORY_BOUNDARY_DAY: int = 1
 const HALVAR_RECKONING_FIRST_DAY: int = 15
 const HALVAR_RECKONING_STAGE_COUNT: int = 7
 const HALVAR_UNPARDONED_TOTAL: int = 15
@@ -4624,7 +4621,16 @@ func _cassian_inquiry_parley_reply() -> String:
 		return "Cassian studies the wording before answering: \"A family name can be damaged by a careless inference. Bring an authenticated record, not a repeated tale, and I will answer what the evidence actually proves.\""
 	return "Cassian looks from the two authenticated records to the sealed note. \"The figures are right: four instruments, 4,200 marks. The first pair—2,100—reaches presentation within thirty days unless it is extended. I thought the wool would clear through Rimegate; Hollen's paper never became the hard silver I needed, and the forty-two bales stayed in the loft. My warning about Merrin was separate. I told the council the Blackfen house was short of liquidity; that protected twelve thousand marks and the winter grain. It does not erase the letters I sent Nhal, and I will not pretend Merrin was part of that bargain.\" He does not offer a sworn confession or ask the House to decide the remedy before the evidence is examined."
 
+func _is_retired_fixed_story_choice(choice: Dictionary) -> bool:
+	# These old fixed-day choices have no staged pending-state validator.
+	return choice.has("cassian_evidence") or choice.has("rivalry_choice") or choice.has("odran_nhal_choice")
+
 func resolve_dispatch_choice(choice: Dictionary) -> void:
+	# Story chains are never offered by the live Day-1+ campaign dispatcher.
+	# Keep their per-arc pending-stage validators intact for archive/legacy integrity;
+	# reject stale choices from the retired fixed Day-5/8/11/13/14 story slots.
+	if campaign_day >= CAMPAIGN_STORY_BOUNDARY_DAY and _is_retired_fixed_story_choice(choice):
+		return
 	if choice.has("halvar_stage") and not _can_resolve_halvar_reckoning_choice(choice):
 		return
 	if choice.has("valedorn_rivalry_stage") and not _can_resolve_valedorn_rivalry_choice(choice):

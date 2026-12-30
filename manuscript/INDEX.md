@@ -1,8 +1,9 @@
 # Manuscript Index
 
-**Book I — THE BLACK WARRANT: THE WAR OF THE CROWNS**
+## Absolute narrative boundary — Campaign Day 1
 
-This repository contains two deliberately separate narrative tracks. They must not be blended merely to simplify folder structure.
+The historical story ends at Campaign Day 1 · Late Autumn · 06:00, when King Aldric III dies and the game begins. All completed historical manuscript scenes and companion narratives must end at or before this boundary. Preserve all existing story-design material, including conditional branches that inherently depend on the post-opening succession, as non-canonical archive references; never present those as completed pre-Day-1 history or dispatch them after the opening. General player-driven campaign simulation remains available.
+
 
 ## Narrative tracks
 
@@ -91,16 +92,16 @@ The source audit has identified 98 Part I files with 96 distinct legacy numeric 
 
 ## Supplemental Halvar campaign continuation
 
-- [**Volume XLVII — The Ice-and-Blood Reckoning**](./character-development/expanded-journeys/47-the-ice-and-blood-reckoning.md): the seven-stage, Day-15-onward continuation of Halvar Garamov's pursuit of Bastian Harrow. It preserves Eldar's covert family loyalty, the fifteen-person independent Unpardoned band, the Wolfhaven–Rimegard boundary, Zarek Shivergaol's player-hidden identity and evidence limits and Rovan III's non-involvement in Arveth-era crimes. Runtime state is integrated through the native Godot dispatch and save systems; no Day-1 outcome is prewritten.
+- [**Volume XLVII — The Ice-and-Blood Reckoning**](./character-development/expanded-journeys/47-the-ice-and-blood-reckoning.md): the seven-movement Halvar Garamov pursuit remains pre-opening story architecture, preserving Eldar's covert family loyalty, the fifteen-person independent Unpardoned band, the Wolfhaven–Rimegard boundary, Zarek Shivergaol's hidden identity/evidence limits and Rovan III's non-involvement in Arveth-era crimes. Its former Day-15-onward trigger and Godot dispatch are retired; all branches remain unresolved archive material, not post-opening gameplay.
 
 
 ## Supplemental Aliya–Serella campaign story
-- [**Volume LIII — The Eighth Measure: The Receipt at the Door**](./character-development/expanded-journeys/53-the-eighth-measure.md): a two-stage, player-contingent civil-provision and archival-provenance story for Aliya Jamiyeva and Serella Garamov. It preserves their established friendship and separate jurisdictions, uses the existing shared reserve only when the player authorizes a capped 8-tonne release, and distinguishes a store count, dispatch and recipient acknowledgement. Runtime integration uses the existing Godot CampaignState dispatch and v6 save paths; no outcome is prewritten.
+- [**Volume LIII — The Eighth Measure: The Receipt at the Door**](./character-development/expanded-journeys/53-the-eighth-measure.md): a two-stage, player-contingent civil-provision and archival-provenance story for Aliya Jamiyeva and Serella Garamov. It preserves their established friendship and separate jurisdictions, uses the existing shared reserve only when the player authorizes a capped 8-tonne release, and distinguishes a store count, dispatch and recipient acknowledgement. Former runtime integration through Godot CampaignState and v6 save paths is retained only for compatibility; no outcome is prewritten and no post-opening dispatch occurs.
 
 
 ## Supplemental Aurelian–Halric campaign story
 
-- [**Volume LIV — The Question Beneath the Sanctuary**](./character-development/expanded-journeys/54-the-question-beneath-the-sanctuary.md): a three-stage, player-contingent personal cold war between Pontiff-King Aurelian IX and First Justiciar Halric Sorne. It tests the distinct limits of ecclesiastical sanctuary, document provenance and independent judicial jurisdiction before a courier carries Halric's private question about God's presence during Garamov's suffering. Runtime integration uses the existing Godot CampaignState dispatch and v6 save paths; no verdict, Elector vote, Church–Domain war, relationship-score change or reconciliation is prewritten.
+- [**Volume LIV — The Question Beneath the Sanctuary**](./character-development/expanded-journeys/54-the-question-beneath-the-sanctuary.md): a three-stage, player-contingent personal cold war between Pontiff-King Aurelian IX and First Justiciar Halric Sorne. It tests the distinct limits of ecclesiastical sanctuary, document provenance and independent judicial jurisdiction before a courier carries Halric's private question about God's presence during Garamov's suffering. Former Godot CampaignState dispatch and v6 save hooks are retired after Campaign Day 1; no verdict, Elector vote, Church–Domain war, relationship-score change or reconciliation is prewritten.
 
 
 ## Supplemental three-jurisdiction campaign story
@@ -114,7 +115,7 @@ The source audit has identified 98 Part I files with 96 distinct legacy numeric 
 
 ## Supplemental six-character campaign cycle
 
-- [**Volume LVIII — The Winter Ledger: Six Offices Under Material Pressure**](./character-development/expanded-journeys/58-the-winter-ledger.md): six player-contingent character arcs for Seraphine Ashford, Amara Garam, the Bitterglass Custody Warden, Corvin Garamov, Torren Reed and Sela Fen. It begins after the existing seven-stage Halvar reckoning, preserves the Warden's player-facing anonymity until two-source verification, and uses the existing Godot v6 dispatch, Chronicle, Archive and dossier systems without new resources, units, routes, jurisdiction or predetermined outcomes.
+- [**Volume LVIII — The Winter Ledger: Six Offices Under Material Pressure**](./character-development/expanded-journeys/58-the-winter-ledger.md): six player-contingent character arcs for Seraphine Ashford, Amara Garam, the Bitterglass Custody Warden, Corvin Garamov, Torren Reed and Sela Fen. It remains in the pre-opening story sequence after the Halvar Reckoning, preserves the Warden's anonymity until two-source verification and its existing Archive/dossier links; the former Godot v6 dispatch is retired after Campaign Day 1.
 
 
 ## Supplemental eight-character winter campaign
@@ -123,8 +124,8 @@ The source audit has identified 98 Part I files with 96 distinct legacy numeric 
 
 ## Volume LX — The Weight of One More Cart
 
-- [**Volume LX — The Weight of One More Cart**](./character-development/expanded-journeys/60-the-weight-of-one-more-cart.md): twelve-character, six-stage follow-through to the existing Black Stair rivalry. The original Day 60–105 chain remains intact; new decisions begin no earlier than Day 112 at existing location gates and use seven-day intervals. It carries material scarcity, engineering limits, horse readiness, household service, medical jurisdiction, local rights, muster overlap and Ashen fiscal authority into the actual Godot campaign without inventing resources, routes, troops, treaties or outcomes.
-- [**Rhela Taryn — The Boundary Under Snow**](./character-development/chapters/26-rhela-taryn-the-boundary-under-snow.md): 13,346-word third-person-limited viewpoint chapter. It develops her Troutmarket customary-rights advocacy and genuine former bond with Edran while preserving the limits of her mandate and leaving the full custom unresolved.
+- [**Volume LX — The Weight of One More Cart**](./character-development/expanded-journeys/60-the-weight-of-one-more-cart.md): twelve-character, six-stage follow-through to the existing Black Stair rivalry. The original six stages and follow-through remain pre-opening story material. Former Day-60–105 and Day-112+ location/timing gates are retired; no post-opening dispatch occurs. It carries material scarcity, engineering limits, horse readiness, household service, medical jurisdiction, local rights, muster overlap and Ashen fiscal authority into the actual Godot campaign without inventing resources, routes, troops, treaties or outcomes.
+- [**Rhela Taryn — The Boundary Under Snow**](./character-development/chapters/26-rhela-taryn-the-boundary-under-snow.md): 13,408-word third-person-limited viewpoint chapter. It develops her Troutmarket customary-rights advocacy and genuine former bond with Edran while preserving the limits of her mandate and leaving the full custom unresolved.
 
 ## Supplemental Ten Witnesses campaign story — Volume LXI
 
@@ -142,7 +143,7 @@ The source audit has identified 98 Part I files with 96 distinct legacy numeric 
 
 ## Supplementary six-character history
 
-- [**Volume LXVII — The Six Ledgers Beneath the Crown**](./character-development/expanded-journeys/67-the-six-ledgers-beneath-the-crown.md): six existing-character backgrounds and interconnected pre-campaign histories for Mirelle Ashcombe, Corin Avarenne, Cassander Ordel, Arslan Temur, Edran Sarven and Tavren Sarven. It deepens Blackfen toll accounting, route qualification, freight-payment provenance, seasonal Steppe access and Sarven household obligations while preserving the existing Volume XXI/XXII, Peak Six and Veyra viewpoint scenes. Runtime integration is limited to six public-safe Godot biographies and six linked Archive records; private motives remain authorial-only, and no campaign state or save version changes.
+- [**Volume LXVII — The Six Ledgers Beneath the Crown**](./character-development/expanded-journeys/67-the-six-ledgers-beneath-the-crown.md): six existing-character backgrounds and interconnected pre-campaign histories for Mirelle Ashcombe, Corin Avarenne, Cassander Ordel, Arslan Temur, Edran Sarven and Tavren Sarven. It deepens Blackfen toll accounting, route qualification, freight-payment provenance, seasonal Steppe access and Sarven household obligations while preserving the existing Volume XXI/XXII, Peak Six and Veyra viewpoint scenes. Godot integration is limited to six public-safe biographies and six linked Archive records; private motives remain authorial-only, and no post-opening campaign state or save version changes.
 
 
 - **[Volume LXIX — The Histories Beneath the Seal](./character-development/expanded-journeys/69-the-histories-beneath-the-seal.md):** four retrospective biography cycles connecting Elira's Field Names Ledger and the Garamov family inheritance; Odran, Severic and Cassian's different relationships to information and leverage; a bounded earlier archival cooperation between Isolde and Maerwynn; and the independent betrayals by Soren Halvek, Othren Malrec and Dacien Rhyve. A comparative coda examines Darius, Roderic, Veyra, Haldor and Ilyan without inventing a meeting or campaign event. The volume is biographical synthesis, not staged scenes or a quest.
@@ -151,3 +152,44 @@ The source audit has identified 98 Part I files with 96 distinct legacy numeric 
 
 - [**Volume LXX — The Things the Ledger Could Not Carry**](./character-development/expanded-journeys/70-the-things-the-ledger-could-not-carry.md): retrospective biographies and four interwoven pre-campaign history cycles for Berric Kest, Deren Kaust, Albrecht Silvermint, Zahra al-Khalid, Freya Skarsdottir and Arven Talm. It expands existing people only and preserves established roles, family history, age boundaries and the already-merged Volume LXIX.
 - **Godot presentation:** four public-safe Archive records, ext_1094–ext_1097, linked from the six existing character dossiers through archiveRecordIds. No scenes, present-day encounters, quests, missions, campaign events, choices, NPC memories, relationship deltas or save-state changes are added. Save version 6 is unchanged.
+
+
+## Volume LXXI — The Sea Does Not Read the Register
+
+[**LXXI — The Sea Does Not Read the Register**](./character-development/expanded-journeys/71-the-sea-does-not-read-the-register.md) adds seven retrospective lives and five interlocking pre-campaign histories around Skeld's chart, sounding, shipyard, harbour and jurisdiction records. It deepens five existing Godot dossier characters—Ysra Hald, Hakon Strom, Eira Hald, Freya Skarsdottir and Haldor Skarn—while retaining Astrid Kelp-Eye and Torbjorn Saltbeard as historical supporting figures already established in Volume XXIII. Existing character histories and campaign arcs remain separate and intact.
+
+The in-game Royal Archive exposes public record ext_1098 from the five existing dossier pages. No new runtime character, present-day scene, encounter, quest, mission, campaign event, dispatch, choice, Chronicle mutation, relationship delta, NPC-memory entry, resource or save field is introduced; save version remains 6.
+
+## Volume LXXII — The Ledger of Borrowed Voices
+
+- [**LXXII — The Ledger of Borrowed Voices**](./character-development/expanded-journeys/72-the-ledger-of-borrowed-voices.md): six retrospective biographies and four interlocking pre-campaign histories for Aveline Dorr, Halric Sorne, Kerran Vale, Chancellor Lady Mira Solen, High Justiciar Edwyn Marr and Provost Gideon of the River Ford. The cycles examine representation and consent; document custody and independent corroboration; chancery summaries and local mandates; and the unequal costs of institutional shorthand.
+- **Godot presentation:** public-safe Royal Archive abstract ext_1099 linked from the six existing dossiers. The manuscript's private motives and Kerran/Mira–Gideon author-only material are not exposed in the public entry or NPC memory. No scenes, encounters, quests, missions, campaign events, dispatches, choices, Chronicle mutations, relationship deltas, NPCs, routes, offices, resources or save fields are added; save version 6 remains unchanged.
+
+
+## Volume LXXIII — The Left Hand and the Second Signature
+
+- [**LXXIII — The Left Hand and the Second Signature**](./character-development/expanded-journeys/73-the-left-hand-and-the-second-signature.md): retrospective, interlocking biographies for Serella, Eldar, Toğrul, Serad Veyl and the Bitterglass Custody Warden. Establishes Serad's left-hand severance followed by beheading under the High Court sentence, and Toğrul's non-fatal pre-Day-1 assault that permanently impairs the Warden's signing hand. The Warden survives; his author-known name remains hidden from the public Archive until the existing two-source/player authorization gate. Godot exposes public-safe record ext_1100 through the three existing Garamov dossiers. No present-day scene, encounter, quest, mission or campaign event is added; save version remains 6.
+
+
+
+## Volumes LXXIV–LXXIX — Interconnected Relationship Histories
+
+- **LXXIV — The Weight That Six Men Measured:** Korvin Varga, Edric Stoneward, Hadrik Stonehand, Harlan Wycliffe, Benedict Crownhall and Ysabet Marlowe. Engineering qualification, material condition, transport, payment and audit.
+- **LXXV — The Names Beneath the Linen:** Nella Reed, Mathias Wrenford, Serella Garamov, Ysabet Marlowe and Isolde Fenwick. Household work, caregiving, recordkeeping, dignity and separate domestic, dynastic, financial and clinical authority.
+- **LXXVI — The Flag That Was Read Sideways:** Oswin Fletcher, Torren Reed, Brynn Calder, Tavian Rusk, Cedric Ravenshield and Roderic Vale. Signal visibility, reconnaissance, ranged assessment, formation acknowledgement and command responsibility; no added battle.
+- **LXXVII — The Letters That Never Became an Alliance:** Amara Garam, Nadir Varkhan, Corin Avarenne, Saran Temur, Eira Hald and Orren Thornhart. Separate pre-campaign correspondence, envy and inherited expectations; no alliance or future succession outcome.
+- **LXXVIII — The Seven Refusals:** Elsbeth Goldmere, Othmar Veyrmark, Oswin Ironholt, Cedric Ashbourne, Valric Thornwall, Aurelian IX and Lysa Quill. Seven independent objections to a misleading institutional summary; no electoral result.
+- **LXXIX — The Price of an Honest Invoice:** Rellan Quist, Albrecht Silvermint, Mina Pell, Verena Bargewell and Dorrik Vask. Financial instruments, brokerage, production, transport, receipt, inspection and settlement; no fraud finding or invented debt.
+
+**Godot integration:** Public-safe, read-only Royal Archive records ext_1101–ext_1106 are linked from 35 existing dossiers through `archiveRecordIds`; 37 existing-dossier relationship edges are exposed through the existing navigable Relationships panel. These are descriptive histories only: no relationship score, NPC memory, private knowledge, CampaignState field, dispatch, scene, quest, mission, authored campaign event, choice, Chronicle mutation, new NPC/location/office/resource/route or save migration is added. The 134-character registry remains unchanged; the Archive totals 1,107 records; save version remains 6.
+
+
+
+## Volumes LXXX–LXXXIII — The Relationship Web, continued
+
+- **LXXX — The Man Who Counted the Doors:** Captain Maeron Dusk, Lord Chamberlain Othric Pell, Lady Beatrice Fenwick, Master Garran Holt and Lord Lucien Veyne. Admission, schedule, precedence, household access and strategic interpretation remain separate acts; no audience or conspiracy is invented.
+- **LXXXI — The Faith That Had No Answer:** Abbess Celeste Morn, Arch-Prelate Solon Vane, Pontiff-King Aurelian IX, Arven Talm and Sela Fen. Charity capacity, doctrinal limits, constitutional authority, lay speech and clinical care remain distinct. No miracle, diagnosis, patient outcome, Church bloc or Elector vote is created.
+- **LXXXII — The Steward’s Winter:** Lord Brennan Oakhart, Mistress Rowena Briar, Mara Venn, Rellan Quist, Guildmistress Verena Bargewell and Dorrik Vask. Winter labour and the human burden omitted from seasonal totals; earlier bank, kiln, grain-discrepancy and invoice histories are not repeated or overwritten.
+- **LXXXIII — The Unsent Assurance:** Duchess-Consort Helena of Veyrmark, Grand Duke Othmar, Ilyan Serat, Master Banker Albrecht Silvermint and Empress Dowager Vaelora Varkhan. An unapproved draft never enters dispatch; prepared text is not an authorised message, receipt or assurance. Ilyan Serat is not Ilyan Sorell.
+
+**Godot integration:** Read-only public Archive records ext_1107–ext_1110 connect 21 existing dossiers through `archiveRecordIds`; 32 directed descriptive relationship links use the existing dossier Relationships panel. Celeste Morn and Solon Vane receive restrained public-safe dossier biographies from their established offices, without invented age or family history. The records create no CampaignState field, relationship-axis delta, NPC memory, scene, quest, mission, dispatch, event, choice, Chronicle mutation, new character, location, office, resource, route or save migration. The roster remains 134; the cumulative Archive is 1,111; save version remains 6. All history ends before Campaign Day 1 · Late Autumn · 06:00.

@@ -7,6 +7,11 @@
 
 **Read the complete 18-chapter novel:** [The full pre-game historical epic](./docs/source-documents/The_Black_Warrant_The_War_of_the_Crowns.md) · **Explore the cast:** [128 character dossiers](./CHARACTER_GUIDE.md) · **Explore the setting:** [the world gazetteer](./WORLD_GUIDE.md).
 
+## Absolute story boundary
+
+The historical story ends at **Campaign Day 1 · Late Autumn · 06:00**, when King Aldric III dies. The playable game begins at that exact boundary. No authored chapter, companion scene, scripted continuation or prewritten story dispatch continues after it. Existing campaign-scenario drafts whose premises require the vacant throne or other post-opening conditions remain preserved as non-canonical archive/design references only; they are not retimed into contradictory pre-death history and are not activated as post-opening story content. The player-driven game and its general simulation continue.
+
+
 ## The premise
 
 The continent inherited a dangerous lesson from the Forgotten First Empire. Elyrath fell, but its roads, depots, archives and hidden infrastructure survived. The victors divided the old empire's records and custodial responsibilities among rival powers so that no single ruler could rebuild its machinery. Over centuries, those practical safeguards became the legend of the Seven Seals.

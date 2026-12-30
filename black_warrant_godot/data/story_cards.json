@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "total": 1098,
+  "total": 1111,
   "cards": [
     {
       "id": 1,
@@ -13347,6 +13347,245 @@
       "entry": "THE VOICE AT THE MARGIN — ARVEN TALM\n\nThis retrospective biography deepens Arven Talm's private relationship with public speech and recognition. His bakehouse and parish-kitchen upbringing, the East Lantern Steps misunderstanding and his public correction remain the single established formative speech incident. The history does not repeat that incident as a second disturbance.\n\nArven's talent for reading aloud brought sincere satisfaction in helping overlooked requests be heard. It also gave him a private appetite for being the person who made a room listen. His development concerns the difference between a truthful statement and an assumed mandate: a household is not every household, a petition is not consent from a crowd, a lay reading is not doctrine and a public appeal cannot create relief stock.\n\nHis relationships with Abbess Celeste Morn and Arch-Prelate Solon Vane remain principled disagreements about finite relief capacity and ecclesiastical authority. Arven is not ordained, does not command a crowd or militia and does not speak for every parishioner. The record creates no Church law, uprising, doctrine, relief allocation or campaign event.",
       "entityIds": [
         "arven_talm"
+      ],
+      "locationIds": [],
+      "recordKind": "historical-biography",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1098",
+      "tier": "extended",
+      "title": "The Sea Does Not Read the Register — Seven Lives Beneath the Maritime Crown",
+      "type": "Historical Biography · Seven Existing Lives · Pre-Campaign Past-History Collection",
+      "keys": "The Sea Does Not Read the Register; Seven Lives Beneath the Maritime Crown; The Sounding That Acquired Two Witnesses; The Margin Kept by Two Hands; The Hull That Passed One Test; The Empty Berth Already in the Ledger; The Seal Above the Water; Sea-Empress Ysra Hald; High Admiral Hakon Strom; Eira Hald; Astrid Kelp-Eye; Freya Skarsdottir; Torbjorn Saltbeard; Jarl Haldor Skarn; hydrographic sounding; chart datum; tide; vessel draft; berth capacity; shipwright inspection; source provenance; maritime jurisdiction; historical biography; no campaign event",
+      "entry": "THE SEA DOES NOT READ THE REGISTER\nSEVEN LIVES BENEATH THE MARITIME CROWN · FIVE INTERLOCKING PAST-HISTORY CYCLES\n\nThis retrospective biographical collection extends existing Skeld histories without replacing Volume XXI, Volume XXIII, Freya's Volume LXX history, Haldor's Chapter 28, or Hakon's conditional campaign arcs. Its central question is how a truthful measurement can acquire a misleading meaning when copied without its conditions.\n\nThe five dossier-linked lives are Sea-Empress Ysra Hald, High Admiral Hakon Strom, Eira Hald, Shipwright-Matron Freya Skarsdottir and Jarl Haldor Skarn. Astrid Kelp-Eye and Torbjorn Saltbeard are included as historical supporting figures whose existing biographies remain in Volume XXIII; they are not new active runtime NPCs.\n\nI. THE SOUNDING THAT ACQUIRED TWO WITNESSES — A depth observation belongs to a particular position and water condition. A later copy of the same sounding is not an independent measurement. The history distinguishes an authentic source from the confidence added by repetition. It establishes no permanent channel change, safe route or ship loss.\n\nII. THE MARGIN KEPT BY TWO HANDS — Eira Hald and Astrid Kelp-Eye share a narrow documentary understanding: a copied observation must retain its provenance and must not be presented as fresh corroboration. This is a bounded professional pact, not a faction, command relationship or authority to alter the Admiralty's charts.\n\nIII. THE HULL THAT PASSED ONE TEST — Freya Skarsdottir's existing disagreement with Hakon Strom is read through the difference between a repair inspection and a promise about sailing readiness. The established vessel remains on the stocks until the next examination; no new launch, ship design or naval result is added.\n\nIV. THE EMPTY BERTH ALREADY IN THE LEDGER — Torbjorn Saltbeard's existing provisional-manifest error and the crew's lost paid day remain separate from the sounding record. Its connection is thematic: a complete ledger can still omit the condition that explains who paid for a decision.\n\nV. THE SEAL ABOVE THE WATER — Ysra Hald's historical responsibility is to distinguish original observations, copied records and later conclusions without converting correction into a spectacle of punishment. Haldor Skarn provides a constitutional parallel: local authority under the Articles is not silently absorbed into Admiralty command.\n\nThe histories are interconnected through professional obligations, record provenance and the unequal cost of institutional decisions. They do not imply that every character met, shared private documents or possessed the same information.\n\nRECORD STATUS\nRetrospective, pre-campaign biography and historical analysis only. No present-day scene, encounter, quest, mission, campaign event, dispatch, player choice, Chronicle mutation, relationship delta, NPC-memory injection, location, route, resource, office, fleet, troop, legal result, treaty or save-state change is created. No new runtime character is added. Save version remains 6.",
+      "entityIds": [
+        "ysra_hald",
+        "hakon_strom",
+        "eira_hald",
+        "freya_skarsdottir",
+        "haldor_skarn"
+      ],
+      "locationIds": [],
+      "recordKind": "historical-biography",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1099",
+      "tier": "extended",
+      "title": "The Ledger of Borrowed Voices — Six Lives Beneath Six Offices",
+      "type": "Historical Biography · Six Existing Lives · Pre-Campaign Past-History Collection",
+      "keys": "The Ledger of Borrowed Voices; Aveline Dorr; Halric Sorne; Kerran Vale; Chancellor Lady Mira Solen; High Justiciar Edwyn Marr; Provost Gideon of the River Ford; representation; petition; mandate; custody; provenance; registration; endorsement; consent; public administration; historical biography; pre-campaign",
+      "entry": "THE LEDGER OF BORROWED VOICES\nSIX LIVES BENEATH SIX OFFICES · FOUR INTERLOCKING PRE-CAMPAIGN HISTORIES\n\nThis retrospective collection indexes six existing characters through the institutional and human pressures that shape their work. It examines how a truthful record can still mislead when a qualification is lost, how a lawful process can remain difficult to access, and how representation can protect people while obscuring whether they authorized the speaker.\n\nAVELINE DORR — SPEAKER OF THE SEVEN HEARTHS\nHer history examines the difference between a petition and a mandate, anonymity and absence, and protecting a household from exposure without taking control of its account. She remains an independent community advocate, not a universal representative or rival sovereign.\n\nHALRIC SORNE — FIRST JUSTICIAR OF THE GARAMOV HIGH COURT\nHis history examines judicial independence, evidentiary limits and the material cost of delay. He retains independent jurisdiction; no sovereign may dictate his judgment, and his brother Orren's prior case remains separate.\n\nKERRAN VALE — THE IRON WRIT\nHis history examines physical custody, source dependence, copies and the limits of what a registrar can certify. He remains a custody examiner, not a judge, warrant issuer, intelligence chief or guard commander. The public account does not disclose private or unverified custody material.\n\nCHANCELLOR LADY MIRA SOLEN — IMPERIAL CHANCELLOR OF AVARRA\nHer history examines usable instructions, receipt and interpretation, documentary qualification and the danger of a technically accurate summary creating a misleading overall impression. Her existing chancery and Pass Council responsibilities remain unchanged.\n\nHIGH JUSTICIAR EDWYN MARR — SENIOR JURIST OF THE HIGH THRONE\nHis history examines registration versus endorsement, legal access and the authority a public register can lend to imperfect material. Registration does not certify every statement as true and does not predetermine a judicial result.\n\nPROVOST GIDEON OF THE RIVER FORD — SPEAKER OF THE MARCHER FREE TOWNS\nHis history examines observation, departure, relay and receipt, as well as the difference between attendance, consultation and a town's mandate. He cannot create League-wide consent or a compulsory common standard.\n\nFOUR HISTORICAL CYCLES\nI. THE NAMES UNDER THE FOLD — representation, anonymity, household consent and judicial remedy.\nII. THE COPY THAT WAS NOT A SECOND WITNESS — physical provenance, source dependence, custody and registration.\nIII. THE CONSENT THAT TRAVELLED WITHOUT ITS QUALIFICATION — chancery summaries, communication limits and local authorization.\nIV. THE SAME ERROR, SIX DIFFERENT COSTS — a comparative account of how institutional shorthand can conceal material qualifications without requiring a shared conspiracy.\n\nThe connections are thematic and institutional, not evidence that all six characters met, shared private records or possessed the same information. This player-facing abstract does not disclose private motives, sealed material or author-only interpretations from the full manuscript.\n\nRECORD STATUS\nPublic, read-only retrospective biography. No new character, present-day scene, encounter, quest, mission, dispatch, campaign event, player choice, Chronicle mutation, relationship delta, NPC-memory injection, location, route, resource, office, law, treaty, legal finding, force or save field is created. Character identities, primary Archive records, jurisdictions and player-contingent outcomes remain unchanged; save version remains 6.",
+      "entityIds": [
+        "aveline_dorr",
+        "halric_sorne",
+        "kerran_vale",
+        "mira_solen",
+        "edwyn_marr",
+        "gideon_marches"
+      ],
+      "locationIds": [],
+      "recordKind": "historical-biography",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1100",
+      "tier": "extended",
+      "title": "The Left Hand and the Second Signature — The Garamov Reckoning",
+      "type": "Historical Biography · Three Garamov Dossiers · Pre-Campaign Past-History Collection",
+      "keys": "The Left Hand and the Second Signature; The Garamov Reckoning; Provost Serad Veyl; Serella Garamov; Eldar Garamov; Toğrul Garamov; Bitterglass Custody Warden; the wrist that remained; public sentence; second signature; custody register; Elira Garamov; Bastian Harrow; historical biography; family injury; judicial punishment; private revenge; evidence gate; no campaign event",
+      "entry": "THE LEFT HAND AND THE SECOND SIGNATURE\nTHE GARAMOV RECKONING · THREE EXISTING FAMILY DOSSIERS · PRE-CAMPAIGN HISTORY\n\nThis retrospective record connects the occupation-era injury to Serella Garamov, the reopened High Court's sentence against Provost Serad Veyl, Elira Garamov's death in Bitterglass custody, and Toğrul Garamov's later private revenge against the Bitterglass Custody Warden. It is a historical account, not a new campaign event.\n\nI. THE WRIST THAT REMAINED — Serad Veyl fractured Serella's left wrist during occupation-era interrogation. The injury left lasting stiffness and practical costs in prolonged writing and cold-weather work. Serella adapted her methods without surrendering her independence, judgement or role in the House. Punishment did not restore the wrist, and neither brother may claim her forgiveness or approval on her behalf.\n\nII. THE PUBLIC SENTENCE — At Eldar's age twenty, after the recovery of Blackthorne Keep, Serad was captured alive, tried publicly in the reopened High Court and lawfully sentenced under the First Compact. The established method is now fixed: Serad's left hand was severed at the wrist, followed by beheading. Eldar personally carried out the court's sentence. The punishment was far more final than the injury that had prompted it; the exact calendar date and any further ritual remain unassigned. This judgment did not make Serad responsible for Elira's later death or for the separate Bitterglass custody chain.\n\nIII. THE SECOND SIGNATURE — Elira was killed by remaining Arveth loyalists during a Bitterglass custody transfer ordered by Bastian Harrow. The Custody Warden knowingly signed an irregular transfer and later certified a correction that made the sequence appear continuous. He did not physically kill Elira and did not witness her killing. His responsibility is the act of signing and certifying; his evidence cannot establish the final physical act, the exact transfer site or every link in the chain.\n\nIV. THE BLACK THORN'S REPRISAL — After Elira's death and before Campaign Day 1, Toğrul encountered the officer known in the surviving account as the Bitterglass Custody Warden. Toğrul inflicted a deliberate, sadistic and non-fatal assault, targeting the hand used for the custody signatures. The injury permanently impaired fine grip and reliable handwriting. The Warden survived and escaped back into Harrow's remaining protection. Toğrul's violence was private revenge, not a court sentence and not a reliable method of obtaining testimony. It does not prove that the Warden killed Elira.\n\nV. THE SEALED IDENTITY — The Warden's personal name remains withheld in this public Archive record. Player identification still requires the existing two-source check: two existing evidence fragments, an independently held Rimegard duty return and the player's authorization. The assault does not satisfy that gate, create a murder verdict or authenticate the fragmentary Field Names Ledger. The Warden remains alive in Rimegard at Campaign Day 1 and unresolved at the end of the Day-32 Ice-and-Blood Reckoning.\n\nThe histories distinguish public justice from private violence, physical injury from administrative complicity, command authority from a subordinate's signature, and a surviving record from proof of an unseen act. No present-day encounter, quest, mission, standalone campaign event, dispatch, player choice, relationship change, NPC memory or save-state mutation is created. The existing dossier and Royal Archive renderers expose this read-only history.",
+      "entityIds": [
+        "eldar_garamov",
+        "serella_garamov",
+        "togrul_garamov"
+      ],
+      "locationIds": [],
+      "recordKind": "historical-biography",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1101",
+      "tier": "extended",
+      "title": "The Weight That Six Men Measured — Six Lives Beneath One Engineering Ledger",
+      "type": "Historical Biography · Six Existing Dossiers · Pre-Campaign Interlinked Past-History Collection",
+      "keys": "The Weight That Six Men Measured; Korvin Varga; Edric Stoneward; Hadrik Stonehand; Harlan Wycliffe; Benedict Crownhall; Ysabet Marlowe; engineering; material condition; transport; payment; audit; professional interdependence",
+      "entry": "THE WEIGHT THAT SIX MEN MEASURED\nSIX EXISTING DOSSIERS · PRE-CAMPAIGN HISTORY\n\nA retrospective account of six different professional responsibilities intersecting over material condition, engineering qualification, transport capacity, payment and audit. The Load Under Rain distinguishes dry measurements from wet material; The Drawing With No Owner follows a provisional plan whose margin did not travel with its copy; The Five Ledgers separates inspection, movement, authorization and receipt; The Correction Without a Witness reveals how an attempt to protect an unnamed worker obscured a qualification. No evidence establishes theft or a common conspiracy. Korvin retains lawful Deep Reach authority; Edric retains Banner engineering; Hadrik retains specialist craft; Harlan retains quartermaster responsibility; Benedict's payment remit and Ysabet's financial audit remain distinct. This public Archive abstract creates no project, resource, location, starting relationship value, NPC memory, campaign event or save mutation. The full retrospective manuscript is Volume LXXIV.",
+      "entityIds": [
+        "korvin_varga",
+        "edric_stoneward",
+        "hadrik_stonehand",
+        "harlan_wycliffe",
+        "benedict_crownhall",
+        "ysabet_marlowe"
+      ],
+      "locationIds": [],
+      "recordKind": "historical-biography",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1102",
+      "tier": "extended",
+      "title": "The Names Beneath the Linen — Five Household Lives",
+      "type": "Historical Biography · Five Existing Dossiers · Pre-Campaign Interlinked Past-History Collection",
+      "keys": "The Names Beneath the Linen; Nella Reed; Mathias Wrenford; Serella Garamov; Ysabet Marlowe; Isolde Fenwick; household; linen; inventory; caregiving; records; dignity; medical boundary",
+      "entry": "THE NAMES BENEATH THE LINEN\nFIVE EXISTING DOSSIERS · PRE-CAMPAIGN HISTORY\n\nA household history about practical knowledge, records, care and recognition. The Cupboard That Did Not Balance separates items in use, repair and care from an apparent shortage; The Kindness Omitted follows a well-intentioned description that erased the worker who made a practical substitution; The Register and the Household distinguishes domestic records from dynastic and clinical authority; The Names Beneath the Linen corrects categories without inventing a perfect inventory. No theft is established. Nella receives no new office; Mathias remains a clerk; Serella's Dynastic Register, Ysabet's financial remit and Isolde Fenwick's household medical role remain distinct. Private motives are authorial history, not shared NPC knowledge. No new person, resource, scene or campaign event is introduced. The full retrospective manuscript is Volume LXXV.",
+      "entityIds": [
+        "nella_reed",
+        "mathias_wrenford",
+        "serella_garamov",
+        "ysabet_marlowe",
+        "isolde_fenwick"
+      ],
+      "locationIds": [],
+      "recordKind": "historical-biography",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1103",
+      "tier": "extended",
+      "title": "The Flag That Was Read Sideways — Six Banner Lives",
+      "type": "Historical Biography · Six Existing Dossiers · Pre-Campaign Interlinked Past-History Collection",
+      "keys": "The Flag That Was Read Sideways; Oswin Fletcher; Torren Reed; Brynn Calder; Tavian Rusk; Cedric Ravenshield; Roderic Vale; Black Banner; signal; reconnaissance; ranged readiness; cavalry; command; information fog",
+      "entry": "THE FLAG THAT WAS READ SIDEWAYS\nSIX EXISTING DOSSIERS · PRE-CAMPAIGN HISTORY\n\nA military communication history in which six officers remember different parts of an imperfect signal. The Flag in the Crosswind examines visibility and orientation; The Report That Arrived Whole distinguishes an intended signal from acknowledged receipt; The Friend Who Wrote the Limit traces an uncomfortable correction that protected an unnamed lower-ranked bearer from unjust blame; Six Memories, No Single Victor preserves six different interpretations. No traitor, new battle, casualty count or incompetent officer is invented. Cedric, Roderic, Oswin, Torren, Brynn and Tavian retain their established commands and offices. Banner and Domain-security strengths remain separate. The account changes no starting relationship value, NPC memory, readiness, dispatch or campaign outcome. The full retrospective manuscript is Volume LXXVI.",
+      "entityIds": [
+        "oswin_fletcher",
+        "torren_reed",
+        "brynn_calder",
+        "tavian_rusk",
+        "cedric_ravenshield",
+        "roderic_vale"
+      ],
+      "locationIds": [],
+      "recordKind": "historical-biography",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1104",
+      "tier": "extended",
+      "title": "The Letters That Never Became an Alliance — Six Heirs",
+      "type": "Historical Biography · Six Existing Dossiers · Pre-Campaign Correspondence Collection",
+      "keys": "The Letters That Never Became an Alliance; Amara Garam; Nadir Varkhan; Corin Avarenne; Saran Temur; Eira Hald; Orren Thornhart; heirs; correspondence; envy; succession; inherited expectations; no treaty",
+      "entry": "THE LETTERS THAT NEVER BECAME AN ALLIANCE\nSIX EXISTING HEIR DOSSIERS · PRE-CAMPAIGN HISTORY\n\nA comparison of separate pre-campaign correspondence concerning winter stores, imperial continuity, route qualification, seasonal movement, harbour readiness and land-side maintenance. The Question of Stores, The Route That Was Not a Promise, The Water That Was Not a Safe Harbour and The Letter That Was Never an Answer reveal ambition, envy and mutual misinterpretation without establishing a shared meeting or alliance. The surviving letters do not prove a treaty, betrothal, electoral promise, succession outcome or common faction. Each heir knows only correspondence credibly received. Existing parentage, titles and jurisdictions remain intact; no future decision is predetermined. The full authorial history is Volume LXXVII.",
+      "entityIds": [
+        "amara_garam",
+        "nadir_varkhan",
+        "corin_avarenne",
+        "saran_temur",
+        "eira_hald",
+        "orren_thornhart"
+      ],
+      "locationIds": [],
+      "recordKind": "historical-biography",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1105",
+      "tier": "extended",
+      "title": "The Seven Refusals — Seven Electoral Offices",
+      "type": "Historical Biography · Seven Existing Elector Dossiers · Pre-Campaign Institutional History",
+      "keys": "The Seven Refusals; Elsbeth Goldmere; Othmar Veyrmark; Oswin Ironholt; Cedric Ashbourne; Valric Thornwall; Aurelian IX; Lysa Quill; Seven Electors; electoral office; documentary qualification; mandate; institutional independence",
+      "entry": "THE SEVEN REFUSALS\nSEVEN EXISTING ELECTOR DOSSIERS · PRE-CAMPAIGN HISTORY\n\nA retrospective institutional history of a consultation over how petitions and submissions should be summarized. The Common Summary shows seven different authorities objecting to one defective document; The Seven Refusals distinguishes their independent reasons; The Silence That Was Not Assent examines an incomplete copy; The Refusal That Became a Reputation traces the false appearance of a coordinated bloc. The history establishes no vote, claimant endorsement, treaty, legal precedent, permanent faction or High Throne outcome. Four of seven Electors remain required for recognition. The seven officeholders retain their respective institutional jurisdictions and separate constituencies. The full manuscript is Volume LXXVIII.",
+      "entityIds": [
+        "elsbeth_goldmere",
+        "othmar_veyrmark",
+        "oswin_ironholt",
+        "cedric_ashbourne",
+        "valric_thornwall",
+        "aurelian_ix",
+        "lysa_quill"
+      ],
+      "locationIds": [],
+      "recordKind": "historical-biography",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1106",
+      "tier": "extended",
+      "title": "The Price of an Honest Invoice — Five Commercial Lives",
+      "type": "Historical Biography · Five Existing Dossiers · Pre-Campaign Commercial History",
+      "keys": "The Price of an Honest Invoice; Rellan Quist; Albrecht Silvermint; Mina Pell; Verena Bargewell; Dorrik Vask; commerce; credit; invoice; carrier; receipt; inspection; settlement; guild production",
+      "entry": "THE PRICE OF AN HONEST INVOICE\nFIVE EXISTING DOSSIERS · PRE-CAMPAIGN HISTORY\n\nA commercial history distinguishing financial authorization, accepted instruments, movement, receipt, inspection and final settlement. The Invoice That Was Honest, The Rope and the Receipt, The Credit That Looked Like a Promise and The Price of an Honest Invoice show how several correct records can create a misleading overall account when their scopes are collapsed. No theft, fraud finding, amount, new debt, company, route or common conspiracy is established. Rellan remains a broker, Albrecht a banker, Mina a merchant, Verena retains her guild remit and Dorrik remains guildmaster. No money, inventory, relationship score, campaign outcome or NPC memory changes. The complete retrospective manuscript is Volume LXXIX.",
+      "entityIds": [
+        "rellan_quist",
+        "albrecht_silvermint",
+        "mina_pell",
+        "verena_bargewell",
+        "dorrik_vask"
+      ],
+      "locationIds": [],
+      "recordKind": "historical-biography",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1107",
+      "tier": "extended",
+      "title": "The Man Who Counted the Doors — Five Lives at the Threshold",
+      "type": "Historical Biography · Five Existing Dossiers · Pre-Campaign Access History",
+      "keys": "The Man Who Counted the Doors; Maeron Dusk; Othric Pell; Beatrice Fenwick; Garran Holt; Lucien Veyne; access; protocol; audience; security; authority; reception",
+      "entry": "THE MAN WHO COUNTED THE DOORS\nFIVE EXISTING DOSSIERS · PRE-CAMPAIGN HISTORY\n\nA retrospective history of five separate responsibilities around admission, scheduling, precedence, household access and strategic interpretation. A prepared list is not an arrival; a gate entry is not an audience; a seat is not an endorsement; a key is not political permission. Maeron retains Crown Guard security, Othric the royal household schedule, Beatrice formal precedence, Garran Keep access and Lucien strategic synthesis. The accounts do not establish a conspiracy, a new visit or a political decision. The full authorial history is Volume LXXX.",
+      "entityIds": [
+        "maeron_dusk",
+        "othric_pell",
+        "beatrice_fenwick",
+        "garran_holt",
+        "lucien_veyne"
+      ],
+      "locationIds": [],
+      "recordKind": "historical-biography",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1108",
+      "tier": "extended",
+      "title": "The Faith That Had No Answer — Five Lives of Conviction and Care",
+      "type": "Historical Biography · Five Existing Dossiers · Pre-Campaign Faith and Relief History",
+      "keys": "The Faith That Had No Answer; Celeste Morn; Solon Vane; Aurelian IX; Arven Talm; Sela Fen; sanctuary; relief; charity; canonist; lay preacher; field surgeon; faith; medicine",
+      "entry": "THE FAITH THAT HAD NO ANSWER\nFIVE EXISTING DOSSIERS · PRE-CAMPAIGN HISTORY\n\nA retrospective account of institutional conviction and finite care. The Merciful Lantern Almoners distinguish requests from aid actually delivered; the Orthodox Lantern Wing distinguishes doctrine from medicine and law; Lumenhold’s ruler preserves constitutional independence; a lay preacher guards the limits of public language; and a field surgeon refuses to call scarcity or prayer a cure. No miracle, diagnosis, patient outcome, militia, Church bloc or Elector vote is established. Arven’s East Lantern Steps incident remains his single formative public-speech misunderstanding. Celeste and Solon’s dossier biographies are expanded from their established offices without invented ages or family histories. The full history is Volume LXXXI.",
+      "entityIds": [
+        "sister_celeste_morn",
+        "arch_prelate_solon",
+        "aurelian_ix",
+        "arven_talm",
+        "sela_fen"
+      ],
+      "locationIds": [],
+      "recordKind": "historical-biography",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1109",
+      "tier": "extended",
+      "title": "The Steward’s Winter — Six Lives Beneath the Season",
+      "type": "Historical Biography · Six Existing Dossiers · Pre-Campaign Labour and Winter History",
+      "keys": "The Steward’s Winter; Brennan Oakhart; Rowena Briar; Mara Venn; Rellan Quist; Verena Bargewell; Dorrik Vask; winter; labour; stewardship; production; freight; market; guild; safety",
+      "entry": "THE STEWARD’S WINTER\nSIX EXISTING DOSSIERS · PRE-CAMPAIGN HISTORY\n\nA retrospective study of winter burden across land stewardship, timber and charcoal production, market measurement, independent freight, carrier labour and guild output. The six histories ask who bears the work hidden by a seasonal plan without repeating the earlier Thornwald bank, kiln, grain-discrepancy or invoice histories. No theft, corruption, common project, new contract, debt, production figure, route or resource is established. The characters remain within their separate offices and jurisdictions; the account does not prove that all six met or exchanged information. The full authorial history is Volume LXXXII.",
+      "entityIds": [
+        "brennan_oakhart",
+        "rowena_briar",
+        "mara_venn",
+        "rellan_quist",
+        "verena_bargewell",
+        "dorrik_vask"
+      ],
+      "locationIds": [],
+      "recordKind": "historical-biography",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1110",
+      "tier": "extended",
+      "title": "The Unsent Assurance — Five Lives Around an Unreceived Letter",
+      "type": "Historical Biography · Five Existing Dossiers · Pre-Campaign Correspondence History",
+      "keys": "The Unsent Assurance; Helena of Veyrmark; Othmar; Ilyan Serat; Albrecht Silvermint; Vaelora Varkhan; diplomacy; neutrality; translation; draft; dispatch; credit; assurance; correspondence",
+      "entry": "THE UNSENT ASSURANCE\nFIVE EXISTING DOSSIERS · PRE-CAMPAIGN HISTORY\n\nA retrospective correspondence history centred on an unapproved draft that never entered dispatch. It distinguishes intended wording from authorised text, a clean copy from a sealed document, and preparation from delivery or receipt. The public account does not expose the unreceived wording or private motives. No treaty, alliance, credit promise, surety, electoral commitment or accepted assurance is established. Ilyan Serat is the comparative jurist and interpreter, distinct from Ilyan Sorell. Vaelora Varkhan receives no knowledge from an undispatched draft. The full authorial history is Volume LXXXIII.",
+      "entityIds": [
+        "helena_veyrmark",
+        "othmar_veyrmark",
+        "ilyan_serat",
+        "albrecht_silvermint",
+        "vaelora_varkhan"
       ],
       "locationIds": [],
       "recordKind": "historical-biography",

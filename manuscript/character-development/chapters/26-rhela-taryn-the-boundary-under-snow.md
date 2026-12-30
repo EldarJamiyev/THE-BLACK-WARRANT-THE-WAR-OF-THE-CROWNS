@@ -1,7 +1,10 @@
 # THE BOUNDARY UNDER SNOW
+
+> **Timeline boundary:** This material belongs before Campaign Day 1 · Late Autumn · 06:00, when King Aldric III dies and the game begins. Former post-opening Campaign Day numbers and runtime intervals are retired staging labels, not in-world dates. Preserve all scenes, alternatives, branches, material details and unresolved outcomes; do not invent dates or make a conditional branch established history.
+
 ## A character chapter for Rhela Taryn
 ### Third-person limited viewpoint: Rhela Taryn
-### Chronology: Campaign-period continuation after the Day 35 Ashen ultimatum; exact calendar date and Rhela's age at the hearing are not separately assigned
+### Chronology: Pre-Campaign Day 1, after the Ashen ultimatum and before the opening boundary; exact calendar date and Rhela's age at the hearing remain unassigned
 ### Continuity: Rhela is a 30-year-old Ordel customary-rights advocate based at Troutmarket. Her former intimate bond with Edran Sarven is genuine pre-campaign history, not a current affair, marriage, legal instrument or guaranteed reconciliation. She speaks only for petitioners who have authorized her and holds no judicial, military or cross-border authority. The story does not determine the player's Black Stair gate decision or create a new road, land right, office, treaty or political outcome.
 **Manuscript status:** Completed canon-bounded third-person-limited viewpoint chapter. It gives Rhela an independent local-rights arc and preserves the unresolved limits of her mandate and the people whose interests she does not represent.
 

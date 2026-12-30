@@ -1,6 +1,9 @@
 # Factional Conflict and Main-Storyline Expansion
 
-**Status:** Canon-bounded narrative architecture for the existing political registry, 13-polity world, 100-character cognitive cast and event-driven campaign. It strengthens faction motives, competing interests, regional agency and campaign causality. It does not decide the succession, start an unrecorded war, add a polity, rewrite the Garamov Compact or resolve player choices.
+> **Campaign Day 1 boundary:** This file's conditional post-opening campaign scenarios are preserved verbatim as non-canonical authorial archive/design reference only. King Aldric III's death at Campaign Day 1 ends the authored historical story and begins the game. None of these draft branches is treated as pre-Day-1 history, delivered as a post-opening authored scene, or dispatched by the live game. No content or possible branch is deleted; outcomes remain unresolved.
+
+
+**Status:** Canon-bounded authorial scenario archive for the existing political registry, 13-polity world and character cast. It preserves faction motives, competing interests, regional agency and campaign causality as reference material; no authored narrative from these proposals is delivered after Campaign Day 1.
 
 ## 1. Story principle
 

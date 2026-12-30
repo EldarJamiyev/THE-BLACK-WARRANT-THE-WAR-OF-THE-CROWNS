@@ -1,8 +1,11 @@
 # Expanded Main Storyline XIII — The Winter Ledger and the War of the Crowns
 
-**Status:** Canon-bounded, player-contingent campaign storyline expansion. This volume provides connected story engines, faction pressures, choice branches and consequence rules for the campaign that begins on Campaign Day 1 · Late Autumn · 06:00 (Dawn Watch). It does not decide the succession, name a secret master-conspirator, dictate the player's alliances or supply a fixed ending.
+> **Campaign Day 1 boundary:** This file's conditional post-opening campaign scenarios are preserved verbatim as non-canonical authorial archive/design reference only. King Aldric III's death at Campaign Day 1 ends the authored historical story and begins the game. None of these draft branches is treated as pre-Day-1 history, delivered as a post-opening authored scene, or dispatched by the live game. No content or possible branch is deleted; outcomes remain unresolved.
 
-The pre-game historical manuscript remains bounded by its established endpoint. The story proposals below are for the playable campaign after its opening state. They must be implemented through the existing campaign event, courier, logistics, NPC memory, relationship and political systems. They are not a second quest engine or parallel campaign-state model.
+
+**Status:** Canon-bounded authorial scenario archive. This volume preserves connected story engines, faction pressures, choice branches and consequence rules originally drafted for post-opening play. It does not decide the succession, name a secret master-conspirator, dictate the player's alliances or supply a fixed ending.
+
+The pre-game historical manuscript remains bounded by its established endpoint. The proposals below remain reference-only scenario design; they are not implemented as authored stories after the opening and must not be moved into the pre-game chronology as completed events. Their original implementation notes remain historical development context, not authorization for a post-opening story chain.
 
 ## 1. The governing narrative: one crisis, many causes
 

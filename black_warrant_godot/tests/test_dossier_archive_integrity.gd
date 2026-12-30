@@ -3,7 +3,7 @@ extends GutTest
 
 func test_roster_has_minimum_player_facing_identity() -> void:
 	assert_eq(Vault.characters.size(), 134)
-	assert_eq(Vault.story_cards.size(), 1098)
+	assert_eq(Vault.story_cards.size(), 1111)
 	var seen: Dictionary = {}
 	for ch_v: Variant in Vault.characters:
 		var ch: Dictionary = ch_v as Dictionary
@@ -55,6 +55,36 @@ func test_korvin_is_a_normal_roster_entry_with_his_approved_portrait() -> void:
 	assert_eq(str(korvin.get("role", "")), "engineer")
 	assert_eq(str(korvin.get("artPath", "")), "assets/art/characters/KORVIN VARGA — “THE FROST-LEDGER”.jpg")
 	assert_eq(str(korvin.get("primaryArchiveRecordId", "")), "ext_1016")
+
+func test_requested_character_portraits_are_integrated_into_existing_gameplay() -> void:
+	var expected: Dictionary = {
+		"corvin_garamov": {"artPath": "assets/art/characters/Lord Corvin Garamov, a collateral noble of House Garamov and private political petitioner who holds no formal office, epithet, or military command.jpg", "locationId": "rimegard"},
+		"bastian_harrow": {"artPath": "assets/art/characters/Bastian Harrow.jpg", "locationId": "rimegard"},
+		"brenna_wolfwalker": {"artPath": "assets/art/characters/Matriarch Brenna Wolfwalker.jpg", "locationId": "wolfcross"},
+		"aldous_barrowman": {"artPath": "assets/art/characters/Reeve Aldous Barrowman.jpg", "locationId": "whitebarrow"}
+	}
+	for id_v: Variant in expected.keys():
+		var character_id: String = str(id_v)
+		var spec: Dictionary = expected[id_v] as Dictionary
+		var character: Dictionary = Vault.characters_by_id.get(character_id, {}) as Dictionary
+		assert_false(character.is_empty(), "The portrait subject must exist in the canonical roster: %s" % character_id)
+		var art_path: String = str(spec.get("artPath", ""))
+		assert_eq(str(character.get("artPath", "")), art_path, "The dossier must use the supplied canonical portrait: %s" % character_id)
+		assert_true(FileAccess.file_exists(Vault.resolve_repo_asset(art_path)), "The canonical portrait file must be present: %s" % art_path)
+		var portrait: Texture2D = Vault.load_art_texture(art_path)
+		assert_true(portrait != null and portrait.get_width() > 0, "The existing gameplay portrait loader must load the image: %s" % character_id)
+		var location_id: String = str(spec.get("locationId", ""))
+		assert_eq(str(character.get("locationId", "")), location_id, "The character must remain accessible at the established location: %s" % character_id)
+		var settlement: Dictionary = Vault.settlements_by_id.get(location_id, {}) as Dictionary
+		assert_true((settlement.get("presentCharacters", []) as Array).has(character_id), "The location's present-notables registry must include %s." % character_id)
+		var physically_present: bool = false
+		for present_v: Variant in Vault.get_characters_at(location_id):
+			if str((present_v as Dictionary).get("id", "")) == character_id:
+				physically_present = true
+				break
+		assert_true(physically_present, "The in-game settlement inspector must be able to find %s." % character_id)
+	assert_false(bool(Vault.characters_by_id["corvin_garamov"].get("atBlackthorneDay1", false)), "Corvin must remain outside the Blackthorne Day-1 court-facing roster.")
+
 
 func test_repaired_character_records_match_their_named_subjects() -> void:
 	var expected: Dictionary = {
@@ -179,8 +209,8 @@ func test_all_profiles_are_explicitly_classified_by_biography_depth() -> void:
 		if str(ch.get("biographyStatus", "")) == "authored-development":
 			authored_development += 1
 	assert_eq(source_backed, 86)
-	assert_eq(identity_only, 6)
-	assert_eq(authored_development, 42)
+	assert_eq(identity_only, 4)
+	assert_eq(authored_development, 44)
 
 func test_dossier_back_navigation_preserves_origin_context() -> void:
 	var main_source: String = FileAccess.get_file_as_string("res://scripts/main_ui.gd")
@@ -547,46 +577,67 @@ func test_cassian_inquiry_requires_two_independent_verified_evidence_kinds_and_s
 	CampaignState.deserialize_state(backup)
 	CampaignState.speed = backup_speed
 
-func test_cassian_inquiry_dispatch_adds_only_selected_authenticated_sources() -> void:
+func test_cassian_evidence_gate_is_preserved_without_postopening_dispatch() -> void:
 	var backup: Dictionary = CampaignState.serialize_state()
 	var backup_speed: int = CampaignState.speed
-	CampaignState.campaign_day = 5
+	CampaignState.campaign_day = 1
 	CampaignState.speed = 1
-	CampaignState.cassian_inquiry = { "evidence": [], "offered_days": [] }
-	var captured: Dictionary = {}
-	var callback := func(dispatch: Dictionary) -> void:
-		captured["dispatch"] = dispatch.duplicate(true)
-	CampaignState.dispatch_offered.connect(callback)
-	CampaignState._check_frontier_dispatches()
-	CampaignState.dispatch_offered.disconnect(callback)
+	CampaignState.cassian_inquiry = {"evidence": [], "offered_days": []}
 	var chronicle_start: int = CampaignState.chronicle.size()
-	var first: Dictionary = captured.get("dispatch", {}) as Dictionary
-	assert_eq(str(first.get("id", "")), "sealed_commercial_inquiry")
-	var first_choices: Array = first.get("choices", []) as Array
-	assert_eq(first_choices.size(), 3)
-	var first_evidence_choice: Dictionary = first_choices[0] as Dictionary
-	var grain_treasury_before: int = CampaignState.treasury_sm
-	CampaignState.resolve_dispatch_choice(first_evidence_choice)
-	assert_eq(CampaignState.treasury_sm, grain_treasury_before - 12)
+	for day: int in [5, 8, 11]:
+		CampaignState.campaign_day = day
+		var captured: Array[Dictionary] = []
+		var callback := func(dispatch: Dictionary) -> void:
+			captured.append(dispatch.duplicate(true))
+		CampaignState.dispatch_offered.connect(callback)
+		CampaignState._check_frontier_dispatches()
+		CampaignState.dispatch_offered.disconnect(callback)
+		assert_eq(captured.size(), 0, "The former Day-%d inquiry trigger is retired after the Day-1 opening." % day)
+	CampaignState.campaign_day = 1
+	assert_true(CampaignState.record_cassian_evidence(
+		"factor_account_ledger",
+		CampaignState.CASSIAN_EVIDENCE_PROVENANCE["factor_account_ledger"],
+		0.80,
+		true
+	), "A correctly authenticated first source remains recordable.")
 	assert_eq(CampaignState.cassian_inquiry_evidence_count(), 1)
-	assert_false(CampaignState.has_cassian_inquiry_access())
-	CampaignState.campaign_day = 8
-	var second_capture: Dictionary = {}
-	var second_callback := func(dispatch: Dictionary) -> void:
-		second_capture["dispatch"] = dispatch.duplicate(true)
-	CampaignState.dispatch_offered.connect(second_callback)
-	CampaignState._check_frontier_dispatches()
-	CampaignState.dispatch_offered.disconnect(second_callback)
-	var second: Dictionary = second_capture.get("dispatch", {}) as Dictionary
-	assert_eq(str(second.get("id", "")), "sealed_commercial_inquiry")
-	var second_choices: Array = second.get("choices", []) as Array
-	assert_eq(second_choices.size(), 2, "Only the other evidence kind and deferral should remain.")
-	CampaignState.resolve_dispatch_choice(second_choices[0] as Dictionary)
-	assert_true(CampaignState.has_cassian_inquiry_access())
+	assert_false(CampaignState.has_cassian_inquiry_access(), "One source must not unlock confidential access.")
+	assert_false(CampaignState.record_cassian_evidence(
+		"factor_account_ledger",
+		CampaignState.CASSIAN_EVIDENCE_PROVENANCE["factor_account_ledger"],
+		0.80,
+		true
+	), "A duplicate source cannot count as independent corroboration.")
+	assert_false(CampaignState.record_cassian_evidence(
+		"carrier_correspondence_copy",
+		"forged provenance",
+		0.78,
+		true
+	), "A forged provenance string cannot unlock the second source.")
+	assert_true(CampaignState.record_cassian_evidence(
+		"carrier_correspondence_copy",
+		CampaignState.CASSIAN_EVIDENCE_PROVENANCE["carrier_correspondence_copy"],
+		0.78,
+		true
+	), "The independently authenticated second source remains recordable.")
+	assert_true(CampaignState.has_cassian_inquiry_access(), "Confidential access still requires two distinct authenticated sources.")
+	var summary: String = CampaignState.get_cassian_confidential_summary()
+	assert_true(summary.contains("4,200 SM"))
+	assert_false(summary.is_empty())
 	var new_chronicle_entries: Array = CampaignState.chronicle.slice(chronicle_start)
 	for entry_v: Variant in new_chronicle_entries:
-		var entry: String = str(entry_v).to_lower()
-		assert_false(entry.contains("cassian") or entry.contains("severic") or entry.contains("veiled court") or entry.contains("4,200"), "Private evidence must not be narrated into the public Chronicle.")
+		var public_chronicle: String = str(entry_v).to_lower()
+		for forbidden: String in ["cassian", "severic", "veiled court", "4,200"]:
+			assert_false(public_chronicle.contains(forbidden), "The private inquiry must not enter the public Chronicle: %s" % forbidden)
+	var snapshot: Dictionary = CampaignState.serialize_state()
+	assert_eq(int(snapshot.get("save_version", 0)), 6)
+	assert_true(CampaignState.deserialize_state(snapshot))
+	assert_true(CampaignState.has_cassian_inquiry_access(), "Both authenticated sources must survive save/load.")
+	# A stale legacy inquiry choice after opening must not create evidence or spend silver.
+	CampaignState.treasury_sm = 1000
+	CampaignState.resolve_dispatch_choice({"cassian_evidence": "carrier_correspondence_copy", "sm": -12})
+	assert_eq(CampaignState.treasury_sm, 1000)
+	assert_eq(CampaignState.cassian_inquiry_evidence_count(), 2)
 	CampaignState.deserialize_state(backup)
 	CampaignState.speed = backup_speed
 
@@ -637,82 +688,41 @@ func test_odran_severic_rivalry_card_is_public_safe_and_linked_to_both_dossiers(
 		var character: Dictionary = Vault.characters_by_id[cid] as Dictionary
 		assert_true((character.get("archiveRecordIds", []) as Array).has("ext_1059"), "The rivalry dossier must be linked from %s." % cid)
 
-func test_odran_severic_counter_watch_dispatch_records_choices_and_save_state() -> void:
+func test_odran_severic_counter_watch_is_archive_only_and_public_safe() -> void:
 	var backup: Dictionary = CampaignState.serialize_state()
 	var backup_speed: int = CampaignState.speed
-	var cases: Array = [
-		{"choice_index": 0, "response": "sealed_audit", "cost": 60, "trust": 2},
-		{"choice_index": 1, "response": "court_review", "cost": 25, "trust": 1},
-		{"choice_index": 2, "response": "hold_provisional", "cost": 0, "trust": 0}
-	]
-	for case_v: Variant in cases:
-		CampaignState.deserialize_state(backup)
-		CampaignState.campaign_day = 14
+	for day: int in [13, 14]:
+		CampaignState.campaign_day = day
 		CampaignState.speed = 1
-		CampaignState.treasury_sm = 1000
-		CampaignState.rivalry_state = {"response": "", "odran_nhal_response": ""}
-		var captured: Dictionary = {}
+		var captured: Array[Dictionary] = []
 		var callback := func(dispatch: Dictionary) -> void:
-			captured["dispatch"] = dispatch.duplicate(true)
+			captured.append(dispatch.duplicate(true))
 		CampaignState.dispatch_offered.connect(callback)
 		CampaignState._check_frontier_dispatches()
 		CampaignState.dispatch_offered.disconnect(callback)
-		var dispatch: Dictionary = captured.get("dispatch", {}) as Dictionary
-		assert_eq(str(dispatch.get("id", "")), "odran_nhal_counterwatch")
-		assert_eq(str(dispatch.get("subtitle", "")).begins_with("Campaign Day 14"), true)
-		var body: String = str(dispatch.get("body", "")).to_lower()
-		for forbidden: String in ["cassian", "4,200", "surety", "upper keep", "promissory"]:
-			assert_false(body.contains(forbidden), "The public counter-watch dispatch must not disclose the protected inquiry: %s" % forbidden)
-		var choices: Array = dispatch.get("choices", []) as Array
-		assert_eq(choices.size(), 3)
-		var chosen: Dictionary = choices[int(case_v["choice_index"])] as Dictionary
-		var treasury_before: int = CampaignState.treasury_sm
-		var grain_before: int = CampaignState.winter_grain_t
-		var banner_before: int = CampaignState.black_banner_active
-		var elector_before: int = CampaignState.electors_pledged
-		var readiness_before: int = CampaignState.watch_station_readiness
-		var trust_before: int = CampaignState.get_character_trust("odran_voss")
-		CampaignState.resolve_dispatch_choice(chosen)
-		assert_eq(str(CampaignState.rivalry_state.get("odran_nhal_response", "")), str(case_v["response"]))
-		assert_eq(CampaignState.treasury_sm, treasury_before - int(case_v["cost"]))
-		assert_eq(CampaignState.get_character_trust("odran_voss"), mini(100, trust_before + int(case_v["trust"])))
-		assert_eq(CampaignState.winter_grain_t, grain_before, "Counter-Watch must not alter grain stock.")
-		assert_eq(CampaignState.black_banner_active, banner_before, "Counter-Watch must not create or remove troops.")
-		assert_eq(CampaignState.electors_pledged, elector_before, "Counter-Watch must not alter succession standing.")
-		assert_eq(CampaignState.watch_station_readiness, readiness_before, "A provenance review is not a military readiness upgrade.")
-		var public_chronicle: String = str(CampaignState.chronicle.front()).to_lower()
-		for forbidden: String in ["cassian", "4,200", "surety", "upper keep", "promissory"]:
-			assert_false(public_chronicle.contains(forbidden), "The public Chronicle must not expose the protected inquiry: %s" % forbidden)
-		var snapshot: Dictionary = CampaignState.serialize_state()
-		assert_eq(int(snapshot.get("save_version", 0)), 6, "The additive rivalry state must not force a save-version migration.")
-		assert_true(CampaignState.deserialize_state(snapshot))
-		assert_eq(str(CampaignState.rivalry_state.get("odran_nhal_response", "")), str(case_v["response"]), "The chosen path must survive save/load.")
-		var odran: Dictionary = Vault.characters_by_id["odran_voss"] as Dictionary
-		var reply: String = CampaignState.generate_offline_parley_reply(odran, "Explain the long rivalry with Severic Nhal", "odran_nhal_rivalry").to_lower()
-		assert_true(reply.contains("severic") or reply.contains("odran"), "Odran's parley must acknowledge the rivalry.")
-		for forbidden: String in ["cassian", "4,200", "surety", "upper keep", "promissory"]:
-			assert_false(reply.contains(forbidden), "Odran's public parley must not reveal the protected Cassian file: %s" % forbidden)
-	var forged: Dictionary = CampaignState.serialize_state()
-	var forged_rivalry: Dictionary = (forged.get("rivalry_state", {}) as Dictionary).duplicate(true)
-	forged_rivalry["odran_nhal_response"] = "cassian_unlock"
-	forged["rivalry_state"] = forged_rivalry
-	assert_true(CampaignState.deserialize_state(forged))
-	assert_eq(str(CampaignState.rivalry_state.get("odran_nhal_response", "")), "", "Unknown rivalry states must not become secret-access shortcuts.")
-	CampaignState.deserialize_state(backup)
-	CampaignState.campaign_day = 14
-	CampaignState.treasury_sm = 10
-	CampaignState.speed = 1
+		assert_eq(captured.size(), 0, "The former Day-%d Iron Trinity/Counter-Watch trigger is retired." % day)
+	CampaignState.campaign_day = 1
+	CampaignState.treasury_sm = 1000
 	CampaignState.rivalry_state = {"response": "", "odran_nhal_response": ""}
-	var poor_capture: Dictionary = {}
-	var poor_callback := func(dispatch: Dictionary) -> void:
-		poor_capture["dispatch"] = dispatch.duplicate(true)
-	CampaignState.dispatch_offered.connect(poor_callback)
-	CampaignState._check_frontier_dispatches()
-	CampaignState.dispatch_offered.disconnect(poor_callback)
-	var poor_dispatch: Dictionary = poor_capture.get("dispatch", {}) as Dictionary
-	var poor_choices: Array = poor_dispatch.get("choices", []) as Array
-	assert_eq(poor_choices.size(), 1, "A treasury unable to meet either fee must only be offered the no-cost provisional route.")
-	assert_eq(str((poor_choices[0] as Dictionary).get("odran_nhal_choice", "")), "hold_provisional")
+	var trust_before: int = CampaignState.get_character_trust("odran_voss")
+	CampaignState.resolve_dispatch_choice({
+		"odran_nhal_choice": "sealed_audit",
+		"sm": -60,
+		"trust_character": "odran_voss",
+		"trust_delta": 2
+	})
+	assert_eq(str(CampaignState.rivalry_state.get("odran_nhal_response", "")), "")
+	assert_eq(CampaignState.treasury_sm, 1000, "A stale Counter-Watch choice cannot spend silver.")
+	assert_eq(CampaignState.get_character_trust("odran_voss"), trust_before, "A stale story choice cannot alter directed trust.")
+	assert_eq(int(CampaignState.serialize_state().get("save_version", 0)), 6, "No save-schema bump is required.")
+	var snapshot: Dictionary = CampaignState.serialize_state()
+	assert_true(CampaignState.deserialize_state(snapshot))
+	assert_eq(str(CampaignState.rivalry_state.get("odran_nhal_response", "")), "")
+	var odran: Dictionary = Vault.characters_by_id["odran_voss"] as Dictionary
+	var reply: String = CampaignState.generate_offline_parley_reply(odran, "Explain the long rivalry with Severic Nhal", "odran_nhal_rivalry").to_lower()
+	assert_true(reply.contains("severic") or reply.contains("odran"), "Odran's public parley must retain his existing rivalry context.")
+	for forbidden: String in ["cassian", "4,200", "surety", "upper keep", "promissory"]:
+		assert_false(reply.contains(forbidden), "Odran's public parley must not reveal the protected Cassian file: %s" % forbidden)
 	CampaignState.deserialize_state(backup)
 	CampaignState.speed = backup_speed
 
@@ -795,3 +805,34 @@ func test_unsettled_accounts_historical_collection_links_all_ten_dossiers() -> v
 	var rhela: Dictionary = Vault.characters_by_id.get("rhela_taryn", {}) as Dictionary
 	assert_eq(str(rhela.get("biographyStatus", "")), "source-backed")
 	assert_true(str(rhela.get("biography", "")).contains("Troutmarket"), "Rhela's dossier must expose her existing source-backed biography.")
+
+
+func test_ledger_of_borrowed_voices_archive_record_links_six_existing_dossiers() -> void:
+	var expected: Array[String] = [
+		"aveline_dorr", "halric_sorne", "kerran_vale", "mira_solen", "edwyn_marr", "gideon_marches"
+	]
+	var found: bool = false
+	for card_v: Variant in Vault.story_cards:
+		var card: Dictionary = card_v as Dictionary
+		if str(card.get("id", "")) != "ext_1099":
+			continue
+		found = true
+		assert_eq(str(card.get("recordKind", "")), "historical-biography")
+		assert_eq(str(card.get("visibility", "")), "public")
+		assert_true(str(card.get("type", "")).to_lower().contains("historical"))
+		assert_eq(card.get("entityIds", []), expected)
+		assert_false(card.has("stages"), "Volume LXXII must not become a campaign chain.")
+		assert_false(card.has("choices"), "Volume LXXII must not add player choices.")
+		assert_false(card.has("dispatch"), "Volume LXXII must not add dispatches.")
+		var entry: String = str(card.get("entry", ""))
+		assert_true(entry.contains("THE LEDGER OF BORROWED VOICES"))
+		assert_false(entry.to_lower().contains("private working copy"), "Private custody material must not leak into the public Archive abstract.")
+		assert_false(entry.to_lower().contains("secret alliance"), "The private Mira–Gideon history must not leak into the public Archive abstract.")
+		assert_true(entry.contains("No new character"))
+	assert_true(found, "Volume LXXII must have one public, read-only Royal Archive record.")
+	assert_eq(Vault.characters.size(), 134, "Volume LXXII must preserve the existing canonical roster.")
+	for character_id: String in expected:
+		assert_true(Vault.characters_by_id.has(character_id), "Existing dossier must remain: %s" % character_id)
+		var character: Dictionary = Vault.characters_by_id[character_id] as Dictionary
+		assert_true((character.get("archiveRecordIds", []) as Array).has("ext_1099"), "%s must expose Volume LXXII in its dossier." % character_id)
+		assert_false(str(character.get("primaryArchiveRecordId", "")).is_empty(), "Existing primary Archive identity must remain unchanged: %s" % character_id)

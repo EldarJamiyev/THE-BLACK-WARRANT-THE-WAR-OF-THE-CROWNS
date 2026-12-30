@@ -1,7 +1,10 @@
 # Expanded Character Story Cycle XV — The House That Must Answer
 
+> **Campaign Day 1 boundary:** This file's conditional post-opening campaign scenarios are preserved verbatim as non-canonical authorial archive/design reference only. King Aldric III's death at Campaign Day 1 ends the authored historical story and begins the game. None of these draft branches is treated as pre-Day-1 history, delivered as a post-opening authored scene, or dispatched by the live game. No content or possible branch is deleted; outcomes remain unresolved.
+
+
 **Coverage:** 17 identity paths in House Garamov, the Black Banner and the household circle.  
-**Status:** Original, player-contingent campaign scene drafts. These are new story possibilities, not pre-existing history, fixed outcomes or a second quest system. A scene becomes campaign history only when the existing event system records its actual trigger, authorized choice, knowledge route, state change and aftermath.
+**Status:** Original player-contingent campaign-scene drafts retained as non-canonical authorial archive/design reference; no scene is delivered after Campaign Day 1. These are new story possibilities, not pre-existing history, fixed outcomes or a second quest system. A scene becomes campaign history only when the existing event system records its actual trigger, authorized choice, knowledge route, state change and aftermath.
 
 ## The cycle: The names beneath the winter account
 

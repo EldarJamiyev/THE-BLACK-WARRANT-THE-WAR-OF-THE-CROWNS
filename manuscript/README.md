@@ -240,6 +240,11 @@ Every listed inspiration must be translated into original thematic material. Do 
 
 Keep the full theme inventory in the biographical register active across the complete life narrative. Themes must arise from credible events and choices, not from decorative keyword insertion. In particular, paranoia and cynicism remain zero; vigilance is evidence-based. Captivity must not be invented as Eldar's personal experience; Elira’s separately established captivity in the Bitterglass network does not make Eldar a captive. The Graveglass confession remains incomplete, and an allegation of poison is not proof of a completed plot.
 
+## Absolute narrative cutoff
+
+The historical story ends at Campaign Day 1 · Late Autumn · 06:00, with King Aldric III's death; the game starts immediately afterward. No authored historical scene or narrative continuation occurs after this boundary. Preserve every manuscript, companion scene, character, branch and unresolved detail. Reclassify runtime day labels where a pre-opening chronology is supported; where a scenario depends on Aldric's death or the post-opening game state, retain the complete material as non-canonical authorial reference only rather than inventing a contradictory earlier event. Nothing is deleted or forced into a fixed outcome.
+
+
 ## Mandatory continuity guardrails
 
 - Roderan Garamov, the common-born Lord Marshal of the Frost-Vanguard, is publicly executed on King Arveth II’s order when Eldar is fifteen, under a violated truce at Frostgate Outer Hall. Do not restore the superseded winter-illness death.

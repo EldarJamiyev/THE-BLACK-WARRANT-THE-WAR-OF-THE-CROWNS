@@ -1,5 +1,8 @@
 # House Garamov — Family Legacy Integration
 
+> **Campaign Day 1 boundary:** This file's conditional post-opening campaign scenarios are preserved verbatim as non-canonical authorial archive/design reference only. King Aldric III's death at Campaign Day 1 ends the authored historical story and begins the game. None of these draft branches is treated as pre-Day-1 history, delivered as a post-opening authored scene, or dispatched by the live game. No content or possible branch is deleted; outcomes remain unresolved.
+
+
 **Status:** Canon-preserving literary and gameplay integration.  
 **Authority:** `ELDAR_GARAMOV_CANON.md`, `docs/GARAMOV_SECOND_FOUNDING_CANON.md`, the historical biography and the character records named below remain controlling.  
 **Purpose:** Give each established family member a distinct story function, private tension and playable legacy without inventing missing genealogy, offices, deaths or campaign outcomes.
@@ -55,13 +58,13 @@ The companion scene [The Names at the Hearth](../manuscript/eldar-garamov/compan
 
 The family-tree inspector now carries fuller, evidence-bounded service and legacy summaries for Roderan and Elira. Their official uploaded portraits appear in the genealogy thumbnails and read-only historical dossiers; live-parley remains disabled because neither parent is a living Campaign Day 1 NPC. Literary profiles and journey references make both parents available as historical characters for authoring and reference without creating autonomous Day-1 NPCs. Maelor’s official portrait is attached to his existing historical archive dossier in the lore library; he is not inserted into the later family tree because the Maelor-to-Vane genealogy remains unproven.
 
-The optional three-stage **The Names at the Hearth** campaign arc uses the existing authored dynastic-event system and Serella's registered character identity:
+The optional three-stage **The Names at the Hearth** story remains conditional pre-opening material and uses Serella's registered character identity; its former authored dynastic-event runtime trigger is retired after Campaign Day 1:
 
 1. Separate family memory, military service and public constitutional record.
 2. Review the existing Field Names Ledger fragments with provenance boundaries intact.
 3. Decide how the family legacy is carried into the public Chronicle, the existing Academy's teaching material or a private household memorial.
 
-Each stage has three choices, branch-specific follow-up prerequisites and the existing persistent NPC-consequence and Chronicle pipeline. It creates no new character, office, settlement, map node, troop, resource pool, succession right or fixed campaign outcome. Its first stage becomes eligible on Campaign Day 180; later stages remain gated by the player's prior choice and the minimum-day schedule.
+Each stage retains three choices and branch-specific follow-up prerequisites as pre-opening conditional story architecture. It creates no new character, office, settlement, map node, troop, resource pool or succession right. The former Campaign Day-180 trigger and minimum-day schedule are retired; no post-opening story dispatch or player-choice memory is created.
 
 ## 6. Completion standard
 

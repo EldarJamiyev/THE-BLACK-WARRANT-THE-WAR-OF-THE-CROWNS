@@ -1,10 +1,11 @@
 # LII — THE WAR OF THE BLACK STAIR
-## Mahir Qadren and Lord Lucien Veyne — The Battle of Minds
+
+> **Campaign Day 1 boundary:** The historical story ends at Campaign Day 1 · Late Autumn · 06:00, when King Aldric III dies and the game begins. This conditional story/design material is preserved in full as an authorial archive, not established in-world history. Former post-opening Campaign Day numbers and runtime intervals are retired; no scene, branch or choice from this volume is narrated, unlocked or resolved as authored story after Day 1. Do not invent a pre-opening occurrence or make an unchosen branch canon. The game continues through player-directed simulation.## Mahir Qadren and Lord Lucien Veyne — The Battle of Minds
 
 **Manuscript type:** Six-stage, player-contingent imperial–constitutional campaign rivalry and Godot gameplay companion  
-**Chronology:** First dispatch earliest Campaign Day 60, after the seven-stage Halvar Reckoning is resolved; later stages become eligible no earlier than nine campaign days after the player's preceding choice  
+**Chronology:** All six stages are pre-Campaign Day 1 story material. The former Day-60 unlock and nine-campaign-day intervals are retired runtime labels; preserve their authored order, costs and unresolved war outcome.  
 **Viewpoint:** Alternating third-person limited scenes; Darius and Eldar are understood through their words, orders and observable decisions, never private thoughts unavailable to the current viewpoint  
-**Runtime integration:** CampaignState.black_stair_rivalry, six standard campaign dispatches, Chronicle, existing Archive and v6 save system  
+**Former runtime integration:** CampaignState.black_stair_rivalry and its save state remain migration-compatible but this authored chain is no longer dispatched after the Campaign Day 1 opening.  
 **Status:** Conditional architecture. A stage becomes campaign history only when its dispatch is offered and the player resolves a valid choice. No final battle, treaty, military victory, surrender or peace is prewritten.
 
 ---

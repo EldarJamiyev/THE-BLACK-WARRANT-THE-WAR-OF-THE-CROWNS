@@ -1,10 +1,11 @@
 # LX — The Weight of One More Cart
-## The Black Stair after the ultimatum: twelve people, one chain of costs
+
+> **Campaign Day 1 boundary:** The historical story ends at Campaign Day 1 · Late Autumn · 06:00, when King Aldric III dies and the game begins. This conditional story/design material is preserved in full as an authorial archive, not established in-world history. Former post-opening Campaign Day numbers and runtime intervals are retired; no scene, branch or choice from this volume is narrated, unlocked or resolved as authored story after Day 1. Do not invent a pre-opening occurrence or make an unchosen branch canon. The game continues through player-directed simulation.## The Black Stair after the ultimatum: twelve people, one chain of costs
 
 **Form:** Interlocking campaign architecture and author-facing continuity manuscript.  
-**Chronology:** The Day 35 Ashen ultimatum is an established historical anchor. The original six-stage Black Stair campaign remains Day 60–105. This continuation begins no earlier than Day 112 and is offered through the existing campaign clock and location gates.  
+**Chronology:** The Ashen ultimatum and all twelve Black Stair stages are retained as pre-Campaign Day 1 narrative material. Former Day-35, Day-60–105 and Day-112–147 labels are retired staging dates; preserve sequence and choice dependencies without assigning exact historical dates.  
 **Viewpoint policy:** The campaign uses the existing player-facing dispatch and each character's bounded parley. This volume does not claim that one character witnesses every event or possesses the private knowledge of another.  
-**Status:** New, conditional story material. No branch outcome is canonically fixed.
+**Status:** Preserved conditional story/design archive only. No branch outcome is fixed or delivered after Campaign Day 1.
 
 ---
 
@@ -18,9 +19,9 @@ The cart does not move.
 
 That is the opening truth of this volume: a political command can be valid while the operation imagined by its author remains physically undefined. “Open the Black Stair” is not a load rating, a bridge inspection, a weather forecast, a supply contract, a muster or a legal writ. The crisis persists because each office can answer only the question it actually owns.
 
-The original Day 35 ultimatum is not rewritten, its deadline is not moved, and no invasion is presumed to have begun at this point in the continuation. The six original Black Stair decisions remain intact. Their final sovereign choice remains binding. This volume follows the paperwork, people and material obligations that exist after that decision.
+The established Ashen ultimatum is not rewritten, its deadline is not moved, and no invasion is presumed to have begun at this point in the sequence. The six original Black Stair stages and their branch dependencies remain intact. This volume preserves the paperwork, people and material-obligation alternatives authored around those stages. It is not converted into established pre-opening history, and no branch is selected by this reclassification.
 
-## I. The first return — Blackthorne Keep, no earlier than Day 112
+## I. The first return — Blackthorne Keep, pre-opening follow-through
 
 The Blackthorne table is not a war room in the theatrical sense. It is an accounting surface that has been cleared of a broken wax seal, a damp glove and the small metal file Tristan uses on a shoe. No one has brought a complete map because the next question is not where the army should go. It is which record has been mistaken for another.
 
@@ -82,7 +83,7 @@ Seraphine Varkhan turns the northern map face down. On the reverse of the table 
 
 The empire can coordinate orders, set standards and require a named office to answer for a failure. That is real power. It cannot use an order to make an unpaid carrier appear, restore fodder that has been consumed or make a garrison's existing obligation disappear without naming who will bear the delay. Seraphine asks the court to state which obligation waits, which office accepts the liability and whether the proposed transport is actually available.
 
-Nadir carries the Day 35 ultimatum. Its wording did not define whether “open” meant a messenger, a civilian carrier, a pack train, infantry, ordinary wagons or siege transport. Those loads are not interchangeable. Nadir may attach an engineering and muster appendix, request a revised mandate with a defined operational meaning, or retain the original wording while recording its assumptions. A request for clarification does not amend an order until the competent authority issues the revision. An appendix is not an appropriation. A prince's signature is not a supply train.
+Nadir carries the Ashen ultimatum. Its wording did not define whether “open” meant a messenger, a civilian carrier, a pack train, infantry, ordinary wagons or siege transport. Those loads are not interchangeable. Nadir may attach an engineering and muster appendix, request a revised mandate with a defined operational meaning, or retain the original wording while recording its assumptions. A request for clarification does not amend an order until the competent authority issues the revision. An appendix is not an appropriation. A prince's signature is not a supply train.
 
 Darius remains a serious strategic actor. His case for coordination has genuine force; the danger is that central power can demand performance without creating the local capacity to perform it. Seraphine's restraint is therefore not a secret rebellion or a guarantee that she will always be correct. It is an attempt to make the cost visible before the court spends obligations that already belong to someone.
 
@@ -115,7 +116,7 @@ These axes are not a hidden numerical personality system. Each character has a p
 
 ## Material and information invariants
 
-1. **Time:** The Day 35 ultimatum remains Day 35. The original stages remain Day 60, 69, 78, 87, 96 and 105. New follow-through begins at Day 112 and advances in seven-day intervals. The player must be at the specified existing location for stages 6–11.
+1. **Time:** All twelve stages belong before Campaign Day 1. Former Day-35, Day-60/69/78/87/96/105 and Day-112–147 labels and seven-day intervals are retired runtime staging values, not canonical dates. Preserve stage order, location sequence and branch prerequisites without adding exact historical dates.
 2. **Weather and physics:** A road report is local to a named segment, date, weather and load. Drainage, retaining work, bridge condition, gradient, turning space and maintenance remain separate engineering questions. Snow or thaw can delay work; neither is a convenient cure.
 3. **Animals:** Tristan's work concerns the household mounts. Feed, water, shoeing, hoof condition, rest and recovery remain real. Harlan's military transport/remount records stay separate. No choice transfers an animal or makes an unfit horse available.
 4. **Medicine:** Isolde's household records remain distinct from Elowen's Banner medical establishment. A referral is not a new billet, stockpile, diagnosis, cure or patient outcome. Red Thaw history does not supply an unsupported disease name or treatment.

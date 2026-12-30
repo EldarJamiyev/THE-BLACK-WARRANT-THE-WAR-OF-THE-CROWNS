@@ -54,6 +54,21 @@ jobs:
       - name: Run Volume LXX Historical Biographies GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_volume_lxx_historical_biographies.gd -gexit
+      - name: Run Volume LXXI Maritime History GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_volume_lxxi_maritime_history.gd -gexit
+      - name: Run Volume LXXII Borrowed Voices GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_volume_lxxii_borrowed_voices.gd -gexit
+      - name: Run Volume LXXIII Garamov Reckoning GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_volume_lxxiii_garamov_reckoning.gd -gexit
+      - name: Run Volumes LXXIV–LXXIX Relationship History GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_relationship_history_volumes_lxxiv_lxxix.gd -gexit
+      - name: Run Volumes LXXX–LXXXIII Relationship History GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_relationship_history_volumes_lxxx_lxxxiii.gd -gexit
       - name: Run Six-Character Winter Ledger GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_six_character_winter_ledger.gd -gexit
@@ -81,6 +96,9 @@ jobs:
       - name: Run Eighth Measure GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_eighth_measure.gd -gexit
+      - name: Run Campaign Day 1 Story Boundary GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_campaign_day_one_story_boundary.gd -gexit
       - name: Run Halvar Reckoning GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_halvar_reckoning.gd -gexit

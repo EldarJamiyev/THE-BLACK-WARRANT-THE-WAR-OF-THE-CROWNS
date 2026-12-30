@@ -386,6 +386,7 @@ func _record_classification(card: Dictionary) -> String:
 	if declared == "survey-or-place-register": return "Survey or place register"
 	if declared == "curated-person-record": return "Curated person record"
 	if declared == "historical-account": return "Historical account"
+	if declared == "historical-biography": return "Historical biography"
 	if declared == "institutional-reference": return "Institutional reference"
 	return "Catalogue reference"
 
@@ -401,6 +402,8 @@ func _record_provenance_note(card: Dictionary) -> String:
 		return "Curated character reference. Public facts, private knowledge and unresolved matters remain separated by the character's information access."
 	if declared == "historical-account":
 		return "Historical account or event reference. Its own stated source, date and limitations govern what can be treated as established."
+	if declared == "historical-biography":
+		return "Retrospective character biography. The record is historical context, not a new campaign event or automatic NPC memory; private knowledge still requires a credible path."
 	return "Catalogue reference. Authentication and in-world document status are not asserted unless stated in the entry."
 
 func _export_chronicle_md() -> void:

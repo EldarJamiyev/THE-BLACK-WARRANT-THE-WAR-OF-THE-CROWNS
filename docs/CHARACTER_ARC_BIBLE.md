@@ -1,5 +1,8 @@
 # Character Arc Bible — The Black Warrant
 
+
+> **Campaign Day 1 boundary:** King Aldric III's death at Campaign Day 1 · Late Autumn · 06:00 ends authored historical story and begins play. All campaign-arc timelines and runtime notes below are legacy implementation/design references unless an event is independently established before the opening. Preserve all arcs and branches; no authored story or stale choice is dispatched/resolved after Day 1. The live player-directed simulation continues.
+
 **Status:** Living narrative architecture. Established anchors are separated from development targets. A proposed arc beat is not a canon event until written, source-reconciled and accepted into the chronology.
 
 ## Shared character contract
@@ -57,7 +60,7 @@ A coherent arc may involve growth, deterioration, hardening, reconciliation, ren
 
 **Never:** reduce Toğrul’s loyalty to Eldar below 100/100; transfer that loyalty to another person; grant inherent command authority; include him in the 1,000 sworn Black Banner or 700 permanent Domain-security personnel; alter the established succession order; make him superior to Eldar’s singular overall peak-human standing; introduce supernatural strength, immunity, unsupported casualty counts, hidden family betrayals or additional unapproved historical battles. The approved Toğrul–Kael events are the explicit canonical additions and are bounded by the shared-history register.
 
-**Second expansion — The Man Beyond the Black Thorn:** The companion journey at [Volume XXXVI](../manuscript/character-development/expanded-journeys/36-the-man-beyond-the-black-thorn.md) develops ordinary family life, Toğrul's intimidation costs, private mountain fieldcraft, practical work with Hadrik, separate disagreements with Serella and Aliya, and non-combat depth in his chosen brotherhood with Kael. Its Darian and witness-consequence stories are campaign-contingent, not pre-existing memories. It does not change his 100/100 directed loyalty, title, office, command boundary, physical profile, troop accounting or any of the six registered sacrifices.
+**Second expansion — The Man Beyond the Black Thorn:** The companion journey at [Volume XXXVI](../manuscript/character-development/expanded-journeys/36-the-man-beyond-the-black-thorn.md) develops ordinary family life, Toğrul's intimidation costs, private mountain fieldcraft, practical work with Hadrik, separate disagreements with Serella and Aliya, and non-combat depth in his chosen brotherhood with Kael. Its Darian and witness-consequence stories remain pre-opening conditional material, not pre-existing memories or post-opening campaign events. It does not change his 100/100 directed loyalty, title, office, command boundary, physical profile, troop accounting or any of the six registered sacrifices.
 
 ### Cassian Garamov — The Man Between Affection and Leverage
 **Established anchors:** Eldar’s cousin; genuine early family relationship; later compromise involving Veiled Court influence and coercive surety-debt pressure connected to Severic Nhal; concealed information subject to evidence/exposure rules.
@@ -256,7 +259,7 @@ With the completion of **Chapter 04 (`manuscript/character-development/chapters/
 
 **Creditor and factor distinction — binding continuity:** The four promissory instruments are four notes, not four separate named creditors; Nhal acquired the instruments at face value. The first two amount to 2,100 SM and reach scheduled presentation within thirty days of his pre-campaign notice unless extended; the full four-note obligation remains 4,200 SM. Factor Hollen is the Rimegate wool buyer whose clearing-paper offer failed to provide hard silver against the forty-two bales. Factor Merrin's Blackfen clearing-house liquidity crisis is a separate commercial risk: Cassian warned the July council, helping save 12,000 SM and protect the existing 1,900-tonne reserve. Merrin is not established as Nhal's agent or as a creditor in Cassian's surety. These roles must never be collapsed into a fictitious four-creditor conspiracy.
 
-**Live campaign implementation:** black_warrant_godot/scripts/campaign_state.gd offers the existing Day 5/8/11 private inquiry and requires the separately authenticated merchant-factor ledger and carrier correspondence copy. Only after both are recorded can the confidential Archive entry ext_1057 and evidence-aware Cassian parley expose the four-note/maturity sequence. The public Chronicle remains generic; this inquiry adds no save-schema version, automatic confession, accusation, legal finding or guaranteed reconciliation.
+**Pre-opening evidence history:** the former Day-5/8/11 CampaignState dispatches for the private inquiry are retired. Preserve the independently authenticated merchant-factor ledger and carrier correspondence copy, confidential Archive entry ext_1057 and evidence-aware Cassian parley gate; no post-opening inquiry scene is offered and the evidence threshold is not weakened. The public Chronicle remains generic; this inquiry adds no save-schema version, automatic confession, accusation, legal finding or guaranteed reconciliation.
 
 ### Synchronized Guardrails for Eldar Garamov & Severic Nhal
 - **Eldar Garamov (`ELDAR_GARAMOV_CANON.md` + `docs/ELDAR_GARAMOV_POLITICAL_LEGACY.md`):** Eldar's peak-human `100/100` judgement is **never** compromised by failing to detect Cassian's secret on Day 1; rather, refusing to run a paranoid spy network against his own kin—and honouring his mother's dying charge to treat Cassian as a kinsman rather than a prisoner—explains cleanly why Eldar awaits **Odran Voss's** corroborated two-source evidence before accusing blood kin.
@@ -285,7 +288,7 @@ Toğrul's dedicated [third-person-limited viewpoint chapter](../manuscript/chara
 
 
 
-**The Silence He Preferred — story/gameplay bridge:** Chapter 19 now shows Toğrul deliberately enjoying a household worker's hesitation and the worker's subsequent avoidance. The scene does not redeem him, establish a formal accusation or create a campaign memory. It explains why the live **Witness Who Changed His Answer** arc matters: intimidation can reduce candour and damage future cooperation without producing a bruise or proving guilt. Tactical attachment is now conditional on Toğrul's live Living Realm location and availability, or an explicit scenario presence flag; his specialist bonus never appears as a universal passive modifier.
+**The Silence He Preferred — story/gameplay bridge:** Chapter 19 now shows Toğrul deliberately enjoying a household worker's hesitation and the worker's subsequent avoidance. The scene does not redeem him, establish a formal accusation or create a campaign memory. It explains why the preserved pre-opening **Witness Who Changed His Answer** story matters: intimidation can reduce candour and damage future cooperation without producing a bruise or proving guilt. Tactical attachment is now conditional on Toğrul's live Living Realm location and availability, or an explicit scenario presence flag; his specialist bonus never appears as a universal passive modifier.
 
 ---
 
@@ -492,7 +495,7 @@ Dorrik represents mining, smelting and foundry guild interests, not the Domain t
 ### Tavian Rusk — Sergeant-Major of the Black Banner, Keeper of the Field Roll
 Tavian’s exceptional speciality is field continuity rather than duelling fame: the Returning Line teaches NCOs to anchor at defensible ground, count individual statuses accurately and restore formation and command contact. His Greybridge contribution is bounded to recovering and rejoining a separated rear file; it does not alter the operation’s established casualties or Eldar’s actions. Cedric retains operational second command, Aldwin retains deployment/readiness and Kael retains assault command. Tavian remains part of the existing 1,000 sworn, not an additional billet or unit.
 
-All four have independent goals, voice guidance, four-block daily schedules, autonomous decision profiles and choice-driven three-stage campaign arcs. Family members named in their histories remain authored supporting figures, not automatically registered runtime NPCs.
+All four have independent goals, voice guidance, four-block daily schedules, autonomous decision profiles and three-stage story alternatives retained as pre-opening material; their post-opening dispatches are retired. Family members named in their histories remain authored supporting figures, not automatically registered runtime NPCs.
 
 ## Supplementary independent-cast journeys — Volume XXX
 
@@ -586,7 +589,7 @@ The Korvin–Eldar relationship is developed as high respect and loyalty with co
 
 ## Volume XL — Sovereign and Electoral Agency Integration · 24 December 2026
 
-[**XL — The Sovereign Debts and Seven Electoral Vows**](../manuscript/character-development/expanded-journeys/40-the-sovereign-debts-and-seven-electoral-vows.md) adds fifteen authorial viewpoint histories for the existing seven imperial rulers, the incumbent Queen Isolde Valemont and the Seven Electors. It is paired with fifteen three-stage player-contingent campaign arcs (45 stages, 135 choices). The stories deepen individual responsibility, material limits, independent objectives, status anxiety, institutional debts, subtext and ordinary work beneath political office.
+[**XL — The Sovereign Debts and Seven Electoral Vows**](../manuscript/character-development/expanded-journeys/40-the-sovereign-debts-and-seven-electoral-vows.md) adds fifteen authorial viewpoint histories for the existing seven imperial rulers, the incumbent Queen Isolde Valemont and the Seven Electors. It is paired with fifteen three-stage conditional story alternatives (45 stages, 135 choices) retained before Campaign Day 1; no post-opening dispatch or choice is offered. The stories deepen individual responsibility, material limits, independent objectives, status anxiety, institutional debts, subtext and ordinary work beneath political office.
 
 The seven sovereign tracks remain distinct: Garam's northern watch and levies; Ashen provincial implementation; Steppe water and clan access; Avarran pass engineering and toll jurisdiction; Ordel river allocation and cargo custody; Skeld pilot evidence and maritime readiness; Thornwald Guest Right and finite shelter capacity. Isolde's track is incumbent government and the public record, not a shortcut to recognition.
 
@@ -604,7 +607,7 @@ Seraphine's winter arc tests the difference between an elite heavy-cavalry roste
 Amara distinguishes stored, pledged, seed, spoiled and physically deliverable grain while Rimegard patrons, Arcten Varr and Darius Varkhan press competing views of northern security and the Second Garamov Compact. Her arc offers audited records and contracts, not a magical harvest, automatic Domain supply or prewritten treaty.
 
 ### Zarek Shivergaol — the Bitterglass Custody Warden
-Zarek is the author-known name of the concealed former Bitterglass Warden. He knowingly signed an irregular transfer and certified a corrected custody register, making him complicit in the concealment; he did not kill or witness the killing of Elira and cannot testify beyond his own observation. The player sees no name until two existing evidence fragments are matched against an independent Rimegard duty return by choice. His dossier, parley and testimony remain evidence-gated; survival does not establish innocence or conviction.
+Zarek is the author-known name of the concealed former Bitterglass Warden. He knowingly signed an irregular transfer and certified a corrected custody register, making him complicit in the concealment; he did not kill or witness the killing of Elira and cannot testify beyond his own observation. The player sees no name until two existing evidence fragments are matched against an independent Rimegard duty return by choice. His dossier, parley and testimony remain evidence-gated; survival does not establish innocence or conviction. Before Campaign Day 1, Toğrul inflicted a separate, non-fatal assault that permanently impaired the Warden's signing hand. The assault does not establish the Warden's personal identity to the player, prove murder, authenticate other ledger fragments or bypass the two-source gate; he remains alive in Rimegard at Day 1 and unresolved after the Day-32 Halvar Reckoning.
 
 ### Lord Corvin Garamov — the collateral name
 Corvin's private crisis at Eldar's age twenty-two remains private. He is behind Serella in the Dynastic Register, not a rival heir by default. Pell and Nhal exploit small credit arrangements and wounded status; the actual account must be authenticated without invented amounts, parentage or treason.
@@ -615,7 +618,7 @@ Torren investigates patrol buckles deliberately stacked at a cairn and competing
 ### Sela Fen — seven lengths of clean linen
 Sela's triage depends on clean linen, water, fuel, time and labour for collection, washing, boiling, drying and inspection. Maelin, Garran and Aurelian retain separate jurisdictions. A medical ledger records injury and treatment; it does not promise survival, settle a feud or grant sanctuary.
 
-**Runtime boundary:** one six-stage player-choice chain begins Day 36 after the Halvar chain and advances in five-day intervals. It uses the existing CampaignState dispatch, Chronicle, Archive, parley and v6 save paths. It creates no stock, troop, road, tariff change, trust delta, treaty, legal ruling or predetermined end.
+**Former runtime boundary:** the six-stage chain was assigned a Day-36 start and five-day intervals. Those post-opening triggers are retired; retain all six stages as pre-opening story alternatives without dispatching them after Campaign Day 1.
 
 
 ## The Winter of Broken Measures — eight-person pressure and status ledger
@@ -638,15 +641,15 @@ For every character, scenes should reveal drive, fear, wound, moral boundary, pu
 
 ## The Black Stair follow-through — Volume LX
 
-[**LX — The Weight of One More Cart**](../manuscript/character-development/expanded-journeys/60-the-weight-of-one-more-cart.md) continues the established Black Stair rivalry after its original six decisions. The original Day 60–105 stages and Day 35 imperial ultimatum remain unchanged. The added Day 112–147 follow-through uses existing locations and offices and is conditional on the player's choices.
+[**LX — The Weight of One More Cart**](../manuscript/character-development/expanded-journeys/60-the-weight-of-one-more-cart.md) continues the established Black Stair rivalry after its original six decisions. The original six stages and follow-through remain pre-opening story architecture in their authored order. Former Day 35, Day 60–105 and Day 112–147 labels are retired staging dates; no post-opening continuation or outcome is fixed.
 
 **Character boundaries:** Corvin's Pell and Nhal files remain independent and his age-22 crisis stays private. Tristan controls House Garamov's private mounts, not Harlan Wycliffe's Banner transport. Isolde remains the household physician; Elowen retains the established Banner infirmary. Mathias records and prepares options; Garran assigns; Ysabet approves expenditure. Beatrice retains household precedence duties, Ysoria remains a literate companion, and Nella receives no new linen or medical office. Rhela's mandate remains Ordel/Troutmarket only; her former bond with Edran is genuine history, not a current relationship or legal instrument. Corin's work is modest Avarran engineering and maintenance; Orren audits rather than commanding the Thornwald levy; Seraphine and Nadir distinguish imperial wording from real capacity without pre-deciding Darius's strategic choice.
 
-The runtime follows existing dispatch, Chronicle, parley, Archive and save-version-6 systems. New follow-through decisions have no invented treasury or grain cost and create no unit, resource pool, route, treaty, trust delta, Elector vote, medical outcome, verdict or war result. The sovereign Day 105 gate decision remains binding; a three-day civilian writ is not silently renewed. Physical load, lawful permission, actual delivery and forecast remain distinct.
+The former runtime followed dispatch, Chronicle, parley, Archive and save-version-6 systems; post-opening story triggers are retired. Preserve the no-cost follow-through alternatives, institutional boundaries and unresolved final gate; a three-day civilian writ is not silently renewed. Physical load, lawful permission, actual delivery and forecast remain distinct.
 
 ### Rhela Taryn — completed viewpoint
 
-[**The Boundary Under Snow**](../manuscript/character-development/chapters/26-rhela-taryn-the-boundary-under-snow.md) is a 13,346-word third-person-limited chapter. It develops the Troutmarket landing dispute through witness consent, source limits, a named appeal route and an intentionally partial result. Four other Peak Six full-length viewpoint manuscripts remain outstanding.
+[**The Boundary Under Snow**](../manuscript/character-development/chapters/26-rhela-taryn-the-boundary-under-snow.md) is a 13,408-word third-person-limited chapter. It develops the Troutmarket landing dispute through witness consent, source limits, a named appeal route and an intentionally partial result. Four other Peak Six full-length viewpoint manuscripts remain outstanding.
 
 ---
 
@@ -681,7 +684,7 @@ The runtime follows existing dispatch, Chronicle, parley, Archive and save-versi
 
 **Roster:** Marshal Severan Korr, Garran Veld, Ser Malcolm Greymark, Ser Gareth Blackthorn, Lord Roderic Vale, Master Benedict Crownhall, Ser Oswin Fletcher, Ser Brynn Calder, Grand Constable Hadran Keld and Jarl Haldor Skarn.
 
-The follow-on story cycle uses the existing Ten Witnesses `CampaignState` machinery: three stages per character, three choices per stage, four-day minimum intervals, existing settlement gates, serialized choice history, named counterparties and obligation records. The first eligibility days run from Day 238 through Day 346. Severan's already-established Day 41 Frostgate and Day 48 Greybridge milestones are referenced retrospectively and are not rewritten.
+The follow-on stories retain three stages per character, three choices per stage, their existing settlement order, choice history, named counterparties and obligation records as pre-opening material. Former Day-238–346 eligibility dates and four-day intervals are retired. Severan's former Day-41 Frostgate and Day-48 Greybridge labels remain retrospective only.
 
 **Seven-axis direction:** Garran's temper is tested by Guest Right; Malcolm's pride by jurisdictional limits; Gareth's standards by the difference between a body and a technique; Roderic's command by actual horse readiness; Benedict's accuracy by incomplete proof of payment; Oswin's confidence by untested stock; Brynn's symbolic duty by signal visibility and bearer safety; Severan's professional identity by incomplete operational information; Hadran's duty by a legal frontier; and Haldor's authority by bounded delegation. Each story has a legitimate opposing position and an outcome that can remain partial.
 
@@ -693,7 +696,7 @@ The follow-on story cycle uses the existing Ten Witnesses `CampaignState` machin
 
 ## Volume LXIV — The Price of the Causeway
 
-[**LXIV — The Price of the Causeway**](../manuscript/character-development/expanded-journeys/64-the-price-of-the-causeway.md) deepens ten existing Black Banner officers through a three-stage, player-contingent winter ensemble arc. The story uses the existing Grimwater Causeway, Greybridge crossing and Blackthorne Keep as separate assessment sites; it does not invent a continuous route between them. Seven-axis direction, private behavioral tells, unspoken status/debt pressures and six professional relationships distinguish the officers without adding unsupported pre-campaign events. The existing dossier records carry conditional authored direction and signature dialogue; the Archive links all ten to ext_1083. The runtime uses the existing save-version-6 Ten Witnesses controller, first eligible Day 358, four-day minimum stage spacing, location gates and saved obligation ledger. All nine choices cost zero SM and create no resource, unit, route, relationship-score, office, treaty, legal verdict or predetermined campaign outcome.
+[**LXIV — The Price of the Causeway**](../manuscript/character-development/expanded-journeys/64-the-price-of-the-causeway.md) deepens ten existing Black Banner officers through a three-stage, player-contingent winter ensemble arc. The story uses the existing Grimwater Causeway, Greybridge crossing and Blackthorne Keep as separate assessment sites; it does not invent a continuous route between them. Seven-axis direction, private behavioral tells, unspoken status/debt pressures and six professional relationships distinguish the officers without adding unsupported pre-campaign events. The existing dossier records carry conditional authored direction and signature dialogue; the Archive links all ten to ext_1083. The runtime uses the existing save-version-6 Ten Witnesses controller, former Day-358 eligibility and four-day stage spacing are retired; preserve location order and saved obligation design as historical reference only. All nine choices cost zero SM and create no resource, unit, route, relationship-score, office, treaty, legal verdict or predetermined campaign outcome.
 
 ### Ten character engines
 
@@ -732,3 +735,37 @@ The dossier biographies and Archive records expose public-safe background only. 
 ## Volume LXIX — Historical biography integration
 
 [The Histories Beneath the Seal](../manuscript/character-development/expanded-journeys/69-the-histories-beneath-the-seal.md) adds retrospective causal depth to existing character histories without creating present-day scenes or campaign arcs. Preserve the distinctions it establishes: Roderan's military inheritance, Elira's field-record ethic and Vane's historical method remain separate; Odran's old professional conflict with Severic does not reveal Cassian's protected inquiry; the Isolde–Maerwynn comparison concerns an unrelated estate-obligation register and changes no succession question; Soren, Othren and Dacien acted independently. The volume adds no third Vane-led lesson, no new betrayal by protected household figures, no automatic relationship changes and no new NPCs. Godot Archive entry `ext_1093` is read-only.
+
+
+ 
+## Volume LXXI — Historical maritime biographies
+
+[The Sea Does Not Read the Register](../manuscript/character-development/expanded-journeys/71-the-sea-does-not-read-the-register.md) adds retrospective interpretation to the existing Skeld maritime biographies. Its five dossier-linked lives are Ysra Hald, Hakon Strom, Eira Hald, Freya Skarsdottir and Haldor Skarn; Astrid Kelp-Eye and Torbjorn Saltbeard remain historical supporting figures already established in Volume XXIII, not new runtime NPCs. The cycle distinguishes a sounding from its copied references, a repair inspection from sailing readiness, commercial records from their human costs, and local harbour authority from Admiralty command. It creates no new campaign arc, relationship score, office, route, resource or outcome, and does not rewrite Volumes XXI, XXIII, LXV, LXVI, LXX or Haldor's Chapter 28.
+
+## Volume LXXII — The Ledger of Borrowed Voices
+
+[**LXXII — The Ledger of Borrowed Voices**](../manuscript/character-development/expanded-journeys/72-the-ledger-of-borrowed-voices.md) is a retrospective, authorial expansion for six existing characters. It deepens Aveline Dorr, Halric Sorne, Kerran Vale, Chancellor Lady Mira Solen, High Justiciar Edwyn Marr and Provost Gideon of the River Ford through four interlocking histories: **The Names Under the Fold** (representation, anonymity and remedy); **The Copy That Was Not a Second Witness** (physical provenance, source dependence and registration); **The Consent That Travelled Without Its Qualification** (chancery summaries and local authorization); and **The Same Error, Six Different Costs** (comparative institutional consequences).
+
+The six biographies give each character a distinct formative error, private motive, moral contradiction, seven-axis behavioral reading, unspoken debt, status pressure and explicit boundaries. Aveline's established family remains Tomas Rell and Neris Dorr; Halric's family Mira is not Chancellor Lady Mira Solen, and Orren's prior case remains adjudicated by a separate bench; Kerran's private working copy remains unknown to other characters without a credible disclosure; Mira and Gideon's limited historical correspondence is not a treaty, standing alliance or mandate; Edwyn retains judicial authority; Gideon cannot speak for towns without their authorization. The historical links do not establish that every character met or shared information.
+
+The Godot presentation adds public-safe Archive record ext_1099 and links it through the six existing dossier archiveRecordIds, leaving all primary records unchanged. The public entry excludes private motives and protected custody/correspondence details. Existing character, dossier and Archive renderers are reused. No new active NPC, present-day scene, encounter, quest, mission, campaign event, dispatch, player choice, Chronicle mutation, relationship delta, NPC-memory injection, office, law, treaty, route, resource, legal finding or save field is created; save version remains 6.
+
+
+## Volume LXXIII — The Left Hand and the Second Signature
+
+[The Left Hand and the Second Signature](../manuscript/character-development/expanded-journeys/73-the-left-hand-and-the-second-signature.md) connects Serella's lasting wrist injury, Eldar's public judicial sentence against Serad Veyl, Elira's Bitterglass custody death, the Custody Warden's two culpable signatures and Toğrul's non-fatal private assault on the Warden. Keep the distinction between a lawful sentence and private revenge: Toğrul's attack is not a court finding, does not prove the Warden killed Elira and does not bypass the two-source identity gate. The Warden remains alive at Campaign Day 1 and unresolved after the Day-32 Halvar reckoning. Public Archive record ext_1100 links only Eldar, Serella and Toğrul; it must never expose the author-known name Zarek Shivergaol or create NPC memory, relationship deltas or campaign outcomes.
+
+
+## Supplemental Historical Collection LXXIV–LXXIX — The Relationship Web
+
+Six retrospective volumes deepen thirty-five existing dossiers across engineering/logistics, household care/recordkeeping, Banner signals/command, next-generation correspondence, seven Elector offices and commercial settlement. All remain pre-Day-1, with distinct motives and evidentiary boundaries. Public-safe Archive records ext_1101–ext_1106 use existing dossier and Archive presentation; 37 descriptive dossier links use the existing Relationships panel. No automatic relationship values, NPC memories, CampaignState fields, scenes, quests, missions, events, dispatches, choices, Chronicle mutations, new runtime entities, resources or save fields are created. Roster remains 134, Archive 1,107, save version 6.
+
+
+## Volumes LXXX–LXXXIII — The Relationship Web, continued
+
+- **LXXX — The Man Who Counted the Doors:** Captain Maeron Dusk, Lord Chamberlain Othric Pell, Lady Beatrice Fenwick, Master Garran Holt and Lord Lucien Veyne. Admission, schedule, precedence, household access and strategic interpretation remain separate acts; no audience or conspiracy is invented.
+- **LXXXI — The Faith That Had No Answer:** Abbess Celeste Morn, Arch-Prelate Solon Vane, Pontiff-King Aurelian IX, Arven Talm and Sela Fen. Charity capacity, doctrinal limits, constitutional authority, lay speech and clinical care remain distinct. No miracle, diagnosis, patient outcome, Church bloc or Elector vote is created.
+- **LXXXII — The Steward’s Winter:** Lord Brennan Oakhart, Mistress Rowena Briar, Mara Venn, Rellan Quist, Guildmistress Verena Bargewell and Dorrik Vask. Winter labour and the human burden omitted from seasonal totals; earlier bank, kiln, grain-discrepancy and invoice histories are not repeated or overwritten.
+- **LXXXIII — The Unsent Assurance:** Duchess-Consort Helena of Veyrmark, Grand Duke Othmar, Ilyan Serat, Master Banker Albrecht Silvermint and Empress Dowager Vaelora Varkhan. An unapproved draft never enters dispatch; prepared text is not an authorised message, receipt or assurance. Ilyan Serat is not Ilyan Sorell.
+
+**Godot integration:** Read-only public Archive records ext_1107–ext_1110 connect 21 existing dossiers through `archiveRecordIds`; 32 directed descriptive relationship links use the existing dossier Relationships panel. Celeste Morn and Solon Vane receive restrained public-safe dossier biographies from their established offices, without invented age or family history. The records create no CampaignState field, relationship-axis delta, NPC memory, scene, quest, mission, dispatch, event, choice, Chronicle mutation, new character, location, office, resource, route or save migration. The roster remains 134; the cumulative Archive is 1,111; save version remains 6. All history ends before Campaign Day 1 · Late Autumn · 06:00.

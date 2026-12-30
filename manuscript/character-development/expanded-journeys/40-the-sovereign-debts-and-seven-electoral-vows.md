@@ -1,4 +1,7 @@
 # XL — The Sovereign Debts and Seven Electoral Vows
+
+> **Timeline boundary:** This volume is pre-Campaign Day 1 narrative material. Former post-opening Campaign Day numbers, first-eligible dates and runtime intervals are retired editorial staging labels, not in-world dates or future dispatches. Preserve every scene, choice branch, material detail and unresolved outcome in its existing order; no unchosen branch becomes canon, and nothing is narrated or dispatched after the game opens.
+
 ## Fifteen lives beneath the crowns
 ### Canon-bounded supplementary character history and campaign bridge
 

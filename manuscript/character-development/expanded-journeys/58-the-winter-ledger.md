@@ -1,9 +1,10 @@
 # Volume LVIII — The Winter Ledger: Six Offices Under Material Pressure
 
+> **Campaign Day 1 boundary:** The historical story ends at Campaign Day 1 · Late Autumn · 06:00, when King Aldric III dies and the game begins. This conditional story/design material is preserved in full as an authorial archive, not established in-world history. Former post-opening Campaign Day numbers and runtime intervals are retired; no scene, branch or choice from this volume is narrated, unlocked or resolved as authored story after Day 1. Do not invent a pre-opening occurrence or make an unchosen branch canon. The game continues through player-directed simulation.
 **Format:** six-stage, player-contingent campaign cycle with six linked viewpoint arcs  
-**First eligible day:** Campaign Day 36, after the seven-stage Ice-and-Blood Reckoning is complete  
-**Runtime:** native Godot dispatch, Chronicle, character dossier and v6 save state  
-**Status:** authored development and conditional campaign design; no ending, verdict, capture, supply delivery or battle result is prewritten
+**Pre-opening placement:** Before Campaign Day 1, after the authored Ice-and-Blood Reckoning sequence. The former Day-36 unlock is retired; exact historical dates remain unassigned.  
+**Former runtime:** native Godot dispatch, Chronicle, character dossier and v6 save state are preserved as compatibility references only; no dispatch is emitted after Campaign Day 1.  
+**Status:** authorial archive and conditional design only; no authored story is delivered after Campaign Day 1, and no ending, verdict, capture, supply delivery or battle result is fixed.
 
 ## Governing idea
 

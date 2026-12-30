@@ -1,5 +1,8 @@
 # Garamov Domain — Wars, Campaigns and Military Chronicle Register
 
+> **Absolute narrative boundary:** King Aldric III's death at Campaign Day 1 · Late Autumn · 06:00 ends the authored historical story and begins the game. Former Day-35/41/48, Day-58/64/71, Day-82/88/95 and Day-107/114/121 schedules are retired as runtime story triggers. Preserve every war description, theatre, operation, force limit, tactical possibility and branch in the repository. Where a conflict fits documented pre-opening history, retain it there; where its premise depends on the post-opening game, keep it as non-canonical scenario/design reference only, not pre-death history and not a post-opening story. Do not invent a battle, treaty or player-selected outcome. The live game may still support ordinary player-directed military operations through general gameplay systems.
+
+
 **Status:** Integrated campaign and gameplay register  
 **Campaign clock:** Day 1 · Late Autumn · 06:00 · Dawn Watch, Blackthorne Keep  
 **Scope:** Established military history and four new playable campaign conflicts  
@@ -57,18 +60,18 @@ The fatal crossing adds one confirmed death, but no unsupported casualty total, 
 
 The three military displays are demonstrations, not extra battles. Darius's theatre force remains constrained by the established sustainable-theatre estimate; Roderic's 5,500-veteran House Vael core remains distinct from the 10,000-person Frostgate coalition; Eldar's 1,000 sworn Banner remain distinct from Domain security and are not presumed to be simultaneously deployed. No treaty, garrison, command transfer or campaign outcome is created by the pre-campaign sequence.
 
-**Day 1 carry-forward:** These histories do not automatically reduce the opening treasury, grain, Banner strength, garrison, population or readiness. They do not move the later playable wars: War of the Black Stair (Campaign Day 35), War of the Crown and the Compact (Day 58), War of the Four Ledgers (Day 82) and War of the Northern Pastures (Day 107).
+**Day 1 carry-forward:** These histories do not automatically reduce the opening treasury, grain, Banner strength, garrison, population or readiness. They do not create any post-opening authored war story. The four war narratives remain pre-opening conditional material; the former Day-35, Day-58, Day-82 and Day-107 triggers are retired.
 
 ## 3. Campaign calendar
 
 | Campaign | Stage I | Stage II | Stage III |
 |---|---:|---:|---:|
-| **War of the Black Stair** | Day 35 — ultimatum | Day 41 — Frostgate battle | Day 48 — Greybridge siege battle |
-| **War of the Crown and the Compact** | Day 58 — Vael articles | Day 64 — Frostgate battle | Day 71 — seven-hundred-step parley |
-| **War of the Four Ledgers** | Day 82 — four manifests | Day 88 — Kraken's Reach convoy battle | Day 95 — Frostgate Exchange settlement |
-| **War of the Northern Pastures** | Day 107 — Four Wells demand | Day 114 — Eastwind battle | Day 121 — second Eastwind battle |
+| **War of the Black Stair** | Pre-opening stage 1 — ultimatum (former Day 35 label) | Pre-opening stage 2 — Frostgate battle (former Day 41 label) | Pre-opening stage 3 — Greybridge siege (former Day 48 label) |
+| **War of the Crown and the Compact** | Pre-opening stage 1 — Vael articles (former Day 58 label) | Pre-opening stage 2 — Frostgate battle (former Day 64 label) | Pre-opening stage 3 — seven-hundred-step parley (former Day 71 label) |
+| **War of the Four Ledgers** | Pre-opening stage 1 — four manifests (former Day 82 label) | Pre-opening stage 2 — Kraken's Reach convoy engagement (former Day 88 label) | Pre-opening stage 3 — Frostgate Exchange settlement (former Day 95 label) |
+| **War of the Northern Pastures** | Pre-opening stage 1 — Four Wells demand (former Day 107 label) | Pre-opening stage 2 — Eastwind battle (former Day 114 label) | Pre-opening stage 3 — second Eastwind battle (former Day 121 label) |
 
-These are earliest campaign-day triggers. Battle and parley stages also require the player to reach their named theatre. If the player delays the march, the stage remains pending and appears on the first daily event cycle after arrival. The actual day of resolution is written into the persistent campaign record. No army teleports across the map to satisfy a story beat.
+These were former campaign-day trigger labels, not canon event dates. Their battle and parley scenes remain conditional pre-opening story alternatives at the named theatres; no stage waits for a post-opening player march and no battle result is predetermined.
 
 ## 4. The War of the Black Stair
 
@@ -82,7 +85,7 @@ These are earliest campaign-day triggers. Battle and parley stages also require 
 
 ### Cause
 
-On Campaign Day 35, a courier bearing Marshal Severan Korr's seal delivers Emperor Darius Varkhan's ultimatum to Blackthorne Keep. The demand is presented at Frostgate Outer Hall. It requires a permanent Ashen inspection garrison near the Ashen Stair, a three-year military road charter and access to the authenticated 565-kilometre Garamov frontier survey.
+Before the Campaign Day 1 opening, a courier bearing Marshal Severan Korr's seal delivers Emperor Darius Varkhan's ultimatum to Blackthorne Keep; the former Day-35 trigger is retired and no exact historical date is assigned. The demand is presented at Frostgate Outer Hall. It requires a permanent Ashen inspection garrison near the Ashen Stair, a three-year military road charter and access to the authenticated 565-kilometre Garamov frontier survey.
 
 This is not merely a commercial passage request. It attempts to turn a sovereign Compact frontier into an imperial military corridor. Eldar refuses unilateral foreign military jurisdiction.
 
@@ -101,7 +104,7 @@ The Ashen expeditionary host is a campaign-level field force, not the entire Ash
 
 ### Battles
 
-**Day 41 — First Blood at the Ashen Stair**
+**Pre-opening stage — First Blood at the Ashen Stair (former Day 41 label)**
 
 - Theatre: Frostgate Citadel and the Frostgate pass.
 - Field commander: Marshal Severan Korr.
@@ -111,7 +114,7 @@ The Ashen expeditionary host is a campaign-level field force, not the entire Ash
 - Formation composition: 42% infantry, 24% heavy assault infantry, 12% cavalry and 22% archers.
 - A Domain defeat can establish temporary Ashen occupation of the Domain holding. Victory updates the active formal war's battle score.
 
-**Day 48 — The Siege Lines Below Greybridge**
+**Pre-opening stage — The Siege Lines Below Greybridge (former Day 48 label)**
 
 - Theatre: Greybridge Bastion and its western supply crossing.
 - Field commander: Marshal Severan Korr.
@@ -132,13 +135,13 @@ The formal declaration is Ashen Empire against Garamov Domain, under the Compact
 
 ### Cause
 
-On Campaign Day 58, a sealed courier packet from Duke Roderic Vael reaches Blackthorne Keep with compulsory military-passage articles. Roderic argues that continental unity requires a central military authority capable of overriding the First Garamov Compact. House Vael's 5,500-veteran force is the named enforcement arm.
+Before the Campaign Day 1 opening, a sealed courier packet from Duke Roderic Vael reaches Blackthorne Keep with compulsory military-passage articles; the former Day-58 trigger is retired and no exact historical date is assigned. Roderic argues that continental unity requires a central military authority capable of overriding the First Garamov Compact. House Vael's 5,500-veteran force is the named enforcement arm.
 
 The earlier 10,000-person coalition standoff at Frostgate Outer Hall remains a separate historical record. The campaign does not invent a full roster for that earlier coalition or claim that all 10,000 were House Vael troops.
 
 ### Battle and parley
 
-**Day 64 — The Pike Wall at Frostgate**
+**Pre-opening stage — The Pike Wall at Frostgate (former Day 64 label)**
 
 - Theatre: Frostgate pass.
 - Field commander: Duke Roderic Vael.
@@ -149,7 +152,7 @@ The earlier 10,000-person coalition standoff at Frostgate Outer Hall remains a s
 
 This battle is against Roderic's claimant host. It is not a formal declaration of war against Queen Isolde, all Valedorn subjects or every Valedorn settlement. The claimant-host conflict has its own campaign ledger and tactical battle record, but does not grant automatic occupation title.
 
-**Day 71 — The Seven-Hundred-Step Parley**
+**Pre-opening stage — The Seven-Hundred-Step Parley (former Day 71 label)**
 
 - Theatre: Frostgate Outer Hall threshold.
 - Participants: Duke Roderic Vael and Grand Duke Eldar Garamov.
@@ -188,23 +191,23 @@ The insurer's policy, freight account and any general-average claim attach to th
 
 King Aldric III negotiates an armistice several months before his death on Campaign Day 1. It ends the general armed contest without declaring either doctrine legitimate. It does not automatically lift Elsbeth's restrictions, grant Hakon universal inspection authority, pay insurers, repair ships or settle civilian compensation. The war's open military phase is stopped; the cold peace remains dangerous.
 
-Aldric's death does not settle the dispute posthumously. He is not present in the Day 82–95 campaign and receives no scenes or actions after his established Day 1 death. The later coalition must be formed by the living sovereigns and the player's decisions.
+Aldric's death ends the authored story. He is not present in the former Day-82–95 sequence and receives no scenes or actions after the Day 1 boundary. Any coalition decision remains unresolved in pre-opening story alternatives; no posthumous Aldric action or chosen outcome is asserted.
 
-### Campaign Day 82 — The Eleven-Barge Manifest
+### The Eleven-Barge Manifest (former Day-82 stage label; pre-opening)
 
 Four sealed records reach Blackthorne Keep. Empress Talia Ordel and Sea-Empress Ysra Hald dispute the same cargo. Verena Bargewell holds the insurance file; Mina Pell carries the corrected manifest; Elsbeth controls the Goldmere release warrant; Jorin Vass holds Ordel's counter-ledger. The Garamov Reserve Ledger records nothing until the cargo is weighed, inspected and received at Frostgate Exchange Yard. The Domain's established annual grain need is 5,800–6,800 tonnes; normal imports are 2,000–3,100 tonnes (35–45%), poor-harvest imports 2,900–4,100 tonnes (50–60%), and stores 1,700–2,100 tonnes (roughly 14–18 full-ration weeks). The 640-tonne convoy is about 20.6–32% of normal annual imports before quality loss.
 
 The 640 tonnes comprise Ashen Bell (60 tonnes, Hareth Venn), Measure's Due (58, Selka Oris), Winter's Hearth (58, Bren Tal), Silver Reed (58, Mero Cask), Gold Thread (58, Dalen Quist), Blue Oar (58, Ressa Pell), Northbound Oath (58, Varlan Tern), Red Mill (58, Ilyra Fen), Last Granary (58, Odrin Mare), Frostward (58, Sella Thorn) and The Warrant (58, Jorren Vale). Total: 60 + (10 × 58) = 640 tonnes.
 
-### Campaign Day 88 — The Iron Boom Convoy Engagement
+### The Iron Boom Convoy Engagement (former Day-88 stage label; pre-opening)
 
 **Theatre:** Kraken's Reach. **Skeld commander:** High Admiral Hakon Strom. **Registered forces:** the Iron-Boom Fleet, 420 Chain Guard marines and 280 Greywake Boarding Company marines.
 
 Hakon demands the Black Certificate; Eira Hald's pilot soundings and Freya Skarsdottir's repair list challenge the assumption that every registered hull is safe to sail. The player's options are independent pilot/hull inspection, a limited commercial escort that contests the monopoly, or suspension until tide, repair and crew records reconcile. A muster is not proof of readiness, and a detention is not proof of lawful seizure.
 
-**Implementation boundary:** Day 88 is a location-gated strategic CampaignState dispatch at Kraken's Reach. It is not a fabricated coastal Battle3D match; the current tactical arena set does not contain a coastal harbour. Do not route it to Greybridge, invent tactical casualties or treat the dispatch as a Garamov troop deployment. Its consequences are recorded as passage, cost, claims and route-flow decisions.
+**Retired implementation boundary:** the former Day-88 stage was designed as a strategic record at Kraken's Reach, not a coastal Battle3D match. It is not offered or resolved after Campaign Day 1. Preserve the distinction from Greybridge, do not invent tactical casualties or a Garamov troop deployment, and keep passage, cost, claims and route-flow choices conditional.
 
-### Campaign Day 95 — The Four Signatures at Frostgate Exchange Yard
+### The Four Signatures at Frostgate Exchange Yard (former Day-95 stage label; pre-opening)
 
 The settlement takes place at Frostgate Exchange Yard, outside the Domain boundary. External merchants use measured bays and inspection sheds; authorised Domain carriers take approved goods inward after the handover. A commercial charter is not a travel pass, and no foreign official receives routine access to internal roads or military positions.
 
@@ -216,7 +219,7 @@ The player chooses one of three outcomes:
 
 ### Live gameplay and state invariants
 
-The Godot CampaignState owns a save-compatible three-stage chain with earliest offer days 82, 88 and 95. The player must actually be at Blackthorne Keep, Kraken's Reach and Frostgate respectively; the events do not teleport the player or stack over an unresolved sovereign dispatch. The obligation ledger records the selected branch. The corridor-flow value is bounded from 0 to 100 and scales the existing `caravan_goldmere_grain` party's speed on its established Goldmere–Greybridge–Frostgate land corridor (base speed 0.065); it creates no new road edge, ship, party or settlement and does not pretend to simulate maritime pathfinding. A held corridor stops that existing caravan. The cargo is fixed at 640 tonnes; it cannot enter winter stores on the strength of a promise, warrant or manifest. It is credited once, and only on a completed Frostgate receipt path. The suspend path leaves it undelivered.
+The Godot CampaignState formerly owned a three-stage chain with offers on Days 82, 88 and 95. Those runtime triggers are retired; keep the Blackthorne Keep → Kraken's Reach → Frostgate theatre order as pre-opening story material only. The obligation ledger records the selected branch. The corridor-flow value is bounded from 0 to 100 and scales the existing `caravan_goldmere_grain` party's speed on its established Goldmere–Greybridge–Frostgate land corridor (base speed 0.065); it creates no new road edge, ship, party or settlement and does not pretend to simulate maritime pathfinding. A held corridor stops that existing caravan. The cargo is fixed at 640 tonnes; it cannot enter winter stores on the strength of a promise, warrant or manifest. It is credited once, and only on a completed Frostgate receipt path. The suspend path leaves it undelivered.
 
 The wider coalition cooperates because no sovereign wants either universal naval monopoly or retaliatory food denial to become a precedent against its own waters and harvests. Cooperation is not friendship: Hakon may still reject limits, Elsbeth may still refuse a warrant, and the other rulers retain their own interests. All outcomes remain player-contingent.
 ## 7. The War of the Northern Pastures
@@ -230,11 +233,11 @@ The wider coalition cooperates because no sovereign wants either universal naval
 
 ### Cause
 
-On Campaign Day 107, a sealed demand from Great Khan Arslan Temur reaches Blackthorne Keep through Saran Temur and Tumar Bek. It claims Red Grass Reach, Horsewind Plain and Saltpan Run, plus water rights at Eastwind Spring, Greyglass Well, Tumar's Ford and Saran's Cistern. Tumar Bek refuses to certify the demand as a lawful shared-use compact. Khasar Tegin is ordered to secure Eastwind Ridge, the Steppe's forward relay fort and courier road.
+Before the Campaign Day 1 opening, a sealed demand from Great Khan Arslan Temur reaches Blackthorne Keep through Saran Temur and Tumar Bek; the former Day-107 trigger is retired and the exact date remains unassigned. It claims Red Grass Reach, Horsewind Plain and Saltpan Run, plus water rights at Eastwind Spring, Greyglass Well, Tumar's Ford and Saran's Cistern. Tumar Bek refuses to certify the demand as a lawful shared-use compact. Khasar Tegin is ordered to secure Eastwind Ridge, the Steppe's forward relay fort and courier road.
 
 ### Battles
 
-**Day 114 — The Red Grass Field Clash at Eastwind Ridge**
+**Pre-opening stage — The Red Grass Field Clash at Eastwind Ridge (former Day 114 label)**
 
 - Theatre: Eastwind Ridge, the Steppe-owned forward signal fort in the Far Eastern Rim.
 - Commander: Khasar Tegin.
@@ -244,7 +247,7 @@ On Campaign Day 107, a sealed demand from Great Khan Arslan Temur reaches Blackt
 - Formation composition: 8% infantry, 6% heavy infantry, 56% cavalry and 30% archers.
 - A Domain victory can establish temporary occupation of the Steppe-owned Eastwind Ridge fort. A later Domain defeat can return the relay to Steppe control; the engine avoids allocating a second occupation garrison to a fort already held by the Domain.
 
-**Day 121 — The Second Spear at Eastwind**
+**Pre-opening stage — The Second Spear at Eastwind (former Day 121 label)**
 
 - Theatre: Eastwind Ridge and its Steppe relay fort.
 - Commander: Great Khan Arslan Temur.
@@ -253,23 +256,23 @@ On Campaign Day 107, a sealed demand from Great Khan Arslan Temur reaches Blackt
 - Enemy scale: 2.35 times the player's mobilized battle strength.
 - The second battle only launches if the formal Steppe war remains active. A ratified peace settlement prevents it from reopening.
   
-The formal declaration is Eastern Steppe Empire against Garamov Domain, under the frontier-violation cause. The territorial war engine tracks its battle score, occupation and settlement. The objective is the eastern frontier and grazing compact, not conquest of the Steppe Empire.
+The conditional scenario describes an Eastern Steppe Empire–Garamov Domain declaration under the frontier-violation cause. The generic war engine can still model player-directed declaration, battle score, occupation and settlement after the opening; this pre-opening story register does not trigger those events or decide their outcome. The strategic issue is the eastern frontier and grazing compact, not conquest of the Steppe Empire.
 
-**Post-Day-107 evidence sequence — The Weir and the Ford:** A separate three-stage CampaignState chain becomes eligible from Day 108 at Tiravel, Ordu-Tengir and Blackthorne Keep. It compares Ordel sluice-gauge records with Steppe ford/cistern queue records as separate watersheds, then records the player's choice to transmit non-binding evidence, request a seasonal hearing or preserve a jurisdictional reservation. It does not revise the formal war cause, Day 114/121 battle schedule, troop deployment, territorial ownership, treaty state or either polity's water allocation. See Volume LV at manuscript/character-development/expanded-journeys/55-the-weir-and-the-ford.md, Archive record ext_1074, and the weir_ford_state CampaignState regression suite.
+**Pre-opening evidence sequence — The Weir and the Ford:** The three scenes retain Tiravel → Ordu-Tengir → Blackthorne Keep as a pre-opening order; former Day-108+ CampaignState triggers are retired. It compares Ordel sluice-gauge records with Steppe ford/cistern queue records as separate watersheds, then records the player's choice to transmit non-binding evidence, request a seasonal hearing or preserve a jurisdictional reservation. It does not revise the formal war cause, former Day-114/121 stage labels, troop deployment, territorial ownership, treaty state or either polity's water allocation; no post-opening battle schedule is authored. Those battle dates are not live post-opening story triggers. No post-opening battle schedule is authored. See Volume LV at manuscript/character-development/expanded-journeys/55-the-weir-and-the-ford.md, Archive record ext_1074, and the weir_ford_state CampaignState regression suite.
 
 ## 8. What is mechanically connected
 
-These campaigns are playable state transitions, not prose-only lore.
+These records preserve authored operational scenarios and conditional branches as pre-opening story architecture. They are not a post-Campaign-Day-1 narrative script. The live game continues to use its general player-directed war, battle, occupation, treaty and economy systems after Day 1; those systems do not replay these authored stages or force their outcomes.
 
-- The authored event deck increases from 503 to 515 events; the authored expansion increases from 475 to 487; authored three-stage arcs increase from 17 to 21, with 63 stages.
-- Each stage offers three specific player decisions. Story flags preserve the selected branch and gate the next stage.
+- The former authored event-deck integrations and three-stage arc counts are retained as historical implementation notes only; their post-opening story dispatches are retired.
+- Each former stage preserves its three decision alternatives and branch dependencies in the authoring record. Those choices are not offered as post-opening story dispatches and no branch becomes canonical by this reclassification.
 - Battle and parley stages are location-gated. The player's army must reach the theatre; the campaign does not teleport it.
-- The Ashen and Steppe conflicts use the authoritative war declaration, battle score, war exhaustion, occupation and peace treaty lifecycle.
-- The Vael claimant host and Four Ledgers maritime conflict are recorded campaign conflicts without a false formal declaration against the whole Valedorn or Skeld empires.
-- Tactical battles receive the enemy polity, named commander, named force, campaign stage, battlefield, force scale and faction-specific force composition.
-- Tactical aftermath records enemy losses, Domain fatalities, recoverable wounded, prisoners and battle ID into an idempotent campaign casualty ledger.
-- Qualifying formal-war outcomes can establish temporary military occupation. Legal ownership only changes through the existing ratified peace settlement system.
-- Four Ledgers decisions alter the live Goldmere–Frostgate route and the economy's pending grain import quantity.
+- The general Ashen and Steppe war systems remain available for player-directed gameplay; this register does not declare either war after the opening or preselect its battle, occupation or treaty outcomes.
+- The Vael claimant host and Four Ledgers maritime scenario retain their distinct jurisdictional limits and do not become a false formal declaration against the whole Valedorn or Skeld empires.
+- Tactical battles remain capable of receiving an enemy polity, commander, force, battlefield, force scale and faction-specific composition when the player initiates a valid gameplay battle; no authored story stage launches one after Day 1.
+- General tactical aftermath continues to record enemy losses, Domain fatalities, recoverable wounded, prisoners and battle IDs in the campaign casualty ledger.
+- Player-directed qualifying formal-war outcomes can establish temporary military occupation. Legal ownership only changes through the existing ratified peace settlement system.
+- The generic route and economy systems remain available to player-directed decisions; the former Four Ledgers authored choices no longer alter live state after the story boundary.
 
 The campaign-level field army numbers are not falsely displayed as one fully rendered tactical formation. The existing tactical engine resolves the engaged sector using the player's mobilized force and the authored enemy scale.
 

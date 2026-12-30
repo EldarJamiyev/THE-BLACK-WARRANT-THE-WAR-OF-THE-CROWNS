@@ -1,7 +1,7 @@
 # Volume XLVII — The Ice-and-Blood Reckoning
 ## Halvar Garamov, the Ash-Reaver; Bastian Harrow, the sheltered fugitive
 
-**Status:** Supplemental, campaign-contingent continuation. This is not a pre-campaign chapter and does not prewrite a player outcome. The seven-event chain becomes available from Campaign Day 15, after the existing Day 14 Counter-Watch dispatch.  
+**Status:** Supplemental pre-opening historical narrative architecture. All seven movements occur after Elira's established death at Eldar age twenty-seven and before Campaign Day 1. The former Campaign Day 14/15 unlock is retired; the sequence remains conditional and does not establish an unchosen outcome.  
 **Viewpoints:** Halvar and Eldar in separate, evidence-bounded scenes. Harrow's private knowledge is never given to another viewpoint without a credible report, witness or document.  
 **Theatre:** Existing Wolfhaven–Rimegard road corridor and Rimegard's already established private households, freight properties and public institutions. No new settlement, fort, road, polity, registered entrance or population centre is created.  
 **Runtime:** `CampaignState.halvar_reckoning`, the existing dispatch/Chronicle/save system, the existing `CampaignPartyManager` and `WorldPartySim`. This volume adds no parallel quest, memory, relationship or secret-knowledge engine.
@@ -69,11 +69,11 @@ The private relationship is carried by small acts rather than a false betrayal s
 
 Eldar's goals are not identical to Halvar's. Halvar's oath is personal: Harrow must die before he crosses the Domain boundary. Eldar also wants evidence that can expose the custody system and recover the Warden, author-known as Zarek Shivergaol but unidentified in-world alive if circumstances permit. Those goals may conflict later, but the current chain does not force a rupture between uncle and nephew.
 
-## V. Seven campaign movements
+## V. Seven pre-opening movements
 
 The events are spaced across time so travel, verification, recovery and political response are not collapsed into a single night. Each dispatch pauses the campaign and presents three choices; at least one option in every stage is available without spending silver. No choice is a disguised guaranteed success.
 
-### 1. The White Toll — earliest Day 15
+### 1. The White Toll — first pre-opening movement
 
 A dead horse, an empty wagon and a replacement horseshoe connect a mundane freight load to a Rimegard supplier. Halvar watches rather than loots. Eldar can pay for a second route check, protect workers without demanding a statement, or allow Halvar to observe without the covert purse.
 
@@ -81,7 +81,7 @@ A dead horse, an empty wagon and a replacement horseshoe connect a mundane freig
 **Behaviour:** Halvar's patience is visible in what he refuses to take. Eldar's support begins with a modest, auditable payment.  
 **Knowledge boundary:** the lead is a supply connection, not Harrow's exact location.
 
-### 2. The House Without a Master — earliest Day 18
+### 2. The House Without a Master — second pre-opening movement
 
 Halvar reaches a private Rimegard residence linked to a retired official. The household has been paid to remain silent, but Harrow has already moved. A partial account copy, a frightened housekeeper and a physician's invoice point in different directions. Eldar may preserve the dated account, arrange neutral protection for the housekeeper or leave the household undisturbed and follow the invoice later.
 
@@ -89,7 +89,7 @@ Halvar reaches a private Rimegard residence linked to a retired official. The ho
 **Behaviour:** staff members have partial memories, not a shared script. The housekeeper may fear Harrow, the patron, or the consequences of being wrong.  
 **Ripple:** patron pressure rises through preserved records or safe witnesses, but no one is compelled to accuse anyone.
 
-### 3. The Nine Lanterns — earliest Day 21
+### 3. The Nine Lanterns — third pre-opening movement
 
 Reports describe lanterns, an abandoned freight stop and a retinue apparently travelling in several directions. The witnesses need not be lying; each has observed only a fragment. Halvar refuses a blind pursuit that would divide fifteen people across a false lead. Eldar can fund separate observations at the cost of greater source exposure, keep the band together, or withdraw and protect the sources.
 
@@ -97,7 +97,7 @@ Reports describe lanterns, an abandoned freight stop and a retinue apparently tr
 **Adversarial test:** Harrow's misdirection must consume time or reveal an intermediary to matter. It cannot make Halvar inexplicably foolish.  
 **Behaviour:** the impatient Unpardoned member may argue that waiting has become cowardice. Halvar answers with a risk calculation, not a speech about destiny.
 
-### 4. The Frozen Storehouse — earliest Day 24
+### 4. The Frozen Storehouse — fourth pre-opening movement
 
 Halvar finally reaches Bastian Harrow at a freight storehouse. Harrow's small retinue relies on concealed weapons, prepared exits and confusion rather than a fair duel. Halvar's old injuries limit him; he takes a new wound during the close struggle. He cuts away Harrow's testicles. The injury is severe but not immediately fatal. The act is brief, brutal and consequential, not an extended spectacle. Harrow survives and is carried away by his remaining guards. The Bitterglass Warden (author-known as Zarek Shivergaol, still unidentified in-world) disappears in the confusion.
 
@@ -107,7 +107,7 @@ Three materially different choices follow: Eldar can pay for a quiet extraction 
 
 **Invariant:** Harrow survives the scene. The Warden remains unnamed to Halvar and the player, and unlocated. Halvar and the band do not return to full condition immediately. The total remains fifteen when casualties, injuries and separation are counted. Halvar is one of those fifteen: when he and one companion are wounded, the count is thirteen fit and two wounded; a separated or dead member is never silently counted as fit.
 
-### 5. The Physician's Night — earliest Day 26
+### 5. The Physician's Night — fifth pre-opening movement
 
 Harrow requires medical treatment, clean linen, pain relief and a protected place to recover. His patrons disagree: some fear that keeping him endangers their household; others fear what he can disclose if abandoned. Halvar's damaged lungs, missing fingers, old leg injury, rib graze and new storehouse wound also require care. Eldar may send medical supplies through a discreet channel, protect the local physician and staff, or accept delayed treatment to avoid exposing another contact.
 
@@ -115,14 +115,14 @@ Harrow requires medical treatment, clean linen, pain relief and a protected plac
 **Subtext:** a former subordinate may say, "I remember the oath," while refusing another horse. Loyalty and obedience are not synonyms.  
 **Ripple:** patrons begin to fracture because Harrow has become costly and dangerous to shelter, not because every one of them suddenly changes sides.
 
-### 6. Rimegard's Demand — earliest Day 29
+### 6. Rimegard's Demand — sixth pre-opening movement
 
 Harrow's patrons circulate an account that presents Halvar as the only aggressor. Rimegard asks for an explanation. Eldar's anger remains real, but King Rovan III did not order Roderan's execution, the Ashen Hearth massacre or Elira's custody death; those crimes belong to Arveth II's regime and Harrow's authority. Eldar may send Rovan a redacted, sourced chronology, continue covert assistance at increased exposure, or restate the Compact boundary without a military move.
 
 **Political invariant:** no automatic declaration of war, border crossing or public identification of Halvar. Rovan's government can demand an answer without becoming retroactively responsible for Arveth-era crimes.  
 **Behaviour:** Eldar protects his uncle without using Rovan as a convenient villain. A careful ruler can be angry and still keep a record of what is true.
 
-### 7. The Last Track — earliest Day 32
+### 7. The Last Track — seventh pre-opening movement
 
 Harrow remains alive, seriously injured and increasingly expensive for his patrons to shelter. The Warden remains author-known as Zarek Shivergaol but unidentified to Halvar and the player, and unlocated. Eldar has not betrayed Halvar; Halvar has not crossed the Domain boundary. The player chooses the next direction: continue the personal hunt while preserving Halvar's independent command, prepare a custody-evidence reckoning that requires at least two evidence fragments, or prepare a personal confrontation while leaving the final choice to Halvar.
 
@@ -154,7 +154,7 @@ No axis makes a character predictable in every scene. Halvar can be cruel and st
 
 ## VIII. Strict continuity and state invariants
 
-1. **Time:** the chain begins no earlier than Day 15 and advances through Days 18, 21, 24, 26, 29 and 32. Travel and reports have a date; no same-night continent crossing.
+1. **Time:** all seven movements belong before Campaign Day 1, after Elira's death and before the opening boundary. The former Day-15/18/21/24/26/29/32 labels are retired runtime staging values, not in-world dates. Preserve the sequence order; do not invent exact historical dates.
 2. **Money:** every paid choice checks current treasury before it resolves. The chain cannot borrow against nonexistent funds or silently create a treasury balance.
 3. **People:** `fit + wounded + separated + dead = 15`. Halvar is one of the fifteen. Casualties cannot exceed the current total.
 4. **Body:** Halvar's canonical Day-1 lung, hand, leg, palm and rib injuries remain. A new wound is tracked separately. Harrow's castration is not a treatment shortcut or a comedic beat.

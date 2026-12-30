@@ -1,5 +1,8 @@
 # Eldar Garamov — Relationship and Consequence Integration
 
+> **Timeline boundary:** This material belongs before Campaign Day 1 · Late Autumn · 06:00, when King Aldric III dies and the game begins. Former post-opening Campaign Day numbers and runtime intervals are retired staging labels, not in-world dates. Preserve all scenes, alternatives, branches, material details and unresolved outcomes; do not invent dates or make a conditional branch established history.
+
+
 **Status:** Canon-preserving story and gameplay integration.  
 **Scope:** Eldar's family, historical relationships, living political counterparts, former companions, institutional circle and named adversaries.  
 **Authority:** `ELDAR_GARAMOV_CANON.md`, the Eldar biography and evidence ledgers, individual character canon, the relationship matrix and the existing authored-event architecture.
@@ -8,7 +11,7 @@
 
 This integration does not create a replacement relationship system. It uses the existing directed seven-axis state (trust, standing, deterrence, respect, loyalty, affection and resentment), the seven behavioural dimensions, authored story arcs, NPC memory, personal-consequence records, Chronicle and save/load pipeline.
 
-Volume XLV is authorial scene architecture. Proposed encounters are not silently added to historical chronology or Campaign Day 1 memory. Nine new three-stage event chains are campaign-contingent and unlock only through their exact prior-choice flags. A selected branch becomes a remembered campaign event only when the player chooses it and the simulation records it.
+Volume XLV is authorial scene architecture. Proposed encounters are not silently added to historical chronology or Campaign Day 1 memory. Nine new three-stage story chains remain conditional pre-opening narrative alternatives and retain their branch prerequisites. Their former post-opening runtime unlocks and player-choice memories are retired; no authored story event is recorded after Campaign Day 1.
 
 ## 2. Canon status and priority register
 
@@ -27,7 +30,7 @@ Volume XLV is authorial scene architecture. Proposed encounters are not silently
 | Eldar ↔ Mirelle / Aliya | Mutual adult affection with Mirelle; existing marriage and independent civil partnership with Aliya. | Distinguish private affection, local jurisdiction, civil cost and consent. | Articles of the Two Hearths remain unratified. No second marriage or consent is presumed. |
 | Eldar ↔ formative companions | Soren Halvek, Othren Malrec, Dacien Rhyve, Tavian Merrow and Ilyan Sorell are distinct actors in separate episodes. | Differentiate betrayal, institutional misconduct, cowardice, leverage and abandonment. | Do not merge people/events, invent later fates or disclose Ilyan's protected secret. |
 
-## 3. The seven new campaign arcs
+## 3. The seven new pre-opening conditional story arcs
 
 | Arc ID | Core relationship | Existing participants | Main mechanism |
 |---|---|---|---|
@@ -39,7 +42,7 @@ Volume XLV is authorial scene architecture. Proposed encounters are not silently
 | `eldar_two_hearths_causeway` | Eldar ↔ Mirelle / Aliya | Mirelle, Aliya | Existing causeway condition, Warden authority, civil remit and consent. |
 | `eldar_darian_dispatch_lesson` | Eldar ↔ Darian / Eveline | Darian | Supervised education, non-operative draft and age-appropriate parental boundaries. |
 
-Rovan III and Darius Varkhan remain covered by their existing Volume XLIII viewpoint cycle and established campaign chains; this integration does not duplicate those arcs. Each new arc has three stages and three choices per stage. Every later stage requires the exact previous choice flag. Events use the existing authored-event builder; there is no parallel quest or relationship engine.
+Rovan III and Darius Varkhan remain covered by their existing Volume XLIII viewpoint cycle and established campaign chains; this integration does not duplicate those arcs. Each story retains three stages and three branch alternatives per stage, with exact previous-choice prerequisites preserved in the manuscript. The former authored-event runtime is not dispatched after Campaign Day 1; there is no parallel quest or relationship engine.
 
 ## 4. State, chronology and knowledge invariants
 
@@ -76,18 +79,18 @@ Every scene must expose a real mechanism, not merely mention one:
 12. **Zero plot armour:** delay, refusal, loss and permanent estrangement remain possible.
 13. **Trope and logic audit:** reject convenient confession, universal conspiracy, automatic forgiveness and unearned outcomes.
 
-## 6. Acceptance evidence
+## 6. Acceptance evidence and Day 1 boundary
 
-The integration is complete only when every new chain resolves to stages 1–3; each later stage requires the prior choice flags; choices write directed NPC deltas, attributed personal consequences and Chronicle entries through existing code; state survives save/load; new manuscript routes are discoverable; and tests preserve all canon, force, chronology, jurisdiction, knowledge and electoral invariants.
+The former live-chain acceptance checklist below is retained as development history, not a requirement to dispatch authored story after Campaign Day 1. Current acceptance requires: all manuscripts and conditional branches remain preserved; pre-opening material does not contradict established chronology; post-opening scenarios that require Aldric's death remain non-canonical design/archive references; no authored story chain or stale saved story choice is emitted or resolved after Day 1; ordinary player-directed campaign simulation remains active; legacy save version 6 remains readable; and confidential evidence, jurisdiction, force, relationship and knowledge boundaries remain intact.
 
-A profile, story-card count or manuscript link is not proof of a completed emotional arc. The relationship is earned only when a player choice and its later remembered consequence are visible.
+A profile, story-card count or manuscript link is not proof of a completed emotional arc. The preserved drafts must not be misrepresented as player-resolved history or as scenes that occur after the authored story has ended.
 
 ## 7. Silver Thaw — Darian, Eveline and Eldar (implemented)
 
 **Source history:** `manuscript/eldar-garamov/the-silver-envoy-and-the-quick-measure.md` and `manuscript/character-development/expanded-journeys/57-the-silver-thaw.md`. Their paths repeatedly crossed through Silvercross trade and safe-passage correspondence before Eveline's escort was stranded near Wolfcross/Bellwether. Their adult relationship became physically intimate by mutual choice, not as payment or leverage. They loved one another; the romance ended respectfully as their desired lives diverged, and affection/co-parenting endured. No exact conception night, current affair or marriage is created.
 
-**Runtime:** `black_warrant_godot/scripts/campaign_state.gd` (`silver_thaw_state`), generic dispatch modal, Chronicle and save version 6. Three stages are gated at Blackthorne Keep (Day 18 onward), Frostgate Outer Hall (Day 25 onward) and Blackthorne Keep again (Day 32 onward). The player selects a process for the missing enclosure, a bounded response to Othric Pell's Valedorn protocol note / Mirena Vaust's caveated intelligence assessment, and an age-appropriate choice for Darian's personal unsent draft. The two Valedorn officials remain in Valedorn and communicate by courier.
+**Runtime:** `black_warrant_godot/scripts/campaign_state.gd` (`silver_thaw_state`), generic dispatch modal, Chronicle and save version 6. Three pre-opening scenes retain the Blackthorne Keep → Frostgate Outer Hall → Blackthorne Keep order; former Day-18/25/32 dispatch gates are retired. The player selects a process for the missing enclosure, a bounded response to Othric Pell's Valedorn protocol note / Mirena Vaust's caveated intelligence assessment, and an age-appropriate choice for Darian's personal unsent draft. The two Valedorn officials remain in Valedorn and communicate by courier.
 
-**State contract:** Only stage, day, selected branch and bounded counterparty/obligation records persist. No automatic NPC relationship delta, affection, trust, resentment, money, grain, troop, Elector, polity, treaty, office or succession change is permitted. Eveline remains an independent Principal Envoy and co-parent; she is not Eldar's wife, Regent or a Veyrmark Elector. Darian is thirteen and acknowledged without automatic succession; Serella remains the House heir. Edric's Valedorn direct-line claim, Corvin's collateral Garamov position and Darian's status remain distinct. The Outer Hall remains an external threshold. Older saves past Day 18 migrate without retroactive interruption.
+**State contract:** Only stage, day, selected branch and bounded counterparty/obligation records persist. No automatic NPC relationship delta, affection, trust, resentment, money, grain, troop, Elector, polity, treaty, office or succession change is permitted. Eveline remains an independent Principal Envoy and co-parent; she is not Eldar's wife, Regent or a Veyrmark Elector. Darian is thirteen and acknowledged without automatic succession; Serella remains the House heir. Edric's Valedorn direct-line claim, Corvin's collateral Garamov position and Darian's status remain distinct. The Outer Hall remains an external threshold. Legacy state remains readable; no post-opening authored story dispatch is offered.
 
 **Verification:** `black_warrant_godot/tests/test_silver_thaw.gd` covers date and location gating, dispatch exclusivity, forged choices, save/load, legacy migration, no resource/elector/relationship mutation, Archive discoverability and dossier links.

@@ -1,5 +1,16 @@
 # AI Context Index — *The Black Warrant* (Godot 4.8-Only Edition)
 
+
+## Volume LXXII — The Ledger of Borrowed Voices
+- Authoritative retrospective manuscript: manuscript/character-development/expanded-journeys/72-the-ledger-of-borrowed-voices.md
+- Player-facing Royal Archive abstract: black_warrant_godot/data/story_cards.json (ext_1099)
+- Existing dossier links: black_warrant_godot/data/characters.json — aveline_dorr, halric_sorne, kerran_vale, mira_solen, edwyn_marr, gideon_marches via archiveRecordIds; each primaryArchiveRecordId remains unchanged.
+- Presentation: existing black_warrant_godot/ui/screens/character_dossier_book.gd and sovereign_archive.gd; no new screen or rendering system.
+- Authorial references: docs/CHARACTER_ARC_BIBLE.md, docs/CHARACTER_RELATIONSHIP_MATRIX.md, docs/CHARACTER_VOICE_GUIDE.md.
+- Regression: black_warrant_godot/tests/test_volume_lxxii_borrowed_voices.gd and test_dossier_archive_integrity.gd; cumulative Archive count is 1,100.
+
+Six biographies and four past-history cycles examine representation/consent, judicial delay, custody/source independence, registration/endorsement and communication/mandate. The links are institutional and causal, not a master conspiracy or universal shared knowledge. The public abstract does not expose Kerran's private working copy, Mira–Gideon private correspondence or author-only motives. No CampaignState field, dispatch, choice, Chronicle event, relationship delta, NPC memory, player outcome, new NPC, scene, quest, mission, location, route, office, resource, legal finding or save migration is added; save version remains 6.
+
 ## Volume LXIX — The Histories Beneath the Seal
 - **Authoritative retrospective biography:** `manuscript/character-development/expanded-journeys/69-the-histories-beneath-the-seal.md`
 - **Royal Archive record:** `black_warrant_godot/data/story_cards.json` (`ext_1093`)
@@ -8,7 +19,9 @@
 
 Four past-history cycles cover the Ledger of the Missing; Odran, Severic and Cassian's different relationships to information and leverage; a limited pre-campaign Isolde–Maerwynn archival comparison concerning a register unrelated to the elder-branch charter; and the independent betrayals by Soren Halvek, Othren Malrec and Dacien Rhyve. A comparative coda covers Darius, Roderic, Veyra, Haldor and Ilyan. This is read-only historical biography, not a campaign chain: no CampaignState field, dispatch, choice, Chronicle event, relationship delta, player outcome, or save migration is added. Keep Cassian's protected inquiry, Vane's two-lesson limit, all family chronology, offices, forces, legal boundaries and player agency intact. Roderan, Elira, Vane, Soren, Othren and Dacien do not become new active NPCs.
 
-Consult this map after `AGENTS.md` and `GEMINI.md` to jump directly to authoritative files without scanning the whole repo.
+## Absolute narrative boundary — Campaign Day 1
+King Aldric III's death at Campaign Day 1 · Late Autumn · 06:00 ends the historical story and starts the game. No authored chapter, companion scene or scripted story dispatch continues after that opening. Retire later-day story triggers; move dates into the pre-opening chronology only where the event fits established history without invented facts. Preserve scenarios whose premises require the vacancy or post-opening campaign as non-canonical authorial archive/design references, not as pre-Day-1 history and not as live post-opening narrative. Keep the complete content and unresolved branches. The live player-directed campaign simulation and general gameplay continue; authored story-chain dispatches and stale story choices are closed from Day 1 onward.
+
 
 ## Authoritative Engine & Launch
 - **Sole Game Engine:** `black_warrant_godot/` (Godot 4.8 Vulkan Forward+, GDScript 2.0)
@@ -17,65 +30,65 @@ Consult this map after `AGENTS.md` and `GEMINI.md` to jump directly to authorita
 
 ## Halvar / The Ice-and-Blood Reckoning
 - **Authoritative story:** `manuscript/character-development/expanded-journeys/47-the-ice-and-blood-reckoning.md`
-- **Campaign state, seven dispatches and save migration:** `black_warrant_godot/scripts/campaign_state.gd`
-- **In-game dossier and dispatch choices:** `black_warrant_godot/scripts/main_ui.gd`, `black_warrant_godot/ui/hud/campaign_hud.gd`
+- **Legacy CampaignState stages and save compatibility:** `black_warrant_godot/scripts/campaign_state.gd` (the seven-stage sequence is not dispatched after Campaign Day 1)
+- **In-game pre-opening story archive/dossier:** `black_warrant_godot/scripts/main_ui.gd`, `black_warrant_godot/ui/hud/campaign_hud.gd` (no post-opening story choices)
 - **Single 15-person actor and legacy migration:** `black_warrant_godot/src/strategy/campaign_party_manager.gd`, `black_warrant_godot/src/overworld/world_party_sim.gd`
 - **Regression suite:** `black_warrant_godot/tests/test_halvar_reckoning.gd`
 
-The chain starts no earlier than Day 15, after the existing Day 14 Counter-Watch dispatch; it leaves Harrow alive and the Warden unnamed at the end of the initial seven stages. Keep Halvar's existing injuries and private Domain-border oath, exactly fifteen Unpardoned places, zero Black Banner enlistment, and Rovan III's non-involvement in Arveth-era crimes. Do not add a parallel quest, relationship or secret-memory engine.
+The seven movements are retained as pre-opening historical story architecture; the former Day-14/15 unlock is retired. Harrow's and the Warden's established opening positions remain unchanged, and the unresolved outcomes stay unresolved. Keep Halvar's existing injuries and private Domain-border oath, exactly fifteen Unpardoned places, zero Black Banner enlistment, and Rovan III's non-involvement in Arveth-era crimes. Do not add a parallel quest, relationship or secret-memory engine.
 
 ## Isolde–Maerwynn / The Lion and the Ledger War
 - **Authoritative conditional story cycle:** `manuscript/character-development/expanded-journeys/50-the-lion-and-the-ledger-war.md`
-- **Campaign dispatches, choice costs, obligation ledger and save-compatible state:** `black_warrant_godot/scripts/campaign_state.gd` (`valedorn_rivalry`)
+- **Legacy campaign-state branch definitions:** `black_warrant_godot/scripts/campaign_state.gd` (`valedorn_rivalry`; retained for compatibility, not dispatched after Campaign Day 1)
 - **In-game Archive record:** `black_warrant_godot/data/story_cards.json` (`ext_1060`)
 - **Regression coverage:** `black_warrant_godot/tests/test_valedorn_rivalry.gd`
 - **Existing generic presentation:** `black_warrant_godot/scripts/main_ui.gd`, `black_warrant_godot/ui/hud/campaign_hud.gd`
 
-Five stages are first eligible on Days 36, 306, 576, 846 and 1,116, and wait until the seven-stage Halvar Reckoning is resolved. The obligation ledger records only selected, bounded commitments. Do not add a parallel quest or relationship system, infer a vote from support or expenditure, deploy the full 1,600 Solmere sworn household, or treat the three archival records as independent witnesses. Charter provenance, legal effect and High Throne Recognition remain unresolved; four of seven Electors are still required.
+Five ordered stages remain in the pre-opening story; the former Days 36, 306, 576, 846 and 1,116 unlocks are retired. The obligation branches and unresolved charter remain intact. The former obligation ledger records bounded branch alternatives only; no post-opening player commitment is recorded. Do not add a parallel quest or relationship system, infer a vote from support or expenditure, deploy the full 1,600 Solmere sworn household, or treat the three archival records as independent witnesses. Charter provenance, legal effect and High Throne Recognition remain unresolved; four of seven Electors are still required.
 
 ## Mahir–Lucien / The War of the Black Stair
 - **Authoritative conditional story:** manuscript/character-development/expanded-journeys/52-the-war-of-the-black-stair.md
-- **Six-stage CampaignState dispatches, physical stock costs, obligation ledger and save-compatible state:** black_warrant_godot/scripts/campaign_state.gd (black_stair_rivalry)
+- **Former six-stage branch/state definitions and save compatibility:** `black_warrant_godot/scripts/campaign_state.gd` (`black_stair_rivalry`; no authored dispatch after Campaign Day 1)
 - **In-game Archive record:** black_warrant_godot/data/story_cards.json (ext_1071)
 - **Regression coverage:** black_warrant_godot/tests/test_black_stair_rivalry.gd
 
-The chain first becomes eligible on Day 60 after the seven-stage Halvar Reckoning; each subsequent stage waits at least nine campaign days after the player's previous choice and does not stack over open Halvar, Valedorn or Four Ledgers decisions. The dispatches cover Greybridge engineering, civilian manifests, live grain accounting, Lucien's private Vane Garamov mentorship, the human costs of Mahir's operational model and Eldar's final sovereign gate decision. Keep the opening 1,900-tonne/sixteen-week figure as historical planning context, subtract only explicitly selected physical grain issues, preserve private mentorship knowledge until the player asks, and do not alter relationship scores, troops, command, Elector votes, treaties or automatic passage rights. A final civilian writ is named, time-limited, excludes armed units and cannot override physical closure or unsafe weather. The war's outcome remains open.
+The six-stage Mahir–Lucien story remains a conditional pre-opening design sequence; its former Day-60 and nine-day runtime gates are retired. It no longer waits for or stacks behind other campaign dispatches. The archived alternatives cover Greybridge engineering, civilian manifests, grain accounting, Lucien's private Vane Garamov mentorship, Mahir's operational model and Eldar's sovereign gate decision. They are not live post-opening authored dispatches. Keep the opening 1,900-tonne/sixteen-week figure as historical planning context, subtract only explicitly selected physical grain issues, preserve private mentorship knowledge until the player asks, and do not alter relationship scores, troops, command, Elector votes, treaties or automatic passage rights. A final civilian writ is named, time-limited, excludes armed units and cannot override physical closure or unsafe weather. The war's outcome remains open.
 
 ## Aliya–Serella / The Eighth Measure
 - **Authoritative conditional story architecture:** `manuscript/character-development/expanded-journeys/53-the-eighth-measure.md`
-- **Campaign state, two-stage dispatch, shared-grain debit, save migration and parley:** `black_warrant_godot/scripts/campaign_state.gd` (`eighth_measure`)
+- **Legacy branch, shared-grain constraints, save compatibility and parley:** `black_warrant_godot/scripts/campaign_state.gd` (`eighth_measure`; its former post-opening dispatch is retired)
 - **In-game Archive record:** `black_warrant_godot/data/story_cards.json` (`ext_1072`)
 - **Regression coverage:** `black_warrant_godot/tests/test_eighth_measure.gd`
 - **CI:** `.github/workflows/validate-world-canon.yml`
 
-The chain is first eligible on Day 33 after the seven-stage Halvar Reckoning; its follow-up is no earlier than two days after the first decision. It gates the later Valedorn, Four Ledgers and Black Stair dispatches so the open choice is not overwritten. Aliya remains the named First Civil Regent under the Standing Regency Writ, but its incapacity/imprisonment or fourteen-day absence-and-unreachability trigger is not presumed active in this story. The player makes any sovereign reserve decision; Aliya sets civil terms, Serella preserves the record, existing store officers retain physical custody and Ysabet retains treasury spending authority. They are genuine friends, not rivals. Only a selected 8-tonne release debits the existing shared reserve; a dispatch is not a delivery, and an acknowledgement never replenishes stock. Save version stays 6; saves already at or beyond Day 33 migrate without retroactive interruption. Do not add a second grain pool, route, unit, treaty, vote, relationship score or accusation.
+The two-stage Aliya–Serella story remains pre-opening material; its former Day-33 and two-day runtime gates are retired. It no longer gates or unlocks any post-opening story dispatch. Aliya remains the named First Civil Regent under the Standing Regency Writ, but its incapacity/imprisonment or fourteen-day absence-and-unreachability trigger is not presumed active in this story. The former alternatives preserve sovereign reserve authority: Aliya sets civil terms, Serella preserves the record, existing store officers retain physical custody and Ysabet retains treasury spending authority; none is offered as a post-opening story choice. They are genuine friends, not rivals. Only a selected 8-tonne release debits the existing shared reserve; a dispatch is not a delivery, and an acknowledgement never replenishes stock. Save version stays 6; saves already at or beyond Day 33 migrate without retroactive interruption. Do not add a second grain pool, route, unit, treaty, vote, relationship score or accusation.
 
 ## Aurelian IX–Halric Sorne / The Question Beneath the Sanctuary
 - **Authoritative conditional story architecture:** `manuscript/character-development/expanded-journeys/54-the-question-beneath-the-sanctuary.md`
-- **Three-stage CampaignState dispatch, obligation/choice memory, v6 save migration and offline parley:** `black_warrant_godot/scripts/campaign_state.gd` (`sanctuary_cold_war`)
+- **Former three-stage branch/state definitions, v6 compatibility and offline parley:** `black_warrant_godot/scripts/campaign_state.gd` (`sanctuary_cold_war`; no post-opening story dispatch)
 - **In-game Archive record:** `black_warrant_godot/data/story_cards.json` (`ext_1073`)
 - **Character dossier links:** `black_warrant_godot/data/characters.json` (`aurelian_ix`, `halric_sorne`); `CHARACTER_GUIDE.md`
 - **Relationship and voice guidance:** `docs/CHARACTER_ARC_BIBLE.md`, `docs/CHARACTER_RELATIONSHIP_MATRIX.md`, `docs/CHARACTER_VOICE_BIBLE.md`, `docs/CHARACTER_VOICE_GUIDE.md`
 - **Regression coverage:** `black_warrant_godot/tests/test_sanctuary_cold_war.gd`
 
-The chain tests ecclesiastical sanctuary against the independent High Court through the existing Frostgate Outer Hall, a non-self-authenticating Field Names fragment and a private courier exchange. Halric's question about where God was during Garamov's suffering genuinely angers Aurelian, but their cold war remains personal. The claimant's guilt, sanctuary charter, document provenance and Court jurisdiction remain separate and unresolved. Do not add a Domain-scale war, Church–Domain bloc, Elector vote, automatic relationship delta, forced verdict or reconciliation, new NPC, location, route, office or save schema.
+The preserved scenario tests ecclesiastical sanctuary against the independent High Court through the existing Frostgate Outer Hall, a non-self-authenticating Field Names fragment and a private courier exchange. It remains archive/design material, not a post-opening story. Halric's question about where God was during Garamov's suffering genuinely angers Aurelian, but their cold war remains personal. The claimant's guilt, sanctuary charter, document provenance and Court jurisdiction remain separate and unresolved. Do not add a Domain-scale war, Church–Domain bloc, Elector vote, automatic relationship delta, forced verdict or reconciliation, new NPC, location, route, office or save schema.
 
 ## Yseld–Ysra / The High Pass and the Deep Keel
 - Authoritative historical and campaign-story architecture: manuscript/character-development/expanded-journeys/51-the-four-ledgers-and-the-closed-water.md
 - Existing in-game Archive record: black_warrant_godot/data/story_cards.json (ext_1061), linked to Yseld Avarenne and Ysra Hald
-- Existing Day 82/88/95 dispatches and route-flow consequences: black_warrant_godot/scripts/campaign_state.gd (four_ledgers_state)
+- Former Day-82/88/95 stage design and route-flow alternatives: `black_warrant_godot/scripts/campaign_state.gd` (`four_ledgers_state`; retained only for compatibility, not dispatched)
 - Regression coverage: black_warrant_godot/tests/test_four_ledgers.gd
 
-The formal Avarra–Skeld war lasted five years and seven months during King Aldric III's reign. Hundreds of Avarrans and hundreds of Skelders were killed; Aldric's armistice, commonly called Aldric's Peace, ended the general armed contest several months before his death on Campaign Day 1. The later Hakon Strom–Elsbeth of Goldmere cold conflict is its commercial aftershock, not the same declared war. Keep Avarran pass tariffs tied to road services actually used and Skeld inspection limited by jurisdiction. The playable aftermath is the existing four-ledger sequence: Day 82 manifest, Day 88 Kraken's Reach inspection and Day 95 Frostgate settlement. Preserve all four source records, the 640-tonne cargo, the existing convoy, location gates, physical receipt, save version 6 and branch choices. Do not add a fifth ledger, new route, separate quest/state, automatic relationship delta, military deployment or posthumous Aldric action.
+The formal Avarra–Skeld war lasted five years and seven months during King Aldric III's reign. Hundreds of Avarrans and hundreds of Skelders were killed; Aldric's armistice, commonly called Aldric's Peace, ended the general armed contest several months before his death on Campaign Day 1. The later Hakon Strom–Elsbeth of Goldmere cold conflict is its commercial aftershock, not the same declared war. Keep Avarran pass tariffs tied to road services actually used and Skeld inspection limited by jurisdiction. The former four-ledger Day-82/88/95 aftermath remains non-canonical scenario/archive reference because it is posthumous; it is not moved into pre-death history and is never dispatched after the opening. Preserve all four source records, the 640-tonne cargo, existing convoy, physical-receipt rules and unresolved branch alternatives. Do not add a fifth ledger, new route, separate quest/state, automatic relationship delta, military deployment or posthumous Aldric action.
 
 ## Talia Ordel–Arslan Temur / The Weir and the Ford
 - **Authoritative campaign story:** manuscript/character-development/expanded-journeys/55-the-weir-and-the-ford.md
-- **Three-stage CampaignState dispatch, evidence-quality state, bounded costs, Chronicle, save/load and migration:** black_warrant_godot/scripts/campaign_state.gd (weir_ford_state)
+- **Former three-stage branch/state definitions, evidence-quality constraints and save compatibility:** `black_warrant_godot/scripts/campaign_state.gd` (`weir_ford_state`; not dispatched after Day 1)
 - **In-game Archive record:** black_warrant_godot/data/story_cards.json (ext_1074)
 - **Existing character dossier links:** black_warrant_godot/data/characters.json (talia_ordel, jorin_vass, cassander_ordel, arslan_temur, saran_temur, tumar_bek)
 - **Regression coverage:** black_warrant_godot/tests/test_weir_and_ford.gd
 
-The sequence begins after the Day 107 Northern Pastures demand: Tiravel (Day 108), Ordu-Tengir (at least four days after the first decision), then Blackthorne Keep (at least four days after the second). It treats the Ordel River and Steppe wells/fords as separate watersheds. Branches record paired gauge evidence, observed trough turns, partial testimony or a hold; the final decision transmits non-binding records, requests a future seasonal hearing or files a jurisdictional reservation. Evidence quality is derived from the player's first two choices and is not a water-volume simulation. Keep the Day 107 war cause and Day 114/121 battle sequence under the existing war engine. Do not add a water pool, allocation, route, location, NPC, office, treaty, troop, territorial transfer, battle result, relationship delta or save-schema bump. Legacy saves beyond Day 108 migrate without a retroactive dispatch.
+The Tiravel → Ordu-Tengir → Blackthorne Keep sequence remains pre-opening story material; former Day-107/108 and four-day runtime gates are retired. It treats the Ordel River and Steppe wells/fords as separate watersheds. The conditional alternatives preserve paired gauge evidence, observed trough turns, partial testimony or a hold, and the possible final dispositions: non-binding evidence, a seasonal hearing request or a jurisdictional reservation. None is a post-opening dispatch. Evidence quality is derived from the player's first two choices and is not a water-volume simulation. Retire the former Day-107 and Day-114/121 story triggers; retain the cause, military context and conditional battle material as pre-opening history. No authored battle sequence or story dispatch follows Campaign Day 1. Do not add a water pool, allocation, route, location, NPC, office, treaty, troop, territorial transfer, battle result, relationship delta or save-schema bump. Legacy saves beyond Day 108 migrate without a retroactive dispatch.
 
 ## Task-to-File Navigation
 | Domain | Primary Files |
@@ -107,11 +120,11 @@ The multi-year Kerran Vale–Odran Voss dispute, and Serella Garamov's open supp
 - Regression coverage: `black_warrant_godot/tests/test_three_seal_crisis.gd`
 - CI: `.github/workflows/validate-world-canon.yml`
 
-The three-stage chain first becomes eligible on Day 161, after the Aurelian IX–Halric Sorne sanctuary chain, and waits behind any pending dispatch, including the location-gated Weir and Ford chain. The modern packet combines three separate instruments: Thornwald Guest Right, Veyrmark safe-conduct and Lumenhold ecclesiastical sanctuary. Their issuing registers do not establish a common counter-instrument; the cover sheet's author and one custody interval remain unknown. Keep Maelin, Othmar and Aurelian within their own jurisdictions. Do not confuse this packet with the First Garamov Compact's historical seals (House Garamov, the Seven Hearths and the Crown of Garam), extend Guest Right to an armed escort, treat a Veyrmark pass as extraterritorial command, or turn sanctuary into political endorsement. No new route, office, polity, treaty, troop, resource, Elector vote, relationship score or save schema is created.
+The three-stage crisis remains conditional pre-opening design material. Its former Day-161 unlock and pending-dispatch dependencies are retired; no post-opening story dispatch is offered. The modern packet combines three separate instruments: Thornwald Guest Right, Veyrmark safe-conduct and Lumenhold ecclesiastical sanctuary. Their issuing registers do not establish a common counter-instrument; the cover sheet's author and one custody interval remain unknown. Keep Maelin, Othmar and Aurelian within their own jurisdictions. Do not confuse this packet with the First Garamov Compact's historical seals (House Garamov, the Seven Hearths and the Crown of Garam), extend Guest Right to an armed escort, treat a Veyrmark pass as extraterritorial command, or turn sanctuary into political endorsement. No new route, office, polity, treaty, troop, resource, Elector vote, relationship score or save schema is created.
 ## Cassian Garamov — Four-Note Surety and Sealed Inquiry
 - Authoritative pre-campaign viewpoint: manuscript/character-development/chapters/04-cassian-the-price-of-a-secret.md (with the continuing relationship reckoning in Chapter 05).
 - Binding arc and role distinctions: docs/CHARACTER_ARC_BIBLE.md — Cassian's verified stages and creditor/factor continuity.
-- Live inquiry, evidence gate and parley: black_warrant_godot/scripts/campaign_state.gd (cassian_inquiry and its existing private inquiry/summary/parley path).
+- Historical evidence gate and parley: `cassian_inquiry` state and confidential parley path remain for authenticated records and legacy-save compatibility; the former Day-5/8/11 story dispatches are retired.
 - Sealed in-game Archive record: black_warrant_godot/data/story_cards.json (ext_1057); visibility remains confidential until two independent evidence kinds are verified.
 - Regression coverage: black_warrant_godot/tests/test_dossier_archive_integrity.gd.
 
@@ -120,33 +133,33 @@ The four instruments total 4,200 SM; the first two total 2,100 SM and reach sche
 ## Darian–Eveline–Eldar / The Silver Thaw (Volume LVII)
 - **Authoritative family history and conditional story cycle:** `manuscript/character-development/expanded-journeys/57-the-silver-thaw.md`; historical relationship details remain grounded in `manuscript/eldar-garamov/the-silver-envoy-and-the-quick-measure.md`.
 - **Relationship invariant:** Eldar (19) and Eveline (18) developed a mutual adult relationship through repeated Silvercross encounters, correspondence and visits; intimacy was freely chosen, not transactional. They loved each other, ended the romance respectfully as their desired lives diverged, and retained affection and co-parenting. No exact conception night, current affair or marriage is established.
-- **Godot dispatch state, location gates, branch history, obligation ledger and v6 migration:** `black_warrant_godot/scripts/campaign_state.gd` (`silver_thaw_state`).
+- **Former Godot branch state, location gates, obligation ledger and v6 compatibility:** `black_warrant_godot/scripts/campaign_state.gd` (`silver_thaw_state`; not dispatched after Campaign Day 1).
 - **In-game Archive record:** `black_warrant_godot/data/story_cards.json` (`ext_1076`); linked from Darian and Eveline dossiers in `black_warrant_godot/data/characters.json`.
 - **Regression coverage:** `black_warrant_godot/tests/test_silver_thaw.gd).
 - **Relationship boundaries:** `docs/CHARACTER_RELATIONSHIP_MATRIX.md`.
 
-The three-stage sequence first becomes eligible on Day 18 at Blackthorne Keep, then requires the existing Frostgate Outer Hall on or after Day 25 and Blackthorne Keep on or after Day 32. The Outer Hall is an external diplomatic threshold. The missing enclosure is unproved; Othric Pell and Mirena Vaust communicate from Valedorn by courier and are not relocated. Eveline remains an independent, bounded House Envoy and co-parent, not Eldar's wife, Regent or a Veyrmark Elector. Darian remains thirteen, acknowledged but without automatic succession; Serella remains the House heir. Edric's Valedorn claim, Corvin's Garamov collateral place and Darian's status are distinct. Choices write only campaign branch history and bounded procedural obligations: no currency, grain, troop, Elector, treaty, office, relationship-score or succession change. Save version stays 6; older saves past Day 18 migrate without a retroactive interruption.
+The three scenes retain their Blackthorne Keep → Frostgate Outer Hall → Blackthorne Keep order as pre-opening family history; the former Day-18/25/32 triggers are retired. The Outer Hall is an external diplomatic threshold. The missing enclosure is unproved; Othric Pell and Mirena Vaust communicate from Valedorn by courier and are not relocated. Eveline remains an independent, bounded House Envoy and co-parent, not Eldar's wife, Regent or a Veyrmark Elector. Darian remains thirteen, acknowledged but without automatic succession; Serella remains the House heir. Edric's Valedorn claim, Corvin's Garamov collateral place and Darian's status are distinct. The archived branch alternatives describe only bounded procedural obligations; no post-opening player choice is recorded and no currency, grain, troop, Elector, treaty, office, relationship-score or succession change is made. Save version stays 6; older saves past Day 18 migrate without a retroactive interruption.
 
 
 ## Seraphine, Amara, Zarek, Corvin, Torren and Sela / The Winter Ledger
 - **Authoritative six-arc manuscript:** `manuscript/character-development/expanded-journeys/58-the-winter-ledger.md`
-- **Campaign dispatches, saved player choices, obligation ledger and name-gated witness state:** `black_warrant_godot/scripts/campaign_state.gd` (`six_character_cycle`)
+- **Former branch definitions, saved legacy choices and name-gated witness-state compatibility:** `black_warrant_godot/scripts/campaign_state.gd` (`six_character_cycle`; no post-opening dispatch)
 - **In-game Archive record:** `black_warrant_godot/data/story_cards.json` (`ext_1077`)
 - **Character registry:** `black_warrant_godot/data/characters.json` (`corvin_garamov`, hidden `zarek_shivergaol`)
 - **Regression suite:** `black_warrant_godot/tests/test_six_character_winter_ledger.gd`
 
-The sequence starts no earlier than Day 36 after the existing seven-stage Halvar Reckoning and advances in five-day intervals. It uses the existing generic dispatch/Chronicle/parley/v6 save systems. Seraphine remains within Roderic Vale's cavalry-arm command and Aldwin Crowe's field-deployment authority; the 360–420 mounted pool and 3–4 tonnes/day fodder figure are planning assumptions, not new troops or a human-grain debit. Amara's ledgers do not create or deliver grain. Zarek's name remains hidden from player-facing dossiers and dialogue until two existing evidence fragments are matched to a separately held Rimegard duty return and the player chooses that check; the name match is not proof of murder. Corvin's private crisis, parentage, debt amount and residence remain unrecorded. Torren gains no new route or scouts; buckles do not prove a patrol's fate. Sela creates no medical stock and guarantees no patient outcome. No new treaty, jurisdiction, troop, resource pool, trust delta or predetermined outcome is added.
+The six-character sequence is retained as conditional pre-opening narrative design; former Day-36 and five-day runtime intervals are retired. Its generic dispatch/Chronicle/parley state remains for save compatibility only. Seraphine remains within Roderic Vale's cavalry-arm command and Aldwin Crowe's field-deployment authority; the 360–420 mounted pool and 3–4 tonnes/day fodder figure are planning assumptions, not new troops or a human-grain debit. Amara's ledgers do not create or deliver grain. Zarek's name remains hidden from player-facing dossiers and dialogue until two existing evidence fragments are matched to a separately held Rimegard duty return and the player chooses that check; the name match is not proof of murder. Corvin's private crisis, parentage, debt amount and residence remain unrecorded. Torren gains no new route or scouts; buckles do not prove a patrol's fate. Sela creates no medical stock and guarantees no patient outcome. No new treaty, jurisdiction, troop, resource pool, trust delta or predetermined outcome is added.
 
 
 ## Eight-character winter restitution saga — The Winter of Broken Measures
 - **Authoritative manuscript:** `manuscript/character-development/expanded-journeys/59-the-winter-of-broken-measures.md`
-- **Runtime chain and saved player branches:** `black_warrant_godot/scripts/campaign_state.gd` (`winter_broken_measures`)
+- **Former branch and save-compatibility definitions:** `black_warrant_godot/scripts/campaign_state.gd` (`winter_broken_measures`; not dispatched after Campaign Day 1)
 - **In-game Archive:** `black_warrant_godot/data/story_cards.json` (`ext_1078`)
 - **Character registry:** `black_warrant_godot/data/characters.json` (`bastian_harrow`, `evelyne_marcell`, `gareth_blackthorn`, `halric_voss`, `brenna_wolfwalker`, `aldous_barrowman`, `roland_ashcombe`, `tristan_valehart`)
 - **Existing location presence:** `black_warrant_godot/data/locations.json` (`blackthorne_keep`, `rimegard`, `wolfcross`, `frostgate_outer_hall`, `whitebarrow`)
 - **Regression suite:** `black_warrant_godot/tests/test_winter_broken_measures.gd`
 
-The five-stage chain starts no earlier than Day 66 after the six-stage Winter Ledger and advances at least five days between choices. The exact location order is Blackthorne Keep, Wolfcross, Frostgate Outer Hall, Whitebarrow and Blackthorne Keep. Existing shared resources are debited only for funded options: 16 SM, 12 SM, 14 SM and a capped 8-tonne dispatch from existing winter grain. Dispatch is not delivery; a discounted offer is not treasury revenue. The forage check concerns one opened bale until further evidence exists. Tristan's private stables remain distinct from Harlan Wycliffe's Banner transport; Brenna's tally records non-return, not death; Harrow remains in Rimegard, stripped of command; Evelyne has no proxy or romantic obligation; Roland does not acquire Garran's Keep-access authority. No new resource pool, unit, route, office, treaty, trust score, Elector vote, verdict, Warden identity or predetermined outcome is created. Save version remains 6 and older saves beyond Day 66 do not receive a retroactive dispatch.
+The five-stage restitution story remains pre-opening material in its established location order; former Day-66 and five-day runtime gates are retired. Its cost and delivery alternatives remain conditional authoring material, not post-opening player choices. The exact location order is Blackthorne Keep, Wolfcross, Frostgate Outer Hall, Whitebarrow and Blackthorne Keep. The former funded-option branches retain their historical cost constraints (16 SM, 12 SM, 14 SM and a capped 8-tonne reserve issue); no post-opening story debit is made. Dispatch is not delivery; a discounted offer is not treasury revenue. The forage check concerns one opened bale until further evidence exists. Tristan's private stables remain distinct from Harlan Wycliffe's Banner transport; Brenna's tally records non-return, not death; Harrow remains in Rimegard, stripped of command; Evelyne has no proxy or romantic obligation; Roland does not acquire Garran's Keep-access authority. No new resource pool, unit, route, office, treaty, trust score, Elector vote, verdict, Warden identity or predetermined outcome is created. Save version remains 6 and older saves beyond Day 66 do not receive a retroactive dispatch.
 
 
 ## Ten-character campaign story — Volume LXI: The Ten Witnesses
@@ -156,7 +169,7 @@ The five-stage chain starts no earlier than Day 66 after the six-stage Winter Le
 - **Character registry:** `black_warrant_godot/data/characters.json` (ten existing character records)
 - **Regression suite:** `black_warrant_godot/tests/test_ten_character_stories.gd`
 
-Ten existing characters receive three location-gated decisions each. Khasar follows the existing Weir and Ford chain; Dain and Haakon follow the existing Four Ledgers chain. Optional silver costs are bounded at 12 SM for Alistair, 20 SM for Hugh and 24 SM for Edric. No new grain, force, horse, ship, route, office, treaty, Elector pledge, relationship score or adjudicated outcome is created. The state is additive to save version 6; older saves missing it are not interrupted retroactively.
+The archive preserves three location-gated decision alternatives for each of ten existing characters. Khasar's and Dain/Haakon's former predecessor dependencies are retired with their post-opening story dispatches. Optional silver costs are bounded at 12 SM for Alistair, 20 SM for Hugh and 24 SM for Edric. No new grain, force, horse, ship, route, office, treaty, Elector pledge, relationship score or adjudicated outcome is created. The state is additive to save version 6; older saves missing it are not interrupted retroactively.
 
 
 ## Ilyan Serat — full-length viewpoint chapter
@@ -165,19 +178,19 @@ Ten existing characters receive three location-gated decisions each. Khasar foll
 - **Character foundation:** `manuscript/character-development/peak-six/character-bibles-and-journeys.md`
 - **Companion vignette:** `manuscript/character-development/peak-six/authored-viewpoint-scenes.md`
 
-The chapter is pre-campaign, third-person-limited, and does not decide the later player-contingent Ilyan Serat campaign arc or create a court ruling, treaty, new office or language mastery.
+The chapter is pre-campaign and third-person-limited. Ilyan's later conditional campaign arc remains non-canonical design/archive material only; no post-opening authored choice, court ruling, treaty, office or language mastery is created.
 
 
 ## Black Stair follow-through — Volume LX
 
 - **Story architecture:** `manuscript/character-development/expanded-journeys/60-the-weight-of-one-more-cart.md`
-- **Rhela viewpoint:** `manuscript/character-development/chapters/26-rhela-taryn-the-boundary-under-snow.md` (13,346 words; registered chapter 26)
-- **Runtime state and dispatch:** `black_warrant_godot/scripts/campaign_state.gd` (`black_stair_rivalry`, 12 stages; original six unchanged; follow-through Day 112–147)
+- **Rhela viewpoint:** `manuscript/character-development/chapters/26-rhela-taryn-the-boundary-under-snow.md` (13,408 words; registered chapter 26)
+- **Runtime state and dispatch:** `black_warrant_godot/scripts/campaign_state.gd` (`black_stair_rivalry`, 12 stages; original six unchanged; pre-opening follow-through sequence (former Day-112–147 runtime labels retired))
 - **Archive:** `black_warrant_godot/data/story_cards.json` (`ext_1079`)
 - **Dossier references:** `black_warrant_godot/data/characters.json` (12 existing characters linked to ext_1079)
 - **Regression:** `black_warrant_godot/tests/test_black_stair_rivalry.gd`
 
-The six original stage days remain Day 60, 69, 78, 87, 96 and 105. The six location-gated follow-through stages begin no earlier than Day 112 and proceed every seven days through Blackthorne Keep, Troutmarket, Falcrest, Thornhall, Aurevannis and Frostgate Outer Hall. Existing v6 saves that had completed the original six stages receive a seven-day follow-up interval; the save schema stays at version 6. The new stages use zero additional SM and grain and do not create troops, routes, rights, treaties, medical capacity, trust changes or a predetermined campaign outcome. Corvin's private age-22 crisis remains undisclosed; all household, military, medical, legal and regional authority boundaries remain explicit.
+The original six stages and six follow-through stages remain in their established order as pre-opening story material; all former Day-60–147 triggers and seven-day runtime intervals are retired through Blackthorne Keep, Troutmarket, Falcrest, Thornhall, Aurevannis and Frostgate Outer Hall. Existing v6 story-state fields remain readable, but no seven-day follow-up interval is scheduled after the Day-1 boundary; the save schema stays at version 6. The new stages use zero additional SM and grain and do not create troops, routes, rights, treaties, medical capacity, trust changes or a predetermined campaign outcome. Corvin's private age-22 crisis remains undisclosed; all household, military, medical, legal and regional authority boundaries remain explicit.
 
 
 ## Ten-character follow-on — Volume LXII
@@ -189,28 +202,28 @@ The six original stage days remain Day 60, 69, 78, 87, 96 and 105. The six locat
 - **Regression:** `black_warrant_godot/tests/test_ten_character_stories.gd` (20 total arcs; 60 stages; 180 options across the combined controller)
 - **Haldor viewpoint:** `manuscript/character-development/chapters/28-haldor-skarn-the-harbour-that-remains-open.md` (14,390 words; registered Chapter 28)
 
-The ten follow-on arcs are gated Day 238–346 and use existing settlements and save-version-6 state. Severan's Day 41 Frostgate / Day 48 Greybridge milestones remain historical anchors. All 90 new choices have zero SM cost and no resource, unit, route, relationship, treaty, office, legal or battle-result side effects. Existing 700 Domain security, 1,000 Banner, conventional imperial army, treasury and institutional authority boundaries remain unchanged. Legacy saves do not receive retroactive dispatches.
+The ten follow-on arcs remain conditional authorial story designs in their authored order; the former Day-238–346 runtime gates are retired. Severan's former Day 41 Frostgate / Day 48 Greybridge labels are retained only as historical staging references, not later campaign events. All 90 former choices remain zero-cost story alternatives with no resource, unit, route, relationship, treaty, office, legal or battle-result side effects; no post-opening choice is offered. Existing 700 Domain security, 1,000 Banner, conventional imperial army, treasury and institutional authority boundaries remain unchanged. Legacy saves do not receive retroactive dispatches.
 
 ## Volume LXIV — The Price of the Causeway (ten-officer Black Banner ensemble)
 
 - **Manuscript / seven-axis character development:** `manuscript/character-development/expanded-journeys/64-the-price-of-the-causeway.md`
-- **Runtime controller:** `black_warrant_godot/scripts/campaign_state.gd`, existing `ten_character_story_state`, arc `causeway_price`; first eligible Day 358; stages at `grimwater`, `greybridge`, `blackthorne_keep`; at least four campaign days between resolutions.
+- **Former runtime controller:** `black_warrant_godot/scripts/campaign_state.gd`, `ten_character_story_state`, arc `causeway_price`; Day-358/four-day gates retired, with the `grimwater` → `greybridge` → `blackthorne_keep` order retained as story architecture.
 - **Dossiers and relationship UI:** `black_warrant_godot/data/characters.json` — ten existing biographies gain conditional Volume LXIV direction, individual dialogue lines, reciprocal professional relationship links and `ext_1083` in `archiveRecordIds`. Primary Archive IDs and source-backed identity anchors remain unchanged.
 - **Archive:** `black_warrant_godot/data/story_cards.json` — `ext_1083`, linked to exactly the ten existing officer IDs; 1,083 total cards.
 - **Regression:** `black_warrant_godot/tests/test_ten_character_stories.gd` (21 arcs / 63 stages / 189 options across the shared controller) and `test_dossier_archive_integrity.gd` (ext_1083 and dossier-link checks).
-- **Hard boundaries:** Grimwater and Greybridge are separate existing assessment sites; no continuous route is presumed. All nine choices cost zero SM and change no troop, stock, route, relationship score, office, treaty, court finding or battle result. The 1,000 Banner / 700 Domain security distinction, Ysabet treasury authority, Halric High Court authority, Hadrik forge role, Edran Academy role, Aldwin field deployment, Roderic cavalry-arm command, Seraphine company remit, Torren reconnaissance and Brynn's standard-bearer office remain unchanged. Save version remains 6; old saves beyond Day 358 migrate without a retroactive dispatch.
+- **Hard boundaries:** Grimwater and Greybridge are separate existing assessment sites; no continuous route is presumed. All nine preserved story alternatives cost zero SM and change no troop, stock, route, relationship score, office, treaty, court finding or battle result; none is dispatched after Day 1. The 1,000 Banner / 700 Domain security distinction, Ysabet treasury authority, Halric High Court authority, Hadrik forge role, Edran Academy role, Aldwin field deployment, Roderic cavalry-arm command, Seraphine company remit, Torren reconnaissance and Brynn's standard-bearer office remain unchanged. Save version remains 6; old saves beyond Day 358 migrate without a retroactive dispatch.
 
 
 
 ## Aliya Garamov–Eldar / The Ledger Beneath the Salt
 
 - **Authoritative story architecture:** `manuscript/character-development/expanded-journeys/63-the-ledger-beneath-the-salt.md`
-- **Campaign state, three location-gated choices, six-week intervals, v6 migration and parley:** `black_warrant_godot/scripts/campaign_state.gd` (`aliya_salt_mire`)
+- **Legacy branch/state constraints, save compatibility and parley:** `black_warrant_godot/scripts/campaign_state.gd` (`aliya_salt_mire`; no post-opening dispatch)
 - **In-game Archive record:** `black_warrant_godot/data/story_cards.json` (`ext_1082`)
 - **Character dossier:** `black_warrant_godot/data/characters.json` (`aliya_jamiyeva`, present House style Aliya Garamov, born Jamiyeva)
 - **Regression coverage:** `black_warrant_godot/tests/test_aliya_salt_mire.gd`
 
-The chain begins no earlier than Day 183 at Blackthorne Keep, compares an independent existing Redmill Market tally after at least 42 days, and returns to Blackthorne Keep for a final disposition after a further 42 days. It reuses Mara Venn's existing market-record expertise and the current CampaignState dispatch, Chronicle, parley, Archive and save-version-6 systems. Limited correspondence never proves a transfer, prisoner identity, guilt or exoneration. Aliya and Eldar's established marriage is genuinely loving; Eldar supports her agency without taking over the inquiry. The story adds no character, settlement, route, office, treaty, relationship score, grain, troop, vote or automatic verdict. Older v6 saves already beyond Day 183 migrate without retroactive interruption.
+The Blackthorne Keep → Redmill Market → Blackthorne Keep inquiry remains a conditional story design; former Day-183 and 42-day runtime gates are retired. It references Mara Venn's existing market-record expertise and legacy CampaignState/Chronicle/parley state for compatibility, not a post-opening dispatch. Limited correspondence never proves a transfer, prisoner identity, guilt or exoneration. Aliya and Eldar's established marriage is genuinely loving; Eldar supports her agency without taking over the inquiry. The story adds no character, settlement, route, office, treaty, relationship score, grain, troop, vote or automatic verdict. Legacy v6 story-state fields remain readable; no post-opening Salt-Mire dispatch is offered.
 
 
 ## Volume LXV — The Things a Title Cannot Decide
@@ -221,7 +234,7 @@ The chain begins no earlier than Day 183 at Blackthorne Keep, compares an indepe
 - **Dossiers:** `black_warrant_godot/data/characters.json` — Torsten Frostmane, Hakon Strom, Verena Bargewell, Brennan Oakhart, Rowena Briar, Edwyn Marr, Helena of Veyrmark, Mira Solen and Gideon of the River Ford.
 - **Regression:** `black_warrant_godot/tests/test_nine_lives_stories.gd`, called by `.github/workflows/validate-world-canon.yml`.
 
-First eligible days are 370–466 at 12-day intervals; every later stage is location-gated and waits at least four additional campaign days. The nine existing seats are reused: Frostspire Bastion, Kraken's Reach, Five-Mouths Port, Stag's Leap Keep, Thornhall, Valedorn, Silvercross, Falcrest and Thornwall Keep. All 27 choices cost zero SM and persist only the selected branch, attributed counterparty and obligation through the existing Chronicle, Archive and v6 save paths. The exact prior choice is shown in the next stage. Existing v6 saves that passed a new arc's first day without its state migrate to `legacy_migrated_not_retroactive`; no backdated dispatch appears. No new NPC, family history, route, settlement, stock, unit, office, jurisdiction, law, treaty, relationship score, legal finding, diagnosis, flood loss or predetermined outcome is introduced.
+The nine character stories remain conditional authorial designs in their authored order; former Days 370–466 and their 12-/4-day runtime intervals are retired. The nine existing seats are reused: Frostspire Bastion, Kraken's Reach, Five-Mouths Port, Stag's Leap Keep, Thornhall, Valedorn, Silvercross, Falcrest and Thornwall Keep. All 27 former choices remain zero-cost alternatives with their attributed counterparty/obligation design preserved in the Archive; no new post-opening branch is persisted. The exact prior choice is shown in the next stage. Existing v6 story-state fields remain readable; no new dispatch is offered after Campaign Day 1; no backdated dispatch appears. No new NPC, family history, route, settlement, stock, unit, office, jurisdiction, law, treaty, relationship score, legal finding, diagnosis, flood loss or predetermined outcome is introduced.
 
 
 ## Volume LXVI — The Unpaid Price of Power
@@ -230,7 +243,7 @@ First eligible days are 370–466 at 12-day intervals; every later stage is loca
 - **In-game Archive:** `black_warrant_godot/data/story_cards.json` (`ext_1085`)
 - **Regression:** `black_warrant_godot/tests/test_nine_lives_stories.gd` (nineteen character arcs in the extended suite) and `black_warrant_godot/tests/test_ten_character_stories.gd` (legacy v6 migration coverage)
 
-Ten existing characters receive three location-gated decisions each at their existing seats, first eligible Days 478–586. The shared controller preserves four-day spacing, pending-choice validation, prior-branch carry-forward, Chronicle entries, obligation ledgers and save version 6. All 90 choices cost zero SM and do not create resource, relationship, troop, route, jurisdiction, legal or campaign-result side effects. Hakon's beacon chain is separate from and does not overwrite his earlier sounding arc. Old saves do not receive retroactive dispatches.
+Ten existing characters retain three-stage conditional story designs at their established seats; former Days 478–586 runtime gates are retired. The legacy shared controller's four-day spacing, pending-choice validation, prior-branch carry-forward, Chronicle and obligation-ledger state remains available for save compatibility; none is dispatched after Campaign Day 1. All 90 choices cost zero SM and do not create resource, relationship, troop, route, jurisdiction, legal or campaign-result side effects. Hakon's beacon chain is separate from and does not overwrite his earlier sounding arc. Old save fields are retained for compatibility; the authored story chain is closed from Campaign Day 1.
 - **Dossier links:** `black_warrant_godot/data/characters.json` — the ten existing character records expose `ext_1085` through `archiveRecordIds`; regression verifies each back-link and all six existing location links.
 
 
@@ -261,3 +274,49 @@ Volume LXVIII is retrospective biography and interconnected past-history only. I
 - **Regression:** `black_warrant_godot/tests/test_volume_lxx_historical_biographies.gd`, plus dossier, canon and cumulative Archive-count tests.
 
 Volume LXX is retrospective biography and past-history analysis only. The four public-safe Archive cards use the existing dossier-book renderer. No present-day scene, dispatch, quest, mission, campaign event, Chronicle mutation, relationship delta, NPC-memory injection, resource, character, location or save field is added. Berric retains Grey Pennon's final contract authority; Deren remains verifier and recommender. Edran and Tavren's completed Volume LXVII histories and Volume LXIX remain authoritative and are not duplicated. Save version remains 6.
+
+
+ 
+## Volume LXXI — The Sea Does Not Read the Register
+
+- **Authoritative retrospective collection:** `manuscript/character-development/expanded-journeys/71-the-sea-does-not-read-the-register.md`
+- **Existing runtime dossiers:** `black_warrant_godot/data/characters.json` — `ysra_hald`, `hakon_strom`, `eira_hald`, `freya_skarsdottir`, and `haldor_skarn`.
+- **Player-facing Royal Archive record:** `black_warrant_godot/data/story_cards.json` — `ext_1098`.
+- **Dossier integration:** `archiveRecordIds` on the five existing characters; the existing character dossier book and Royal Archive renderer are reused.
+- **Regression:** `black_warrant_godot/tests/test_volume_lxxi_maritime_history.gd`, included in `validate-world-canon.yml`; cumulative Archive counts are updated in the dossier and Volume LXX tests.
+
+Volume LXXI is retrospective biography and interconnected pre-campaign history only. Astrid Kelp-Eye and Torbjorn Saltbeard remain historical supporting figures from Volume XXIII and are not added to the active roster. The volume preserves the separate Eira and Astrid chart histories, Torbjorn's provisional-manifest error, Freya's existing shipwright history, Hakon's independent Volume LXV/LXVI campaign arcs, and Haldor's Chapter 28 authority and health boundaries. No campaign state, event, dispatch, Chronicle, relationship score, NPC memory, location, route, resource, office or save field is added. Save version remains 6.
+
+
+## Volume LXXIII — The Left Hand and the Second Signature
+
+- **Authoritative retrospective biographies:** `manuscript/character-development/expanded-journeys/73-the-left-hand-and-the-second-signature.md`
+- **Player-facing Royal Archive:** `black_warrant_godot/data/story_cards.json` — `ext_1100`.
+- **Existing dossier links:** `black_warrant_godot/data/characters.json` — Eldar Garamov, Serella Garamov and Toğrul Garamov through `archiveRecordIds`.
+- **Regression:** `black_warrant_godot/tests/test_volume_lxxiii_garamov_reckoning.gd`, plus dossier, canon and cumulative Archive-count tests.
+
+Volume LXXIII is retrospective biography and pre-campaign past-history only. It fixes Serad Veyl's execution method as severing his left hand at the wrist followed by beheading, carried out by Eldar under the reopened High Court's sentence. It records Toğrul's non-fatal assault on the Bitterglass Custody Warden's signing hand after Elira's death; the Warden survives and remains alive in Rimegard at Day 1. The player's two-source identity gate remains unchanged: public Archive text must never reveal the author-known name Zarek Shivergaol. The volume adds no present-day scene, encounter, dispatch, quest, mission, campaign event, Chronicle mutation, NPC memory, relationship delta, resource, character, location, force or save field. The existing dossier-book and Archive renderers are reused; 134 characters remain registered, the Archive totals 1,101 records, and save version remains 6.
+
+
+
+## Volumes LXXIV–LXXIX — Interconnected Relationship Histories
+
+- **LXXIV — The Weight That Six Men Measured:** Korvin Varga, Edric Stoneward, Hadrik Stonehand, Harlan Wycliffe, Benedict Crownhall and Ysabet Marlowe. Engineering qualification, material condition, transport, payment and audit.
+- **LXXV — The Names Beneath the Linen:** Nella Reed, Mathias Wrenford, Serella Garamov, Ysabet Marlowe and Isolde Fenwick. Household work, caregiving, recordkeeping, dignity and separate domestic, dynastic, financial and clinical authority.
+- **LXXVI — The Flag That Was Read Sideways:** Oswin Fletcher, Torren Reed, Brynn Calder, Tavian Rusk, Cedric Ravenshield and Roderic Vale. Signal visibility, reconnaissance, ranged assessment, formation acknowledgement and command responsibility; no added battle.
+- **LXXVII — The Letters That Never Became an Alliance:** Amara Garam, Nadir Varkhan, Corin Avarenne, Saran Temur, Eira Hald and Orren Thornhart. Separate pre-campaign correspondence, envy and inherited expectations; no alliance or future succession outcome.
+- **LXXVIII — The Seven Refusals:** Elsbeth Goldmere, Othmar Veyrmark, Oswin Ironholt, Cedric Ashbourne, Valric Thornwall, Aurelian IX and Lysa Quill. Seven independent objections to a misleading institutional summary; no electoral result.
+- **LXXIX — The Price of an Honest Invoice:** Rellan Quist, Albrecht Silvermint, Mina Pell, Verena Bargewell and Dorrik Vask. Financial instruments, brokerage, production, transport, receipt, inspection and settlement; no fraud finding or invented debt.
+
+**Godot integration:** Public-safe, read-only Royal Archive records ext_1101–ext_1106 are linked from 35 existing dossiers through `archiveRecordIds`; 37 existing-dossier relationship edges are exposed through the existing navigable Relationships panel. These are descriptive histories only: no relationship score, NPC memory, private knowledge, CampaignState field, dispatch, scene, quest, mission, authored campaign event, choice, Chronicle mutation, new NPC/location/office/resource/route or save migration is added. The 134-character registry remains unchanged; the Archive totals 1,107 records; save version remains 6.
+
+
+
+## Volumes LXXX–LXXXIII — The Relationship Web, continued
+
+- **LXXX — The Man Who Counted the Doors:** Captain Maeron Dusk, Lord Chamberlain Othric Pell, Lady Beatrice Fenwick, Master Garran Holt and Lord Lucien Veyne. Admission, schedule, precedence, household access and strategic interpretation remain separate acts; no audience or conspiracy is invented.
+- **LXXXI — The Faith That Had No Answer:** Abbess Celeste Morn, Arch-Prelate Solon Vane, Pontiff-King Aurelian IX, Arven Talm and Sela Fen. Charity capacity, doctrinal limits, constitutional authority, lay speech and clinical care remain distinct. No miracle, diagnosis, patient outcome, Church bloc or Elector vote is created.
+- **LXXXII — The Steward’s Winter:** Lord Brennan Oakhart, Mistress Rowena Briar, Mara Venn, Rellan Quist, Guildmistress Verena Bargewell and Dorrik Vask. Winter labour and the human burden omitted from seasonal totals; earlier bank, kiln, grain-discrepancy and invoice histories are not repeated or overwritten.
+- **LXXXIII — The Unsent Assurance:** Duchess-Consort Helena of Veyrmark, Grand Duke Othmar, Ilyan Serat, Master Banker Albrecht Silvermint and Empress Dowager Vaelora Varkhan. An unapproved draft never enters dispatch; prepared text is not an authorised message, receipt or assurance. Ilyan Serat is not Ilyan Sorell.
+
+**Godot integration:** Read-only public Archive records ext_1107–ext_1110 connect 21 existing dossiers through `archiveRecordIds`; 32 directed descriptive relationship links use the existing dossier Relationships panel. Celeste Morn and Solon Vane receive restrained public-safe dossier biographies from their established offices, without invented age or family history. The records create no CampaignState field, relationship-axis delta, NPC memory, scene, quest, mission, dispatch, event, choice, Chronicle mutation, new character, location, office, resource, route or save migration. The roster remains 134; the cumulative Archive is 1,111; save version remains 6. All history ends before Campaign Day 1 · Late Autumn · 06:00.
