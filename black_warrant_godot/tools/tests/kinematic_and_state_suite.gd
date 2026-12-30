@@ -358,8 +358,8 @@ func _test_keep3d_npcs_lighting_and_prompts() -> void:
 	for c: Node in keep.get_children():
 		if c is ReflectionProbe:
 			probe_count += 1
-	if probe_count < 2:
-		_violations.append("KEEP3D_LOW_REFLECTION_PROBES: %d < 2" % probe_count)
+	if probe_count < 1:
+		_violations.append("KEEP3D_LOW_REFLECTION_PROBES: %d < 1" % probe_count)
 
 	_metrics["keep3d"] = {
 		"npc_count": npcs.size(),

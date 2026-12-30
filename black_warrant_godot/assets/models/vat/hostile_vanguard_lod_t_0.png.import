@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dflip0c15ihg5"
-path="res://.godot/imported/hostile_vanguard_lod_t_0.png-2f9aeeb164d198a84ace004466db5fb0.ctex"
+path.s3tc="res://.godot/imported/hostile_vanguard_lod_t_0.png-2f9aeeb164d198a84ace004466db5fb0.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "54b15a60a8240873f5632b45b3db149a"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/vat/hostile_vanguard_lod_t_0.png"
-dest_files=["res://.godot/imported/hostile_vanguard_lod_t_0.png-2f9aeeb164d198a84ace004466db5fb0.ctex"]
+dest_files=["res://.godot/imported/hostile_vanguard_lod_t_0.png-2f9aeeb164d198a84ace004466db5fb0.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +43,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=2048
 detect_3d/compress_to=1

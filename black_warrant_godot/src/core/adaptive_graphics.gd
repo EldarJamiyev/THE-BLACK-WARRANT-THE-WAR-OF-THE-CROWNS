@@ -344,6 +344,11 @@ func _apply_viewport_and_server(prof: Dictionary) -> void:
 	if up_mode == 3 and not GameSettings.adaptive_scaling_enabled:
 		use_scale = 1.0
 
+	# Safe FSR 2.2 capability probe: fall back cleanly to FSR 1.0 if no Vulkan RenderingDevice is active
+	var fsr2_supported: bool = RenderingServer.get_rendering_device() != null
+	if up_mode == 0 and not fsr2_supported:
+		up_mode = 1
+
 	match up_mode:
 		0:
 			vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2
