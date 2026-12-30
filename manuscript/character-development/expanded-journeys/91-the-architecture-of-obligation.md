@@ -188,3 +188,74 @@ Its ultimate promise is not that every traveller arrives safely. It is that the 
 ## Closing editorial rule
 
 The histories in this volume are interconnected through existing institutions, records, routes and relationships. They do not establish one conspiracy, new sovereign alliances, new campaign events, new settlements, new troops, new offices or numeric relationship changes. Public summaries expose only bounded background; private motives and unresolved evidence remain authorial history until a credible in-world knowledge path exists.
+
+
+## Supplemental Landmark Histories — The Stone, the Span and the Unmapped Horizon
+
+> **Scope:** These supplements extend the existing eleven retrospective collections through already registered places and people. They are not new campaign events or newly discovered historical episodes. The architectural additions described as proposed are design blueprints, not claims that construction has already occurred. All historical material remains before Campaign Day 1 · Late Autumn · 06:00.
+
+### The Keep That Must Not Invent Its Dead
+
+Blackthorne Keep has to carry two truths at once: it is a sovereign seat used by living people, and it is a repository of a family history whose gaps cannot be repaired by ornament. Its Graveglass Quarry stone and Slate Widow roofing establish a material identity before a visitor reaches the Great Hall. The gates, stores, archive, mint, infirmary and Banner facilities show how authority is sustained through work rather than through a single ceremonial room.
+
+The First Compact's founding memory belongs to Maelor Garamov, Ysara Venn and Lord Chancellor Odran Vaust as the Three Hands. A Founder Memorial may attribute their established roles separately; it must not turn them into three identical heroic statues or invent a date, speech or battle not preserved in the record. The Family Vault's proposed Chamber of the Founder, Gallery of the Compacts, Hall of the Generations, Chamber of Remembrance and Gallery of Unresolved Names are a design sequence within the existing Keep. They are not five new locations.
+
+The Gallery of Unresolved Names is not an admission of failure. It is the strongest promise an archive can make: it will not give a person a parent, title, burial or deed merely because a symmetrical wall needs another inscription. Serella's stewardship of the dynastic register, Eldar's responsibility for the Compacts and the household's memory all depend on the same discipline. The stone should distinguish what is authenticated, what is attributed and what is still unknown.
+
+### The Span Was a Responsibility
+
+Greybridge Bastion is defined by the western stone bridge, the Crowglass Forest timber routes and the permits that govern western entry. The recorded four-day Greybridge Supply Operation is its central historical reference. Marshal Severan Korr's surviving remark — "He chose the bridge over the glory" — is kept as recorded testimony, not expanded into a new battle or a claim that every supply problem was solved.
+
+The proposed paired bridgehead composition is a design study within the existing settlement. It gives the crossing a more legible silhouette without creating two castles, a second settlement or a new route. Its central inspection sequence, load marks, records position and repair access should make the bridge's responsibility visible. A cultivated river terrace may lend civic distinction, but planting must not obscure the bastion or consume the labour and access required to maintain the crossing.
+
+Greybridge's strongest monument is therefore not an arch made impossibly long. It is the visible agreement between stone, river, route, permit, timber and the people who must answer when one of them fails.
+
+### The Throne Is an Institution
+
+Valedorn's Crownward, Lion Throne, Sevenfold Hall, Chamber of Recognition, Hall of Crowns, Lion Court and Cathedral frontage form a political landscape. The Lion Throne's proposed dark-stone and hammered-bronze design is intended to express the Crown as an institution and the responsibility to govern. Its seven-radial motif is a symbolic reference to the Electoral framework; it does not confer votes or decide the succession.
+
+The Cathedral of the First Light should be monumental because of its public approach, carved doors, bell architecture, stonework and capacity to gather a city, not because it magically produces legitimacy. The Crownward Inner Precinct is a proposed controlled-access subarea within the existing royal precinct. The city around it must remain visible: Redmill Market, Charter Wards, Riverward, Sootward, Tanners' Hollow, Old Steps, Lantern Rows and Ashen Drainward are part of Valedorn's identity, not scenery to be hidden behind palace walls.
+
+The city's recognition comes from its own composition of crimson roofs, pale river stone, bronze, the elevated Crownward and the Cathedral. No copied street plan or imported throne symbol is needed. Valedorn remains a kingdom and High Capital, and the four-of-seven recognition rule remains separate from possession of the palace.
+
+### A Library Cannot Know Everything
+
+Lumenhold's Great Scriptorium and Quillspire's Great Library should be excellent for different reasons. Lumenhold's scholarly architecture belongs to a theocratic crown-state where canon law, sanctuary, relief, medical care and religious records remain institutionally distinct. Quillspire's Great Library belongs to an Ashen city whose Imperial Chancery and Central Relay Hub make document classification, research and transmission central to its public identity.
+
+The proposed scriptorium galleries, copying rooms, catalogue chambers and conservation workshops describe how knowledge may be preserved. They do not create an omniscient order. A manuscript can be copied incorrectly; a genuine document can be used outside its jurisdiction; a relay can be delayed; and a catalogue can preserve an omission as efficiently as it preserves a fact. Blackthorne's Great Survey Archive remains different: it is responsible for authenticated geographical, boundary, land and compact records of the Domain.
+
+### Neutrality Needs Doors
+
+Silvercross's copper dome, Vault-Citadel, toll bridge and chartered market court make neutrality visible. The proposed Charter Hall and authenticated-record gallery should show that safe conduct is maintained by named custodians, bounded access and an enforceable statute. A deposit, a custody receipt, a verified claim and a released asset are separate acts. The city's wealth cannot become an unlimited promise, and its neutrality cannot become automatic immunity from every political pressure.
+
+Grand Duke Othmar's existing authority and the city's place within Veyrmark must remain intact. The architectural programme does not create an independent banking monopoly, new Elector, new army or automatic diplomatic outcome.
+
+### A Harbour Must Be Able to Close
+
+Kraken's Reach already has the Sea-Wall, Iron Boom, Iron lighthouse, safe-harbour approaches, repair quays and Admiralty precinct. Their proposed visual development should be read as one engineered composition: natural sea stacks, dark basalt, protected water, a mechanically raised barrier and a lighthouse whose base, upper stages and lantern gallery are legible in daylight as well as at night.
+
+The Iron Boom's importance rests on anchorage, inspection, machinery, maintenance and the ability to restrict a harbour entrance. It is not a prewritten famous battle. The Iron Lighthouse's monumentality rests on its foundations and its relationship to the sea wall and harbour, not on an unsupported height figure. The sea can damage stone, corrode iron, interrupt shipping and make a safe anchorage unavailable. Those are the conditions that make the harbour meaningful.
+
+### Gardens on Counted Water
+
+Goldmere's proposed Gardens of the Golden Measure should be beautiful without ceasing to be part of the Grain-Crown. Formal parterres, orchard avenues, shaded walks and water-rill gardens must share their water, labour and land with the Hundred-Mouth Granaries, weighing courts, harvest stores and freight approaches. Private estate gardens and public civic gardens have different access and maintenance obligations.
+
+The design does not add a harvest yield, create an ornamental water source or promise endless abundance. The city earns prestige by showing that cultivated beauty can coexist with physical accounting. Its gardens become part of the same civic competence as the grain warrants: every promise has a source, a custodian and a limit.
+
+### The Horizon Is Not Evidence
+
+The Monolith remains a 300-mile northern defensive line centred on a principal 1,000-foot escarpment of solid glacial ice without a masonry core. The existing Frostspire Bastion, central command and Greysea Watch positions remain its established anchors. Creep, fracture, thermal exposure, meltwater, avalanche load, stores, fuel and repair labour remain physical constraints.
+
+The proposed Northern Archipelago is a research horizon beyond the reliably recorded frontier, not a newly surveyed place. Reports of unfamiliar shores, isolated communities, animal remains or large marine sightings must retain their source and confidence. No non-contact human population is established here as a confirmed Day-1 fact. No prehistoric animal is established as a surviving species. Earth fossil animals may inform original ecological design, but the supplied reference list is not a living fauna catalogue; large animals require distinct habitats, food webs, breeding ranges and evidence.
+
+The Monolith's mystery should grow from the difference between a rumour, a second-hand report, a physical specimen and a repeatable observation. A community that does not share a known language is not voiceless or less intelligent. Any future contact must preserve consent, cultural difference and uncertainty. Any future expedition must remain player-contingent and constrained by supply, weather, route knowledge and the limits of what can be verified.
+
+### Southern and Outer Strongholds
+
+The existing Island of Exiles, Iron-Tide Fortress, Solis-Vane, Saint's Rest Abbey, Altai-Bazar and Aurevannis receive distinct design directions without acquiring borrowed histories. Island of Exiles remains a sea-cliff exile fortress; Iron-Tide remains a strait checkpoint; Solis-Vane remains an irrigated granary city; Saint's Rest remains a monastic library, infirmary and sanctuary town; Altai-Bazar remains a permanent caravan city; and Aurevannis remains the Ashen imperial capital. Their proposed refinements adapt useful architectural functions without importing dragons, slavery, magical orders, copied dynasties or unrecorded battles.
+
+The common principle is that a recognisable landmark must express the work it performs. A fortress is not made meaningful by height alone; a library is not made great by an unlimited collection; a market is not made cosmopolitan by an invented population; and a capital is not made sovereign merely by possessing a throne.
+
+## Supplemental Editorial Boundary
+
+This supplement creates no new settlement, coordinate, route edge, polity, named character, office-holder, troop establishment, battle, casualty record, resource pool, relationship score, NPC memory, present-day scene, quest, mission, dispatch, campaign choice, construction queue or save migration. Its ADD, DEEPEN and ADAPT statements are design blueprints exposed in the existing Architecture & Landmarks folio; REJECT statements are explicit canon safeguards. Existing map, campaign and institutional systems remain the only sources of live state.
