@@ -5239,6 +5239,36 @@ func apply_battle_outcome(victory: bool, enemy_name: String, friendly_losses: in
 	last_battle_spoils = { "loot_sm": loot_sm, "xp_gained": xp_gained, "prisoners": pris_cap, "ready_upgrade": ready_added }
 	state_changed.emit()
 
+func get_campaign_calendar_date() -> Dictionary:
+	## Relative campaign calendar only; never assigns an absolute historical year or pre-opening date.
+	var spec: Dictionary = Vault.civilization_atlas.get("calendar", {}) as Dictionary
+	var days_per_year: int = maxi(1, int(spec.get("daysPerYear", 84)))
+	var days_per_month: int = maxi(1, int(spec.get("daysPerMonth", 7)))
+	var months: Array = spec.get("months", []) as Array
+	var elapsed: int = maxi(0, campaign_day - 1)
+	var year: int = int(floor(float(elapsed) / float(days_per_year))) + 1
+	var day_of_year: int = elapsed % days_per_year
+	var month_index: int = int(floor(float(day_of_year) / float(days_per_month)))
+	var month_name: String = str(months[month_index]) if month_index >= 0 and month_index < months.size() else "Day %d" % (day_of_year + 1)
+	return {
+		"era": str(spec.get("abbreviation", "CR")),
+		"year": year,
+		"month": month_name,
+		"month_index": month_index,
+		"day": (day_of_year % days_per_month) + 1,
+		"day_of_year": day_of_year + 1,
+		"days_per_year": days_per_year
+	}
+
+func get_campaign_calendar_label() -> String:
+	var date: Dictionary = get_campaign_calendar_date()
+	return "%s %d · %s %d" % [
+		str(date.get("era", "CR")),
+		int(date.get("year", 1)),
+		str(date.get("month", "Redleaf")),
+		int(date.get("day", 1))
+	]
+
 func add_chronicle(entry: String) -> void:
 	chronicle.push_front("Day %d · %02d:00 — %s" % [campaign_day, hour_of_day, entry])
 	if chronicle.size() > 1000:
