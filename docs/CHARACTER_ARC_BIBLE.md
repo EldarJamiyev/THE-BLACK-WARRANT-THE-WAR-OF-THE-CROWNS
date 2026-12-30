@@ -758,7 +758,7 @@ The Godot presentation adds public-safe Archive record ext_1099 and links it thr
 
 ## Supplemental Historical Collection LXXIV–LXXIX — The Relationship Web
 
-Six retrospective volumes deepen thirty-five existing dossiers across engineering/logistics, household care/recordkeeping, Banner signals/command, next-generation correspondence, seven Elector offices and commercial settlement. All remain pre-Day-1, with distinct motives and evidentiary boundaries. Public-safe Archive records ext_1101–ext_1106 use existing dossier and Archive presentation; 37 descriptive dossier links use the existing Relationships panel. No automatic relationship values, NPC memories, CampaignState fields, scenes, quests, missions, events, dispatches, choices, Chronicle mutations, new runtime entities, resources or save fields are created. Roster remains 134, Archive 1,111, save version 6.
+Six retrospective volumes deepen thirty-five existing dossiers across engineering/logistics, household care/recordkeeping, Banner signals/command, next-generation correspondence, seven Elector offices and commercial settlement. All remain pre-Day-1, with distinct motives and evidentiary boundaries. Public-safe Archive records ext_1101–ext_1106 use existing dossier and Archive presentation; 37 descriptive dossier links use the existing Relationships panel. No automatic relationship values, NPC memories, CampaignState fields, scenes, quests, missions, events, dispatches, choices, Chronicle mutations, new runtime entities, resources or save fields are created. Roster remains 134, Archive 1,107, save version 6.
 
 
 ## Volumes LXXX–LXXXIII — The Relationship Web, continued
