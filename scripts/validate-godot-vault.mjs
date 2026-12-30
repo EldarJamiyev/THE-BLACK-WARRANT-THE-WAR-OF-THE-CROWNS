@@ -219,32 +219,32 @@ for (const card of newAtlasCards) {
 const architecturalAtlas = civilizationDoc.architecturalAtlas || {};
 const architecturalEntries = Array.isArray(architecturalAtlas.entries) ? architecturalAtlas.entries : [];
 if (architecturalAtlas.schemaVersion !== 1 || architecturalEntries.length < 18) {
-  fail(\`Expected schema-v1 Architectural Atlas with at least 18 profiles, found \${architecturalEntries.length}\`);
+  fail(`Expected schema-v1 Architectural Atlas with at least 18 profiles, found ${architecturalEntries.length}`);
 }
 const architecturalIds = new Set();
 for (const profile of architecturalEntries) {
   if (!profile?.id || !profile?.name || !profile?.architecturalThesis || !profile?.visualIdentity) {
     fail('Architectural Atlas profile is missing its identity, thesis or visual language.');
   }
-  if (architecturalIds.has(profile.id)) fail(\`Duplicate architectural profile id: \${profile.id}\`);
+  if (architecturalIds.has(profile.id)) fail(`Duplicate architectural profile id: ${profile.id}`);
   architecturalIds.add(profile.id);
   if (!Array.isArray(profile.historicalLayers) || !profile.historicalLayers.length
     || !Array.isArray(profile.architecture) || !profile.architecture.length
     || !Array.isArray(profile.sourceReferences) || !profile.sourceReferences.length) {
-    fail(\`Architectural Atlas profile \${profile.id} lacks historical, structural or source detail.\`);
+    fail(`Architectural Atlas profile ${profile.id} lacks historical, structural or source detail.`);
   }
   if (profile.settlementId) {
-    if (!settlementIds.has(profile.settlementId)) fail(\`Architectural profile \${profile.id} references missing settlement \${profile.settlementId}\`);
+    if (!settlementIds.has(profile.settlementId)) fail(`Architectural profile ${profile.id} references missing settlement ${profile.settlementId}`);
     const settlement = settlements.find((entry) => entry.id === profile.settlementId);
-    if (settlement.architecturalProfileId !== profile.id) fail(\`Settlement \${profile.settlementId} is not linked back to architectural profile \${profile.id}\`);
+    if (settlement.architecturalProfileId !== profile.id) fail(`Settlement ${profile.settlementId} is not linked back to architectural profile ${profile.id}`);
   }
   for (const linkedId of profile.linkedSettlementIds || []) {
-    if (!settlementIds.has(linkedId)) fail(\`Architectural profile \${profile.id} links unknown settlement \${linkedId}\`);
+    if (!settlementIds.has(linkedId)) fail(`Architectural profile ${profile.id} links unknown settlement ${linkedId}`);
   }
 }
 for (const settlement of settlements) {
   if (settlement.architecturalProfileId && !architecturalIds.has(settlement.architecturalProfileId)) {
-    fail(\`Settlement \${settlement.id} references unknown architecture profile \${settlement.architecturalProfileId}\`);
+    fail(`Settlement ${settlement.id} references unknown architecture profile ${settlement.architecturalProfileId}`);
   }
 }
 const monolithProfile = architecturalEntries.find((entry) => entry.id === 'the_monolith');
@@ -283,28 +283,28 @@ for (const collection of historicalCollections) {
   if (!collection?.id || !collection?.title || historicalIds.has(collection.id)) fail('Historical biography collection IDs must be present and unique.');
   historicalIds.add(collection.id);
   for (const characterId of collection.characterIds || []) {
-    if (!characterIds.has(characterId)) fail(\`Historical collection \${collection.id} references unknown character \${characterId}\`);
+    if (!characterIds.has(characterId)) fail(`Historical collection ${collection.id} references unknown character ${characterId}`);
   }
   for (const locationId of collection.locationIds || []) {
-    if (!settlementIds.has(locationId)) fail(\`Historical collection \${collection.id} references unknown settlement \${locationId}\`);
+    if (!settlementIds.has(locationId)) fail(`Historical collection ${collection.id} references unknown settlement ${locationId}`);
   }
 }
 const historicalDossierIds = new Set();
 for (const dossier of historicalDossiers) {
   if (!dossier?.characterId || !characterIds.has(dossier.characterId) || historicalDossierIds.has(dossier.characterId)) {
-    fail(\`Historical dossier references an unknown or duplicate character: \${dossier?.characterId}\`);
+    fail(`Historical dossier references an unknown or duplicate character: ${dossier?.characterId}`);
   }
   historicalDossierIds.add(dossier.characterId);
   if (!String(dossier.publicBiography || '').trim() || !String(dossier.archiveRecordId || '').trim()) {
-    fail(\`Historical dossier \${dossier.characterId} is missing its public biography or Archive link.\`);
+    fail(`Historical dossier ${dossier.characterId} is missing its public biography or Archive link.`);
   }
   if (!Array.isArray(dossier.collectionIds) || !dossier.collectionIds.length
     || dossier.collectionIds.some((collectionId) => !historicalIds.has(collectionId))) {
-    fail(\`Historical dossier \${dossier.characterId} is not linked to a known past-history collection.\`);
+    fail(`Historical dossier ${dossier.characterId} is not linked to a known past-history collection.`);
   }
   const character = chars.find((entry) => entry.id === dossier.characterId);
   if (!(character.archiveRecordIds || []).includes('ext_1137')) {
-    fail(\`Volume XCI Archive link missing from existing dossier: \${dossier.characterId}\`);
+    fail(`Volume XCI Archive link missing from existing dossier: ${dossier.characterId}`);
   }
 }
 const architectureBiographyCard = cards.find((card) => String(card.id) === 'ext_1137');
@@ -316,7 +316,7 @@ if (!architectureBiographyCard || architectureBiographyCard.recordKind !== 'hist
   fail('Volume XCI must be one public, read-only Archive record linked to exactly the 44 existing dossier characters.');
 }
 for (const locationId of architectureBiographyCard.locationIds || []) {
-  if (!settlementIds.has(locationId)) fail(\`Volume XCI Archive record references unknown mapped location \${locationId}\`);
+  if (!settlementIds.has(locationId)) fail(`Volume XCI Archive record references unknown mapped location ${locationId}`);
 }
 const requiredCompanionOwners = ['eldar_garamov', 'serella_garamov', 'togrul_garamov', 'darian_garamov'];
 const companionOwnerIds = new Set();
