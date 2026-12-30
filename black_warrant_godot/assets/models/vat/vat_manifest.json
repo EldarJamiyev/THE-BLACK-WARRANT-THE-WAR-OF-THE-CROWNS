@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "archetypes": {
+    "black_banner_infantry": {
+      "archetype": "black_banner_infantry",
+      "source_glb": "char_black_banner_infantry.glb",
+      "lod_glb": "res://assets/models/vat/black_banner_infantry_lod.glb",
+      "vat_pos_tex": "res://assets/models/vat/black_banner_infantry_vat_pos.png",
+      "tex_width": 2371,
+      "tex_height": 88,
+      "delta_min": [
+        -0.86153,
+        -1.61751,
+        -1.35393
+      ],
+      "delta_max": [
+        0.85728,
+        0.71874,
+        0.92903
+      ],
+      "clips": {
+        "idle": {
+          "start_row": 0,
+          "frame_count": 12,
+          "loop": true,
+          "fps": 12.0
+        },
+        "walk": {
+          "start_row": 12,
+          "frame_count": 12,
+          "loop": true,
+          "fps": 12.0
+        },
+        "run": {
+          "start_row": 24,
+          "frame_count": 12,
+          "loop": true,
+          "fps": 12.0
+        },
+        "charge": {
+          "start_row": 36,
+          "frame_count": 12,
+          "loop": true,
+          "fps": 16.0
+        },
+        "attack": {
+          "start_row": 48,
+          "frame_count": 14,
+          "loop": true,
+          "fps": 12.0
+        },
+        "shield_raise": {
+          "start_row": 62,
+          "frame_count": 10,
+          "loop": true,
+          "fps": 12.0
+        },
+        "death": {
+          "start_row": 72,
+          "frame_count": 16,
+          "loop": false,
+          "fps": 12.0
+        }
+      }
+    },
+    "hostile_vanguard": {
+      "archetype": "hostile_vanguard",
+      "source_glb": "char_hostile_vanguard.glb",
+      "lod_glb": "res://assets/models/vat/hostile_vanguard_lod.glb",
+      "vat_pos_tex": "res://assets/models/vat/hostile_vanguard_vat_pos.png",
+      "tex_width": 2371,
+      "tex_height": 88,
+      "delta_min": [
+        -0.86153,
+        -1.61751,
+        -1.35393
+      ],
+      "delta_max": [
+        0.85728,
+        0.71874,
+        0.92903
+      ],
+      "clips": {
+        "idle": {
+          "start_row": 0,
+          "frame_count": 12,
+          "loop": true,
+          "fps": 12.0
+        },
+        "walk": {
+          "start_row": 12,
+          "frame_count": 12,
+          "loop": true,
+          "fps": 12.0
+        },
+        "run": {
+          "start_row": 24,
+          "frame_count": 12,
+          "loop": true,
+          "fps": 12.0
+        },
+        "charge": {
+          "start_row": 36,
+          "frame_count": 12,
+          "loop": true,
+          "fps": 16.0
+        },
+        "attack": {
+          "start_row": 48,
+          "frame_count": 14,
+          "loop": true,
+          "fps": 12.0
+        },
+        "shield_raise": {
+          "start_row": 62,
+          "frame_count": 10,
+          "loop": true,
+          "fps": 12.0
+        },
+        "death": {
+          "start_row": 72,
+          "frame_count": 16,
+          "loop": false,
+          "fps": 12.0
+        }
+      }
+    }
+  }
+}

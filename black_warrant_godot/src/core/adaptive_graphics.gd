@@ -416,9 +416,9 @@ func _apply_to_scenes(prof: Dictionary) -> void:
 
 func _physics_process(delta: float) -> void:
 	var vp: Viewport = get_viewport()
-	var cam: Camera3D = vp.get_camera_3d() if vp != null else null
-	if cam != null and is_instance_valid(cam):
-		_SkeletonLOD.update_all_rigs_for_observer(cam.global_position, delta)
+	var _keep_obs: Camera3D = vp.get_camera_3d() if vp != null else null
+	if _keep_obs != null and is_instance_valid(_keep_obs):
+		_SkeletonLOD.update_all_rigs_for_observer(_keep_obs.global_position, delta)
 
 
 func _process(delta: float) -> void:
