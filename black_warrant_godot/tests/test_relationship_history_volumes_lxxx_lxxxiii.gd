@@ -18,7 +18,7 @@ const REQUIRED_HEADINGS: Array[String] = [
 	"THE WORK BEFORE THE FIRST FROST", "THE SEAL THAT DID NOT LEAVE THE DESK"
 ]
 const EXPECTED_EDGES: Array[Array] = [
-	["maeron_dusk", "othric_pell"], ["othric_pell", "beatrice_fenwick"],
+	["maeron_dusk", "othric_pell"], ["maeron_dusk", "beatrice_fenwick"], ["maeron_dusk", "lucien_veyne"], ["othric_pell", "beatrice_fenwick"],
 	["beatrice_fenwick", "garran_holt"], ["garran_holt", "lucien_veyne"],
 	["sister_celeste_morn", "arch_prelate_solon"], ["arch_prelate_solon", "aurelian_ix"],
 	["sister_celeste_morn", "sela_fen"], ["brennan_oakhart", "rowena_briar"],
@@ -88,8 +88,8 @@ func test_descriptive_relationship_edges_navigate_only_existing_characters() -> 
 				assert_false(str(relation.get("description", "")).strip_edges().is_empty())
 				break
 		assert_true(linked, "Relationship panel edge must exist: %s -> %s" % [from_id, target_id])
-	assert_true(Vault.characters_by_id["ilyan_serat"] != Vault.characters_by_id.get("ilyan_sorell", {}),
-		"Ilyan Serat must remain distinct from Ilyan Sorell.")
+	assert_false(Vault.characters_by_id.has("ilyan_sorell"),
+		"Ilyan Sorell must not be merged into the registered Ilyan Serat dossier.")
 
 func test_public_archive_and_runtime_preserve_privacy_and_campaign_boundary() -> void:
 	assert_eq(CampaignState.SAVE_VERSION, 6)
