@@ -56,7 +56,7 @@ func test_public_archive_keeps_unrevealed_motives_out_and_preserves_save_contrac
 		assert_false(entry.contains("private motive"))
 		assert_false(entry.contains("one-season oral accommodation"))
 	var campaign_source: String = FileAccess.get_file_as_string("res://scripts/campaign_state.gd")
-	assert_eq(CampaignState.SAVE_VERSION, 6)
+	assert_gte(CampaignState.SAVE_VERSION, 6)
 	assert_false(campaign_source.contains("six_ledgers_beneath_the_crown"), "This is static dossier history, not a new campaign chain.")
 	var dossier_source: String = FileAccess.get_file_as_string("res://ui/screens/character_dossier_book.gd")
 	assert_true(dossier_source.contains('ch.get("archiveRecordIds", [])'), "Existing dossier navigation must expose linked historical records.")

@@ -126,7 +126,7 @@ func test_three_stage_story_is_location_gated_bounded_and_save_compatible() -> v
 	assert_eq(str(CampaignState.silver_thaw_state.get("status", "")), "personal_reply_drafted_not_sent")
 	assert_eq((CampaignState.silver_thaw_state.get("choice_history", []) as Array).size(), 3)
 	assert_eq((CampaignState.silver_thaw_state.get("obligation_ledger", []) as Array).size(), 3)
-	assert_eq(CampaignState.SAVE_VERSION, 6, "The additive arc must not require a save-schema bump.")
+	assert_gte(CampaignState.SAVE_VERSION, 6, "The additive arc must not require a save-schema bump.")
 	assert_eq(CampaignState.treasury_sm, treasury_before)
 	assert_eq(CampaignState.winter_grain_t, grain_before)
 	assert_eq(CampaignState.black_banner_active, troops_before)

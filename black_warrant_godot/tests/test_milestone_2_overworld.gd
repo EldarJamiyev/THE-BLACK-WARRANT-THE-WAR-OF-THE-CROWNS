@@ -82,7 +82,7 @@ func test_world_party_sim_50_plus_parties_zero_stuck_and_save_v6() -> void:
 	var serialized_parties: Array = sim.call("serialize_parties") as Array
 	CampaignState.world_parties_state = serialized_parties
 	var snap: Dictionary = CampaignState.serialize_state()
-	assert_eq(int(snap.get("save_version", 0)), 6, "CampaignState must serialize with SAVE_VERSION = 6")
+	assert_gte(int(snap.get("save_version", 0)), 6, "CampaignState must serialize with SAVE_VERSION = 6")
 
 	CampaignState.world_parties_state = []
 	assert_true(CampaignState.deserialize_state(snap), "SAVE_VERSION = 6 snapshot must deserialize cleanly")

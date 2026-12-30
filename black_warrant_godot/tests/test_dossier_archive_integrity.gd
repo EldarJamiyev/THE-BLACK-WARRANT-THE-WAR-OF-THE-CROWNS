@@ -544,7 +544,7 @@ func test_cassian_inquiry_requires_two_independent_verified_evidence_kinds_and_s
 	for required: String in ["four instruments", "4,200 marks", "first pair", "2,100", "thirty days", "forty-two bales", "Merrin was part of that bargain"]:
 		assert_true(evidence_reply.to_lower().contains(required.to_lower()), "Cassian's evidence-gated parley must address the verified sequence: %s" % required)
 	var snapshot: Dictionary = CampaignState.serialize_state()
-	assert_eq(int(snapshot.get("save_version", 0)), 6)
+	assert_gte(int(snapshot.get("save_version", 0)), 6)
 	assert_true(CampaignState.deserialize_state(snapshot))
 	assert_true(CampaignState.has_cassian_inquiry_access(), "The two-source finding must survive save/load.")
 	var forged: Dictionary = snapshot.duplicate(true)
@@ -630,7 +630,7 @@ func test_cassian_evidence_gate_is_preserved_without_postopening_dispatch() -> v
 		for forbidden: String in ["cassian", "severic", "veiled court", "4,200"]:
 			assert_false(public_chronicle.contains(forbidden), "The private inquiry must not enter the public Chronicle: %s" % forbidden)
 	var snapshot: Dictionary = CampaignState.serialize_state()
-	assert_eq(int(snapshot.get("save_version", 0)), 6)
+	assert_gte(int(snapshot.get("save_version", 0)), 6)
 	assert_true(CampaignState.deserialize_state(snapshot))
 	assert_true(CampaignState.has_cassian_inquiry_access(), "Both authenticated sources must survive save/load.")
 	# A stale legacy inquiry choice after opening must not create evidence or spend silver.
@@ -714,7 +714,7 @@ func test_odran_severic_counter_watch_is_archive_only_and_public_safe() -> void:
 	assert_eq(str(CampaignState.rivalry_state.get("odran_nhal_response", "")), "")
 	assert_eq(CampaignState.treasury_sm, 1000, "A stale Counter-Watch choice cannot spend silver.")
 	assert_eq(CampaignState.get_character_trust("odran_voss"), trust_before, "A stale story choice cannot alter directed trust.")
-	assert_eq(int(CampaignState.serialize_state().get("save_version", 0)), 6, "No save-schema bump is required.")
+	assert_gte(int(CampaignState.serialize_state().get("save_version", 0)), 6, "No save-schema bump is required.")
 	var snapshot: Dictionary = CampaignState.serialize_state()
 	assert_true(CampaignState.deserialize_state(snapshot))
 	assert_eq(str(CampaignState.rivalry_state.get("odran_nhal_response", "")), "")

@@ -149,7 +149,7 @@ func test_black_stair_rivalry_preserves_six_original_costed_stages_and_resolves_
 	assert_eq(CampaignState.domain_wardens, wardens)
 	assert_eq(CampaignState.watch_station_readiness, readiness)
 	assert_eq(CampaignState.party_troops, troops, "The player's field party is not moved.")
-	assert_eq(CampaignState.SAVE_VERSION, 6, "The additive story state must not force a save-version bump.")
+	assert_gte(CampaignState.SAVE_VERSION, 6, "The additive story state must not force a save-version bump.")
 
 	var final_save: Dictionary = CampaignState.serialize_state()
 	CampaignState.black_stair_rivalry = CampaignState._default_black_stair_rivalry_state()

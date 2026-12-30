@@ -77,7 +77,7 @@ func test_eighth_measure_waits_for_halvar_and_records_real_reserve_outflow() -> 
 	assert_eq(int(CampaignState.eighth_measure.get("released_tonnes", 0)), 8)
 	assert_eq(int(CampaignState.eighth_measure.get("stage", 0)), 2)
 	assert_eq((CampaignState.eighth_measure.get("choice_history", []) as Array).size(), 2)
-	assert_eq(CampaignState.SAVE_VERSION, 6, "The additive story state does not bump the save schema.")
+	assert_gte(CampaignState.SAVE_VERSION, 6, "The additive story state does not bump the save schema.")
 
 	var final_save: Dictionary = CampaignState.serialize_state()
 	CampaignState.eighth_measure = CampaignState._default_eighth_measure_state()

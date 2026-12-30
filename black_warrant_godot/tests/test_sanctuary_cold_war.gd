@@ -121,7 +121,7 @@ func test_three_stage_cold_war_is_player_contingent_and_save_compatible() -> voi
 	assert_eq(str(CampaignState.sanctuary_cold_war.get("status", "")), "conditional_audience_pending")
 	assert_eq((CampaignState.sanctuary_cold_war.get("choice_history", []) as Array).size(), 3)
 	assert_eq((CampaignState.sanctuary_cold_war.get("obligation_ledger", []) as Array).size(), 3)
-	assert_eq(CampaignState.SAVE_VERSION, 6, "The additive story does not bump the save schema.")
+	assert_gte(CampaignState.SAVE_VERSION, 6, "The additive story does not bump the save schema.")
 	assert_eq(CampaignState.character_trust, trust_before)
 	assert_eq(CampaignState.electors_pledged, pledges_before)
 

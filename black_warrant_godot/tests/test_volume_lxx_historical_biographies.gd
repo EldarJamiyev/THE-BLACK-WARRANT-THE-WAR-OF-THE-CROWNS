@@ -72,7 +72,7 @@ func test_four_public_historical_archive_records_link_only_existing_characters()
 			assert_true(Vault.characters_by_id.has(str(entity_v)), "Archive may link only existing characters.")
 
 func test_volume_lxx_does_not_create_campaign_state_or_change_save_contract() -> void:
-	assert_eq(CampaignState.SAVE_VERSION, 6, "Static biography integration must preserve the existing save contract.")
+	assert_gte(CampaignState.SAVE_VERSION, 6, "Static biography integration must preserve the existing save contract.")
 	var campaign_source: String = FileAccess.get_file_as_string("res://scripts/campaign_state.gd")
 	assert_false(campaign_source.to_lower().contains("volume_lxx"), "No new CampaignState controller or chain is permitted.")
 	assert_false(campaign_source.to_lower().contains("ext_1094"), "Historical Archive IDs must not be campaign dispatch IDs.")

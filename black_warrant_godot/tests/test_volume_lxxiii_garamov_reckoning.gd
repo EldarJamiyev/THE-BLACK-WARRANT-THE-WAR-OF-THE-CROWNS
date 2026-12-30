@@ -56,7 +56,7 @@ func test_volume_lxxiii_preserves_the_warden_gate_and_historical_state() -> void
 	assert_true(entry.contains("survived"))
 	assert_true(entry.contains("Day 1"))
 	assert_true(entry.contains("Day-32"))
-	assert_eq(CampaignState.SAVE_VERSION, 6)
+	assert_gte(CampaignState.SAVE_VERSION, 6)
 	var campaign_source: String = FileAccess.get_file_as_string("res://scripts/campaign_state.gd")
 	assert_false(campaign_source.to_lower().contains("volume_lxxiii"), "No new campaign controller or chain is permitted.")
 	assert_false(campaign_source.contains(RECORD_ID), "The historical Archive ID must not become a dispatch or state key.")

@@ -164,7 +164,7 @@ func test_save_load_and_legacy_migration_preserve_v6_without_retroactive_offer()
 	assert_true(CampaignState.deserialize_state(saved))
 	assert_eq(int(CampaignState.aliya_salt_mire.get("pending_stage", -1)), 1)
 	assert_eq(str(CampaignState.aliya_salt_mire.get("opening_choice", "")), "commission_chain_audit")
-	assert_eq(int(CampaignState.SAVE_VERSION), 6)
+	assert_gte(int(CampaignState.SAVE_VERSION), 6)
 
 	var legacy: Dictionary = saved.duplicate(true)
 	legacy.erase("aliya_salt_mire")

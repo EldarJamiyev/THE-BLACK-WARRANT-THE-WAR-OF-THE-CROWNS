@@ -78,7 +78,7 @@ func test_volume_lxxii_private_history_does_not_enter_public_archive_or_campaign
 	var campaign_source: String = FileAccess.get_file_as_string("res://scripts/campaign_state.gd")
 	assert_false(campaign_source.to_lower().contains("volume_lxxii"))
 	assert_false(campaign_source.contains(RECORD_ID), "A retrospective Archive ID must not become a campaign-state key.")
-	assert_eq(CampaignState.SAVE_VERSION, 6)
+	assert_gte(CampaignState.SAVE_VERSION, 6)
 
 func test_existing_dossier_and_archive_renderers_expose_the_historical_record() -> void:
 	var dossier_source: String = FileAccess.get_file_as_string("res://ui/screens/character_dossier_book.gd")

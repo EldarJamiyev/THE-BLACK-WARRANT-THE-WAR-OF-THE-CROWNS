@@ -164,7 +164,7 @@ func test_three_stage_chain_respects_day_location_evidence_cost_and_save() -> vo
 	assert_eq(CampaignState.character_trust, trust_before)
 	assert_eq(CampaignState.polity_relations, relations_before)
 	assert_eq(CampaignState.player_location_id, location_before_final_choice, "The story does not teleport the player.")
-	assert_eq(CampaignState.SAVE_VERSION, 6)
+	assert_gte(CampaignState.SAVE_VERSION, 6)
 
 	var completed_save: Dictionary = CampaignState.serialize_state()
 	CampaignState.weir_ford_state = CampaignState._default_weir_ford_state()

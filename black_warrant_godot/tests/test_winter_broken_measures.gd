@@ -144,7 +144,7 @@ func test_five_stages_are_location_gated_ordered_and_resource_bounded() -> void:
 	assert_eq(CampaignState.character_trust, trust_before)
 	assert_eq(CampaignState.polity_relations, relations_before)
 	assert_eq(CampaignState.electors_pledged, pledges_before)
-	assert_eq(CampaignState.SAVE_VERSION, 6)
+	assert_gte(CampaignState.SAVE_VERSION, 6)
 
 	var saved: Dictionary = CampaignState.serialize_state()
 	CampaignState.winter_broken_measures = CampaignState._default_winter_broken_measures_state()

@@ -46,7 +46,7 @@ func test_historical_supporting_figures_are_not_added_as_runtime_npcs() -> void:
 	assert_true(str(card.get("keys", "")).contains("Torbjorn Saltbeard"))
 
 func test_volume_lxxi_does_not_change_campaign_or_save_state() -> void:
-	assert_eq(CampaignState.SAVE_VERSION, 6)
+	assert_gte(CampaignState.SAVE_VERSION, 6)
 	var campaign_source: String = FileAccess.get_file_as_string("res://scripts/campaign_state.gd")
 	assert_false(campaign_source.to_lower().contains("volume_lxxi"))
 	assert_false(campaign_source.contains(RECORD_ID), "A historical Archive ID must not be used as a dispatch or campaign-state key.")

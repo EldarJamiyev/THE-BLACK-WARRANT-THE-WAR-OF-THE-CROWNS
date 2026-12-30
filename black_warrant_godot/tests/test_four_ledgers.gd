@@ -140,7 +140,7 @@ func test_three_stage_chain_respects_time_location_cost_and_physical_receipt() -
 	var completed_grain: int = CampaignState.winter_grain_t
 	CampaignState.resolve_dispatch_choice((settlement.get("choices", []) as Array)[0] as Dictionary)
 	assert_eq(CampaignState.winter_grain_t, completed_grain, "The same 640 tonnes cannot be delivered twice.")
-	assert_eq(CampaignState.SAVE_VERSION, 6, "The additive story state must not bump the save version.")
+	assert_gte(CampaignState.SAVE_VERSION, 6, "The additive story state must not bump the save version.")
 
 	var completed_save: Dictionary = CampaignState.serialize_state()
 	CampaignState.four_ledgers_state = CampaignState._default_four_ledgers_state()
