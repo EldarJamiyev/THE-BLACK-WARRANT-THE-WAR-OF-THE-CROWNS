@@ -83,6 +83,23 @@ func _ready() -> void:
 	if water_physics == null:
 		water_physics = WaterFordPhysics.new()
 
+func _make_soft_puff_texture() -> GradientTexture2D:
+	var grad := Gradient.new()
+	grad.offsets = PackedFloat32Array([0.0, 0.42, 1.0])
+	grad.colors = PackedColorArray([
+		Color(1.0, 1.0, 1.0, 0.90),
+		Color(1.0, 1.0, 1.0, 0.36),
+		Color(1.0, 1.0, 1.0, 0.0)
+	])
+	var tex := GradientTexture2D.new()
+	tex.gradient = grad
+	tex.fill = GradientTexture2D.FILL_RADIAL
+	tex.fill_from = Vector2(0.5, 0.5)
+	tex.fill_to = Vector2(0.5, 0.0)
+	tex.width = 32
+	tex.height = 32
+	return tex
+
 func _build_brake_dust_fx() -> void:
 	_brake_dust_fx = GPUParticles3D.new()
 	_brake_dust_fx.name = "MortuusBrakeDustFX"
@@ -101,10 +118,12 @@ func _build_brake_dust_fx() -> void:
 	var q := QuadMesh.new()
 	q.size = Vector2(0.28, 0.28)
 	var qm := StandardMaterial3D.new()
-	qm.albedo_color = Color(0.68, 0.60, 0.48, 0.42)
+	qm.albedo_color = Color(0.68, 0.60, 0.48, 0.36)
+	qm.albedo_texture = _make_soft_puff_texture()
 	qm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	qm.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 	qm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	qm.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
 	q.material = qm
 	_brake_dust_fx.draw_pass_1 = q
 	_brake_dust_fx.position = Vector3(0.0, 0.14, 0.42)
@@ -128,10 +147,12 @@ func _build_water_splash_fx() -> void:
 	var q := QuadMesh.new()
 	q.size = Vector2(0.22, 0.22)
 	var qm := StandardMaterial3D.new()
-	qm.albedo_color = Color(0.76, 0.84, 0.90, 0.65)
+	qm.albedo_color = Color(0.76, 0.84, 0.90, 0.52)
+	qm.albedo_texture = _make_soft_puff_texture()
 	qm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	qm.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 	qm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	qm.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
 	q.material = qm
 	_water_splash_fx.draw_pass_1 = q
 	_water_splash_fx.position = Vector3(0.0, 0.22, 0.0)

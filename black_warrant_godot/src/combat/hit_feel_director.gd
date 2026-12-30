@@ -65,14 +65,33 @@ func _make_burst_pm(dir: Vector3, spread: float, vmin: float, vmax: float, grav_
 	pm.scale_max = smax
 	return pm
 
+func _make_soft_radial_tex(inner_col: Color, outer_alpha: float = 0.0) -> GradientTexture2D:
+	var grad := Gradient.new()
+	grad.offsets = PackedFloat32Array([0.0, 0.45, 1.0])
+	grad.colors = PackedColorArray([
+		Color(inner_col.r, inner_col.g, inner_col.b, inner_col.a),
+		Color(inner_col.r, inner_col.g, inner_col.b, inner_col.a * 0.48),
+		Color(inner_col.r, inner_col.g, inner_col.b, outer_alpha)
+	])
+	var tex := GradientTexture2D.new()
+	tex.gradient = grad
+	tex.fill = GradientTexture2D.FILL_RADIAL
+	tex.fill_from = Vector2(0.5, 0.5)
+	tex.fill_to = Vector2(0.5, 0.0)
+	tex.width = 32
+	tex.height = 32
+	return tex
+
 func _make_quad_draw(sz: Vector2, col: Color, additive: bool) -> QuadMesh:
 	var qm := QuadMesh.new()
 	qm.size = sz
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = col
+	mat.albedo_texture = _make_soft_radial_tex(Color(1.0, 1.0, 1.0, 1.0), 0.0)
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	mat.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
 	if additive:
 		mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 	qm.material = mat
