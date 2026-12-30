@@ -109,6 +109,8 @@ func test_public_archive_and_runtime_preserve_privacy_and_campaign_boundary() ->
 	var celeste: Dictionary = Vault.characters_by_id["sister_celeste_morn"] as Dictionary
 	var solon: Dictionary = Vault.characters_by_id["arch_prelate_solon"] as Dictionary
 	assert_false(str(celeste.get("biography", "")).strip_edges().is_empty())
+	assert_eq(str(celeste.get("biographyStatus", "")), "authored-development")
 	assert_false(str(solon.get("biography", "")).strip_edges().is_empty())
+	assert_eq(str(solon.get("biographyStatus", "")), "authored-development")
 	assert_eq(str(celeste.get("primaryArchiveRecordId", "")), "ext_1026")
 	assert_eq(str(solon.get("primaryArchiveRecordId", "")), "ext_1027")
