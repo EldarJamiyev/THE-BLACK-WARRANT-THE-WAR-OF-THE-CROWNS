@@ -7,10 +7,12 @@ extends Node3D
 const _WeatherDirectorScript := preload("res://src/visuals/weather_season_director.gd")
 const _LivingCourtScript := preload("res://src/keep/keep_living_court.gd")
 const _KeepArch := preload("res://src/keep/keep_architecture_builder.gd")
+const _PhantomCamScript := preload("res://src/visuals/phantom_camera_director.gd")
 
 var eldar: EldarController
 var active: bool = false
 var living_court: Node = null
+var phantom_cam: Node3D = null
 
 var _keep_env: Environment = null
 var _hearth_light: OmniLight3D = null
@@ -50,6 +52,10 @@ func _ready() -> void:
 	if eldar != null and eldar.camera != null:
 		eldar.camera.environment = _keep_env
 		eldar.mouse_capture_changed.connect(_on_eldar_mouse_capture_changed)
+		phantom_cam = _PhantomCamScript.new()
+		phantom_cam.name = "PhantomCameraDirector"
+		add_child(phantom_cam)
+		phantom_cam.call("setup", self, eldar.camera)
 	if not Events.parley_requested.is_connected(_on_parley_requested):
 		Events.parley_requested.connect(_on_parley_requested)
 
@@ -79,10 +85,17 @@ func _build_keep_environment() -> Environment:
 func _on_parley_requested(character_id: String) -> void:
 	if active and living_court != null and eldar != null:
 		living_court.call("frame_parley_npc", character_id, eldar)
+		if phantom_cam != null:
+			for npc: CourtNPC in _court_npcs:
+				if is_instance_valid(npc) and npc.character_id == character_id:
+					phantom_cam.call("frame_dialogue_ots", npc.global_position, eldar.global_position)
+					break
 
 func _on_eldar_mouse_capture_changed(captured: bool) -> void:
 	if active and captured and living_court != null and eldar != null:
 		living_court.call("end_parley_framing", eldar)
+		if phantom_cam != null:
+			phantom_cam.call("release_framing")
 
 func _collect_keep_particles(n: Node) -> void:
 	if n is GPUParticles3D:
@@ -310,6 +323,8 @@ func _build_sculpted_war_table(_oak_mat: Material, brass_mat: Material, _crimson
 		add_child(_make_fire(cpos + Vector3(0.0, 0.36, 0.0), 0.13, 2, false))
 
 	add_child(_make_interact_prop("WarTableInteract", Vector3(0.0, 1.1, tz), Vector3(5.0, 1.8, 3.2), "Command Map — Survey Seven Empires 3D Atlas", func(_p: Node) -> void:
+		if phantom_cam != null:
+			phantom_cam.call("dive_war_table", Vector3(0.0, 0.0, tz))
 		if living_court != null and eldar != null:
 			living_court.call("begin_war_table_dive", eldar, Vector3(0.0, 0.0, tz))
 		else:
