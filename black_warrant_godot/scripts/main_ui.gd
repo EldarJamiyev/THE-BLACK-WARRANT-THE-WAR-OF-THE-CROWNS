@@ -41,6 +41,7 @@ var modal_body: Control
 var _active_court_screen: RoyalCourtScreen
 var _active_domain_screen: DomainCrownsPanel
 var _active_encounter_fight_btn: Button = null
+var _active_overlay_scene_3d: Node3D = null
 var _fade_veil: ColorRect
 var _fade_tween: Tween
 var _automated_run: bool = false
@@ -247,7 +248,7 @@ func _connect_signals() -> void:
 	settlement_inspector.parley_character_requested.connect(func(cid: String) -> void: _open_court_screen(cid))
 	settlement_inspector.settlement_hub_action_requested.connect(func(sid: String, act_id: String) -> void:
 		settlement_inspector.visible = false
-		var sheet: Control = SettlementHubModals.build_hub_sheet(sid, act_id, _close_modal, _launch_duel, _launch_siege, func() -> void: _set_keep_mode(true))
+		var sheet: Control = SettlementHubModals.build_hub_sheet(sid, act_id, _close_modal, _launch_duel, _launch_siege, func() -> void: _set_keep_mode(true), _on_hub_scene_launch_requested)
 		var full_size_hub: bool = act_id in ["market", "smithy", "recruit", "troops", "fief", "council", "dynasty"]
 		_open_modal("%s · %s" % [sid.replace("_", " ").to_upper(), act_id.to_upper()], "LIVING SETTLEMENT HUB", sheet, not full_size_hub)
 	)
@@ -836,6 +837,7 @@ func _open_settings_screen() -> void:
 func _launch_siege(settlement_id: String) -> void:
 	_pulse_scene_fade()
 	_close_modal()
+	_exit_overlay_scene_3d()
 	if not ResourceLoader.exists("res://src/battle/siege_3d.gd"):
 		return
 	var siege_scr: GDScript = ResourceLoader.load("res://src/battle/siege_3d.gd") as GDScript
@@ -844,18 +846,123 @@ func _launch_siege(settlement_id: String) -> void:
 	var siege_node: Node3D = siege_scr.new() as Node3D
 	if siege_node == null:
 		return
+	_active_overlay_scene_3d = siege_node
 	get_parent().add_child(siege_node)
 	siege_node.call("start_siege_assault", settlement_id, CampaignState.siege_sim.get_status())
-	if siege_node.has_signal("siege_completed"):
-		siege_node.connect("siege_completed", func(res: Dictionary) -> void:
+	if siege_node.has_signal("siege_result_ready"):
+		siege_node.connect("siege_result_ready", func(res: Dictionary) -> void:
 			if bool(res.get("victory", false)):
 				CampaignState.kingdom_sim.ensure_fief(settlement_id)
 				CampaignState.add_chronicle("Siege victory at %s!" % settlement_id.replace("_", " ").capitalize())
-			if is_instance_valid(siege_node):
-				siege_node.queue_free()
+			_exit_overlay_scene_3d()
+			CampaignState.state_changed.emit()
+		)
+	elif siege_node.has_signal("siege_completed"):
+		siege_node.connect("siege_completed", func(victory: bool, sid: String, _breaches: int) -> void:
+			if victory:
+				CampaignState.kingdom_sim.ensure_fief(sid)
+				CampaignState.add_chronicle("Siege victory at %s!" % sid.replace("_", " ").capitalize())
+			_exit_overlay_scene_3d()
 			CampaignState.state_changed.emit()
 		)
 	_sync_world_labels_visibility()
+
+func _on_hub_scene_launch_requested(scene_key: String, settlement_id: String) -> void:
+	match scene_key:
+		"tavern_3d": _launch_tavern_3d(settlement_id)
+		"alley_skirmish_3d": _launch_alley_skirmish_3d(settlement_id)
+		"hideout_raid_3d": _launch_hideout_raid_3d(settlement_id)
+		"market_square_3d": _launch_market_square_3d(settlement_id)
+		"frostgate_hall_3d": _launch_frostgate_hall_3d(settlement_id)
+		"siege_defense_3d": _launch_siege_defense_3d(settlement_id)
+
+func _launch_overlay_scene_3d(script_path: String, settlement_id: String, setup_fn: Callable = Callable()) -> void:
+	if not ResourceLoader.exists(script_path):
+		toast.show_message("Scene pending integration: %s" % script_path.get_file())
+		return
+	var scr: GDScript = ResourceLoader.load(script_path) as GDScript
+	if scr == null:
+		return
+	_pulse_scene_fade()
+	_close_modal()
+	_exit_overlay_scene_3d()
+	settlement_inspector.visible = false
+	campaign_hud.visible = false
+	keep_hud.visible = false
+	keep_3d.exit_keep()
+	keep_3d.process_mode = Node.PROCESS_MODE_DISABLED
+	world_3d.visible = false
+	world_3d.process_mode = Node.PROCESS_MODE_DISABLED
+	var node: Node3D = scr.new() as Node3D
+	if node == null:
+		_exit_overlay_scene_3d()
+		return
+	_active_overlay_scene_3d = node
+	get_parent().add_child(node)
+	var sid: String = settlement_id if not settlement_id.is_empty() else CampaignState.player_location_id
+	if node.has_method("setup_for_settlement"):
+		node.call("setup_for_settlement", sid)
+	if setup_fn.is_valid():
+		setup_fn.call(node, sid)
+	if node.has_signal("scene_completed"):
+		node.connect("scene_completed", func(_res: Dictionary) -> void:
+			_exit_overlay_scene_3d()
+			CampaignState.state_changed.emit()
+		)
+	if node.has_signal("exit_requested"):
+		node.connect("exit_requested", func() -> void:
+			_exit_overlay_scene_3d()
+		)
+	if node.has_signal("siege_result_ready"):
+		node.connect("siege_result_ready", func(res: Dictionary) -> void:
+			if bool(res.get("victory", false)):
+				CampaignState.add_chronicle("Siege defense victory at %s!" % sid.replace("_", " ").capitalize())
+			_exit_overlay_scene_3d()
+			CampaignState.state_changed.emit()
+		)
+	_sync_world_labels_visibility()
+
+func _exit_overlay_scene_3d() -> void:
+	if _active_overlay_scene_3d != null and is_instance_valid(_active_overlay_scene_3d):
+		_active_overlay_scene_3d.queue_free()
+	_active_overlay_scene_3d = null
+	if world_3d != null:
+		world_3d.process_mode = Node.PROCESS_MODE_INHERIT
+		world_3d.visible = true
+		if world_3d.camera != null:
+			world_3d.camera.make_current()
+	if campaign_hud != null and not title_screen.visible and not battle_hud.visible and not keep_hud.visible:
+		campaign_hud.visible = true
+		campaign_hud.set_active_nav("war_table")
+	AudioManager.play_mood("campaign")
+	_sync_world_labels_visibility()
+
+func _launch_tavern_3d(settlement_id: String = "") -> void:
+	_launch_overlay_scene_3d("res://src/scenes/tavern_3d.gd", settlement_id, func(n: Node3D, _sid: String) -> void:
+		if n.has_method("enter_scene"): n.call("enter_scene")
+	)
+
+func _launch_alley_skirmish_3d(settlement_id: String = "") -> void:
+	_launch_overlay_scene_3d("res://src/scenes/alley_skirmish_3d.gd", settlement_id, func(n: Node3D, _sid: String) -> void:
+		if n.has_method("start_alley_brawl"): n.call("start_alley_brawl", 1)
+	)
+
+func _launch_hideout_raid_3d(settlement_id: String = "") -> void:
+	_launch_overlay_scene_3d("res://src/scenes/hideout_raid_3d.gd", settlement_id, func(n: Node3D, _sid: String) -> void:
+		if n.has_method("start_hideout_raid"): n.call("start_hideout_raid", 8)
+	)
+
+func _launch_market_square_3d(settlement_id: String = "") -> void:
+	_launch_overlay_scene_3d("res://src/scenes/market_square_3d.gd", settlement_id)
+
+func _launch_frostgate_hall_3d(settlement_id: String = "") -> void:
+	_launch_overlay_scene_3d("res://src/scenes/frostgate_outer_hall_3d.gd", settlement_id)
+
+func _launch_siege_defense_3d(settlement_id: String = "") -> void:
+	_launch_overlay_scene_3d("res://src/battle/siege_3d.gd", settlement_id, func(n: Node3D, sid: String) -> void:
+		if n.has_method("start_siege_defense"):
+			n.call("start_siege_defense", {"settlement_id": sid, "defender_garrison": CampaignState.black_banner_active, "attacker_strength": 180})
+	)
 
 func _open_kingdom_council_modal() -> void:
 	var council_ui := KingdomCouncilUI.new()

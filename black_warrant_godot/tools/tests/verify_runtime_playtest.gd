@@ -46,6 +46,9 @@ func _any_file_contains(paths: Array[String], token: String) -> bool:
 func _run_all() -> void:
 	await process_frame; await physics_frame
 	await _run_pillar_keep3d(); await _run_pillar_duel3d(); await _run_pillar_battle3d(); await _run_pillar_sandbox()
+	var w7_scr: GDScript = load("res://tools/tests/playtest_wave7_settlements.gd") as GDScript
+	if w7_scr != null:
+		await w7_scr.call("run_checks", root, Callable(self, "_record"))
 	var rig_cls: GDScript = load("res://src/components/weapon_socket_rig.gd") as GDScript
 	if rig_cls != null and rig_cls.has_method("clear_template_cache"): rig_cls.call("clear_template_cache")
 	_cleanup_audio_before_quit()

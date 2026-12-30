@@ -1,7 +1,42 @@
 class_name Smithy3DScreen
 extends VBoxContainer
-## Smithy3DScreen — Interactive 3D Turntable Weapon Smithy assembling Blade/Crossguard/Grip/Pommel,
-## length slider, smelting looted gear, forging custom blades, and equipping onto Eldar's WeaponMount.
+## Smithy3DScreen — Interactive 3D Turntable Weapon Smithy assembling all 12 Wave 6 modular socket GLBs
+## (Blade/Crossguard/Grip/Pommel), length scaling, smelting looted gear, forging, and live equip.
+
+const MODULAR_PART_GLBS: Dictionary = {
+	# Blades (3 unique modular GLBs)
+	"bld_arming": "res://assets/models/weapons/wpn_part_blade_broad.glb",
+	"bld_longsword": "res://assets/models/weapons/wpn_part_blade_long.glb",
+	"bld_greatsword": "res://assets/models/weapons/wpn_part_blade_leaf.glb",
+	"bld_waraxe": "res://assets/models/weapons/wpn_part_blade_broad.glb",
+	# Guards (3 unique modular GLBs)
+	"grd_iron_cross": "res://assets/models/weapons/wpn_part_guard_cross.glb",
+	"grd_brass_lug": "res://assets/models/weapons/wpn_part_guard_ring.glb",
+	"grd_sovereign": "res://assets/models/weapons/wpn_part_guard_winged.glb",
+	# Grips (3 unique modular GLBs)
+	"grp_oak_wrap": "res://assets/models/weapons/wpn_part_grip_ash.glb",
+	"grp_leather_cord": "res://assets/models/weapons/wpn_part_grip_leather.glb",
+	"grp_bastard_wire": "res://assets/models/weapons/wpn_part_grip_iron.glb",
+	# Pommels (3 unique modular GLBs)
+	"pml_wheel": "res://assets/models/weapons/wpn_part_pommel_wheel.glb",
+	"pml_scent_stopper": "res://assets/models/weapons/wpn_part_pommel_scent.glb",
+	"pml_garamov_wolf": "res://assets/models/weapons/wpn_part_pommel_hawk.glb"
+}
+
+const ALL_MODULAR_GLBS: Array[String] = [
+	"res://assets/models/weapons/wpn_part_blade_long.glb",
+	"res://assets/models/weapons/wpn_part_blade_broad.glb",
+	"res://assets/models/weapons/wpn_part_blade_leaf.glb",
+	"res://assets/models/weapons/wpn_part_guard_cross.glb",
+	"res://assets/models/weapons/wpn_part_guard_ring.glb",
+	"res://assets/models/weapons/wpn_part_guard_winged.glb",
+	"res://assets/models/weapons/wpn_part_grip_leather.glb",
+	"res://assets/models/weapons/wpn_part_grip_iron.glb",
+	"res://assets/models/weapons/wpn_part_grip_ash.glb",
+	"res://assets/models/weapons/wpn_part_pommel_wheel.glb",
+	"res://assets/models/weapons/wpn_part_pommel_scent.glb",
+	"res://assets/models/weapons/wpn_part_pommel_hawk.glb"
+]
 
 var _opt_blade: OptionButton = null
 var _opt_guard: OptionButton = null
@@ -13,6 +48,13 @@ var _lbl_stats: Label = null
 var _lbl_materials: Label = null
 var _forged_box: VBoxContainer = null
 var _turntable: Node3D = null
+var _part_scene_cache: Dictionary = {}
+
+static func resolve_part_glb_path(part_id: String) -> String:
+	return str(MODULAR_PART_GLBS.get(part_id, ALL_MODULAR_GLBS[0]))
+
+static func get_all_modular_glb_paths() -> Array[String]:
+	return ALL_MODULAR_GLBS.duplicate()
 
 func _ready() -> void:
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -24,7 +66,6 @@ func _ready() -> void:
 	split.add_theme_constant_override("separation", 14)
 	add_child(split)
 
-	# LEFT: 3D Turntable SubViewport + Live Stat Preview
 	var left_card := PanelContainer.new()
 	left_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	left_card.size_flags_stretch_ratio = 1.15
@@ -35,7 +76,7 @@ func _ready() -> void:
 	left_card.add_child(lvb)
 
 	var hdr := Label.new()
-	hdr.text = "BLACKTHORNE FORGE · 3D TURNTABLE"
+	hdr.text = "BLACKTHORNE FORGE · 3D TURNTABLE (12 MODULAR SOCKETS)"
 	UITokens.style_display_label(hdr, 14, UITokens.BRASS_BRIGHT)
 	lvb.add_child(hdr)
 
@@ -71,7 +112,6 @@ func _ready() -> void:
 	UITokens.style_ui_label(_lbl_materials, 12, Color("#E8D9B8"))
 	lvb.add_child(_lbl_materials)
 
-	# RIGHT: Modular Part Selectors + Actions + Forged Inventory
 	var right_sheet := PanelContainer.new()
 	right_sheet.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	right_sheet.size_flags_stretch_ratio = 1.15
@@ -203,7 +243,7 @@ func _refresh_preview() -> void:
 		int(smith.materials.get("charcoal", 0)),
 		int(smith.materials.get("hardwood", 0))
 	]
-	_rebuild_turntable_mesh(sc)
+	_rebuild_turntable_mesh(bid, gid, rid, pid, sc)
 	for c: Node in _forged_box.get_children():
 		c.queue_free()
 	for w: Dictionary in smith.forged_weapons:
@@ -230,12 +270,38 @@ func _refresh_preview() -> void:
 		row.add_child(b_eq)
 		_forged_box.add_child(row)
 
-func _rebuild_turntable_mesh(length_scale: float) -> void:
-	if _turntable == null or DisplayServer.get_name() == "headless":
+func _load_modular_part(part_id: String) -> Node3D:
+	var path: String = resolve_part_glb_path(part_id)
+	if not _part_scene_cache.has(path):
+		if not ResourceLoader.exists(path):
+			return null
+		_part_scene_cache[path] = ResourceLoader.load(path)
+	var res: Resource = _part_scene_cache.get(path) as Resource
+	if res is PackedScene:
+		return (res as PackedScene).instantiate() as Node3D
+	return null
+
+func get_turntable_socket_count() -> int:
+	return _turntable.get_child_count() if _turntable != null else 0
+
+func _rebuild_turntable_mesh(blade_id: String, guard_id: String, grip_id: String, pommel_id: String, length_scale: float) -> void:
+	if _turntable == null:
 		return
 	for c: Node in _turntable.get_children():
+		_turntable.remove_child(c)
 		c.queue_free()
-	var inst: Node3D = WeaponSocketRig.load_glb_instance("res://assets/models/weapons/wpn_garamov_longsword.glb")
-	if inst != null:
-		inst.scale = Vector3(1.0, length_scale, 1.0)
-		_turntable.add_child(inst)
+	var sockets: Array[Array] = [
+		["BladeSocket", blade_id, Vector3(0.0, 0.0, 0.0), Vector3(1.0, 1.0, length_scale)],
+		["GuardSocket", guard_id, Vector3(0.0, 0.0, 0.0), Vector3.ONE],
+		["GripSocket", grip_id, Vector3(0.0, 0.0, 0.0), Vector3.ONE],
+		["PommelSocket", pommel_id, Vector3(0.0, 0.0, 0.0), Vector3.ONE]
+	]
+	for spec: Array in sockets:
+		var socket_node := Node3D.new()
+		socket_node.name = str(spec[0])
+		socket_node.position = spec[2] as Vector3
+		socket_node.scale = spec[3] as Vector3
+		var part_inst: Node3D = _load_modular_part(str(spec[1]))
+		if part_inst != null:
+			socket_node.add_child(part_inst)
+		_turntable.add_child(socket_node)
