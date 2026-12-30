@@ -8965,7 +8965,7 @@
   "dossierStatMethodology": {
     "schemaVersion": 2,
     "title": "Full-roster evidence-led character aptitude reassessment",
-    "status": "Editorial assessment only. All 134 registered characters were reviewed across all seven attributes. These values do not alter campaign simulation, combat, trust, loyalty, relationships or canon-established abilities.",
+    "status": "Editorial assessment only; all 134 registered characters reviewed across all seven attributes. These scores are not campaign-simulation inputs and do not alter combat, trust, loyalty, relationships or canon-established abilities.",
     "scale": "0–100 display scale; assessable character values are 0–99, with 99 reserved for Eldar Garamov's explicit peak-human canon.",
     "bands": [
       {
