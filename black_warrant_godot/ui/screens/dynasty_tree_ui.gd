@@ -20,6 +20,7 @@ func _ready() -> void:
 	var hhb := HBoxContainer.new()
 	hhb.add_theme_constant_override("separation", 12)
 	head_card.add_child(hhb)
+	hhb.add_child(_make_portrait_medallion("eldar_garamov", "EG", 46))
 	_lbl_head = Label.new()
 	_lbl_head.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	UITokens.style_display_label(_lbl_head, 15, UITokens.BRASS_BRIGHT)
@@ -129,6 +130,7 @@ func refresh() -> void:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 6)
 		card.add_child(row)
+		row.add_child(_make_portrait_medallion(cid, str(ch["name"]).substr(0, 2).to_upper(), 30))
 		var l := Label.new()
 		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var traits_arr: Array = ch.get("traits", []) as Array
@@ -168,3 +170,36 @@ func refresh() -> void:
 		al.text = "Gen %d · %s (Aged %d)" % [int(anc.get("generation", 1)), str(anc.get("name", "")), int(anc.get("age_at_passing", 0))]
 		UITokens.style_serif_label(al, 12, UITokens.INK_DARK)
 		_ancestors_box.add_child(al)
+
+func _make_portrait_medallion(char_id: String, fallback_initials: String, px_size: int) -> PanelContainer:
+	var frame := PanelContainer.new()
+	frame.custom_minimum_size = Vector2(px_size, px_size)
+	frame.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = UITokens.IRON_OAK_DARK
+	sb.border_color = UITokens.BRASS_BRIGHT
+	sb.set_border_width_all(2)
+	sb.set_corner_radius_all(int(px_size / 2))
+	frame.add_theme_stylebox_override("panel", sb)
+	var portrait_tex: Texture2D = null
+	var p_path: String = "res://assets/character-portraits/%s.png" % char_id
+	if ResourceLoader.exists(p_path):
+		portrait_tex = ResourceLoader.load(p_path) as Texture2D
+	if portrait_tex == null and Vault != null and Vault.characters_by_id.has(char_id):
+		var art_p: String = str((Vault.characters_by_id[char_id] as Dictionary).get("artPath", ""))
+		if not art_p.is_empty():
+			portrait_tex = Vault.load_art_texture(art_p)
+	if portrait_tex != null:
+		var tr := TextureRect.new()
+		tr.texture = portrait_tex
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		frame.add_child(tr)
+	else:
+		var lbl := Label.new()
+		lbl.text = fallback_initials
+		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		UITokens.style_display_label(lbl, maxi(10, int(px_size / 3)), UITokens.BRASS_BRIGHT)
+		frame.add_child(lbl)
+	return frame

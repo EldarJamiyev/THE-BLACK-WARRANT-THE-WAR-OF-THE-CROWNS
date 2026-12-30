@@ -4,8 +4,11 @@ extends VBoxContainer
 ## with live AI Vassal vote breakdown, Fief Construction Queue, and Multi-Party Army Cohesion.
 
 var _lbl_summary: Label = null
+var _lbl_electors: Label = null
 var _lbl_ballot: Label = null
 var _policy_box: VBoxContainer = null
+var _policy_filter: String = "All"
+var _filter_buttons: Dictionary = {}
 var _fief_box: VBoxContainer = null
 var _lbl_army: Label = null
 var _opt_proj: OptionButton = null
@@ -70,6 +73,20 @@ func _ready() -> void:
 	var phdr := SectionHeader.new()
 	pvb.add_child(phdr)
 	phdr.configure("KINGDOM POLICIES (20)", "INFLUENCE BALLOTS · REAL AI VASSAL VOTES", true)
+	_lbl_electors = Label.new()
+	UITokens.style_mono_label(_lbl_electors, 12, UITokens.INK_DARK)
+	pvb.add_child(_lbl_electors)
+	var filt_hb := HBoxContainer.new()
+	filt_hb.add_theme_constant_override("separation", 6)
+	pvb.add_child(filt_hb)
+	for f_name: String in ["All", "Active", "Available"]:
+		var fb := Button.new()
+		fb.text = f_name
+		fb.custom_minimum_size = Vector2(82, 26)
+		var cap_f: String = f_name
+		fb.pressed.connect(func() -> void: set_policy_filter(cap_f))
+		filt_hb.add_child(fb)
+		_filter_buttons[f_name] = fb
 	_lbl_ballot = Label.new()
 	_lbl_ballot.autowrap_mode = TextServer.AUTOWRAP_WORD
 	UITokens.style_serif_label(_lbl_ballot, 12, UITokens.INK_DARK, true)
@@ -152,11 +169,24 @@ func _ready() -> void:
 
 	refresh()
 
+func set_policy_filter(filter_name: String) -> void:
+	_policy_filter = filter_name if filter_name in ["All", "Active", "Available"] else "All"
+	refresh()
+
+func get_elector_tracker_text() -> String:
+	return _lbl_electors.text if _lbl_electors != null else ""
+
 func refresh() -> void:
 	var ks: KingdomSim = CampaignState.kingdom_sim
 	_lbl_summary.text = "Tier %d · Renown %d · Influence %.0f · Status: %s · Active Laws: %d/20" % [
 		ks.clan_tier, ks.clan_renown, ks.clan_influence, ks.kingdom_status.capitalize(), ks.active_policies.size()
 	]
+	if _lbl_electors != null:
+		_lbl_electors.text = "High Throne Electors: %d / %d pledged (%d required for lawful acclamation)" % [
+			CampaignState.electors_pledged, CampaignState.electors_total, CampaignState.electors_required
+		]
+	for fk: Variant in _filter_buttons.keys():
+		UITokens.apply_dilemma_button_style(_filter_buttons[fk] as Button, str(fk) == _policy_filter)
 	if not ks.last_ballot.is_empty():
 		var bv: Array = ks.last_ballot.get("vassal_votes", []) as Array
 		_lbl_ballot.text = "Last Ballot (%s): %s · %d Yes vs %d No (%d Vassal Votes)" % [
@@ -174,6 +204,10 @@ func refresh() -> void:
 	for p: Dictionary in KingdomSim.POLICIES:
 		var pid: String = str(p["id"])
 		var active: bool = ks.active_policies.has(pid)
+		if _policy_filter == "Active" and not active:
+			continue
+		if _policy_filter == "Available" and active:
+			continue
 		var card := PanelContainer.new()
 		card.add_theme_stylebox_override("panel", UITokens.make_vellum_well_style())
 		var row := HBoxContainer.new()

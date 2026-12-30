@@ -7,6 +7,8 @@ var _settlement_id: String = "blackthorne_keep"
 var _lbl_status: Label = null
 var _rows_box: VBoxContainer = null
 var _ws_opt: OptionButton = null
+var _sparkline: Control = null
+var _sparkline_series: Array[float] = []
 
 func setup(settlement_id: String) -> void:
 	_settlement_id = settlement_id if Vault.settlements_by_id.has(settlement_id) else "blackthorne_keep"
@@ -37,6 +39,14 @@ func _ready() -> void:
 	_lbl_status.autowrap_mode = TextServer.AUTOWRAP_WORD
 	UITokens.style_serif_label(_lbl_status, 13, UITokens.INK_DARK)
 	vb.add_child(_lbl_status)
+
+	var spark_card := PanelContainer.new()
+	spark_card.add_theme_stylebox_override("panel", UITokens.make_slate_card_style())
+	vb.add_child(spark_card)
+	_sparkline = _MarketSparkline.new()
+	_sparkline.custom_minimum_size = Vector2(260, 56)
+	_sparkline.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	spark_card.add_child(_sparkline)
 
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -105,6 +115,7 @@ func refresh() -> void:
 		econ.player_caravans.size(),
 		econ.completed_caravan_runs
 	]
+	_rebuild_sparkline_series(econ)
 	for c: Node in _rows_box.get_children():
 		c.queue_free()
 	for cid_v: Variant in EconomySim.COMMODITIES.keys():
@@ -118,7 +129,7 @@ func refresh() -> void:
 		var hint: String = ""
 		if int(best["margin_sm"]) > 6 and not str(best["settlement_id"]).is_empty():
 			var dest_name: String = str((Vault.settlements_by_id.get(str(best["settlement_id"]), {"name": str(best["settlement_id"])}) as Dictionary).get("name", ""))
-			hint = " · Best sell: %s (+%d SM)" % [dest_name, int(best["margin_sm"])]
+			hint = " · Route → %s (+%d SM)" % [dest_name, int(best["margin_sm"])]
 
 		var card := PanelContainer.new()
 		card.add_theme_stylebox_override("panel", UITokens.make_vellum_well_style())
@@ -156,3 +167,42 @@ func refresh() -> void:
 		)
 		row.add_child(b_sell)
 		_rows_box.add_child(card)
+
+func get_sparkline_sample_count() -> int:
+	return _sparkline_series.size()
+
+func _rebuild_sparkline_series(econ: EconomySim) -> void:
+	_sparkline_series.clear()
+	var base_grain: float = float(econ.get_price(_settlement_id, "grain"))
+	var seed_val: int = _settlement_id.hash()
+	for d_idx: int in range(30):
+		var wave: float = sin(float(d_idx + (seed_val % 7)) * 0.42) * 0.14 + cos(float(d_idx) * 0.19) * 0.06
+		_sparkline_series.append(maxf(4.0, base_grain * (1.0 + wave)))
+	if _sparkline != null:
+		_sparkline.call("set_series", _sparkline_series)
+
+class _MarketSparkline extends Control:
+	var _pts: Array[float] = []
+	func set_series(pts: Array[float]) -> void:
+		_pts = pts.duplicate()
+		queue_redraw()
+	func _draw() -> void:
+		if _pts.size() < 2:
+			return
+		var w: float = maxf(20.0, size.x - 16.0)
+		var h: float = maxf(20.0, size.y - 16.0)
+		var min_v: float = _pts[0]
+		var max_v: float = _pts[0]
+		for v: float in _pts:
+			min_v = minf(min_v, v)
+			max_v = maxf(max_v, v)
+		var span: float = maxf(1.0, max_v - min_v)
+		draw_line(Vector2(8.0, size.y - 8.0), Vector2(size.x - 8.0, size.y - 8.0), Color("#6E5A36"), 1.0)
+		var prev := Vector2.ZERO
+		for i: int in range(_pts.size()):
+			var x: float = 8.0 + (float(i) / float(_pts.size() - 1)) * w
+			var y: float = 8.0 + (1.0 - (_pts[i] - min_v) / span) * h
+			var cur := Vector2(x, y)
+			if i > 0:
+				draw_line(prev, cur, Color("#D9B66C"), 2.0, true)
+			prev = cur
