@@ -408,7 +408,7 @@ func _build_electors_view(vb: VBoxContainer) -> void:
 		if not pledged:
 			var envoy_btn := Button.new()
 			envoy_btn.text = "Send Follow-up Envoy (800 SM)" if petitioned else "Send Sealed Petition (800 SM)"
-			envoy_btn.disabled = standing >= 100
+			envoy_btn.disabled = standing >= 100 and petitioned
 			envoy_btn.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
 			envoy_btn.pressed.connect(func() -> void:
 				_selected_elector_id = eid_cap

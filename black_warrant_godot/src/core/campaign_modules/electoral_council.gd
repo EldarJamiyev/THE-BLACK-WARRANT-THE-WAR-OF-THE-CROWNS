@@ -74,7 +74,7 @@ static func dispatch_envoy(cs: Node, elector_id: String) -> void:
 	if not (cs.elector_standings as Dictionary).has(elector_id):
 		return
 	var rec: Dictionary = cs.elector_standings[elector_id] as Dictionary
-	if bool(rec.get("pledged", false)) or int(rec.get("standing", 0)) >= 100:
+	if bool(rec.get("pledged", false)) or (bool(rec.get("petitioned", false)) and int(rec.get("standing", 0)) >= 100):
 		return
 	if int(cs.treasury_sm) < ENVOY_COST_SM:
 		cs.add_chronicle("Insufficient treasury (%d SM required) to send an Electoral envoy." % ENVOY_COST_SM)
