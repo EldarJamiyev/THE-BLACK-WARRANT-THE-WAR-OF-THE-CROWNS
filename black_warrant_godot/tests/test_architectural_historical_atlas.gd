@@ -2,6 +2,7 @@ extends GutTest
 ## Regression coverage for the architectural atlas, Monolith ice-wall specification and retrospective biography register.
 const _LandmarkSilhouettes := preload("res://src/overworld/landmark_silhouette_builder.gd")
 const _DomainPanelScene: PackedScene = preload("res://ui/screens/domain_crowns_panel.tscn")
+const _DomainPanelScript = preload("res://ui/screens/domain_crowns_panel.gd")
 
 func test_architectural_profiles_reference_only_existing_settlements() -> void:
 	var atlas: Dictionary = Vault.civilization_atlas.get("architecturalAtlas", {}) as Dictionary
@@ -176,6 +177,49 @@ func test_volume_xci_is_retrospective_and_links_only_existing_characters() -> vo
 	assert_eq(Vault.characters.size(), 134, "The biography collection must not add runtime characters.")
 	assert_eq(CampaignState.SAVE_VERSION, 7, "Retrospective lore must not require a save migration.")
 
+
+
+func test_dramatic_evidence_docket_links_only_verified_existing_sites_and_people() -> void:
+	var evidence: Array[Dictionary] = _DomainPanelScript.get_story_evidence_docket()
+	var claims: Array[Dictionary] = _DomainPanelScript.get_valedorn_claim_docket()
+	assert_eq(evidence.size(), 8)
+	assert_eq(claims.size(), 5)
+	assert_eq(Vault.characters.size(), 134)
+	assert_eq(Vault.settlements.size(), 120)
+
+	var found_archipelago: bool = false
+	var found_warrant: bool = false
+	var found_claims: bool = false
+	for entry: Dictionary in evidence:
+		var location_id: String = str(entry.get("location_id", ""))
+		if not location_id.is_empty():
+			assert_true(Vault.settlements_by_id.has(location_id), "Evidence Locate targets must use an existing map node: " + location_id)
+		for character_v: Variant in entry.get("character_ids", []) as Array:
+			assert_true(Vault.characters_by_id.has(str(character_v)), "Evidence dossiers must link existing roster IDs: " + str(character_v))
+		var title: String = str(entry.get("title", ""))
+		var detail: String = str(entry.get("detail", "")).to_lower()
+		if title.contains("NORTHERN ARCHIPELAGO"):
+			found_archipelago = true
+			assert_eq(location_id, "the_monolith", "Locate must focus the established frontier reference, not invent an archipelago settlement.")
+			assert_true(detail.contains("not a surveyed island chain"))
+		if title.contains("TESTAMENT & THE CRIMSON SEAL"):
+			found_warrant = true
+			assert_true(detail.contains("not the general testament"))
+			assert_true(detail.contains("exact text"))
+			assert_true(detail.contains("has not received it"))
+		if title.contains("FIVE CLAIMS"):
+			found_claims = true
+			assert_true(detail.contains("no predetermined successor"))
+	assert_true(found_archipelago)
+	assert_true(found_warrant)
+	assert_true(found_claims)
+
+	for claim: Dictionary in claims:
+		assert_true(Vault.characters_by_id.has(str(claim.get("character_id", ""))))
+	assert_false(Vault.settlements_by_id.has("northern_archipelago"), "The evidence UI must not create a settlement for unverified geography.")
+	assert_false(Vault.characters_by_id.has("aveline_aldric"), "The proposed alternative heir must not replace the established claimants.")
+	assert_eq(Vault.story_cards.size(), 1138)
+	assert_eq(CampaignState.SAVE_VERSION, 7)
 
 
 func test_native_landmark_silhouettes_use_existing_sites_and_low_draw_call_groups() -> void:
