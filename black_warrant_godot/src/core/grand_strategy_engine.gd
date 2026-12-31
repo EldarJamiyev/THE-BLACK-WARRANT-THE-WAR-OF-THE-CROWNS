@@ -19,7 +19,7 @@ const TREATY_CATALOG: Dictionary = {
 		"daily_sm": 95,
 		"daily_grain": 0,
 		"standing_bonus": 8,
-		"elector_bonus": 4,
+		"elector_standing_bonus": 4,
 		"readiness_bonus": 0,
 		"description": "Customs-sealed caravan passage; +95 SM daily treasury yield."
 	},
@@ -31,7 +31,7 @@ const TREATY_CATALOG: Dictionary = {
 		"daily_sm": -25,
 		"daily_grain": 14,
 		"standing_bonus": 10,
-		"elector_bonus": 5,
+		"elector_standing_bonus": 5,
 		"readiness_bonus": 0,
 		"description": "Guaranteed winter granary barges; +14 t daily grain (-25 SM upkeep)."
 	},
@@ -43,7 +43,7 @@ const TREATY_CATALOG: Dictionary = {
 		"daily_sm": 0,
 		"daily_grain": 0,
 		"standing_bonus": 12,
-		"elector_bonus": 6,
+		"elector_standing_bonus": 6,
 		"readiness_bonus": 2,
 		"description": "Sworn frontier truce easing border strain across the 31 watch stations."
 	},
@@ -55,9 +55,9 @@ const TREATY_CATALOG: Dictionary = {
 		"daily_sm": -30,
 		"daily_grain": 0,
 		"standing_bonus": 18,
-		"elector_bonus": 16,
+		"elector_standing_bonus": 16,
 		"readiness_bonus": 0,
-		"description": "Formal High Throne warrant pact backing House Garamov's 4-of-7 claim."
+		"description": "Succession compact that improves diplomatic standing; it does not itself create a petition or formal Electoral recognition."
 	}
 }
 

@@ -92,7 +92,7 @@ static func negotiate_treaty(cs: Node, polity_id: String, treaty_type: String) -
 	if readiness_gain > 0:
 		cs.watch_station_readiness = mini(100, int(cs.watch_station_readiness) + readiness_gain)
 		cs.strategy_engine.watch_station_readiness = cs.watch_station_readiness
-	var elector_gain: int = int(spec.get("elector_bonus", 0))
+	var elector_gain: int = int(spec.get("elector_standing_bonus", 0))
 	if elector_gain > 0 and (cs.elector_standings as Dictionary).has(polity_id):
 		var erec: Dictionary = cs.elector_standings[polity_id] as Dictionary
 		erec["standing"] = mini(100, int(erec.get("standing", 50)) + elector_gain)
