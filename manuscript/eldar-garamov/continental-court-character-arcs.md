@@ -184,7 +184,7 @@ No coordinated attack by all seven living empires is prewritten. Each of the sev
 - **Dynastic conflict:** Isolde, Edric, Maerwynn, Roderic and Tomas keep distinct claims and motives; family loyalty does not erase political disagreement.
 - **Household confidant:** Garran Holt deepens the existing steward relationship; no duplicate butler.
 - **Personal loyalty:** Eldar and Aliya remain a true love marriage; private relationships are not sacrificed to manufacture a plot twist.
-- **Political choice:** the player uses existing claimant dossiers, seven Elector offices, formal recognition, treaties, diplomacy, war, trade and evidence systems. No new parallel quest, relationship, intelligence or save-state engine is introduced.
+- **Political choice:** the player uses existing claimant dossiers, seven Elector offices, formal recognition, treaties, diplomacy, war, trade and evidence systems. Once four offices formally recognize Eldar, the acclamation offers player-directed acceptance, deferral or refusal of personal investiture; refusal preserves the recorded votes and does not appoint a successor or settle Valedorn's separate Lion Crown. No automatic decision or new parallel quest, relationship, intelligence or save-state engine is introduced.
 
 ### Runtime boundary
 

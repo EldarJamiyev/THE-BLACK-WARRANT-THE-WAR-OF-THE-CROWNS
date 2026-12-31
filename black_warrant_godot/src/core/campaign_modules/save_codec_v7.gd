@@ -156,7 +156,7 @@ static func apply_snapshot(cs: Node, parsed: Dictionary) -> bool:
 	var saved_throne_status: String = str(parsed.get("high_throne_status", "contested"))
 	if cs.electors_pledged < cs.electors_required:
 		cs.high_throne_status = "contested"
-	elif saved_throne_status in ["recognition_secured", "investiture_accepted", "investiture_deferred"]:
+	elif saved_throne_status in ["recognition_secured", "investiture_accepted", "investiture_deferred", "investiture_refused"]:
 		cs.high_throne_status = saved_throne_status
 	else:
 		cs.high_throne_status = "recognition_secured"
