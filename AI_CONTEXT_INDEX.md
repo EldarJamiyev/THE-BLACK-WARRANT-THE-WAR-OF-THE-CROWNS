@@ -1,5 +1,10 @@
 # AI Context Index — *The Black Warrant* (Godot 4.8-Only Edition)
 
+## Official game naming
+- **Primary official name:** *The Black Warrant* (`config/name` and dominant title-screen heading).
+- **Full title:** *The Black Warrant: The War of the Crowns* (the expanded game/story title, with the subtitle retained on the title screen).
+- **Official shortcut:** **B.W.**, an abbreviation of *The Black Warrant* used as a compact title-screen and campaign-HUD brand mark; it is not a replacement title, faction or separate product.
+
 
 ## Volume LXXXIV — The Measure of Rule
 - **Authoritative retrospective manuscript:** `manuscript/character-development/expanded-journeys/84-the-measure-of-rule.md`

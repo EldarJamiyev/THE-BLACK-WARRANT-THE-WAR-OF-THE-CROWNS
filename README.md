@@ -44,6 +44,8 @@
 
 **The project in one sentence:** the death of a king opens a lawful succession crisis across seven empires, while the player governs the compact-protected Garamov Domain through diplomacy, evidence, logistics, travel, court politics and military action.
 
+**Official naming:** **The Black Warrant** is the game's primary name; **The Black Warrant: The War of the Crowns** is its full title; **B.W.** is the official shortcut for *The Black Warrant*. The abbreviation is used as compact branding, while the primary and full titles remain unchanged.
+
 The game is a native **Godot 4.8** project in **GDScript 2.0**, using **Vulkan Forward+** and **Jolt Physics**. The committed runtime data is stored under <code>black_warrant_godot/data/</code>. Record totals above are read from those JSON datasets; they are not claims that every record has a unique 3D model, bespoke animation or standalone playable scene.
 
 ## Enter the chronicle

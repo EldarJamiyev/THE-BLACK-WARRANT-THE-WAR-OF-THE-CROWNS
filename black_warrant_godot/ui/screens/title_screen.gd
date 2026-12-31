@@ -8,6 +8,9 @@ signal continue_campaign_requested()
 signal open_archive_requested()
 signal exit_requested()
 
+const OFFICIAL_NAME: String = "THE BLACK WARRANT"
+const OFFICIAL_SHORTCUT: String = "B.W."
+const FULL_TITLE: String = "THE BLACK WARRANT: THE WAR OF THE CROWNS"
 const FRANCHISE_KICKER: String = "THE VALEDORN CHRONICLE · BOOK I"
 const PRIMARY_GAME_TITLE: String = "THE BLACK\nWARRANT"
 const OPENING_STORY_SUBTITLE: String = "THE WAR OF THE CROWNS"
@@ -63,6 +66,12 @@ func _build_ui() -> void:
 	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	crest_row.add_child(ic)
+
+	var brand_mark := Label.new()
+	brand_mark.text = OFFICIAL_SHORTCUT
+	brand_mark.custom_minimum_size = Vector2(36, 0)
+	UITokens.style_display_label(brand_mark, 15, UITokens.BRASS_BRIGHT)
+	crest_row.add_child(brand_mark)
 
 	var kicker := Label.new()
 	kicker.text = FRANCHISE_KICKER

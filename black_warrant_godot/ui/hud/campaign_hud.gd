@@ -9,6 +9,8 @@ signal focus_home_requested()
 signal bookmark_requested(settlement_id: String)
 signal save_requested()
 
+const BRAND_LINE: String = TitleScreen.OFFICIAL_SHORTCUT + " · THE WAR TABLE"
+
 var chip_treasury: ResourceChip
 var chip_grain: ResourceChip
 var chip_banner: ResourceChip
@@ -68,7 +70,7 @@ func _build_top_bar() -> void:
 	house_vb.add_child(h_title)
 
 	var h_sub := Label.new()
-	h_sub.text = "THE WAR TABLE"
+	h_sub.text = BRAND_LINE
 	UITokens.style_ui_label(h_sub, 10, UITokens.IVORY_MUTED)
 	house_vb.add_child(h_sub)
 
