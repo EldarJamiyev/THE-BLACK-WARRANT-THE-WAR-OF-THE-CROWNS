@@ -131,9 +131,10 @@ static func build_high_throne_acclamation_dispatch(cs: Node) -> Dictionary:
 		"id": "high_throne_acclamation",
 		"title": "THE FOUR SEALS · FORMAL RECOGNITION RETURNED",
 		"subtitle": "Four of Seven Electoral Offices · Lawful Threshold Reached",
-		"body": "Four of the Seven Electoral Offices have formally recognized Eldar Garamov. The recorded seals are: %s. The constitutional threshold is met; investiture has not taken place, Eldar has not been transported to Valedorn, and no other realm's jurisdiction or command has changed. Choose whether to accept or defer the investiture summons." % recognized_text,
+		"body": "Four of the Seven Electoral Offices have formally recognized Eldar Garamov. The recorded seals are: %s. The constitutional threshold is met; investiture has not taken place, Eldar has not been transported to Valedorn, and no other realm's jurisdiction or command has changed. Valedorn's separate five-claimant succession remains unresolved. Choose whether to accept, defer or refuse personal investiture; the offices' recorded recognitions do not compel a coronation or appoint a successor." % recognized_text,
 		"choices": [
 			{"label": "Accept the High Throne Investiture Summons", "sm": 0, "high_throne_decision": "accept", "note": "Eldar Garamov accepted the investiture summons after four formal Electoral recognitions. Travel, ceremony and assumption of the wider office remain separate acts."},
-			{"label": "Defer Investiture and Remain in the Garamov Domain", "sm": 0, "high_throne_decision": "defer", "note": "Eldar Garamov deferred the investiture summons after four formal Electoral recognitions, remaining in the Domain. No coronation or transfer of authority is implied."}
+			{"label": "Defer Investiture and Remain in the Garamov Domain", "sm": 0, "high_throne_decision": "defer", "note": "Eldar Garamov deferred the investiture summons after four formal Electoral recognitions, remaining in the Domain. No coronation, transfer of authority or automatic succession outcome is implied."},
+			{"label": "Refuse Personal Investiture", "sm": 0, "high_throne_decision": "refuse", "note": "Eldar Garamov refused personal investiture despite four formal Electoral recognitions. The recorded votes remain in the historical office ledger; they do not crown him, transfer jurisdiction or select another claimant. The High Throne's next lawful disposition remains unresolved and belongs to player-directed diplomacy and the seven offices, not an automatic succession."}
 		]
 	}
