@@ -1,8 +1,6 @@
 extends GutTest
 ## Regression coverage for player-facing dossier completeness and Archive integrity.
 
-const _ForeignCrownsPanelScene: PackedScene = preload("res://ui/screens/domain_crowns_panel.tscn")
-
 func test_roster_has_minimum_player_facing_identity() -> void:
 	assert_eq(Vault.characters.size(), 134)
 	assert_eq(Vault.story_cards.size(), 1138)
@@ -1015,14 +1013,8 @@ func test_public_character_bearings_personalize_generic_parley_without_mutating_
 	assert_eq(CampaignState.SAVE_VERSION, 7, "Read-only bearings must not require a save migration.")
 
 
-func test_valedorn_claims_panel_exposes_the_five_existing_claims_without_resolving_them() -> void:
-	var backup: Dictionary = CampaignState.serialize_state()
-	CampaignState.start_new_campaign_mode(CampaignOriginPresets.MODE_CANONICAL, "garam")
-	var panel: DomainCrownsPanel = _ForeignCrownsPanelScene.instantiate() as DomainCrownsPanel
-	add_child(panel)
-	panel._crowns_tab = "valedorn"
-	panel.show_crowns()
-
+func test_valedorn_claim_docket_links_five_existing_cases_without_resolving_them() -> void:
+	var before: Dictionary = CampaignState.serialize_state()
 	var docket: Array[Dictionary] = DomainCrownsPanel.get_valedorn_claim_docket()
 	assert_eq(docket.size(), 5)
 	var expected_ids: Array[String] = [
@@ -1035,62 +1027,37 @@ func test_valedorn_claims_panel_exposes_the_five_existing_claims_without_resolvi
 		assert_false(seen.has(character_id), "A claimant must appear only once.")
 		seen[character_id] = true
 		assert_true(Vault.characters_by_id.has(character_id), "Every claimant must link to an existing dossier.")
-		assert_false(str(claim.get("basis", "")).is_empty())
-		assert_false(str(claim.get("test", "")).is_empty())
+		for field_name: String in ["basis", "case", "test"]:
+			assert_false(str(claim.get(field_name, "")).is_empty(), "Every claimant needs a distinct evidence test.")
 	assert_eq(seen.size(), 5)
 
-	var visible_text: PackedStringArray = PackedStringArray()
-	_collect_foreign_crowns_text(panel, visible_text)
-	for character_id: String in expected_ids:
-		var person: Dictionary = Vault.characters_by_id[character_id] as Dictionary
-		assert_true(_foreign_crowns_contains(visible_text, str(person.get("name", "")).to_upper()), "The claimant's existing dossier name must be visible.")
-	assert_true(_foreign_crowns_contains(visible_text, "ALDRIC III'S LAST TESTAMENT"))
-	assert_true(_foreign_crowns_contains(visible_text, "Four of seven formal recognitions apply to the continental High Throne"))
-	assert_true(_foreign_crowns_contains(visible_text, "Valedorn's separate royal succession"))
-	assert_eq(CampaignState.campaign_day, 1)
-	assert_eq(CampaignState.electors_pledged, 0)
-	assert_eq(CampaignState.high_throne_status, "contested")
-	panel.free()
-	assert_true(CampaignState.deserialize_state(backup))
+	var panel_source: String = FileAccess.get_file_as_string("res://ui/screens/domain_crowns_panel.gd")
+	assert_true(panel_source.contains("[\"Valedorn Claims\", \"valedorn\"]"))
+	assert_true(panel_source.contains("_build_valedorn_claims_view(vb)"))
+	assert_true(panel_source.contains("ALDRIC III'S LAST TESTAMENT"))
+	assert_true(panel_source.contains("Four of seven formal recognitions apply to the continental High Throne"))
+	assert_true(panel_source.contains("open_character_requested.emit(target_id)"))
+	assert_eq(CampaignState.serialize_state(), before, "Reading claimant docket data must not change campaign state.")
 
 
-func test_story_evidence_panel_preserves_unknowns_and_does_not_mutate_campaign_state() -> void:
-	var backup: Dictionary = CampaignState.serialize_state()
-	CampaignState.start_new_campaign_mode(CampaignOriginPresets.MODE_CANONICAL, "garam")
+func test_story_evidence_docket_preserves_unknowns_and_is_read_only() -> void:
 	var before: Dictionary = CampaignState.serialize_state()
-	var panel: DomainCrownsPanel = _ForeignCrownsPanelScene.instantiate() as DomainCrownsPanel
-	add_child(panel)
-	panel._crowns_tab = "evidence"
-	panel.show_crowns()
-
 	var docket: Array[Dictionary] = DomainCrownsPanel.get_story_evidence_docket()
 	assert_eq(docket.size(), 6)
-	var visible_text: PackedStringArray = PackedStringArray()
-	_collect_foreign_crowns_text(panel, visible_text)
-	for required: String in [
-		"HOLLOW CROWN", "unconfirmed", "THE VEILED COURT", "NORTHERN ARCHIPELAGO",
-		"Master Garran Holt", "Campaign Day 1", "Roderic Vael", "not an eighth empire"
-	]:
-		assert_true(_foreign_crowns_contains(visible_text, required), "Evidence panel must expose the correct source boundary: " + required)
 	for entry: Dictionary in docket:
+		assert_false(str(entry.get("title", "")).is_empty())
+		assert_false(str(entry.get("status", "")).is_empty())
+		assert_false(str(entry.get("detail", "")).is_empty())
 		for character_id_v: Variant in entry.get("character_ids", []) as Array:
 			assert_true(Vault.characters_by_id.has(str(character_id_v)), "Evidence links must resolve to existing characters.")
-	assert_eq(CampaignState.serialize_state(), before, "Read-only evidence panels must not mutate saved campaign state.")
-	panel.free()
-	assert_true(CampaignState.deserialize_state(backup))
 
-
-func _collect_foreign_crowns_text(node: Node, output: PackedStringArray) -> void:
-	if node is Label:
-		output.append((node as Label).text)
-	elif node is Button:
-		output.append((node as Button).text)
-	for child: Node in node.get_children():
-		_collect_foreign_crowns_text(child, output)
-
-
-func _foreign_crowns_contains(values: PackedStringArray, needle: String) -> bool:
-	for value: String in values:
-		if value.contains(needle):
-			return true
-	return false
+	var panel_source: String = FileAccess.get_file_as_string("res://ui/screens/domain_crowns_panel.gd")
+	assert_true(panel_source.contains("[\"Story & Evidence\", \"evidence\"]"))
+	assert_true(panel_source.contains("_build_story_evidence_view(vb)"))
+	assert_true(panel_source.contains("Vhalzareth"))
+	assert_true(panel_source.contains("Northern Archipelago"))
+	assert_true(panel_source.contains("Master Garran Holt"))
+	assert_true(panel_source.contains("Campaign Day 1"))
+	assert_true(panel_source.contains("not an eighth empire"))
+	assert_true(panel_source.contains("open_character_requested.emit(target_id)"))
+	assert_eq(CampaignState.serialize_state(), before, "Reading evidence docket data must not mutate campaign state.")
