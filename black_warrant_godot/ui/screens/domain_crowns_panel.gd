@@ -3,6 +3,31 @@ extends VBoxContainer
 
 signal open_character_requested(character_id: String)
 signal locate_settlement_requested(settlement_id: String)
+
+const VALEDORN_CLAIM_DOCKET: Array[Dictionary] = [
+	{"character_id":"isolde_valemont","basis":"Incumbency · continuity of palace office","case":"Queen Isolde holds the royal seat and the working machinery of the capital: palace offices, seals, magistracy and administration. Continuity gives her practical authority, but possession of the apparatus does not by itself settle the permanent succession.","test":"Distinguish lawful continuity of office from a final hereditary or constitutional title; establish the scope of each emergency act and the consent it requires."},
+	{"character_id":"edric_aldricson","basis":"Direct hereditary claim · Last Testament","case":"Prince Edric is Aldric III's surviving legitimate son. His direct hereditary position is established; the legal effect of the King's Last Testament and the supporting evidence still require authentication and examination.","test":"Authenticate the document, its provenance, custody, seal and text; then determine its lawful effect. Parentage is not a substitute for document authentication or the recognition process."},
+	{"character_id":"roderic_vael","basis":"Centralized order · enforceable authority","case":"Duke Roderic argues that divided command and competing jurisdictions leave Valedorn unable to defend itself or enforce common law. His model promises enforceable order while raising serious questions about consent and regional liberty.","test":"Separate military capacity from lawful title; define what authority would be centralized, who consents, what limits remain and how local rights can be enforced."},
+	{"character_id":"maerwynn_solmere","basis":"Disputed elder line · archival charter","case":"Lady Maerwynn traces her descent to an older branch of the royal dynasty. Her supporters hold family records and an ancient charter, but scholars dispute the charter's provenance, authenticity and legal meaning.","test":"Examine the original evidence and chain of custody without treating an old seal, family tradition or copied text as self-authenticating."},
+	{"character_id":"tomas_veyr","basis":"Civic reform · chartered towns and guilds","case":"Prince Tomas draws support from chartered towns, guilds, merchants, veterans and reform-minded nobles. Their common grievances do not mean they agree on every remedy, and his disputed cadet connection is separate from his civic programme.","test":"Establish who has granted each mandate, which constituencies are represented and whether proposed rights can be enforced beyond a public promise."}
+]
+
+const STORY_EVIDENCE_DOCKET: Array[Dictionary] = [
+	{"title":"HOLLOW CROWN · THE UNCONFIRMED CASTELLAN","status":"Identity and present authority unconfirmed","detail":"Vhalzareth's register establishes only an unconfirmed identity and a recorded Castellan entry. It does not prove a living ruler's identity, present command, government, population, territorial sovereignty or control of the Veiled Court. Hollow Crown Citadel is a stronghold, not an eighth empire.","character_ids":["vhalzareth"]},
+	{"title":"THE VEILED COURT · COMPARTMENTED KNOWLEDGE","status":"Known association · upper hierarchy unresolved","detail":"Master Severic Nhal is associated with the Veiled Court; his patrons and the Court's upper chain remain unverified. Odran Voss runs a separate human-source network for Eldar. Cassian Garamov's specific debt compromise is not proof that his family, the Black Banner or every intermediary belongs to one hierarchy.","character_ids":["severic_nhal","odran_voss","cassian_garamov"]},
+	{"title":"NORTHERN ARCHIPELAGO · RESEARCH HORIZON","status":"Unverified geography · no confirmed contact","detail":"The Northern Archipelago remains a research horizon beyond the Monolith's recorded frontier, not a surveyed island chain. No named island, settlement, route, contact community, fleet, garrison, resource pool or surviving prehistoric species is established as a confirmed Campaign Day 1 fact. Reports must retain source, confidence and consent.","character_ids":[]},
+	{"title":"BLACKTHORNE KEEP · THE HOUSEHOLD OFFICE","status":"Existing office · established responsibilities","detail":"Master Garran Holt is already Castellan of Blackthorne Keep and Chief Steward. His existing remit coordinates household service, guest accommodation, access, keys, watches, repairs and daily operations. This supplies the trusted household-steward role without inventing a second named butler, office, command chain or troop total.","character_ids":["garran_holt"]},
+	{"title":"ALDRIC III & ELDAR · THE OPENING BOUNDARY","status":"Established chronology · no prior confirmation","detail":"King Aldric III dies in Valedorn at Campaign Day 1 · Late Autumn · 06:00. At that instant Eldar is at Blackthorne Keep and has not received the courier's confirmation. No First Warrant / King's Hand appointment, Valedorn reconquest campaign or predetermined Eldar intervention is established by this record. Any later response belongs to player-directed campaign events.","character_ids":["eldar_garamov"]},
+	{"title":"THE REALMS · PRESSURE WITHOUT A SCRIPTED INVASION","status":"Distinct interests · player-directed diplomacy","detail":"Roderic Vael is one claimant advancing a centralized-order argument, not Valedorn's sole defender. The seven living empires and thirteen polities have distinct interests and constraints. No coordinated universal invasion or automatic Crownshield alliance is presumed; use the live diplomacy, treaty, military and economy systems to determine actual pressure.","character_ids":["roderic_vael"]}
+]
+
+static func get_valedorn_claim_docket() -> Array[Dictionary]:
+	return VALEDORN_CLAIM_DOCKET.duplicate(true)
+
+static func get_story_evidence_docket() -> Array[Dictionary]:
+	return STORY_EVIDENCE_DOCKET.duplicate(true)
+
+
 ## DomainCrownsPanel — Crafted Royal Ledger matching domain.jpeg + Full 13-Polity Diplomacy Hall:
 ## Domain: 4 Dark-Slate Metric Cards, Aged Vellum 5-Stratum Deep Reach with Roman Medallions (I-V),
 ## Sepia Cutaway, 31 Watch Stations & Blackthorne Academy (Master Edran Thalen), Grain Convoy Footer.
@@ -312,14 +337,16 @@ func show_crowns() -> void:
 	tab_hb.add_theme_constant_override("separation", 8)
 	vb.add_child(tab_hb)
 	for spec: Array in [
-		["Seven Electoral Offices (%d / %d Recognized)" % [CampaignState.electors_pledged, CampaignState.electors_total], "electors"],
-		["All 13 Polities & Treaties", "polities"],
+		["Electors (%d / %d)" % [CampaignState.electors_pledged, CampaignState.electors_total], "electors"],
+		["13 Polities & Treaties", "polities"],
+		["Valedorn Claims", "valedorn"],
+		["Story & Evidence", "evidence"],
 		["Cultures & Faiths", "almanac"],
 		["Architecture & Landmarks", "architecture"]
 	]:
 		var tb := Button.new()
 		tb.text = str(spec[0])
-		tb.custom_minimum_size = Vector2(260, 34)
+		tb.custom_minimum_size = Vector2(176, 34)
 		var tid: String = str(spec[1])
 		if tid == _crowns_tab:
 			tb.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
@@ -337,10 +364,165 @@ func show_crowns() -> void:
 		_build_electors_view(vb)
 	elif _crowns_tab == "polities":
 		_build_polities_treaties_view(vb)
+	elif _crowns_tab == "valedorn":
+		_build_valedorn_claims_view(vb)
+	elif _crowns_tab == "evidence":
+		_build_story_evidence_view(vb)
 	elif _crowns_tab == "architecture":
 		_build_architectural_atlas_view(vb)
 	else:
 		_build_realm_almanac_view(vb)
+
+
+func _build_valedorn_claims_view(vb: VBoxContainer) -> void:
+	var hdr := SectionHeader.new()
+	vb.add_child(hdr)
+	hdr.configure("THE LION CROWN · FIVE DISTINCT CLAIMS", "VALEDORN SUCCESSION REMAINS UNRESOLVED · NO CLAIMANT OR OUTCOME IS PRESELECTED", true)
+
+	var introduction := Label.new()
+	introduction.text = "These five cases make different arguments and require different kinds of proof. Incumbency, bloodline, military capacity, archival inheritance and civic mandate are not interchangeable forms of legitimacy."
+	introduction.autowrap_mode = TextServer.AUTOWRAP_WORD
+	UITokens.style_serif_label(introduction, 12, UITokens.INK_DARK, true)
+	vb.add_child(introduction)
+
+	var testament_hdr := SectionHeader.new()
+	vb.add_child(testament_hdr)
+	testament_hdr.configure("ALDRIC III'S LAST TESTAMENT", "AUTHENTICATION & LEGAL EFFECT OPEN · EVIDENCE MUST BE EXAMINED", false)
+	var testament_note := Label.new()
+	testament_note.text = "The Testament matters directly to Edric's hereditary case, but its text, provenance, custody, seal and legal effect must be tested as separate questions. A witness's recollection is not the document; a seal is not proof that every clause is valid; no reading of this panel authenticates it."
+	testament_note.autowrap_mode = TextServer.AUTOWRAP_WORD
+	UITokens.style_serif_label(testament_note, 11, UITokens.INK_DARK)
+	vb.add_child(testament_note)
+
+	var claims_scroll := ScrollContainer.new()
+	claims_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	claims_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	vb.add_child(claims_scroll)
+	var claims_grid := GridContainer.new()
+	claims_grid.columns = 2
+	claims_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	claims_grid.add_theme_constant_override("h_separation", 12)
+	claims_grid.add_theme_constant_override("v_separation", 10)
+	claims_scroll.add_child(claims_grid)
+
+	for claim: Dictionary in get_valedorn_claim_docket():
+		var character_id: String = str(claim.get("character_id", ""))
+		var person: Dictionary = Vault.characters_by_id.get(character_id, {}) as Dictionary
+		var card := PanelContainer.new()
+		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		card.add_theme_stylebox_override("panel", UITokens.make_vellum_well_style())
+		claims_grid.add_child(card)
+
+		var content := VBoxContainer.new()
+		content.add_theme_constant_override("separation", 6)
+		card.add_child(content)
+
+		var person_name: String = str(person.get("name", character_id))
+		var title := Label.new()
+		title.text = person_name.to_upper()
+		title.autowrap_mode = TextServer.AUTOWRAP_WORD
+		UITokens.style_display_label(title, 14, UITokens.INK_DARK)
+		content.add_child(title)
+
+		var basis := Label.new()
+		basis.text = str(claim.get("basis", "Claim basis not indexed"))
+		basis.autowrap_mode = TextServer.AUTOWRAP_WORD
+		UITokens.style_mono_label(basis, 10, UITokens.WAX_CRIMSON)
+		content.add_child(basis)
+
+		var case_label := Label.new()
+		case_label.text = str(claim.get("case", ""))
+		case_label.autowrap_mode = TextServer.AUTOWRAP_WORD
+		UITokens.style_serif_label(case_label, 11, UITokens.INK_DARK)
+		content.add_child(case_label)
+
+		var test_label := Label.new()
+		test_label.text = "WHAT MUST BE TESTED\n" + str(claim.get("test", ""))
+		test_label.autowrap_mode = TextServer.AUTOWRAP_WORD
+		UITokens.style_serif_label(test_label, 10, UITokens.INK_DARK, true)
+		content.add_child(test_label)
+
+		if not person.is_empty():
+			var dossier_button := Button.new()
+			dossier_button.text = "Open %s dossier" % person_name
+			dossier_button.custom_minimum_size = Vector2(0, 30)
+			var target_id: String = character_id
+			dossier_button.pressed.connect(func() -> void:
+				open_character_requested.emit(target_id)
+			)
+			content.add_child(dossier_button)
+
+	var distinction := Label.new()
+	distinction.text = "CONSTITUTIONAL DISTINCTION: Four of seven formal recognitions apply to the continental High Throne. They do not decide Valedorn's separate royal succession. The panel records each case; it does not cast a vote, authenticate the Testament, select an heir or settle the Crown."
+	distinction.autowrap_mode = TextServer.AUTOWRAP_WORD
+	UITokens.style_serif_label(distinction, 11, UITokens.INK_DARK, true)
+	vb.add_child(distinction)
+
+
+func _build_story_evidence_view(vb: VBoxContainer) -> void:
+	var hdr := SectionHeader.new()
+	vb.add_child(hdr)
+	hdr.configure("STORY & EVIDENCE · KNOWN, UNKNOWN, AND DISPUTED", "PUBLIC-SAFE REFERENCE · SOURCE LIMITS · CAMPAIGN DAY 1 BOUNDARY", true)
+
+	var introduction := Label.new()
+	introduction.text = "Political mysteries must remain evidence-led. A recorded title is not proof of present power; an association is not a hierarchy; a rumour is not a surveyed place; a historical document is not automatically shared knowledge."
+	introduction.autowrap_mode = TextServer.AUTOWRAP_WORD
+	UITokens.style_serif_label(introduction, 12, UITokens.INK_DARK, true)
+	vb.add_child(introduction)
+
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	vb.add_child(scroll)
+	var list := VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list.add_theme_constant_override("separation", 10)
+	scroll.add_child(list)
+
+	for entry: Dictionary in get_story_evidence_docket():
+		var card := PanelContainer.new()
+		card.add_theme_stylebox_override("panel", UITokens.make_vellum_well_style())
+		list.add_child(card)
+		var content := VBoxContainer.new()
+		content.add_theme_constant_override("separation", 5)
+		card.add_child(content)
+
+		var title := Label.new()
+		title.text = str(entry.get("title", "EVIDENCE DOCKET"))
+		title.autowrap_mode = TextServer.AUTOWRAP_WORD
+		UITokens.style_display_label(title, 13, UITokens.INK_DARK)
+		content.add_child(title)
+
+		var status := Label.new()
+		status.text = str(entry.get("status", "Status not established"))
+		status.autowrap_mode = TextServer.AUTOWRAP_WORD
+		UITokens.style_mono_label(status, 10, UITokens.WAX_CRIMSON)
+		content.add_child(status)
+
+		var detail := Label.new()
+		detail.text = str(entry.get("detail", ""))
+		detail.autowrap_mode = TextServer.AUTOWRAP_WORD
+		UITokens.style_serif_label(detail, 11, UITokens.INK_DARK)
+		content.add_child(detail)
+
+		var linked_ids: Array = entry.get("character_ids", []) as Array
+		if not linked_ids.is_empty():
+			var link_row := HBoxContainer.new()
+			link_row.add_theme_constant_override("separation", 6)
+			content.add_child(link_row)
+			for character_id_v: Variant in linked_ids:
+				var target_id: String = str(character_id_v)
+				var person: Dictionary = Vault.characters_by_id.get(target_id, {}) as Dictionary
+				if person.is_empty():
+					continue
+				var dossier_button := Button.new()
+				dossier_button.text = str(person.get("name", target_id)) + " · Dossier"
+				dossier_button.custom_minimum_size = Vector2(0, 28)
+				dossier_button.pressed.connect(func() -> void:
+					open_character_requested.emit(target_id)
+				)
+				link_row.add_child(dossier_button)
+
 
 func _build_electors_view(vb: VBoxContainer) -> void:
 	var hdr := SectionHeader.new()

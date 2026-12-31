@@ -1,6 +1,8 @@
 extends GutTest
 ## Canonical seven-office Electoral Council coverage.
 
+const _DomainPanelScene: PackedScene = preload("res://ui/screens/domain_crowns_panel.tscn")
+
 const EXPECTED_HOLDERS: Dictionary = {
 	"church_first_light": "aurelian_ix", "western_houses": "cedric_ashbourne",
 	"northern_marches": "valric_thornwall", "goldmere": "elsbeth_goldmere",
@@ -183,3 +185,84 @@ func test_treaty_standing_bonus_does_not_create_an_elector_petition_or_vote() ->
 	assert_false(bool(rec.get("pledged", false)), "A treaty and its standing bonus are not a formal recognition.")
 	assert_eq(CampaignState.electors_pledged, 0)
 	assert_true(CampaignState.deserialize_state(backup))
+
+
+func test_valedorn_claims_panel_exposes_the_five_existing_claims_without_resolving_them() -> void:
+	var backup: Dictionary = CampaignState.serialize_state()
+	CampaignState.start_new_campaign_mode(CampaignOriginPresets.MODE_CANONICAL, "garam")
+	var panel: DomainCrownsPanel = _DomainPanelScene.instantiate() as DomainCrownsPanel
+	add_child(panel)
+	panel._crowns_tab = "valedorn"
+	panel.show_crowns()
+
+	var docket: Array[Dictionary] = DomainCrownsPanel.get_valedorn_claim_docket()
+	assert_eq(docket.size(), 5)
+	var expected_ids: Array[String] = [
+		"isolde_valemont", "edric_aldricson", "roderic_vael", "maerwynn_solmere", "tomas_veyr"
+	]
+	var seen: Dictionary = {}
+	for claim: Dictionary in docket:
+		var character_id: String = str(claim.get("character_id", ""))
+		assert_true(expected_ids.has(character_id), "Only the five established Valedorn claimant cases may appear.")
+		assert_false(seen.has(character_id), "A claimant must appear only once.")
+		seen[character_id] = true
+		assert_true(Vault.characters_by_id.has(character_id), "Every claimant must link to an existing dossier.")
+		assert_false(str(claim.get("basis", "")).is_empty())
+		assert_false(str(claim.get("test", "")).is_empty())
+	assert_eq(seen.size(), 5)
+
+	var visible_text: PackedStringArray = PackedStringArray()
+	_collect_docket_text(panel, visible_text)
+	for character_id: String in expected_ids:
+		var person: Dictionary = Vault.characters_by_id[character_id] as Dictionary
+		assert_true(_contains_text(visible_text, str(person.get("name", "")).to_upper()), "The claimant's existing dossier name must be visible.")
+	assert_true(_contains_text(visible_text, "ALDRIC III'S LAST TESTAMENT"))
+	assert_true(_contains_text(visible_text, "Four of seven formal recognitions apply to the continental High Throne"))
+	assert_true(_contains_text(visible_text, "Valedorn's separate royal succession"))
+	assert_eq(CampaignState.campaign_day, 1)
+	assert_eq(CampaignState.electors_pledged, 0)
+	assert_eq(CampaignState.high_throne_status, "contested")
+	panel.free()
+	assert_true(CampaignState.deserialize_state(backup))
+
+
+func test_story_evidence_panel_preserves_unknowns_and_does_not_mutate_campaign_state() -> void:
+	var backup: Dictionary = CampaignState.serialize_state()
+	CampaignState.start_new_campaign_mode(CampaignOriginPresets.MODE_CANONICAL, "garam")
+	var before: Dictionary = CampaignState.serialize_state()
+	var panel: DomainCrownsPanel = _DomainPanelScene.instantiate() as DomainCrownsPanel
+	add_child(panel)
+	panel._crowns_tab = "evidence"
+	panel.show_crowns()
+
+	var docket: Array[Dictionary] = DomainCrownsPanel.get_story_evidence_docket()
+	assert_eq(docket.size(), 6)
+	var visible_text: PackedStringArray = PackedStringArray()
+	_collect_docket_text(panel, visible_text)
+	for required: String in [
+		"HOLLOW CROWN", "unconfirmed", "THE VEILED COURT", "NORTHERN ARCHIPELAGO",
+		"Master Garran Holt", "Campaign Day 1", "Roderic Vael", "not an eighth empire"
+	]:
+		assert_true(_contains_text(visible_text, required), "Evidence panel must expose the correct source boundary: " + required)
+	for entry: Dictionary in docket:
+		for character_id_v: Variant in entry.get("character_ids", []) as Array:
+			assert_true(Vault.characters_by_id.has(str(character_id_v)), "Evidence links must resolve to existing characters.")
+	assert_eq(CampaignState.serialize_state(), before, "Read-only evidence panels must not mutate saved campaign state.")
+	panel.free()
+	assert_true(CampaignState.deserialize_state(backup))
+
+
+func _collect_docket_text(node: Node, output: PackedStringArray) -> void:
+	if node is Label:
+		output.append((node as Label).text)
+	elif node is Button:
+		output.append((node as Button).text)
+	for child: Node in node.get_children():
+		_collect_docket_text(child, output)
+
+
+func _contains_text(values: PackedStringArray, needle: String) -> bool:
+	for value: String in values:
+		if value.contains(needle):
+			return true
+	return false
