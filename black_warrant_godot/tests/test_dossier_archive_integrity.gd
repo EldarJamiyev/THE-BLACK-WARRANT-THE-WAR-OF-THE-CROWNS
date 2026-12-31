@@ -1043,13 +1043,16 @@ func test_valedorn_claim_docket_links_five_existing_cases_without_resolving_them
 func test_story_evidence_docket_preserves_unknowns_and_is_read_only() -> void:
 	var before: Dictionary = CampaignState.serialize_state()
 	var docket: Array[Dictionary] = DomainCrownsPanel.get_story_evidence_docket()
-	assert_eq(docket.size(), 9)
+	assert_eq(docket.size(), 10)
 	for entry: Dictionary in docket:
 		assert_false(str(entry.get("title", "")).is_empty())
 		assert_false(str(entry.get("status", "")).is_empty())
 		assert_false(str(entry.get("detail", "")).is_empty())
 		for character_id_v: Variant in entry.get("character_ids", []) as Array:
 			assert_true(Vault.characters_by_id.has(str(character_id_v)), "Evidence links must resolve to existing characters.")
+		var location_id: String = str(entry.get("location_id", ""))
+		if not location_id.is_empty():
+			assert_true(Vault.settlements_by_id.has(location_id), "Locate links must resolve to existing mapped settlements: " + location_id)
 
 	var panel_source: String = FileAccess.get_file_as_string("res://ui/screens/domain_crowns_panel.gd")
 	assert_true(panel_source.contains("[\"Story & Evidence\", \"evidence\"]"))
@@ -1078,6 +1081,22 @@ func test_story_evidence_docket_preserves_unknowns_and_is_read_only() -> void:
 	var western_detail: String = str(western_archipelago.get("detail", "")).to_lower()
 	for required: String in ["ysra hald", "35-island", "iron boom", "not the unverified northern archipelago"]:
 		assert_true(western_detail.contains(required), "Known Skeld geography must remain distinct from the northern research horizon: %s" % required)
+
+	var northern: Dictionary = by_title.get("NORTHERN ARCHIPELAGO · RESEARCH HORIZON", {}) as Dictionary
+	assert_eq(str(northern.get("location_id", "")), "the_monolith", "The unverified northern horizon may only point to the existing Monolith frontier reference.")
+	var western: Dictionary = by_title.get("KRAKEN'S REACH · THE KNOWN WESTERN ARCHIPELAGO", {}) as Dictionary
+	assert_eq(str(western.get("location_id", "")), "krakens_reach", "The known 35-island Western Archipelago must remain a separate mapped geography.")
+	var crimson_record: Dictionary = by_title.get("THE CRIMSON LETTER · SEPARATE FROM THE TESTAMENT", {}) as Dictionary
+	assert_false(crimson_record.is_empty(), "The sealed letter must remain distinct from the Last Testament.")
+	var crimson_detail: String = str(crimson_record.get("detail", "")).to_lower()
+	for required: String in ["distinct from aldric's general testamentary papers", "instructions remain undisclosed", "does not prove a royal mandate", "has not received physical confirmation"]:
+		assert_true(crimson_detail.contains(required), "The crimson letter must preserve its documentary limits: %s" % required)
+	assert_false(Vault.settlements_by_id.has("northern_archipelago"), "Unverified geography must not become a map settlement.")
+	assert_eq(Vault.characters.size(), 134)
+	assert_eq(Vault.settlements.size(), 120)
+	assert_eq(Vault.story_cards.size(), 1138)
+	assert_eq(CampaignState.SAVE_VERSION, 7)
+
 	assert_eq(CampaignState.serialize_state(), before, "Reading evidence docket data must not mutate campaign state.")
 
 
