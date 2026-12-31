@@ -182,7 +182,7 @@ func refresh() -> void:
 		ks.clan_tier, ks.clan_renown, ks.clan_influence, ks.kingdom_status.capitalize(), ks.active_policies.size()
 	]
 	if _lbl_electors != null:
-		_lbl_electors.text = "High Throne Electors: %d / %d pledged (%d required for lawful acclamation)" % [
+		_lbl_electors.text = "High Throne formal Electoral recognitions: %d / %d (%d required for lawful acclamation)" % [
 			CampaignState.electors_pledged, CampaignState.electors_total, CampaignState.electors_required
 		]
 	for fk: Variant in _filter_buttons.keys():

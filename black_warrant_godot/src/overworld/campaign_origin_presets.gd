@@ -127,7 +127,7 @@ static func build_start_spec(mode: String, culture_id: String = "garam") -> Dict
 		"winter_grain_t": 2347,
 		"black_banner_active": 200,
 		"black_banner_sworn": 1000,
-		"electors_pledged": 1,
+		"electors_pledged": 0,
 		"is_sovereign": true,
 		"vassal_polity_id": "",
 		"mercenary_polity_id": "",
