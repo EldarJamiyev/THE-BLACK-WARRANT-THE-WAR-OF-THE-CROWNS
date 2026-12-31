@@ -149,6 +149,8 @@ This section converts the requested family-saga, divided-loyalty, undercover, su
 
 ### The succession document and the two crowns
 
+**Primary instrument:** [The King's Last Testament — Four Schedules, No Automatic Successor](../king-aldric-iii/the-last-testament-and-four-schedules.md). Its general papers and the private crimson-sealed letter have separate documentary custody.
+
 King Aldric III dies at Campaign Day 1 · Late Autumn · 06:00. That is the historical-story boundary and the playable campaign opening. The cause of death is not settled by the current evidence. Corvin Hale's **Missing Hour** material records limited medical observations; it does not establish a complete final-watch chronology, a diagnosis, murder, poison, a forged medical convoy or a perpetrator. Do not add the previously proposed Greyford wound, infection, diverted convoy, seven-signatory conspiracy or Chancellor Varlan Morn as established history.
 
 The Last Testament remains relevant to Prince Edric Aldricson's direct hereditary position, but its provenance, custody, seal, complete text and legal effect require examination. The five existing Valedorn claimant arguments remain Queen Isolde Valemont's incumbency, Edric's direct line, Duke Roderic Vael's centralized-order doctrine, Maerwynn Solmere's disputed elder line and Tomas Veyr's civic-reform programme. Do not invent Aveline Aldric or substitute a new heir. A legal claimant is not automatically crowned.
