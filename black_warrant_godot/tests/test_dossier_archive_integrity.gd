@@ -1079,3 +1079,42 @@ func test_story_evidence_docket_preserves_unknowns_and_is_read_only() -> void:
 	for required: String in ["ysra hald", "35-island", "iron boom", "not the unverified northern archipelago"]:
 		assert_true(western_detail.contains(required), "Known Skeld geography must remain distinct from the northern research horizon: %s" % required)
 	assert_eq(CampaignState.serialize_state(), before, "Reading evidence docket data must not mutate campaign state.")
+
+
+func test_four_schedule_testament_and_garran_household_dossier_are_integrated() -> void:
+	var before: Dictionary = CampaignState.serialize_state()
+	var testament: Dictionary = {}
+	var court: Dictionary = {}
+	var hollow: Dictionary = {}
+	for card_v: Variant in Vault.story_cards:
+		var card: Dictionary = card_v as Dictionary
+		match str(card.get("id", "")):
+			"ext_535": testament = card
+			"ext_515": court = card
+			"ext_390": hollow = card
+	assert_false(testament.is_empty())
+	var testament_entry: String = str(testament.get("entry", "")).to_lower()
+	for required: String in ["four schedules", "dynastic register", "continuity and recognition", "the crown's obligations", "custody and examination", "does not name an automatic successor", "not a fifth schedule"]:
+		assert_true(testament_entry.contains(required), "The Last Testament must preserve its agreed structure: %s" % required)
+	assert_true(str(court.get("entry", "")).contains("Neither institution is established as the other's master"))
+	assert_true(str(hollow.get("entry", "")).contains("No authenticated chain of command links the Citadel"))
+	var docket: Array[Dictionary] = DomainCrownsPanel.get_story_evidence_docket()
+	var docket_testament: Dictionary = {}
+	for entry: Dictionary in docket:
+		if str(entry.get("title", "")) == "THE LAST TESTAMENT · FIVE CLAIMS, NO AUTO-CORONATION":
+			docket_testament = entry
+	assert_false(docket_testament.is_empty())
+	assert_true(str(docket_testament.get("detail", "")).to_lower().contains("four schedules"))
+	var aldric: Dictionary = Vault.characters_by_id.get("aldric_iii", {}) as Dictionary
+	assert_eq(int(aldric.get("age", 0)), 55)
+	assert_true(str(aldric.get("biography", "")).contains("THE CRIMSON-SEALED LETTER"))
+	assert_true(str(aldric.get("biography", "")).contains("Natural illness remains a possible explanation"))
+	var garran: Dictionary = Vault.characters_by_id.get("garran_holt", {}) as Dictionary
+	assert_true(str(garran.get("summary", "")).contains("trusted, candid household voice"))
+	assert_true(str(garran.get("biography", "")).contains("THE TRUSTED HOUSEHOLD VOICE"))
+	var garran_profile: Dictionary = Vault.get_character_narrative_profile("garran_holt")
+	assert_true(str(garran_profile.get("independentPriority", "")).contains("trusted, candid household voices"))
+	assert_eq(Vault.characters.size(), 134)
+	assert_eq(Vault.story_cards.size(), 1138)
+	assert_eq(CampaignState.SAVE_VERSION, 7)
+	assert_eq(CampaignState.serialize_state(), before, "The story/dossier expansion is read-only and must not mutate a live save.")
