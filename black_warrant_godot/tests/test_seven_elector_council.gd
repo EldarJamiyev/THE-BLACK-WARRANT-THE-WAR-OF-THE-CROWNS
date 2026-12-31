@@ -115,6 +115,27 @@ func test_legacy_save_discards_the_pseudo_elector_and_migrates_by_identity() -> 
 	assert_eq(CampaignState.high_throne_status, "contested")
 	assert_true(CampaignState.deserialize_state(backup))
 
+func test_malformed_canonical_office_identity_cannot_restore_a_forged_recognition() -> void:
+	var backup: Dictionary = CampaignState.serialize_state()
+	var malformed: Dictionary = backup.duplicate(true)
+	var records: Dictionary = malformed.get("elector_standings", {}) as Dictionary
+	var western: Dictionary = records.get("western_houses", {}) as Dictionary
+	western["holder_id"] = "isolde_valemont"
+	western["standing"] = 100
+	western["petitioned"] = true
+	western["pledged"] = true
+	records["western_houses"] = western
+	malformed["elector_standings"] = records
+	malformed["electors_pledged"] = 4
+	assert_true(CampaignState.deserialize_state(malformed))
+	var restored: Dictionary = CampaignState.elector_standings["western_houses"] as Dictionary
+	assert_eq(str(restored.get("holder_id", "")), "cedric_ashbourne")
+	assert_eq(int(restored.get("standing", 0)), 50)
+	assert_false(bool(restored.get("petitioned", false)))
+	assert_false(bool(restored.get("pledged", false)))
+	assert_eq(CampaignState.electors_pledged, 0)
+	assert_true(CampaignState.deserialize_state(backup))
+
 func test_unlanded_campaign_starts_without_elector_recognition() -> void:
 	var backup: Dictionary = CampaignState.serialize_state()
 	CampaignState.start_new_campaign_mode(CampaignOriginPresets.MODE_UNLANDED, "ashen")
@@ -152,6 +173,7 @@ func test_generic_story_standing_delta_never_creates_a_vote_and_does_not_block_t
 func test_treaty_standing_bonus_does_not_create_an_elector_petition_or_vote() -> void:
 	var backup: Dictionary = CampaignState.serialize_state()
 	CampaignState.start_new_campaign_mode(CampaignOriginPresets.MODE_CANONICAL, "garam")
+	CampaignState.polity_relations = CampaignState.strategy_engine.create_initial_polity_relations(Vault.polities)
 	var rec: Dictionary = CampaignState.elector_standings["veyrmark"] as Dictionary
 	var initial_standing: int = int(rec.get("standing", 0))
 	CampaignState.treasury_sm = 50000
