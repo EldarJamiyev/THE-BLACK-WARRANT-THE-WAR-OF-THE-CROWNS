@@ -146,3 +146,18 @@ jobs:
       - name: Run Architectural Atlas and Volume XCI GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_architectural_historical_atlas.gd -gexit
+
+  validate_title_branding:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: chickensoft-games/setup-godot@v2
+        with:
+          version: '4.8.0'
+          use-dotnet: false
+      - name: Import Godot project for title-branding regression
+        working-directory: black_warrant_godot
+        run: godot --headless --editor --quit
+      - name: Run official B.W. title-branding GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_title_branding.gd -gexit
