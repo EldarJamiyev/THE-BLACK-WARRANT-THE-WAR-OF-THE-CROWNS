@@ -5,6 +5,12 @@
 - **Full title:** *The Black Warrant: The War of the Crowns* (the expanded game/story title, with the subtitle retained on the title screen).
 - **Official shortcut:** **B.W.**, an abbreviation of *The Black Warrant* used as a compact title-screen and campaign-HUD brand mark; it is not a replacement title, faction or separate product.
 
+## Valedorn court, evidence and northern-sea integration
+- **Narrative authority:** `manuscript/eldar-garamov/continental-court-character-arcs.md` — adaptation guide for the existing five Valedorn claimants, Aldric III's unresolved final-watch evidence, Last Testament provenance, compartmentalized Veiled Court, Hollow Crown's unconfirmed status, Garran Holt's household-steward role, and the separation between Skeld's known Western Archipelago and the unverified Northern Archipelago.
+- **In-game presentation:** `black_warrant_godot/ui/screens/domain_crowns_panel.gd` — the existing Foreign Crowns / Domain & Crowns Story & Evidence docket; its entries link to existing dossiers and preserve open questions. The five-claimant docket, seven Electoral offices, formal four-of-seven recognition, treaty/diplomacy, military and economy systems remain the actual player-facing political mechanisms.
+- **Regression:** `black_warrant_godot/tests/test_dossier_archive_integrity.gd` verifies evidence links, the Testament/High Throne distinction, the unresolved cause of Aldric's death, the two separate archipelago references, and read-only state.
+- **Boundary:** no new character, polity, territory, route, force, scripted post-Day-1 story chain, CampaignState field, Chronicle outcome or save migration is created. The 134-character roster, 120 settlements, 13 political entities, 1,138 Story Cards and `SAVE_VERSION = 7` remain unchanged.
+
 
 ## Volume LXXXIV — The Measure of Rule
 - **Authoritative retrospective manuscript:** `manuscript/character-development/expanded-journeys/84-the-measure-of-rule.md`

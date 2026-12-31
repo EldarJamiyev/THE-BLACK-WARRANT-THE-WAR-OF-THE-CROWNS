@@ -141,3 +141,51 @@ The scenes retain the distinction between a public claim, legal authority, admin
 
 - **Countess Elsbeth Goldmere:** [Grain Is Not a Vote](../character-development/expanded-journeys/companion-scenes/elsbeth-goldmere-grain-is-not-a-vote.md) dramatizes her commercial pragmatism, sharp bargaining voice and refusal to turn food or a convoy into a purchased political vote.
 - **Master Severic Nhal:** [The Ledger and the Listener](../character-development/expanded-journeys/companion-scenes/severic-nhal-the-ledger-and-the-listener.md) makes his exacting methods and professional rivalry visible while preserving the Veiled Court's unknown upper hierarchy and Cassian's restricted secret.
+
+
+## 10. Adapted dramatic engines — canon and gameplay integration
+
+This section converts the requested family-saga, divided-loyalty, undercover, succession and intelligence tensions into the existing B.W. cast and live game. It is a creative integration guide, not a declaration that any proposed future outcome has happened.
+
+### The succession document and the two crowns
+
+King Aldric III dies at Campaign Day 1 · Late Autumn · 06:00. That is the historical-story boundary and the playable campaign opening. The cause of death is not settled by the current evidence. Corvin Hale's **Missing Hour** material records limited medical observations; it does not establish a complete final-watch chronology, a diagnosis, murder, poison, a forged medical convoy or a perpetrator. Do not add the previously proposed Greyford wound, infection, diverted convoy, seven-signatory conspiracy or Chancellor Varlan Morn as established history.
+
+The Last Testament remains relevant to Prince Edric Aldricson's direct hereditary position, but its provenance, custody, seal, complete text and legal effect require examination. The five existing Valedorn claimant arguments remain Queen Isolde Valemont's incumbency, Edric's direct line, Duke Roderic Vael's centralized-order doctrine, Maerwynn Solmere's disputed elder line and Tomas Veyr's civic-reform programme. Do not invent Aveline Aldric or substitute a new heir. A legal claimant is not automatically crowned.
+
+Keep the **Valedorn Lion Crown** separate from the **Continental High Throne**. The latter is decided through the seven existing Elector offices and the formal four-of-seven recognition rule. The Testament does not cast an Elector vote, settle the High Throne, or grant Eldar authority over Valedorn.
+
+No sourced appointment makes Eldar Aldric's King's Hand or First Warrant, and no verified pre-opening Valedorn reconquest places Eldar in command of its restoration. On Day 1 he remains at Blackthorne Keep without physical confirmation of Aldric's death. Do not convert the title *The Black Warrant* into an invented royal mandate. His possible pursuit of the High Throne remains governed by the existing lawful recognition system and player agency. His political standard is accountable, limited government—not an automatic refusal or an automatic acceptance of the crown.
+
+### Hollow Crown, the Veiled Court and divided loyalty
+
+Hollow Crown Citadel is a stronghold historically associated with the ancient Ashen Host, not an eighth empire or a verified sovereign kingdom. Vhalzareth's identity and present authority remain unconfirmed; the Pale Marshal's recorded connection to the old hostile command does not establish a new current dynasty or an all-seeing ruler. No House Veyr ruler, secret protectorate or new royal family is added.
+
+The Veiled Court remains compartmentalized. Master Severic Nhal is an established operative with bounded access; his upper hierarchy and direct patrons are not known. Odran Voss's human-source network is separate. Cassian Garamov's later collusion and surety pressure provide the existing divided-loyalty tragedy: preserve his genuine early affection for Eldar and the family's historical warmth while making each later act of concealment consequential. Do not turn Cassian into a lifelong infiltrator, make Kerran Vale an unregistered undercover spy, or collapse Odran, Severic, Mirena and the Court into a single conspiracy. Kerran's established custody work remains an evidence-and-provenance role.
+
+The dramatic engine is competing partial knowledge: the player can compare records, protect a source, request an independent audit or decline to accuse without corroboration. No character receives another office's private information without a lawful handover or credible disclosure.
+
+### The household confidant
+
+The trusted household-steward role belongs to **Master Garran Holt**, already Castellan of Blackthorne Keep and Chief Steward. The existing household history gives him access coordination, domestic service, guest rooms, keys, watches, audience schedules, kitchens, cellars, stables and maintenance. Deepen his candid, observant and protective relationship with Eldar through ordinary duties, quiet disagreement, care during exhaustion and the consequences of household decisions. Do not add a second named butler, reassign Toğrul's champion role, or give Garran command of the garrison, Black Banner or the separate 700-person Domain security establishment. The existing household history is [Volume I — Garamov Household and Banner](../character-development/expanded-journeys/01-garamov-household-and-banner.md).
+
+Aliya remains Eldar's genuinely loved wife and independent political equal. Do not reproduce a romantic triangle or turn their marriage into a transaction. Put arranged marriage, divided affection and dynastic bargaining among other existing houses only where their registered biographies and agency support it.
+
+### The northern seas and continental defence
+
+The **Northern Archipelago** remains an unverified research horizon beyond the Monolith's mapped frontier. There are no confirmed named islands, settlements, routes, polities, fleets or contact communities. Do not publish the proposed five-island league or introduce Sella Vane. It must not be confused with Skeld's established **35-island Western Archipelago** governed by Sea-Empress Ysra Hald, with Kraken's Reach and its stone breakwater and mechanical Iron Boom.
+
+No coordinated attack by all seven living empires is prewritten. Each of the seven empires and thirteen political entities has distinct interests, capacity, constraints and internal constituencies. Roderic Vael is a claimant and advocate of centralized order, not Valedorn's sole defender. There is no established Crownshield Compact. Use the existing polity simulation, strategic routes, treaty negotiation, military operations, economy, Electoral Council and Chronicle to let pressure emerge from live conditions. No automatic invasion, guaranteed alliance or new defensive force is added.
+
+### Adaptation crosswalk
+
+- **Divided insider:** Cassian's documented family affection and later concealment; not a newly invented undercover protagonist.
+- **Institutional shadow contest:** Severic, Odran and Mirena retain separate access, methods and limits; no omnipotent puppet master.
+- **Dynastic conflict:** Isolde, Edric, Maerwynn, Roderic and Tomas keep distinct claims and motives; family loyalty does not erase political disagreement.
+- **Household confidant:** Garran Holt deepens the existing steward relationship; no duplicate butler.
+- **Personal loyalty:** Eldar and Aliya remain a true love marriage; private relationships are not sacrificed to manufacture a plot twist.
+- **Political choice:** the player uses existing claimant dossiers, seven Elector offices, formal recognition, treaties, diplomacy, war, trade and evidence systems. No new parallel quest, relationship, intelligence or save-state engine is introduced.
+
+### Runtime boundary
+
+The Foreign Crowns / Domain & Crowns screen's read-only Story & Evidence docket is the player-facing reference for the Last Testament, final-watch evidence, Hollow Crown, the Veiled Court, Garran's household office, the two distinct archipelago references and external pressure. The existing claimant docket and seven-Elector interaction remain the actual political systems. The manuscript does not unlock a post-Day-1 authored chain. Ordinary player-directed simulation continues; no new CampaignState field, event dispatch, Chronicle outcome, character memory, vote, treaty, settlement, route, force, resource pool or save migration is created.

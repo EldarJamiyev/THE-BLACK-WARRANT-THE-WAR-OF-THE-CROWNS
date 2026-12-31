@@ -1043,7 +1043,7 @@ func test_valedorn_claim_docket_links_five_existing_cases_without_resolving_them
 func test_story_evidence_docket_preserves_unknowns_and_is_read_only() -> void:
 	var before: Dictionary = CampaignState.serialize_state()
 	var docket: Array[Dictionary] = DomainCrownsPanel.get_story_evidence_docket()
-	assert_eq(docket.size(), 6)
+	assert_eq(docket.size(), 9)
 	for entry: Dictionary in docket:
 		assert_false(str(entry.get("title", "")).is_empty())
 		assert_false(str(entry.get("status", "")).is_empty())
@@ -1060,4 +1060,22 @@ func test_story_evidence_docket_preserves_unknowns_and_is_read_only() -> void:
 	assert_true(panel_source.contains("Campaign Day 1"))
 	assert_true(panel_source.contains("not an eighth empire"))
 	assert_true(panel_source.contains("open_character_requested.emit(target_id)"))
+	var by_title: Dictionary = {}
+	for entry: Dictionary in docket:
+		by_title[str(entry.get("title", ""))] = entry
+	var testament: Dictionary = by_title.get("THE LAST TESTAMENT · FIVE CLAIMS, NO AUTO-CORONATION", {}) as Dictionary
+	assert_false(testament.is_empty(), "The in-game evidence view must distinguish the Testament from an automatic succession result.")
+	var testament_detail: String = str(testament.get("detail", "")).to_lower()
+	for required: String in ["edric aldricson", "four formal recognitions", "seven high throne offices", "legal effect"]:
+		assert_true(testament_detail.contains(required), "The Testament docket must preserve the established succession boundary: %s" % required)
+	var death_record: Dictionary = by_title.get("ALDRIC III · THE MISSING HOUR", {}) as Dictionary
+	assert_false(death_record.is_empty())
+	var death_detail: String = str(death_record.get("detail", "")).to_lower()
+	for required: String in ["corvin hale", "cause", "does not prove murder", "named perpetrator"]:
+		assert_true(death_detail.contains(required), "Aldric's final-watch evidence must retain its uncertainty: %s" % required)
+	var western_archipelago: Dictionary = by_title.get("KRAKEN'S REACH · THE KNOWN WESTERN ARCHIPELAGO", {}) as Dictionary
+	assert_false(western_archipelago.is_empty())
+	var western_detail: String = str(western_archipelago.get("detail", "")).to_lower()
+	for required: String in ["ysra hald", "35-island", "iron boom", "not the unverified northern archipelago"]:
+		assert_true(western_detail.contains(required), "Known Skeld geography must remain distinct from the northern research horizon: %s" % required)
 	assert_eq(CampaignState.serialize_state(), before, "Reading evidence docket data must not mutate campaign state.")
