@@ -453,10 +453,10 @@
     },
     {
       "characterId": "garran_holt",
-      "publicMandate": "Maintain Blackthorne Keep operations and chief stewardship.",
-      "independentPriority": "Keep the household and seat functioning without claiming every specialist office.",
-      "visiblePressure": "Maintenance, staffing, access and procurement compete for time and funds.",
-      "decisionApproach": "Coordinates practical work and refers decisions to the office with lawful authority."
+      "publicMandate": "Maintain Blackthorne Keep as Castellan and Chief Steward: household operations, civilian access, keys, service schedules, watch administration and maintenance.",
+      "independentPriority": "Keep the household stable while serving as one of Eldar's trusted, candid household voices; retain his own judgement without claiming another office.",
+      "visiblePressure": "Staff welfare, access, repairs, security routines and procurement compete for time and funds; personal loyalty does not grant military or intelligence authority.",
+      "decisionApproach": "Notices practical changes in the Keep's daily rhythms, speaks plainly when a routine or person is at risk, verifies what he can and refers matters outside his remit to the proper office."
     },
     {
       "characterId": "jorin_vass",
