@@ -88,8 +88,57 @@ func test_four_formal_recognitions_trigger_investiture_decision_and_persist() ->
 	assert_true(CampaignState.deserialize_state(saved))
 	assert_eq(CampaignState.electors_pledged, 4)
 	assert_eq(CampaignState.high_throne_status, "investiture_accepted")
+	var choices: Array = offers[0].get("choices", []) as Array
+	assert_eq(choices.size(), 3, "The player must be able to accept, defer or refuse personal investiture.")
+	assert_eq(str((choices[2] as Dictionary).get("high_throne_decision", "")), "refuse")
 	CampaignState.dispatch_offered.disconnect(capture)
 	assert_true(CampaignState.deserialize_state(backup))
+
+
+func test_player_can_refuse_investiture_without_rewriting_votes_or_selecting_a_successor() -> void:
+	var backup: Dictionary = CampaignState.serialize_state()
+	CampaignState.start_new_campaign_mode(CampaignOriginPresets.MODE_CANONICAL, "garam")
+	var offers: Array[Dictionary] = []
+	var capture: Callable = func(payload: Dictionary) -> void:
+		offers.append(payload.duplicate(true))
+	CampaignState.dispatch_offered.connect(capture)
+	var selected: Array[String] = ["church_first_light", "western_houses", "northern_marches", "goldmere"]
+	for office_id: String in selected:
+		var rec: Dictionary = CampaignState.elector_standings[office_id] as Dictionary
+		rec["petitioned"] = true
+		rec["standing"] = 75
+		CampaignState.request_elector_recognition(office_id)
+	assert_eq(offers.size(), 1)
+	var choices: Array = offers[0].get("choices", []) as Array
+	var refusal: Dictionary = {}
+	for choice_v: Variant in choices:
+		var choice: Dictionary = choice_v as Dictionary
+		if str(choice.get("high_throne_decision", "")) == "refuse":
+			refusal = choice
+			break
+	assert_false(refusal.is_empty(), "A distinct refusal choice must be offered after the lawful threshold.")
+	var recorded_votes: Dictionary = CampaignState.elector_standings.duplicate(true)
+	var treasury_before: int = CampaignState.treasury_sm
+	var grain_before: int = CampaignState.winter_grain_t
+	var day_before: int = CampaignState.campaign_day
+	var location_before: String = CampaignState.player_location_id
+	CampaignState.resolve_dispatch_choice(refusal)
+	assert_eq(CampaignState.high_throne_status, "investiture_refused")
+	assert_eq(CampaignState.electors_pledged, 4)
+	assert_eq(CampaignState.elector_standings, recorded_votes, "Refusal must not erase or rewrite the four recorded office decisions.")
+	assert_eq(CampaignState.treasury_sm, treasury_before)
+	assert_eq(CampaignState.winter_grain_t, grain_before)
+	assert_eq(CampaignState.campaign_day, day_before)
+	assert_eq(CampaignState.player_location_id, location_before)
+	assert_true(str(refusal.get("note", "")).to_lower().contains("another claimant"))
+	var saved: Dictionary = CampaignState.serialize_state()
+	CampaignState.high_throne_status = "contested"
+	assert_true(CampaignState.deserialize_state(saved))
+	assert_eq(CampaignState.high_throne_status, "investiture_refused", "The refusal must survive the existing v7 save codec.")
+	assert_eq(CampaignState.electors_pledged, 4)
+	CampaignState.dispatch_offered.disconnect(capture)
+	assert_true(CampaignState.deserialize_state(backup))
+
 
 func test_legacy_save_discards_the_pseudo_elector_and_migrates_by_identity() -> void:
 	var backup: Dictionary = CampaignState.serialize_state()
