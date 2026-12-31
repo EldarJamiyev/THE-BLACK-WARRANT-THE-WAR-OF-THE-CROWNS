@@ -43,7 +43,7 @@ static func resolve_dispatch_choice(cs: Node, choice: Dictionary) -> void:
 		return
 	if choice.has("high_throne_decision"):
 		var throne_decision: String = str(choice.get("high_throne_decision", ""))
-		if throne_decision not in ["accept", "defer"] or int(cs.electors_pledged) < int(cs.electors_required) or str(cs.high_throne_status) != "recognition_secured":
+		if throne_decision not in ["accept", "defer", "refuse"] or int(cs.electors_pledged) < int(cs.electors_required) or str(cs.high_throne_status) != "recognition_secured":
 			return
 	cs.treasury_sm = max(0, cs.treasury_sm + int(choice.get("sm", 0)))
 	cs.winter_grain_t = max(0, cs.winter_grain_t + int(choice.get("grain", 0)))
@@ -98,6 +98,8 @@ static func resolve_dispatch_choice(cs: Node, choice: Dictionary) -> void:
 		cs.high_throne_status = "investiture_accepted"
 	elif throne_decision == "defer":
 		cs.high_throne_status = "investiture_deferred"
+	elif throne_decision == "refuse":
+		cs.high_throne_status = "investiture_refused"
 	var rivalry_choice: String = str(choice.get("rivalry_choice", ""))
 	if rivalry_choice in ["joint_inquiry", "secure_frontier", "compact_refusal"]:
 		cs.rivalry_state["response"] = rivalry_choice
