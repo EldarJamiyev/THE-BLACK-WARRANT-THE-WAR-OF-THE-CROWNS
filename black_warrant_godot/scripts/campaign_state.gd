@@ -395,6 +395,9 @@ func _sanitize_northern_frontier_state(raw: Variant) -> Dictionary:
 func _offer_northern_frontier_dispatch() -> void:
 	_StoryNorthern.offer_next_dispatch(self)
 
+func _advance_northern_ecology() -> void:
+	_StoryNorthern.advance_ecology(self)
+
 func _resolve_northern_frontier_choice(choice: Dictionary) -> void:
 	_StoryNorthern.resolve_choice(self, choice)
 
