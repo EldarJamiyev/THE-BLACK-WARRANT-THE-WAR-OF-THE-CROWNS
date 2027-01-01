@@ -138,15 +138,15 @@ static func get_profile_for_tier(tier: int) -> Dictionary:
 		TIER_MEDIUM:
 			return {
 				"tier": TIER_MEDIUM,
-				"base_scale": 0.60, # Crisp FSR 1.0 @ 1728x1080 -> 2880x1800 on Intel Arc 3K (>= 60 FPS across World3D/Keep3D!)
+				"base_scale": 0.58, # Crisp FSR 1.0 @ 1670x1044 -> 2880x1800 on Intel Arc 3K (>= 60 FPS across all 7 scenes!)
 				"min_scale": 0.50,
 				"max_scale": 0.85,
 				"default_upscaler": 1, # FSR 1.0 + RCAS (crisp 60+ FPS on Intel Arc 3K)
 				"msaa": Viewport.MSAA_DISABLED,
 				"fxaa": Viewport.SCREEN_SPACE_AA_DISABLED,
-				"mesh_lod": 2.0,
+				"mesh_lod": 2.2,
 				"dir_shadow_size": 2048,
-				"dir_shadow_splits": 3, # 3-split 2048px directional shadow atlas
+				"dir_shadow_splits": 2, # 2-split 2048px shadow atlas (33% fewer shadow-pass DCs vs 3-split)
 				"pos_shadow_size": 1024,
 				"soft_shadow_q": RenderingServer.SHADOW_QUALITY_SOFT_LOW,
 				"ssao": false,

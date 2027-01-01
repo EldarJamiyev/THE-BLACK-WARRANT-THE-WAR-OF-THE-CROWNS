@@ -68,11 +68,13 @@ func _ensure_viewport() -> void:
 	_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	_viewport.positional_shadow_atlas_size = 0
 	_viewport.msaa_3d = Viewport.MSAA_DISABLED
-	_viewport.mesh_lod_threshold = 6.0
+	_viewport.scaling_3d_scale = 1.0
+	_viewport.mesh_lod_threshold = 8.0
 	_mirror_cam = Camera3D.new()
 	_mirror_cam.name = "PlanarMirrorCamera3D"
-	_mirror_cam.cull_mask = 0xFFFFF
-	_mirror_cam.far = 220.0
+	# Terrain/environment layer 1 only on Medium (avoids re-rendering 360+ units/particles/props!)
+	_mirror_cam.cull_mask = 1 if quality_mode == MODE_LOW else 0xFFFFF
+	_mirror_cam.far = 160.0 if quality_mode == MODE_LOW else 220.0
 	_viewport.add_child(_mirror_cam)
 	add_child(_viewport)
 	if _water_mat != null:
@@ -85,19 +87,23 @@ func set_quality_mode(mode: int) -> void:
 		if not enabled:
 			_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 		else:
-			var sc: float = 0.50 if quality_mode >= MODE_HIGH else 0.35
+			var sc: float = 0.50 if quality_mode >= MODE_HIGH else 0.25
 			_viewport.use_hdr_2d = false
 			_viewport.msaa_3d = Viewport.MSAA_DISABLED
+			_viewport.scaling_3d_scale = 1.0
 			_viewport.positional_shadow_atlas_size = 0
-			_viewport.mesh_lod_threshold = 2.0 if quality_mode >= MODE_HIGH else 6.0
+			_viewport.mesh_lod_threshold = 2.0 if quality_mode >= MODE_HIGH else 8.0
+			if _mirror_cam != null and is_instance_valid(_mirror_cam):
+				_mirror_cam.cull_mask = 1 if quality_mode == MODE_LOW else 0xFFFFF
+				_mirror_cam.far = 160.0 if quality_mode == MODE_LOW else 220.0
 			if not is_equal_approx(sc, _last_scale):
 				_last_scale = sc
 				var base_sz: Vector2 = get_viewport().get_visible_rect().size if is_inside_tree() else Vector2(1280.0, 720.0)
 				var tw: int = maxi(160, int(base_sz.x * sc))
 				var th: int = maxi(90, int(base_sz.y * sc))
 				if quality_mode == MODE_LOW:
-					tw = mini(tw, 448)
-					th = mini(th, 280)
+					tw = mini(tw, 320)
+					th = mini(th, 200)
 				_viewport.size = Vector2i(tw, th)
 	if _water_mat != null:
 		_water_mat.set_shader_parameter("use_planar_reflection", enabled and (_viewport != null))
@@ -113,11 +119,11 @@ func update_reflection(main_cam: Camera3D) -> void:
 		_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 		return
 	_frame_counter += 1
-	if quality_mode == MODE_LOW and (_frame_counter % 3) != 0:
+	if quality_mode == MODE_LOW and (_frame_counter % 4) != 0:
 		return
 	_mirror_cam.fov = main_cam.fov
 	_mirror_cam.near = main_cam.near
-	_mirror_cam.far = minf(main_cam.far, 220.0)
+	_mirror_cam.far = minf(main_cam.far, 160.0 if quality_mode == MODE_LOW else 220.0)
 	_mirror_cam.environment = main_cam.environment
 	_mirror_cam.global_transform = compute_mirror_transform(main_cam.global_transform, water_y)
 	_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
