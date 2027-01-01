@@ -413,6 +413,8 @@ func _on_council_open_dossier(character_id: String) -> void:
 func _on_council_task_requested(_character_id: String, task_id: String) -> void:
 	_release_council_drawer()
 	match task_id:
+		"scheme": _open_scheme_workspace()
+		"dynasty": _open_dynasty_workspace()
 		"electors": _open_domain_screen(true)
 		"regency": _open_court_screen("aliya_jamiyeva")
 		"banner": _open_military_workspace()
@@ -431,7 +433,7 @@ func _release_docked_workspace() -> void:
 func _dock_task_workspace(content: Control, workspace_id: String, side: String, width: float) -> void:
 	_release_council_drawer()
 	_release_docked_workspace()
-	if get_viewport_rect().size.x < 1440.0:
+	if get_viewport_rect().size.x < 1600.0:
 		_release_keep_fortification_dossier()
 	settlement_inspector.visible = false
 	var shell := PanelContainer.new()
