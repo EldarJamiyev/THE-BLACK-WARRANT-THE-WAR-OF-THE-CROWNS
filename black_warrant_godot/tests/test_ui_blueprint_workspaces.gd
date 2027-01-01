@@ -132,6 +132,7 @@ func test_military_screen_executes_real_campaign_actions_without_force_pool_conf
 	assert_eq(int(CampaignState.army_cohesion_sim.call("get_total_strength")), CampaignState.black_banner_active + 85 + 64)
 
 	var boost: Button = screen.get("_btn_boost") as Button
+	CampaignState.army_cohesion_sim.set("cohesion", 50.0)
 	var before_cohesion: float = float(CampaignState.army_cohesion_sim.get("cohesion"))
 	boost.pressed.emit()
 	assert_gt(float(CampaignState.army_cohesion_sim.get("cohesion")), before_cohesion)
