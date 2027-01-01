@@ -95,12 +95,13 @@ func _build_header(parent: VBoxContainer) -> void:
 func _build_force_ledger(parent: VBoxContainer) -> void:
 	var section := _make_section("SEPARATE FORCE & RESOURCE LEDGERS")
 	parent.add_child(section)
+	var body: VBoxContainer = _section_body(section)
 
 	var grid := GridContainer.new()
 	grid.columns = 3
 	grid.add_theme_constant_override("h_separation", 8)
 	grid.add_theme_constant_override("v_separation", 8)
-	section.add_child(grid)
+	body.add_child(grid)
 
 	_add_summary_card(grid, "garrison", "KEEP GARRISON", "Registered personnel assigned to Blackthorne Keep.")
 	_add_summary_card(grid, "banner", "BLACK BANNER", "Separate sworn military establishment; not the Keep garrison.")
@@ -139,18 +140,19 @@ func _add_summary_card(parent: GridContainer, key: String, title_text: String, d
 func _build_fief_assessment(parent: VBoxContainer) -> void:
 	var section := _make_section("KEEP FIEF ASSESSMENT · SIMULATED INDICES")
 	parent.add_child(section)
+	var body: VBoxContainer = _section_body(section)
 
 	var note := Label.new()
 	note.text = "These are the live KingdomSim fief indices, not physical wall-integrity measurements."
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD
 	UITokens.style_ui_label(note, 11, UITokens.INK_MUTED)
-	section.add_child(note)
+	body.add_child(note)
 
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 12)
 	grid.add_theme_constant_override("v_separation", 8)
-	section.add_child(grid)
+	body.add_child(grid)
 
 	_add_rating_row(grid, "security", "SECURITY", 100.0)
 	_add_rating_row(grid, "loyalty", "LOCAL LOYALTY", 100.0)
@@ -191,10 +193,11 @@ func _add_rating_row(parent: GridContainer, key: String, title_text: String, max
 func _build_watchworks(parent: VBoxContainer) -> void:
 	var section := _make_section("WATCHWORKS & KEEP GARRISON")
 	parent.add_child(section)
+	var body: VBoxContainer = _section_body(section)
 
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
-	section.add_child(row)
+	body.add_child(row)
 
 	var description := Label.new()
 	description.text = "Existing campaign action: spend 900 SM to reinforce the Keep watchworks and add 40 to its registered garrison. No fictional capacity ceiling is imposed."
@@ -214,21 +217,22 @@ func _build_watchworks(parent: VBoxContainer) -> void:
 func _build_construction(parent: VBoxContainer) -> void:
 	var section := _make_section("FIEF CONSTRUCTION QUEUE")
 	parent.add_child(section)
+	var body: VBoxContainer = _section_body(section)
 
 	_project_status = Label.new()
 	_project_status.name = "ProjectStatus"
 	_project_status.autowrap_mode = TextServer.AUTOWRAP_WORD
 	UITokens.style_serif_label(_project_status, 12, UITokens.INK_DARK)
-	section.add_child(_project_status)
+	body.add_child(_project_status)
 
 	_project_progress = UITokens.make_brass_progress_bar(0.0)
 	_project_progress.name = "ProjectProgress"
 	_project_progress.custom_minimum_size = Vector2(0, 12)
-	section.add_child(_project_progress)
+	body.add_child(_project_progress)
 
 	var controls := HBoxContainer.new()
 	controls.add_theme_constant_override("separation", 8)
-	section.add_child(controls)
+	body.add_child(controls)
 
 	_project_picker = OptionButton.new()
 	_project_picker.name = "ProjectPicker"
@@ -257,23 +261,24 @@ func _build_construction(parent: VBoxContainer) -> void:
 	_built_label.name = "CompletedWorks"
 	_built_label.autowrap_mode = TextServer.AUTOWRAP_WORD
 	UITokens.style_ui_label(_built_label, 10, UITokens.INK_MUTED)
-	section.add_child(_built_label)
+	body.add_child(_built_label)
 
 	_feedback_label = Label.new()
 	_feedback_label.name = "FortificationFeedback"
 	_feedback_label.autowrap_mode = TextServer.AUTOWRAP_WORD
 	UITokens.style_ui_label(_feedback_label, 10, UITokens.INK_MUTED)
-	section.add_child(_feedback_label)
+	body.add_child(_feedback_label)
 
 func _build_winter_stores(parent: VBoxContainer) -> void:
 	var section := _make_section("WINTER RESERVE STORES")
 	parent.add_child(section)
+	var body: VBoxContainer = _section_body(section)
 
 	_stores_label = Label.new()
 	_stores_label.name = "TrackedWinterStores"
 	_stores_label.autowrap_mode = TextServer.AUTOWRAP_WORD
 	UITokens.style_serif_label(_stores_label, 12, UITokens.INK_DARK)
-	section.add_child(_stores_label)
+	body.add_child(_stores_label)
 
 func _make_section(title_text: String) -> PanelContainer:
 	var panel := PanelContainer.new()
@@ -286,11 +291,10 @@ func _make_section(title_text: String) -> PanelContainer:
 	title.text = title_text
 	UITokens.style_display_label(title, 12, UITokens.INK_DARK)
 	body.add_child(title)
-	return panel_with_body(panel, body)
-
-func panel_with_body(panel: PanelContainer, body: VBoxContainer) -> PanelContainer:
-	# Keep the helper explicit so every section has one stable content owner.
 	return panel
+
+func _section_body(section: PanelContainer) -> VBoxContainer:
+	return section.get_child(0) as VBoxContainer
 
 func _on_campaign_state_changed() -> void:
 	_refresh()
