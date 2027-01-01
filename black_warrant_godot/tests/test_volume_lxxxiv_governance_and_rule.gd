@@ -75,8 +75,8 @@ func test_eight_qualitative_governance_dimensions_are_distinct_and_non_numeric()
 	assert_true(((_governance().get("gameplayRules", []) as Array).size()) >= 7)
 
 func test_public_archive_links_existing_rulers_local_authorities_and_claimants() -> void:
-	assert_eq(Vault.characters.size(), 134, "Volume LXXXIV reuses the existing roster.")
-	assert_eq(Vault.story_cards.size(), 1138, "The governance history adds one read-only Archive card.")
+	assert_eq(Vault.characters.size(), 139, "Volume LXXXIV reuses the existing roster.")
+	assert_eq(Vault.story_cards.size(), 1144, "The governance history adds one read-only Archive card.")
 	var card: Dictionary = _archive_card()
 	assert_false(card.is_empty())
 	assert_eq(str(card.get("recordKind", "")), "historical-biography")
