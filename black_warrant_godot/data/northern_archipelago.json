@@ -73,7 +73,7 @@
   "institutions": [
     {
       "name": "The Great Moot",
-      "description": "A gathering of clan witnesses and delegates; negotiates common questions and can elect or withdraw a temporary Storm-Speaker mandate."
+      "description": "A gathering of nine witness circles: five fires speak for the five Aeskar cultural groupings, while four cross-clan fires speak for harbour labour, winter stores, range-keeping and household law. Delegates negotiate common questions and may elect or withdraw a temporary Storm-Speaker mandate. The circles are civic constituencies, not nine hereditary clans or equal population blocks."
     },
     {
       "name": "Storm-Speaker",
@@ -194,12 +194,12 @@
       {
         "id": "iron_ledger",
         "title": "The Iron Ledger",
-        "focus": "Sella Ashwake produces conflicting cargo accounts that expose a suspected black-market iron route without proving every named official complicit."
+        "focus": "Sella Ashwake presents conflicting cargo accounts; an Ironvale foundry-office instruction attributed to Lord Oswin Ironholt calls for separate classification of lawful repair metal and weapons consignments, without proving his guilt or authorship of contraband."
       },
       {
         "id": "nine_fires_moot",
         "title": "The Nine Fires Moot",
-        "focus": "Clan delegates contest the scope of the Storm-Speaker mandate; Runa, Torr and local autonomy pull in different directions."
+        "focus": "The nine witness circles—five cultural fires and four cross-clan civic fires—contest the scope of the Storm-Speaker mandate; Runa, Torr and local autonomy pull in different directions."
       },
       {
         "id": "last_passage",
@@ -615,6 +615,53 @@
       ],
       "recordKind": "character-reference",
       "visibility": "public"
+    }
+  ],
+  "mootCircles": [
+    {
+      "id": "whale_houses_fire",
+      "name": "Whale Houses Fire",
+      "mandate": "Coastal captains, whalers, fishers and harbour families; speaks to sea passage and maritime livelihood."
+    },
+    {
+      "id": "white_ridge_fire",
+      "name": "White-Ridge Fire",
+      "mandate": "Trackers, upland hunters and mountain guides; speaks to inland paths, hunting grounds and winter travel."
+    },
+    {
+      "id": "stoneback_fire",
+      "name": "Stoneback Fire",
+      "mandate": "Long Fells communities and grazing-right witnesses; speaks to pasture, mammoth migration and heavy-haul routes."
+    },
+    {
+      "id": "salt_coast_fire",
+      "name": "Salt-Coast Fire",
+      "mandate": "Salt-makers, fish preservers, boat repairers and trade mediators; speaks to stored food and practical exchange."
+    },
+    {
+      "id": "farwake_fire",
+      "name": "Farwake Fire",
+      "mandate": "Outer-island crews and navigators; speaks to remote channels, convoy safety and coastal autonomy."
+    },
+    {
+      "id": "harbourwrights_fire",
+      "name": "Harbourwrights' Fire",
+      "mandate": "A cross-clan circle of shipwrights, caulkers, net-makers and harbour labourers; speaks to shared maritime infrastructure."
+    },
+    {
+      "id": "winter_stores_fire",
+      "name": "Winter Stores Fire",
+      "mandate": "Stewards and witnesses responsible for common grain, fuel, shelter and emergency provisions."
+    },
+    {
+      "id": "range_keepers_fire",
+      "name": "Range-Keepers' Fire",
+      "mandate": "Keepers of shore rights, grazing corridors, breeding refuges and seasonal animal passage."
+    },
+    {
+      "id": "hearth_witnesses_fire",
+      "name": "Hearth Witnesses' Fire",
+      "mandate": "Household witnesses responsible for guest right, fosterage, blood compensation and the protection of dependants."
     }
   ]
 }
