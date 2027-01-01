@@ -95,6 +95,17 @@ func test_five_stage_northern_frontier_arc_changes_campaign_and_survives_save_lo
 		assert_eq(int(CampaignState.northern_frontier.get("stage", -1)), index, "A stale stage must not advance the arc.")
 		CampaignState.resolve_dispatch_choice(selected_choice)
 		assert_eq(int(CampaignState.northern_frontier.get("stage", -1)), index + 1)
+		if index == 0:
+			CampaignState.campaign_day = 25
+			CampaignState.season = "Summer"
+			CampaignState._advance_northern_ecology()
+			assert_eq(str(CampaignState.northern_frontier.get("migration_phase", "")), "Long Fells summer grazing")
+			var summer_condition: int = int(CampaignState.northern_frontier.get("whiteback_condition", 0))
+			CampaignState.campaign_day = 26
+			CampaignState.season = "Winter"
+			CampaignState._advance_northern_ecology()
+			assert_eq(str(CampaignState.northern_frontier.get("migration_phase", "")), "sheltered winter valleys")
+			assert_eq(int(CampaignState.northern_frontier.get("whiteback_condition", 0)), summer_condition - 1)
 
 	assert_true(bool(CampaignState.northern_frontier.get("contact_authenticated", false)))
 	assert_eq(str(CampaignState.northern_frontier.get("ending", "")), "three_harbours_treaty")
@@ -103,10 +114,12 @@ func test_five_stage_northern_frontier_arc_changes_campaign_and_survives_save_lo
 	assert_eq(CampaignState.treasury_sm, original_silver - 300, "Audit and compact costs must use the existing treasury.")
 	assert_eq(int(CampaignState.northern_frontier.get("herd_protection", 0)), 2)
 	assert_eq(int(CampaignState.northern_frontier.get("iron_accountability", 0)), 2)
+	assert_gt(int(CampaignState.northern_frontier.get("whiteback_condition", 0)), 70, "Corridor protection must improve the living herd condition.")
 
 	var snapshot: Dictionary = CampaignState.serialize_state()
 	assert_eq(int(snapshot.get("save_version", 0)), CampaignState.SAVE_VERSION)
 	assert_eq(str((snapshot.get("northern_frontier", {}) as Dictionary).get("ending", "")), "three_harbours_treaty")
+	assert_gt(int((snapshot.get("northern_frontier", {}) as Dictionary).get("whiteback_condition", 0)), 70)
 	CampaignState.northern_frontier = CampaignState._sanitize_northern_frontier_state({})
 	assert_eq(int(CampaignState.northern_frontier.get("stage", -1)), 0)
 	assert_true(CampaignState.deserialize_state(snapshot), "Northern arc state must restore from a v7 save.")
