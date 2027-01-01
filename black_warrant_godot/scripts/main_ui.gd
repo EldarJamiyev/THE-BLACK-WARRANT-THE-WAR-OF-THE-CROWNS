@@ -52,6 +52,16 @@ var _active_encounter_fight_btn: Button = null
 var _active_overlay_scene_3d: Node3D = null
 var _fade_veil: ColorRect
 var _fade_tween: Tween
+var _ui_state_machine: RefCounted = null
+var _alert_medallions: Control = null
+var _chronicle_drawer: Control = null
+var _ui_state_tester: Control = null
+var _council_drawer: Control = null
+var _grand_sim_drawer: Control = null
+var _confirm_modal: Control = null
+var _system_state_views: Control = null
+var _scheme_workspace: Control = null
+var _reckoning_ledger: Control = null
 var _automated_run: bool = false
 var _last_duel_spec: Dictionary = {}
 var _duel_return_to_keep: bool = false
@@ -138,6 +148,7 @@ func _instantiate_modular_ui() -> void:
 	_fade_veil.color = Color(0.04, 0.03, 0.02, 0.0)
 	_fade_veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_fade_veil)
+	_instantiate_wave13_ui()
 
 func _exit_tree() -> void:
 	if _fade_tween != null and _fade_tween.is_valid():
@@ -804,6 +815,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.keycode == KEY_QUOTELEFT: Events.dev_console_toggled.emit(not dev_console.visible)
 		elif event.keycode == KEY_F12: Events.telemetry_toggled.emit(not telemetry_overlay.visible)
 		elif event.keycode == KEY_F9 and campaign_hud.visible and not modal_backdrop.visible:
+			if _ui_state_tester != null and _ui_state_tester.has_method("toggle_bar"):
+				_ui_state_tester.call("toggle_bar")
 			_run_campaign_ui_qa_check()
 		elif event.keycode >= KEY_F1 and event.keycode <= KEY_F4 and campaign_hud.visible and not modal_backdrop.visible:
 			var bookmark_index: int = int(event.keycode - KEY_F1)
@@ -817,6 +830,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				campaign_hud.set_active_lens(lens_id)
 				world_3d.set_lens(lens_id)
 		elif event.keycode == KEY_ESCAPE:
+			if _unwind_wave13_escape():
+				return
 			if dev_console.visible: Events.dev_console_toggled.emit(false)
 			elif modal_backdrop.visible: _close_modal()
 			elif is_instance_valid(_active_keep_fortification_dossier) and not _keep_fortification_dossier_fullscreen: _release_keep_fortification_dossier()
@@ -885,3 +900,105 @@ func _sample_scene_benchmark(label: String, sample_frames: int = 60) -> Dictiona
 
 func _run_vulkan_benchmark() -> void:
 	await _UIQA.run_vulkan_benchmark(self)
+
+func _try_load_script(path: String) -> GDScript:
+	return load(path) as GDScript if ResourceLoader.exists(path) else null
+
+func _instantiate_wave13_ui() -> void:
+	var sm_scr: GDScript = _try_load_script("res://ui/state/ui_state_machine.gd")
+	if sm_scr != null:
+		_ui_state_machine = sm_scr.new() as RefCounted
+	var alerts_scr: GDScript = _try_load_script("res://ui/components/alert_medallions_bar.gd")
+	if alerts_scr != null:
+		_alert_medallions = alerts_scr.new() as Control
+		_alert_medallions.visible = false
+		_alert_medallions.set_anchors_preset(Control.PRESET_TOP_LEFT)
+		_alert_medallions.position = Vector2(16, 60)
+		add_child(_alert_medallions)
+	var chron_scr: GDScript = _try_load_script("res://ui/hud/chronicle_feed_drawer.gd")
+	if chron_scr != null:
+		_chronicle_drawer = chron_scr.new() as Control
+		_chronicle_drawer.visible = false
+		add_child(_chronicle_drawer)
+	var qa_scr: GDScript = _try_load_script("res://ui/qa/ui_state_tester_bar.gd")
+	if qa_scr != null:
+		_ui_state_tester = qa_scr.new() as Control
+		_ui_state_tester.visible = false
+		add_child(_ui_state_tester)
+	var c_scr: GDScript = _try_load_script("res://ui/screens/council_court_drawer.gd")
+	if c_scr != null:
+		_council_drawer = c_scr.new() as Control
+		_council_drawer.visible = false
+		_council_drawer.connect("close_requested", Callable(self, "_hide_wave13_panel").bind(_council_drawer))
+		add_child(_council_drawer)
+	var rec_scr: GDScript = _try_load_script("res://ui/screens/reckoning_ledger_ui.gd")
+	if rec_scr != null:
+		_reckoning_ledger = rec_scr.new() as Control
+		_reckoning_ledger.visible = false
+		_reckoning_ledger.connect("close_requested", Callable(self, "_hide_wave13_panel").bind(_reckoning_ledger))
+		add_child(_reckoning_ledger)
+	var sch_scr: GDScript = _try_load_script("res://ui/screens/scheme_workspace_ui.gd")
+	if sch_scr != null:
+		_scheme_workspace = sch_scr.new() as Control
+		_scheme_workspace.visible = false
+		if _scheme_workspace.has_signal("close_requested"):
+			_scheme_workspace.connect("close_requested", Callable(self, "_hide_wave13_panel").bind(_scheme_workspace))
+		add_child(_scheme_workspace)
+	var gs_scr: GDScript = _try_load_script("res://ui/screens/grand_sim/sovereign_grand_sim_drawer.gd")
+	if gs_scr != null:
+		_grand_sim_drawer = gs_scr.new() as Control
+		_grand_sim_drawer.visible = false
+		add_child(_grand_sim_drawer)
+	var conf_scr: GDScript = _try_load_script("res://ui/screens/blocking_confirm_modal.gd")
+	if conf_scr != null:
+		_confirm_modal = conf_scr.new() as Control
+		_confirm_modal.visible = false
+		add_child(_confirm_modal)
+	var sys_scr: GDScript = _try_load_script("res://ui/screens/system_state_views.gd")
+	if sys_scr != null:
+		_system_state_views = sys_scr.new() as Control
+		_system_state_views.visible = false
+		add_child(_system_state_views)
+	var vp: Viewport = get_viewport()
+	if vp != null and not vp.size_changed.is_connected(Callable(self, "_apply_wave13_viewport_budget")):
+		vp.size_changed.connect(Callable(self, "_apply_wave13_viewport_budget"))
+	_apply_wave13_viewport_budget()
+
+func _hide_wave13_panel(panel: Control) -> void:
+	if panel != null:
+		panel.visible = false
+
+func _unwind_wave13_escape() -> bool:
+	if _confirm_modal != null and _confirm_modal.visible:
+		if _confirm_modal.has_method("close_modal"):
+			_confirm_modal.call("close_modal")
+		else:
+			_confirm_modal.visible = false
+		return true
+	if _scheme_workspace != null and _scheme_workspace.visible:
+		_scheme_workspace.visible = false
+		return true
+	if _council_drawer != null and _council_drawer.visible:
+		_council_drawer.visible = false
+		return true
+	if _reckoning_ledger != null and _reckoning_ledger.visible:
+		_reckoning_ledger.visible = false
+		return true
+	if _grand_sim_drawer != null and _grand_sim_drawer.visible:
+		_grand_sim_drawer.visible = false
+		return true
+	if _ui_state_machine != null and _ui_state_machine.has_method("unwind_escape"):
+		var target: String = str(_ui_state_machine.call("unwind_escape"))
+		if target != "realm" and not target.is_empty():
+			return true
+	return false
+
+func _apply_wave13_viewport_budget() -> void:
+	var vp: Viewport = get_viewport()
+	if vp == null:
+		return
+	if vp.get_visible_rect().size.x < 1440.0:
+		if _council_drawer != null:
+			_council_drawer.visible = false
+		if _chronicle_drawer != null and _chronicle_drawer.has_method("set_open"):
+			_chronicle_drawer.call("set_open", false)
