@@ -175,7 +175,7 @@ func _read_epistemic_buckets() -> Dictionary:
 	var facts: Array[String] = []
 	var testimonies: Array[String] = []
 	var rumours: Array[String] = []
-	if has_node("/root/CampaignState"):
+	if is_inside_tree() and has_node("/root/CampaignState"):
 		var cs: Node = get_node("/root/CampaignState")
 		var ledger_v: Variant = cs.get("epistemic_ledger")
 		if ledger_v is Dictionary:

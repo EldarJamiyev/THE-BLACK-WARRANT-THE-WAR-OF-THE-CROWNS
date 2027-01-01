@@ -245,7 +245,7 @@ func refresh_from_state() -> void:
 	if _hero_stats_lbl != null:
 		var electors_p: int = 4
 		var electors_t: int = 7
-		if has_node("/root/CampaignState"):
+		if is_inside_tree() and has_node("/root/CampaignState"):
 			var cs: Node = get_node("/root/CampaignState")
 			if cs.get("electors_pledged") != null:
 				electors_p = int(cs.get("electors_pledged"))

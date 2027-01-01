@@ -45,10 +45,11 @@ func test_alerts_chronicle_and_f9_tester_bar() -> void:
 	if a_scr != null:
 		var bar: Control = a_scr.new() as Control
 		add_child_autofree(bar)
-		bar.call("set_alerts", [
+		var alerts: Array[Dictionary] = [
 			{"id": "a1", "label": "War", "severity": "crimson", "tab": "war", "target_id": "w1"},
 			{"id": "a2", "label": "Heir", "severity": "brass", "tab": "dynasty", "target_id": "serella_garamov"}
-		])
+		]
+		bar.call("set_alerts", alerts)
 		assert_eq(int(bar.call("get_visible_count")), 2)
 		bar.call("dismiss_alert", "a1")
 		assert_eq(int(bar.call("get_visible_count")), 1)
