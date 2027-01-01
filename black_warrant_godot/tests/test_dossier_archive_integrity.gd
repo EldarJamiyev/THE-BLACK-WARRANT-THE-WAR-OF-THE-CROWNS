@@ -2,8 +2,8 @@ extends GutTest
 ## Regression coverage for player-facing dossier completeness and Archive integrity.
 
 func test_roster_has_minimum_player_facing_identity() -> void:
-	assert_eq(Vault.characters.size(), 134)
-	assert_eq(Vault.story_cards.size(), 1138)
+	assert_eq(Vault.characters.size(), 139)
+	assert_eq(Vault.story_cards.size(), 1144)
 	var seen: Dictionary = {}
 	for ch_v: Variant in Vault.characters:
 		var ch: Dictionary = ch_v as Dictionary

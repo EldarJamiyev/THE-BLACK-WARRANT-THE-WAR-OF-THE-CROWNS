@@ -72,14 +72,19 @@ func test_landmark_blueprints_cover_flagship_sites_without_creating_world_state(
 	var monolith: Dictionary = _find_architectural_profile(atlas, "the_monolith")
 	var monolith_program: Dictionary = monolith.get("landmarkProgram", {}) as Dictionary
 	var frontier: Dictionary = monolith_program.get("frontierResearch", {}) as Dictionary
-	assert_eq(str(frontier.get("status", "")), "UNVERIFIED_RESEARCH_DOSSIER")
-	assert_true(str(frontier.get("contactStatus", "")).contains("not established"))
-	assert_true(str(frontier.get("ecologicalStatus", "")).contains("No prehistoric species"))
+	assert_eq(str(frontier.get("status", "")), "DAY_1_UNVERIFIED_CAMPAIGN_DISCOVERY_ENABLED")
+	assert_true(str(frontier.get("contactStatus", "")).contains("Day-1 court record"))
+	assert_true(str(frontier.get("ecologicalStatus", "")).contains("Whiteback mammoths"))
 	assert_gt((frontier.get("evidenceGates", []) as Array).size(), 0)
+	var discovery: Dictionary = frontier.get("campaignDiscovery", {}) as Dictionary
+	assert_eq(int(discovery.get("firstOfferDay", 0)), 24)
+	assert_eq((discovery.get("stages", []) as Array).size(), 5)
+	var northern_people: Dictionary = Vault.northern_archipelago.get("people", {}) as Dictionary
+	assert_eq(str(northern_people.get("selfName", "")), "Aeskar")
 
 	assert_eq(Vault.settlements.size(), 120, "Landmark blueprints must not add settlements.")
 	assert_eq(Vault.routes.size(), 190, "Landmark blueprints must not add route edges.")
-	assert_eq(Vault.characters.size(), 134, "Landmark blueprints must not add characters.")
+	assert_eq(Vault.characters.size(), 139, "The regional supplement adds five non-Day-1 dossier characters.")
 	assert_eq(CampaignState.SAVE_VERSION, 7, "The read-only design layer must not require a save migration.")
 
 

@@ -30,11 +30,74 @@ const almanacDoc = readJson('realm_almanac.json');
 const civilizationDoc = readJson('civilization_atlas.json');
 const companionsDoc = readJson('family_companions.json');
 const historicalBiographiesDoc = readJson('historical_biographies.json');
+const northernArchipelagoDoc = readJson('northern_archipelago.json');
 
 const chars = Array.isArray(charsDoc.characters) ? charsDoc.characters : [];
 const settlements = Array.isArray(locsDoc.settlements) ? locsDoc.settlements : [];
 const polities = Array.isArray(locsDoc.polities) ? locsDoc.polities : [];
 const cards = Array.isArray(cardsDoc.cards) ? cardsDoc.cards : [];
+
+const northernCharacters = Array.isArray(northernArchipelagoDoc.characters) ? northernArchipelagoDoc.characters : [];
+const northernCards = Array.isArray(northernArchipelagoDoc.cards) ? northernArchipelagoDoc.cards : [];
+if (northernArchipelagoDoc.schemaVersion !== 1) fail('Northern Archipelago supplement must use schema v1.');
+if (northernCharacters.length !== 5) fail(`Expected five authored Aeskar characters, found ${northernCharacters.length}`);
+if (northernCards.length !== 6) fail(`Expected one regional and five character Archive records, found ${northernCards.length}`);
+const northernIds = new Set(chars.map((character) => character.id));
+for (const character of northernCharacters) {
+  if (!character?.id || northernIds.has(character.id)) fail(`Northern Archipelago character ID is missing or collides: ${character?.id}`);
+  northernIds.add(character.id);
+  if (!character.name || !character.summary || !character.biography || !character.primaryArchiveRecordId
+    || !Array.isArray(character.specialisms) || !character.dossierStats || !character.dossierStatsRationales) {
+    fail(`Northern Archipelago dossier is incomplete: ${character.id}`);
+  }
+  const northernAptitudeKeys = ['honour', 'command', 'martial', 'intelligence', 'diplomacy', 'intrigue', 'stewardship', 'resolve'];
+  if (character.dossierStatsReassessmentVersion !== 3
+    || Object.keys(character.dossierStats).length !== northernAptitudeKeys.length
+    || Object.keys(character.dossierStatsRationales).length !== northernAptitudeKeys.length
+    || (character.stats && Object.prototype.hasOwnProperty.call(character.stats, 'intelligence'))) {
+    fail(`Northern character ${character.id} must follow the current eight-aptitude dossier schema; Intelligence stays outside runtime stats.`);
+  }
+  for (const key of northernAptitudeKeys) {
+    const value = Number(character.dossierStats[key]);
+    const rationale = String(character.dossierStatsRationales[key] || '');
+    if (!Number.isInteger(value) || value < 0 || value > 99) fail(`Northern character ${character.id} has an invalid ${key} aptitude score.`);
+    if (rationale.length < 150 || !rationale.startsWith(`${value}/100`)) fail(`Northern character ${character.id} needs a score-matched ${key} rationale.`);
+    for (const marker of ['Subject:', 'Measure:', 'Evidence:', 'Why:', 'Confidence:']) {
+      if (!rationale.includes(marker)) fail(`Northern character ${character.id} has an incomplete ${key} rationale (missing ${marker}).`);
+    }
+    if (!rationale.includes(`Subject: ${character.name}.`)) fail(`Northern character ${character.id} has a non-specific ${key} rationale.`);
+  }
+  if (character.atBlackthorneDay1 !== false || character.locationId || character.polityId) {
+    fail(`Northern contact character must not be placed in a Day-1 settlement or polity: ${character.id}`);
+  }
+  if (!northernCards.some((card) => card.id === character.primaryArchiveRecordId && (card.entityIds || []).includes(character.id))) {
+    fail(`Northern character has no matching public Archive record: ${character.id}`);
+  }
+}
+const cardIds = new Set(cards.map((card) => card.id));
+for (const card of northernCards) {
+  if (!card?.id || cardIds.has(card.id)) fail(`Northern Archive record ID is missing or collides: ${card?.id}`);
+  cardIds.add(card.id);
+  if (card.visibility !== 'public' || !card.recordKind || card.stages || card.choices || card.dispatch) {
+    fail(`Northern Archive record must remain public/read-only: ${card.id}`);
+  }
+  for (const entityId of card.entityIds || []) if (!northernIds.has(entityId)) fail(`Northern Archive record ${card.id} references unknown character ${entityId}`);
+  for (const locationId of card.locationIds || []) if (!settlements.some((settlement) => settlement.id === locationId)) fail(`Northern Archive record ${card.id} references unknown location ${locationId}`);
+}
+if (!Array.isArray(northernArchipelagoDoc.mootCircles) || northernArchipelagoDoc.mootCircles.length !== 9) fail('The Aeskar Great Moot must define its nine witness circles.');
+const northernArc = northernArchipelagoDoc.storyArc || {};
+if (northernArc.id !== 'the_iron_debt' || Number(northernArc.firstOfferDay) !== 24 || (northernArc.stages || []).length !== 5) {
+  fail('Northern Frontier campaign arc must retain its five post-opening stages beginning Day 24.');
+}
+const northernRegion = northernArchipelagoDoc.region || {};
+if (northernRegion.id !== 'northern_archipelago' || !String(northernRegion.mapPolicy || '').includes('No coordinates')) {
+  fail('Northern Archipelago must remain unmapped until surveyed.');
+}
+for (const forbiddenCollection of ['settlements', 'routes', 'polities']) {
+  if (Array.isArray(northernArchipelagoDoc[forbiddenCollection]) && northernArchipelagoDoc[forbiddenCollection].length > 0) {
+    fail(`Northern Archipelago supplement must not silently create ${forbiddenCollection}.`);
+  }
+}
 const tracks = Array.isArray(songsDoc.songs) ? songsDoc.songs : (Array.isArray(songsDoc.tracks) ? songsDoc.tracks : []);
 const realms = Array.isArray(almanacDoc.realms) ? almanacDoc.realms : [];
 const cultureRealms = Array.isArray(civilizationDoc.realms) ? civilizationDoc.realms : [];
@@ -493,5 +556,5 @@ if (jpgCount < 240) {
 }
 
 console.log(
-  `✓ Godot Vault verified: ${chars.length} chars (Eldar 99/100), ${settlements.length} settlements, ${polities.length} polities, ${cards.length} Story Cards, ${tracks.length} MP3s, ${realms.length} realm almanac entries, ${cultureRealms.length} civilization entries, ${riverCount} named river systems, ${companionIds.size} family animals, ${jpgCount} canonical JPGs.`
+  `✓ Godot Vault verified: ${chars.length + northernCharacters.length} runtime chars (${chars.length} base + ${northernCharacters.length} northern), ${settlements.length} settlements, ${polities.length} polities, ${cards.length + northernCards.length} runtime Archive records (${cards.length} base + ${northernCards.length} northern), ${tracks.length} MP3s, ${realms.length} realm almanac entries, ${cultureRealms.length} civilization entries, ${riverCount} named river systems, ${companionIds.size} family animals, ${jpgCount} canonical JPGs.`
 );

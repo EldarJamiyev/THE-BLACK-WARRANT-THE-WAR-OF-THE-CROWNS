@@ -8,6 +8,10 @@ static func _is_retired_fixed_story_choice(choice: Dictionary) -> bool:
 	return choice.has("cassian_evidence") or choice.has("rivalry_choice") or choice.has("odran_nhal_choice")
 
 static func resolve_dispatch_choice(cs: Node, choice: Dictionary) -> void:
+	# The northern frontier is an intentional post-opening campaign arc; old pre-campaign chains remain retired.
+	if choice.has("northern_frontier_stage"):
+		cs._resolve_northern_frontier_choice(choice)
+		return
 	# Story chains are never offered by the live Day-1+ campaign dispatcher.
 	# Keep their per-arc pending-stage validators intact for archive/legacy integrity;
 	# reject stale choices from the retired fixed Day-5/8/11/13/14 story slots.

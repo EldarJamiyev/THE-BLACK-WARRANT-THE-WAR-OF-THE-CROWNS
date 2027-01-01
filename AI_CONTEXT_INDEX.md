@@ -1,5 +1,13 @@
 # AI Context Index — *The Black Warrant* (Godot 4.8-Only Edition)
 
+## Northern Archipelago — playable frontier integration (2027-01-01)
+- **Runtime supplement:** `black_warrant_godot/data/northern_archipelago.json` — four unmapped ecological zones, the human Aeskar confederacy, Aeskar Speech, five clan groupings, the Great Moot, oral law, the Korr communities, Whiteback mammoths, Whitehorn woolly rhinoceroses, a grounded cold-coast food web, five new dossiers and six public Archive records.
+- **Campaign implementation:** `black_warrant_godot/src/core/campaign_modules/story_northern_frontier.gd`, `scripts/campaign_state.gd`, `sandbox_daily_tick.gd`, `story_dispatch_router.gd` and `save_codec_v7.gd`. Five live dispatches begin on Campaign Day 24; outcomes affect existing grain, treasury and watch readiness plus saved contact, herd protection, evidence, iron-accountability, Moot and war-pressure state.
+- **In-game presentation:** `black_warrant_godot/ui/screens/domain_crowns_panel.gd` adds the people/ecology/region dossier and live campaign summary to the Architecture & Landmarks folio; `black_warrant_godot/ui/screens/character_dossier_book.gd` correctly presents unmapped Aeskar location labels and the dynamic 139-character runtime roster.
+- **Geographic and constitutional boundary:** the Archipelago remains unsurveyed and has no map pins, settlement nodes or route edges. It is distinct from Skeld's 35-island Western Archipelago. The Aeskar are not an eighth empire or an extra polity; the Korr are human communities. The Monolith retains its existing 300-mile line and 1,000-foot principal solid-ice escarpment.
+- **Day-1 boundary:** the historical record remains unchanged. First authenticated contact is a post-opening event; named Aeskar figures are not present in the Day-1 Blackthorne court. The five supplemental dossiers and six Archive cards join the runtime Vault (139 characters / 1,144 Archive records) while the canonical base JSON registries remain 134 / 1,138.
+- **Save and validation:** the new `northern_frontier` field is optional in existing v7 saves; `SAVE_VERSION` stays 7. Run `npm run verify:canon` and `black_warrant_godot/tests/test_northern_frontier_campaign.gd`; the canonical GitHub Actions workflow includes the new GUT suite.
+
 ## Official game naming
 - **Primary official name:** *The Black Warrant* (`config/name` and dominant title-screen heading).
 - **Full title:** *The Black Warrant: The War of the Crowns* (the expanded game/story title, with the subtitle retained on the title screen).
@@ -11,7 +19,7 @@
 - **In-game presentation:** `black_warrant_godot/ui/screens/domain_crowns_panel.gd` — the existing Domain & Crowns Story & Evidence docket; dossier links and guarded Locate actions target verified map nodes only. The Northern Archipelago action focuses the Monolith frontier reference, never an invented island pin.
 - **Political mechanism:** the existing five-claimant docket and seven Electoral offices remain distinct. Four of seven formal recognitions trigger the High Throne acclamation; the player may accept, defer or refuse personal investiture. Refusal preserves the recorded office decisions and leaves the next lawful disposition unresolved.
 - **Regression:** `black_warrant_godot/tests/test_dossier_archive_integrity.gd` and `test_seven_elector_council.gd` cover evidence links, the Testament/High Throne distinction, the unresolved cause of Aldric's death, the separate archipelagos, refusal persistence and the read-only evidence view.
-- **Boundary:** no new character, polity, territory, route, force, scripted post-Day-1 story chain, CampaignState field, Chronicle outcome or save migration is created. The 134-character roster, 120 settlements, 13 political entities, 1,138 Story Cards and `SAVE_VERSION = 7` remain unchanged.
+- **Boundary:** this Valedorn claimant docket does not alter the five existing candidates, seven Electoral offices, evidence limits or their pre-Day-1 histories. The separately scoped Northern Archipelago campaign is documented above; it adds no settlement, route or polity.
 
 ## Volume LXXXIV — The Measure of Rule
 - **Authoritative retrospective manuscript:** `manuscript/character-development/expanded-journeys/84-the-measure-of-rule.md`
