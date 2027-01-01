@@ -14,6 +14,11 @@ const DOMAIN_SCN: PackedScene = preload("res://ui/screens/domain_crowns_panel.ts
 const SETTINGS_SCN: PackedScene = preload("res://ui/screens/settings_screen.tscn")
 const DOSSIER_BOOK_SCN: PackedScene = preload("res://ui/screens/character_dossier_book.tscn")
 const FORTIFICATION_DOSSIER_SCRIPT: Script = preload("res://ui/screens/fortification_dossier.gd")
+const UI_STATE_MACHINE_SCRIPT: Script = preload("res://src/ui/campaign_ui_state_machine.gd")
+const UI_STATE_TESTER_SCRIPT: Script = preload("res://ui/components/ui_state_tester.gd")
+const COUNCIL_DRAWER_SCRIPT: Script = preload("res://ui/screens/council_court_drawer.gd")
+const MILITARY_SCREEN_SCRIPT: Script = preload("res://ui/screens/military_war_screen.gd")
+const SCHEME_WORKSPACE_SCRIPT: Script = preload("res://ui/screens/scheme_workspace.gd")
 
 const _UIModals := preload("res://src/ui/main_ui_modules/main_ui_modals.gd")
 const _UIOutcomes := preload("res://src/ui/main_ui_modules/main_ui_outcomes.gd")
@@ -48,6 +53,13 @@ var _active_court_screen: RoyalCourtScreen
 var _active_domain_screen: DomainCrownsPanel
 var _active_keep_fortification_dossier: Control
 var _keep_fortification_dossier_fullscreen: bool = false
+var ui_state_machine: CampaignUIStateMachine
+var ui_state_tester: UIStateTester
+var _active_council_drawer: CouncilCourtDrawer
+var _active_docked_workspace: PanelContainer
+var _active_docked_content: Control
+var _active_docked_workspace_id: String = ""
+var _state_preview_generation: int = 0
 var _active_encounter_fight_btn: Button = null
 var _active_overlay_scene_3d: Node3D = null
 var _fade_veil: ColorRect
@@ -71,6 +83,26 @@ func _ready() -> void:
 
 	_instantiate_modular_ui()
 	_connect_signals()
+	ui_state_machine = UI_STATE_MACHINE_SCRIPT.new() as CampaignUIStateMachine
+	ui_state_machine.state_changed.connect(_on_ui_state_changed)
+	ui_state_machine.transition_rejected.connect(func(requested: String, reason: String) -> void:
+		if toast != null:
+			toast.show_message("UI route blocked: %s" % reason, 2.0)
+	)
+	ui_state_tester = UI_STATE_TESTER_SCRIPT.new() as UIStateTester
+	ui_state_tester.visible = false
+	ui_state_tester.z_index = 900
+	ui_state_tester.anchor_left = 0.5
+	ui_state_tester.anchor_right = 0.5
+	ui_state_tester.anchor_top = 1.0
+	ui_state_tester.anchor_bottom = 1.0
+	ui_state_tester.offset_left = -380.0
+	ui_state_tester.offset_right = 380.0
+	ui_state_tester.offset_top = -148.0
+	ui_state_tester.offset_bottom = -12.0
+	ui_state_tester.state_requested.connect(_preview_ui_state)
+	ui_state_tester.close_requested.connect(func() -> void: ui_state_tester.visible = false)
+	add_child(ui_state_tester)
 
 	adaptive_graphics = AdaptiveGraphics.new()
 	adaptive_graphics.name = "AdaptiveGraphics"
