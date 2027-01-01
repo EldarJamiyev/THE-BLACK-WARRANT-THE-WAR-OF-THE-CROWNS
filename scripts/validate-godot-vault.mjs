@@ -485,7 +485,7 @@ for (const [id, order, age] of garamovSiblings) {
   if (!character.name || typeof character.biography !== 'string' || !character.biography.trim()) {
     fail(`House Garamov sibling dossier identity is incomplete: ${id}`);
   }
-  if (order >= 3 && (typeof character.summary !== 'string' || !character.summary.trim()
+  if (!['serella_garamov', 'eldar_garamov', 'togrul_garamov'].includes(id) && (typeof character.summary !== 'string' || !character.summary.trim()
     || !Array.isArray(character.traits) || !character.traits.length)) {
     fail(`New House Garamov sibling dossier summary or traits are incomplete: ${id}`);
   }
