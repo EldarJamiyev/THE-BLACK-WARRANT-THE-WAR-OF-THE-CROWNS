@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "units": [
+    {"id": "footmen", "name": "Footmen", "damage": 22, "toughness": 20, "counters": ["pikemen"], "terrainBonus": {"hills": 0.1, "forest": 0.1}},
+    {"id": "crossbowmen", "name": "Crossbowmen", "damage": 38, "toughness": 14, "counters": ["heavy_lancers"], "terrainBonus": {"hills": 0.15, "mountains": 0.2}},
+    {"id": "heavy_lancers", "name": "Heavy Lancers", "damage": 60, "toughness": 24, "counters": ["footmen"], "terrainBonus": {"plains": 0.25}},
+    {"id": "horse_archers", "name": "Horse Archers", "damage": 40, "toughness": 18, "counters": ["footmen"], "terrainBonus": {"steppe": 0.3, "plains": 0.15}},
+    {"id": "pikemen", "name": "Pikemen", "damage": 26, "toughness": 32, "counters": ["heavy_lancers", "horse_archers"], "terrainBonus": {"mountains": 0.2, "hills": 0.15}},
+    {"id": "siege_engines", "name": "Siege Engines", "damage": 5, "toughness": 8, "counters": [], "terrainBonus": {}}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "activities": [
+    {"id": "feast", "name": "Hall Feast", "costSm": 75, "phases": 3, "stressLoss": 30, "prestigeGain": 40},
+    {"id": "hunt", "name": "Winter Hunt", "costSm": 60, "phases": 3, "stressLoss": 25, "prestigeGain": 50},
+    {"id": "grand_tournament", "name": "Grand Tournament", "costSm": 180, "phases": 4, "stressLoss": 20, "prestigeGain": 140},
+    {"id": "pilgrimage", "name": "Sanctuary Journey", "costSm": 100, "phases": 3, "stressLoss": 20, "pietyGain": 120},
+    {"id": "grand_wedding", "name": "Grand Wedding", "costSm": 200, "phases": 4, "stressLoss": 35, "renownGain": 120},
+    {"id": "royal_tour", "name": "Realm Tour", "costSm": 150, "phases": 4, "stressLoss": 15, "legitimacyGain": 1}
+  ]
+}
