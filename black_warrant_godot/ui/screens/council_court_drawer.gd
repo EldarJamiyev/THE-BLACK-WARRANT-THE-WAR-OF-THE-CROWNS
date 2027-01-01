@@ -16,10 +16,13 @@ const MEMBERS: Array[Dictionary] = [
 	{"id":"torren_reed","role":"FRONTIER WARDEN","focus":"security","task":"31-Station Frontier Watch","metric":"watch"}
 ]
 var _cards: Dictionary = {}
+var _rings: Dictionary = {}
 var _status: Label
 
 func _ready() -> void:
 	name = "CouncilCourtDrawer"
+	if not CampaignState.state_changed.is_connected(refresh):
+		CampaignState.state_changed.connect(refresh)
 	custom_minimum_size = Vector2(410, 0)
 	size_flags_vertical = Control.SIZE_EXPAND_FILL
 	mouse_filter = Control.MOUSE_FILTER_STOP
@@ -44,6 +47,20 @@ func _ready() -> void:
 	title.text = "THE SIX OFFICES · CURRENT CANONICAL HOLDERS"
 	UITokens.style_display_label(title, 11, UITokens.BRASS_BRIGHT)
 	roster.add_child(title)
+	var quick_actions := HBoxContainer.new()
+	quick_actions.add_theme_constant_override("separation", 6)
+	root.add_child(quick_actions)
+	var scheme_button := Button.new()
+	scheme_button.text = "INTRIGUE & SCHEMES"
+	scheme_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scheme_button.pressed.connect(func() -> void: task_requested.emit("eldar_garamov", "scheme"))
+	quick_actions.add_child(scheme_button)
+	var dynasty_button := Button.new()
+	dynasty_button.text = "DYNASTY & SUCCESSION"
+	dynasty_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	dynasty_button.pressed.connect(func() -> void: task_requested.emit("eldar_garamov", "dynasty"))
+	quick_actions.add_child(dynasty_button)
+
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 7)
@@ -153,6 +170,7 @@ func _build_member_card(spec: Dictionary) -> PanelContainer:
 	ring.progress = _task_progress(str(spec.get("metric", "")))
 	ring.custom_minimum_size = Vector2(30, 30)
 	footer.add_child(ring)
+	_rings[cid] = ring
 	var rating_label := Label.new()
 	rating_label.text = "%d · %s" % [rating, str(spec.get("task", ""))]
 	rating_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -206,6 +224,10 @@ func _portrait(character_id: String, width: float, height: float) -> Control:
 		frame.add_child(fallback)
 	return frame
 
+func _exit_tree() -> void:
+	if CampaignState != null and CampaignState.state_changed.is_connected(refresh):
+		CampaignState.state_changed.disconnect(refresh)
+
 func _task_progress(metric: String) -> float:
 	match metric:
 		"electors":
@@ -226,10 +248,13 @@ func _task_progress(metric: String) -> float:
 	return 0.0
 
 func refresh() -> void:
-	for cid: Variant in _cards.keys():
-		var card: Control = _cards[cid] as Control
-		if is_instance_valid(card):
-			card.queue_redraw()
+	for cid: Variant in _rings.keys():
+		var ring: TaskProgressRing = _rings[cid] as TaskProgressRing
+		if is_instance_valid(ring):
+			for member: Dictionary in MEMBERS:
+				if str(member.get("id", "")) == str(cid):
+					ring.progress = _task_progress(str(member.get("metric", "")))
+					break
 
 func _initials_from_id(character_id: String) -> String:
 	var initials: String = ""
