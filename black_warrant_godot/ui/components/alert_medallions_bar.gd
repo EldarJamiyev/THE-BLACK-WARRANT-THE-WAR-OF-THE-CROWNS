@@ -48,8 +48,8 @@ func _rebuild_medallions() -> void:
 			continue
 		var severity: String = str(a.get("severity", "info"))
 		var label_text: String = str(a.get("short", a.get("label", "!")))
-		if label_text.length() > 14:
-			label_text = label_text.substr(0, 14)
+		if label_text.length() > 22:
+			label_text = label_text.substr(0, 22)
 		var target_tab: String = str(a.get("target_tab", "realm"))
 		var target_id: String = str(a.get("target_id", aid))
 		var tooltip_str: String = str(a.get("label", aid))

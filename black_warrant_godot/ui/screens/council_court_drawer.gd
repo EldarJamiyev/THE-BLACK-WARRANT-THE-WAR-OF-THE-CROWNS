@@ -9,12 +9,12 @@ signal close_requested()
 
 const CARD_SCRIPT_PATH: String = "res://ui/components/council_portrait_card.gd"
 const SEATS: Array[Dictionary] = [
-	{"seat_id": "chancellor", "label": "Chancellor", "default_id": "edran_thalen", "default_name": "Edran Thalen", "tasks": ["diplomacy", "integrate_title", "foreign_affairs"]},
-	{"seat_id": "steward", "label": "Steward", "default_id": "aliya_garamov", "default_name": "Aliya Garamov", "tasks": ["collect_taxes", "increase_development", "audit_ledgers"]},
-	{"seat_id": "marshal", "label": "Marshal", "default_id": "korvin_varga", "default_name": "Korvin Varga", "tasks": ["increase_control", "train_commanders", "fortify_march"]},
-	{"seat_id": "spymaster", "label": "Spymaster", "default_id": "serella_garamov", "default_name": "Serella Garamov", "tasks": ["find_secrets", "disrupt_schemes", "verify_rumour"]},
-	{"seat_id": "archivist", "label": "Archivist", "default_id": "edran_thalen", "default_name": "Master Thalen", "tasks": ["chronicle", "convert_faith", "fabricate_claim"]},
-	{"seat_id": "defender", "label": "Banner-Warden", "default_id": "darian_garamov", "default_name": "Darian Garamov", "tasks": ["patrol_frontier", "guard_keep", "escort_retinue"]}
+	{"seat_id": "chancellor", "label": "Chancellor", "default_id": "odran_voss", "default_name": "Odran Voss", "stat_key": "diplomacy", "tasks": ["diplomacy", "integrate_title", "foreign_affairs"]},
+	{"seat_id": "steward", "label": "Steward", "default_id": "aliya_jamiyeva", "default_name": "Aliya Garamov", "stat_key": "stewardship", "tasks": ["collect_taxes", "increase_development", "audit_ledgers"]},
+	{"seat_id": "marshal", "label": "Marshal", "default_id": "korvin_varga", "default_name": "Korvin Varga", "stat_key": "martial", "tasks": ["increase_control", "train_commanders", "fortify_march"]},
+	{"seat_id": "spymaster", "label": "Spymaster", "default_id": "serella_garamov", "default_name": "Serella Garamov", "stat_key": "intrigue", "tasks": ["find_secrets", "disrupt_schemes", "verify_rumour"]},
+	{"seat_id": "archivist", "label": "Archivist", "default_id": "edran_thalen", "default_name": "Edran Thalen", "stat_key": "resolve", "tasks": ["chronicle", "convert_faith", "fabricate_claim"]},
+	{"seat_id": "defender", "label": "Champion", "default_id": "togrul_garamov", "default_name": "Toğrul Garamov", "stat_key": "command", "tasks": ["patrol_frontier", "guard_keep", "escort_retinue"]}
 ]
 
 var _hero_id: String = "eldar_garamov"
@@ -145,10 +145,11 @@ func _build_council_cards() -> void:
 			"seat_id": sid,
 			"seat_label": str(seat["label"]),
 			"char_id": cid,
+			"name": cname,
 			"char_name": cname,
 			"portrait": tex,
-			"skill": 14,
-			"loyalty": 28,
+			"skill": _lookup_skill(cid, str(seat.get("stat_key", "diplomacy"))),
+			"loyalty": _lookup_loyalty(cid),
 			"tasks": seat["tasks"],
 			"active_task": str((seat["tasks"] as Array)[0]),
 			"progress": 0.45
@@ -229,16 +230,50 @@ func _on_swap_candidate_picked(item_id: int) -> void:
 	_build_council_cards()
 
 func _lookup_portrait(char_id: String) -> Texture2D:
-	if Engine.has_singleton("Vault"):
-		var v: Object = Engine.get_singleton("Vault")
-		if v != null and v.has_method("get_portrait_texture"):
-			return v.call("get_portrait_texture", char_id) as Texture2D
+	if not is_inside_tree() or not has_node("/root/Vault"):
+		return null
+	var v: Node = get_node("/root/Vault")
+	if v == null:
+		return null
+	var cby: Variant = v.get("characters_by_id")
+	if not (cby is Dictionary) or not (cby as Dictionary).has(char_id):
+		return null
+	var rec: Dictionary = (cby as Dictionary)[char_id] as Dictionary
+	var art_path: String = str(rec.get("artPath", ""))
+	if art_path.is_empty():
+		return null
+	if v.has_method("load_art_texture"):
+		return v.call("load_art_texture", art_path) as Texture2D
+	if v.has_method("load_texture"):
+		return v.call("load_texture", art_path) as Texture2D
 	return null
 
+func _lookup_skill(char_id: String, stat_key: String) -> int:
+	if not is_inside_tree() or not has_node("/root/Vault"):
+		return 14
+	var v: Node = get_node("/root/Vault")
+	var cby: Variant = v.get("characters_by_id") if v != null else null
+	if cby is Dictionary and (cby as Dictionary).has(char_id):
+		var stats: Variant = ((cby as Dictionary)[char_id] as Dictionary).get("stats", {})
+		if stats is Dictionary:
+			return maxi(8, int(round(float((stats as Dictionary).get(stat_key, 68)) / 4.2)))
+	return 14
+
+func _lookup_loyalty(char_id: String) -> int:
+	if is_inside_tree() and has_node("/root/CampaignState"):
+		var cs: Node = get_node("/root/CampaignState")
+		var ct: Variant = cs.get("character_trust")
+		if ct is Dictionary and (ct as Dictionary).has(char_id):
+			return int((ct as Dictionary)[char_id]) - 50
+	return 24
+
 func refresh_from_state() -> void:
+	_build_council_cards()
 	var hero_tex: Texture2D = _lookup_portrait(_hero_id)
 	if hero_tex != null:
 		_hero_portrait.texture = hero_tex
+		_hero_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_hero_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		_hero_monogram.visible = false
 	else:
 		_hero_monogram.visible = true

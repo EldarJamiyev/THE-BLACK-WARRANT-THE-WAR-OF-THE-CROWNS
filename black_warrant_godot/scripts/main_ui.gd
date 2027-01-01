@@ -62,6 +62,9 @@ var _confirm_modal: Control = null
 var _system_state_views: Control = null
 var _scheme_workspace: Control = null
 var _reckoning_ledger: Control = null
+var _wave13_coord: RefCounted = null
+var _wave13_quick_bar: PanelContainer = null
+var _council_user_hidden: bool = false
 var _automated_run: bool = false
 var _last_duel_spec: Dictionary = {}
 var _duel_return_to_keep: bool = false
@@ -316,6 +319,7 @@ func _sync_world_labels_visibility() -> void:
 	if labels_layer != null:
 		var in_duel: bool = (duel_3d != null and duel_3d.visible)
 		labels_layer.visible = campaign_hud.visible and not modal_backdrop.visible and not keep_hud.visible and not battle_hud.visible and not title_screen.visible and not in_duel
+	_sync_wave13_chrome_visibility()
 
 func _set_post_fx_preset(preset_name: String) -> void:
 	if cinematic_post_fx != null and is_instance_valid(cinematic_post_fx) and cinematic_post_fx.has_method("set_scene_preset"):
@@ -330,6 +334,8 @@ func _enter_campaign() -> void:
 	world_3d.title_orbit_mode = false
 	world_3d.focus_settlement(CampaignState.player_location_id, false)
 	AudioManager.play_mood("campaign")
+	_ensure_wave13_coordinator()
+	_refresh_wave13_live_data()
 	_sync_world_labels_visibility()
 
 func _on_nav_selected(tab_id: String) -> void:
@@ -913,34 +919,47 @@ func _instantiate_wave13_ui() -> void:
 		_alert_medallions = alerts_scr.new() as Control
 		_alert_medallions.visible = false
 		_alert_medallions.set_anchors_preset(Control.PRESET_TOP_LEFT)
-		_alert_medallions.position = Vector2(16, 60)
+		_alert_medallions.position = Vector2(82, 58)
+		_alert_medallions.connect("alert_clicked", Callable(self, "_on_wave13_alert_clicked"))
 		add_child(_alert_medallions)
+	_build_wave13_quick_bar()
 	var chron_scr: GDScript = _try_load_script("res://ui/hud/chronicle_feed_drawer.gd")
 	if chron_scr != null:
 		_chronicle_drawer = chron_scr.new() as Control
 		_chronicle_drawer.visible = false
+		_anchor_panel(_chronicle_drawer, 1.0, 1.0, 0.0, 0.0, -496.0, -16.0, 102.0, 500.0)
 		add_child(_chronicle_drawer)
 	var qa_scr: GDScript = _try_load_script("res://ui/qa/ui_state_tester_bar.gd")
 	if qa_scr != null:
 		_ui_state_tester = qa_scr.new() as Control
 		_ui_state_tester.visible = false
+		_anchor_panel(_ui_state_tester, 0.5, 0.5, 0.0, 0.0, -520.0, 520.0, 100.0, 148.0)
+		_ui_state_tester.connect("state_requested", Callable(self, "_on_wave13_state_requested"))
 		add_child(_ui_state_tester)
 	var c_scr: GDScript = _try_load_script("res://ui/screens/council_court_drawer.gd")
 	if c_scr != null:
 		_council_drawer = c_scr.new() as Control
 		_council_drawer.visible = false
-		_council_drawer.connect("close_requested", Callable(self, "_hide_wave13_panel").bind(_council_drawer))
+		_anchor_panel(_council_drawer, 1.0, 1.0, 0.0, 1.0, -476.0, -12.0, 138.0, -108.0)
+		_council_drawer.connect("close_requested", Callable(self, "_on_council_drawer_closed"))
+		_council_drawer.connect("inspect_character", Callable(self, "_open_character_dossier_by_id"))
+		_council_drawer.connect("dossier_book_requested", Callable(self, "_open_character_dossier_by_id"))
+		_council_drawer.connect("task_changed", Callable(self, "_on_council_task_changed"))
 		add_child(_council_drawer)
 	var rec_scr: GDScript = _try_load_script("res://ui/screens/reckoning_ledger_ui.gd")
 	if rec_scr != null:
 		_reckoning_ledger = rec_scr.new() as Control
 		_reckoning_ledger.visible = false
+		_anchor_panel(_reckoning_ledger, 0.12, 0.88, 0.14, 0.84, 0.0, 0.0, 0.0, 0.0)
 		_reckoning_ledger.connect("close_requested", Callable(self, "_hide_wave13_panel").bind(_reckoning_ledger))
+		_reckoning_ledger.connect("verify_in_scheme", Callable(self, "_on_reckoning_verify_in_scheme"))
+		_reckoning_ledger.connect("open_archive_requested", Callable(self, "_on_reckoning_open_archive"))
 		add_child(_reckoning_ledger)
 	var sch_scr: GDScript = _try_load_script("res://ui/screens/scheme_workspace_ui.gd")
 	if sch_scr != null:
 		_scheme_workspace = sch_scr.new() as Control
 		_scheme_workspace.visible = false
+		_anchor_panel(_scheme_workspace, 1.0, 1.0, 0.0, 0.0, -456.0, -14.0, 102.0, 560.0)
 		if _scheme_workspace.has_signal("close_requested"):
 			_scheme_workspace.connect("close_requested", Callable(self, "_hide_wave13_panel").bind(_scheme_workspace))
 		add_child(_scheme_workspace)
@@ -948,21 +967,258 @@ func _instantiate_wave13_ui() -> void:
 	if gs_scr != null:
 		_grand_sim_drawer = gs_scr.new() as Control
 		_grand_sim_drawer.visible = false
+		_anchor_panel(_grand_sim_drawer, 0.10, 0.90, 0.12, 0.86, 0.0, 0.0, 0.0, 0.0)
+		if _grand_sim_drawer.has_signal("map_mode_changed"):
+			_grand_sim_drawer.connect("map_mode_changed", Callable(self, "_on_grand_sim_map_mode"))
 		add_child(_grand_sim_drawer)
 	var conf_scr: GDScript = _try_load_script("res://ui/screens/blocking_confirm_modal.gd")
 	if conf_scr != null:
 		_confirm_modal = conf_scr.new() as Control
 		_confirm_modal.visible = false
+		_confirm_modal.set_anchors_preset(Control.PRESET_FULL_RECT)
 		add_child(_confirm_modal)
 	var sys_scr: GDScript = _try_load_script("res://ui/screens/system_state_views.gd")
 	if sys_scr != null:
 		_system_state_views = sys_scr.new() as Control
 		_system_state_views.visible = false
+		_system_state_views.set_anchors_preset(Control.PRESET_FULL_RECT)
+		_system_state_views.connect("reset_filters_requested", Callable(self, "_on_system_view_reset"))
+		_system_state_views.connect("retry_requested", Callable(self, "_on_system_view_reset"))
+		_system_state_views.connect("return_safe_requested", Callable(self, "_on_system_view_reset"))
 		add_child(_system_state_views)
+	if not CampaignState.state_changed.is_connected(Callable(self, "_refresh_wave13_live_data")):
+		CampaignState.state_changed.connect(Callable(self, "_refresh_wave13_live_data"))
 	var vp: Viewport = get_viewport()
 	if vp != null and not vp.size_changed.is_connected(Callable(self, "_apply_wave13_viewport_budget")):
 		vp.size_changed.connect(Callable(self, "_apply_wave13_viewport_budget"))
 	_apply_wave13_viewport_budget()
+
+func _anchor_panel(c: Control, al: float, ar: float, at: float, ab: float, ol: float, or_: float, ot: float, ob: float) -> void:
+	c.anchor_left = al; c.anchor_right = ar; c.anchor_top = at; c.anchor_bottom = ab
+	c.offset_left = ol; c.offset_right = or_; c.offset_top = ot; c.offset_bottom = ob
+
+func _build_wave13_quick_bar() -> void:
+	var bar: PanelContainer = PanelContainer.new()
+	bar.name = "Wave13QuickBar"
+	var sb: StyleBoxFlat = StyleBoxFlat.new()
+	sb.bg_color = Color(0.08, 0.09, 0.11, 0.92)
+	sb.border_color = UITokens.BRASS_MUTED
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(4)
+	sb.set_content_margin_all(4)
+	bar.add_theme_stylebox_override("panel", sb)
+	_anchor_panel(bar, 1.0, 1.0, 0.0, 0.0, -560.0, -12.0, 98.0, 132.0)
+	var row: HBoxContainer = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 5)
+	bar.add_child(row)
+	for spec: Array in [
+		["Council", "council"], ["Schemes", "scheme"], ["Reckoning", "reckoning"],
+		["Dynasty 16", "dynasty"], ["Chronicle", "chronicle"], ["F9 States", "f9"]
+	]:
+		var b: Button = Button.new()
+		b.text = str(spec[0])
+		b.custom_minimum_size = Vector2(0, 26)
+		b.add_theme_font_size_override("font_size", 11)
+		b.add_theme_color_override("font_color", UITokens.IVORY)
+		var bsb: StyleBoxFlat = StyleBoxFlat.new()
+		bsb.bg_color = Color(0.14, 0.13, 0.12, 0.95)
+		bsb.border_color = UITokens.BRASS_MUTED
+		bsb.set_border_width_all(1)
+		bsb.set_corner_radius_all(3)
+		b.add_theme_stylebox_override("normal", bsb)
+		var action_id: String = str(spec[1])
+		b.pressed.connect(Callable(self, "_on_wave13_quick_pressed").bind(action_id))
+		row.add_child(b)
+	bar.visible = false
+	_wave13_quick_bar = bar
+	add_child(bar)
+
+func _ensure_wave13_coordinator() -> void:
+	if _wave13_coord != null:
+		return
+	var coord_scr: GDScript = _try_load_script("res://src/grand_sim/grand_sim_coordinator.gd")
+	if coord_scr == null:
+		return
+	_wave13_coord = coord_scr.new() as RefCounted
+	if _wave13_coord.has_method("initialize_world"):
+		_wave13_coord.call("initialize_world", Vault.polities, Vault.settlements, Vault.characters)
+	if _grand_sim_drawer != null and _grand_sim_drawer.has_method("bind_coordinator"):
+		_grand_sim_drawer.call("bind_coordinator", _wave13_coord)
+	if _scheme_workspace != null and _scheme_workspace.has_method("bind_sim"):
+		var ssim: Variant = _wave13_coord.get("schemes_sim")
+		if ssim is RefCounted:
+			_scheme_workspace.call("bind_sim", ssim as RefCounted)
+
+func _refresh_wave13_live_data() -> void:
+	if _alert_medallions != null and _alert_medallions.has_method("set_alerts"):
+		var alerts: Array[Dictionary] = [
+			{"id": "council_tasks", "label": "Council · 6 Seats", "severity": "brass", "target_tab": "council", "target_id": "chancellor"},
+			{"id": "winter_stores", "label": "Stores %dt" % CampaignState.winter_grain_t, "severity": "crimson" if CampaignState.winter_grain_t < 900 else "emerald", "target_tab": "keep_dossier", "target_id": "blackthorne_keep"},
+			{"id": "electors_open", "label": "Electors %d/7" % CampaignState.electors_pledged, "severity": "brass", "target_tab": "crowns", "target_id": "electors"},
+			{"id": "grand_sim", "label": "16-Sys Realm", "severity": "emerald", "target_tab": "dynasty", "target_id": "eldar_garamov"}
+		]
+		_alert_medallions.call("set_alerts", alerts)
+	if _chronicle_drawer != null and _chronicle_drawer.has_method("set_entries"):
+		_chronicle_drawer.call("set_entries", CampaignState.chronicle)
+	if _council_drawer != null and _council_drawer.has_method("refresh_from_state"):
+		_council_drawer.call("refresh_from_state")
+	if _reckoning_ledger != null and _reckoning_ledger.has_method("refresh"):
+		_reckoning_ledger.call("refresh")
+
+func _sync_wave13_chrome_visibility() -> void:
+	var in_duel: bool = (duel_3d != null and duel_3d.visible)
+	var on_war_table: bool = campaign_hud.visible and not title_screen.visible and not keep_hud.visible and not battle_hud.visible and not in_duel
+	var show_chrome: bool = on_war_table and not modal_backdrop.visible
+	if _alert_medallions != null:
+		_alert_medallions.visible = show_chrome
+	if _wave13_quick_bar != null:
+		_wave13_quick_bar.visible = show_chrome
+	if _council_drawer != null:
+		var vp: Viewport = get_viewport()
+		var wide_enough: bool = vp == null or vp.get_visible_rect().size.x >= 1440.0
+		if show_chrome and wide_enough and not _council_user_hidden and not _is_any_side_wave13_open():
+			_council_drawer.visible = true
+		elif not show_chrome:
+			_council_drawer.visible = false
+	if not on_war_table:
+		for p: Control in [_chronicle_drawer, _reckoning_ledger, _scheme_workspace, _grand_sim_drawer, _ui_state_tester]:
+			if p != null:
+				p.visible = false
+
+func _is_any_side_wave13_open() -> bool:
+	return (_scheme_workspace != null and _scheme_workspace.visible) or (_chronicle_drawer != null and _chronicle_drawer.visible) or (_grand_sim_drawer != null and _grand_sim_drawer.visible) or (_reckoning_ledger != null and _reckoning_ledger.visible)
+
+func _on_council_drawer_closed() -> void:
+	_council_user_hidden = true
+	if _council_drawer != null:
+		_council_drawer.visible = false
+
+func _on_council_task_changed(seat_id: String, task_id: String) -> void:
+	_ensure_wave13_coordinator()
+	if _wave13_coord != null:
+		var psim: Variant = _wave13_coord.get("politics_sim")
+		if psim is RefCounted and (psim as RefCounted).has_method("set_council_task"):
+			(psim as RefCounted).call("set_council_task", "garamov_domain", seat_id, task_id, "blackthorne_keep")
+	if toast != null:
+		toast.show_toast("COUNCIL ORDER", "%s assigned: %s" % [seat_id.capitalize(), task_id.replace("_", " ").capitalize()])
+
+func _on_wave13_alert_clicked(target_tab: String, _target_id: String) -> void:
+	match target_tab:
+		"council": _on_wave13_quick_pressed("council")
+		"dynasty": _on_wave13_quick_pressed("dynasty")
+		"keep_dossier": _open_keep_fortification_dossier(false)
+		"crowns": _open_domain_screen(true)
+		_: _on_wave13_quick_pressed("dynasty")
+
+func _on_wave13_quick_pressed(action_id: String) -> void:
+	_ensure_wave13_coordinator()
+	match action_id:
+		"council":
+			if _council_drawer != null:
+				var want: bool = not _council_drawer.visible
+				_hide_secondary_wave13_drawers()
+				_council_user_hidden = not want
+				_council_drawer.visible = want
+				if want and _council_drawer.has_method("refresh_from_state"):
+					_council_drawer.call("refresh_from_state")
+		"scheme":
+			if _scheme_workspace != null:
+				var want_s: bool = not _scheme_workspace.visible
+				_hide_secondary_wave13_drawers()
+				if _council_drawer != null: _council_drawer.visible = false
+				_scheme_workspace.visible = want_s
+				if want_s and _scheme_workspace.has_method("refresh"):
+					_scheme_workspace.call("set_target", "darian_garamov", "eldar_garamov")
+					_scheme_workspace.call("refresh")
+		"reckoning":
+			if _reckoning_ledger != null:
+				var want_r: bool = not _reckoning_ledger.visible
+				_hide_secondary_wave13_drawers()
+				_reckoning_ledger.visible = want_r
+				if want_r and _reckoning_ledger.has_method("refresh"):
+					_reckoning_ledger.call("refresh")
+		"dynasty":
+			if _grand_sim_drawer != null:
+				var want_g: bool = not _grand_sim_drawer.visible
+				_hide_secondary_wave13_drawers()
+				_grand_sim_drawer.visible = want_g
+				if want_g and _grand_sim_drawer.has_method("refresh"):
+					_grand_sim_drawer.call("refresh")
+		"chronicle":
+			if _chronicle_drawer != null:
+				var want_c: bool = not _chronicle_drawer.visible
+				_hide_secondary_wave13_drawers()
+				if _council_drawer != null: _council_drawer.visible = false
+				_chronicle_drawer.visible = want_c
+				if want_c and _chronicle_drawer.has_method("set_entries"):
+					_chronicle_drawer.call("set_entries", CampaignState.chronicle)
+		"f9":
+			if _ui_state_tester != null and _ui_state_tester.has_method("toggle_bar"):
+				_ui_state_tester.call("toggle_bar")
+
+func _hide_secondary_wave13_drawers() -> void:
+	for p: Control in [_chronicle_drawer, _reckoning_ledger, _scheme_workspace, _grand_sim_drawer]:
+		if p != null:
+			p.visible = false
+	if _system_state_views != null and _system_state_views.has_method("hide_all"):
+		_system_state_views.call("hide_all")
+		_system_state_views.visible = false
+
+func _on_wave13_state_requested(state_id: String) -> void:
+	_ensure_wave13_coordinator()
+	if _ui_state_machine != null:
+		_ui_state_machine.call("transition_to", state_id)
+	if _ui_state_tester != null and _ui_state_tester.has_method("set_active_state"):
+		_ui_state_tester.call("set_active_state", state_id)
+	_hide_secondary_wave13_drawers()
+	if _confirm_modal != null and _confirm_modal.has_method("close_modal"):
+		_confirm_modal.call("close_modal")
+	match state_id:
+		"realm":
+			_council_user_hidden = false
+			_sync_wave13_chrome_visibility()
+		"character": _open_character_dossier_by_id("eldar_garamov")
+		"council": _on_wave13_quick_pressed("council")
+		"scheme": _on_wave13_quick_pressed("scheme")
+		"dynasty": _on_wave13_quick_pressed("dynasty")
+		"event": _open_domain_screen(false)
+		"war": _open_keep_fortification_dossier(false)
+		"confirm":
+			if _confirm_modal != null and _confirm_modal.has_method("open_confirm"):
+				_confirm_modal.visible = true
+				_confirm_modal.call("open_confirm", {"action_id": "qa_war_confirm", "title": "DECLARE WAR CONFIRMATION", "summary": "Confirm mobilization against frontier forces? Cancel is focused first.", "deltas": {"SM": -450, "Grain": -80, "Prestige": 25}})
+		"loading":
+			if _system_state_views != null:
+				_system_state_views.visible = true
+				_system_state_views.call("show_loading", "Synchronizing 13 polities & 148 dossiers...")
+		"empty":
+			if _system_state_views != null:
+				_system_state_views.visible = true
+				_system_state_views.call("show_empty", "NO MATCHING RECORDS", "Zero records match current filter. Reset to restore all canonical entries.")
+		"error":
+			if _system_state_views != null:
+				_system_state_views.visible = true
+				_system_state_views.call("show_error", "UI-SYNC-PREVIEW", "Recoverable state preview — last valid War Table snapshot preserved.")
+
+func _on_system_view_reset() -> void:
+	if _system_state_views != null:
+		_system_state_views.call("hide_all")
+		_system_state_views.visible = false
+	if _ui_state_machine != null:
+		_ui_state_machine.call("recover_to_safe_state")
+
+func _on_reckoning_verify_in_scheme(_topic: String) -> void:
+	_on_wave13_quick_pressed("scheme")
+
+func _on_reckoning_open_archive(_query: String) -> void:
+	_open_archive_screen()
+
+func _on_grand_sim_map_mode(mode_id: String) -> void:
+	if world_3d != null and world_3d.has_method("set_lens"):
+		var lens_map: Dictionary = {"realms": "political", "de_jure": "political", "cultures": "parchment", "faiths": "parchment", "development": "terrain", "control_opinion": "terrain", "wars_diplomacy": "political", "plagues_danger": "winter"}
+		world_3d.set_lens(str(lens_map.get(mode_id, "terrain")))
+	if toast != null:
+		toast.show_toast("MAP MODE", "Active overlay: %s" % mode_id.replace("_", " ").capitalize())
 
 func _hide_wave13_panel(panel: Control) -> void:
 	if panel != null:
