@@ -1,5 +1,5 @@
 extends Node
-## Vault — Clean Crown-Jewels Loader for Characters, Locations, 1,138 Story Cards, 40 Songs & 240+ Artworks.
+## Vault — Clean Crown-Jewels Loader for 139 runtime characters, 1,144 Archive records, 120 locations, 40 songs & 240+ artworks.
 
 var repo_root: String = ""
 var characters: Array = []
