@@ -1,6 +1,6 @@
 # Complete Ensemble Character Journeys — The Black Warrant
 
-**Status:** Canon-bounded journeys for the current 139-character cognitive registry (127 canonical characters plus 12 regional leaders), with 141 literary/journey entries including the separate Vane Garamov and Evelyne Marcell records. This document turns existing identities, public positions, recorded fears, red lines, rivalries, political goals and voice profiles into individual dramatic journeys. It does not manufacture missing childhoods, family relationships, secret crimes, deaths or campaign outcomes. Journey sequences are development mandates until written, continuity-checked and entered into the appropriate source.
+**Status:** Canon-bounded journeys for the current 148-character cognitive registry (136 canonical characters plus 12 regional leaders), with 150 literary/journey entries including the separate Vane Garamov and Evelyne Marcell records. This document turns existing identities, public positions, recorded fears, red lines, rivalries, political goals and voice profiles into individual dramatic journeys. It does not manufacture missing childhoods, family relationships, secret crimes, deaths or campaign outcomes. Journey sequences are development mandates until written, continuity-checked and entered into the appropriate source.
 
 ## Expanded individual journey suite — 17 December 2026
 
@@ -10,13 +10,13 @@ The four-stage sequence retained in the original profile register is a minimum s
 
 ## 1. Coverage and narrative standard
 
-The current runtime population is **139 characters: 127 canonical character records plus 12 regional leaders**. The literary profile and journey registries each contain **141 entries**, including Vane Garamov's and Evelyne Marcell's separate records. The current authoritative viewpoint register contains **27 completed files, 21 distinct viewpoint characters and 355,087 recorded words**. This is substantial coverage, not a claim that every NPC has a full viewpoint manuscript.
+The current runtime population is **148 characters: 136 canonical character records plus 12 regional leaders**. The literary profile and journey registries each contain **150 entries**, including Vane Garamov's and Evelyne Marcell's separate records. The current authoritative viewpoint register contains **27 completed files, 21 distinct viewpoint characters and 355,087 recorded words**. This is substantial coverage, not a claim that every NPC has a full viewpoint manuscript.
 
-The existing principal and major journeys remain in [Character Journey Expansion](./character-journey-expansion.md) and the linked [viewpoint chapters](./chapters/README.md). The 82 additional profile journeys below close the previous runtime-literary coverage gap. The current coverage tests check all 139 canonical and regional IDs against the literary profile registry; supplemental records remain separately identified.
+The existing principal and major journeys remain in [Character Journey Expansion](./character-journey-expansion.md) and the linked [viewpoint chapters](./chapters/README.md). The 82 additional profile journeys below close the previous runtime-literary coverage gap. The current coverage tests check all 148 canonical and regional IDs against the literary profile registry; supplemental records remain separately identified.
 
 A character is not complete because the registry provides a name, role, goal and voice. Each must be shown in ordinary life; under pressure; making a consequential choice; living with the result; and responding differently in a later scene. The arc may be growth, deterioration, compromise, repair, hardening, refusal to change or deeper commitment. No character is required to become morally better merely to appear complex.
 
-## 2. Individual journey records across the 139-character cognitive registry
+## 2. Individual journey records across the 148-character cognitive registry
 
 The following entries use the existing canonical character data, regional leader registry and VOICE_PROFILES. Public positions, goals, fears, rivalries and boundaries are sourced from those records; the journey sequence is authoring direction, not evidence that the described future has already occurred.
 
@@ -2599,3 +2599,38 @@ The current runtime roster now includes three additional independent common-born
 Elenora's existing journey is supplemented by a maternal-control arc. She genuinely loves Edric and will not betray his hereditary claim. Her protection can nevertheless become gatekeeping when she chooses which advisers reach him. The story tests whether she can restore his independent access to counsel without abandoning her own political argument. No Last Testament ruling, Elector vote, Church endorsement or succession outcome is predetermined.
 
 **Coverage boundary:** This volume adds three profiles and one deeper journey for an existing character. It does not create four full-length viewpoint manuscripts or claim that the new characters have already completed campaign arcs.
+
+
+
+## House Garamov — Nine additional sibling journeys
+
+These nine sibling journeys extend the established Serella–Eldar–Toğrul household into a twelve-child family without changing the Day-1 historical boundary. Their memories, competence, mistakes and independent decisions are not interchangeable. The full binding register is the document “The Twelve of House Garamov” in the docs folder; its six staged council events are implemented in the Godot family-campaign module.
+
+### Banu Garamov — The Snow Shield
+**Independent aim:** Make civilian evacuation, shelter and recovery plans work for people who cannot move at a soldier's pace. **Pressure:** Her protective instinct can become paternalism; she must ask before deciding for a household. **Relational collision:** Damir's readiness rules may prevent improvisation, while her rescue methods may bypass legitimate safeguards. **Journey:** From frightened older sister at Frostgate to a respected organizer who can preserve both safety and civilian choice. **Player-facing test:** The Thirty-One Watches and the Iron Abacus evacuation assumptions.
+
+### Gunay Garamov — The Iron Abacus
+**Independent aim:** Make operational decisions honest about routes, load, weather, reserve days, medical transport and the distribution of risk. **Pressure:** A correct model can still make an unjust choice; incomplete data and access barriers must remain visible. **Relational collision:** Eldar demands lawful human consequences; Toğrul carries a debt she will not accept as the price of her agency. Her permanent Frostgate spinal injury and wheelchair are material facts, not her defining personality. **Journey:** From a child who counted supplies to an analyst who publishes uncertainty and forces a House to account for the people hidden by averages. **Player-facing test:** The Iron Abacus winter plan.
+
+### Damir Garamov — The Iron Fist
+**Independent aim:** Prevent avoidable failure at gates, walls, watch rotations and supply handovers. **Pressure:** Procedure can become a refuge from judgement, and a missing register does not prove a crime. **Relational collision:** Banu values rapid rescue; Rashad knows the informal routes an official report misses. **Journey:** From a twelve-year-old who associates disorder with loss to an inspector who learns to distinguish system failure, negligence and deliberate wrongdoing. **Player-facing test:** The Closed Gate inquiry.
+
+### Zarifa Garamov — The Silver Viper
+**Independent aim:** Secure fair, enforceable terms for foreign credit, grain, freight and commercial intelligence while protecting the Domain's independence. **Pressure:** A profitable deal can transfer delay and hunger to households with no bargaining power; a rejected deal can also make real supplies disappear. **Relational collision:** Nargiz demands relief access, while Farid's social promises sometimes outrun authenticated terms. **Journey:** From a child who watched adults lose control over the price of necessities to a broker who can say no to a lucrative but dishonest timetable. **Player-facing test:** The Silver Winter contract.
+
+### Rashad Garamov — Mad Rashad
+**Independent aim:** Find out what is moving through streets, docks, debt networks and unregistered routes before official ledgers catch up. **Pressure:** Sources lie for reasons that may be sympathetic, selfish or dangerous; every favour can become a debt. **Relational collision:** Damir wants auditable procedure, while Rashad distrusts a system that treats its blind spots as proof of criminal intent. **Journey:** From a nine-year-old who bartered for control during displacement to an intermediary who learns that access is not omniscience and suspicion is not evidence. **Player-facing test:** The Closed Gate.
+
+### Nargiz Garamov — The Winter Mother
+**Independent aim:** Turn civil relief, shelter, sanitation and household referrals into delivery that people can actually reach. **Pressure:** Compassion without stores, staff, hours and transport becomes a promise no office can keep. **Relational collision:** Zarifa's contracts prioritize solvency; Shabnam's medicine standards may delay supply until a batch is verified. **Journey:** From an eight-year-old who remembered who had eaten to a welfare advocate who measures an order by the household that receives it. **Player-facing test:** The Silver Winter and the Cup Left Untouched.
+
+### Shabnam Garamov — The White Glove
+**Independent aim:** Protect the integrity of medicines and evidence through careful handling, batch comparison and chain of custody. **Pressure:** A suspicious seal is not proof of poisoning; delayed certainty can itself leave people exposed. **Relational collision:** Nargiz worries about access to care; Shabnam insists that unsafe treatment is not care. Mistress Elowen retains clinical authority. **Journey:** From a seven-year-old who noticed labels and seals to an apothecary who can preserve evidence without becoming an assassin or a substitute physician. **Player-facing test:** The Cup Left Untouched.
+
+### Farid Garamov — The Northern Wind
+**Independent aim:** Open doors at foreign courts and maritime counting houses that a formal delegation may not reach. **Pressure:** An invitation is not an agreement; charm must never become coercion, and access cannot substitute for law. **Relational collision:** Serella asks what is documented; Gamar asks whether the route can deliver the promise; Eveline retains the principal envoy's authority. **Journey:** From a six-year-old embarrassed by dependence to an intermediary who learns to turn welcome into authenticated terms—or to admit that he cannot. Daniz's maritime-commercial concept is consolidated into Farid rather than creating another sibling. **Player-facing test:** The Northern Wind Returns.
+
+### Gamar Garamov — The Frontier Shadow
+**Independent aim:** Verify paths, find stranded travellers and carry warnings while there is still time to act. **Pressure:** Weather erases tracks, horses tire, and lone scouts can be wrong; a field report must state what was actually observed. **Relational collision:** Banu shares his rescue priorities; Farid's court assurances can sound more certain than a pass whose condition has changed. Torren Reed remains Master of Scouts. **Journey:** From a five-year-old with fragments of Frostgate to a field scout who can return with an incomplete but honest report. **Player-facing test:** The Thirty-One Watches route and shelter review.
+
+These nine journeys do not grant troops, office, sovereign succession, Electoral influence or automatic success. Their conflicts remain family conflicts: they can be repaired through ordinary meals, small practical acts, humour, apology and the right to refuse one another.

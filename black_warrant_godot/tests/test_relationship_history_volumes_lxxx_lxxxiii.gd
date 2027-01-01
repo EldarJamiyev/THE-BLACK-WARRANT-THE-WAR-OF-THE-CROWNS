@@ -35,8 +35,8 @@ func _card(record_id: String) -> Dictionary:
 	return {}
 
 func test_four_volumes_add_only_four_historical_archive_cards_and_no_characters() -> void:
-	assert_eq(Vault.characters.size(), 139, "The relationship expansion must reuse the existing character registry.")
-	assert_eq(Vault.story_cards.size(), 1144, "Four read-only Archive records extend the cumulative Archive to 1,144.")
+	assert_eq(Vault.characters.size(), 148, "The relationship expansion must reuse the existing character registry.")
+	assert_eq(Vault.story_cards.size(), 1154, "Four read-only Archive records extend the cumulative Archive to 1,144.")
 	for record_id_v: Variant in EXPECTED_RECORDS.keys():
 		var record_id: String = str(record_id_v)
 		var card: Dictionary = _card(record_id)
@@ -104,8 +104,8 @@ func test_public_archive_and_runtime_preserve_privacy_and_campaign_boundary() ->
 	var unsent: Dictionary = _card("ext_1110")
 	assert_true(str(unsent.get("entry", "")).contains("undispatched"))
 	assert_false(str(unsent.get("entry", "")).contains("received or accepted"))
-	assert_eq(Vault.characters.size(), 139)
-	assert_eq(Vault.story_cards.size(), 1144)
+	assert_eq(Vault.characters.size(), 148)
+	assert_eq(Vault.story_cards.size(), 1154)
 	var celeste: Dictionary = Vault.characters_by_id["sister_celeste_morn"] as Dictionary
 	var solon: Dictionary = Vault.characters_by_id["arch_prelate_solon"] as Dictionary
 	assert_false(str(celeste.get("biography", "")).strip_edges().is_empty())

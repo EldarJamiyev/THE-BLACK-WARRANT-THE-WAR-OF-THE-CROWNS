@@ -149,7 +149,7 @@ Cassian must not become a copy of Littlefinger or Varys. His distinctiveness com
 
 ### Fixed identity
 
-Toğrul is the youngest of Roderan and Elira’s three children: Serella is four years older than Eldar, and Toğrul is four years younger than Eldar. He is twenty-eight on Campaign Day 1. He is Eldar’s younger full brother and the House’s personal front-line champion. His official individual portrait is the existing Toğrul Garamov — The Black Thorn JPG in `assets/art/characters/`.
+Toğrul is the sixth-born of Roderan and Elira’s twelve children: Serella is four years older than Eldar, and Toğrul is four years younger than Eldar. He is twenty-eight on Campaign Day 1. He is Eldar’s younger full brother and the House’s personal front-line champion. His official individual portrait is the existing Toğrul Garamov — The Black Thorn JPG in `assets/art/characters/`.
 
 He is approximately 204 cm and 124 kg, with an unusually large, heavily muscled but athletic human build. His physical strengths are specialist strengths: close assault, armoured combat, polehammer and poleaxe work, grappling, weapon retention and front-line fieldcraft. His size creates practical costs in armour, tack, food, recovery and difficult terrain. He is powerful, not supernatural or invulnerable.
 
@@ -264,3 +264,8 @@ The Aldwin and Hadrik chapter expansions now add grounded scenes about memory, i
 A major scene in this circle should include at least one private, one institutional and one relational fact. For example, an argument about a record may reveal the speaker's fear of being forgotten, the lawful authority of the Register and the change in trust between cousins. The scene should not merely re-state the record.
 
 Keep the sealed Cassian inquiry boundaries exact. Day 1 household members do not acquire confidential debt information by intuition. Private judgement does not create public knowledge. The Lost Brotherhood remains distinct from the Black Banner. No protected household member or sworn Bannerman receives an invented betrayal arc.
+
+
+## The twelve-child household register
+
+The binding birth order at Campaign Day 1 is Serella, Eldar, Banu, Gunay, Damir, Toğrul, Zarifa, Rashad, Nargiz, Shabnam, Farid and Gamar. The old three-child assumption is superseded. Each sibling has a distinct adult remit and an individual Frostgate memory; none inherits an office or Eldar's sovereignty. See [the full twelve-sibling register](../../docs/GARAMOV_TWELVE_SIBLINGS.md).

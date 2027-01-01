@@ -66,7 +66,7 @@ func _build_columns() -> void:
 	var filt_hb := HBoxContainer.new()
 	filt_hb.add_theme_constant_override("separation", 4)
 	col_l.add_child(filt_hb)
-	for fspec: Array in [["All", "all"], ["Garamov", "garamov_domain"], ["Valedorn", "valedorn"], ["Foreign", "foreign"]]:
+	for fspec: Array in [["All", "all"], ["Family", "garamov_family"], ["Garamov", "garamov_domain"], ["Valedorn", "valedorn"], ["Foreign", "foreign"]]:
 		var fb := Button.new()
 		fb.text = str(fspec[0])
 		fb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -383,7 +383,9 @@ func _populate_list(query: String) -> void:
 		var cname: String = str(ch.get("name", ""))
 		var pid: String = str(ch.get("polityId", ""))
 		var role: String = str(ch.get("role", "")).replace("_", " ").capitalize()
-		if _active_filter == "garamov_domain" and pid != "garamov_domain":
+		if _active_filter == "garamov_family" and str(ch.get("familyId", "")) != "roderan_elira_children":
+			continue
+		elif _active_filter == "garamov_domain" and pid != "garamov_domain":
 			continue
 		elif _active_filter == "valedorn" and pid != "valedorn":
 			continue

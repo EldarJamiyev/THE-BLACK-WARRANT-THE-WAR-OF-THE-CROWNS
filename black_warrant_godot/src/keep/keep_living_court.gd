@@ -109,6 +109,10 @@ func configure_court_routines(npcs: Array, brazier_positions: Array[Vector3]) ->
 	_pair_npcs("alistair_penrose", "odran_voss", &"grain_ledgers")
 	_pair_npcs("cedric_ravenshield", "kael_draven", &"border_maps")
 	_pair_npcs("mistress_elowen", "serella_garamov", &"hearth_counsel")
+	_pair_npcs("gunay_garamov", "togrul_garamov", &"frostgate_memory")
+	_pair_npcs("banu_garamov", "damir_garamov", &"frontier_safety")
+	_pair_npcs("zarifa_garamov", "nargiz_garamov", &"winter_contracts")
+	_pair_npcs("nargiz_garamov", "shabnam_garamov", &"medical_relief")
 	var hadrik: Node3D = _npcs_by_id.get("hadrik_stonehand") as Node3D
 	if hadrik != null and hadrik.has_method("set_activity_routine"):
 		hadrik.call("set_activity_routine", &"armory_inspect", Vector3(6.05, 1.05, -0.78))

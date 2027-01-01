@@ -34,7 +34,7 @@ Roderan Garamov was Vane’s son and Eldar’s father. He was common-born and ro
 
 Elira Garamov was common-born, worked in field medical support and supply/casualty records, and was known as **The Keeper of the Field Names**. She was seized as a hostage when Roderan was executed and later killed in loyalist custody when Eldar was twenty-seven. She was never a Duchess.
 
-The family order remains Serella, Eldar, Toğrul. Serella is four years older than Eldar; Toğrul is four years younger. Vane remains Eldar’s paternal grandfather and a living family elder at Campaign Day 1. His two recorded lessons at Eldar ages nine and fourteen remain unchanged.
+The family order is Serella (36), Eldar (32), Banu (31), Gunay (30), Damir (29), Toğrul (28), Zarifa (27), Rashad (26), Nargiz (25), Shabnam (24), Farid (23) and Gamar (22) at Campaign Day 1. Serella is four years older than Eldar; Toğrul is four years younger and sixth-born. At Frostgate, when Eldar was fifteen, the siblings were nineteen, fifteen, fourteen, thirteen, twelve, eleven, ten, nine, eight, seven, six and five. Gunay, thirteen, sustained a permanent spinal injury while protecting Toğrul. Vane remains Eldar’s paternal grandfather and a living family elder at Campaign Day 1. His two recorded lessons at Eldar ages nine and fourteen remain unchanged.
 
 ## 6. Eldar’s restoration and the Second Compact
 
@@ -65,3 +65,7 @@ Do not invent the missing genealogy, convert relative phases into a dated regnal
 - [Eldar Garamov — Binding Canon](../ELDAR_GARAMOV_CANON.md)
 - [Vane Garamov — Canonical Historical Biography](./VANE_GARAMOV_EVIDENCE_LEDGER.md)
 - [Biographical Canon Ledger](./ELDAR_GARAMOV_BIOGRAPHY_CANON_LEDGER.md)
+
+## 8. The twelve siblings as a household
+
+The former three-child model is replaced by the twelve-child register in [The Twelve of House Garamov](./GARAMOV_TWELVE_SIBLINGS.md). The siblings do not share one memory of Frostgate: each was a different age and carried a different task and understanding. Their parentage is Roderan and Elira; the genealogy above Vane remains unresolved. The expansion creates no hereditary dukedom, army or transferred office.
