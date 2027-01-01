@@ -126,7 +126,14 @@ static func get_profile_for_tier(tier: int) -> Dictionary:
 				"dof": false,
 				"particle_ratio": 0.40,
 				"shadow_tier": 0,
-				"fog_tier": 0
+				"fog_tier": 0,
+				"water_reflections": 0,
+				"soft_shadow_mode": 0,
+				"ao_mode": 0,
+				"volumetric_mode": 0,
+				"motion_blur_mode": 0,
+				"color_grade_preset": 0,
+				"sss_q": RenderingServer.SUB_SURFACE_SCATTERING_QUALITY_LOW
 			}
 		TIER_MEDIUM:
 			return {
@@ -141,7 +148,7 @@ static func get_profile_for_tier(tier: int) -> Dictionary:
 				"dir_shadow_size": 2048,
 				"dir_shadow_splits": 3, # 3-split 2048px directional shadow atlas
 				"pos_shadow_size": 1024,
-				"soft_shadow_q": RenderingServer.SHADOW_QUALITY_SOFT_LOW,
+				"soft_shadow_q": RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM,
 				"ssao": false,
 				"ssao_q": RenderingServer.ENV_SSAO_QUALITY_VERY_LOW,
 				"ssil": false,
@@ -152,7 +159,14 @@ static func get_profile_for_tier(tier: int) -> Dictionary:
 				"dof": false,
 				"particle_ratio": 0.55,
 				"shadow_tier": 1,
-				"fog_tier": 0
+				"fog_tier": 0,
+				"water_reflections": 1,
+				"soft_shadow_mode": 1,
+				"ao_mode": 0,
+				"volumetric_mode": 1,
+				"motion_blur_mode": 1,
+				"color_grade_preset": 0,
+				"sss_q": RenderingServer.SUB_SURFACE_SCATTERING_QUALITY_LOW
 			}
 		TIER_HIGH:
 			return {
@@ -178,7 +192,14 @@ static func get_profile_for_tier(tier: int) -> Dictionary:
 				"dof": true,
 				"particle_ratio": 1.0,
 				"shadow_tier": 2,
-				"fog_tier": 1
+				"fog_tier": 1,
+				"water_reflections": 2,
+				"soft_shadow_mode": 2,
+				"ao_mode": 1,
+				"volumetric_mode": 2,
+				"motion_blur_mode": 1,
+				"color_grade_preset": 0,
+				"sss_q": RenderingServer.SUB_SURFACE_SCATTERING_QUALITY_MEDIUM
 			}
 		_:
 			return {
@@ -204,7 +225,14 @@ static func get_profile_for_tier(tier: int) -> Dictionary:
 				"dof": true,
 				"particle_ratio": 1.0,
 				"shadow_tier": 2,
-				"fog_tier": 2
+				"fog_tier": 2,
+				"water_reflections": 2,
+				"soft_shadow_mode": 3,
+				"ao_mode": 2,
+				"volumetric_mode": 2,
+				"motion_blur_mode": 1,
+				"color_grade_preset": 0,
+				"sss_q": RenderingServer.SUB_SURFACE_SCATTERING_QUALITY_HIGH
 			}
 
 ## Pure DRS step evaluator (unit-tested for hysteresis & bounds stability)
@@ -294,6 +322,12 @@ func apply_active_profile() -> void:
 		GameSettings.shadow_quality = clampi(int(prof.get("shadow_tier", 1)), 0, 2)
 		GameSettings.fog_quality = clampi(int(prof.get("fog_tier", 0)), 0, 2)
 		GameSettings.upscaler_mode = clampi(int(prof.get("default_upscaler", 1)), 0, 3)
+		GameSettings.water_reflections = clampi(int(prof.get("water_reflections", 1)), 0, 2)
+		GameSettings.soft_shadow_mode = clampi(int(prof.get("soft_shadow_mode", 1)), 0, 3)
+		GameSettings.ao_mode = clampi(int(prof.get("ao_mode", 0)), 0, 2)
+		GameSettings.volumetric_mode = clampi(int(prof.get("volumetric_mode", 1)), 0, 2)
+		GameSettings.motion_blur_mode = clampi(int(prof.get("motion_blur_mode", 1)), 0, 2)
+		GameSettings.color_grade_preset = clampi(int(prof.get("color_grade_preset", 0)), 0, 2)
 
 	# Protect HiDPI integrated GPUs (e.g. 2880x1800 Intel Arc) from bandwidth-crushing 4x MSAA / raymarched SSIL / VolFog / Glow / DoF
 	if not _automated_run and detected_tier <= TIER_MEDIUM and vp_sz.x >= 2560 and effective_tier >= TIER_HIGH:
@@ -384,15 +418,27 @@ func _apply_viewport_and_server(prof: Dictionary) -> void:
 
 	var dir_sz: int = int(prof["dir_shadow_size"])
 	var soft_q: RenderingServer.ShadowQuality = int(prof["soft_shadow_q"]) as RenderingServer.ShadowQuality
+	if GameSettings.graphics_preset != 0:
+		var sm_lut: Array[RenderingServer.ShadowQuality] = [
+			RenderingServer.SHADOW_QUALITY_SOFT_LOW,
+			RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM,
+			RenderingServer.SHADOW_QUALITY_SOFT_HIGH,
+			RenderingServer.SHADOW_QUALITY_SOFT_ULTRA
+		]
+		soft_q = sm_lut[clampi(GameSettings.soft_shadow_mode, 0, 3)]
 	RenderingServer.directional_shadow_atlas_set_size(dir_sz, true)
 	RenderingServer.directional_soft_shadow_filter_set_quality(soft_q)
 	RenderingServer.positional_soft_shadow_filter_set_quality(soft_q)
 
+	var ao_tier: int = int(prof.get("ao_mode", 0)) if GameSettings.graphics_preset == 0 else GameSettings.ao_mode
+	var ssao_half: bool = ao_tier < 2
 	var ssao_q: RenderingServer.EnvironmentSSAOQuality = int(prof["ssao_q"]) as RenderingServer.EnvironmentSSAOQuality
 	var ssil_q: RenderingServer.EnvironmentSSILQuality = int(prof["ssil_q"]) as RenderingServer.EnvironmentSSILQuality
-	RenderingServer.environment_set_ssao_quality(ssao_q, effective_tier <= TIER_HIGH, 0.5, 2, 50.0, 260.0)
+	RenderingServer.environment_set_ssao_quality(ssao_q, ssao_half, 0.5, 2, 50.0, 260.0)
 	RenderingServer.environment_set_ssil_quality(ssil_q, effective_tier <= TIER_HIGH, 0.5, 4, 50.0, 260.0)
 	RenderingServer.environment_set_volumetric_fog_filter_active(effective_tier >= TIER_HIGH)
+	var sss_q: RenderingServer.SubSurfaceScatteringQuality = int(prof.get("sss_q", RenderingServer.SUB_SURFACE_SCATTERING_QUALITY_LOW)) as RenderingServer.SubSurfaceScatteringQuality
+	RenderingServer.sub_surface_scattering_set_quality(sss_q)
 
 func _apply_to_scenes(prof: Dictionary) -> void:
 	var eff_prof: Dictionary = prof.duplicate()

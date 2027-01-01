@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dvejcxyyol8kf"
-path="res://.godot/imported/wpn_warhammer_normal_3.jpg-bd3074098dfc3b27e5d5fdb2b4eda400.ctex"
+path.s3tc="res://.godot/imported/wpn_warhammer_normal_3.jpg-bd3074098dfc3b27e5d5fdb2b4eda400.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "fa24f97087b939c9f858a8a9b0d717db"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/weapons/wpn_warhammer_normal_3.jpg"
-dest_files=["res://.godot/imported/wpn_warhammer_normal_3.jpg-bd3074098dfc3b27e5d5fdb2b4eda400.ctex"]
+dest_files=["res://.godot/imported/wpn_warhammer_normal_3.jpg-bd3074098dfc3b27e5d5fdb2b4eda400.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -42,5 +43,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=512
 detect_3d/compress_to=1

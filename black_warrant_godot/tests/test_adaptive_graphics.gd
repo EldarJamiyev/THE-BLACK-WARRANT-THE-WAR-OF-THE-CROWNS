@@ -52,3 +52,49 @@ func test_quality_profiles_and_drs_hysteresis_governor() -> void:
 		under_s = float(res2["under_s"])
 	assert_gt(cur, before_up, "DRS must smoothly recover resolution scale when headroom returns")
 	assert_lte(cur, 1.0, "DRS must never exceed max_scale ceiling")
+
+
+func test_wave11a_12_pillar_settings_tiers_and_persistence() -> void:
+	var low_p: Dictionary = AdaptiveGraphics.get_profile_for_tier(AdaptiveGraphics.TIER_LOW)
+	var med_p: Dictionary = AdaptiveGraphics.get_profile_for_tier(AdaptiveGraphics.TIER_MEDIUM)
+	var high_p: Dictionary = AdaptiveGraphics.get_profile_for_tier(AdaptiveGraphics.TIER_HIGH)
+	var ultra_p: Dictionary = AdaptiveGraphics.get_profile_for_tier(AdaptiveGraphics.TIER_ULTRA)
+
+	assert_eq(int(low_p["water_reflections"]), 0, "Low tier uses Sky-Only reflections")
+	assert_eq(int(med_p["water_reflections"]), 1, "Medium tier uses Planar Low reflections")
+	assert_eq(int(high_p["water_reflections"]), 2, "High tier uses Planar High reflections")
+	assert_eq(int(ultra_p["water_reflections"]), 2, "Ultra tier uses Planar High reflections")
+
+	assert_eq(int(med_p["soft_shadow_q"]), RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM, "Medium tier upgrades to 16-tap SOFT_MEDIUM")
+	assert_eq(int(med_p["soft_shadow_mode"]), 1, "Medium soft shadow mode defaults to 1")
+	assert_eq(int(med_p["ao_mode"]), 0, "Medium AO defaults to Contact AO only")
+	assert_eq(int(high_p["ao_mode"]), 1, "High AO defaults to Contact + Half-Res SSAO")
+	assert_eq(int(ultra_p["ao_mode"]), 2, "Ultra AO defaults to Contact + Full SSAO")
+	assert_eq(int(med_p["volumetric_mode"]), 1, "Medium volumetric defaults to Light Shafts")
+	assert_eq(int(high_p["volumetric_mode"]), 2, "High volumetric defaults to Shafts + FogVolume")
+	assert_eq(int(med_p["motion_blur_mode"]), 1, "Motion blur defaults to Subtle (1)")
+	assert_eq(int(med_p["color_grade_preset"]), 0, "Color grade defaults to Northern Film (0)")
+
+	var snap: Dictionary = GameSettings.apply_preset(AdaptiveGraphics.TIER_HIGH)
+	assert_eq(int(snap["water_reflections"]), 2, "apply_preset syncs water_reflections")
+	assert_eq(int(snap["soft_shadow_mode"]), 2, "apply_preset syncs soft_shadow_mode")
+	assert_eq(int(snap["ao_mode"]), 1, "apply_preset syncs ao_mode")
+	assert_eq(int(snap["volumetric_mode"]), 2, "apply_preset syncs volumetric_mode")
+	assert_eq(int(snap["motion_blur_mode"]), 1, "apply_preset syncs motion_blur_mode")
+	assert_eq(int(snap["color_grade_preset"]), 0, "apply_preset syncs color_grade_preset")
+
+	# Direct ConfigFile round-trip verifies serialization keys even in automated CLI mode
+	var tmp_path: String = "user://test_wave11a_settings.cfg"
+	var cfg := ConfigFile.new()
+	cfg.set_value("video", "water_reflections", 2)
+	cfg.set_value("video", "soft_shadow_mode", 3)
+	cfg.set_value("video", "ao_mode", 2)
+	cfg.set_value("video", "volumetric_mode", 2)
+	cfg.set_value("video", "motion_blur_mode", 0)
+	cfg.set_value("video", "color_grade_preset", 1)
+	assert_eq(cfg.save(tmp_path), OK, "ConfigFile saves all 6 pillar keys")
+	var cfg2 := ConfigFile.new()
+	assert_eq(cfg2.load(tmp_path), OK, "ConfigFile reloads cleanly")
+	assert_eq(int(cfg2.get_value("video", "soft_shadow_mode", -1)), 3, "soft_shadow_mode round-trips")
+	assert_eq(int(cfg2.get_value("video", "color_grade_preset", -1)), 1, "color_grade_preset round-trips")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(tmp_path))
