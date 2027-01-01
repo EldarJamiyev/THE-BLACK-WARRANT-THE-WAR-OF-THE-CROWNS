@@ -1,0 +1,620 @@
+{
+  "schemaVersion": 1,
+  "region": {
+    "id": "northern_archipelago",
+    "name": "The Northern Archipelago",
+    "status": "campaign-discovery region; not a mapped settlement or polity",
+    "frontier": "Beyond the existing Monolith and its 300-mile defensive line. The known Skeld Western Archipelago remains geographically and politically separate.",
+    "mapPolicy": "No coordinates, settlement nodes or route edges are asserted until a player-led survey establishes them.",
+    "dayOneKnowledge": "Unknown to the Day-1 court as an authenticated society. The first contact is established through the staged post-opening campaign dispatch.",
+    "geography": "Four ecological bands: Southern Isles (sheltered coastal woods and fjords), Long Fells (tundra grasslands and migration valleys), Whale Roads (outer channels and island coasts), and the White Silence (high polar ice, glaciers and polar desert; no permanent towns)."
+  },
+  "zones": [
+    {
+      "id": "southern_isles",
+      "name": "Southern Isles",
+      "description": "Sheltered fjords, cold coastal woodland, fish villages and seasonal landings; nearest to the Monolith's northern approaches."
+    },
+    {
+      "id": "long_fells",
+      "name": "The Long Fells",
+      "description": "Open tundra, summer sedge meadows, freshwater valleys and the principal Whiteback mammoth grazing corridors."
+    },
+    {
+      "id": "whale_roads",
+      "name": "The Whale Roads",
+      "description": "Outer islands and dangerous sea passages, with fisheries, salt works, whale migration routes and independent trading crews."
+    },
+    {
+      "id": "white_silence",
+      "name": "The White Silence",
+      "description": "Permanent polar ice, glaciers, crevasses and barren uplands; explored rarely and not permanently settled."
+    }
+  ],
+  "people": {
+    "selfName": "Aeskar",
+    "language": "Aeskar Speech",
+    "politicalForm": "Loose human confederacy of clans and coastal communities; no hereditary northern crown and no eighth empire.",
+    "groups": [
+      {
+        "id": "whale_houses",
+        "name": "Whale Houses",
+        "role": "Maritime families, shipwrights, whalers, fishers and harbour councils."
+      },
+      {
+        "id": "white_ridge",
+        "name": "White-Ridge Clans",
+        "role": "Inland trackers, mountain guides, hunters and winter travellers."
+      },
+      {
+        "id": "stoneback",
+        "name": "Stoneback Clans",
+        "role": "Long Fells communities, grazing-right keepers, mammoth handlers and heavy-haul workers."
+      },
+      {
+        "id": "salt_coast",
+        "name": "Salt-Coast Clans",
+        "role": "Fish preservation, salt production, boat repair and trade mediation."
+      },
+      {
+        "id": "farwake",
+        "name": "Farwake Clans",
+        "role": "Outer-island navigators and independent crews; some favour armed resistance, others lawful trade."
+      }
+    ],
+    "korr": "Korr is the Aeskar term for certain tall, heavily built human communities, often about 1.9–2.1 metres tall. They are human, culturally varied and biologically mortal; no giant species or supernatural strength is implied."
+  },
+  "language": {
+    "id": "aeskar_speech",
+    "name": "Aeskar Speech",
+    "status": "regional language seed; post-contact discovery",
+    "note": "Distinct northern language with dialects, kinship terms, maritime vocabulary and legal recitation. Oral law is supported by carved witness-staves and public testimony; translators must mark uncertainty. Not a Skeldic dialect."
+  },
+  "institutions": [
+    {
+      "name": "The Great Moot",
+      "description": "A gathering of clan witnesses and delegates; negotiates common questions and can elect or withdraw a temporary Storm-Speaker mandate."
+    },
+    {
+      "name": "Storm-Speaker",
+      "description": "Elected spokesperson and crisis coordinator with a limited negotiated mandate; not a permanent monarch or commander of every clan."
+    },
+    {
+      "name": "Mammoth-Keepers",
+      "description": "Specialist keepers and grazing stewards who oversee herd welfare, breeding refuges, migration corridors and access to shared pasture."
+    },
+    {
+      "name": "House of Oars",
+      "description": "A network of maritime families whose influence comes from ships, crews, harbours and credit rather than hereditary land titles."
+    }
+  ],
+  "law": [
+    {
+      "name": "Hearth Law",
+      "description": "Guest protection and household obligations under a named host; it has enforceable limits and does not create immunity from lawful process."
+    },
+    {
+      "name": "Winter Debt",
+      "description": "Reciprocal duties to repay food, fuel and shelter received during a dangerous season."
+    },
+    {
+      "name": "Blood Compensation",
+      "description": "A witnessed remedy intended to prevent inherited cycles of vengeance; not every offence may be settled this way."
+    },
+    {
+      "name": "Witness Moot",
+      "description": "Public hearing in which testimony, memory, physical traces and disagreement are preserved rather than flattened into one claim."
+    },
+    {
+      "name": "Shore Rights",
+      "description": "Seasonal access rules for landing beaches, fisheries, grazing and hunting grounds."
+    },
+    {
+      "name": "Fosterage",
+      "description": "Consensual kinship and education bonds, kept distinct from coercive hostage-taking."
+    }
+  ],
+  "fauna": [
+    {
+      "id": "whiteback_mammoth",
+      "name": "Whiteback Mammoth",
+      "taxon": "Mammuthus primigenius-inspired relict population",
+      "status": "living, rare, limited breeding refuges",
+      "habitat": "Long Fells summer meadows and sheltered winter valleys",
+      "role": "Keystone grazer and cultural focus of Stoneback communities",
+      "gameplay": "Seasonal migration, herd welfare, calf recovery, grazing rights and poaching consequences. Not cavalry; transport use is rare, slow and handler-dependent."
+    },
+    {
+      "id": "whitehorn_rhinoceros",
+      "name": "Whitehorn",
+      "taxon": "Woolly rhinoceros relict population",
+      "status": "very rare, wild and undomesticated",
+      "habitat": "Remote cold grassland and upland basins",
+      "role": "Large herbivore with high conservation and encounter significance",
+      "gameplay": "Tracks, territorial encounters and habitat protection; never a mount."
+    },
+    {
+      "id": "ridge_ox",
+      "name": "Ridge-Ox",
+      "taxon": "Fictional cold-adapted domestic bovine",
+      "status": "domesticated working animal",
+      "habitat": "Northern settlements and valley pasture",
+      "role": "Common heavy-haul animal",
+      "gameplay": "Sledge pulling, timber hauling and winter provisions."
+    },
+    {
+      "id": "polar_bear",
+      "name": "Polar Bear",
+      "status": "native predator",
+      "habitat": "Ice edges and seal-rich coasts",
+      "role": "A dangerous coastal predator and scavenger",
+      "gameplay": "Rare threats to camps and hunting parties."
+    },
+    {
+      "id": "musk_ox",
+      "name": "Musk Ox",
+      "status": "native grazer",
+      "habitat": "Tundra and open fell",
+      "role": "Seasonal meat and hide resource",
+      "gameplay": "Herd movements and subsistence hunting."
+    },
+    {
+      "id": "northern_wolf",
+      "name": "Northern Wolf",
+      "status": "native pack predator",
+      "habitat": "Tundra, woodland margins and uplands",
+      "role": "Natural predator and scavenger",
+      "gameplay": "Pack territories follow prey and seasons."
+    },
+    {
+      "id": "marine_food_web",
+      "name": "Cold-Water Sea Life",
+      "status": "native marine fauna",
+      "habitat": "Whale Roads and outer sea",
+      "role": "Walrus, seals, bowhead whales, orcas, Greenland sharks and cold-water fish",
+      "gameplay": "Seasonal fisheries, maritime risk and lawful hunting pressure."
+    }
+  ],
+  "storyArc": {
+    "id": "the_iron_debt",
+    "title": "The Iron Debt — Five Fires Beyond the Monolith",
+    "firstOfferDay": 24,
+    "intervalDays": 3,
+    "stages": [
+      {
+        "id": "first_contact",
+        "title": "The Winter of Empty Nets",
+        "focus": "Runa Aeskar arrives with a witnessed offer of parley; food insecurity, lawful passage and the limits of her mandate."
+      },
+      {
+        "id": "broken_tusk",
+        "title": "The Broken Tusk",
+        "focus": "A breeding Whiteback is found dead and its calf is missing. Witnessed field evidence establishes a rare living herd; responsibility remains unproven."
+      },
+      {
+        "id": "iron_ledger",
+        "title": "The Iron Ledger",
+        "focus": "Sella Ashwake produces conflicting cargo accounts that expose a suspected black-market iron route without proving every named official complicit."
+      },
+      {
+        "id": "nine_fires_moot",
+        "title": "The Nine Fires Moot",
+        "focus": "Clan delegates contest the scope of the Storm-Speaker mandate; Runa, Torr and local autonomy pull in different directions."
+      },
+      {
+        "id": "last_passage",
+        "title": "The Last Passage",
+        "focus": "A severe winter threatens the outer sea route. Grain, convoy safety, trade access and the confederacy's political future converge."
+      }
+    ],
+    "endings": [
+      "three_harbours_treaty",
+      "broken_chain",
+      "divided_hearths"
+    ]
+  },
+  "characters": [
+    {
+      "id": "runa_aeskar",
+      "name": "Runa Aeskar",
+      "title": "Storm-Speaker · Elected Voice of the Great Moot",
+      "epithet": "The Tide-Bound",
+      "polityId": "",
+      "locationId": "",
+      "locationLabel": "Beyond the Monolith · Northern Archipelago (unmapped)",
+      "role": "diplomat",
+      "age": 39,
+      "atBlackthorneDay1": false,
+      "isEldar": false,
+      "summary": "Runa Aeskar is a maritime negotiator elected to speak for a coalition of northern clans during a common crisis. Her mandate is conditional, her authority negotiated, and her greatest skill is keeping rivals in the same room.",
+      "quote": "A promise made before the whole fire is harder to deny than one made in a king's chamber.",
+      "stats": {
+        "honour": 88,
+        "command": 91,
+        "martial": 48,
+        "intelligence": 90,
+        "diplomacy": 96,
+        "intrigue": 78,
+        "stewardship": 85,
+        "resolve": 94
+      },
+      "dossierStats": {
+        "honour": 88,
+        "command": 91,
+        "martial": 48,
+        "intelligence": 90,
+        "diplomacy": 96,
+        "intrigue": 78,
+        "stewardship": 85,
+        "resolve": 94
+      },
+      "specialisms": [
+        "Great Moot procedure",
+        "Coalition negotiation",
+        "Skeldic and Aeskar Speech interpretation",
+        "Winter provisioning"
+      ],
+      "dossierStatsBasis": "Authored character capability profile for a post-opening campaign figure; not a pre-Day-1 historical finding.",
+      "dossierStatsEvidenceClass": "authored-development",
+      "biographyStatus": "authored-development",
+      "primaryArchiveRecordId": "ext_1139",
+      "archiveRecordIds": [
+        "ext_1138",
+        "ext_1139"
+      ],
+      "biography": "Runa grew up among the Whale Houses, where a captain's word could keep a crew alive but could not command a neighbouring harbour. She learned Skeldic through trade and Aeskar Speech through family recitations and moot testimony. She was elected Storm-Speaker only after several clans agreed to a narrow mandate: negotiate the first safe contact beyond the Monolith, seek reliable grain and iron terms, and return to the Moot before any permanent obligation is accepted. She cannot order every northern clan to fight or trade. Her authority depends on witness, consent and the continued confidence of people who may withdraw it. Runa is patient in public, exact about wording and privately exhausted by the work of holding together people who distrust one another. Her central conflict is whether compromise can preserve independence without becoming the instrument by which it is surrendered.",
+      "dossierStatsRationales": {
+        "honour": "88/100 · Authored development estimate for Runa Aeskar; illustrative dossier capability, not a pre-campaign fact or simulation modifier.",
+        "command": "91/100 · Authored development estimate for Runa Aeskar; illustrative dossier capability, not a pre-campaign fact or simulation modifier.",
+        "martial": "48/100 · Authored development estimate for Runa Aeskar; illustrative dossier capability, not a pre-campaign fact or simulation modifier.",
+        "intelligence": "90/100 · Authored development estimate for Runa Aeskar; illustrative dossier capability, not a pre-campaign fact or simulation modifier.",
+        "diplomacy": "96/100 · Authored development estimate for Runa Aeskar; illustrative dossier capability, not a pre-campaign fact or simulation modifier.",
+        "intrigue": "78/100 · Authored development estimate for Runa Aeskar; illustrative dossier capability, not a pre-campaign fact or simulation modifier.",
+        "stewardship": "85/100 · Authored development estimate for Runa Aeskar; illustrative dossier capability, not a pre-campaign fact or simulation modifier.",
+        "resolve": "94/100 · Authored development estimate for Runa Aeskar; illustrative dossier capability, not a pre-campaign fact or simulation modifier."
+      }
+    },
+    {
+      "id": "hadrun_korr",
+      "name": "Hadrun Korr",
+      "title": "Elder of the Stoneback Clans · Keeper of the Whiteback Range",
+      "epithet": "The Old Track",
+      "polityId": "",
+      "locationId": "",
+      "locationLabel": "Long Fells · Northern Archipelago (unmapped)",
+      "role": "elder",
+      "age": 67,
+      "atBlackthorneDay1": false,
+      "isEldar": false,
+      "summary": "Hadrun Korr is an elder of the Stoneback communities and guardian of the traditional mammoth migration corridors. His influence rests on practical memory, obligations kept through hard winters, and the trust of animal-keepers.",
+      "quote": "A herd remembers the path. A people must remember why it was left open.",
+      "stats": {
+        "honour": 94,
+        "command": 82,
+        "martial": 58,
+        "intelligence": 91,
+        "diplomacy": 72,
+        "intrigue": 46,
+        "stewardship": 95,
+        "resolve": 96
+      },
+      "dossierStats": {
+        "honour": 94,
+        "command": 82,
+        "martial": 58,
+        "intelligence": 91,
+        "diplomacy": 72,
+        "intrigue": 46,
+        "stewardship": 95,
+        "resolve": 96
+      },
+      "specialisms": [
+        "Mammoth husbandry and welfare",
+        "Seasonal grazing rights",
+        "Winter stores",
+        "Stoneback witness law"
+      ],
+      "dossierStatsBasis": "Authored character capability profile for a post-opening campaign figure; not a pre-Day-1 historical finding.",
+      "dossierStatsEvidenceClass": "authored-development",
+      "biographyStatus": "authored-development",
+      "primaryArchiveRecordId": "ext_1140",
+      "archiveRecordIds": [
+        "ext_1138",
+        "ext_1140"
+      ],
+      "biography": "Hadrun Korr has spent most of his life following the Whiteback herds between summer grazing and sheltered winter valleys. He knows the cost of a lost breeding female, a blocked crossing, or a winter store counted too late. The Stoneback clans look to him because he has settled grazing disputes without pretending that memory is infallible: he asks for tracks, witnesses, and the testimony of keepers who were actually present. He distrusts southern ivory merchants and equally distrusts young northern captains who would turn mammoths into weapons or symbols. His age has not made him gentle in every dispute; it has made him careful about which victories leave enough land and food for the next generation.",
+      "dossierStatsRationales": {
+        "honour": "94/100 · Authored development estimate for Hadrun Korr; illustrative dossier capability, not a pre-campaign fact or simulation modifier.",
+        "command": "82/100 · Authored development estimate for Hadrun Korr; illustrative dossier capability, not a pre-campaign fact or simulation modifier.",
+        "martial": "58/100 · Authored development estimate for Hadrun Korr; illustrative dossier capability, not a pre-campaign fact or simulation modifier.",
+        "intelligence": "91/100 · Authored development estimate for Hadrun Korr; illustrative dossier capability, not a pre-campaign fact or simulation modifier.",
+        "diplomacy": "72/100 · Authored development estimate for Hadrun Korr; illustrative dossier capability, not a pre-campaign fact or simulation modifier.",
+        "intrigue": "46/100 · Authored development estimate for Hadrun Korr; illustrative dossier capability, not a pre-campaign fact or simulation modifier.",
+        "stewardship": "95/100 · Authored development estimate for Hadrun Korr; illustrative dossier capability, not a pre-campaign fact or simulation modifier.",
+        "resolve": "96/100 · Authored development estimate for Hadrun Korr; illustrative dossier capability, not a pre-campaign fact or simulation modifier."
+      }
+    },
+    {
+      "id": "ivara_korr",
+      "name": "Ivara Korr",
+      "title": "Whiteback Keeper · Witness of the Long Fells",
+      "epithet": "The Calf's Guide",
+      "polityId": "",
+      "locationId": "",
+      "locationLabel": "Long Fells · Northern Archipelago (unmapped)",
+      "role": "animal_keeper",
+      "age": 27,
+      "atBlackthorneDay1": false,
+      "isEldar": false,
+      "summary": "Ivara Korr is a skilled mammoth-keeper whose work joins animal welfare, migration knowledge and the hard politics of shared grazing ground. She rejects both romantic myths and the treatment of living herds as disposable wealth.",
+      "quote": "You may lead an animal away from danger. You cannot command it to forget the danger.",
+      "stats": {
+        "honour": 91,
+        "command": 68,
+        "martial": 62,
+        "intelligence": 88,
+        "diplomacy": 77,
+        "intrigue": 54,
+        "stewardship": 92,
+        "resolve": 91
+      },
+      "dossierStats": {
+        "honour": 91,
+        "command": 68,
+        "martial": 62,
+        "intelligence": 88,
+        "diplomacy": 77,
+        "intrigue": 54,
+        "stewardship": 92,
+        "resolve": 91
+      },
+      "specialisms": [
+        "Whiteback herd behaviour",
+        "Calf care and recovery",
+        "Migration-corridor observation",
+        "Field testimony"
+      ],
+      "dossierStatsBasis": "Authored character capability profile for a post-opening campaign figure; not a pre-Day-1 historical finding.",
+      "dossierStatsEvidenceClass": "authored-development",
+      "biographyStatus": "authored-development",
+      "primaryArchiveRecordId": "ext_1141",
+      "archiveRecordIds": [
+        "ext_1138",
+        "ext_1141"
+      ],
+      "biography": "Ivara was raised among Stoneback keepers and learned that familiarity is not ownership. She can identify individual Whitebacks by scars, gait and the shape of their tusks, but she refuses to claim certainty from a distant track or a single frightened witness. Her work includes guiding herds away from unstable ice, helping calves after separation, and negotiating access to grazing with settlements that need the same land for fuel and winter fodder. When a breeding female is found dead and her calf cannot be located, Ivara becomes the strongest voice for a witnessed inquiry. She is courageous, but not reckless; she knows a panicked mammoth can kill the person trying to save it.",
+      "dossierStatsRationales": {
+        "honour": "91/100 · Authored development estimate for Ivara Korr; illustrative dossier capability, not a pre-campaign fact or simulation modifier.",
+        "command": "68/100 · Authored development estimate for Ivara Korr; illustrative dossier capability, not a pre-campaign fact or simulation modifier.",
+        "martial": "62/100 · Authored development estimate for Ivara Korr; illustrative dossier capability, not a pre-campaign fact or simulation modifier.",
+        "intelligence": "88/100 · Authored development estimate for Ivara Korr; illustrative dossier capability, not a pre-campaign fact or simulation modifier.",
+        "diplomacy": "77/100 · Authored development estimate for Ivara Korr; illustrative dossier capability, not a pre-campaign fact or simulation modifier.",
+        "intrigue": "54/100 · Authored development estimate for Ivara Korr; illustrative dossier capability, not a pre-campaign fact or simulation modifier.",
+        "stewardship": "92/100 · Authored development estimate for Ivara Korr; illustrative dossier capability, not a pre-campaign fact or simulation modifier.",
+        "resolve": "91/100 · Authored development estimate for Ivara Korr; illustrative dossier capability, not a pre-campaign fact or simulation modifier."
+      }
+    },
+    {
+      "id": "sella_ashwake",
+      "name": "Sella Ashwake",
+      "title": "Iron Broker · Master of the Outer Passage Ledgers",
+      "epithet": "The Salt Ledger",
+      "polityId": "",
+      "locationId": "",
+      "locationLabel": "Whale Roads · Northern Archipelago (unmapped)",
+      "role": "merchant",
+      "age": 34,
+      "atBlackthorneDay1": false,
+      "isEldar": false,
+      "summary": "Sella Ashwake is an independent broker who moves lawful cargo, contraband and information through the outer sea passages. Her accounts can reveal a trade network without proving every person named in it guilty.",
+      "quote": "A ledger tells you where the silver went. It does not tell you why a man spent it.",
+      "stats": {
+        "honour": 53,
+        "command": 72,
+        "martial": 38,
+        "intelligence": 94,
+        "diplomacy": 86,
+        "intrigue": 93,
+        "stewardship": 97,
+        "resolve": 79
+      },
+      "dossierStats": {
+        "honour": 53,
+        "command": 72,
+        "martial": 38,
+        "intelligence": 94,
+        "diplomacy": 86,
+        "intrigue": 93,
+        "stewardship": 97,
+        "resolve": 79
+      },
+      "specialisms": [
+        "Maritime brokerage",
+        "Cargo and customs records",
+        "Contraband iron routes",
+        "Commercial source protection"
+      ],
+      "dossierStatsBasis": "Authored character capability profile for a post-opening campaign figure; not a pre-Day-1 historical finding.",
+      "dossierStatsEvidenceClass": "authored-development",
+      "biographyStatus": "authored-development",
+      "primaryArchiveRecordId": "ext_1142",
+      "archiveRecordIds": [
+        "ext_1138",
+        "ext_1142"
+      ],
+      "biography": "Sella Ashwake inherited a small coastal freight concern and expanded it by understanding that the same harbour can be lawful at dawn and illegal by night. She knows which cargoes have proper seals, which papers merely imitate them, and which officials accept payment to look elsewhere. She is not omniscient: her network is made of rival brokers, indebted captains and witnesses who lie when frightened. She keeps duplicate records in separate ports because a single confiscated book can ruin a family. Sella wants an iron market that can be traded openly, but the present restrictions make her indispensable. Peace threatens her profits; a war threatens the people and routes on which those profits depend. She must decide whether to expose the arrangement that made her powerful.",
+      "dossierStatsRationales": {
+        "honour": "53/100 · Authored development estimate for Sella Ashwake; illustrative dossier capability, not a pre-campaign fact or simulation modifier.",
+        "command": "72/100 · Authored development estimate for Sella Ashwake; illustrative dossier capability, not a pre-campaign fact or simulation modifier.",
+        "martial": "38/100 · Authored development estimate for Sella Ashwake; illustrative dossier capability, not a pre-campaign fact or simulation modifier.",
+        "intelligence": "94/100 · Authored development estimate for Sella Ashwake; illustrative dossier capability, not a pre-campaign fact or simulation modifier.",
+        "diplomacy": "86/100 · Authored development estimate for Sella Ashwake; illustrative dossier capability, not a pre-campaign fact or simulation modifier.",
+        "intrigue": "93/100 · Authored development estimate for Sella Ashwake; illustrative dossier capability, not a pre-campaign fact or simulation modifier.",
+        "stewardship": "97/100 · Authored development estimate for Sella Ashwake; illustrative dossier capability, not a pre-campaign fact or simulation modifier.",
+        "resolve": "79/100 · Authored development estimate for Sella Ashwake; illustrative dossier capability, not a pre-campaign fact or simulation modifier."
+      }
+    },
+    {
+      "id": "torr_vask",
+      "name": "Torr Vask",
+      "title": "Captain of the Farwake Oars · Advocate of the Hard Shore",
+      "epithet": "The Red Oar",
+      "polityId": "",
+      "locationId": "",
+      "locationLabel": "Farwake Isles · Northern Archipelago (unmapped)",
+      "role": "captain",
+      "age": 42,
+      "atBlackthorneDay1": false,
+      "isEldar": false,
+      "summary": "Torr Vask is a respected Farwake captain and the strongest voice for armed resistance to southern restrictions. His anger is rooted in real losses, but his proposed remedies risk trapping the northern clans in a war they cannot provision.",
+      "quote": "They count every bar of iron. We count every winter they made us wait for it.",
+      "stats": {
+        "honour": 62,
+        "command": 87,
+        "martial": 91,
+        "intelligence": 76,
+        "diplomacy": 55,
+        "intrigue": 71,
+        "stewardship": 66,
+        "resolve": 93
+      },
+      "dossierStats": {
+        "honour": 62,
+        "command": 87,
+        "martial": 91,
+        "intelligence": 76,
+        "diplomacy": 55,
+        "intrigue": 71,
+        "stewardship": 66,
+        "resolve": 93
+      },
+      "specialisms": [
+        "Farwake sea routes",
+        "Convoy interception",
+        "Crew discipline",
+        "Northern war faction politics"
+      ],
+      "dossierStatsBasis": "Authored character capability profile for a post-opening campaign figure; not a pre-Day-1 historical finding.",
+      "dossierStatsEvidenceClass": "authored-development",
+      "biographyStatus": "authored-development",
+      "primaryArchiveRecordId": "ext_1143",
+      "archiveRecordIds": [
+        "ext_1138",
+        "ext_1143"
+      ],
+      "biography": "Torr Vask learned the outer channels as a young deckhand and took command after a succession of failed captains left his crews underpaid and exposed to confiscation. He has seen southern patrols seize legal cargo under disputed warrants and has also seen northern raiders burn stores that belonged to families who never voted for war. He believes a show of force is the only language the frontier governors respect. His courage and loyalty to his crews are genuine; so is his willingness to make other communities bear the cost of escalation. Torr is not a simple villain or an inevitable rebel king. His influence rises when negotiation looks like delay and falls when people see the provisions, ships and lives a prolonged conflict would consume.",
+      "dossierStatsRationales": {
+        "honour": "62/100 · Authored development estimate for Torr Vask; illustrative dossier capability, not a pre-campaign fact or simulation modifier.",
+        "command": "87/100 · Authored development estimate for Torr Vask; illustrative dossier capability, not a pre-campaign fact or simulation modifier.",
+        "martial": "91/100 · Authored development estimate for Torr Vask; illustrative dossier capability, not a pre-campaign fact or simulation modifier.",
+        "intelligence": "76/100 · Authored development estimate for Torr Vask; illustrative dossier capability, not a pre-campaign fact or simulation modifier.",
+        "diplomacy": "55/100 · Authored development estimate for Torr Vask; illustrative dossier capability, not a pre-campaign fact or simulation modifier.",
+        "intrigue": "71/100 · Authored development estimate for Torr Vask; illustrative dossier capability, not a pre-campaign fact or simulation modifier.",
+        "stewardship": "66/100 · Authored development estimate for Torr Vask; illustrative dossier capability, not a pre-campaign fact or simulation modifier.",
+        "resolve": "93/100 · Authored development estimate for Torr Vask; illustrative dossier capability, not a pre-campaign fact or simulation modifier."
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "ext_1138",
+      "tier": "extended",
+      "title": "Beyond the Monolith — The Northern Archipelago and Aeskar Confederacy",
+      "type": "Regional and Ecological Register",
+      "keys": "Northern Archipelago Aeskar Korr Great Moot Storm-Speaker Whiteback mammoths Whitehorn woolly rhinoceros",
+      "entry": "The Northern Archipelago lies beyond the existing Monolith frontier and remains unsurveyed on the strategic map. It is not the known 35-island Western Archipelago governed by Skeld and creates no eighth empire or additional polity. Its human inhabitants call themselves the Aeskar; southern records use incomplete and sometimes hostile labels. The Aeskar are a confederation of five cultural groupings—Whale Houses, White-Ridge, Stoneback, Salt-Coast and Farwake—whose authority rests on the Great Moot, local clan law, witnessed oral agreements, seasonal shore rights, fosterage and reciprocal winter obligations. The elected Storm-Speaker has a temporary, negotiated mandate, not hereditary sovereignty over every clan. The Korr are tall-bodied human communities within the wider northern population, not a separate species. Aeskar Speech is distinct from Skeldic and Valedorn Common. The region's authored relict fauna includes Whiteback mammoths in limited grazing refuges and rare wild Whitehorn woolly rhinoceroses; mammoths are living social animals, not cavalry or disposable war machines. Polar bears, musk oxen, wolves, walrus, seals, bowhead whales, orcas and cold-water fish complete the grounded northern food web. No dinosaur, pterosaur, prehistoric marine reptile, megalodon, surviving Neanderthal population or supernatural creature is part of this setting. First authenticated contact is an on-campaign event after Day 1; the record does not retroactively make these societies known to the Day-1 court.",
+      "entityIds": [
+        "runa_aeskar",
+        "hadrun_korr",
+        "ivara_korr",
+        "sella_ashwake",
+        "torr_vask"
+      ],
+      "locationIds": [
+        "the_monolith"
+      ],
+      "recordKind": "regional-reference",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1139",
+      "tier": "extended",
+      "title": "Runa Aeskar — Storm-Speaker · Elected Voice of the Great Moot",
+      "type": "Character Development Dossier",
+      "keys": "Runa Aeskar Northern Archipelago Aeskar",
+      "entry": "RUNA AESKAR — STORM-SPEAKER · ELECTED VOICE OF THE GREAT MOOT. Runa grew up among the Whale Houses, where a captain's word could keep a crew alive but could not command a neighbouring harbour. She learned Skeldic through trade and Aeskar Speech through family recitations and moot testimony. She was elected Storm-Speaker only after several clans agreed to a narrow mandate: negotiate the first safe contact beyond the Monolith, seek reliable grain and iron terms, and return to the Moot before any permanent obligation is accepted. She cannot order every northern clan to fight or trade. Her authority depends on witness, consent and the continued confidence of people who may withdraw it. Runa is patient in public, exact about wording and privately exhausted by the work of holding together people who distrust one another. Her central conflict is whether compromise can preserve independence without becoming the instrument by which it is surrendered.",
+      "entityIds": [
+        "runa_aeskar"
+      ],
+      "locationIds": [
+        "the_monolith"
+      ],
+      "recordKind": "character-reference",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1140",
+      "tier": "extended",
+      "title": "Hadrun Korr — Elder of the Stoneback Clans · Keeper of the Whiteback Range",
+      "type": "Character Development Dossier",
+      "keys": "Hadrun Korr Northern Archipelago Aeskar",
+      "entry": "HADRUN KORR — ELDER OF THE STONEBACK CLANS · KEEPER OF THE WHITEBACK RANGE. Hadrun Korr has spent most of his life following the Whiteback herds between summer grazing and sheltered winter valleys. He knows the cost of a lost breeding female, a blocked crossing, or a winter store counted too late. The Stoneback clans look to him because he has settled grazing disputes without pretending that memory is infallible: he asks for tracks, witnesses, and the testimony of keepers who were actually present. He distrusts southern ivory merchants and equally distrusts young northern captains who would turn mammoths into weapons or symbols. His age has not made him gentle in every dispute; it has made him careful about which victories leave enough land and food for the next generation.",
+      "entityIds": [
+        "hadrun_korr"
+      ],
+      "locationIds": [
+        "the_monolith"
+      ],
+      "recordKind": "character-reference",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1141",
+      "tier": "extended",
+      "title": "Ivara Korr — Whiteback Keeper · Witness of the Long Fells",
+      "type": "Character Development Dossier",
+      "keys": "Ivara Korr Northern Archipelago Aeskar",
+      "entry": "IVARA KORR — WHITEBACK KEEPER · WITNESS OF THE LONG FELLS. Ivara was raised among Stoneback keepers and learned that familiarity is not ownership. She can identify individual Whitebacks by scars, gait and the shape of their tusks, but she refuses to claim certainty from a distant track or a single frightened witness. Her work includes guiding herds away from unstable ice, helping calves after separation, and negotiating access to grazing with settlements that need the same land for fuel and winter fodder. When a breeding female is found dead and her calf cannot be located, Ivara becomes the strongest voice for a witnessed inquiry. She is courageous, but not reckless; she knows a panicked mammoth can kill the person trying to save it.",
+      "entityIds": [
+        "ivara_korr"
+      ],
+      "locationIds": [
+        "the_monolith"
+      ],
+      "recordKind": "character-reference",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1142",
+      "tier": "extended",
+      "title": "Sella Ashwake — Iron Broker · Master of the Outer Passage Ledgers",
+      "type": "Character Development Dossier",
+      "keys": "Sella Ashwake Northern Archipelago Aeskar",
+      "entry": "SELLA ASHWAKE — IRON BROKER · MASTER OF THE OUTER PASSAGE LEDGERS. Sella Ashwake inherited a small coastal freight concern and expanded it by understanding that the same harbour can be lawful at dawn and illegal by night. She knows which cargoes have proper seals, which papers merely imitate them, and which officials accept payment to look elsewhere. She is not omniscient: her network is made of rival brokers, indebted captains and witnesses who lie when frightened. She keeps duplicate records in separate ports because a single confiscated book can ruin a family. Sella wants an iron market that can be traded openly, but the present restrictions make her indispensable. Peace threatens her profits; a war threatens the people and routes on which those profits depend. She must decide whether to expose the arrangement that made her powerful.",
+      "entityIds": [
+        "sella_ashwake"
+      ],
+      "locationIds": [
+        "the_monolith"
+      ],
+      "recordKind": "character-reference",
+      "visibility": "public"
+    },
+    {
+      "id": "ext_1143",
+      "tier": "extended",
+      "title": "Torr Vask — Captain of the Farwake Oars · Advocate of the Hard Shore",
+      "type": "Character Development Dossier",
+      "keys": "Torr Vask Northern Archipelago Aeskar",
+      "entry": "TORR VASK — CAPTAIN OF THE FARWAKE OARS · ADVOCATE OF THE HARD SHORE. Torr Vask learned the outer channels as a young deckhand and took command after a succession of failed captains left his crews underpaid and exposed to confiscation. He has seen southern patrols seize legal cargo under disputed warrants and has also seen northern raiders burn stores that belonged to families who never voted for war. He believes a show of force is the only language the frontier governors respect. His courage and loyalty to his crews are genuine; so is his willingness to make other communities bear the cost of escalation. Torr is not a simple villain or an inevitable rebel king. His influence rises when negotiation looks like delay and falls when people see the provisions, ships and lives a prolonged conflict would consume.",
+      "entityIds": [
+        "torr_vask"
+      ],
+      "locationIds": [
+        "the_monolith"
+      ],
+      "recordKind": "character-reference",
+      "visibility": "public"
+    }
+  ]
+}
