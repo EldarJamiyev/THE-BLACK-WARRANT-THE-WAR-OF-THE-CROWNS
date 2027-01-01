@@ -1,3 +1,11 @@
+## Northern Archipelago — playable frontier integration (2027-01-01)
+- **Runtime supplement:** `black_warrant_godot/data/northern_archipelago.json` — four unmapped ecological zones, the human Aeskar confederacy, Aeskar Speech, five clan groupings, the Great Moot, oral law, the Korr communities, Whiteback mammoths, Whitehorn woolly rhinoceroses, a grounded cold-coast food web, five new dossiers and six public Archive records.
+- **Campaign implementation:** `black_warrant_godot/src/core/campaign_modules/story_northern_frontier.gd`, `scripts/campaign_state.gd`, `sandbox_daily_tick.gd`, `story_dispatch_router.gd` and `save_codec_v7.gd`. Five live dispatches begin on Campaign Day 24; outcomes affect existing grain, treasury and watch readiness plus saved contact, herd protection, evidence, iron-accountability, Moot and war-pressure state.
+- **In-game presentation:** `black_warrant_godot/ui/screens/domain_crowns_panel.gd` adds the full people/ecology/region dossier and live campaign summary to the Architecture & Landmarks folio.
+- **Geographic and constitutional boundary:** the Archipelago remains unsurveyed and has no map pins, settlement nodes or route edges. It is distinct from Skeld's 35-island Western Archipelago. The Aeskar are not an eighth empire or an extra polity; the Korr are human communities. The Monolith retains its existing 300-mile line and 1,000-foot principal solid-ice escarpment.
+- **Day-1 boundary:** the historical record remains unchanged. First authenticated contact is a post-opening event; named Aeskar figures are not present in the Day-1 Blackthorne court. The five supplemental dossiers and six Archive cards join the runtime Vault (139 characters / 1,144 Archive records) while the canonical base JSON registries remain 134 / 1,138.
+- **Save and validation:** the new `northern_frontier` field is optional in existing v7 saves; `SAVE_VERSION` stays 7. Run `npm run verify:canon` and `black_warrant_godot/tests/test_northern_frontier_campaign.gd`; the canonical GitHub Actions workflow includes the new GUT suite.
+
 # AI Context Index — *The Black Warrant* (Godot 4.8-Only Edition)
 
 ## Official game naming
