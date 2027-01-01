@@ -276,17 +276,12 @@ static func _apply_subsystems_and_parties(cs: Node, parsed: Dictionary) -> void:
 	restore_halvar_party_fields(cs.party_manager.parties, saved_halvar_rec)
 
 static func _apply_settlement_garrisons(parsed: Dictionary) -> void:
-	var raw: Variant = parsed.get("settlement_garrisons", {})
+	# Start from the authored location ledger so older/partial v7 saves cannot
+	# inherit stale in-memory values for settlements absent from their snapshot.
 	var saved: Dictionary = {}
-	if typeof(raw) == TYPE_DICTIONARY and not (raw as Dictionary).is_empty():
-		saved = (raw as Dictionary).duplicate(true)
-	else:
-		# Older v7 saves predate settlement garrison snapshots. Restore authored
-		# location values so a previously played campaign cannot leak into them.
-		var base_text: String = FileAccess.get_file_as_string("res://data/locations.json")
-		var base_data: Variant = JSON.parse_string(base_text)
-		if typeof(base_data) != TYPE_DICTIONARY:
-			return
+	var base_text: String = FileAccess.get_file_as_string("res://data/locations.json")
+	var base_data: Variant = JSON.parse_string(base_text)
+	if typeof(base_data) == TYPE_DICTIONARY:
 		var base_settlements: Array = (base_data as Dictionary).get("settlements", []) as Array
 		for settlement_v: Variant in base_settlements:
 			if settlement_v is Dictionary:
@@ -294,13 +289,20 @@ static func _apply_settlement_garrisons(parsed: Dictionary) -> void:
 				var base_id: String = str(base_record.get("id", ""))
 				if not base_id.is_empty():
 					saved[base_id] = maxi(0, int(base_record.get("garrison", 0)))
-		for settlement_id_v: Variant in saved.keys():
+
+	var raw: Variant = parsed.get("settlement_garrisons", {})
+	if typeof(raw) == TYPE_DICTIONARY:
+		for settlement_id_v: Variant in (raw as Dictionary).keys():
 			var settlement_id: String = str(settlement_id_v)
-			if not Vault.settlements_by_id.has(settlement_id):
-				continue
-			var record: Dictionary = Vault.settlements_by_id[settlement_id] as Dictionary
-			record["garrison"] = clampi(int(saved[settlement_id]), 0, 100000)
-			Vault.settlements_by_id[settlement_id] = record
+			saved[settlement_id] = clampi(int((raw as Dictionary)[settlement_id_v]), 0, 100000)
+
+	for settlement_id_v: Variant in saved.keys():
+		var settlement_id: String = str(settlement_id_v)
+		if not Vault.settlements_by_id.has(settlement_id):
+			continue
+		var record: Dictionary = Vault.settlements_by_id[settlement_id] as Dictionary
+		record["garrison"] = clampi(int(saved[settlement_id]), 0, 100000)
+		Vault.settlements_by_id[settlement_id] = record
 
 static func write_save_file(payload: Dictionary) -> bool:
 	var f: FileAccess = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
