@@ -1,5 +1,7 @@
 class_name DynastyTreeUI
 extends VBoxContainer
+
+signal succession_confirmation_requested(heir_id: String)
 ## DynastyTreeUI — Multi-Generational House Lineage, Courtship/Marriage, Childbirth/Education Traits,
 ## Permadeath Toggle, Fallen Ancestors Ledger, and Seamless Heir Succession.
 
@@ -170,9 +172,7 @@ func refresh() -> void:
 			b_suc.text = "Crown Heir"
 			UITokens.apply_gold_cta_style(b_suc)
 			b_suc.pressed.connect(func() -> void:
-				dyn.transfer_clan_leadership(cap_cid)
-				CampaignState.state_changed.emit()
-				refresh()
+				succession_confirmation_requested.emit(cap_cid)
 			)
 			row.add_child(b_suc)
 		_children_box.add_child(card)
