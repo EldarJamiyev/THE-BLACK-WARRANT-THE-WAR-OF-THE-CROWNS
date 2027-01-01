@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "tracks": [
+    {"id": "blood", "name": "Iron Lineage", "ranks": [
+      {"rank": 1, "id": "blood_1", "name": "Hardy Stock", "cost": 250, "bonus": {"health": 5}},
+      {"rank": 2, "id": "blood_2", "name": "Keen Bearing", "cost": 500, "bonus": {"prowess": 2}},
+      {"rank": 3, "id": "blood_3", "name": "Resilient Heir", "cost": 1000, "bonus": {"inherit_chance": 0.1}},
+      {"rank": 4, "id": "blood_4", "name": "Long Winters", "cost": 1500, "bonus": {"life_expectancy": 5}},
+      {"rank": 5, "id": "blood_5", "name": "Northern Vigour", "cost": 2500, "bonus": {"health": 10, "prowess": 3}}
+    ]},
+    {"id": "kin", "name": "Hearth & Kindred", "ranks": [
+      {"rank": 1, "id": "kin_1", "name": "Shared Table", "cost": 250, "bonus": {"house_opinion": 10}},
+      {"rank": 2, "id": "kin_2", "name": "Tutoring Halls", "cost": 500, "bonus": {"education_bonus": 1}},
+      {"rank": 3, "id": "kin_3", "name": "Warden Marriages", "cost": 1000, "bonus": {"marriage_acceptance": 15}},
+      {"rank": 4, "id": "kin_4", "name": "Steadfast Elders", "cost": 1500, "bonus": {"stress_loss": 0.15}},
+      {"rank": 5, "id": "kin_5", "name": "Unbroken Hearth", "cost": 2500, "bonus": {"dynasty_opinion": 15}}
+    ]},
+    {"id": "warfare", "name": "Banner & Steel", "ranks": [
+      {"rank": 1, "id": "warfare_1", "name": "House Guard", "cost": 250, "bonus": {"knight_eff": 0.15}},
+      {"rank": 2, "id": "warfare_2", "name": "Siege Drafts", "cost": 500, "bonus": {"siege_progress": 0.1}},
+      {"rank": 3, "id": "warfare_3", "name": "March Discipline", "cost": 1000, "bonus": {"martial": 2}},
+      {"rank": 4, "id": "warfare_4", "name": "Hardened Veterans", "cost": 1500, "bonus": {"army_maintenance": -0.1}},
+      {"rank": 5, "id": "warfare_5", "name": "High Commander", "cost": 2500, "bonus": {"advantage": 5}}
+    ]},
+    {"id": "law", "name": "Charter & Seal", "ranks": [
+      {"rank": 1, "id": "law_1", "name": "Measured Tolls", "cost": 250, "bonus": {"tax_mult": 0.05}},
+      {"rank": 2, "id": "law_2", "name": "Sworn Bailiffs", "cost": 500, "bonus": {"control_growth": 0.2}},
+      {"rank": 3, "id": "law_3", "name": "Shire Ledgers", "cost": 1000, "bonus": {"domain_limit": 1}},
+      {"rank": 4, "id": "law_4", "name": "Court Precedent", "cost": 1500, "bonus": {"vassal_opinion": 10}},
+      {"rank": 5, "id": "law_5", "name": "Crown Charter", "cost": 2500, "bonus": {"stewardship": 2, "tax_mult": 0.1}}
+    ]},
+    {"id": "guile", "name": "Whisper & Key", "ranks": [
+      {"rank": 1, "id": "guile_1", "name": "Quiet Couriers", "cost": 250, "bonus": {"scheme_secrecy": 10}},
+      {"rank": 2, "id": "guile_2", "name": "Ledger Shadows", "cost": 500, "bonus": {"intrigue": 2}},
+      {"rank": 3, "id": "guile_3", "name": "Hardened Watch", "cost": 1000, "bonus": {"dread_gain": 0.2}},
+      {"rank": 4, "id": "guile_4", "name": "Double Seals", "cost": 1500, "bonus": {"scheme_power": 15}},
+      {"rank": 5, "id": "guile_5", "name": "Unseen Hand", "cost": 2500, "bonus": {"max_schemes": 1}}
+    ]},
+    {"id": "erudition", "name": "Chronicle & Quill", "ranks": [
+      {"rank": 1, "id": "erudition_1", "name": "Archivist Copies", "cost": 250, "bonus": {"learning": 2}},
+      {"rank": 2, "id": "erudition_2", "name": "Survey Tables", "cost": 500, "bonus": {"development_growth": 0.15}},
+      {"rank": 3, "id": "erudition_3", "name": "Learned Counsel", "cost": 1000, "bonus": {"councilor_eff": 0.1}},
+      {"rank": 4, "id": "erudition_4", "name": "Civic Chronicles", "cost": 1500, "bonus": {"prestige_mult": 0.1}},
+      {"rank": 5, "id": "erudition_5", "name": "Academy Patron", "cost": 2500, "bonus": {"learning": 3, "lifestyle_xp": 0.15}}
+    ]},
+    {"id": "glory", "name": "Oath & Renown", "ranks": [
+      {"rank": 1, "id": "glory_1", "name": "Famed Heraldry", "cost": 250, "bonus": {"diplomacy": 2}},
+      {"rank": 2, "id": "glory_2", "name": "Northern Envoy", "cost": 500, "bonus": {"prestige_mult": 0.1}},
+      {"rank": 3, "id": "glory_3", "name": "Trusted Word", "cost": 1000, "bonus": {"opinion": 5}},
+      {"rank": 4, "id": "glory_4", "name": "Elector Weight", "cost": 1500, "bonus": {"elector_score": 10}},
+      {"rank": 5, "id": "glory_5", "name": "Storied House", "cost": 2500, "bonus": {"legitimacy_gain": 1, "renown_mult": 0.2}}
+    ]}
+  ]
+}

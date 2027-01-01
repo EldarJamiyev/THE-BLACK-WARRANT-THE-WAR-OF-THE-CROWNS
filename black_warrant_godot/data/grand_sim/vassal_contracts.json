@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "taxTiers": [
+    {"tier": 0, "id": "exempt", "label": "Exempt", "multiplier": 0.0, "opinion": 10},
+    {"tier": 1, "id": "low", "label": "Low", "multiplier": 0.5, "opinion": 5},
+    {"tier": 2, "id": "normal", "label": "Normal", "multiplier": 1.0, "opinion": 0},
+    {"tier": 3, "id": "high", "label": "High", "multiplier": 1.5, "opinion": -10},
+    {"tier": 4, "id": "extortionate", "label": "Extortionate", "multiplier": 2.0, "opinion": -25}
+  ],
+  "levyTiers": [
+    {"tier": 0, "id": "exempt", "label": "Exempt", "multiplier": 0.0, "opinion": 10},
+    {"tier": 1, "id": "low", "label": "Low", "multiplier": 0.5, "opinion": 5},
+    {"tier": 2, "id": "normal", "label": "Normal", "multiplier": 1.0, "opinion": 0},
+    {"tier": 3, "id": "high", "label": "High", "multiplier": 1.5, "opinion": -10},
+    {"tier": 4, "id": "massive", "label": "Massive", "multiplier": 2.0, "opinion": -25}
+  ],
+  "specialClauses": [
+    {"id": "march", "name": "Frontier March", "taxMod": -0.5, "levyMod": 0.2, "fortLevel": 1},
+    {"id": "scutage", "name": "Scutage Charter", "taxMod": 0.5, "levyMod": -0.5},
+    {"id": "palatinate", "name": "Palatine Autonomy", "taxMod": -0.2, "levyMod": -0.2, "prestigeMonthly": 0.5},
+    {"id": "coinage_rights", "name": "Coinage Rights", "taxMod": -0.05, "developmentGrowth": 0.2},
+    {"id": "revocation_protected", "name": "Revocation Protection", "blocksRevocation": true},
+    {"id": "religious_protection", "name": "Creed Protection", "blocksConversion": true},
+    {"id": "sanctioned_war", "name": "Sanctioned Banner", "allowsVassalWar": true},
+    {"id": "forced_partition", "name": "Forced Partition", "forcesPartition": true},
+    {"id": "council_rights", "name": "Guaranteed Seat", "guaranteesCouncil": true}
+  ],
+  "crownAuthorityTiers": [
+    {"tier": 1, "id": "autonomous", "name": "Autonomous Vassals", "opinion": 10, "titleRevocation": false, "stopVassalWars": false, "heirDesignation": false},
+    {"tier": 2, "id": "limited", "name": "Limited Authority", "opinion": 0, "titleRevocation": true, "stopVassalWars": false, "heirDesignation": false},
+    {"tier": 3, "id": "high", "name": "High Authority", "opinion": -10, "titleRevocation": true, "stopVassalWars": true, "heirDesignation": false},
+    {"tier": 4, "id": "absolute", "name": "Absolute Authority", "opinion": -25, "titleRevocation": true, "stopVassalWars": true, "heirDesignation": true}
+  ],
+  "councilTasks": [
+    {"id": "integrate_title", "seat": "chancellor", "name": "Integrate Title"},
+    {"id": "increase_control", "seat": "marshal", "name": "Restore Control"},
+    {"id": "train_commanders", "seat": "marshal", "name": "Drill Captains"},
+    {"id": "increase_development", "seat": "steward", "name": "Develop Shire"},
+    {"id": "promote_culture", "seat": "steward", "name": "Spread Customs"},
+    {"id": "find_secrets", "seat": "spymaster", "name": "Uncover Secrets"},
+    {"id": "disrupt_schemes", "seat": "spymaster", "name": "Disrupt Plots"},
+    {"id": "convert_faith", "seat": "archivist", "name": "Reconcile Creed"},
+    {"id": "fabricate_claim", "seat": "archivist", "name": "Draft Claim"}
+  ]
+}
