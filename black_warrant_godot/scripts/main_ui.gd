@@ -1251,7 +1251,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			Events.dev_console_toggled.emit(not dev_console.visible)
 		elif event.keycode == KEY_F12:
 			Events.telemetry_toggled.emit(not telemetry_overlay.visible)
-		elif event.keycode == KEY_F9 and campaign_hud.visible:
+		elif event.keycode == KEY_F9 and campaign_hud.visible and not modal_backdrop.visible:
 			ui_state_tester.visible = not ui_state_tester.visible
 			if ui_state_tester.visible: ui_state_tester.grab_focus()
 		elif event.keycode == KEY_ESCAPE:
