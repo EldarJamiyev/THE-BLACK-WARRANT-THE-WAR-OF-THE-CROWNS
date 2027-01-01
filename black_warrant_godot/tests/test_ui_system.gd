@@ -21,6 +21,33 @@ func test_packaged_fonts_and_14_svg_icons_load() -> void:
 
 	assert_eq(UITokens.format_int(38500), "38,500", "Tabular integer formatting must include thousand separator")
 
+func test_campaign_hud_task_chips_and_dock_are_keyboard_reachable() -> void:
+	var hud := CampaignHUD.new()
+	add_child(hud)
+	await get_tree().process_frame
+	assert_eq(hud.nav_buttons.size(), 10, "All ten campaign stations must be present")
+	assert_eq(hud.lens_buttons.size(), 4, "All four map lenses must be present")
+	for tab_id: String in hud.nav_buttons.keys():
+		var nav_button: Control = hud.nav_buttons[tab_id] as Control
+		assert_eq(nav_button.focus_mode, Control.FOCUS_ALL, "Station %s must be keyboard reachable" % tab_id)
+	for lens_id: String in hud.lens_buttons.keys():
+		var lens_button: Control = hud.lens_buttons[lens_id] as Control
+		assert_eq(lens_button.focus_mode, Control.FOCUS_ALL, "Map lens %s must be keyboard reachable" % lens_id)
+	assert_eq(hud.chip_treasury.mouse_filter, Control.MOUSE_FILTER_STOP)
+	assert_eq(hud.chip_grain.mouse_filter, Control.MOUSE_FILTER_STOP)
+	assert_eq(hud.chip_banner.mouse_filter, Control.MOUSE_FILTER_STOP)
+	assert_eq(hud.chip_electors.mouse_filter, Control.MOUSE_FILTER_STOP)
+	var selected: Dictionary = {"tab": ""}
+	hud.nav_selected.connect(func(tab_id: String) -> void: selected["tab"] = tab_id)
+	var click: InputEventMouseButton = InputEventMouseButton.new()
+	click.pressed = true
+	click.button_index = MOUSE_BUTTON_LEFT
+	hud.chip_electors.gui_input.emit(click)
+	assert_eq(str(selected.get("tab", "")), "crowns", "Elector resource chip must open the Elector pane")
+	hud.free()
+	await get_tree().process_frame
+	assert_no_new_orphans("Campaign HUD teardown must leave zero orphan nodes")
+
 func test_telemetry_overlay_visibility_f3_toggle_and_live_metrics() -> void:
 	var prev_tel: bool = TelemetryOverlay.get_telemetry_setting()
 	TelemetryOverlay.set_telemetry_setting(false)

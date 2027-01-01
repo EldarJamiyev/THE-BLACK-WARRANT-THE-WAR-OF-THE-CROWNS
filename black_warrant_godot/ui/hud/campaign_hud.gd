@@ -24,6 +24,7 @@ var speed_buttons: Array[Button] = []
 var nav_buttons: Dictionary = {}
 var lens_buttons: Dictionary = {}
 var active_lens: String = "terrain"
+var _lens_ids: Array[String] = ["terrain", "political", "parchment", "winter"]
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -50,6 +51,13 @@ func _build_top_bar() -> void:
 	# House Garamov Crest + Cinzel Title
 	var crest_box := HBoxContainer.new()
 	crest_box.add_theme_constant_override("separation", 10)
+	crest_box.mouse_filter = Control.MOUSE_FILTER_STOP
+	crest_box.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	crest_box.gui_input.connect(func(event: InputEvent) -> void:
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			nav_selected.emit("domain")
+			crest_box.accept_event()
+	)
 	h.add_child(crest_box)
 
 	var crest_ic := TextureRect.new()
@@ -98,6 +106,10 @@ func _build_top_bar() -> void:
 	chip_electors = ResourceChip.new()
 	chips_hb.add_child(chip_electors)
 	chip_electors.configure("realm", "ELECTORS", "1 / 7")
+	_bind_resource_jump(chip_treasury, "domain", "Open domain and treasury")
+	_bind_resource_jump(chip_grain, "keep", "Open Blackthorne Keep stores")
+	_bind_resource_jump(chip_banner, "party", "Open party and Black Banner roster")
+	_bind_resource_jump(chip_electors, "crowns", "Open the seven Elector offices")
 
 	var sp_r := Control.new()
 	sp_r.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -119,6 +131,8 @@ func _build_top_bar() -> void:
 		var sb := Button.new()
 		sb.text = speed_labels[i]
 		sb.custom_minimum_size = Vector2(34, 26)
+		sb.focus_mode = Control.FOCUS_ALL
+		sb.tooltip_text = "Paused · Space" if i == 0 else "%dx campaign speed · %d" % [i, i]
 		sb.add_theme_font_override("font", UITokens.font_mono())
 		sb.add_theme_font_size_override("font_size", 12)
 		var spd_idx: int = i
@@ -206,6 +220,7 @@ func _build_left_rail() -> void:
 		var btn := NavRailButton.new()
 		vb.add_child(btn)
 		btn.configure(str(arr[1]), str(arr[2]), str(arr[3]))
+		btn.focus_mode = Control.FOCUS_ALL
 		btn.pressed.connect(func() -> void: nav_selected.emit(tab_id))
 		nav_buttons[tab_id] = btn
 
@@ -254,11 +269,13 @@ func _build_bookmark_strip() -> void:
 	hb.add_theme_constant_override("separation", 6)
 	strip.add_child(hb)
 
+	var bookmark_index: int = 0
 	for bm: Array in [["Blackthorne", "blackthorne_keep", "Home"], ["Frostgate", "frostgate", "North Pass"], ["Greybridge", "greybridge", "River Arch"], ["Valedorn", "valedorn_city", "High Throne"], ["Aurevannis", "aurevannis", "Ashen Capital"]]:
 		var b := Button.new()
 		b.text = str(bm[0])
-		b.focus_mode = Control.FOCUS_NONE
-		_bind_non_sticky_tooltip(b, "Center camera on %s (%s)" % [str(bm[0]), str(bm[2])])
+		b.focus_mode = Control.FOCUS_ALL
+		var key_hint: String = "F%d" % (bookmark_index + 1) if bookmark_index < 4 else ""
+		_bind_non_sticky_tooltip(b, "Center camera on %s (%s)%s" % [str(bm[0]), str(bm[2]), " · " + key_hint if not key_hint.is_empty() else ""])
 		b.custom_minimum_size = Vector2(106, 36)
 		b.add_theme_font_size_override("font_size", 14)
 		b.add_theme_stylebox_override("normal", UITokens.make_button_style(UITokens.IRON_OAK_DARK, UITokens.BRASS, 1))
@@ -271,6 +288,7 @@ func _build_bookmark_strip() -> void:
 			bookmark_requested.emit(sid)
 		)
 		hb.add_child(b)
+		bookmark_index += 1
 
 func get_quick_jump_rect() -> Rect2:
 	return _bookmark_strip.get_global_rect() if _bookmark_strip != null else Rect2()
@@ -315,8 +333,10 @@ func _build_lens_dock() -> void:
 		b.text = str(lens[0])
 		b.icon = UITokens.icon(str(lens[2]))
 		b.expand_icon = false
-		b.focus_mode = Control.FOCUS_NONE
-		_bind_non_sticky_tooltip(b, str(lens[3]))
+		b.focus_mode = Control.FOCUS_ALL
+		var lens_index: int = _lens_ids.find(str(lens[1]))
+		var lens_hint: String = "%s · F%d" % [str(lens[3]), lens_index + 6] if lens_index < 3 else str(lens[3])
+		_bind_non_sticky_tooltip(b, lens_hint)
 		b.custom_minimum_size = Vector2(112, 36)
 		b.add_theme_font_size_override("font_size", 14)
 		b.add_theme_color_override("font_color", Color("#F0E4CC"))
@@ -339,7 +359,7 @@ func _build_lens_dock() -> void:
 	var b_home := Button.new()
 	b_home.icon = UITokens.icon("atlas")
 	b_home.expand_icon = true
-	b_home.focus_mode = Control.FOCUS_NONE
+	b_home.focus_mode = Control.FOCUS_ALL
 	b_home.custom_minimum_size = Vector2(38, 32)
 	_bind_non_sticky_tooltip(b_home, "Center on Blackthorne Keep [Home]")
 	b_home.pressed.connect(func() -> void:
@@ -351,7 +371,7 @@ func _build_lens_dock() -> void:
 	var b_save := Button.new()
 	b_save.icon = UITokens.icon("save")
 	b_save.expand_icon = true
-	b_save.focus_mode = Control.FOCUS_NONE
+	b_save.focus_mode = Control.FOCUS_ALL
 	b_save.custom_minimum_size = Vector2(38, 32)
 	_bind_non_sticky_tooltip(b_save, "Seal & Save Chronicle [F5]")
 	b_save.pressed.connect(func() -> void:
@@ -373,6 +393,16 @@ func set_active_lens(lens_id: String) -> void:
 			b.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
 		else:
 			b.add_theme_stylebox_override("normal", UITokens.make_button_style(UITokens.IRON_OAK_DARK, UITokens.BRASS_MUTED, 1))
+
+func _bind_resource_jump(chip: ResourceChip, tab_id: String, hint: String) -> void:
+	chip.mouse_filter = Control.MOUSE_FILTER_STOP
+	chip.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	chip.tooltip_text = hint
+	chip.gui_input.connect(func(event: InputEvent) -> void:
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			nav_selected.emit(tab_id)
+			chip.accept_event()
+	)
 
 func refresh_state() -> void:
 	if chip_treasury == null:

@@ -66,6 +66,12 @@ func test_watchworks_and_construction_controls_mutate_and_save_live_state() -> v
 	var fortify_button: Button = screen.get("_btn_fortify") as Button
 	assert_false(fortify_button.disabled, "Watchworks must be actionable with at least 900 SM")
 	fortify_button.pressed.emit()
+	assert_eq(int((Vault.settlements_by_id[KEEP_ID] as Dictionary).get("garrison", 0)), old_garrison, "The first press must only stage a confirmation")
+	assert_eq(CampaignState.treasury_sm, 3200, "The first press must not spend treasury")
+	assert_eq(fortify_button.text, "CONFIRM · 900 SM")
+	var cancel_button: Button = screen.get("_btn_fortify_cancel") as Button
+	assert_true(cancel_button.visible, "A safe cancel action must appear before the cost is applied")
+	fortify_button.pressed.emit()
 	var new_garrison: int = int((Vault.settlements_by_id[KEEP_ID] as Dictionary).get("garrison", 0))
 	assert_eq(new_garrison, old_garrison + 40, "Watchworks action must increase only the Keep's recorded garrison by 40")
 	assert_eq(CampaignState.treasury_sm, 2300, "Watchworks must debit 900 SM")
@@ -86,6 +92,23 @@ func test_watchworks_and_construction_controls_mutate_and_save_live_state() -> v
 	screen.queue_free()
 	await get_tree().process_frame
 	assert_no_new_orphans("Fortification dossier actions and save/load must leave zero orphan nodes")
+
+func test_watchworks_cancel_leaves_campaign_unchanged() -> void:
+	var old_treasury: int = CampaignState.treasury_sm
+	var old_garrison: int = int((Vault.settlements_by_id[KEEP_ID] as Dictionary).get("garrison", 0))
+	var screen: Control = DOSSIER_SCRIPT.new() as Control
+	add_child(screen)
+	var fortify_button: Button = screen.get("_btn_fortify") as Button
+	fortify_button.pressed.emit()
+	var cancel_button: Button = screen.get("_btn_fortify_cancel") as Button
+	assert_true(cancel_button.visible)
+	cancel_button.pressed.emit()
+	assert_false(cancel_button.visible)
+	assert_eq(CampaignState.treasury_sm, old_treasury)
+	assert_eq(int((Vault.settlements_by_id[KEEP_ID] as Dictionary).get("garrison", 0)), old_garrison)
+	screen.queue_free()
+	await get_tree().process_frame
+	assert_no_new_orphans("Cancelled watchworks order must leave zero orphan nodes")
 
 func test_pre_extension_v7_save_restores_authored_garrison_values() -> void:
 	var old_style_save: Dictionary = CampaignState.serialize_state()

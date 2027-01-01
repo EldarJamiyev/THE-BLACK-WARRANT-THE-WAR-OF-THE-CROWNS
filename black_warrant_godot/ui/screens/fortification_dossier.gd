@@ -16,6 +16,7 @@ var _rating_bars: Dictionary = {}
 var _project_picker: OptionButton
 var _btn_project: Button
 var _btn_fortify: Button
+var _btn_fortify_cancel: Button
 var _btn_expand: Button
 var _btn_close: Button
 var _project_status: Label
@@ -23,6 +24,7 @@ var _project_progress: ProgressBar
 var _built_label: Label
 var _stores_label: Label
 var _feedback_label: Label
+var _fortify_confirmation_pending: bool = false
 
 func configure(expanded: bool) -> void:
 	expanded_mode = expanded
@@ -220,10 +222,19 @@ func _build_watchworks(parent: VBoxContainer) -> void:
 	_btn_fortify = Button.new()
 	_btn_fortify.name = "FortifyKeepWatchworksButton"
 	_btn_fortify.text = "FORTIFY · 900 SM"
-	_btn_fortify.custom_minimum_size = Vector2(158, 40)
+	_btn_fortify.custom_minimum_size = Vector2(188, 40)
 	UITokens.apply_dilemma_button_style(_btn_fortify, true)
 	_btn_fortify.pressed.connect(_on_fortify_pressed)
 	row.add_child(_btn_fortify)
+
+	_btn_fortify_cancel = Button.new()
+	_btn_fortify_cancel.name = "CancelFortifyKeepWatchworksButton"
+	_btn_fortify_cancel.text = "CANCEL"
+	_btn_fortify_cancel.custom_minimum_size = Vector2(82, 40)
+	_btn_fortify_cancel.visible = false
+	UITokens.apply_dilemma_button_style(_btn_fortify_cancel, false)
+	_btn_fortify_cancel.pressed.connect(_cancel_fortify_confirmation)
+	row.add_child(_btn_fortify_cancel)
 
 func _build_construction(parent: VBoxContainer) -> void:
 	var section := _make_section("FIEF CONSTRUCTION QUEUE")
@@ -352,6 +363,14 @@ func _on_fortify_pressed() -> void:
 	if fief.is_empty():
 		_feedback_label.text = "No Keep fortification authority is recorded in this campaign origin."
 		return
+	if not _fortify_confirmation_pending:
+		_fortify_confirmation_pending = true
+		_btn_fortify.text = "CONFIRM · 900 SM"
+		_btn_fortify_cancel.visible = true
+		_feedback_label.text = "Confirm watchworks reinforcement: spend 900 SM and add 40 personnel to Blackthorne Keep's registered garrison. Black Banner and Domain Warden totals do not change."
+		return
+	_fortify_confirmation_pending = false
+	_btn_fortify_cancel.visible = false
 	var record_before: Dictionary = _get_keep_record()
 	var old_garrison: int = int(record_before.get("garrison", 0))
 	var old_treasury: int = CampaignState.treasury_sm
@@ -363,6 +382,12 @@ func _on_fortify_pressed() -> void:
 		_feedback_label.text = "Insufficient treasury: 900 SM required."
 	else:
 		_feedback_label.text = "No fortification change was recorded."
+	_refresh()
+
+func _cancel_fortify_confirmation() -> void:
+	_fortify_confirmation_pending = false
+	_btn_fortify_cancel.visible = false
+	_feedback_label.text = "Watchworks order cancelled; no treasury or garrison change was made."
 	_refresh()
 
 func _get_keep_record() -> Dictionary:
@@ -425,6 +450,10 @@ func _refresh() -> void:
 	_stores_label.text = "Tracked physical winter reserve: %s tonnes of grain. Firewood, smoked meat and siege supplies are not separate physical ledgers in the current runtime, so no stock figures are fabricated." % UITokens.format_int(CampaignState.winter_grain_t)
 	if _btn_fortify != null:
 		_btn_fortify.disabled = not has_authority or CampaignState.treasury_sm < WATCHWORKS_COST_SM
+		if not _fortify_confirmation_pending:
+			_btn_fortify.text = "FORTIFY · 900 SM"
+	if _btn_fortify_cancel != null:
+		_btn_fortify_cancel.visible = _fortify_confirmation_pending
 	_refresh_project_controls()
 
 func _set_summary(key: String, value: String) -> void:

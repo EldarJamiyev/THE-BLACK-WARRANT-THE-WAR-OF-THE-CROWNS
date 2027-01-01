@@ -5,6 +5,22 @@ extends HBoxContainer
 ## Center: Gold-Framed 3:4 Portrait + Status Pill + Eagle Crest + 2-Page Dossier Book CTA
 ## Right: Tactile Watermarked Aged Vellum Parley Chamber + Traits/Loyalty/Hooks Grid (Zero Dead Space!).
 
+class TrustStandingRing extends Control:
+	var standing: float = 0.0
+
+	func set_standing(value: int) -> void:
+		standing = clampf(float(value) / 100.0, 0.0, 1.0)
+		queue_redraw()
+
+	func _draw() -> void:
+		var centre: Vector2 = size * 0.5
+		var radius: float = minf(size.x, size.y) * 0.5 - 4.0
+		if radius <= 0.0:
+			return
+		draw_arc(centre, radius, 0.0, TAU, 40, Color(0.10, 0.09, 0.07, 0.92), 4.0, true)
+		if standing > 0.0:
+			draw_arc(centre, radius, -PI * 0.5, -PI * 0.5 + TAU * standing, 40, Color("#C5A059"), 4.0, true)
+
 signal dossier_book_requested(character: Dictionary)
 
 var _search: LineEdit
@@ -12,6 +28,7 @@ var _list_vb: VBoxContainer
 var _filter_buttons: Dictionary = {}
 var _active_filter: String = "all"
 var _portrait_rect: TextureRect
+var _trust_ring: Control
 var _lbl_name: Label
 var _lbl_title: Label
 var _lbl_polity: Label
@@ -108,6 +125,19 @@ func _build_columns() -> void:
 	_portrait_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_portrait_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	p_frame.add_child(_portrait_rect)
+	# A small live trust ring keeps the portrait drawer's standing readout visible
+	# at a glance. The numeric value remains adjacent for keyboard and screen-reader use.
+	_trust_ring = TrustStandingRing.new()
+	_trust_ring.name = "TrustStandingRing"
+	_trust_ring.custom_minimum_size = Vector2(48, 48)
+	_trust_ring.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	_trust_ring.offset_left = -58
+	_trust_ring.offset_top = -58
+	_trust_ring.offset_right = -8
+	_trust_ring.offset_bottom = -8
+	_trust_ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_trust_ring.tooltip_text = "Recorded campaign trust. Editorial aptitudes are not campaign statistics."
+	p_frame.add_child(_trust_ring)
 
 	_lbl_name = Label.new()
 	_lbl_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -312,7 +342,7 @@ func _build_columns() -> void:
 	]:
 		var tb := Button.new()
 		tb.text = str(topic[0])
-		tb.focus_mode = Control.FOCUS_NONE
+		tb.focus_mode = Control.FOCUS_ALL
 		tb.custom_minimum_size = Vector2(108, 34)
 		tb.add_theme_font_size_override("font_size", 13)
 		tb.add_theme_stylebox_override("normal", UITokens.make_button_style(UITokens.IRON_OAK_DARK, UITokens.BRASS, 1))
@@ -323,6 +353,7 @@ func _build_columns() -> void:
 		tb.add_theme_color_override("font_pressed_color", Color("#FFFFFF"))
 		var q_line: String = str(topic[1])
 		var t_key: String = str(topic[2])
+		tb.tooltip_text = "Discuss %s with the selected courtier. Press Enter to send." % str(topic[0])
 		tb.pressed.connect(func() -> void:
 			_send_parley_line(q_line, t_key)
 		)
@@ -331,7 +362,7 @@ func _build_columns() -> void:
 
 	_btn_favor = Button.new()
 	_btn_favor.text = "Royal Favor (-250 SM)"
-	_btn_favor.focus_mode = Control.FOCUS_NONE
+	_btn_favor.focus_mode = Control.FOCUS_ALL
 	_btn_favor.custom_minimum_size = Vector2(158, 34)
 	_btn_favor.add_theme_font_size_override("font_size", 13)
 	_btn_favor.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
@@ -353,7 +384,7 @@ func _build_columns() -> void:
 
 	var b_say := Button.new()
 	b_say.text = "Speak"
-	b_say.focus_mode = Control.FOCUS_NONE
+	b_say.focus_mode = Control.FOCUS_ALL
 	b_say.custom_minimum_size = Vector2(96, 40)
 	b_say.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
 	b_say.pressed.connect(_send_parley)
@@ -456,6 +487,8 @@ func select_character(ch: Dictionary) -> void:
 	_lbl_title.text = str(ch.get("title", ch.get("role", "")))
 	_lbl_polity.text = "%s · %s" % [Vault.get_polity_name(str(ch.get("polityId", ""))).to_upper(), loc_name.to_upper()]
 	_lbl_status.text = "● AT %s  ·  TRUST %d/100" % [loc_name.to_upper(), trust_val]
+	if _trust_ring != null:
+		(_trust_ring as TrustStandingRing).set_standing(trust_val)
 	_portrait_rect.texture = Vault.load_art_texture(str(ch.get("artPath", "")))
 
 	for old: Node in _stats_hb.get_children():

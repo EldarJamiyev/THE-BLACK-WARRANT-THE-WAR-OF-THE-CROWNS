@@ -803,6 +803,19 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed:
 		if event.keycode == KEY_QUOTELEFT: Events.dev_console_toggled.emit(not dev_console.visible)
 		elif event.keycode == KEY_F12: Events.telemetry_toggled.emit(not telemetry_overlay.visible)
+		elif event.keycode == KEY_F9 and campaign_hud.visible and not modal_backdrop.visible:
+			_run_campaign_ui_qa_check()
+		elif event.keycode >= KEY_F1 and event.keycode <= KEY_F4 and campaign_hud.visible and not modal_backdrop.visible:
+			var bookmark_index: int = int(event.keycode - KEY_F1)
+			var bookmark_ids: Array[String] = ["blackthorne_keep", "frostgate", "greybridge", "valedorn_city"]
+			if bookmark_index < bookmark_ids.size():
+				campaign_hud.bookmark_requested.emit(bookmark_ids[bookmark_index])
+		elif event.keycode >= KEY_F6 and event.keycode <= KEY_F8 and campaign_hud.visible and not modal_backdrop.visible:
+			var lens_index: int = int(event.keycode - KEY_F6)
+			if lens_index < 3:
+				var lens_id: String = str(["terrain", "political", "parchment"][lens_index])
+				campaign_hud.set_active_lens(lens_id)
+				world_3d.set_lens(lens_id)
 		elif event.keycode == KEY_ESCAPE:
 			if dev_console.visible: Events.dev_console_toggled.emit(false)
 			elif modal_backdrop.visible: _close_modal()
@@ -811,15 +824,36 @@ func _unhandled_input(event: InputEvent) -> void:
 			elif keep_hud.visible: _set_keep_mode(false)
 			elif battle_hud.visible: _exit_battle()
 			elif settlement_inspector.visible: settlement_inspector.visible = false
-		elif event.keycode == KEY_K and (campaign_hud.visible or keep_hud.visible) and not modal_backdrop.visible: _set_keep_mode(not keep_hud.visible)
-		elif event.keycode == KEY_C and campaign_hud.visible and not modal_backdrop.visible: _open_court_screen("")
-		elif event.keycode == KEY_P and campaign_hud.visible and not modal_backdrop.visible: _open_party_screen()
-		elif event.keycode == KEY_M and campaign_hud.visible and not modal_backdrop.visible: _open_archive_screen()
+		elif campaign_hud.visible and not modal_backdrop.visible and not keep_hud.visible and not battle_hud.visible:
+			if event.keycode == KEY_1: CampaignState.set_speed(1)
+			elif event.keycode == KEY_2: CampaignState.set_speed(2)
+			elif event.keycode == KEY_3: CampaignState.set_speed(3)
+			elif event.keycode == KEY_W: _on_nav_selected("war_table")
+			elif event.keycode == KEY_K: _on_nav_selected("keep")
+			elif event.keycode == KEY_C: _on_nav_selected("court")
+			elif event.keycode == KEY_P: _on_nav_selected("party")
+			elif event.keycode == KEY_D: _on_nav_selected("domain")
+			elif event.keycode == KEY_B: _on_nav_selected("host")
+			elif event.keycode == KEY_I: _on_nav_selected("crowns")
+			elif event.keycode == KEY_R: _on_nav_selected("reckoning")
+			elif event.keycode == KEY_A or event.keycode == KEY_M: _on_nav_selected("archive")
+			elif event.keycode == KEY_O: _on_nav_selected("settings")
 		elif event.keycode == KEY_HOME and campaign_hud.visible: world_3d.focus_settlement("blackthorne_keep", false)
 		elif event.keycode == KEY_F5 and campaign_hud.visible:
 			if CampaignState.save_campaign(): toast.show_message("Sovereign Chronicle sealed and saved.")
 		elif event.keycode == KEY_SPACE and campaign_hud.visible:
 			CampaignState.set_speed(0 if CampaignState.speed > 0 else 1)
+
+func _run_campaign_ui_qa_check() -> void:
+	var checks: Array[String] = []
+	checks.append("HUD: %s" % ("ready" if campaign_hud != null and campaign_hud.visible else "unavailable"))
+	checks.append("World canvas: %s" % ("ready" if world_3d != null and is_instance_valid(world_3d) else "unavailable"))
+	checks.append("Campaign state: %s" % ("ready" if CampaignState != null else "unavailable"))
+	checks.append("Dock: %d / 10" % (campaign_hud.nav_buttons.size() if campaign_hud != null else 0))
+	checks.append("Map lenses: %d / 4" % (campaign_hud.lens_buttons.size() if campaign_hud != null else 0))
+	checks.append("Electors: %d / %d" % [CampaignState.electors_pledged, CampaignState.electors_total])
+	checks.append("Keep dossier: %s" % ("open" if is_instance_valid(_active_keep_fortification_dossier) else "closed"))
+	toast.show_message("F9 CAMPAIGN UI CHECK · " + " · ".join(checks), 5.0)
 
 # --- Delegated Modals, Outcomes & Automated Harnesses ---
 func _open_party_encounter_modal(party: Dictionary, force_open: bool = false) -> void:
