@@ -27,7 +27,7 @@ func populate(ch: Dictionary) -> void:
 	var pol_name: String = Vault.get_polity_name(pol_id)
 	var loc_id: String = str(ch.get("locationId", "")).strip_edges()
 	var seat_dict: Dictionary = Vault.settlements_by_id.get(loc_id, {}) as Dictionary if not loc_id.is_empty() else {}
-	var seat_name: String = str(seat_dict.get("name", "Location Not Recorded"))
+	var seat_name: String = str(seat_dict.get("name", ch.get("locationLabel", "Location Not Recorded")))
 	var matching_cards: Array = _find_character_archive_cards(ch)
 
 	# =========================================================================
@@ -708,7 +708,7 @@ func _make_dossier_stat_assessment(ch: Dictionary) -> Control:
 
 	root.add_child(_make_crimson_ribbon("II. Recorded Aptitudes & Evidence"))
 	var intro := Label.new()
-	intro.text = "Full-roster reassessment: every one of the 134 registered characters has eight separately reviewed editorial scores. Each card defines the attribute, cites this character's biography or bounded office evidence, explains why it supports the score, and states confidence. These are not canon abilities or campaign-simulation inputs."
+	intro.text = "Full-roster reassessment: every one of the %d registered characters has eight separately reviewed editorial scores. Each card defines the attribute, cites this character's biography or bounded office evidence, explains why it supports the score, and states confidence. These are not canon abilities or campaign-simulation inputs." % Vault.characters.size()
 	intro.autowrap_mode = TextServer.AUTOWRAP_WORD
 	UITokens.style_serif_label(intro, 11, UITokens.INK_MUTED, true)
 	root.add_child(intro)
