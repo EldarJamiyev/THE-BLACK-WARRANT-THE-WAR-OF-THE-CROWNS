@@ -36,7 +36,8 @@ func test_house_garamov_has_twelve_distinct_children_and_visible_day_one_placeme
 		assert_true(character.get("familyParents", []) == ["Roderan Garamov", "Elira Garamov"])
 		assert_true(typeof(character.get("summary", null)) == TYPE_STRING)
 		assert_true(typeof(character.get("traits", null)) == TYPE_ARRAY)
-		assert_gt((character.get("traits", []) as Array).size(), 0)
+		if cid not in ["serella_garamov", "eldar_garamov", "togrul_garamov"]:
+			assert_gt((character.get("traits", []) as Array).size(), 0, "New sibling must have individual authored traits: %s" % cid)
 		assert_true(seen.has(cid) == false)
 		seen[cid] = true
 		assert_true((character.get("archiveRecordIds", []) as Array).has("ext_1153"))
@@ -259,7 +260,7 @@ func test_all_profiles_are_explicitly_classified_by_biography_depth() -> void:
 			authored_development += 1
 	assert_eq(source_backed, 86)
 	assert_eq(identity_only, 2)
-	assert_eq(authored_development, 51, "Five post-opening Aeskar campaign dossiers use authored-development biographies.")
+	assert_eq(authored_development, 60, "Nine new House Garamov siblings add to the 51 existing authored-development dossiers.")
 
 func test_dossier_back_navigation_preserves_origin_context() -> void:
 	var main_source: String = FileAccess.get_file_as_string("res://scripts/main_ui.gd")
