@@ -80,12 +80,13 @@ func _build_header(parent: VBoxContainer) -> void:
 
 func _build_force_ledger(parent: VBoxContainer) -> void:
 	var panel := _section("SEPARATE FORCE ESTABLISHMENTS")
+	var body: VBoxContainer = _section_body(panel)
 	parent.add_child(panel)
 	var grid := GridContainer.new()
 	grid.columns = 3
 	grid.add_theme_constant_override("h_separation", 8)
 	grid.add_theme_constant_override("v_separation", 8)
-	panel.add_child(grid)
+	body.add_child(grid)
 	_add_metric(grid, "banner", "BLACK BANNER", "200 / 1,000")
 	_add_metric(grid, "wardens", "DOMAIN WARDENS", "700 · 31 STATIONS")
 	_add_metric(grid, "army", "FIELD ARMY", "NOT SUMMONED")
@@ -109,12 +110,13 @@ func _add_metric(parent: GridContainer, key: String, label_text: String, value: 
 
 func _build_readiness(parent: VBoxContainer) -> void:
 	var panel := _section("READINESS & WINTER LOGISTICS")
+	var body: VBoxContainer = _section_body(panel)
 	parent.add_child(panel)
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 10)
 	grid.add_theme_constant_override("v_separation", 8)
-	panel.add_child(grid)
+	body.add_child(grid)
 	_add_readiness_row(grid, "watch", "31-STATION WATCH READINESS", 100.0)
 	_add_readiness_row(grid, "academy", "BLACKTHORNE ACADEMY", 5.0)
 	_add_readiness_row(grid, "cohesion", "COMBINED ARMY COHESION", 100.0)
@@ -123,7 +125,7 @@ func _build_readiness(parent: VBoxContainer) -> void:
 	note.text = "Army operations account for field columns only. The 1,000 sworn Black Banner and 700 Domain Wardens remain separate establishments; 200 is the active central cadre."
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD
 	UITokens.style_serif_label(note, 11, UITokens.INK_DARK)
-	panel.add_child(note)
+	body.add_child(note)
 
 func _add_readiness_row(parent: GridContainer, key: String, title: String, maximum: float) -> void:
 	var panel := PanelContainer.new()
@@ -150,12 +152,13 @@ func _add_readiness_row(parent: GridContainer, key: String, title: String, maxim
 
 func _build_command_panel(parent: VBoxContainer) -> void:
 	var panel := _section("COMMAND ORDERS · LIVE CAMPAIGN ACTIONS")
+	var body: VBoxContainer = _section_body(panel)
 	parent.add_child(panel)
 	var button_grid := GridContainer.new()
 	button_grid.columns = 3
 	button_grid.add_theme_constant_override("h_separation", 7)
 	button_grid.add_theme_constant_override("v_separation", 7)
-	panel.add_child(button_grid)
+	body.add_child(button_grid)
 	_btn_muster = _make_action_button(button_grid, "MUSTER +30 · 700 SM", true, _on_muster_pressed)
 	_btn_academy = _make_action_button(button_grid, "ACADEMY DRILL · 550 SM", false, _on_academy_pressed)
 	_btn_watch = _make_action_button(button_grid, "REINFORCE WATCH · 650 SM", false, _on_watch_pressed)
@@ -164,7 +167,7 @@ func _build_command_panel(parent: VBoxContainer) -> void:
 	_btn_disband = _make_action_button(button_grid, "DISBAND FIELD ARMY", false, _on_disband_pressed)
 	var rally := HBoxContainer.new()
 	rally.add_theme_constant_override("separation", 8)
-	panel.add_child(rally)
+	body.add_child(rally)
 	_rally_picker = OptionButton.new()
 	_rally_picker.name = "MilitaryRallyPoint"
 	_rally_picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -183,12 +186,12 @@ func _build_command_panel(parent: VBoxContainer) -> void:
 	war_note.text = "Campaign-level war declarations are not enabled by the current legal/claims model. Use the verified diplomatic docket and tactical engagement system; this screen will not invent a casus belli."
 	war_note.autowrap_mode = TextServer.AUTOWRAP_WORD
 	UITokens.style_ui_label(war_note, 10, UITokens.IVORY_MUTED)
-	panel.add_child(war_note)
+	body.add_child(war_note)
 	var battle := Button.new()
 	battle.text = "LAUNCH TACTICAL ENGAGEMENT"
 	UITokens.apply_dilemma_button_style(battle, true)
 	battle.pressed.connect(func() -> void: tactical_battle_requested.emit())
-	panel.add_child(battle)
+	body.add_child(battle)
 
 func _make_action_button(parent: GridContainer, label: String, primary: bool, callback: Callable) -> Button:
 	var button := Button.new()
@@ -202,17 +205,21 @@ func _make_action_button(parent: GridContainer, label: String, primary: bool, ca
 
 func _build_regiments(parent: VBoxContainer) -> void:
 	var panel := _section("ACTIVE REGIMENTS & RETINUE COMPOSITION")
+	var body: VBoxContainer = _section_body(panel)
 	parent.add_child(panel)
 	_troop_roster = VBoxContainer.new()
 	_troop_roster.add_theme_constant_override("separation", 4)
-	panel.add_child(_troop_roster)
+	body.add_child(_troop_roster)
 	var row := HBoxContainer.new()
-	panel.add_child(row)
+	body.add_child(row)
 	var open_party := Button.new()
 	open_party.text = "OPEN PARTY & TROOP TREE"
 	UITokens.apply_gold_cta_style(open_party)
 	open_party.pressed.connect(func() -> void: party_requested.emit())
 	row.add_child(open_party)
+
+func _section_body(panel: PanelContainer) -> VBoxContainer:
+	return panel.get_child(0) as VBoxContainer
 
 func _section(title_text: String) -> PanelContainer:
 	var panel := PanelContainer.new()
