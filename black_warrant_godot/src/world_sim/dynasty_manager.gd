@@ -159,6 +159,26 @@ func transfer_clan_leadership(heir_id: String) -> Dictionary:
 		"generation": generation_number
 	}
 
+func get_heirs_for_succession() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for ch: Dictionary in children:
+		if bool(ch.get("alive", true)):
+			out.append(ch.duplicate(true))
+	if out.is_empty():
+		return get_eligible_heirs()
+	return out
+
+func apply_heir_handover(heir_id: String, heir_name: String = "", heir_age: int = -1) -> Dictionary:
+	var result: Dictionary = transfer_clan_leadership(heir_id)
+	if not heir_name.is_empty():
+		clan_head_id = heir_id
+		clan_head_name = heir_name
+		result["new_head_id"] = clan_head_id
+		result["new_head_name"] = clan_head_name
+	if heir_age >= 16:
+		clan_head_age = heir_age
+	return result
+
 func serialize() -> Dictionary:
 	return {
 		"clan_head_id": clan_head_id,
