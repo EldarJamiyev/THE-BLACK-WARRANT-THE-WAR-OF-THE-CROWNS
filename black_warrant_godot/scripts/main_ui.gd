@@ -353,15 +353,343 @@ func _enter_campaign() -> void:
 	AudioManager.play_mood("campaign")
 	_sync_world_labels_visibility()
 
+func _on_ui_state_changed(_previous: String, current: String, _owner: String, _payload: Dictionary) -> void:
+	if ui_state_tester != null:
+		ui_state_tester.set_active_state(current)
+
+func _set_ui_state(state_id: String, owner_id: String = "", payload: Dictionary = {}, push_current: bool = true, force: bool = false) -> bool:
+	if ui_state_machine == null:
+		return false
+	return ui_state_machine.transition(state_id, owner_id, payload, push_current, force)
+
+func _release_council_drawer() -> void:
+	if is_instance_valid(_active_council_drawer):
+		_active_council_drawer.queue_free()
+	_active_council_drawer = null
+
+func _open_council_drawer() -> void:
+	if modal_backdrop != null and modal_backdrop.visible:
+		if ui_state_machine != null and not ui_state_machine.can_escape():
+			return
+		_close_modal()
+	_release_docked_workspace()
+	_release_council_drawer()
+	if get_viewport_rect().size.x < 1440.0:
+		_release_keep_fortification_dossier()
+	settlement_inspector.visible = false
+	var drawer: CouncilCourtDrawer = COUNCIL_DRAWER_SCRIPT.new() as CouncilCourtDrawer
+	_active_council_drawer = drawer
+	drawer.anchor_left = 1.0
+	drawer.anchor_right = 1.0
+	drawer.anchor_top = 0.0
+	drawer.anchor_bottom = 1.0
+	drawer.offset_left = -428.0
+	drawer.offset_right = -18.0
+	drawer.offset_top = 82.0
+	drawer.offset_bottom = -18.0
+	drawer.z_index = 220
+	drawer.close_requested.connect(_close_council_drawer)
+	drawer.inspect_character_requested.connect(_on_council_inspect_character)
+	drawer.dossier_requested.connect(_on_council_open_dossier)
+	drawer.task_requested.connect(_on_council_task_requested)
+	add_child(drawer)
+	_set_ui_state("council", "council_court_drawer", {}, true)
+
+func _close_council_drawer() -> void:
+	_release_council_drawer()
+	if ui_state_machine != null: ui_state_machine.reset()
+	if campaign_hud != null: campaign_hud.set_active_nav("war_table")
+
+func _on_council_inspect_character(character_id: String) -> void:
+	_release_council_drawer()
+	_open_court_screen(character_id)
+
+func _on_council_open_dossier(character_id: String) -> void:
+	_release_council_drawer()
+	var ch: Dictionary = Vault.characters_by_id.get(character_id, {}) as Dictionary
+	if not ch.is_empty():
+		_open_dossier_book_screen(ch)
+
+func _on_council_task_requested(_character_id: String, task_id: String) -> void:
+	_release_council_drawer()
+	match task_id:
+		"electors": _open_domain_screen(true)
+		"regency": _open_court_screen("aliya_jamiyeva")
+		"banner": _open_military_workspace()
+		"deep_reach": _open_domain_screen(false)
+		"academy": _open_kingdom_council_modal()
+		"watch": _open_military_workspace()
+		_: _open_court_screen("eldar_garamov")
+
+func _release_docked_workspace() -> void:
+	if is_instance_valid(_active_docked_workspace):
+		_active_docked_workspace.queue_free()
+	_active_docked_workspace = null
+	_active_docked_content = null
+	_active_docked_workspace_id = ""
+
+func _dock_task_workspace(content: Control, workspace_id: String, side: String, width: float) -> void:
+	_release_council_drawer()
+	_release_docked_workspace()
+	if get_viewport_rect().size.x < 1440.0:
+		_release_keep_fortification_dossier()
+	settlement_inspector.visible = false
+	var shell := PanelContainer.new()
+	shell.name = "TaskDrawer_" + workspace_id
+	shell.add_theme_stylebox_override("panel", UITokens.make_slate_card_style())
+	shell.mouse_filter = Control.MOUSE_FILTER_STOP
+	shell.z_index = 220
+	shell.anchor_top = 0.0
+	shell.anchor_bottom = 1.0
+	if side == "right":
+		shell.anchor_left = 1.0
+		shell.anchor_right = 1.0
+		shell.offset_left = -width - 18.0
+		shell.offset_right = -18.0
+	else:
+		shell.anchor_left = 0.0
+		shell.anchor_right = 0.0
+		shell.offset_left = 106.0
+		shell.offset_right = 106.0 + width
+	shell.offset_top = 82.0
+	shell.offset_bottom = -18.0
+	var margin := MarginContainer.new()
+	margin.add_theme_constant_override("margin_left", 8)
+	margin.add_theme_constant_override("margin_right", 8)
+	margin.add_theme_constant_override("margin_top", 8)
+	margin.add_theme_constant_override("margin_bottom", 8)
+	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
+	margin.add_child(content)
+	shell.add_child(margin)
+	add_child(shell)
+	_active_docked_workspace = shell
+	_active_docked_content = content
+	_active_docked_workspace_id = workspace_id
+
+func _close_docked_workspace() -> void:
+	_release_docked_workspace()
+	if ui_state_machine != null: ui_state_machine.reset()
+	if campaign_hud != null: campaign_hud.set_active_nav("war_table")
+
+func _open_military_workspace() -> void:
+	var screen: MilitaryWarScreen = MILITARY_SCREEN_SCRIPT.new() as MilitaryWarScreen
+	screen.close_requested.connect(_close_docked_workspace)
+	screen.party_requested.connect(func() -> void:
+		_release_docked_workspace()
+		_open_party_screen()
+	)
+	screen.tactical_battle_requested.connect(func() -> void:
+		_release_docked_workspace()
+		_launch_battle("Hostile Frontier Column", battle_3d.resolve_biome_for_encounter("greybridge", CampaignState.player_location_id, false))
+	)
+	_dock_task_workspace(screen, "military_war", "right", 590.0)
+	_set_ui_state("war", "military_war_workspace", {}, true)
+
+func _open_scheme_workspace() -> void:
+	var screen: SchemeWorkspace = SCHEME_WORKSPACE_SCRIPT.new() as SchemeWorkspace
+	screen.close_requested.connect(_close_docked_workspace)
+	screen.inspect_character_requested.connect(_on_scheme_inspect_character)
+	screen.archive_requested.connect(func() -> void:
+		_release_docked_workspace()
+		_open_archive_screen()
+	)
+	screen.reckoning_requested.connect(func() -> void:
+		_release_docked_workspace()
+		_open_halvar_reckoning_screen()
+	)
+	_dock_task_workspace(screen, "scheme", "left", 520.0)
+	_set_ui_state("scheme", "scheme_workspace", {}, true)
+
+func _on_scheme_inspect_character(character_id: String) -> void:
+	_release_docked_workspace()
+	_open_court_screen(character_id)
+
+func _open_dynasty_workspace() -> void:
+	var tree := DynastyTreeUI.new()
+	var close_row := HBoxContainer.new()
+	var close := Button.new()
+	close.text = "CLOSE DYNASTY"
+	UITokens.apply_dilemma_button_style(close, false)
+	close.pressed.connect(_close_modal)
+	close_row.add_child(close)
+	var root := VBoxContainer.new()
+	root.add_child(close_row)
+	root.add_child(tree)
+	_open_modal("HOUSE GARAMOV · DYNASTY & SUCCESSION", "CANONICAL FAMILY REGISTER · ESTABLISHED HEIR · STANDING CIVIL REGENCY", root)
+	_set_ui_state("dynasty", "dynasty_tree", {}, true)
+
+func _open_qa_parchment(title_text: String, body_text: String) -> VBoxContainer:
+	var root := VBoxContainer.new()
+	root.add_theme_constant_override("separation", 12)
+	var parchment := PanelContainer.new()
+	parchment.add_theme_stylebox_override("panel", UITokens.make_vellum_sheet_style())
+	root.add_child(parchment)
+	var margin := MarginContainer.new()
+	margin.add_theme_constant_override("margin_left", 22)
+	margin.add_theme_constant_override("margin_right", 22)
+	margin.add_theme_constant_override("margin_top", 22)
+	margin.add_theme_constant_override("margin_bottom", 22)
+	parchment.add_child(margin)
+	var body := VBoxContainer.new()
+	body.add_theme_constant_override("separation", 10)
+	margin.add_child(body)
+	var title := Label.new()
+	title.text = title_text
+	UITokens.style_display_label(title, 19, UITokens.INK_DARK)
+	body.add_child(title)
+	var description := Label.new()
+	description.text = body_text
+	description.autowrap_mode = TextServer.AUTOWRAP_WORD
+	UITokens.style_serif_label(description, 14, UITokens.INK_DARK)
+	body.add_child(description)
+	return root
+
+func _open_qa_event_state() -> void:
+	_set_ui_state("event", "qa_narrative_event", {"allow_defer": false, "source": "QA PREVIEW"}, true)
+	var root := _open_qa_parchment("THE SEALED DISPATCH", "A blocking event preview: the click-shield prevents every map and HUD action behind this parchment. The event has no campaign effect because this is the F9 verification route.")
+	var actions := HBoxContainer.new()
+	var resolve := Button.new()
+	resolve.text = "RESOLVE PREVIEW"
+	UITokens.apply_dilemma_button_style(resolve, true)
+	resolve.pressed.connect(func() -> void:
+		if ui_state_machine != null: ui_state_machine.resolve_event()
+		_close_modal()
+	)
+	actions.add_child(resolve)
+	root.add_child(actions)
+	_open_modal("NARRATIVE EVENT · BLOCKING", "F9 VERIFICATION · SOURCE TAG: QA PREVIEW", root, false)
+
+func _open_qa_confirm_state() -> void:
+	_set_ui_state("confirm", "qa_cancel_first_confirmation", {"action": "war_declaration_preview"}, true)
+	var root := _open_qa_parchment("DECLARE WAR? · CONFIRMATION TEST", "Preview only. A real campaign war declaration is not currently modelled by the legal/claims subsystem; this control tests safe focus and cancel routing without mutating the campaign.")
+	var ledger := Label.new()
+	ledger.text = "CONSEQUENCE LEDGER\nNo treasury, troop, treaty, claim or reputation changes will be made by this QA preview."
+	ledger.autowrap_mode = TextServer.AUTOWRAP_WORD
+	UITokens.style_serif_label(ledger, 12, UITokens.INK_DARK)
+	root.add_child(ledger)
+	var actions := HBoxContainer.new()
+	var cancel := Button.new()
+	cancel.text = "CANCEL · SAFE EXIT"
+	UITokens.apply_dilemma_button_style(cancel, false)
+	cancel.pressed.connect(_cancel_ui_confirmation)
+	actions.add_child(cancel)
+	var confirm := Button.new()
+	confirm.text = "CONFIRM QA ROUTE"
+	UITokens.apply_dilemma_button_style(confirm, true)
+	confirm.pressed.connect(func() -> void:
+		if ui_state_machine != null: ui_state_machine.finish_confirmation()
+		_close_modal()
+		if toast != null: toast.show_message("Confirmation preview completed; no campaign state was changed.")
+	)
+	actions.add_child(confirm)
+	root.add_child(actions)
+	_open_modal("CONFIRMATION · CANCEL FIRST", "ESCAPE CANCELS · SAFE EXIT HAS INITIAL FOCUS", root, false)
+	cancel.grab_focus()
+
+func _cancel_ui_confirmation() -> void:
+	if ui_state_machine != null: ui_state_machine.cancel_confirmation()
+	_close_modal()
+
+func _open_qa_empty_state() -> void:
+	_set_ui_state("empty", "qa_empty_state", {}, true)
+	var root := _open_qa_parchment("NO RECORDS MATCH", "The current filter returns zero records. This is a real empty-state route with recovery controls rather than a blank pane.")
+	var actions := HBoxContainer.new()
+	var reset := Button.new()
+	reset.text = "RESET FILTERS"
+	UITokens.apply_gold_cta_style(reset)
+	reset.pressed.connect(func() -> void:
+		_close_modal()
+		_open_archive_screen()
+	)
+	actions.add_child(reset)
+	var back := Button.new()
+	back.text = "RETURN TO MAP"
+	back.pressed.connect(_return_to_realm)
+	actions.add_child(back)
+	root.add_child(actions)
+	_open_modal("SOVEREIGN ARCHIVE · EMPTY", "EMPTY STATE · RESET OR RETURN", root)
+
+func _open_qa_error_state() -> void:
+	_set_ui_state("error", "qa_recoverable_error", {"code": "UI-QA-001"}, true)
+	var root := _open_qa_parchment("RECOVERABLE UI ERROR · UI-QA-001", "A non-destructive error preview. The last valid campaign snapshot and world map remain mounted. Retry reopens this verifier; Safe View returns to the map.")
+	var actions := HBoxContainer.new()
+	var retry := Button.new()
+	retry.text = "RETRY ACTION"
+	retry.pressed.connect(func() -> void: _open_qa_error_state())
+	actions.add_child(retry)
+	var safe := Button.new()
+	safe.text = "RETURN TO SAFE VIEW"
+	safe.pressed.connect(_return_to_realm)
+	actions.add_child(safe)
+	root.add_child(actions)
+	_open_modal("SYSTEM RECOVERY", "ERROR · NON-DESTRUCTIVE · SAFE RETURN AVAILABLE", root)
+
+func _return_to_realm() -> void:
+	if ui_state_machine != null: ui_state_machine.reset()
+	_close_modal()
+	_release_council_drawer()
+	_release_docked_workspace()
+	_release_keep_fortification_dossier()
+
+func _preview_ui_state(state_id: String) -> void:
+	_state_preview_generation += 1
+	var token: int = _state_preview_generation
+	if modal_backdrop != null and modal_backdrop.visible:
+		modal_backdrop.visible = false
+		for child: Node in modal_body.get_children(): child.queue_free()
+	_release_council_drawer()
+	_release_docked_workspace()
+	_release_keep_fortification_dossier()
+	settlement_inspector.visible = false
+	if ui_state_machine != null: ui_state_machine.reset()
+	match state_id:
+		"realm":
+			_return_to_realm()
+		"character":
+			_open_court_screen("eldar_garamov")
+		"council":
+			_open_council_drawer()
+		"scheme":
+			_open_scheme_workspace()
+		"dynasty":
+			_open_dynasty_workspace()
+		"event":
+			_open_qa_event_state()
+		"war":
+			_open_military_workspace()
+		"confirm":
+			_open_qa_confirm_state()
+		"loading":
+			_set_ui_state("loading", "qa_loading", {}, true)
+			var root := _open_qa_parchment("LOADING SOVEREIGN CONTEXT", "The heraldic progress state locks duplicate actions while campaign context is restored.")
+			var progress := UITokens.make_brass_progress_bar(10.0)
+			root.add_child(progress)
+			_open_modal("LOADING · QA ROUTE", "RESTORING THE LAST VALID CONTEXT", root)
+			await get_tree().create_timer(0.9).timeout
+			if token == _state_preview_generation and ui_state_machine.current_state == "loading":
+				ui_state_machine.complete_loading("realm")
+				_close_modal()
+		"empty":
+			_open_qa_empty_state()
+		"error":
+			_open_qa_error_state()
+
 func _on_nav_selected(tab_id: String) -> void:
 	campaign_hud.set_active_nav(tab_id)
 	match tab_id:
-		"war_table": _close_modal()
-		"keep": _set_keep_mode(true)
-		"court": _open_court_screen("")
+		"war_table":
+			_close_modal()
+			_release_council_drawer()
+			_release_docked_workspace()
+			_release_keep_fortification_dossier()
+			if ui_state_machine != null: ui_state_machine.reset()
+		"keep":
+			if get_viewport_rect().size.x < 1440.0: _release_council_drawer()
+			_set_keep_mode(true)
+		"court": _open_council_drawer()
 		"party": _open_party_screen()
 		"domain": _open_domain_screen(false)
-		"host": _launch_battle("Hostile Frontier Column", battle_3d.resolve_biome_for_encounter("greybridge", CampaignState.player_location_id, false))
+		"host": _open_military_workspace()
 		"crowns": _open_domain_screen(true)
 		"archive": _open_archive_screen()
 		"reckoning": _open_halvar_reckoning_screen()
