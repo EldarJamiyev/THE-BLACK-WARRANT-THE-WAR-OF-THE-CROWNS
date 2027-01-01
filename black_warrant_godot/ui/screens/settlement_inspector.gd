@@ -29,7 +29,6 @@ var _notables_box: VBoxContainer
 var _notables_pills_hb: HBoxContainer
 var _btn_march: Button
 var _btn_close: Button
-var _btn_keep_dossier: Button
 
 func _ready() -> void:
 	visible = false
@@ -230,23 +229,11 @@ func _ready() -> void:
 		)
 		hub_grid.add_child(hb_btn)
 
-	_btn_keep_dossier = Button.new()
-	_btn_keep_dossier.name = "KeepFortificationDossierButton"
-	_btn_keep_dossier.text = "Keep Dossier"
-	_btn_keep_dossier.tooltip_text = "Open the live Blackthorne Keep fortification and construction ledger."
-	_btn_keep_dossier.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_btn_keep_dossier.visible = false
-	UITokens.apply_dilemma_button_style(_btn_keep_dossier, false)
-	_btn_keep_dossier.pressed.connect(func() -> void: fortification_dossier_requested.emit())
-	hub_grid.add_child(_btn_keep_dossier)
-
 func inspect_settlement(settlement_id: String) -> void:
 	if not Vault.settlements_by_id.has(settlement_id):
 		return
 	_current_id = settlement_id
 	_current_rec = Vault.settlements_by_id[settlement_id] as Dictionary
-	if _btn_keep_dossier != null:
-		_btn_keep_dossier.visible = _current_id == "blackthorne_keep"
 	_lbl_name.text = str(_current_rec.get("name", settlement_id)).to_upper()
 	var pol_name: String = Vault.get_polity_name(str(_current_rec.get("polityId", "")))
 	var terr: String = str(_current_rec.get("terrain", "highland")).replace("_", " ").capitalize()
@@ -272,8 +259,11 @@ func _on_primary_action_pressed() -> void:
 			CampaignState.procure_winter_grain()
 			_select_tab("economy")
 		"infra":
-			CampaignState.fortify_settlement(_current_id)
-			_select_tab("infra")
+			if _current_id == "blackthorne_keep":
+				fortification_dossier_requested.emit()
+			else:
+				CampaignState.fortify_settlement(_current_id)
+				_select_tab("infra")
 
 func _select_tab(tab_id: String) -> void:
 	_active_tab = tab_id
@@ -318,7 +308,7 @@ func _select_tab(tab_id: String) -> void:
 			_stat_c.configure("atlas", "CORRIDOR", "Surveyed" if is_dom else "Open", true)
 			_lbl_summary.text = "Toll ledgers, timber yards, and winter granaries supply regional convoys. Procure Goldmere grain before Blackfrost seals the passes."
 		"infra":
-			_btn_march.text = "Fortify (900 SM)"
+			_btn_march.text = "Open Fortification Dossier" if _current_id == "blackthorne_keep" else "Fortify (900 SM)"
 			_stat_a.configure("keep", "CITADEL", "Tier III" if _current_id == "blackthorne_keep" else "Tier I", true)
 			_stat_b.configure("chronicle", "GARRISON", "%d Men" % gar, true)
 			_stat_c.configure("war_table", "ROADS", "Paved Pass" if is_dom else "Dirt Track", true)
