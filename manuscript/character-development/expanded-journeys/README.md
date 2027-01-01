@@ -1,7 +1,7 @@
 # Expanded Character Journeys — Master Index and Editorial Contract
 
 **Date:** 17 December 2026  
-**Scope:** 139 registered cognitive characters (127 canonical records plus 12 regional leaders), with 141 literary/journey paths including Vane Garamov and Evelyne Marcell's separate records. Profile and journey coverage is not equivalent to 141 full-length viewpoint manuscripts.  
+**Scope:** 148 registered cognitive characters (136 canonical records plus 12 regional leaders), with 150 literary/journey paths including Vane Garamov and Evelyne Marcell's separate records. Profile and journey coverage is not equivalent to 150 full-length viewpoint manuscripts.  
 **Status:** Authoring expansion. Individual proposed scenes and campaign branches remain development targets until drafted, continuity-checked and reconciled with the appropriate source.
 
 ## Supplemental external-family journey — Halvar Garamov
@@ -14,7 +14,7 @@
 
 ## Supplemental northern command journey — Leif Halvorsson
 
-[46 — Leif Halvorsson: The Watch Is Never Empty](./46-leif-halvorsson-the-watch-is-never-empty.md) records the Monolith’s sole operational Lord Commander, its 3,200-person garrison, material scarcity, delayed dispatches, jurisdictional boundaries and the consequences of an unsustainable recall. Leif is a canon-authoritative supplemental officer: the 139-character cognitive core and the 1,025 Story Cards remain unchanged.
+[46 — Leif Halvorsson: The Watch Is Never Empty](./46-leif-halvorsson-the-watch-is-never-empty.md) records the Monolith’s sole operational Lord Commander, its 3,200-person garrison, material scarcity, delayed dispatches, jurisdictional boundaries and the consequences of an unsustainable recall. Leif is a canon-authoritative supplemental officer: the 148-character cognitive core and the 1,025 Story Cards remain unchanged.
 
 ## Absolute narrative boundary — Campaign Day 1
 
@@ -23,7 +23,7 @@ The historical story ends at Campaign Day 1 · Late Autumn · 06:00, when King A
 
 ## Purpose
 
-The project now has a 139-character cognitive registry and 141 literary/journey entries, alongside role-specific dramatic scene engines. Those systems established aims, fears, voice patterns, red lines and scene prompts. The gap was that too many journey descriptions still shared a generic four-stage template. This expanded suite replaces that generic direction as the primary authoring guide with individually differentiated conflicts, private motivations, independent actions, relationship collisions, decision forks and remembered consequences.
+The project now has a 148-character cognitive registry and 150 literary/journey entries, alongside role-specific dramatic scene engines. Those systems established aims, fears, voice patterns, red lines and scene prompts. The gap was that too many journey descriptions still shared a generic four-stage template. This expanded suite replaces that generic direction as the primary authoring guide with individually differentiated conflicts, private motivations, independent actions, relationship collisions, decision forks and remembered consequences.
 
 The aim is not to copy Game of Thrones characters or transplant their plotlines. The aim is to write an original ensemble whose characters can sustain attention when Eldar is absent: each has work, habits, interests, relationships, political judgement, blind spots, boundaries and agency. A title, attribute, tragedy or profile field is not a substitute for a dramatized scene.
 
@@ -41,7 +41,7 @@ The aim is not to copy Game of Thrones characters or transplant their plotlines.
 
 ## Coverage register
 
-The foundational character volumes and the supplemental routing layer contain **141 profile/journey paths**: 139 registered cognitive characters plus Vane Garamov's and Evelyne Marcell's separate records. Those two records remain outside the cognitive population and do not add offices or military strength.
+The foundational character volumes and the supplemental routing layer contain **150 profile/journey paths**: 148 registered cognitive characters plus Vane Garamov's and Evelyne Marcell's separate records. Those two records remain outside the cognitive population and do not add offices or military strength.
 
 - **Volume I:** Eldar Garamov; Aliya Jamiyeva; Cedric Ravenshield; Serella Garamov; Cassian Garamov; Garran Holt; Harlan Wycliffe; Ysabet Marlowe; Mistress Elowen; Lucien Veyne; Odran Voss; Kael Draven; Aldwin Crowe; Seraphine Ashford; Hadrik Stonehand; Toğrul Garamov; Vane Garamov.
 - **Volume II:** Isolde Valemont; Edric Aldricson; Roderic Vael; Maerwynn Solmere; Elsbeth Goldmere; Oswin Ironholt; Mirelle Ashcombe; Othmar of Veyrmark; Aurelian IX; Evelia Rosethorne; Cedric Ashbourne; Tomas Veyr; Elenora of Valedorn; Veyra Sorn; Aldric III; Marielle Valemont; Lysa Quill; Edwyn Marr; Corvin Hale; Mirena Vaust; Maeron Dusk; Othric Pell; Edrin Vale; Severic Nhal.
@@ -388,7 +388,7 @@ The ten existing character dossiers expose `ext_1085` through `archiveRecordIds`
 
 ## Four interlocking past-history cycles — Volume LXIX
 
-[**LXIX — The Histories Beneath the Seal**](./69-the-histories-beneath-the-seal.md) deepens the existing histories of Roderan, Elira, Vane, Eldar, Serella, Toğrul, Odran, Severic, Cassian, Isolde, Maerwynn, Soren Halvek, Othren Malrec, Dacien Rhyve, Darius, Roderic, Veyra, Haldor and Ilyan. Its four cycles are the Ledger of the Missing; the Debt That Was Signed Twice; the Two Copies of the Lion; and Three Men Who Wanted the Same Boy to Be Wrong, followed by a comparative political coda on the Centre and the Edge. The only new shared past relationship is a narrow Isolde–Maerwynn comparison of an unrelated Crownland estate-obligation register; it creates no treaty, charter, Elector promise or succession result. Public Archive record `ext_1093` is linked to sixteen existing dossiers. The volume is retrospective biography, not staged scenes or campaign content: no present-day encounter, quest, mission, dispatch, Chronicle event, player choice, campaign state, relationship delta, new NPC, office, force, route, resource or legal result is created. Cassian's protected inquiry and the two established Vane lessons remain sealed.
+[**LXIX — The Histories Beneath the Seal**](./69-the-histories-beneath-the-seal.md) deepens the existing histories of Roderan, Elira, Vane, Eldar, Serella, Toğrul, Odran, Severic, Cassian, Isolde, Maerwynn, Soren Halvek, Othren Malrec, Dacien Rhyve, Darius, Roderic, Veyra, Haldor and Ilyan. Its four cycles are the Ledger of the Missing; the Debt That Was Signed Twice; the Two Copies of the Lion; and Three Men Who Wanted the Same Boy to Be Wrong, followed by a comparative political coda on the Centre and the Edge. The only new shared past relationship is a narrow Isolde–Maerwynn comparison of an unrelated Crownland estate-obligation register; it creates no treaty, charter, Elector promise or succession result. Public Archive record `ext_1093` is linked to twenty-five dossier entries. The volume is retrospective biography, not staged scenes or campaign content: no present-day encounter, quest, mission, dispatch, Chronicle event, player choice, campaign state, relationship delta, new NPC, office, force, route, resource or legal result is created. Cassian's protected inquiry and the two established Vane lessons remain sealed.
 
 ## Volume LXX — The Things the Ledger Could Not Carry
 
@@ -458,3 +458,8 @@ Godot exposes a public-safe, read-only Royal Archive abstract as ext_1099 throug
 - **XC — The Name Before the Claim:** Edric Aldricson, Tomas Veyr, Roderic Vael, Maerwynn Solmere, Edrin Vale and Kerran Vale. Genealogy, legal recognition, custody, endorsement and competing sources of legitimacy; no succession outcome.
 
 **Godot integration:** Public, read-only Royal Archive records ext_1131–ext_1136 link to 32 existing dossiers through archiveRecordIds. Thirty-two existing biographies receive targeted retrospective addenda, including new source-bounded biographies for Aldric III and Marielle Valemont. Eleven directed descriptive relationship links use the existing dossier Relationships panel. No new character, location, route, office, force, resource, CampaignState field, relationship score, NPC memory, present-day scene, quest, mission, authored campaign event, dispatch, choice, Chronicle mutation or save migration is created. The roster remains 134; the combined Archive contains 1,138 records including Volume LXXXIV's governance record ext_1130; SAVE_VERSION remains 7. All six histories end before Campaign Day 1 · Late Autumn · 06:00.
+
+
+## House Garamov — Twelve-sibling family expansion
+
+“The Twelve of House Garamov” is the binding twelve-child register for Roderan and Elira. The nine new sibling journeys are added to the 148-character cognitive population and the 150 profile/journey paths. Their six-stage player-led family council is implemented in the Godot family-campaign module; it begins after the Day-1 historical boundary and persists choices in the existing v7 save. The new family-roll view is separate from player-generated heirs.

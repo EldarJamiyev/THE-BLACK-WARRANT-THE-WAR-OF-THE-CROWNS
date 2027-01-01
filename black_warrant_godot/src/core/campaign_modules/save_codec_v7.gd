@@ -19,6 +19,7 @@ static func build_snapshot(cs: Node) -> Dictionary:
 		"winter_ledger_choice": cs.winter_ledger_choice,
 		"winter_ledger_followup_resolved": cs.winter_ledger_followup_resolved,
 		"northern_frontier": (cs.northern_frontier as Dictionary).duplicate(true),
+		"garamov_family_campaign": (cs.garamov_family_campaign as Dictionary).duplicate(true),
 		"cassian_inquiry": (cs.cassian_inquiry as Dictionary).duplicate(true),
 		"rivalry_state": (cs.rivalry_state as Dictionary).duplicate(true),
 		"valedorn_rivalry": (cs.valedorn_rivalry as Dictionary).duplicate(true),
@@ -105,6 +106,7 @@ static func apply_snapshot(cs: Node, parsed: Dictionary) -> bool:
 	cs.winter_ledger_choice = saved_ledger_choice if saved_ledger_choice in ["", "reweigh", "reserve_order", "hold"] else ""
 	cs.winter_ledger_followup_resolved = bool(parsed.get("winter_ledger_followup_resolved", false))
 	cs.northern_frontier = cs._sanitize_northern_frontier_state(parsed.get("northern_frontier", null))
+	cs.garamov_family_campaign = cs._sanitize_garamov_family_campaign_state(parsed.get("garamov_family_campaign", null))
 	if ver >= 6 and typeof(parsed.get("cassian_inquiry")) == TYPE_DICTIONARY:
 		var loaded_inquiry: Dictionary = (parsed.get("cassian_inquiry", {}) as Dictionary).duplicate(true)
 		var loaded_evidence: Variant = loaded_inquiry.get("evidence", [])

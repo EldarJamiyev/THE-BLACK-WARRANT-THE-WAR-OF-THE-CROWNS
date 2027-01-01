@@ -8,6 +8,12 @@ static func _is_retired_fixed_story_choice(choice: Dictionary) -> bool:
 	return choice.has("cassian_evidence") or choice.has("rivalry_choice") or choice.has("odran_nhal_choice")
 
 static func resolve_dispatch_choice(cs: Node, choice: Dictionary) -> void:
+	# House Garamov sibling stories are a player-led post-opening campaign arc.
+	if choice.has("garamov_family_stage"):
+		if not cs._can_resolve_garamov_family_choice(choice):
+			return
+		cs._resolve_garamov_family_choice(choice)
+		return
 	# The northern frontier is an intentional post-opening campaign arc; old pre-campaign chains remain retired.
 	if choice.has("northern_frontier_stage"):
 		cs._resolve_northern_frontier_choice(choice)

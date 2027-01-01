@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "count": 134,
+  "count": 143,
   "eldarCanon": "Eldar Garamov is 99/100 absolute peak-human in honour, command, martial mastery, intelligence, discipline, and resolve — strictly grounded and non-supernatural.",
   "characters": [
     {
@@ -62,7 +62,8 @@
         "ext_1100",
         "ext_403",
         "ext_1130",
-        "ext_1137"
+        "ext_1137",
+        "ext_1153"
       ],
       "dossierStats": {
         "honour": 99,
@@ -150,6 +151,42 @@
         {
           "targetId": "korvin_varga",
           "description": "Master Engineer · Deep Reach under the sovereign writ"
+        },
+        {
+          "targetId": "banu_garamov",
+          "description": "Older brother · civilian protection"
+        },
+        {
+          "targetId": "gunay_garamov",
+          "description": "Older brother · logistics analysis and candid disputes"
+        },
+        {
+          "targetId": "damir_garamov",
+          "description": "Older brother · readiness inspection without command transfer"
+        },
+        {
+          "targetId": "zarifa_garamov",
+          "description": "Older brother · commercial advice, no treasury authority"
+        },
+        {
+          "targetId": "rashad_garamov",
+          "description": "Older brother · informal intelligence and legal risk"
+        },
+        {
+          "targetId": "nargiz_garamov",
+          "description": "Older brother · welfare advocacy"
+        },
+        {
+          "targetId": "shabnam_garamov",
+          "description": "Older brother · medicine integrity"
+        },
+        {
+          "targetId": "farid_garamov",
+          "description": "Older brother · unofficial foreign-court access"
+        },
+        {
+          "targetId": "gamar_garamov",
+          "description": "Older brother · frontier rescue"
         }
       ],
       "dossierStatsEvidenceClass": "source-backed",
@@ -163,7 +200,13 @@
         "stewardship": "99/100 — Subject: Eldar Garamov. Protected peak-human canon. Measure: care of resources, accounts, land, logistics, records, infrastructure and institutional continuity—not personal wealth. Evidence: The protected peak-human record fixes Eldar's stewardship at 99/100; finite resources and lawful limits still apply. Why: this is an immutable canon value, not a comparative estimate. Confidence: explicit canonical invariant.",
         "resolve": "99/100 — Subject: Eldar Garamov. Protected peak-human canon. Measure: persistence, composure, self-command and the ability to sustain decisions under pressure—not invulnerability or absence of emotion. Evidence: The protected peak-human record fixes Eldar's resolve at 99/100; injury, grief and fatigue remain human constraints. Why: this is an immutable canon value, not a comparative estimate. Confidence: explicit canonical invariant."
       },
-      "dossierStatsReassessmentVersion": 3
+      "dossierStatsReassessmentVersion": 3,
+      "familyId": "roderan_elira_children",
+      "familyOrder": 2,
+      "familyParents": [
+        "Roderan Garamov",
+        "Elira Garamov"
+      ]
     },
     {
       "id": "aliya_jamiyeva",
@@ -2567,7 +2610,7 @@
       "polityId": "garamov_domain",
       "locationId": "blackthorne_keep",
       "role": "companion_advisor",
-      "age": null,
+      "age": 36,
       "atBlackthorneDay1": true,
       "isEldar": false,
       "artPath": "assets/art/characters/serella-garamov.jpg",
@@ -2594,7 +2637,8 @@
         "ext_1093",
         "ext_1100",
         "ext_1102",
-        "ext_1137"
+        "ext_1137",
+        "ext_1153"
       ],
       "dossierStats": {
         "honour": 64,
@@ -2621,6 +2665,42 @@
         {
           "targetId": "isolde_fenwick",
           "description": "Dynastic recordkeeping and household medicine; legal status and clinical need remain distinct."
+        },
+        {
+          "targetId": "banu_garamov",
+          "description": "Younger sister · household protection and civilian welfare"
+        },
+        {
+          "targetId": "gunay_garamov",
+          "description": "Younger sister · analysis must disclose assumptions"
+        },
+        {
+          "targetId": "damir_garamov",
+          "description": "Younger brother · readiness reports require evidence"
+        },
+        {
+          "targetId": "zarifa_garamov",
+          "description": "Younger sister · commercial terms and documentary truth"
+        },
+        {
+          "targetId": "rashad_garamov",
+          "description": "Younger brother · source provenance"
+        },
+        {
+          "targetId": "nargiz_garamov",
+          "description": "Younger sister · relief records and needs"
+        },
+        {
+          "targetId": "shabnam_garamov",
+          "description": "Younger sister · medical evidence"
+        },
+        {
+          "targetId": "farid_garamov",
+          "description": "Younger brother · commitments versus social access"
+        },
+        {
+          "targetId": "gamar_garamov",
+          "description": "Younger brother · field testimony"
         }
       ],
       "dossierStatsEvidenceClass": "source-backed",
@@ -2634,7 +2714,13 @@
         "stewardship": "65/100 — Subject: Serella Garamov. Working capability. Measure: care of resources, accounts, land, logistics, records, infrastructure and institutional continuity—not personal wealth. Evidence: biography — “She understands noble etiquette, estate administration, family alliances, and the rivalries shaping court life.”. Why: The cited work shows responsibility for money, stores, land, records, production or infrastructure; wealth itself is not the measure. Confidence: biographical evidence in a source-backed profile.",
         "resolve": "64/100 — Subject: Serella Garamov. Working capability. Measure: persistence, composure, self-command and the ability to sustain decisions under pressure—not invulnerability or absence of emotion. Evidence: No direct resolve feat is recorded in Serella Garamov's current biography or specialisms. Why: The cited example supports persistence or self-command under difficulty; it does not imply invulnerability, numbness or guaranteed success. The estimate is cautious and is not a claim of incapacity. Confidence: limited; no direct evidence recorded."
       },
-      "dossierStatsReassessmentVersion": 3
+      "dossierStatsReassessmentVersion": 3,
+      "familyId": "roderan_elira_children",
+      "familyOrder": 1,
+      "familyParents": [
+        "Roderan Garamov",
+        "Elira Garamov"
+      ]
     },
     {
       "id": "tavian_rusk",
@@ -2764,7 +2850,8 @@
         "ext_1017",
         "ext_1093",
         "ext_1100",
-        "ext_1137"
+        "ext_1137",
+        "ext_1153"
       ],
       "dossierStats": {
         "honour": 79,
@@ -2799,6 +2886,42 @@
         {
           "targetId": "kael_draven",
           "description": "Chosen brotherhood · Shared history begins at Widow's Notch"
+        },
+        {
+          "targetId": "banu_garamov",
+          "description": "Older sister · mutual protectiveness without command"
+        },
+        {
+          "targetId": "gunay_garamov",
+          "description": "Older sister · she saved him; he feels guilt she rejects"
+        },
+        {
+          "targetId": "damir_garamov",
+          "description": "Older brother · restraint and security disputes"
+        },
+        {
+          "targetId": "zarifa_garamov",
+          "description": "Older sister · contracts are not settled by temper"
+        },
+        {
+          "targetId": "rashad_garamov",
+          "description": "Younger brother · close-combat affinity, different methods"
+        },
+        {
+          "targetId": "nargiz_garamov",
+          "description": "Younger sister · care without presuming dependence"
+        },
+        {
+          "targetId": "shabnam_garamov",
+          "description": "Younger sister · trusts her medicine expertise"
+        },
+        {
+          "targetId": "farid_garamov",
+          "description": "Younger brother · teasing affection and distrust of easy promises"
+        },
+        {
+          "targetId": "gamar_garamov",
+          "description": "Youngest brother · respects field judgement"
         }
       ],
       "dossierStatsEvidenceClass": "source-backed",
@@ -2812,7 +2935,13 @@
         "stewardship": "46/100 — Subject: Toğrul Garamov. Sparse or adjacent evidence. Measure: care of resources, accounts, land, logistics, records, infrastructure and institutional continuity—not personal wealth. Evidence: No direct stewardship feat is recorded in Toğrul Garamov's current biography or specialisms. Why: The cited work shows responsibility for money, stores, land, records, production or infrastructure; wealth itself is not the measure. The estimate is cautious and is not a claim of incapacity. Confidence: limited; no direct evidence recorded.",
         "resolve": "64/100 — Subject: Toğrul Garamov. Working capability. Measure: persistence, composure, self-command and the ability to sustain decisions under pressure—not invulnerability or absence of emotion. Evidence: No direct resolve feat is recorded in Toğrul Garamov's current biography or specialisms. Why: The cited example supports persistence or self-command under difficulty; it does not imply invulnerability, numbness or guaranteed success. The estimate is cautious and is not a claim of incapacity. Confidence: limited; no direct evidence recorded."
       },
-      "dossierStatsReassessmentVersion": 3
+      "dossierStatsReassessmentVersion": 3,
+      "familyId": "roderan_elira_children",
+      "familyOrder": 6,
+      "familyParents": [
+        "Roderan Garamov",
+        "Elira Garamov"
+      ]
     },
     {
       "id": "sister_celeste_morn",
@@ -9383,12 +9512,867 @@
         "resolve": "92/100 — Subject: Reeve Aldous Barrowman. Exceptional documented aptitude. Measure: persistence, composure, self-command and the ability to sustain decisions under pressure—not invulnerability or absence of emotion. Evidence: biography — “Reeve Aldous Barrowman survived the Red Thaw burning of Whitebarrow's communal winter granary and helped rebuild the stone grain terraces.”. Why: The cited example supports persistence or self-command under difficulty; it does not imply invulnerability, numbness or guaranteed success. Confidence: authored-development evidence; not independently verified historical fact."
       },
       "dossierStatsReassessmentVersion": 3
+    },
+    {
+      "id": "banu_garamov",
+      "name": "Banu Garamov",
+      "title": "The Snow Shield · House Protector of the Vulnerable",
+      "epithet": "Qar Qalxanı",
+      "polityId": "garamov_domain",
+      "locationId": "blackthorne_keep",
+      "role": "house_officer",
+      "age": 31,
+      "atBlackthorneDay1": true,
+      "familyId": "roderan_elira_children",
+      "familyOrder": 3,
+      "familyParents": [
+        "Roderan Garamov",
+        "Elira Garamov"
+      ],
+      "summary": "Banu Garamov, the Snow Shield, is third-born to Roderan and Elira: a practical organizer of civilian evacuation, winter shelter, escorts and battlefield recovery who measures success by the people brought home.",
+      "quote": "A shield is judged by who stands behind it.",
+      "stats": {
+        "honour": 84,
+        "command": 82,
+        "martial": 85,
+        "diplomacy": 72,
+        "intrigue": 55,
+        "stewardship": 80,
+        "resolve": 88
+      },
+      "traits": [
+        "Protective",
+        "Practical",
+        "Courageous",
+        "Bluntly compassionate",
+        "Impatient with ornamental command"
+      ],
+      "biography": "Banu Garamov, the Snow Shield, is third-born to Roderan and Elira. She organizes civilian evacuation, winter shelter, family reunification, safe escorts and recovery after a position is secured. Her remit is practical, not a new military command: Malcolm Greymark retains Domain security command, Cedric Ravenshield the Black Banner, and Banu cannot requisition either force independently.\n\nAt Frostgate, when Eldar was fifteen, Banu was fourteen. She remembers her father as a person before she remembers the public rupture, and remembers younger children asking questions no adult could answer honestly. She became protective without believing protection grants ownership. She can defend Eldar and still reject a plan that treats civilians as expendable arithmetic.\n\nHer strength is the interval between alarm and disorder: crowd organization, household evacuation, shelter capacity and identifying those unable to travel unaided. She is not a physician; Mistress Elowen retains clinical authority. She does not authorize relief funds; Aliya's civil regency and treasury officers retain their jurisdictions. Her central tension is overprotection: she sometimes mistakes a good warning for the right to decide for someone else. Her bond with Damir tests whether security serves people or becomes an end in itself.",
+      "biographyStatus": "authored-development",
+      "primaryArchiveRecordId": "ext_1144",
+      "archiveRecordIds": [
+        "ext_1144",
+        "ext_1153",
+        "ext_1093"
+      ],
+      "dossierStats": {
+        "honour": 86,
+        "command": 87,
+        "martial": 89,
+        "intelligence": 79,
+        "diplomacy": 78,
+        "intrigue": 58,
+        "stewardship": 84,
+        "resolve": 91
+      },
+      "dossierStatsBasis": "Authored-development assessment calibrated to the sibling's distinct specialty; not a canon absolute or campaign-simulation input.",
+      "dossierStatsEvidenceClass": "authored-development",
+      "dossierStatsRationales": {
+        "honour": "86/100 — Subject: Banu Garamov. Measure: obligations, fairness and accountability rather than popularity or obedience. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "command": "87/100 — Subject: Banu Garamov. Measure: leadership within a lawful remit rather than title, troops or borrowed authority. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "martial": "89/100 — Subject: Banu Garamov. Measure: personal combat skill and judgement rather than command of soldiers. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "intelligence": "79/100 — Subject: Banu Garamov. Measure: reasoning, learning, memory and problem-solving rather than access to information. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "diplomacy": "78/100 — Subject: Banu Garamov. Measure: negotiation, representation and coalition work rather than popularity. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "intrigue": "58/100 — Subject: Banu Garamov. Measure: discretion and source handling rather than cruelty or unsupported suspicion. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "stewardship": "84/100 — Subject: Banu Garamov. Measure: care of stores, accounts, land and institutions rather than personal wealth. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "resolve": "91/100 — Subject: Banu Garamov. Measure: persistence under pressure rather than invulnerability or numbness. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence."
+      },
+      "dossierStatsReassessmentVersion": 3,
+      "specialisms": [
+        "Civilian protection, evacuation and battlefield recovery",
+        "Exclusive scope: Civilian protection, evacuation and battlefield recovery; does not transfer an established office, personnel, budget or command."
+      ],
+      "milestones": [
+        {
+          "period": "Age 14 · Frostgate",
+          "title": "The family rupture",
+          "detail": "Was present at the age-15 Frostgate rupture; individual memory is incomplete and not an omniscient account."
+        }
+      ],
+      "relationships": [
+        {
+          "targetId": "eldar_garamov",
+          "description": "Older brother · protective counsel without unquestioning agreement"
+        },
+        {
+          "targetId": "gunay_garamov",
+          "description": "Younger sister · trusts models but insists on human contingencies"
+        },
+        {
+          "targetId": "damir_garamov",
+          "description": "Younger brother · civilian protection versus rigid procedure"
+        },
+        {
+          "targetId": "gamar_garamov",
+          "description": "Youngest brother · shared rescue priorities"
+        },
+        {
+          "targetId": "nargiz_garamov",
+          "description": "Younger sister · relief and evacuation coordination"
+        }
+      ]
+    },
+    {
+      "id": "gunay_garamov",
+      "name": "Gunay Garamov",
+      "title": "The Iron Abacus of Blackthorne · Strategic and Logistics Analyst",
+      "epithet": "The Iron Abacus",
+      "polityId": "garamov_domain",
+      "locationId": "blackthorne_keep",
+      "role": "strategist",
+      "age": 30,
+      "atBlackthorneDay1": true,
+      "familyId": "roderan_elira_children",
+      "familyOrder": 4,
+      "familyParents": [
+        "Roderan Garamov",
+        "Elira Garamov"
+      ],
+      "summary": "Gunay Garamov, the Iron Abacus, is fourth-born: an inventive operational analyst who turns roads, stores, weather, time and risk into plans—and insists every model disclose who bears its cost.",
+      "quote": "A calculation is honest only when it counts the people it moves.",
+      "stats": {
+        "honour": 78,
+        "command": 76,
+        "martial": 22,
+        "diplomacy": 68,
+        "intrigue": 82,
+        "stewardship": 91,
+        "resolve": 90
+      },
+      "traits": [
+        "Analytical",
+        "Dry-humoured",
+        "Exacting",
+        "Independent",
+        "Unsentimental about models, never about people"
+      ],
+      "biography": "Gunay Garamov is thirty, fourth-born to Roderan and Elira. The Iron Abacus is trained on practical quantities: load, distance, winter loss, bridge capacity, reserves, medical transport and travel time. She is an operational analyst, not a field commander or replacement for Korvin Varga's engineering authority. She can test assumptions; she cannot certify structures or issue Banner orders.\n\nAt Frostgate, aged thirteen, Gunay protected eleven-year-old Toğrul during the family rupture. A falling timber and the crush around them damaged her lower spine. She survived with permanent paralysis below the injury. Her blackened-oak chair, fitted with spring steel and hand rims, is a maintained mobility device, not a miracle or symbol. She determines its design and routes herself. Snow-packed thresholds, stairs and narrow doors remain real barriers.\n\nGunay refuses to let injury become the explanation for her intelligence. She is excellent because she studies, checks and revises. She can be wrong when information is missing or when an efficient plan assigns unbearable risk to one district. Toğrul feels he owes a debt she refuses to inherit. Her arguments with Eldar test honour against resource constraints; she insists that every model state who bears its cost.",
+      "biographyStatus": "authored-development",
+      "primaryArchiveRecordId": "ext_1145",
+      "archiveRecordIds": [
+        "ext_1145",
+        "ext_1153",
+        "ext_1093"
+      ],
+      "dossierStats": {
+        "honour": 82,
+        "command": 84,
+        "martial": 24,
+        "intelligence": 96,
+        "diplomacy": 73,
+        "intrigue": 88,
+        "stewardship": 95,
+        "resolve": 93
+      },
+      "dossierStatsBasis": "Authored-development assessment calibrated to the sibling's distinct specialty; not a canon absolute or campaign-simulation input.",
+      "dossierStatsEvidenceClass": "authored-development",
+      "dossierStatsRationales": {
+        "honour": "82/100 — Subject: Gunay Garamov. Measure: obligations, fairness and accountability rather than popularity or obedience. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "command": "84/100 — Subject: Gunay Garamov. Measure: leadership within a lawful remit rather than title, troops or borrowed authority. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "martial": "24/100 — Subject: Gunay Garamov. Measure: personal combat skill and judgement rather than command of soldiers. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "intelligence": "96/100 — Subject: Gunay Garamov. Measure: reasoning, learning, memory and problem-solving rather than access to information. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "diplomacy": "73/100 — Subject: Gunay Garamov. Measure: negotiation, representation and coalition work rather than popularity. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "intrigue": "88/100 — Subject: Gunay Garamov. Measure: discretion and source handling rather than cruelty or unsupported suspicion. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "stewardship": "95/100 — Subject: Gunay Garamov. Measure: care of stores, accounts, land and institutions rather than personal wealth. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "resolve": "93/100 — Subject: Gunay Garamov. Measure: persistence under pressure rather than invulnerability or numbness. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence."
+      },
+      "dossierStatsReassessmentVersion": 3,
+      "specialisms": [
+        "Operational mathematics, logistics and contingency analysis",
+        "Exclusive scope: Operational mathematics, logistics and contingency analysis; does not transfer an established office, personnel, budget or command."
+      ],
+      "milestones": [
+        {
+          "period": "Age 13 · Frostgate",
+          "title": "The injury at Frostgate",
+          "detail": "Protected eleven-year-old Toğrul and sustained permanent spinal injury; mobility and access choices remain self-directed."
+        }
+      ],
+      "relationships": [
+        {
+          "targetId": "togrul_garamov",
+          "description": "Younger brother · she saved him at Frostgate; rejects his unpayable-debt framing"
+        },
+        {
+          "targetId": "eldar_garamov",
+          "description": "Older brother · strategic and honour-led policy disputes"
+        },
+        {
+          "targetId": "banu_garamov",
+          "description": "Older sister · shared concern for civilian risk"
+        },
+        {
+          "targetId": "damir_garamov",
+          "description": "Younger brother · readiness and human cost"
+        },
+        {
+          "targetId": "shabnam_garamov",
+          "description": "Younger sister · access, medicine and contingency planning"
+        }
+      ]
+    },
+    {
+      "id": "damir_garamov",
+      "name": "Damir Garamov",
+      "title": "The Iron Fist · House Frontier Readiness Inspector",
+      "epithet": "Dəmir Yumruq",
+      "polityId": "garamov_domain",
+      "locationId": "whitebarrow",
+      "role": "house_officer",
+      "age": 29,
+      "atBlackthorneDay1": false,
+      "familyId": "roderan_elira_children",
+      "familyOrder": 5,
+      "familyParents": [
+        "Roderan Garamov",
+        "Elira Garamov"
+      ],
+      "summary": "Damir Garamov, the Iron Fist, is fifth-born and a severe inspector of frontier readiness, fortification maintenance and watch procedure; he advises and audits but commands no garrison.",
+      "quote": "A gate is a promise. A promise must be inspected.",
+      "stats": {
+        "honour": 77,
+        "command": 86,
+        "martial": 82,
+        "diplomacy": 51,
+        "intrigue": 66,
+        "stewardship": 79,
+        "resolve": 85
+      },
+      "traits": [
+        "Disciplined",
+        "Severe",
+        "Methodical",
+        "Protective",
+        "Suspicious of informal exceptions"
+      ],
+      "biography": "Damir Garamov is twenty-nine, fifth-born to Roderan and Elira. The Iron Fist inspects walls, gates, stores, watch rotations, alarm procedures and evidence behind readiness reports. His remit is inspectorial: Malcolm Greymark commands Domain security and Cedric Ravenshield commands the Banner. Damir creates no army or headcount.\n\nDamir was twelve at Frostgate. He believes preventable disorder is a moral failure, and that an unrepaired gate is culpable if it exposes a village. His strength is follow-through: he returns to the site, measures the repair and asks who signed the receipt. His weakness is that rules can shelter him from judgement. He may treat a life-saving exception as a breach before asking why procedure failed.\n\nThis places him in conflict with Banu's rescue work and Rashad's informal contacts. Suspicion is not proof of guilt; his inquiries must preserve that distinction. He respects Eldar but does not treat sovereign approval as evidence that a wall is sound. He is not cruel, a torturer or a penal-labour overseer. His measure of strength is a system that remains safe when he is absent.",
+      "biographyStatus": "authored-development",
+      "primaryArchiveRecordId": "ext_1146",
+      "archiveRecordIds": [
+        "ext_1146",
+        "ext_1153",
+        "ext_1093"
+      ],
+      "dossierStats": {
+        "honour": 80,
+        "command": 90,
+        "martial": 86,
+        "intelligence": 82,
+        "diplomacy": 58,
+        "intrigue": 70,
+        "stewardship": 83,
+        "resolve": 88
+      },
+      "dossierStatsBasis": "Authored-development assessment calibrated to the sibling's distinct specialty; not a canon absolute or campaign-simulation input.",
+      "dossierStatsEvidenceClass": "authored-development",
+      "dossierStatsRationales": {
+        "honour": "80/100 — Subject: Damir Garamov. Measure: obligations, fairness and accountability rather than popularity or obedience. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "command": "90/100 — Subject: Damir Garamov. Measure: leadership within a lawful remit rather than title, troops or borrowed authority. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "martial": "86/100 — Subject: Damir Garamov. Measure: personal combat skill and judgement rather than command of soldiers. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "intelligence": "82/100 — Subject: Damir Garamov. Measure: reasoning, learning, memory and problem-solving rather than access to information. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "diplomacy": "58/100 — Subject: Damir Garamov. Measure: negotiation, representation and coalition work rather than popularity. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "intrigue": "70/100 — Subject: Damir Garamov. Measure: discretion and source handling rather than cruelty or unsupported suspicion. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "stewardship": "83/100 — Subject: Damir Garamov. Measure: care of stores, accounts, land and institutions rather than personal wealth. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "resolve": "88/100 — Subject: Damir Garamov. Measure: persistence under pressure rather than invulnerability or numbness. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence."
+      },
+      "dossierStatsReassessmentVersion": 3,
+      "specialisms": [
+        "Fortification inspection, readiness standards and lawful security review",
+        "Exclusive scope: Fortification inspection, readiness standards and lawful security review; does not transfer an established office, personnel, budget or command."
+      ],
+      "milestones": [
+        {
+          "period": "Age 12 · Frostgate",
+          "title": "The family rupture",
+          "detail": "Was present at the age-15 Frostgate rupture; individual memory is incomplete and not an omniscient account."
+        }
+      ],
+      "relationships": [
+        {
+          "targetId": "banu_garamov",
+          "description": "Older sister · protection versus enforcement"
+        },
+        {
+          "targetId": "rashad_garamov",
+          "description": "Younger brother · law versus illicit street contacts"
+        },
+        {
+          "targetId": "gamar_garamov",
+          "description": "Youngest brother · route evidence and security inspection"
+        },
+        {
+          "targetId": "eldar_garamov",
+          "description": "Older brother · readiness inspection without borrowed authority"
+        }
+      ]
+    },
+    {
+      "id": "zarifa_garamov",
+      "name": "Zarifa Garamov",
+      "title": "The Silver Viper · Independent Mercantile Broker",
+      "epithet": "Gümüş İlan",
+      "polityId": "garamov_domain",
+      "locationId": "valedorn_city",
+      "role": "merchant",
+      "age": 27,
+      "atBlackthorneDay1": false,
+      "familyId": "roderan_elira_children",
+      "familyOrder": 7,
+      "familyParents": [
+        "Roderan Garamov",
+        "Elira Garamov"
+      ],
+      "summary": "Zarifa Garamov, the Silver Viper, is seventh-born: an independent broker of foreign credit, market intelligence and commercial terms whose bargains sharpen the Domain's moral choices.",
+      "quote": "A favourable price is not the same thing as a fair bargain.",
+      "stats": {
+        "honour": 67,
+        "command": 58,
+        "martial": 34,
+        "diplomacy": 90,
+        "intrigue": 88,
+        "stewardship": 92,
+        "resolve": 82
+      },
+      "traits": [
+        "Persuasive",
+        "Patient",
+        "Competitive",
+        "Financially literate",
+        "Protective of her independence"
+      ],
+      "biography": "Zarifa Garamov is twenty-seven, seventh-born to Roderan and Elira. The Silver Viper brokers credit, commercial intelligence and supply contracts. She can identify a costly clause, a weak guarantor and a market likely to move before a court receives the news. She does not control the Domain treasury, mint coin, audit public accounts or purchase Electoral recognition; Ysabet Marlowe remains treasury auditor.\n\nZarifa remembers the family's displacement and learned that a household can be harmed by a poor price as surely as by an empty store. She can win an advantageous bargain and then discover that its timetable transfers risk to people with no bargaining power. Her argument with Nargiz is not greed versus virtue: Zarifa wants resources and autonomy; Nargiz asks who can reach the relief those resources are meant to support.\n\nHer networks are not omniscient. A credit note can be forged, a merchant can default and a ship can be delayed. Her skill is deciding what to secure, verify or leave unsigned. She will not surrender her independence because her surname is Garamov.",
+      "biographyStatus": "authored-development",
+      "primaryArchiveRecordId": "ext_1147",
+      "archiveRecordIds": [
+        "ext_1147",
+        "ext_1153",
+        "ext_1093"
+      ],
+      "dossierStats": {
+        "honour": 72,
+        "command": 63,
+        "martial": 38,
+        "intelligence": 88,
+        "diplomacy": 95,
+        "intrigue": 92,
+        "stewardship": 96,
+        "resolve": 86
+      },
+      "dossierStatsBasis": "Authored-development assessment calibrated to the sibling's distinct specialty; not a canon absolute or campaign-simulation input.",
+      "dossierStatsEvidenceClass": "authored-development",
+      "dossierStatsRationales": {
+        "honour": "72/100 — Subject: Zarifa Garamov. Measure: obligations, fairness and accountability rather than popularity or obedience. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "command": "63/100 — Subject: Zarifa Garamov. Measure: leadership within a lawful remit rather than title, troops or borrowed authority. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "martial": "38/100 — Subject: Zarifa Garamov. Measure: personal combat skill and judgement rather than command of soldiers. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "intelligence": "88/100 — Subject: Zarifa Garamov. Measure: reasoning, learning, memory and problem-solving rather than access to information. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "diplomacy": "95/100 — Subject: Zarifa Garamov. Measure: negotiation, representation and coalition work rather than popularity. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "intrigue": "92/100 — Subject: Zarifa Garamov. Measure: discretion and source handling rather than cruelty or unsupported suspicion. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "stewardship": "96/100 — Subject: Zarifa Garamov. Measure: care of stores, accounts, land and institutions rather than personal wealth. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "resolve": "86/100 — Subject: Zarifa Garamov. Measure: persistence under pressure rather than invulnerability or numbness. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence."
+      },
+      "dossierStatsReassessmentVersion": 3,
+      "specialisms": [
+        "Foreign credit, market intelligence and commercial negotiation",
+        "Exclusive scope: Foreign credit, market intelligence and commercial negotiation; does not transfer an established office, personnel, budget or command."
+      ],
+      "milestones": [
+        {
+          "period": "Age 10 · Frostgate",
+          "title": "The family rupture",
+          "detail": "Was present at the age-15 Frostgate rupture; individual memory is incomplete and not an omniscient account."
+        }
+      ],
+      "relationships": [
+        {
+          "targetId": "nargiz_garamov",
+          "description": "Younger sister · contracts tested against welfare"
+        },
+        {
+          "targetId": "farid_garamov",
+          "description": "Younger brother · shared commerce, different risk tolerance"
+        },
+        {
+          "targetId": "ysabet_marlowe",
+          "description": "Treasury auditor · advice is not treasury authority"
+        }
+      ]
+    },
+    {
+      "id": "rashad_garamov",
+      "name": "Rashad Garamov",
+      "title": "Mad Rashad · Street and Illicit-Network Liaison",
+      "epithet": "Dəli Rəşad",
+      "polityId": "garamov_domain",
+      "locationId": "blackthorne_ward",
+      "role": "intelligence_agent",
+      "age": 26,
+      "atBlackthorneDay1": false,
+      "familyId": "roderan_elira_children",
+      "familyOrder": 8,
+      "familyParents": [
+        "Roderan Garamov",
+        "Elira Garamov"
+      ],
+      "summary": "Rashad Garamov, Mad Rashad, is eighth-born: a close-quarters fighter and street-network intermediary whose contacts reveal what formal ledgers miss, never without debts or exposure.",
+      "quote": "The street remembers the price long after the clerk closes the book.",
+      "stats": {
+        "honour": 50,
+        "command": 68,
+        "martial": 82,
+        "diplomacy": 60,
+        "intrigue": 90,
+        "stewardship": 54,
+        "resolve": 80
+      },
+      "traits": [
+        "Restless",
+        "Bold",
+        "Streetwise",
+        "Volatile",
+        "Able to distinguish a contact from a friend"
+      ],
+      "biography": "Rashad Garamov is twenty-six, eighth-born to Roderan and Elira. Mad Rashad is both reputation and warning. He fights effectively at close quarters, but his distinctive capability is access to street information: dockside rumours, missing consignments, debt brokers, illicit tolls and people who know which official route has quietly stopped functioning. He does not command the underworld; contacts have loyalties and prices of their own.\n\nRashad was nine at Frostgate. He remembers dependence as humiliation and learned to barter information, favours and small services for choice. His methods can produce warnings absent from an official ledger, but expose him to manipulation. A source may protect a relative, settle a score or trade one true fact to conceal another. Suspicion is not proof, though anger sometimes makes him forget.\n\nDamir finds him difficult to audit; Rashad finds Damir's procedures blind to where people actually move. Their conflict becomes dangerous when an unregistered route appears to have delivered medicine during an official delay. Damir sees exposure to smuggling; Rashad sees a system that left a gap. Rashad loves his siblings, but his temper and the debts attached to his contacts can make him a risk to those he means to help.",
+      "biographyStatus": "authored-development",
+      "primaryArchiveRecordId": "ext_1148",
+      "archiveRecordIds": [
+        "ext_1148",
+        "ext_1153",
+        "ext_1093"
+      ],
+      "dossierStats": {
+        "honour": 55,
+        "command": 72,
+        "martial": 87,
+        "intelligence": 85,
+        "diplomacy": 66,
+        "intrigue": 94,
+        "stewardship": 60,
+        "resolve": 84
+      },
+      "dossierStatsBasis": "Authored-development assessment calibrated to the sibling's distinct specialty; not a canon absolute or campaign-simulation input.",
+      "dossierStatsEvidenceClass": "authored-development",
+      "dossierStatsRationales": {
+        "honour": "55/100 — Subject: Rashad Garamov. Measure: obligations, fairness and accountability rather than popularity or obedience. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "command": "72/100 — Subject: Rashad Garamov. Measure: leadership within a lawful remit rather than title, troops or borrowed authority. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "martial": "87/100 — Subject: Rashad Garamov. Measure: personal combat skill and judgement rather than command of soldiers. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "intelligence": "85/100 — Subject: Rashad Garamov. Measure: reasoning, learning, memory and problem-solving rather than access to information. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "diplomacy": "66/100 — Subject: Rashad Garamov. Measure: negotiation, representation and coalition work rather than popularity. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "intrigue": "94/100 — Subject: Rashad Garamov. Measure: discretion and source handling rather than cruelty or unsupported suspicion. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "stewardship": "60/100 — Subject: Rashad Garamov. Measure: care of stores, accounts, land and institutions rather than personal wealth. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "resolve": "84/100 — Subject: Rashad Garamov. Measure: persistence under pressure rather than invulnerability or numbness. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence."
+      },
+      "dossierStatsReassessmentVersion": 3,
+      "specialisms": [
+        "Street intelligence, informal networks and underworld access",
+        "Exclusive scope: Street intelligence, informal networks and underworld access; does not transfer an established office, personnel, budget or command."
+      ],
+      "milestones": [
+        {
+          "period": "Age 9 · Frostgate",
+          "title": "The family rupture",
+          "detail": "Was present at the age-15 Frostgate rupture; individual memory is incomplete and not an omniscient account."
+        }
+      ],
+      "relationships": [
+        {
+          "targetId": "damir_garamov",
+          "description": "Older brother · informal networks versus formal border law"
+        },
+        {
+          "targetId": "gamar_garamov",
+          "description": "Younger brother · field contacts, different methods"
+        },
+        {
+          "targetId": "eldar_garamov",
+          "description": "Older brother · intelligence must survive lawful scrutiny"
+        },
+        {
+          "targetId": "zarifa_garamov",
+          "description": "Older sister · commercial and street intermediaries"
+        }
+      ]
+    },
+    {
+      "id": "nargiz_garamov",
+      "name": "Nargiz Garamov",
+      "title": "The Winter Mother · House Relief and Welfare Advocate",
+      "epithet": "Qış Anası",
+      "polityId": "garamov_domain",
+      "locationId": "blackthorne_keep",
+      "role": "house_officer",
+      "age": 25,
+      "atBlackthorneDay1": true,
+      "familyId": "roderan_elira_children",
+      "familyOrder": 9,
+      "familyParents": [
+        "Roderan Garamov",
+        "Elira Garamov"
+      ],
+      "summary": "Nargiz Garamov, the Winter Mother, is ninth-born and an advocate for welfare, winter relief, shelter and sanitation; she coordinates need without replacing the First Civil Regent or Chief Physician.",
+      "quote": "A reserve has no meaning until someone can reach it.",
+      "stats": {
+        "honour": 87,
+        "command": 70,
+        "martial": 36,
+        "diplomacy": 86,
+        "intrigue": 62,
+        "stewardship": 92,
+        "resolve": 90
+      },
+      "traits": [
+        "Compassionate",
+        "Stubborn",
+        "Organized",
+        "Patient with people",
+        "Impatient with indifference"
+      ],
+      "biography": "Nargiz Garamov is twenty-five, ninth-born to Roderan and Elira. The Winter Mother organizes relief access, winter shelter, sanitation, household referrals and coordination between district stewards. She cannot authorize the treasury, command the infirmary or overrule clinical judgement: Aliya remains First Civil Regent, Mistress Elowen Chief Physician, and Ysabet audits public accounts.\n\nNargiz was eight at Frostgate. She remembers the household through small acts: who had eaten, whose hands were shaking and which adult managed to sound calm. A relief order that does not reach a household is a failed order; a clean account cannot feed a child; a full granary does not prove safe access to bread.\n\nHer closest partnership is with Zarifa. Nargiz needs commercial expertise and reliable suppliers; Zarifa needs someone to state the human cost before a contract is sealed. They respect each other and can leave meetings furious. Nargiz's blind spot is overcommitment: she may promise more than staff, time and stores can sustain. Her story makes compassion administratively real without pretending resources are infinite.",
+      "biographyStatus": "authored-development",
+      "primaryArchiveRecordId": "ext_1149",
+      "archiveRecordIds": [
+        "ext_1149",
+        "ext_1153",
+        "ext_1093"
+      ],
+      "dossierStats": {
+        "honour": 90,
+        "command": 74,
+        "martial": 40,
+        "intelligence": 91,
+        "diplomacy": 91,
+        "intrigue": 66,
+        "stewardship": 95,
+        "resolve": 93
+      },
+      "dossierStatsBasis": "Authored-development assessment calibrated to the sibling's distinct specialty; not a canon absolute or campaign-simulation input.",
+      "dossierStatsEvidenceClass": "authored-development",
+      "dossierStatsRationales": {
+        "honour": "90/100 — Subject: Nargiz Garamov. Measure: obligations, fairness and accountability rather than popularity or obedience. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "command": "74/100 — Subject: Nargiz Garamov. Measure: leadership within a lawful remit rather than title, troops or borrowed authority. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "martial": "40/100 — Subject: Nargiz Garamov. Measure: personal combat skill and judgement rather than command of soldiers. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "intelligence": "91/100 — Subject: Nargiz Garamov. Measure: reasoning, learning, memory and problem-solving rather than access to information. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "diplomacy": "91/100 — Subject: Nargiz Garamov. Measure: negotiation, representation and coalition work rather than popularity. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "intrigue": "66/100 — Subject: Nargiz Garamov. Measure: discretion and source handling rather than cruelty or unsupported suspicion. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "stewardship": "95/100 — Subject: Nargiz Garamov. Measure: care of stores, accounts, land and institutions rather than personal wealth. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "resolve": "93/100 — Subject: Nargiz Garamov. Measure: persistence under pressure rather than invulnerability or numbness. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence."
+      },
+      "dossierStatsReassessmentVersion": 3,
+      "specialisms": [
+        "Civil relief, household welfare, shelter and sanitation advocacy",
+        "Exclusive scope: Civil relief, household welfare, shelter and sanitation advocacy; does not transfer an established office, personnel, budget or command."
+      ],
+      "milestones": [
+        {
+          "period": "Age 8 · Frostgate",
+          "title": "The family rupture",
+          "detail": "Was present at the age-15 Frostgate rupture; individual memory is incomplete and not an omniscient account."
+        }
+      ],
+      "relationships": [
+        {
+          "targetId": "zarifa_garamov",
+          "description": "Older sister · bargains weighed against relief access"
+        },
+        {
+          "targetId": "shabnam_garamov",
+          "description": "Younger sister · welfare access and medical integrity"
+        },
+        {
+          "targetId": "aliya_jamiyeva",
+          "description": "First Civil Regent · independent civil authority"
+        },
+        {
+          "targetId": "mistress_elowen",
+          "description": "Chief Physician · clinical boundaries"
+        }
+      ]
+    },
+    {
+      "id": "shabnam_garamov",
+      "name": "Shabnam Garamov",
+      "title": "The White Glove · Apothecary and Medical-Integrity Specialist",
+      "epithet": "Ağ Əlcək",
+      "polityId": "garamov_domain",
+      "locationId": "blackthorne_keep",
+      "role": "apothecary",
+      "age": 24,
+      "atBlackthorneDay1": true,
+      "familyId": "roderan_elira_children",
+      "familyOrder": 10,
+      "familyParents": [
+        "Roderan Garamov",
+        "Elira Garamov"
+      ],
+      "summary": "Shabnam Garamov, the White Glove, is tenth-born: an apothecary and medicine-integrity specialist who preserves evidence without becoming an assassin or replacing the Chief Physician.",
+      "quote": "An untouched cup proves only that someone chose not to drink.",
+      "stats": {
+        "honour": 90,
+        "command": 62,
+        "martial": 38,
+        "diplomacy": 68,
+        "intrigue": 84,
+        "stewardship": 81,
+        "resolve": 88
+      },
+      "traits": [
+        "Precise",
+        "Quietly brave",
+        "Ethical",
+        "Observant",
+        "Distrustful of theatrical certainty"
+      ],
+      "biography": "Shabnam Garamov is twenty-four, tenth-born to Roderan and Elira. The White Glove handles medicines, sealed containers and evidence that an impatient intervention can destroy. She is an apothecary with practical knowledge of adulteration, storage failures, common toxins and the limits of antidotes. She can recommend quarantine and advise Mistress Elowen, but is not Chief Physician, does not prescribe beyond her competence and is no poisoner for hire.\n\nShabnam was seven at Frostgate. Elira's medical supplies and casualty records became part of her earliest memory. She grew attentive to labels, seals, storage and the chain between a remedy and its recipient. Her discipline is defensive: preserve the sample, identify handlers, compare the batch and avoid public accusation before evidence exists.\n\nShe can seem cold because she delays reassurance until a second witness or test arrives. A medicine can fail through spoilage, mislabelling, dosage error or ordinary limits; not every unexplained failure is an assassination attempt. Her relationship with Nargiz is affectionate but argumentative: Nargiz asks whether people can reach care; Shabnam asks whether treatment is safe. The untouched cup in one campaign dilemma is a clue, not a verdict.",
+      "biographyStatus": "authored-development",
+      "primaryArchiveRecordId": "ext_1150",
+      "archiveRecordIds": [
+        "ext_1150",
+        "ext_1153",
+        "ext_1093"
+      ],
+      "dossierStats": {
+        "honour": 94,
+        "command": 66,
+        "martial": 42,
+        "intelligence": 96,
+        "diplomacy": 73,
+        "intrigue": 88,
+        "stewardship": 85,
+        "resolve": 92
+      },
+      "dossierStatsBasis": "Authored-development assessment calibrated to the sibling's distinct specialty; not a canon absolute or campaign-simulation input.",
+      "dossierStatsEvidenceClass": "authored-development",
+      "dossierStatsRationales": {
+        "honour": "94/100 — Subject: Shabnam Garamov. Measure: obligations, fairness and accountability rather than popularity or obedience. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "command": "66/100 — Subject: Shabnam Garamov. Measure: leadership within a lawful remit rather than title, troops or borrowed authority. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "martial": "42/100 — Subject: Shabnam Garamov. Measure: personal combat skill and judgement rather than command of soldiers. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "intelligence": "96/100 — Subject: Shabnam Garamov. Measure: reasoning, learning, memory and problem-solving rather than access to information. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "diplomacy": "73/100 — Subject: Shabnam Garamov. Measure: negotiation, representation and coalition work rather than popularity. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "intrigue": "88/100 — Subject: Shabnam Garamov. Measure: discretion and source handling rather than cruelty or unsupported suspicion. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "stewardship": "85/100 — Subject: Shabnam Garamov. Measure: care of stores, accounts, land and institutions rather than personal wealth. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "resolve": "92/100 — Subject: Shabnam Garamov. Measure: persistence under pressure rather than invulnerability or numbness. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence."
+      },
+      "dossierStatsReassessmentVersion": 3,
+      "specialisms": [
+        "Medicine quality, toxicology screening and evidence-preserving countermeasures",
+        "Exclusive scope: Medicine quality, toxicology screening and evidence-preserving countermeasures; does not transfer an established office, personnel, budget or command."
+      ],
+      "milestones": [
+        {
+          "period": "Age 7 · Frostgate",
+          "title": "The family rupture",
+          "detail": "Was present at the age-15 Frostgate rupture; individual memory is incomplete and not an omniscient account."
+        }
+      ],
+      "relationships": [
+        {
+          "targetId": "nargiz_garamov",
+          "description": "Older sister · care access and medicine quality"
+        },
+        {
+          "targetId": "gunay_garamov",
+          "description": "Older sister · contingency planning and access design"
+        },
+        {
+          "targetId": "mistress_elowen",
+          "description": "Chief Physician · clinical decisions remain with the physician"
+        }
+      ]
+    },
+    {
+      "id": "farid_garamov",
+      "name": "Farid Garamov",
+      "title": "The Northern Wind · Unofficial Foreign-Court Broker",
+      "epithet": "Şimal Küləyi",
+      "polityId": "garamov_domain",
+      "locationId": "valedorn_city",
+      "role": "diplomat",
+      "age": 23,
+      "atBlackthorneDay1": false,
+      "familyId": "roderan_elira_children",
+      "familyOrder": 11,
+      "familyParents": [
+        "Roderan Garamov",
+        "Elira Garamov"
+      ],
+      "summary": "Farid Garamov, the Northern Wind, is eleventh-born: a foreign-court intermediary and maritime broker whose invitations open doors but whose promises carry no formal authority.",
+      "quote": "A door opened by charm still needs a lawful key.",
+      "stats": {
+        "honour": 69,
+        "command": 68,
+        "martial": 75,
+        "diplomacy": 92,
+        "intrigue": 84,
+        "stewardship": 72,
+        "resolve": 77
+      },
+      "traits": [
+        "Charming",
+        "Restless",
+        "Culturally curious",
+        "Improvisational",
+        "More loyal than his reputation suggests"
+      ],
+      "biography": "Farid Garamov is twenty-three, eleventh-born to Roderan and Elira. The Northern Wind brokers introductions, reads courtly signals, cultivates merchant houses and maintains maritime convoy contacts once assigned in a separate draft to Daniz. Those contacts are part of Farid's network, not another sibling. He is not the official envoy and cannot sign treaties; Eveline Rosenthal retains the principal envoy role.\n\nFarid was six at Frostgate. He remembers dependence as embarrassment and now enters rooms where a formal envoy might be refused. Access is not law or written commitment. He is a skilled duellist, not Eldar's martial equal, and charm does not excuse manipulation. He accepts refusal and knows sovereign rank can turn flirtation into pressure if boundaries are ignored.\n\nHis relationship with Serella is an argument between documentary truth and social improvisation. She asks what was agreed; he asks why the other side would agree at all. He shares commerce contacts with Zarifa, but she distrusts personal assurances. Farid sometimes mistakes being welcomed for being trusted.",
+      "biographyStatus": "authored-development",
+      "primaryArchiveRecordId": "ext_1151",
+      "archiveRecordIds": [
+        "ext_1151",
+        "ext_1153",
+        "ext_1093"
+      ],
+      "dossierStats": {
+        "honour": 73,
+        "command": 72,
+        "martial": 79,
+        "intelligence": 90,
+        "diplomacy": 96,
+        "intrigue": 88,
+        "stewardship": 77,
+        "resolve": 82
+      },
+      "dossierStatsBasis": "Authored-development assessment calibrated to the sibling's distinct specialty; not a canon absolute or campaign-simulation input.",
+      "dossierStatsEvidenceClass": "authored-development",
+      "dossierStatsRationales": {
+        "honour": "73/100 — Subject: Farid Garamov. Measure: obligations, fairness and accountability rather than popularity or obedience. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "command": "72/100 — Subject: Farid Garamov. Measure: leadership within a lawful remit rather than title, troops or borrowed authority. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "martial": "79/100 — Subject: Farid Garamov. Measure: personal combat skill and judgement rather than command of soldiers. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "intelligence": "90/100 — Subject: Farid Garamov. Measure: reasoning, learning, memory and problem-solving rather than access to information. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "diplomacy": "96/100 — Subject: Farid Garamov. Measure: negotiation, representation and coalition work rather than popularity. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "intrigue": "88/100 — Subject: Farid Garamov. Measure: discretion and source handling rather than cruelty or unsupported suspicion. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "stewardship": "77/100 — Subject: Farid Garamov. Measure: care of stores, accounts, land and institutions rather than personal wealth. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "resolve": "82/100 — Subject: Farid Garamov. Measure: persistence under pressure rather than invulnerability or numbness. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence."
+      },
+      "dossierStatsReassessmentVersion": 3,
+      "specialisms": [
+        "Informal diplomacy, maritime commerce and foreign-court access",
+        "Exclusive scope: Informal diplomacy, maritime commerce and foreign-court access; does not transfer an established office, personnel, budget or command."
+      ],
+      "milestones": [
+        {
+          "period": "Age 6 · Frostgate",
+          "title": "The family rupture",
+          "detail": "Was present at the age-15 Frostgate rupture; individual memory is incomplete and not an omniscient account."
+        }
+      ],
+      "relationships": [
+        {
+          "targetId": "serella_garamov",
+          "description": "Elder sister · documentary truth versus social access"
+        },
+        {
+          "targetId": "zarifa_garamov",
+          "description": "Older sister · commercial partner and critic"
+        },
+        {
+          "targetId": "gamar_garamov",
+          "description": "Younger brother · foreign salons versus frontier realities"
+        },
+        {
+          "targetId": "eveline_rosenthal",
+          "description": "Principal envoy · introductions do not displace her office"
+        }
+      ]
+    },
+    {
+      "id": "gamar_garamov",
+      "name": "Gamar Garamov",
+      "title": "The Frontier Shadow · Independent Outrider and Rescue Scout",
+      "epithet": "Sərhəd Kölgəsi",
+      "polityId": "garamov_domain",
+      "locationId": "wolfcross",
+      "role": "scout",
+      "age": 22,
+      "atBlackthorneDay1": false,
+      "familyId": "roderan_elira_children",
+      "familyOrder": 12,
+      "familyParents": [
+        "Roderan Garamov",
+        "Elira Garamov"
+      ],
+      "summary": "Gamar Garamov, the Frontier Shadow, is twelfth-born: an independent outrider and rescue scout who verifies routes without replacing Torren Reed or commanding a frontier unit.",
+      "quote": "A report is not a rescue. Someone must reach the people named in it.",
+      "stats": {
+        "honour": 83,
+        "command": 74,
+        "martial": 84,
+        "diplomacy": 58,
+        "intrigue": 80,
+        "stewardship": 68,
+        "resolve": 86
+      },
+      "traits": [
+        "Observant",
+        "Patient",
+        "Field-practical",
+        "Cautious with claims",
+        "Restless in confinement"
+      ],
+      "biography": "Gamar Garamov is twenty-two, twelfth-born to Roderan and Elira. The Frontier Shadow is an earned field name, not a supernatural title. He verifies routes, traces signs of raiders, finds stranded travellers and carries warnings to people who can act. Torren Reed retains the Master of Scouts office; Gamar commands no patrol, troop or independent force.\n\nGamar was five at Frostgate. His memories are fragments: cold stone, adults changing their voices and older siblings no longer treating tomorrow as certain. Outdoors, a report can be tested against a broken branch, hoofprint, washed-out crossing or the time a messenger needs to reach a watch station. He does not claim to know what he has not seen.\n\nHe shares Banu's rescue priorities and argues with Farid, whose court promises can sound more certain than the route that must deliver them. He respects Torren's office and accepts that a scout sometimes returns with an incomplete answer. A horse tires, weather erases sign, darkness narrows observation and a lone scout can be isolated or wrong. His value is distinguishing a verified route from rumour and returning while others can still respond.",
+      "biographyStatus": "authored-development",
+      "primaryArchiveRecordId": "ext_1152",
+      "archiveRecordIds": [
+        "ext_1152",
+        "ext_1153",
+        "ext_1093"
+      ],
+      "dossierStats": {
+        "honour": 87,
+        "command": 78,
+        "martial": 88,
+        "intelligence": 85,
+        "diplomacy": 63,
+        "intrigue": 84,
+        "stewardship": 73,
+        "resolve": 90
+      },
+      "dossierStatsBasis": "Authored-development assessment calibrated to the sibling's distinct specialty; not a canon absolute or campaign-simulation input.",
+      "dossierStatsEvidenceClass": "authored-development",
+      "dossierStatsRationales": {
+        "honour": "87/100 — Subject: Gamar Garamov. Measure: obligations, fairness and accountability rather than popularity or obedience. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "command": "78/100 — Subject: Gamar Garamov. Measure: leadership within a lawful remit rather than title, troops or borrowed authority. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "martial": "88/100 — Subject: Gamar Garamov. Measure: personal combat skill and judgement rather than command of soldiers. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "intelligence": "85/100 — Subject: Gamar Garamov. Measure: reasoning, learning, memory and problem-solving rather than access to information. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "diplomacy": "63/100 — Subject: Gamar Garamov. Measure: negotiation, representation and coalition work rather than popularity. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "intrigue": "84/100 — Subject: Gamar Garamov. Measure: discretion and source handling rather than cruelty or unsupported suspicion. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "stewardship": "73/100 — Subject: Gamar Garamov. Measure: care of stores, accounts, land and institutions rather than personal wealth. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence.",
+        "resolve": "90/100 — Subject: Gamar Garamov. Measure: persistence under pressure rather than invulnerability or numbness. Evidence: the authored-development biography and defined specialty for this character; this assessment reflects the demands of that role, not an unrecorded victory or inherited genius. Why: an editorial aptitude estimate for a differentiated dossier, not a supernatural trait, guarantee of success or campaign-simulation input. Confidence: authored-development profile; revise when later scenes establish stronger evidence."
+      },
+      "dossierStatsReassessmentVersion": 3,
+      "specialisms": [
+        "Frontier reconnaissance, rescue, route verification and counter-raider warning",
+        "Exclusive scope: Frontier reconnaissance, rescue, route verification and counter-raider warning; does not transfer an established office, personnel, budget or command."
+      ],
+      "milestones": [
+        {
+          "period": "Age 5 · Frostgate",
+          "title": "The family rupture",
+          "detail": "Was present at the age-15 Frostgate rupture; individual memory is incomplete and not an omniscient account."
+        }
+      ],
+      "relationships": [
+        {
+          "targetId": "banu_garamov",
+          "description": "Older sister · civilian rescue priorities"
+        },
+        {
+          "targetId": "farid_garamov",
+          "description": "Older brother · route realities temper diplomatic optimism"
+        },
+        {
+          "targetId": "damir_garamov",
+          "description": "Older brother · route evidence and readiness"
+        },
+        {
+          "targetId": "torren_reed",
+          "description": "Master of Scouts · field work remains within the established office"
+        }
+      ]
     }
   ],
   "dossierStatMethodology": {
     "schemaVersion": 3,
     "title": "Full-roster evidence-led character aptitude reassessment",
-    "status": "Editorial assessment only; all 134 registered characters reviewed across all eight attributes. These scores are not campaign-simulation inputs and do not alter combat, trust, loyalty, relationships or canon-established abilities.",
+    "status": "Editorial assessment only; all 143 registered base characters reviewed across all eight attributes. These scores are not campaign-simulation inputs and do not alter combat, trust, loyalty, relationships or canon-established abilities.",
     "scale": "0–100 display scale; assessable character values are 0–99, with 99 reserved for Eldar Garamov's explicit peak-human canon.",
     "bands": [
       {
@@ -9435,7 +10419,7 @@
       }
     ],
     "rules": [
-      "All 134 character entries are individually reviewed across all eight attributes. An unchanged score means the existing estimate was retained after review, not that the character was skipped.",
+      "All 143 base character entries are individually reviewed across all eight attributes. An unchanged score means the existing estimate was retained after review, not that the character was skipped.",
       "Each explanation states what the attribute measures, cites a character-specific biography excerpt or bounded office/specialism context, explains why the evidence supports the assessment, and names its confidence limit.",
       "A job title establishes jurisdiction, not automatic proficiency. Command requires evidence of leading people or operations; martial requires personal combat evidence; stewardship requires actual responsibility for resources, records, logistics or infrastructure.",
       "Honour measures conduct and obligations, not obedience. Diplomacy requires negotiation or representation. Intrigue requires information handling or political leverage, not mere privacy. Resolve reflects persistence under pressure, not invulnerability.",

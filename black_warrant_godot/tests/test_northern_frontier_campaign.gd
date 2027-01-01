@@ -13,8 +13,8 @@ func test_northern_archipelago_supplement_joins_live_vault_without_new_map_or_po
 	assert_eq((region.get("cards", []) as Array).size(), 6)
 	assert_eq((region.get("mootCircles", []) as Array).size(), 9)
 
-	assert_eq(Vault.characters.size(), 139)
-	assert_eq(Vault.story_cards.size(), 1144)
+	assert_eq(Vault.characters.size(), 148)
+	assert_eq(Vault.story_cards.size(), 1154)
 	assert_eq(Vault.settlements.size(), 120)
 	assert_eq(Vault.routes.size(), 190)
 	assert_eq(Vault.polities.size(), 13)

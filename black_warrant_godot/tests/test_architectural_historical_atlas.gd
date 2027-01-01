@@ -84,7 +84,7 @@ func test_landmark_blueprints_cover_flagship_sites_without_creating_world_state(
 
 	assert_eq(Vault.settlements.size(), 120, "Landmark blueprints must not add settlements.")
 	assert_eq(Vault.routes.size(), 190, "Landmark blueprints must not add route edges.")
-	assert_eq(Vault.characters.size(), 139, "The regional supplement adds five non-Day-1 dossier characters.")
+	assert_eq(Vault.characters.size(), 148, "The regional supplement adds five non-Day-1 dossier characters.")
 	assert_eq(CampaignState.SAVE_VERSION, 7, "The read-only design layer must not require a save migration.")
 
 
@@ -178,7 +178,7 @@ func test_volume_xci_is_retrospective_and_links_only_existing_characters() -> vo
 			assert_false(card.has("choices"))
 			assert_false(card.has("dispatch"))
 	assert_true(record_found, "Volume XCI must be searchable through the existing Royal Archive.")
-	assert_eq(Vault.characters.size(), 134, "The biography collection must not add runtime characters.")
+	assert_eq(Vault.characters.size(), 148, "The biography collection must not add runtime characters.")
 	assert_eq(CampaignState.SAVE_VERSION, 7, "Retrospective lore must not require a save migration.")
 
 

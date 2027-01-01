@@ -31,6 +31,7 @@ const civilizationDoc = readJson('civilization_atlas.json');
 const companionsDoc = readJson('family_companions.json');
 const historicalBiographiesDoc = readJson('historical_biographies.json');
 const northernArchipelagoDoc = readJson('northern_archipelago.json');
+const narrativeProfilesDoc = readJson('character_narrative_profiles.json');
 
 const chars = Array.isArray(charsDoc.characters) ? charsDoc.characters : [];
 const settlements = Array.isArray(locsDoc.settlements) ? locsDoc.settlements : [];
@@ -104,10 +105,10 @@ const cultureRealms = Array.isArray(civilizationDoc.realms) ? civilizationDoc.re
 const geographicFeatures = Array.isArray(civilizationDoc.geographicFeatures) ? civilizationDoc.geographicFeatures : [];
 const familyOwners = Array.isArray(companionsDoc.owners) ? companionsDoc.owners : [];
 
-if (chars.length < 128) fail(`Expected >= 128 characters, found ${chars.length}`);
+if (chars.length !== 143) fail(`Expected exactly 143 base characters after the House Garamov expansion, found ${chars.length}`);
 if (settlements.length < 120) fail(`Expected >= 120 settlements, found ${settlements.length}`);
 if (polities.length < 13) fail(`Expected >= 13 polities, found ${polities.length}`);
-if (cards.length < 1138) fail(`Expected >= 1138 Story Cards, found ${cards.length}`);
+if (cards.length !== 1148) fail(`Expected exactly 1,148 base Story Cards after the House Garamov expansion, found ${cards.length}`);
 if (Number(cardsDoc.total) !== cards.length) fail(`Story Card total ${cardsDoc.total} does not match loaded records ${cards.length}`);
 if (tracks.length < 40) fail(`Expected >= 40 MP3 tracks, found ${tracks.length}`);
 
@@ -446,6 +447,56 @@ for (const ownerId of requiredCompanionOwners) {
   if (!companionOwnerIds.has(ownerId)) fail(`Family companion register missing required House Garamov member: ${ownerId}`);
 }
 if (!companionIds.has('vargan') || !companionIds.has('mortuus')) fail('Eldar companion invariants Mortuus and Vargan must remain registered.');
+
+
+const garamovSiblings = [
+  ['serella_garamov', 1, 36], ['eldar_garamov', 2, 32], ['banu_garamov', 3, 31],
+  ['gunay_garamov', 4, 30], ['damir_garamov', 5, 29], ['togrul_garamov', 6, 28],
+  ['zarifa_garamov', 7, 27], ['rashad_garamov', 8, 26], ['nargiz_garamov', 9, 25],
+  ['shabnam_garamov', 10, 24], ['farid_garamov', 11, 23], ['gamar_garamov', 12, 22]
+];
+const expectedFamilyIds = new Set(garamovSiblings.map(([id]) => id));
+const familyArchive = cards.find((card) => card.id === 'ext_1153');
+if (Number(charsDoc.count) !== 143 || !familyArchive || familyArchive.recordKind !== 'curated-family-record'
+  || familyArchive.visibility !== 'public' || JSON.stringify(familyArchive.entityIds) !== JSON.stringify(garamovSiblings.map(([id]) => id))) {
+  fail('House Garamov must register exactly twelve children and one public family Archive record ext_1153.');
+}
+for (const [id, order, age] of garamovSiblings) {
+  const character = chars.find((entry) => entry.id === id);
+  if (!character || character.familyId !== 'roderan_elira_children' || Number(character.familyOrder) !== order
+    || Number(character.age) !== age || JSON.stringify(character.familyParents) !== JSON.stringify(['Roderan Garamov', 'Elira Garamov'])) {
+    fail(`House Garamov sibling order, age or parent register is inconsistent: ${id}`);
+  }
+  if (typeof character.summary !== 'string' || !character.summary.trim() || !Array.isArray(character.traits) || !character.traits.length) {
+    fail(`House Garamov sibling dossier identity is incomplete: ${id}`);
+  }
+  const location = settlements.find((entry) => entry.id === character.locationId);
+  if (!location || !(location.presentCharacters || []).includes(id)) {
+    fail(`House Garamov sibling ${id} is not present in its Day-1 location register.`);
+  }
+  const personalCard = cards.find((card) => card.id === character.primaryArchiveRecordId);
+  if (!personalCard || !(personalCard.entityIds || []).includes(id) || !(character.archiveRecordIds || []).includes('ext_1153')) {
+    fail(`House Garamov sibling ${id} lacks its individual and family Archive links.`);
+  }
+}
+const profileById = new Map((narrativeProfilesDoc.profiles || []).map((profile) => [profile.characterId, profile]));
+for (const id of expectedFamilyIds) {
+  const profile = profileById.get(id);
+  if (!profile || !profile.publicMandate || !profile.independentPriority || !profile.visiblePressure || !profile.decisionApproach) {
+    fail(`House Garamov sibling ${id} lacks a complete public narrative profile.`);
+  }
+}
+if (Number(narrativeProfilesDoc.profileCount) !== (narrativeProfilesDoc.profiles || []).length
+  || (narrativeProfilesDoc.profiles || []).length !== 86) {
+  fail('Character narrative profile count must be synchronized at 86.');
+}
+const gunay = chars.find((entry) => entry.id === 'gunay_garamov');
+if (!/permanent paralysis/i.test(String(gunay?.biography || '')) || /miracle|supernatural/i.test(String(gunay?.biography || ''))) {
+  fail('Gunay must retain her grounded Frostgate spinal injury and self-directed mobility canon.');
+}
+if (chars.find((entry) => entry.id === 'togrul_garamov')?.stats?.peakHuman === true) {
+  fail('Toğrul cannot inherit Eldar's singular peak-human marker.');
+}
 
 // Verify every Eldar-facing stat uses the 99/100 human ceiling
 const eldar = chars.find((c) => c.id === 'eldar_garamov' || /eldar garamov/i.test(c.name || ''));

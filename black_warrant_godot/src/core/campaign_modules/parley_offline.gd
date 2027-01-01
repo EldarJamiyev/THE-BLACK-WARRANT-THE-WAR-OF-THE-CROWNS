@@ -52,6 +52,18 @@ static func generate_offline_parley_reply(cs: Node, character: Dictionary, playe
 			"beatrice_fenwick": return "Beatrice checks the seating plan once more: \"Precedence should make a guest's place clear, not make a lesser guest feel lesser. If the order is wrong, I will correct it openly rather than disguise the error.\""
 			"ysoria_vale": return "Ysoria closes the book with one finger marking the page: \"A line of poetry may change the temperature of a room. It cannot authenticate a charter or make a promise on behalf of the House.\""
 			"nella_reed": return "Nella notices the loosened glove seam before the receiving bell: \"I can mend what is in my hands and ask for the minutes I need. I cannot make a physician's decision or change the order of the reception.\""
+			"serella_garamov": return "Serella closes the register: \"Twelve names belong on the page. None is an office, and none owns another. I will distinguish what I saw at Frostgate from what I was told.\""
+			"eldar_garamov": return "Eldar sets the family seal beside the map: \"My siblings may advise me, oppose my judgement and refuse my plan. Their names do not command the Banner; my office does not command their lives.\""
+			"banu_garamov": return "Banu studies the road sketch: \"Tell me who cannot travel unaided before you count wagons. A safe road is only safe for the people it can carry.\""
+			"gunay_garamov": return "Gunay taps the ledger: \"The arithmetic is correct. The assumption about who bears the risk is not. Recalculate it with the households included.\""
+			"damir_garamov": return "Damir checks the gate receipt: \"I inspect readiness; I do not command the garrison. If the wall is sound, the measurements will show it without my title.\""
+			"togrul_garamov": return "Toğrul lowers his voice: \"Gunay saved me. That is true. It does not mean she belongs to my guilt, and I know she would tell me so.\""
+			"zarifa_garamov": return "Zarifa turns the contract over: \"The price is favourable. The delivery clause is not. Do not confuse a signed promise with grain already in the storehouse.\""
+			"rashad_garamov": return "Rashad smiles without warmth: \"I can tell you which gate the rumour passed through. I cannot tell you whether the man who paid for it was honest.\""
+			"nargiz_garamov": return "Nargiz rests a finger on the household list: \"A reserve is not relief until a family can reach it. Show me the route and the person responsible.\""
+			"shabnam_garamov": return "Shabnam keeps the vial against the light: \"An altered seal is a question, not a verdict. Preserve the sample and let the physician examine it.\""
+			"farid_garamov": return "Farid smiles: \"A meeting is not an agreement, and an invitation is not a treaty. Let me open the door; let the proper envoy seal the terms.\""
+			"gamar_garamov": return "Gamar traces the ridge: \"The ink says the pass is open. The ground says it washed out yesterday. Verify it before the wagons move.\""
 	if key == "academy_lesson":
 		match cid:
 			"edran_thalen": return "Edran sets the examination board flat: \"Eleven strong marks do not erase the twelfth. An honest weakness can be taught; a false pass only conceals it.\""

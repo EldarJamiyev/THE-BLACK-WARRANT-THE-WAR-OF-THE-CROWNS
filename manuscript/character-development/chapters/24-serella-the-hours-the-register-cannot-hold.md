@@ -64,7 +64,7 @@ She read it aloud. He interrupted twice. She corrected him once. They disagreed 
 
 Toğrul was more difficult to include in those early years because he was so much younger. He could become bored while Eldar and Serella were occupied with something that held their attention. He would sit on the floor with a wooden object or a scrap of cloth and make a private occupation of it. Serella sometimes tried to draw him into the conversation. Sometimes he ignored her. She learned that affection did not require every person to participate in the same activity.
 
-She also learned that a room could contain three children who wanted different things without any of them being wrong.
+She also learned that a room could contain siblings who wanted different things without any of them being wrong.
 
 The adults did not always agree with her judgment. Roderan expected the eldest child to understand the rhythms of the House. Elira was more likely to ask whether Serella had been given enough time to complete her own work. Neither parent intended to make her a substitute mother. Yet responsibility arrived in small ways: a younger brother sent to find her, a question asked because she was nearby, an instruction passed through her because an adult was occupied elsewhere.
 
