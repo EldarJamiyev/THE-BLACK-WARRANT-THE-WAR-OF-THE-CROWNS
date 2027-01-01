@@ -1,0 +1,1220 @@
+{
+  "schemaVersion": 1,
+  "lifestyles": [
+    {
+      "id": "diplomacy",
+      "name": "Diplomacy",
+      "trees": [
+        {
+          "id": "statecraft",
+          "name": "Statecraft",
+          "capstone": "capstone_statesman",
+          "perks": [
+            {
+              "id": "diplomacy_statecraft_1",
+              "name": "Trusted Envoy",
+              "rank": 1,
+              "mods": {
+                "diplomacy": 1
+              }
+            },
+            {
+              "id": "diplomacy_statecraft_2",
+              "name": "Measured Tone",
+              "rank": 2,
+              "mods": {
+                "diplomacy": 1
+              }
+            },
+            {
+              "id": "diplomacy_statecraft_3",
+              "name": "Soft Words",
+              "rank": 3,
+              "mods": {
+                "diplomacy": 1
+              }
+            },
+            {
+              "id": "diplomacy_statecraft_4",
+              "name": "Courtly Grace",
+              "rank": 4,
+              "mods": {
+                "diplomacy": 1
+              }
+            },
+            {
+              "id": "diplomacy_statecraft_5",
+              "name": "Pact Keeper",
+              "rank": 5,
+              "mods": {
+                "diplomacy": 1
+              }
+            },
+            {
+              "id": "diplomacy_statecraft_6",
+              "name": "Truce Broker",
+              "rank": 6,
+              "mods": {
+                "diplomacy": 1
+              }
+            },
+            {
+              "id": "diplomacy_statecraft_7",
+              "name": "Heraldic Memory",
+              "rank": 7,
+              "mods": {
+                "diplomacy": 1
+              }
+            },
+            {
+              "id": "diplomacy_statecraft_8",
+              "name": "Realm Arbiter",
+              "rank": 8,
+              "mods": {
+                "diplomacy": 1
+              }
+            },
+            {
+              "id": "diplomacy_statecraft_9",
+              "name": "Crown Voice",
+              "rank": 9,
+              "mods": {
+                "diplomacy": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "majesty",
+          "name": "Majesty",
+          "capstone": "capstone_sovereign",
+          "perks": [
+            {
+              "id": "diplomacy_majesty_1",
+              "name": "Solemn Oath",
+              "rank": 1,
+              "mods": {
+                "prestige_mult": 0.05
+              }
+            },
+            {
+              "id": "diplomacy_majesty_2",
+              "name": "High Banner",
+              "rank": 2,
+              "mods": {
+                "prestige_mult": 0.05
+              }
+            },
+            {
+              "id": "diplomacy_majesty_3",
+              "name": "Warden Bearing",
+              "rank": 3,
+              "mods": {
+                "prestige_mult": 0.05
+              }
+            },
+            {
+              "id": "diplomacy_majesty_4",
+              "name": "Noble Patron",
+              "rank": 4,
+              "mods": {
+                "prestige_mult": 0.05
+              }
+            },
+            {
+              "id": "diplomacy_majesty_5",
+              "name": "Civic Triumph",
+              "rank": 5,
+              "mods": {
+                "prestige_mult": 0.05
+              }
+            },
+            {
+              "id": "diplomacy_majesty_6",
+              "name": "Great Charter",
+              "rank": 6,
+              "mods": {
+                "prestige_mult": 0.05
+              }
+            },
+            {
+              "id": "diplomacy_majesty_7",
+              "name": "Royal Pageant",
+              "rank": 7,
+              "mods": {
+                "prestige_mult": 0.05
+              }
+            },
+            {
+              "id": "diplomacy_majesty_8",
+              "name": "Elector Favoured",
+              "rank": 8,
+              "mods": {
+                "prestige_mult": 0.05
+              }
+            },
+            {
+              "id": "diplomacy_majesty_9",
+              "name": "High Throne Air",
+              "rank": 9,
+              "mods": {
+                "prestige_mult": 0.05
+              }
+            }
+          ]
+        },
+        {
+          "id": "family",
+          "name": "Kindred",
+          "capstone": "capstone_patriarch",
+          "perks": [
+            {
+              "id": "diplomacy_family_1",
+              "name": "Warm Hearth",
+              "rank": 1,
+              "mods": {
+                "house_opinion": 1
+              }
+            },
+            {
+              "id": "diplomacy_family_2",
+              "name": "Elder Counsel",
+              "rank": 2,
+              "mods": {
+                "house_opinion": 1
+              }
+            },
+            {
+              "id": "diplomacy_family_3",
+              "name": "Shared Ledger",
+              "rank": 3,
+              "mods": {
+                "house_opinion": 1
+              }
+            },
+            {
+              "id": "diplomacy_family_4",
+              "name": "Careful Match",
+              "rank": 4,
+              "mods": {
+                "house_opinion": 1
+              }
+            },
+            {
+              "id": "diplomacy_family_5",
+              "name": "Fostered Ties",
+              "rank": 5,
+              "mods": {
+                "house_opinion": 1
+              }
+            },
+            {
+              "id": "diplomacy_family_6",
+              "name": "House Mediations",
+              "rank": 6,
+              "mods": {
+                "house_opinion": 1
+              }
+            },
+            {
+              "id": "diplomacy_family_7",
+              "name": "Loyal Cousins",
+              "rank": 7,
+              "mods": {
+                "house_opinion": 1
+              }
+            },
+            {
+              "id": "diplomacy_family_8",
+              "name": "Solidarity Oath",
+              "rank": 8,
+              "mods": {
+                "house_opinion": 1
+              }
+            },
+            {
+              "id": "diplomacy_family_9",
+              "name": "Unbroken Line",
+              "rank": 9,
+              "mods": {
+                "house_opinion": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "martial",
+      "name": "Martial",
+      "trees": [
+        {
+          "id": "strategy",
+          "name": "Strategy",
+          "capstone": "capstone_strategist",
+          "perks": [
+            {
+              "id": "martial_strategy_1",
+              "name": "March Order",
+              "rank": 1,
+              "mods": {
+                "martial": 1
+              }
+            },
+            {
+              "id": "martial_strategy_2",
+              "name": "Scout Discipline",
+              "rank": 2,
+              "mods": {
+                "martial": 1
+              }
+            },
+            {
+              "id": "martial_strategy_3",
+              "name": "High Ground",
+              "rank": 3,
+              "mods": {
+                "martial": 1
+              }
+            },
+            {
+              "id": "martial_strategy_4",
+              "name": "Flank Timing",
+              "rank": 4,
+              "mods": {
+                "martial": 1
+              }
+            },
+            {
+              "id": "martial_strategy_5",
+              "name": "Winter Supply",
+              "rank": 5,
+              "mods": {
+                "martial": 1
+              }
+            },
+            {
+              "id": "martial_strategy_6",
+              "name": "Bridge Hold",
+              "rank": 6,
+              "mods": {
+                "martial": 1
+              }
+            },
+            {
+              "id": "martial_strategy_7",
+              "name": "Night Watch",
+              "rank": 7,
+              "mods": {
+                "martial": 1
+              }
+            },
+            {
+              "id": "martial_strategy_8",
+              "name": "Grand Manoeuvre",
+              "rank": 8,
+              "mods": {
+                "martial": 1
+              }
+            },
+            {
+              "id": "martial_strategy_9",
+              "name": "Measured Victory",
+              "rank": 9,
+              "mods": {
+                "martial": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "siege",
+          "name": "Fieldcraft",
+          "capstone": "capstone_warden",
+          "perks": [
+            {
+              "id": "martial_siege_1",
+              "name": "Timber Palisade",
+              "rank": 1,
+              "mods": {
+                "siege_progress": 0.05
+              }
+            },
+            {
+              "id": "martial_siege_2",
+              "name": "Iron Ram",
+              "rank": 2,
+              "mods": {
+                "siege_progress": 0.05
+              }
+            },
+            {
+              "id": "martial_siege_3",
+              "name": "Sapper Line",
+              "rank": 3,
+              "mods": {
+                "siege_progress": 0.05
+              }
+            },
+            {
+              "id": "martial_siege_4",
+              "name": "Ditch Work",
+              "rank": 4,
+              "mods": {
+                "siege_progress": 0.05
+              }
+            },
+            {
+              "id": "martial_siege_5",
+              "name": "Provision Cart",
+              "rank": 5,
+              "mods": {
+                "siege_progress": 0.05
+              }
+            },
+            {
+              "id": "martial_siege_6",
+              "name": "Camp Fort",
+              "rank": 6,
+              "mods": {
+                "siege_progress": 0.05
+              }
+            },
+            {
+              "id": "martial_siege_7",
+              "name": "Ration Scale",
+              "rank": 7,
+              "mods": {
+                "siege_progress": 0.05
+              }
+            },
+            {
+              "id": "martial_siege_8",
+              "name": "Gate Breaker",
+              "rank": 8,
+              "mods": {
+                "siege_progress": 0.05
+              }
+            },
+            {
+              "id": "martial_siege_9",
+              "name": "Bitter Siege",
+              "rank": 9,
+              "mods": {
+                "siege_progress": 0.05
+              }
+            }
+          ]
+        },
+        {
+          "id": "gallantry",
+          "name": "Gallantry",
+          "capstone": "capstone_champion",
+          "perks": [
+            {
+              "id": "martial_gallantry_1",
+              "name": "Steady Shield",
+              "rank": 1,
+              "mods": {
+                "prowess": 1
+              }
+            },
+            {
+              "id": "martial_gallantry_2",
+              "name": "Cold Steel",
+              "rank": 2,
+              "mods": {
+                "prowess": 1
+              }
+            },
+            {
+              "id": "martial_gallantry_3",
+              "name": "Horsebreaker",
+              "rank": 3,
+              "mods": {
+                "prowess": 1
+              }
+            },
+            {
+              "id": "martial_gallantry_4",
+              "name": "Banner Guard",
+              "rank": 4,
+              "mods": {
+                "prowess": 1
+              }
+            },
+            {
+              "id": "martial_gallantry_5",
+              "name": "Honor Duel",
+              "rank": 5,
+              "mods": {
+                "prowess": 1
+              }
+            },
+            {
+              "id": "martial_gallantry_6",
+              "name": "Sworn Vanguard",
+              "rank": 6,
+              "mods": {
+                "prowess": 1
+              }
+            },
+            {
+              "id": "martial_gallantry_7",
+              "name": "Tourney Mark",
+              "rank": 7,
+              "mods": {
+                "prowess": 1
+              }
+            },
+            {
+              "id": "martial_gallantry_8",
+              "name": "Line Holder",
+              "rank": 8,
+              "mods": {
+                "prowess": 1
+              }
+            },
+            {
+              "id": "martial_gallantry_9",
+              "name": "Oathbound Blade",
+              "rank": 9,
+              "mods": {
+                "prowess": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stewardship",
+      "name": "Stewardship",
+      "trees": [
+        {
+          "id": "avarice",
+          "name": "Treasury",
+          "capstone": "capstone_treasurer",
+          "perks": [
+            {
+              "id": "stewardship_avarice_1",
+              "name": "Copper Audit",
+              "rank": 1,
+              "mods": {
+                "tax_mult": 0.05
+              }
+            },
+            {
+              "id": "stewardship_avarice_2",
+              "name": "Salt Toll",
+              "rank": 2,
+              "mods": {
+                "tax_mult": 0.05
+              }
+            },
+            {
+              "id": "stewardship_avarice_3",
+              "name": "Harbour Fee",
+              "rank": 3,
+              "mods": {
+                "tax_mult": 0.05
+              }
+            },
+            {
+              "id": "stewardship_avarice_4",
+              "name": "Mint Standard",
+              "rank": 4,
+              "mods": {
+                "tax_mult": 0.05
+              }
+            },
+            {
+              "id": "stewardship_avarice_5",
+              "name": "Fair Scales",
+              "rank": 5,
+              "mods": {
+                "tax_mult": 0.05
+              }
+            },
+            {
+              "id": "stewardship_avarice_6",
+              "name": "Loan Charter",
+              "rank": 6,
+              "mods": {
+                "tax_mult": 0.05
+              }
+            },
+            {
+              "id": "stewardship_avarice_7",
+              "name": "Granary Levy",
+              "rank": 7,
+              "mods": {
+                "tax_mult": 0.05
+              }
+            },
+            {
+              "id": "stewardship_avarice_8",
+              "name": "Guild Tax",
+              "rank": 8,
+              "mods": {
+                "tax_mult": 0.05
+              }
+            },
+            {
+              "id": "stewardship_avarice_9",
+              "name": "Full Coffer",
+              "rank": 9,
+              "mods": {
+                "tax_mult": 0.05
+              }
+            }
+          ]
+        },
+        {
+          "id": "architecture",
+          "name": "Building",
+          "capstone": "capstone_architect",
+          "perks": [
+            {
+              "id": "stewardship_architecture_1",
+              "name": "Quarry Gang",
+              "rank": 1,
+              "mods": {
+                "development_growth": 0.05
+              }
+            },
+            {
+              "id": "stewardship_architecture_2",
+              "name": "Deep Well",
+              "rank": 2,
+              "mods": {
+                "development_growth": 0.05
+              }
+            },
+            {
+              "id": "stewardship_architecture_3",
+              "name": "Stone Causeway",
+              "rank": 3,
+              "mods": {
+                "development_growth": 0.05
+              }
+            },
+            {
+              "id": "stewardship_architecture_4",
+              "name": "Timber Crane",
+              "rank": 4,
+              "mods": {
+                "development_growth": 0.05
+              }
+            },
+            {
+              "id": "stewardship_architecture_5",
+              "name": "Kiln Yard",
+              "rank": 5,
+              "mods": {
+                "development_growth": 0.05
+              }
+            },
+            {
+              "id": "stewardship_architecture_6",
+              "name": "Keep Buttress",
+              "rank": 6,
+              "mods": {
+                "development_growth": 0.05
+              }
+            },
+            {
+              "id": "stewardship_architecture_7",
+              "name": "Road Cobble",
+              "rank": 7,
+              "mods": {
+                "development_growth": 0.05
+              }
+            },
+            {
+              "id": "stewardship_architecture_8",
+              "name": "Shire Market",
+              "rank": 8,
+              "mods": {
+                "development_growth": 0.05
+              }
+            },
+            {
+              "id": "stewardship_architecture_9",
+              "name": "Great Work",
+              "rank": 9,
+              "mods": {
+                "development_growth": 0.05
+              }
+            }
+          ]
+        },
+        {
+          "id": "administration",
+          "name": "Governance",
+          "capstone": "capstone_administrator",
+          "perks": [
+            {
+              "id": "stewardship_administration_1",
+              "name": "Bailiff Roll",
+              "rank": 1,
+              "mods": {
+                "domain_limit": 1
+              }
+            },
+            {
+              "id": "stewardship_administration_2",
+              "name": "Shire Court",
+              "rank": 2,
+              "mods": {
+                "domain_limit": 1
+              }
+            },
+            {
+              "id": "stewardship_administration_3",
+              "name": "Boundary Stone",
+              "rank": 3,
+              "mods": {
+                "domain_limit": 1
+              }
+            },
+            {
+              "id": "stewardship_administration_4",
+              "name": "Hearth Census",
+              "rank": 4,
+              "mods": {
+                "domain_limit": 1
+              }
+            },
+            {
+              "id": "stewardship_administration_5",
+              "name": "Fair Stipend",
+              "rank": 5,
+              "mods": {
+                "domain_limit": 1
+              }
+            },
+            {
+              "id": "stewardship_administration_6",
+              "name": "Watch Quota",
+              "rank": 6,
+              "mods": {
+                "domain_limit": 1
+              }
+            },
+            {
+              "id": "stewardship_administration_7",
+              "name": "Appeal Writ",
+              "rank": 7,
+              "mods": {
+                "domain_limit": 1
+              }
+            },
+            {
+              "id": "stewardship_administration_8",
+              "name": "Seal Clerk",
+              "rank": 8,
+              "mods": {
+                "domain_limit": 1
+              }
+            },
+            {
+              "id": "stewardship_administration_9",
+              "name": "Ordered Realm",
+              "rank": 9,
+              "mods": {
+                "domain_limit": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "intrigue",
+      "name": "Intrigue",
+      "trees": [
+        {
+          "id": "schemer",
+          "name": "Shadow",
+          "capstone": "capstone_schemer",
+          "perks": [
+            {
+              "id": "intrigue_schemer_1",
+              "name": "Quiet Boots",
+              "rank": 1,
+              "mods": {
+                "scheme_power": 1
+              }
+            },
+            {
+              "id": "intrigue_schemer_2",
+              "name": "Cipher Seal",
+              "rank": 2,
+              "mods": {
+                "scheme_power": 1
+              }
+            },
+            {
+              "id": "intrigue_schemer_3",
+              "name": "Paid Clerk",
+              "rank": 3,
+              "mods": {
+                "scheme_power": 1
+              }
+            },
+            {
+              "id": "intrigue_schemer_4",
+              "name": "Dead Drop",
+              "rank": 4,
+              "mods": {
+                "scheme_power": 1
+              }
+            },
+            {
+              "id": "intrigue_schemer_5",
+              "name": "Bribed Gate",
+              "rank": 5,
+              "mods": {
+                "scheme_power": 1
+              }
+            },
+            {
+              "id": "intrigue_schemer_6",
+              "name": "False Letter",
+              "rank": 6,
+              "mods": {
+                "scheme_power": 1
+              }
+            },
+            {
+              "id": "intrigue_schemer_7",
+              "name": "Blind Corner",
+              "rank": 7,
+              "mods": {
+                "scheme_power": 1
+              }
+            },
+            {
+              "id": "intrigue_schemer_8",
+              "name": "Silent Witness",
+              "rank": 8,
+              "mods": {
+                "scheme_power": 1
+              }
+            },
+            {
+              "id": "intrigue_schemer_9",
+              "name": "Long Shadow",
+              "rank": 9,
+              "mods": {
+                "scheme_power": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "seducer",
+          "name": "Courtship",
+          "capstone": "capstone_courtier",
+          "perks": [
+            {
+              "id": "intrigue_seducer_1",
+              "name": "Lingering Glance",
+              "rank": 1,
+              "mods": {
+                "scheme_secrecy": 1
+              }
+            },
+            {
+              "id": "intrigue_seducer_2",
+              "name": "Fireside Wit",
+              "rank": 2,
+              "mods": {
+                "scheme_secrecy": 1
+              }
+            },
+            {
+              "id": "intrigue_seducer_3",
+              "name": "Gifted Ribbon",
+              "rank": 3,
+              "mods": {
+                "scheme_secrecy": 1
+              }
+            },
+            {
+              "id": "intrigue_seducer_4",
+              "name": "Soft Praise",
+              "rank": 4,
+              "mods": {
+                "scheme_secrecy": 1
+              }
+            },
+            {
+              "id": "intrigue_seducer_5",
+              "name": "Private Walk",
+              "rank": 5,
+              "mods": {
+                "scheme_secrecy": 1
+              }
+            },
+            {
+              "id": "intrigue_seducer_6",
+              "name": "Candle Supper",
+              "rank": 6,
+              "mods": {
+                "scheme_secrecy": 1
+              }
+            },
+            {
+              "id": "intrigue_seducer_7",
+              "name": "Secret Keepsake",
+              "rank": 7,
+              "mods": {
+                "scheme_secrecy": 1
+              }
+            },
+            {
+              "id": "intrigue_seducer_8",
+              "name": "Discreet Promise",
+              "rank": 8,
+              "mods": {
+                "scheme_secrecy": 1
+              }
+            },
+            {
+              "id": "intrigue_seducer_9",
+              "name": "Devoted Heart",
+              "rank": 9,
+              "mods": {
+                "scheme_secrecy": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "dread",
+          "name": "Dread",
+          "capstone": "capstone_enforcer",
+          "perks": [
+            {
+              "id": "intrigue_dread_1",
+              "name": "Cold Stare",
+              "rank": 1,
+              "mods": {
+                "dread_gain": 0.05
+              }
+            },
+            {
+              "id": "intrigue_dread_2",
+              "name": "Iron Cell",
+              "rank": 2,
+              "mods": {
+                "dread_gain": 0.05
+              }
+            },
+            {
+              "id": "intrigue_dread_3",
+              "name": "Public Writ",
+              "rank": 3,
+              "mods": {
+                "dread_gain": 0.05
+              }
+            },
+            {
+              "id": "intrigue_dread_4",
+              "name": "Curt Warning",
+              "rank": 4,
+              "mods": {
+                "dread_gain": 0.05
+              }
+            },
+            {
+              "id": "intrigue_dread_5",
+              "name": "Chain Decree",
+              "rank": 5,
+              "mods": {
+                "dread_gain": 0.05
+              }
+            },
+            {
+              "id": "intrigue_dread_6",
+              "name": "Informer Ring",
+              "rank": 6,
+              "mods": {
+                "dread_gain": 0.05
+              }
+            },
+            {
+              "id": "intrigue_dread_7",
+              "name": "Hard Sentence",
+              "rank": 7,
+              "mods": {
+                "dread_gain": 0.05
+              }
+            },
+            {
+              "id": "intrigue_dread_8",
+              "name": "Grim Precedent",
+              "rank": 8,
+              "mods": {
+                "dread_gain": 0.05
+              }
+            },
+            {
+              "id": "intrigue_dread_9",
+              "name": "Stark Silence",
+              "rank": 9,
+              "mods": {
+                "dread_gain": 0.05
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "learning",
+      "name": "Learning",
+      "trees": [
+        {
+          "id": "medicine",
+          "name": "Physic",
+          "capstone": "capstone_physician",
+          "perks": [
+            {
+              "id": "learning_medicine_1",
+              "name": "Clean Linen",
+              "rank": 1,
+              "mods": {
+                "health": 1
+              }
+            },
+            {
+              "id": "learning_medicine_2",
+              "name": "Bitter Tonic",
+              "rank": 2,
+              "mods": {
+                "health": 1
+              }
+            },
+            {
+              "id": "learning_medicine_3",
+              "name": "Wound Stitch",
+              "rank": 3,
+              "mods": {
+                "health": 1
+              }
+            },
+            {
+              "id": "learning_medicine_4",
+              "name": "Willow Bark",
+              "rank": 4,
+              "mods": {
+                "health": 1
+              }
+            },
+            {
+              "id": "learning_medicine_5",
+              "name": "Steam Bath",
+              "rank": 5,
+              "mods": {
+                "health": 1
+              }
+            },
+            {
+              "id": "learning_medicine_6",
+              "name": "Bone Set",
+              "rank": 6,
+              "mods": {
+                "health": 1
+              }
+            },
+            {
+              "id": "learning_medicine_7",
+              "name": "Fever Watch",
+              "rank": 7,
+              "mods": {
+                "health": 1
+              }
+            },
+            {
+              "id": "learning_medicine_8",
+              "name": "Hearth Broth",
+              "rank": 8,
+              "mods": {
+                "health": 1
+              }
+            },
+            {
+              "id": "learning_medicine_9",
+              "name": "Hardy Frame",
+              "rank": 9,
+              "mods": {
+                "health": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "scholarship",
+          "name": "Chronicle",
+          "capstone": "capstone_scholar",
+          "perks": [
+            {
+              "id": "learning_scholarship_1",
+              "name": "Wax Tablet",
+              "rank": 1,
+              "mods": {
+                "learning": 1
+              }
+            },
+            {
+              "id": "learning_scholarship_2",
+              "name": "Ink Recipe",
+              "rank": 2,
+              "mods": {
+                "learning": 1
+              }
+            },
+            {
+              "id": "learning_scholarship_3",
+              "name": "Index Hand",
+              "rank": 3,
+              "mods": {
+                "learning": 1
+              }
+            },
+            {
+              "id": "learning_scholarship_4",
+              "name": "Margin Note",
+              "rank": 4,
+              "mods": {
+                "learning": 1
+              }
+            },
+            {
+              "id": "learning_scholarship_5",
+              "name": "Copy Room",
+              "rank": 5,
+              "mods": {
+                "learning": 1
+              }
+            },
+            {
+              "id": "learning_scholarship_6",
+              "name": "Map Survey",
+              "rank": 6,
+              "mods": {
+                "learning": 1
+              }
+            },
+            {
+              "id": "learning_scholarship_7",
+              "name": "Star Table",
+              "rank": 7,
+              "mods": {
+                "learning": 1
+              }
+            },
+            {
+              "id": "learning_scholarship_8",
+              "name": "Old Tongue",
+              "rank": 8,
+              "mods": {
+                "learning": 1
+              }
+            },
+            {
+              "id": "learning_scholarship_9",
+              "name": "Living Archive",
+              "rank": 9,
+              "mods": {
+                "learning": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "theology",
+          "name": "Creed",
+          "capstone": "capstone_keeper",
+          "perks": [
+            {
+              "id": "learning_theology_1",
+              "name": "Dawn Prayer",
+              "rank": 1,
+              "mods": {
+                "piety_mult": 0.05
+              }
+            },
+            {
+              "id": "learning_theology_2",
+              "name": "Vigil Lamp",
+              "rank": 2,
+              "mods": {
+                "piety_mult": 0.05
+              }
+            },
+            {
+              "id": "learning_theology_3",
+              "name": "Sanctuary Law",
+              "rank": 3,
+              "mods": {
+                "piety_mult": 0.05
+              }
+            },
+            {
+              "id": "learning_theology_4",
+              "name": "Hearth Blessing",
+              "rank": 4,
+              "mods": {
+                "piety_mult": 0.05
+              }
+            },
+            {
+              "id": "learning_theology_5",
+              "name": "Oath Rite",
+              "rank": 5,
+              "mods": {
+                "piety_mult": 0.05
+              }
+            },
+            {
+              "id": "learning_theology_6",
+              "name": "Alms Chest",
+              "rank": 6,
+              "mods": {
+                "piety_mult": 0.05
+              }
+            },
+            {
+              "id": "learning_theology_7",
+              "name": "Quiet Cloister",
+              "rank": 7,
+              "mods": {
+                "piety_mult": 0.05
+              }
+            },
+            {
+              "id": "learning_theology_8",
+              "name": "Elder Sermons",
+              "rank": 8,
+              "mods": {
+                "piety_mult": 0.05
+              }
+            },
+            {
+              "id": "learning_theology_9",
+              "name": "True Witness",
+              "rank": 9,
+              "mods": {
+                "piety_mult": 0.05
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
