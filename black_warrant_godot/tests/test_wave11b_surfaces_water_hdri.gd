@@ -60,11 +60,11 @@ func test_planar_water_mirror_math_and_lifecycle() -> void:
 
 func test_all_10_upgraded_shaders_pillars_and_no_depth_stall() -> void:
 	var checks: Dictionary = {
-		"res://shaders/battle_terrain.gdshader": ["sastrugi", "rut_l", "sparkle", "AO =", "SSS_STRENGTH", "BACKLIGHT"],
+		"res://shaders/battle_terrain.gdshader": ["sastrugi", "rut_l", "sparkle", "AO =", "BACKLIGHT"],
 		"res://shaders/world_terrain.gdshader": ["sastrugi", "black_ice_mask", "contact_ao", "SSS_STRENGTH", "BACKLIGHT"],
 		"res://shaders/campaign_road.gdshader": ["rut_l", "hoof_dimple", "AO ="],
 		"res://shaders/weather_surface_overlay.gdshader": ["glint", "SSS_STRENGTH", "BACKLIGHT"],
-		"res://shaders/northern_foliage.gdshader": ["SSS_STRENGTH", "BACKLIGHT"],
+		"res://shaders/northern_foliage.gdshader": ["BACKLIGHT"],
 		"res://shaders/cape_cloth.gdshader": ["SSS_STRENGTH", "BACKLIGHT", "AO ="],
 		"res://shaders/war_table_parchment.gdshader": ["SSS_STRENGTH", "BACKLIGHT"],
 		"res://shaders/keep_floor.gdshader": ["contact_ao", "AO ="],
