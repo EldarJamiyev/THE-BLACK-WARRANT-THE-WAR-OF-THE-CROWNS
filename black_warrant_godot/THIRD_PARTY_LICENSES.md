@@ -125,3 +125,10 @@ All 10 source packs verified **CC0-1.0 (Public Domain)** prior to download into 
 ### Wave 6 Tactical & Court Voice Pipeline (`assets/audio/voices/battle_court/`)
 - All 11 original clips in `assets/audio/voices/` are preserved untouched.
 - ElevenLabs API call skipped with `0` chars billed: `ELEVENLABS_BACKUP_KEY` in `.env` returned `HTTP 400 invalid_api_key` (key ID present rather than secret `sk_...` API key). Full line manifest queued in `assets/audio/voices/battle_court/voice_manifest.json` (`15` lines, `830` chars planned, well under `40` clips / `8,000` chars cap).
+
+## Wave 11A CC0 Poly Haven 2K HDRI Skies & Glacier Ice PBR Suite (Added 2027-01-01)
+- **Source:** Poly Haven (https://polyhaven.com/) — **License: CC0-1.0 (Public Domain)**
+  - `black_warrant_godot/assets/hdri/nordic_overcast_winter.hdr` — `snow_field_puresky` 2K HDRI (https://polyhaven.com/a/snow_field_puresky)
+  - `black_warrant_godot/assets/hdri/northern_dusk_amber.hdr` — `kloppenheim_02_puresky` 2K HDRI (https://polyhaven.com/a/kloppenheim_02_puresky)
+  - `black_warrant_godot/assets/hdri/clear_highland_noon.hdr` — `kloofendal_43d_clear_puresky` 2K HDRI (https://polyhaven.com/a/kloofendal_43d_clear_puresky)
+  - `black_warrant_godot/assets/pbr/glacier_ice/{albedo,normal,roughness}.jpg` — `snow_01` 1K PBR Suite (https://polyhaven.com/a/snow_01; BC7 VRAM compressed `compress/mode=2`, `mipmaps/generate=true`)
