@@ -508,6 +508,7 @@ func _on_scheme_inspect_character(character_id: String) -> void:
 
 func _open_dynasty_workspace() -> void:
 	var tree := DynastyTreeUI.new()
+	tree.succession_confirmation_requested.connect(_open_dynasty_succession_confirmation)
 	var close_row := HBoxContainer.new()
 	var close := Button.new()
 	close.text = "CLOSE DYNASTY"
@@ -519,6 +520,66 @@ func _open_dynasty_workspace() -> void:
 	root.add_child(tree)
 	_open_modal("HOUSE GARAMOV · DYNASTY & SUCCESSION", "CANONICAL FAMILY REGISTER · ESTABLISHED HEIR · STANDING CIVIL REGENCY", root)
 	_set_ui_state("dynasty", "dynasty_tree", {}, true)
+
+
+func _open_dynasty_succession_confirmation(heir_id: String) -> void:
+	var eligible: Array[Dictionary] = CampaignState.dynasty_mgr.get_eligible_heirs()
+	var chosen: Dictionary = {}
+	for heir: Dictionary in eligible:
+		if str(heir.get("id", "")) == heir_id:
+			chosen = heir
+			break
+	if chosen.is_empty():
+		if toast != null: toast.show_message("That successor is no longer eligible; the Dynastic Register has not changed.")
+		return
+	_set_ui_state("confirm", "dynasty_succession_confirmation", {"heir_id": heir_id}, true)
+	var root := _open_qa_parchment("DYNASTIC SUCCESSION · CONFIRM HEIR TRANSFER", "The current clan head will be entered in the Fallen Ancestors register and the selected eligible heir will become the new clan head. This is a permanent campaign-state transition and requires explicit confirmation.")
+	var details := Label.new()
+	details.text = "%s · Age %d\nCurrent Head: %s · Generation %d" % [
+		str(chosen.get("name", heir_id)),
+		int(chosen.get("age", 0)),
+		CampaignState.dynasty_mgr.clan_head_name,
+		CampaignState.dynasty_mgr.generation_number
+	]
+	details.autowrap_mode = TextServer.AUTOWRAP_WORD
+	UITokens.style_serif_label(details, 13, UITokens.INK_DARK)
+	root.add_child(details)
+	var actions := HBoxContainer.new()
+	var cancel := Button.new()
+	cancel.text = "CANCEL · KEEP CURRENT SUCCESSION"
+	UITokens.apply_dilemma_button_style(cancel, false)
+	cancel.pressed.connect(func() -> void:
+		if ui_state_machine != null: ui_state_machine.cancel_confirmation()
+		_open_dynasty_workspace()
+	)
+	actions.add_child(cancel)
+	var confirm := Button.new()
+	confirm.text = "CONFIRM HEIR TRANSFER"
+	UITokens.apply_dilemma_button_style(confirm, true)
+	confirm.pressed.connect(func() -> void:
+		var still_eligible: bool = false
+		for heir: Dictionary in CampaignState.dynasty_mgr.get_eligible_heirs():
+			if str(heir.get("id", "")) == heir_id:
+				still_eligible = true
+				break
+		if not still_eligible:
+			if toast != null: toast.show_message("Succession rejected: the named heir is no longer eligible.")
+			_open_dynasty_workspace()
+			return
+		var result: Dictionary = CampaignState.dynasty_mgr.transfer_clan_leadership(heir_id)
+		if not bool(result.get("ok", false)):
+			if toast != null: toast.show_message("Succession transfer was not accepted.")
+			_open_dynasty_workspace()
+			return
+		CampaignState.add_chronicle("Dynastic succession confirmed: %s assumed leadership of House Garamov." % str(result.get("new_head_name", heir_id)))
+		CampaignState.state_changed.emit()
+		if ui_state_machine != null: ui_state_machine.finish_confirmation()
+		_open_dynasty_workspace()
+	)
+	actions.add_child(confirm)
+	root.add_child(actions)
+	_open_modal("DYNASTY · SUCCESSION CONFIRMATION", "CANCEL-FIRST · PERMANENT CAMPAIGN TRANSITION", root)
+	cancel.grab_focus()
 
 func _open_qa_parchment(title_text: String, body_text: String) -> VBoxContainer:
 	var root := VBoxContainer.new()
