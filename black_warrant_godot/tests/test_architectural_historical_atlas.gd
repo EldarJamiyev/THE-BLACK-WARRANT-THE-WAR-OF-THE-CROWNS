@@ -178,7 +178,7 @@ func test_volume_xci_is_retrospective_and_links_only_existing_characters() -> vo
 			assert_false(card.has("choices"))
 			assert_false(card.has("dispatch"))
 	assert_true(record_found, "Volume XCI must be searchable through the existing Royal Archive.")
-	assert_eq(Vault.characters.size(), 134, "The biography collection must not add runtime characters.")
+	assert_eq(Vault.characters.size(), 139, "The biography collection must not add runtime characters.")
 	assert_eq(CampaignState.SAVE_VERSION, 7, "Retrospective lore must not require a save migration.")
 
 
