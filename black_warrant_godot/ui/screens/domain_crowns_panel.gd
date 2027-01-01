@@ -1102,12 +1102,124 @@ func _build_architectural_atlas_view(vb: VBoxContainer) -> void:
 		var sources: Array = entry.get("sourceReferences", []) as Array
 		_add_atlas_detail(body, "CANON SOURCES", _format_governance_items(sources))
 
+	_add_northern_archipelago_card(list_vb)
+
 	if entries.is_empty():
 		var empty := Label.new()
 		empty.text = "No architectural records are loaded. Existing settlement data remains unchanged."
 		empty.autowrap_mode = TextServer.AUTOWRAP_WORD
 		UITokens.style_serif_label(empty, 12, UITokens.INK_MUTED)
 		list_vb.add_child(empty)
+
+
+
+func _add_northern_archipelago_card(parent: VBoxContainer) -> void:
+	var region: Dictionary = Vault.northern_archipelago
+	if region.is_empty():
+		return
+	var card := PanelContainer.new()
+	card.add_theme_stylebox_override("panel", UITokens.make_vellum_well_style())
+	parent.add_child(card)
+	var body := VBoxContainer.new()
+	body.add_theme_constant_override("separation", 7)
+	card.add_child(body)
+
+	var title := Label.new()
+	title.text = "THE NORTHERN ARCHIPELAGO"
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD
+	UITokens.style_display_label(title, 20, UITokens.INK_DARK)
+	body.add_child(title)
+	var status := Label.new()
+	status.text = "POST-OPENING FRONTIER CAMPAIGN · UNMAPPED GEOGRAPHY · NO NEW POLITY"
+	status.autowrap_mode = TextServer.AUTOWRAP_WORD
+	UITokens.style_mono_label(status, 9, UITokens.INK_MUTED)
+	body.add_child(status)
+
+	var region_info: Dictionary = region.get("region", {}) as Dictionary
+	_add_atlas_detail(body, "GEOGRAPHIC BOUNDARY", "%s\n%s\n%s" % [
+		str(region_info.get("geography", "")),
+		str(region_info.get("frontier", "")),
+		str(region_info.get("mapPolicy", "No map geometry is registered."))
+	])
+	var people: Dictionary = region.get("people", {}) as Dictionary
+	_add_atlas_detail(body, "THE AESKAR · HUMAN NORTHERN CONFEDERACY", "%s\nPolitical form: %s\nLanguage: %s\n%s" % [
+		str(people.get("selfName", "Aeskar")),
+		str(people.get("politicalForm", "")),
+		str(people.get("language", "")),
+		str(people.get("korr", ""))
+	])
+	var zones: Array = region.get("zones", []) as Array
+	var zone_lines: PackedStringArray = PackedStringArray()
+	for zone_v: Variant in zones:
+		if zone_v is Dictionary:
+			var zone: Dictionary = zone_v as Dictionary
+			zone_lines.append("%s — %s" % [str(zone.get("name", "")), str(zone.get("description", ""))])
+	_add_atlas_detail(body, "FOUR ECOLOGICAL REGIONS", "\n".join(zone_lines))
+	var groups: Array = people.get("groups", []) as Array
+	var group_lines: PackedStringArray = PackedStringArray()
+	for group_v: Variant in groups:
+		if group_v is Dictionary:
+			var group: Dictionary = group_v as Dictionary
+			group_lines.append("%s — %s" % [str(group.get("name", "")), str(group.get("role", ""))])
+	_add_atlas_detail(body, "FIVE CULTURAL GROUPINGS", "\n".join(group_lines))
+	var institutions: Array = region.get("institutions", []) as Array
+	var institution_lines: PackedStringArray = PackedStringArray()
+	for institution_v: Variant in institutions:
+		if institution_v is Dictionary:
+			var institution: Dictionary = institution_v as Dictionary
+			institution_lines.append("%s — %s" % [str(institution.get("name", "")), str(institution.get("description", ""))])
+	_add_atlas_detail(body, "THE GREAT MOOT & NORTHERN OFFICES", "\n".join(institution_lines))
+	var laws: Array = region.get("law", []) as Array
+	var law_lines: PackedStringArray = PackedStringArray()
+	for law_v: Variant in laws:
+		if law_v is Dictionary:
+			var law: Dictionary = law_v as Dictionary
+			law_lines.append("%s — %s" % [str(law.get("name", "")), str(law.get("description", ""))])
+	_add_atlas_detail(body, "AESKAR LAW & CUSTOM", "\n".join(law_lines))
+	var fauna: Array = region.get("fauna", []) as Array
+	var fauna_lines: PackedStringArray = PackedStringArray()
+	for fauna_v: Variant in fauna:
+		if fauna_v is Dictionary:
+			var animal: Dictionary = fauna_v as Dictionary
+			fauna_lines.append("%s · %s\n%s\n%s" % [
+				str(animal.get("name", "")),
+				str(animal.get("status", "")),
+				str(animal.get("habitat", "")),
+				str(animal.get("gameplay", animal.get("role", "")))
+			])
+	_add_atlas_detail(body, "NORTHERN FAUNA · HABITAT, FOOD WEB & GAMEPLAY", "\n\n".join(fauna_lines))
+	var character_lines: PackedStringArray = PackedStringArray()
+	for character_v: Variant in region.get("characters", []) as Array:
+		if character_v is Dictionary:
+			var character: Dictionary = character_v as Dictionary
+			character_lines.append("%s — %s" % [str(character.get("name", "")), str(character.get("title", ""))])
+	_add_atlas_detail(body, "PEOPLE FIRST ENCOUNTERED BEYOND THE MONOLITH", "\n".join(character_lines))
+	var state: Dictionary = CampaignState.northern_frontier
+	_add_atlas_detail(body, "LIVE CAMPAIGN STATE · SAVED", _northern_frontier_status(state))
+	_add_atlas_detail(body, "CAMPAIGN ARC · THE IRON DEBT", str((region.get("storyArc", {}) as Dictionary).get("title", "The Iron Debt")) + "\nFive linked decisions govern first contact, herd protection, iron trade, the Great Moot and the Last Passage. The selected ending records a political direction, not a prewritten battle or territorial conquest.")
+
+
+func _northern_frontier_status(state: Dictionary) -> String:
+	var stage: int = clampi(int(state.get("stage", 0)), 0, 5)
+	if stage >= 5:
+		match str(state.get("ending", "")):
+			"three_harbours_treaty":
+				return "The Three Harbours compact is the recorded outcome. Its terms remain subject to delivery, witnesses and enforcement."
+			"broken_chain":
+				return "The Broken Chain decision has placed the northern frontier on a path toward open conflict; no battle outcome is predetermined."
+			_:
+				return "The Great Moot remains divided; separate harbour arrangements and future negotiations are unresolved."
+	var stage_names: Array[String] = ["Winter of Empty Nets", "The Broken Tusk", "The Iron Ledger", "The Nine Fires Moot", "The Last Passage"]
+	var contact: String = "authenticated" if bool(state.get("contact_authenticated", false)) else "awaiting authenticated contact"
+	return "%s · %s · next offer Day %d · Moot standing %d · herd protection %d · iron accountability %d · war pressure %d" % [
+		stage_names[stage],
+		contact,
+		int(state.get("next_offer_day", 24)),
+		int(state.get("moot_standing", 0)),
+		int(state.get("herd_protection", 0)),
+		int(state.get("iron_accountability", 0)),
+		int(state.get("war_pressure", 0))
+	]
 
 
 func _format_landmark_campaign_context(entry: Dictionary) -> String:
@@ -1195,7 +1307,10 @@ func _format_landmark_campaign_context(entry: Dictionary) -> String:
 			])
 			var frontier_program: Dictionary = (entry.get("landmarkProgram", {}) as Dictionary).get("frontierResearch", {}) as Dictionary
 			if not frontier_program.is_empty():
-				lines.append("NORTHERN FRONTIER: %s. No contact community or living prehistoric species is established by this record." % str(frontier_program.get("status", "Research status unrecorded")).replace("_", " ").to_lower())
+				var frontier_state: Dictionary = CampaignState.northern_frontier
+				var contact_label: String = "not yet authenticated" if not bool(frontier_state.get("contact_authenticated", false)) else "Aeskar contact authenticated through the campaign record"
+				lines.append("NORTHERN ARCHIPELAGO: %s. Coastline remains unmapped; it is distinct from Skeld's known Western Archipelago." % contact_label)
+				lines.append("FRONTIER STORY: %s" % _northern_frontier_status(frontier_state))
 		"northern_crown_corridor":
 			lines.append(_format_active_march_context())
 
@@ -1360,13 +1475,13 @@ func _add_landmark_program(parent: VBoxContainer, program: Dictionary) -> void:
 
 	var frontier: Dictionary = program.get("frontierResearch", {}) as Dictionary
 	if not frontier.is_empty():
-		_add_atlas_detail(charter_body, "NORTHERN FRONTIER · UNVERIFIED RESEARCH ONLY", "%s\nContact: %s\nEcology: %s" % [
+		_add_atlas_detail(charter_body, "NORTHERN FRONTIER · DAY-1 EVIDENCE BOUNDARY", "%s\nContact: %s\nEcology: %s" % [
 			str(frontier.get("geographicBoundary", "")),
 			str(frontier.get("contactStatus", "")),
 			str(frontier.get("ecologicalStatus", ""))
 		])
 		_add_atlas_detail(charter_body, "EVIDENCE GATES", _format_governance_items(frontier.get("evidenceGates", []) as Array))
-		_add_atlas_detail(charter_body, "ECOLOGICAL INSPIRATION · NOT A CONFIRMED SPECIES REGISTER", _format_governance_items(frontier.get("inspirationGroups", []) as Array))
+		_add_atlas_detail(charter_body, "CAMPAIGN ECOLOGY · REGIONAL SPECIES DOSSIER", _format_governance_items(frontier.get("inspirationGroups", []) as Array))
 
 	var boundary := Label.new()
 	boundary.text = str(program.get("implementationBoundary", "Design reference only."))
