@@ -282,12 +282,12 @@ func _build_duel_arena() -> void:
 		var a1: float = float(wi + 1) * TAU / float(wall_segs)
 		var mid_a: float = (a0 + a1) * 0.5
 		var w_rot: float = -mid_a + PI * 0.5
-		var w_pos := Vector3(cos(mid_a) * wall_r, 3.8, sin(mid_a) * wall_r)
+		var w_pos := Vector3(cos(mid_a) * wall_r, 4.4, sin(mid_a) * wall_r)
 		# Overlapping solid masonry wall slab (procedural ArrayMesh, double-sided + thick 1.45m) + Layer-1 collider
-		_append_beveled_block(wall_st, Vector3(seg_len_w, 7.6, 1.45), Transform3D(Basis(Vector3.UP, w_rot), w_pos))
+		_append_beveled_block(wall_st, Vector3(seg_len_w, 8.8, 1.45), Transform3D(Basis(Vector3.UP, w_rot), w_pos))
 		# Crenelated battlement merlons atop every curtain segment
 		for m_off: float in [-2.2, 0.0, 2.2]:
-			var m_local := Basis(Vector3.UP, w_rot) * Vector3(m_off, 4.35, 0.0)
+			var m_local := Basis(Vector3.UP, w_rot) * Vector3(m_off, 4.95, 0.0)
 			_append_beveled_block(wall_st, Vector3(1.15, 1.25, 1.50), Transform3D(Basis(Vector3.UP, w_rot), w_pos + m_local))
 		var w_col := CollisionShape3D.new()
 		var w_cs := BoxShape3D.new()
@@ -305,7 +305,7 @@ func _build_duel_arena() -> void:
 		w_occ.rotation.y = w_rot
 		curtain_body.add_child(w_occ)
 		# Procedural stone corner bastion turret sealing every wall seam cleanly!
-		_append_stone_drum(wall_st, 1.18, 1.32, 8.8, 12, Vector3(cos(a0) * wall_r, 4.4, sin(a0) * wall_r), true)
+		_append_stone_drum(wall_st, 1.18, 1.32, 10.0, 12, Vector3(cos(a0) * wall_r, 5.0, sin(a0) * wall_r), true)
 	wall_st.generate_normals()
 	var curtain_mi := MeshInstance3D.new()
 	curtain_mi.name = "DuelCurtainWallMesh3D"
@@ -322,13 +322,13 @@ func _build_duel_arena() -> void:
 	outer_hills.name = "DuelOuterHillsideBackdrop3D"
 	var oh_st := SurfaceTool.new()
 	oh_st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	_append_stone_drum(oh_st, 48.0, 44.0, 18.0, 36, Vector3.ZERO, false)
+	_append_stone_drum(oh_st, 48.0, 44.0, 24.0, 36, Vector3.ZERO, false)
 	oh_st.generate_normals()
 	outer_hills.mesh = oh_st.commit()
 	var oh_mat: StandardMaterial3D = Vault.make_pbr_material("granite_cliff", Color(0.28, 0.31, 0.30), Vector3(0.08, 0.08, 0.08), true, 0.95)
 	oh_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	outer_hills.material_override = oh_mat
-	outer_hills.position = Vector3(0.0, 5.5, 0.0)
+	outer_hills.position = Vector3(0.0, 8.5, 0.0)
 	outer_hills.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(outer_hills)
 

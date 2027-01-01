@@ -15,6 +15,8 @@ var _velocity_mps: float = 0.0
 var _melee_blur: float = 0.0
 var _melee_dir: Vector2 = Vector2(1.0, 0.0)
 var _time_sec: float = 0.0
+var _cached_env: Environment = null
+var _last_env_key: String = ""
 
 func _init() -> void:
 	layer = -1
@@ -71,6 +73,10 @@ func _sync_shader_params() -> void:
 	var bypassed: bool = is_idle_bypassed()
 	if _rect != null and is_instance_valid(_rect):
 		_rect.visible = not bypassed
+	var cur_key: String = "%s:%d" % [str(_grade.call("get_active_preset_name")), _grade_mode]
+	if cur_key != _last_env_key or _cached_env == null or not is_instance_valid(_cached_env):
+		_last_env_key = cur_key
+		_apply_native_world_env_lut()
 	if _mat == null or bypassed:
 		return
 	var mod: Dictionary = GradeBank.get_grade_modifier(_grade_mode)
@@ -95,6 +101,8 @@ func _process(delta: float) -> void:
 
 func set_scene_preset(preset_name: String, instant: bool = false) -> void:
 	_ensure_overlay()
+	_cached_env = null
+	_last_env_key = ""
 	_grade.call("blend_to", preset_name, 0.0 if instant else 0.6)
 	_bind_lut_textures()
 	_sync_shader_params()
@@ -129,10 +137,53 @@ func get_current_blur_strength() -> float:
 		return 0.0
 	return clampf(maxf(_compute_radial_blur(), _melee_blur), 0.0, 1.0)
 
+func _apply_native_world_env_lut() -> void:
+	var vp: Viewport = get_viewport()
+	if vp == null:
+		return
+	var env: Environment = null
+	var world_envs: Array[Node] = vp.get_tree().get_nodes_in_group("primary_world_env")
+	if not world_envs.is_empty() and world_envs[0] is WorldEnvironment:
+		env = (world_envs[0] as WorldEnvironment).environment
+	if env == null:
+		var root_node: Node = vp.get_tree().current_scene
+		if root_node != null:
+			var we: WorldEnvironment = _find_active_world_env(root_node)
+			if we != null:
+				env = we.environment
+	if env == null:
+		return
+	_cached_env = env
+	if _grade_mode == 2:
+		env.adjustment_enabled = false
+		return
+	var act_n: String = str(_grade.call("get_active_preset_name"))
+	var lut_tex: ImageTexture3D = _grade.call("get_lut_texture", act_n) as ImageTexture3D
+	if lut_tex == null:
+		return
+	var mod: Dictionary = GradeBank.get_grade_modifier(_grade_mode)
+	env.adjustment_enabled = true
+	env.adjustment_color_correction = lut_tex
+	env.adjustment_contrast = float(mod.get("contrast", 1.0))
+	env.adjustment_saturation = float(mod.get("saturation", 1.0))
+
+func _find_active_world_env(node: Node) -> WorldEnvironment:
+	if node is WorldEnvironment:
+		var we: WorldEnvironment = node as WorldEnvironment
+		if we.environment != null and (we.is_inside_tree()):
+			var parent_3d: Node3D = we.get_parent() as Node3D
+			if parent_3d == null or parent_3d.visible:
+				return we
+	for ch: Node in node.get_children():
+		if ch is Node3D and not (ch as Node3D).visible:
+			continue
+		var found: WorldEnvironment = _find_active_world_env(ch)
+		if found != null:
+			return found
+	return null
+
 func is_idle_bypassed() -> bool:
-	var has_blur: bool = (_motion_blur_mode > 0) and (_velocity_mps > 7.5 or _melee_blur > 0.001)
-	var has_grade: bool = _grade_mode != 2
-	return (not has_grade) and (not has_blur)
+	return get_current_blur_strength() <= 0.005
 
 func apply_from_settings() -> void:
 	_grade_mode = clampi(GameSettings.color_grade_preset, 0, 2)
