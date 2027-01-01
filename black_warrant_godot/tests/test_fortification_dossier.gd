@@ -53,6 +53,7 @@ func test_watchworks_and_construction_controls_mutate_and_save_live_state() -> v
 			break
 	assert_gte(project_index, 0, "Reinforced Curtain Walls must exist in the live KingdomSim project catalogue")
 	picker.select(project_index)
+	screen.call("_refresh_project_controls")
 
 	var project_button: Button = screen.get("_btn_project") as Button
 	assert_false(project_button.disabled, "A valid project with sufficient treasury must be actionable")
