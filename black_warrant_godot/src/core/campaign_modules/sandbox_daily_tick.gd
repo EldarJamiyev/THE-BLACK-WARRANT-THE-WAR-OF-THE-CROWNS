@@ -228,6 +228,8 @@ static func check_frontier_dispatches(cs: Node) -> void:
 				]
 			})
 
+	cs._offer_northern_frontier_dispatch()
+
 static func _emit_winter_ledger_followup(cs: Node) -> void:
 	var wlc: String = str(cs.winter_ledger_choice)
 	if wlc.is_empty() or bool(cs.winter_ledger_followup_resolved):
