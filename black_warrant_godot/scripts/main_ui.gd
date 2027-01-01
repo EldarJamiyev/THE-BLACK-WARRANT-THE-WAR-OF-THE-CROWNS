@@ -46,6 +46,8 @@ var modal_sub: Label
 var modal_body: Control
 var _active_court_screen: RoyalCourtScreen
 var _active_domain_screen: DomainCrownsPanel
+var _active_keep_fortification_dossier: Control
+var _keep_fortification_dossier_fullscreen: bool = false
 var _active_encounter_fight_btn: Button = null
 var _active_overlay_scene_3d: Node3D = null
 var _fade_veil: ColorRect
@@ -364,6 +366,8 @@ func _open_modal(title_text: String, sub_text: String, content: Control, compact
 	_sync_world_labels_visibility()
 
 func _close_modal() -> void:
+	if _keep_fortification_dossier_fullscreen:
+		_release_keep_fortification_dossier()
 	modal_backdrop.visible = false
 	_active_court_screen = null
 	_active_domain_screen = null
@@ -451,17 +455,56 @@ func _open_domain_screen(show_crowns: bool) -> void:
 func _open_keep_fortification_dossier(expanded: bool) -> void:
 	if not Vault.settlements_by_id.has("blackthorne_keep"):
 		return
+	if _keep_fortification_dossier_fullscreen:
+		_close_modal()
+	else:
+		_release_keep_fortification_dossier()
+	settlement_inspector.visible = false
 	var dossier: Control = FORTIFICATION_DOSSIER_SCRIPT.new() as Control
+	_active_keep_fortification_dossier = dossier
+	_keep_fortification_dossier_fullscreen = expanded
 	dossier.call("configure", expanded)
 	dossier.connect("expanded_requested", Callable(self, "_on_keep_dossier_expansion_requested"))
-	_open_modal(
-		"BLACKTHORNE KEEP · FORTIFICATION DOSSIER",
-		"LIVE KEEP GARRISON · DOMAIN DEFENCE · WINTER STORES · CONSTRUCTION",
-		dossier,
-		not expanded
-	)
+	dossier.connect("close_requested", Callable(self, "_on_keep_dossier_close_requested"))
+	if expanded:
+		_open_modal(
+			"BLACKTHORNE KEEP · FORTIFICATION DOSSIER",
+			"LIVE KEEP GARRISON · DOMAIN DEFENCE · WINTER STORES · CONSTRUCTION",
+			dossier,
+			false
+		)
+	else:
+		# A true left task drawer keeps the 3D map mounted and clickable outside
+		# its bounds; it does not raise the modal click-shield over the world.
+		dossier.anchor_left = 0.0
+		dossier.anchor_right = 0.0
+		dossier.anchor_top = 0.0
+		dossier.anchor_bottom = 1.0
+		dossier.offset_left = 18.0
+		dossier.offset_right = 518.0
+		dossier.offset_top = 82.0
+		dossier.offset_bottom = -18.0
+		dossier.z_index = 220
+		dossier.mouse_filter = Control.MOUSE_FILTER_STOP
+		add_child(dossier)
+
+func _release_keep_fortification_dossier() -> void:
+	if is_instance_valid(_active_keep_fortification_dossier):
+		_active_keep_fortification_dossier.queue_free()
+	_active_keep_fortification_dossier = null
+	_keep_fortification_dossier_fullscreen = false
+
+func _on_keep_dossier_close_requested() -> void:
+	if _keep_fortification_dossier_fullscreen:
+		_close_modal()
+	else:
+		_release_keep_fortification_dossier()
 
 func _on_keep_dossier_expansion_requested(expanded: bool) -> void:
+	if _keep_fortification_dossier_fullscreen:
+		_close_modal()
+	else:
+		_release_keep_fortification_dossier()
 	_open_keep_fortification_dossier(expanded)
 
 func _open_settings_screen() -> void:
