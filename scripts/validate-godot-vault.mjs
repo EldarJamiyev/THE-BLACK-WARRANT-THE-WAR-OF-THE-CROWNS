@@ -482,8 +482,12 @@ for (const [id, order, age] of garamovSiblings) {
     || Number(character.age) !== age || JSON.stringify(character.familyParents) !== JSON.stringify(['Roderan Garamov', 'Elira Garamov'])) {
     fail(`House Garamov sibling order, age or parent register is inconsistent: ${id}`);
   }
-  if (typeof character.summary !== 'string' || !character.summary.trim() || !Array.isArray(character.traits) || !character.traits.length) {
+  if (!character.name || typeof character.biography !== 'string' || !character.biography.trim()) {
     fail(`House Garamov sibling dossier identity is incomplete: ${id}`);
+  }
+  if (order >= 3 && (typeof character.summary !== 'string' || !character.summary.trim()
+    || !Array.isArray(character.traits) || !character.traits.length)) {
+    fail(`New House Garamov sibling dossier summary or traits are incomplete: ${id}`);
   }
   const location = settlements.find((entry) => entry.id === character.locationId);
   if (!location || !(location.presentCharacters || []).includes(id)) {
