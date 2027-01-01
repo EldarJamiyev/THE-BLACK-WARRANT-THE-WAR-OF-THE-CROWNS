@@ -39,8 +39,14 @@ func test_northern_archipelago_supplement_joins_live_vault_without_new_map_or_po
 		assert_true(archive_found, "Every new person must have a linked public Archive record.")
 
 	var fauna: Array = region.get("fauna", []) as Array
-	assert_true(fauna.any(func(animal: Variant) -> bool: return str((animal as Dictionary).get("id", "")) == "whiteback_mammoth"))
-	assert_true(fauna.any(func(animal: Variant) -> bool: return str((animal as Dictionary).get("id", "")) == "whitehorn_rhinoceros"))
+	var mammoth_found: bool = false
+	var whitehorn_found: bool = false
+	for fauna_v: Variant in fauna:
+		var animal: Dictionary = fauna_v as Dictionary
+		mammoth_found = mammoth_found or str(animal.get("id", "")) == "whiteback_mammoth"
+		whitehorn_found = whitehorn_found or str(animal.get("id", "")) == "whitehorn_rhinoceros"
+	assert_true(mammoth_found)
+	assert_true(whitehorn_found)
 	assert_false(str(fauna).to_lower().contains("tyrannosaurus"))
 	assert_false(str(fauna).to_lower().contains("neanderthal"))
 
