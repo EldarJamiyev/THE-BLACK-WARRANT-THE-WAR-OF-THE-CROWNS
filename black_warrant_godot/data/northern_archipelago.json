@@ -272,7 +272,8 @@
         "stewardship": "85/100 — Subject: Runa Aeskar. Authored development estimate, not a canonical pre-Day-1 measurement. Measure: care of resources, accounts, land, logistics, records and institutional continuity—not personal wealth. Evidence: The regional character dossier identifies Runa Aeskar's role as Storm-Speaker · Elected Voice of the Great Moot; the biography describes their specific responsibilities, decisions and demonstrated limits in this work. Why: the score is a bounded literary capability estimate to help compare dossier dimensions, not a claim of omniscience, automatic success or a guaranteed outcome. Confidence: authored-development estimate, moderate-to-low pending scenes and player-facing evidence. This is dossier reference only and does not alter runtime attributes, combat, diplomacy resolution or player agency.",
         "resolve": "94/100 — Subject: Runa Aeskar. Authored development estimate, not a canonical pre-Day-1 measurement. Measure: persistence, composure and self-command under pressure—not invulnerability or absence of emotion. Evidence: The regional character dossier identifies Runa Aeskar's role as Storm-Speaker · Elected Voice of the Great Moot; the biography describes their specific responsibilities, decisions and demonstrated limits in this work. Why: the score is a bounded literary capability estimate to help compare dossier dimensions, not a claim of omniscience, automatic success or a guaranteed outcome. Confidence: authored-development estimate, moderate-to-low pending scenes and player-facing evidence. This is dossier reference only and does not alter runtime attributes, combat, diplomacy resolution or player agency."
       },
-      "dossierStatsReassessmentVersion": 3
+      "dossierStatsReassessmentVersion": 3,
+      "artPath": "assets/art/characters/Runa Aeskar — Storm-Speaker.jpg"
     },
     {
       "id": "hadrun_korr",
@@ -332,7 +333,8 @@
         "stewardship": "95/100 — Subject: Hadrun Korr. Authored development estimate, not a canonical pre-Day-1 measurement. Measure: care of resources, accounts, land, logistics, records and institutional continuity—not personal wealth. Evidence: The regional character dossier identifies Hadrun Korr's role as Elder of the Stoneback Clans · Keeper of the Whiteback Range; the biography describes their specific responsibilities, decisions and demonstrated limits in this work. Why: the score is a bounded literary capability estimate to help compare dossier dimensions, not a claim of omniscience, automatic success or a guaranteed outcome. Confidence: authored-development estimate, moderate-to-low pending scenes and player-facing evidence. This is dossier reference only and does not alter runtime attributes, combat, diplomacy resolution or player agency.",
         "resolve": "96/100 — Subject: Hadrun Korr. Authored development estimate, not a canonical pre-Day-1 measurement. Measure: persistence, composure and self-command under pressure—not invulnerability or absence of emotion. Evidence: The regional character dossier identifies Hadrun Korr's role as Elder of the Stoneback Clans · Keeper of the Whiteback Range; the biography describes their specific responsibilities, decisions and demonstrated limits in this work. Why: the score is a bounded literary capability estimate to help compare dossier dimensions, not a claim of omniscience, automatic success or a guaranteed outcome. Confidence: authored-development estimate, moderate-to-low pending scenes and player-facing evidence. This is dossier reference only and does not alter runtime attributes, combat, diplomacy resolution or player agency."
       },
-      "dossierStatsReassessmentVersion": 3
+      "dossierStatsReassessmentVersion": 3,
+      "artPath": "assets/art/characters/Hadrun Korr — Elder of the Stoneback Clans.jpg"
     },
     {
       "id": "ivara_korr",
@@ -392,7 +394,8 @@
         "stewardship": "92/100 — Subject: Ivara Korr. Authored development estimate, not a canonical pre-Day-1 measurement. Measure: care of resources, accounts, land, logistics, records and institutional continuity—not personal wealth. Evidence: The regional character dossier identifies Ivara Korr's role as Whiteback Keeper · Witness of the Long Fells; the biography describes their specific responsibilities, decisions and demonstrated limits in this work. Why: the score is a bounded literary capability estimate to help compare dossier dimensions, not a claim of omniscience, automatic success or a guaranteed outcome. Confidence: authored-development estimate, moderate-to-low pending scenes and player-facing evidence. This is dossier reference only and does not alter runtime attributes, combat, diplomacy resolution or player agency.",
         "resolve": "91/100 — Subject: Ivara Korr. Authored development estimate, not a canonical pre-Day-1 measurement. Measure: persistence, composure and self-command under pressure—not invulnerability or absence of emotion. Evidence: The regional character dossier identifies Ivara Korr's role as Whiteback Keeper · Witness of the Long Fells; the biography describes their specific responsibilities, decisions and demonstrated limits in this work. Why: the score is a bounded literary capability estimate to help compare dossier dimensions, not a claim of omniscience, automatic success or a guaranteed outcome. Confidence: authored-development estimate, moderate-to-low pending scenes and player-facing evidence. This is dossier reference only and does not alter runtime attributes, combat, diplomacy resolution or player agency."
       },
-      "dossierStatsReassessmentVersion": 3
+      "dossierStatsReassessmentVersion": 3,
+      "artPath": "assets/art/characters/Ivara Korr — Whiteback Keeper.jpg"
     },
     {
       "id": "sella_ashwake",
@@ -452,7 +455,8 @@
         "stewardship": "97/100 — Subject: Sella Ashwake. Authored development estimate, not a canonical pre-Day-1 measurement. Measure: care of resources, accounts, land, logistics, records and institutional continuity—not personal wealth. Evidence: The regional character dossier identifies Sella Ashwake's role as Iron Broker · Master of the Outer Passage Ledgers; the biography describes their specific responsibilities, decisions and demonstrated limits in this work. Why: the score is a bounded literary capability estimate to help compare dossier dimensions, not a claim of omniscience, automatic success or a guaranteed outcome. Confidence: authored-development estimate, moderate-to-low pending scenes and player-facing evidence. This is dossier reference only and does not alter runtime attributes, combat, diplomacy resolution or player agency.",
         "resolve": "79/100 — Subject: Sella Ashwake. Authored development estimate, not a canonical pre-Day-1 measurement. Measure: persistence, composure and self-command under pressure—not invulnerability or absence of emotion. Evidence: The regional character dossier identifies Sella Ashwake's role as Iron Broker · Master of the Outer Passage Ledgers; the biography describes their specific responsibilities, decisions and demonstrated limits in this work. Why: the score is a bounded literary capability estimate to help compare dossier dimensions, not a claim of omniscience, automatic success or a guaranteed outcome. Confidence: authored-development estimate, moderate-to-low pending scenes and player-facing evidence. This is dossier reference only and does not alter runtime attributes, combat, diplomacy resolution or player agency."
       },
-      "dossierStatsReassessmentVersion": 3
+      "dossierStatsReassessmentVersion": 3,
+      "artPath": "assets/art/characters/Sella Ashwake — Iron Broker.jpg"
     },
     {
       "id": "torr_vask",
@@ -512,7 +516,8 @@
         "stewardship": "66/100 — Subject: Torr Vask. Authored development estimate, not a canonical pre-Day-1 measurement. Measure: care of resources, accounts, land, logistics, records and institutional continuity—not personal wealth. Evidence: The regional character dossier identifies Torr Vask's role as Captain of the Farwake Oars · Advocate of the Hard Shore; the biography describes their specific responsibilities, decisions and demonstrated limits in this work. Why: the score is a bounded literary capability estimate to help compare dossier dimensions, not a claim of omniscience, automatic success or a guaranteed outcome. Confidence: authored-development estimate, moderate-to-low pending scenes and player-facing evidence. This is dossier reference only and does not alter runtime attributes, combat, diplomacy resolution or player agency.",
         "resolve": "93/100 — Subject: Torr Vask. Authored development estimate, not a canonical pre-Day-1 measurement. Measure: persistence, composure and self-command under pressure—not invulnerability or absence of emotion. Evidence: The regional character dossier identifies Torr Vask's role as Captain of the Farwake Oars · Advocate of the Hard Shore; the biography describes their specific responsibilities, decisions and demonstrated limits in this work. Why: the score is a bounded literary capability estimate to help compare dossier dimensions, not a claim of omniscience, automatic success or a guaranteed outcome. Confidence: authored-development estimate, moderate-to-low pending scenes and player-facing evidence. This is dossier reference only and does not alter runtime attributes, combat, diplomacy resolution or player agency."
       },
-      "dossierStatsReassessmentVersion": 3
+      "dossierStatsReassessmentVersion": 3,
+      "artPath": "assets/art/characters/Torr Vask — Captain of the Farwake Oars.jpg"
     }
   ],
   "cards": [

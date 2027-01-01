@@ -1187,3 +1187,50 @@ func test_four_schedule_testament_and_garran_household_dossier_are_integrated() 
 	assert_eq(Vault.story_cards.size(), 1154)
 	assert_eq(CampaignState.SAVE_VERSION, 7)
 	assert_eq(CampaignState.serialize_state(), before, "The story/dossier expansion is read-only and must not mutate a live save.")
+
+func test_fifteen_requested_portraits_are_registered_and_loadable() -> void:
+	var expected: Dictionary = {
+		"torr_vask": "assets/art/characters/Torr Vask — Captain of the Farwake Oars.jpg",
+		"sella_ashwake": "assets/art/characters/Sella Ashwake — Iron Broker.jpg",
+		"ivara_korr": "assets/art/characters/Ivara Korr — Whiteback Keeper.jpg",
+		"hadrun_korr": "assets/art/characters/Hadrun Korr — Elder of the Stoneback Clans.jpg",
+		"runa_aeskar": "assets/art/characters/Runa Aeskar — Storm-Speaker.jpg",
+		"gamar_garamov": "assets/art/characters/Gamar Garamov — The Frontier Shadow.jpg",
+		"farid_garamov": "assets/art/characters/Farid Garamov — The Northern Wind.jpg",
+		"shabnam_garamov": "assets/art/characters/Shabnam Garamov — The White Glove.jpg",
+		"zarifa_garamov": "assets/art/characters/Zarifa Garamov — The Silver Viper.jpg",
+		"nargiz_garamov": "assets/art/characters/Nargiz Garamov — The Winter Mother.jpg",
+		"rashad_garamov": "assets/art/characters/Rashad Garamov — Mad Rashad.jpg",
+		"damir_garamov": "assets/art/characters/Damir Garamov — The Iron Fist.jpg",
+		"banu_garamov": "assets/art/characters/Banu Garamov — The Snow Shield.jpg",
+		"gunay_garamov": "assets/art/characters/Gunay Garamov — The Iron Abacus.jpg",
+		"zarek_shivergaol": "assets/art/characters/Zarek Shivergaol — The Man Who Signed Twice.jpg"
+	}
+	var manifest_path: String = Vault.resolve_repo_asset("assets/art/manifest.json")
+	var manifest_text: String = FileAccess.get_file_as_string(manifest_path)
+	for id_v: Variant in expected.keys():
+		var character_id: String = str(id_v)
+		var art_path: String = str(expected[id_v])
+		var character: Dictionary = Vault.characters_by_id.get(character_id, {}) as Dictionary
+		assert_false(character.is_empty(), "The portrait subject must exist in the canonical roster: %s" % character_id)
+		assert_eq(str(character.get("artPath", "")), art_path, "The character must point to its supplied canonical portrait: %s" % character_id)
+		assert_true(FileAccess.file_exists(Vault.resolve_repo_asset(art_path)), "The canonical portrait file must be present: %s" % art_path)
+		assert_true(manifest_text.contains(art_path), "The art manifest must register the portrait: %s" % art_path)
+		var image := Image.new()
+		assert_eq(image.load(Vault.resolve_repo_asset(art_path)), OK, "The source image must decode: %s" % art_path)
+		assert_false(image.is_empty(), "The source image must not be empty: %s" % art_path)
+		var portrait: Texture2D = Vault.load_art_texture(art_path)
+		assert_true(portrait != null and portrait.get_width() > 0, "The shared gameplay portrait loader must return a texture: %s" % character_id)
+	var zarek: Dictionary = Vault.characters_by_id["zarek_shivergaol"] as Dictionary
+	assert_true(bool(zarek.get("hiddenUntilEvidence", false)), "Zarek's identity must remain evidence-gated.")
+	assert_true(str(zarek.get("primaryArchiveRecordId", "")).is_empty(), "Zarek must not gain a public Archive link from his portrait registration.")
+
+func test_canonical_character_portraits_flow_through_court_dossier_dynasty_and_archive() -> void:
+	var court_source: String = FileAccess.get_file_as_string("res://ui/screens/royal_court.gd")
+	var dossier_source: String = FileAccess.get_file_as_string("res://ui/screens/character_dossier_book.gd")
+	var dynasty_source: String = FileAccess.get_file_as_string("res://ui/screens/dynasty_tree_ui.gd")
+	var archive_source: String = FileAccess.get_file_as_string("res://ui/screens/sovereign_archive.gd")
+	assert_true(court_source.contains('ch.get("artPath", "")'), "Royal Court roster rows must consume canonical character artwork.")
+	assert_true(dossier_source.contains('Vault.load_art_texture(str(ch.get("artPath", "")))'), "The dossier portrait plaque must use the canonical character artwork.")
+	assert_true(dynasty_source.contains('get("artPath", "")'), "Dynasty medallions must fall back to the canonical character artwork.")
+	assert_true(archive_source.contains('ch.get("artPath", "")'), "Related Archive entries must use a linked character's canonical artwork.")
