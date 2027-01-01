@@ -1,0 +1,340 @@
+{
+  "schema_rev": 1,
+  "version": "1.0.0",
+  "counts": {
+    "personality": 28,
+    "education": 20,
+    "congenital": 10,
+    "commander": 10,
+    "health": 10,
+    "coping": 6,
+    "fame": 6,
+    "total": 90
+  },
+  "traits": [
+    {
+      "id": "just",
+      "name": "Just",
+      "category": "personality",
+      "skill_mods": { "stewardship": 2, "learning": 1, "intrigue": -2 },
+      "personality_vec": { "honor": 0.65, "compassion": 0.20, "rationality": 0.35, "greed": -0.25 },
+      "stress_triggers": ["unlawful_revocation", "arbitrary_execution", "broken_oath"],
+      "opposites": ["arbitrary"]
+    },
+    {
+      "id": "arbitrary",
+      "name": "Arbitrary",
+      "category": "personality",
+      "skill_mods": { "intrigue": 2, "stewardship": -2, "diplomacy": -1 },
+      "personality_vec": { "honor": -0.60, "rationality": -0.35, "vengefulness": 0.25 },
+      "stress_triggers": ["due_process", "strict_charter"],
+      "opposites": ["just"]
+    },
+    {
+      "id": "brave",
+      "name": "Brave",
+      "category": "personality",
+      "skill_mods": { "martial": 2, "prowess": 3 },
+      "personality_vec": { "boldness": 0.70, "honor": 0.20 },
+      "stress_triggers": ["fleeing_battle", "cowardly_retreat"],
+      "opposites": ["craven"]
+    },
+    {
+      "id": "craven",
+      "name": "Craven",
+      "category": "personality",
+      "skill_mods": { "intrigue": 2, "martial": -2, "prowess": -3 },
+      "personality_vec": { "boldness": -0.75, "rationality": 0.15 },
+      "stress_triggers": ["leading_assault", "single_combat"],
+      "opposites": ["brave"]
+    },
+    {
+      "id": "ambitious",
+      "name": "Ambitious",
+      "category": "personality",
+      "skill_mods": { "diplomacy": 1, "martial": 1, "stewardship": 1, "intrigue": 1, "learning": 1 },
+      "personality_vec": { "greed": 0.55, "boldness": 0.35, "energy": 0.50 },
+      "stress_triggers": ["granting_crown_title", "accepting_subjugation"],
+      "opposites": ["content"]
+    },
+    {
+      "id": "content",
+      "name": "Content",
+      "category": "personality",
+      "skill_mods": { "learning": 2, "intrigue": -1 },
+      "personality_vec": { "greed": -0.55, "boldness": -0.20, "energy": -0.15 },
+      "stress_triggers": ["aggressive_war", "usurpation"],
+      "opposites": ["ambitious"]
+    },
+    {
+      "id": "diligent",
+      "name": "Diligent",
+      "category": "personality",
+      "skill_mods": { "diplomacy": 1, "stewardship": 2, "learning": 1 },
+      "personality_vec": { "energy": 0.75, "rationality": 0.25 },
+      "stress_triggers": ["idle_season", "neglected_ledger"],
+      "opposites": ["lazy"]
+    },
+    {
+      "id": "lazy",
+      "name": "Lazy",
+      "category": "personality",
+      "skill_mods": { "diplomacy": -1, "martial": -1, "stewardship": -1, "learning": -1 },
+      "personality_vec": { "energy": -0.75 },
+      "stress_triggers": ["forced_march", "extended_audit"],
+      "opposites": ["diligent"]
+    },
+    {
+      "id": "temperate",
+      "name": "Temperate",
+      "category": "personality",
+      "skill_mods": { "stewardship": 2, "learning": 1 },
+      "personality_vec": { "rationality": 0.40, "greed": -0.20, "energy": 0.15 },
+      "stress_triggers": ["excessive_banquet", "drunken_revelry"],
+      "opposites": ["gluttonous"]
+    },
+    {
+      "id": "gluttonous",
+      "name": "Gluttonous",
+      "category": "personality",
+      "skill_mods": { "stewardship": -2, "prowess": -1 },
+      "personality_vec": { "greed": 0.35, "energy": -0.25 },
+      "stress_triggers": ["winter_rationing", "penance_fast"],
+      "opposites": ["temperate"]
+    },
+    {
+      "id": "honest",
+      "name": "Honest",
+      "category": "personality",
+      "skill_mods": { "diplomacy": 2, "intrigue": -3 },
+      "personality_vec": { "honor": 0.65, "rationality": 0.10 },
+      "stress_triggers": ["blackmail", "forged_charter", "fabricated_claim"],
+      "opposites": ["deceitful"]
+    },
+    {
+      "id": "deceitful",
+      "name": "Deceitful",
+      "category": "personality",
+      "skill_mods": { "intrigue": 3, "diplomacy": -2 },
+      "personality_vec": { "honor": -0.65, "rationality": 0.20 },
+      "stress_triggers": ["sworn_confession", "open_parley"],
+      "opposites": ["honest"]
+    },
+    {
+      "id": "compassionate",
+      "name": "Compassionate",
+      "category": "personality",
+      "skill_mods": { "diplomacy": 2, "intrigue": -2 },
+      "personality_vec": { "compassion": 0.75, "honor": 0.25 },
+      "stress_triggers": ["torture", "execution_of_captive", "village_raid"],
+      "opposites": ["callous", "sadistic"]
+    },
+    {
+      "id": "callous",
+      "name": "Callous",
+      "category": "personality",
+      "skill_mods": { "intrigue": 2, "diplomacy": -2 },
+      "personality_vec": { "compassion": -0.65, "rationality": 0.15 },
+      "stress_triggers": ["releasing_hostage_free", "public_charity"],
+      "opposites": ["compassionate"]
+    },
+    {
+      "id": "sadistic",
+      "name": "Sadistic",
+      "category": "personality",
+      "skill_mods": { "intrigue": 2, "prowess": 1, "diplomacy": -3 },
+      "personality_vec": { "compassion": -0.90, "vengefulness": 0.55 },
+      "stress_triggers": ["mercy_to_rebel", "forgiving_insult"],
+      "opposites": ["compassionate"]
+    },
+    {
+      "id": "patient",
+      "name": "Patient",
+      "category": "personality",
+      "skill_mods": { "learning": 2, "stewardship": 1, "diplomacy": 1 },
+      "personality_vec": { "rationality": 0.55, "vengefulness": -0.20 },
+      "stress_triggers": ["hasty_charge", "unplanned_scheme"],
+      "opposites": ["impatient"]
+    },
+    {
+      "id": "impatient",
+      "name": "Impatient",
+      "category": "personality",
+      "skill_mods": { "martial": 1, "learning": -2, "diplomacy": -1 },
+      "personality_vec": { "rationality": -0.30, "energy": 0.40 },
+      "stress_triggers": ["long_siege", "delayed_council"],
+      "opposites": ["patient"]
+    },
+    {
+      "id": "generous",
+      "name": "Generous",
+      "category": "personality",
+      "skill_mods": { "diplomacy": 3, "stewardship": -2 },
+      "personality_vec": { "greed": -0.70, "compassion": 0.35 },
+      "stress_triggers": ["hoarding_silver", "denying_stipend"],
+      "opposites": ["greedy"]
+    },
+    {
+      "id": "greedy",
+      "name": "Greedy",
+      "category": "personality",
+      "skill_mods": { "stewardship": 2, "diplomacy": -2 },
+      "personality_vec": { "greed": 0.80, "compassion": -0.20 },
+      "stress_triggers": ["gift_to_rival", "paying_ransom"],
+      "opposites": ["generous"]
+    },
+    {
+      "id": "gregarious",
+      "name": "Gregarious",
+      "category": "personality",
+      "skill_mods": { "diplomacy": 3, "intrigue": -1 },
+      "personality_vec": { "energy": 0.35, "compassion": 0.25 },
+      "stress_triggers": ["solitary_winter", "dismissing_retainers"],
+      "opposites": ["shy"]
+    },
+    {
+      "id": "shy",
+      "name": "Shy",
+      "category": "personality",
+      "skill_mods": { "learning": 2, "diplomacy": -3 },
+      "personality_vec": { "boldness": -0.35, "energy": -0.20 },
+      "stress_triggers": ["grand_court", "hosting_moot"],
+      "opposites": ["gregarious"]
+    },
+    {
+      "id": "zealous",
+      "name": "Zealous",
+      "category": "personality",
+      "skill_mods": { "martial": 2, "learning": 1, "diplomacy": -1 },
+      "personality_vec": { "zeal": 0.85, "rationality": -0.20 },
+      "stress_triggers": ["heretic_alliance", "sanctuary_tax"],
+      "opposites": ["cynical"]
+    },
+    {
+      "id": "cynical",
+      "name": "Cynical",
+      "category": "personality",
+      "skill_mods": { "intrigue": 2, "learning": 2 },
+      "personality_vec": { "zeal": -0.80, "rationality": 0.45 },
+      "stress_triggers": ["pious_vow", "public_penance"],
+      "opposites": ["zealous"]
+    },
+    {
+      "id": "forgiving",
+      "name": "Forgiving",
+      "category": "personality",
+      "skill_mods": { "diplomacy": 2, "intrigue": -1 },
+      "personality_vec": { "vengefulness": -0.75, "compassion": 0.40 },
+      "stress_triggers": ["blood_feud", "harsh_reprisal"],
+      "opposites": ["vengeful"]
+    },
+    {
+      "id": "vengeful",
+      "name": "Vengeful",
+      "category": "personality",
+      "skill_mods": { "intrigue": 2, "prowess": 1, "diplomacy": -2 },
+      "personality_vec": { "vengefulness": 0.85, "compassion": -0.30 },
+      "stress_triggers": ["dropping_grudge", "light_fine"],
+      "opposites": ["forgiving"]
+    },
+    {
+      "id": "calm",
+      "name": "Calm",
+      "category": "personality",
+      "skill_mods": { "diplomacy": 1, "stewardship": 1, "intrigue": 1 },
+      "personality_vec": { "rationality": 0.50, "vengefulness": -0.35 },
+      "stress_triggers": ["brawling_at_court", "public_outburst"],
+      "opposites": ["wrathful"]
+    },
+    {
+      "id": "wrathful",
+      "name": "Wrathful",
+      "category": "personality",
+      "skill_mods": { "martial": 2, "prowess": 2, "diplomacy": -2 },
+      "personality_vec": { "vengefulness": 0.45, "rationality": -0.45, "boldness": 0.30 },
+      "stress_triggers": ["swallowing_insult", "humble_apology"],
+      "opposites": ["calm"]
+    },
+    {
+      "id": "stubborn",
+      "name": "Stubborn",
+      "category": "personality",
+      "skill_mods": { "stewardship": 2, "martial": 1, "diplomacy": -1 },
+      "personality_vec": { "boldness": 0.25, "honor": 0.15, "rationality": -0.15 },
+      "stress_triggers": ["reversing_edict", "ceding_border"],
+      "opposites": ["fickle"]
+    },
+
+    { "id": "edu_diplomacy_1", "name": "Unlettered Envoy", "category": "education", "discipline": "diplomacy", "tier": 1, "skill_mods": { "diplomacy": 2 }, "opposites": ["edu_diplomacy_2", "edu_diplomacy_3", "edu_diplomacy_4"] },
+    { "id": "edu_diplomacy_2", "name": "Herald of the Hall", "category": "education", "discipline": "diplomacy", "tier": 2, "skill_mods": { "diplomacy": 4 }, "opposites": ["edu_diplomacy_1", "edu_diplomacy_3", "edu_diplomacy_4"] },
+    { "id": "edu_diplomacy_3", "name": "Silver-Tongued Factor", "category": "education", "discipline": "diplomacy", "tier": 3, "skill_mods": { "diplomacy": 6 }, "opposites": ["edu_diplomacy_1", "edu_diplomacy_2", "edu_diplomacy_4"] },
+    { "id": "edu_diplomacy_4", "name": "Voice of the High Moot", "category": "education", "discipline": "diplomacy", "tier": 4, "skill_mods": { "diplomacy": 8 }, "opposites": ["edu_diplomacy_1", "edu_diplomacy_2", "edu_diplomacy_3"] },
+
+    { "id": "edu_martial_1", "name": "Green Shieldbearer", "category": "education", "discipline": "martial", "tier": 1, "skill_mods": { "martial": 2 }, "opposites": ["edu_martial_2", "edu_martial_3", "edu_martial_4"] },
+    { "id": "edu_martial_2", "name": "Sworn Bannerman", "category": "education", "discipline": "martial", "tier": 2, "skill_mods": { "martial": 4 }, "opposites": ["edu_martial_1", "edu_martial_3", "edu_martial_4"] },
+    { "id": "edu_martial_3", "name": "Ironmarch Captain", "category": "education", "discipline": "martial", "tier": 3, "skill_mods": { "martial": 6 }, "opposites": ["edu_martial_1", "edu_martial_2", "edu_martial_4"] },
+    { "id": "edu_martial_4", "name": "Master of the Red Snow", "category": "education", "discipline": "martial", "tier": 4, "skill_mods": { "martial": 8 }, "opposites": ["edu_martial_1", "edu_martial_2", "edu_martial_3"] },
+
+    { "id": "edu_stewardship_1", "name": "Tally-Stick Clerk", "category": "education", "discipline": "stewardship", "tier": 1, "skill_mods": { "stewardship": 2 }, "opposites": ["edu_stewardship_2", "edu_stewardship_3", "edu_stewardship_4"] },
+    { "id": "edu_stewardship_2", "name": "Granary Reeve", "category": "education", "discipline": "stewardship", "tier": 2, "skill_mods": { "stewardship": 4 }, "opposites": ["edu_stewardship_1", "edu_stewardship_3", "edu_stewardship_4"] },
+    { "id": "edu_stewardship_3", "name": "Keeper of the Ledgers", "category": "education", "discipline": "stewardship", "tier": 3, "skill_mods": { "stewardship": 6 }, "opposites": ["edu_stewardship_1", "edu_stewardship_2", "edu_stewardship_4"] },
+    { "id": "edu_stewardship_4", "name": "Grand Exchequer", "category": "education", "discipline": "stewardship", "tier": 4, "skill_mods": { "stewardship": 8 }, "opposites": ["edu_stewardship_1", "edu_stewardship_2", "edu_stewardship_3"] },
+
+    { "id": "edu_intrigue_1", "name": "Whispering Runner", "category": "education", "discipline": "intrigue", "tier": 1, "skill_mods": { "intrigue": 2 }, "opposites": ["edu_intrigue_2", "edu_intrigue_3", "edu_intrigue_4"] },
+    { "id": "edu_intrigue_2", "name": "Keyhole Watcher", "category": "education", "discipline": "intrigue", "tier": 2, "skill_mods": { "intrigue": 4 }, "opposites": ["edu_intrigue_1", "edu_intrigue_3", "edu_intrigue_4"] },
+    { "id": "edu_intrigue_3", "name": "Cipher-Bearer", "category": "education", "discipline": "intrigue", "tier": 3, "skill_mods": { "intrigue": 6 }, "opposites": ["edu_intrigue_1", "edu_intrigue_2", "edu_intrigue_4"] },
+    { "id": "edu_intrigue_4", "name": "Weaver of Black Wax", "category": "education", "discipline": "intrigue", "tier": 4, "skill_mods": { "intrigue": 8 }, "opposites": ["edu_intrigue_1", "edu_intrigue_2", "edu_intrigue_3"] },
+
+    { "id": "edu_learning_1", "name": "Novice Archivist", "category": "education", "discipline": "learning", "tier": 1, "skill_mods": { "learning": 2 }, "opposites": ["edu_learning_2", "edu_learning_3", "edu_learning_4"] },
+    { "id": "edu_learning_2", "name": "Sworn Scribe", "category": "education", "discipline": "learning", "tier": 2, "skill_mods": { "learning": 4 }, "opposites": ["edu_learning_1", "edu_learning_3", "edu_learning_4"] },
+    { "id": "edu_learning_3", "name": "Academy Fellow", "category": "education", "discipline": "learning", "tier": 3, "skill_mods": { "learning": 6 }, "opposites": ["edu_learning_1", "edu_learning_2", "edu_learning_4"] },
+    { "id": "edu_learning_4", "name": "High Chronicler", "category": "education", "discipline": "learning", "tier": 4, "skill_mods": { "learning": 8 }, "opposites": ["edu_learning_1", "edu_learning_2", "edu_learning_3"] },
+
+    { "id": "quick", "name": "Quick", "category": "congenital", "tier": 1, "inherit_chance": 0.25, "skill_mods": { "diplomacy": 1, "martial": 1, "stewardship": 1, "intrigue": 1, "learning": 1 }, "opposites": ["slow", "imbecile"] },
+    { "id": "keen_minded", "name": "Keen-Minded", "category": "congenital", "tier": 2, "inherit_chance": 0.20, "skill_mods": { "diplomacy": 2, "martial": 2, "stewardship": 2, "intrigue": 2, "learning": 2 }, "opposites": ["slow", "imbecile"] },
+    { "id": "prodigy", "name": "Prodigy", "category": "congenital", "tier": 3, "inherit_chance": 0.12, "skill_mods": { "diplomacy": 4, "martial": 4, "stewardship": 4, "intrigue": 4, "learning": 4 }, "opposites": ["slow", "imbecile"] },
+    { "id": "hale", "name": "Hale", "category": "congenital", "tier": 1, "inherit_chance": 0.25, "skill_mods": { "prowess": 2 }, "opposites": ["delicate", "frail"] },
+    { "id": "robust", "name": "Robust", "category": "congenital", "tier": 2, "inherit_chance": 0.18, "skill_mods": { "prowess": 4, "martial": 1 }, "opposites": ["delicate", "frail"] },
+    { "id": "ironbound", "name": "Ironbound", "category": "congenital", "tier": 3, "inherit_chance": 0.10, "skill_mods": { "prowess": 6, "martial": 2 }, "opposites": ["delicate", "frail"] },
+    { "id": "comely", "name": "Comely", "category": "congenital", "tier": 1, "inherit_chance": 0.25, "skill_mods": { "diplomacy": 1 }, "opposites": ["plain", "homely"] },
+    { "id": "fair", "name": "Fair", "category": "congenital", "tier": 2, "inherit_chance": 0.18, "skill_mods": { "diplomacy": 2 }, "opposites": ["plain", "homely"] },
+    { "id": "slow", "name": "Slow", "category": "congenital", "tier": -1, "inherit_chance": 0.22, "skill_mods": { "diplomacy": -2, "martial": -2, "stewardship": -2, "intrigue": -2, "learning": -2 }, "opposites": ["quick", "keen_minded", "prodigy"] },
+    { "id": "frail", "name": "Frail", "category": "congenital", "tier": -2, "inherit_chance": 0.18, "skill_mods": { "prowess": -4, "martial": -1 }, "opposites": ["hale", "robust", "ironbound"] },
+
+    { "id": "winter_warden", "name": "Winter Warden", "category": "commander", "skill_mods": { "martial": 2 }, "combat_bonus": { "snow_advantage": 0.15, "supply_save": 0.20 }, "opposites": [] },
+    { "id": "ford_breaker", "name": "Ford-Breaker", "category": "commander", "skill_mods": { "martial": 2 }, "combat_bonus": { "river_crossing_ignore": 1.0 }, "opposites": [] },
+    { "id": "siege_sapper", "name": "Siege Sapper", "category": "commander", "skill_mods": { "martial": 1, "stewardship": 1 }, "combat_bonus": { "siege_speed": 0.25 }, "opposites": [] },
+    { "id": "shieldwall_captain", "name": "Shieldwall Captain", "category": "commander", "skill_mods": { "martial": 2, "prowess": 1 }, "combat_bonus": { "defense_mult": 0.15 }, "opposites": [] },
+    { "id": "timber_skirmisher", "name": "Timber Skirmisher", "category": "commander", "skill_mods": { "martial": 1, "intrigue": 1 }, "combat_bonus": { "forest_advantage": 0.15 }, "opposites": [] },
+    { "id": "crag_climber", "name": "Crag Climber", "category": "commander", "skill_mods": { "martial": 2 }, "combat_bonus": { "mountain_advantage": 0.20 }, "opposites": [] },
+    { "id": "vanguard_charger", "name": "Vanguard Charger", "category": "commander", "skill_mods": { "martial": 2, "prowess": 2 }, "combat_bonus": { "pursuit_damage": 0.20 }, "opposites": [] },
+    { "id": "quartermaster_eye", "name": "Quartermaster's Eye", "category": "commander", "skill_mods": { "stewardship": 2 }, "combat_bonus": { "attrition_reduce": 0.25 }, "opposites": [] },
+    { "id": "outpost_ranger", "name": "Outpost Ranger", "category": "commander", "skill_mods": { "martial": 1, "intrigue": 1 }, "combat_bonus": { "ambush_resist": 0.25 }, "opposites": [] },
+    { "id": "pike_master", "name": "Pike Master", "category": "commander", "skill_mods": { "martial": 2, "prowess": 1 }, "combat_bonus": { "cavalry_counter": 0.25 }, "opposites": [] },
+
+    { "id": "wounded", "name": "Wounded", "category": "health", "skill_mods": { "prowess": -3, "martial": -1 }, "health_mod": -1.5, "opposites": [] },
+    { "id": "maimed", "name": "Maimed", "category": "health", "skill_mods": { "prowess": -6, "martial": -2 }, "health_mod": -2.5, "opposites": [] },
+    { "id": "scarred", "name": "Scarred", "category": "health", "skill_mods": { "prowess": 1 }, "dread_mod": 5, "opposites": [] },
+    { "id": "one_eyed", "name": "One-Eyed", "category": "health", "skill_mods": { "prowess": -2, "learning": 1 }, "dread_mod": 5, "opposites": [] },
+    { "id": "frostbitten", "name": "Frostbitten", "category": "health", "skill_mods": { "prowess": -2, "martial": -1 }, "health_mod": -1.0, "opposites": [] },
+    { "id": "feverish", "name": "Feverish", "category": "health", "skill_mods": { "diplomacy": -2, "martial": -2, "stewardship": -2, "prowess": -4 }, "health_mod": -2.0, "opposites": [] },
+    { "id": "consumptive", "name": "Lung-Rot", "category": "health", "skill_mods": { "prowess": -5, "diplomacy": -1 }, "health_mod": -3.0, "opposites": [] },
+    { "id": "infirm", "name": "Infirm", "category": "health", "skill_mods": { "diplomacy": -3, "martial": -3, "stewardship": -3, "intrigue": -3, "prowess": -6 }, "health_mod": -2.0, "opposites": [] },
+    { "id": "blind", "name": "Blind", "category": "health", "skill_mods": { "martial": -4, "prowess": -8, "intrigue": -2, "learning": 2 }, "health_mod": -0.5, "opposites": [] },
+    { "id": "athletic", "name": "Hardened", "category": "health", "skill_mods": { "prowess": 2 }, "health_mod": 1.0, "opposites": ["infirm"] },
+
+    { "id": "drunkard", "name": "Heavy Drinker", "category": "coping", "skill_mods": { "stewardship": -2, "prowess": -1 }, "stress_relief": 25, "health_mod": -0.5, "opposites": [] },
+    { "id": "reclusive", "name": "Reclusive", "category": "coping", "skill_mods": { "diplomacy": -2, "learning": 1 }, "stress_relief": 20, "opposites": ["gregarious"] },
+    { "id": "irritable", "name": "Irritable", "category": "coping", "skill_mods": { "diplomacy": -2, "prowess": 1 }, "stress_relief": 15, "opposites": ["calm"] },
+    { "id": "flagellant", "name": "Penitent Scourge", "category": "coping", "skill_mods": { "prowess": -1, "learning": 1 }, "stress_relief": 30, "health_mod": -0.75, "opposites": [] },
+    { "id": "journaling", "name": "Chronicle-Keeper", "category": "coping", "skill_mods": { "learning": 2 }, "stress_relief": 20, "opposites": [] },
+    { "id": "improvident", "name": "Open-Handed Spendthrift", "category": "coping", "skill_mods": { "stewardship": -2, "diplomacy": 1 }, "stress_relief": 20, "opposites": ["greedy"] },
+
+    { "id": "kinslayer", "name": "Kinslayer", "category": "fame", "skill_mods": { "diplomacy": -3 }, "dread_mod": 15, "opinion_mod": -25, "opposites": [] },
+    { "id": "oathbreaker", "name": "Oathbreaker", "category": "fame", "skill_mods": { "diplomacy": -3, "intrigue": 1 }, "opinion_mod": -30, "opposites": [] },
+    { "id": "paragon", "name": "Pillar of the North", "category": "fame", "skill_mods": { "diplomacy": 2, "stewardship": 1 }, "opinion_mod": 15, "opposites": ["oathbreaker"] },
+    { "id": "dreaded_warden", "name": "Iron-Handed Warden", "category": "fame", "skill_mods": { "martial": 1, "intrigue": 1 }, "dread_mod": 20, "opinion_mod": -10, "opposites": [] },
+    { "id": "scholar_of_blackthorne", "name": "Blackthorne Laureate", "category": "fame", "skill_mods": { "learning": 3, "diplomacy": 1 }, "opinion_mod": 10, "opposites": [] },
+    { "id": "exiled_pretender", "name": "Outcast Pretender", "category": "fame", "skill_mods": { "intrigue": 2, "diplomacy": -2 }, "opinion_mod": -15, "opposites": [] }
+  ]
+}

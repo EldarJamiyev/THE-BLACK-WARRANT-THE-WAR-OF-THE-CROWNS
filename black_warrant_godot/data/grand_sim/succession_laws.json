@@ -1,0 +1,129 @@
+{
+  "schema_rev": 1,
+  "version": "1.0.0",
+  "canon_rules": {
+    "garamov_realm_id": "garamov_domain",
+    "day_one_primary_heir": "serella_garamov",
+    "day_one_acknowledged_uninherited": "darian_garamov",
+    "high_throne_elector_total": 7,
+    "high_throne_elector_threshold": 4,
+    "notes": "On Campaign Day 1, Serella Garamov is primary heir of House Garamov. Darian Garamov is acknowledged but uninherited unless formally legitimized. The High Throne requires 4 of 7 Electors."
+  },
+  "realm_laws": [
+    {
+      "id": "confederate_partition",
+      "name": "Confederate Partition",
+      "description": "All eligible heirs divide titles equally, and uncreated lower-tier titles matching held de jure land may be formed upon succession.",
+      "creates_unformed_titles": true,
+      "primary_share_ratio": 0.50,
+      "prestige_cost": 0,
+      "domain_limit_bonus": 0
+    },
+    {
+      "id": "partition",
+      "name": "Partition",
+      "description": "Existing titles are divided equally among eligible heirs without creating new titles on death.",
+      "creates_unformed_titles": false,
+      "primary_share_ratio": 0.50,
+      "prestige_cost": 250,
+      "domain_limit_bonus": 0
+    },
+    {
+      "id": "high_partition",
+      "name": "High Partition",
+      "description": "The primary heir retains the bulk of the realm while younger eligible heirs receive lesser holdings.",
+      "creates_unformed_titles": false,
+      "primary_share_ratio": 0.70,
+      "prestige_cost": 500,
+      "domain_limit_bonus": 0
+    },
+    {
+      "id": "primogeniture",
+      "name": "Primogeniture",
+      "description": "The eldest eligible child inherits every title intact, preserving House power across generations.",
+      "creates_unformed_titles": false,
+      "primary_share_ratio": 1.00,
+      "prestige_cost": 1000,
+      "domain_limit_bonus": 0
+    },
+    {
+      "id": "ultimogeniture",
+      "name": "Ultimogeniture",
+      "description": "The youngest eligible child inherits every title intact, favoring long reigns after regencies.",
+      "creates_unformed_titles": false,
+      "primary_share_ratio": 1.00,
+      "prestige_cost": 1000,
+      "domain_limit_bonus": 0
+    },
+    {
+      "id": "house_seniority",
+      "name": "House Seniority",
+      "description": "The eldest surviving member of the ruling house succeeds to every title, keeping lands inside the bloodline.",
+      "creates_unformed_titles": false,
+      "primary_share_ratio": 1.00,
+      "prestige_cost": 750,
+      "domain_limit_bonus": 0
+    }
+  ],
+  "gender_laws": [
+    {
+      "id": "male_preference",
+      "name": "Male Preference",
+      "description": "Male heirs take precedence over female heirs of the same generation, though women inherit if no eligible men remain.",
+      "male_priority": 1,
+      "female_priority": 2
+    },
+    {
+      "id": "equal",
+      "name": "Equal Succession",
+      "description": "Men and women inherit on equal footing based strictly on birth order and law.",
+      "male_priority": 1,
+      "female_priority": 1
+    },
+    {
+      "id": "female_preference",
+      "name": "Female Preference",
+      "description": "Female heirs take precedence over male heirs of the same generation, though men inherit if no eligible women remain.",
+      "male_priority": 2,
+      "female_priority": 1
+    }
+  ],
+  "elective_laws": [
+    {
+      "id": "seven_elector_high_throne",
+      "name": "Seven-Elector High Throne",
+      "description": "Seven sworn Electors cast weighted votes for the High Throne; a candidate needs 4 of 7 votes to claim the crown uncontested.",
+      "elector_count": 7,
+      "votes_required": 4,
+      "hook_forceable": true,
+      "canon_scope": "high_throne"
+    },
+    {
+      "id": "feudal_elective",
+      "name": "Feudal Elective",
+      "description": "Direct vassals within the de jure realm elect the next holder from the ruling dynasty or strong claimants.",
+      "elector_count": 0,
+      "votes_required": 0,
+      "hook_forceable": true,
+      "canon_scope": "duchy_or_crown"
+    },
+    {
+      "id": "northern_moot_elective",
+      "name": "Northern Moot Elective",
+      "description": "Northern wardens, jarls, and hearth-elders gather at the moot to favor martial prowess, winter readiness, and renown.",
+      "elector_count": 0,
+      "votes_required": 0,
+      "hook_forceable": true,
+      "canon_scope": "northern_crowns"
+    },
+    {
+      "id": "imperial_appointment",
+      "name": "Imperial Appointment",
+      "description": "The sovereign of Aurevannis appoints the next titleholder directly from vetted imperial magistrates and captains.",
+      "elector_count": 1,
+      "votes_required": 1,
+      "hook_forceable": false,
+      "canon_scope": "ashen_empire"
+    }
+  ]
+}
