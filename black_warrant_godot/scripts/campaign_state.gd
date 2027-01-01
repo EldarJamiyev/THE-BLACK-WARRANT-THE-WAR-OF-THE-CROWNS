@@ -236,6 +236,7 @@ func _init_strategy_state() -> void:
 
 func start_new_campaign_mode(mode: String, culture_id: String = "garam") -> void:
 	ten_character_story_state = _default_ten_character_story_state()
+	northern_frontier = _StoryNorthern.default_state()
 	five_accounts_state = _default_five_accounts_state()
 	var spec: Dictionary = CampaignOriginPresets.build_start_spec(mode, culture_id)
 	campaign_mode = str(spec["mode"])
