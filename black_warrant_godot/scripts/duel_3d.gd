@@ -7,6 +7,7 @@ signal combat_callout(msg: String, col: Color)
 
 const RING_RADIUS: float = 10.6
 const HITSTOP_DURATION: float = 0.035
+const ATMOSPHERIC_SNOW_PATH: String = "res://src/visuals/atmospheric_snow_system.gd"
 
 var active: bool = false
 var eldar: EldarController = null
@@ -16,6 +17,7 @@ var opp_combat: DirectionalCombatState = DirectionalCombatState.new()
 var duel_ai: DuelTacticalAI = DuelTacticalAI.new()
 var hit_feel: HitFeelDirector = null
 var vfx_pool: VfxPool = null
+var atmospheric_snow: Node3D = null
 
 var _active_forged_weapon: Dictionary = {}
 var _duel_spec: Dictionary = {}
@@ -49,7 +51,20 @@ func _ready() -> void:
 	hit_feel = HitFeelDirector.new()
 	hit_feel.name = "DuelHitFeelDirector"
 	add_child(hit_feel)
+	if ResourceLoader.exists(ATMOSPHERIC_SNOW_PATH):
+		var sn_scr: Script = ResourceLoader.load(ATMOSPHERIC_SNOW_PATH) as Script
+		if sn_scr != null:
+			atmospheric_snow = sn_scr.new() as Node3D
+			if atmospheric_snow != null:
+				atmospheric_snow.name = "DuelAtmosphericSnow"
+				add_child(atmospheric_snow)
+				if atmospheric_snow.has_method("configure_for_season"):
+					atmospheric_snow.call("configure_for_season", "winter", 0.7)
 	_set_arena_collision_enabled(false)
+
+func _exit_tree() -> void:
+	if atmospheric_snow != null and is_instance_valid(atmospheric_snow) and atmospheric_snow.has_method("shutdown"):
+		atmospheric_snow.call("shutdown")
 
 func _append_beveled_block(st: SurfaceTool, size: Vector3, xf: Transform3D) -> void:
 	var hx: float = size.x * 0.5
@@ -837,6 +852,10 @@ func _on_eldar_swing_tick(blade_base: Vector3, blade_tip: Vector3, attack_dir: i
 			vfx_pool.spawn_spark(closest)
 		Events.damage_dealt.emit(opp_center + Vector3(0, 0.6, 0), dealt, dealt >= 36.0, true)
 		AudioManager.play_sfx("sword-draw")
+		var d_tree: SceneTree = get_tree()
+		if d_tree != null:
+			var b_dir := Vector2(-1.0 if attack_dir == DirectionalCombatState.AttackDir.RIGHT else 1.0, -0.35 if attack_dir == DirectionalCombatState.AttackDir.OVERHEAD else 0.0)
+			d_tree.call_group("cinematic_post_fx", "trigger_melee_blur", 0.65, b_dir)
 
 func _on_eldar_bash_triggered(origin: Vector3, fwd: Vector3) -> void:
 	if not active or _duel_ended or opp_root == null:
