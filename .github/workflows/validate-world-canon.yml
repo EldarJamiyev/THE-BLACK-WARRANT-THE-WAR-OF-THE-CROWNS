@@ -146,6 +146,9 @@ jobs:
       - name: Run Architectural Atlas and Volume XCI GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_architectural_historical_atlas.gd -gexit
+      - name: Run Northern Frontier Campaign GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_northern_frontier_campaign.gd -gexit
 
   validate_title_branding:
     runs-on: ubuntu-latest
