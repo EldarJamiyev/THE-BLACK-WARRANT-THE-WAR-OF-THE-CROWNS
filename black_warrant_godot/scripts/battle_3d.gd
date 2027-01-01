@@ -18,6 +18,7 @@ const PropsBuilder := preload("res://src/battle/battle_props_builder.gd")
 const UnitSpawner := preload("res://src/battle/battle_unit_spawner.gd")
 const CombatLoop := preload("res://src/battle/battle_combat_loop.gd")
 const PLANAR_WATER_PATH: String = "res://src/visuals/planar_water_reflection.gd"
+const ATMOSPHERIC_SNOW_PATH: String = "res://src/visuals/atmospheric_snow_system.gd"
 const NORDIC_DAWN_HDRI: String = "res://assets/hdri/nordic_dawn.hdr"
 
 var battle_cam: Camera3D
@@ -27,6 +28,7 @@ var vat_crowd: Node3D = null
 var command_wheel: CommandWheel3D = null
 var track_pool: Node3D = null
 var planar_water: Node3D = null
+var atmospheric_snow: Node3D = null
 var formation_ctrl: FormationController = FormationController.new()
 var morale_fsm: MoraleRoutingFSM = MoraleRoutingFSM.new()
 var commander_ai: BattleCommanderAI = BattleCommanderAI.new()
@@ -118,6 +120,7 @@ func _ready() -> void:
 	_build_arena()
 	_setup_battle_sky_ibl()
 	_setup_planar_water()
+	_setup_atmospheric_snow()
 	var extras: Dictionary = BiomeBuilder.build_extra_biomes_and_flag(self)
 	_forest_biome_root = extras["forest_root"] as Node3D
 	_forest_collider = extras["forest_col"] as StaticBody3D
@@ -148,8 +151,23 @@ func _ready() -> void:
 func _exit_tree() -> void:
 	if planar_water != null and is_instance_valid(planar_water) and planar_water.has_method("shutdown"):
 		planar_water.call("shutdown")
+	if atmospheric_snow != null and is_instance_valid(atmospheric_snow) and atmospheric_snow.has_method("shutdown"):
+		atmospheric_snow.call("shutdown")
 	if track_pool != null and is_instance_valid(track_pool):
 		track_pool.clear_all()
+
+func _setup_atmospheric_snow() -> void:
+	if not ResourceLoader.exists(ATMOSPHERIC_SNOW_PATH):
+		return
+	var sn_scr: Script = ResourceLoader.load(ATMOSPHERIC_SNOW_PATH) as Script
+	if sn_scr == null:
+		return
+	atmospheric_snow = sn_scr.new() as Node3D
+	if atmospheric_snow != null:
+		atmospheric_snow.name = "BattleAtmosphericSnow"
+		add_child(atmospheric_snow)
+		if atmospheric_snow.has_method("configure_for_season"):
+			atmospheric_snow.call("configure_for_season", "winter", 1.0)
 
 func _setup_battle_sky_ibl() -> void:
 	if not ResourceLoader.exists(NORDIC_DAWN_HDRI):
@@ -437,6 +455,9 @@ func _intercept_eldar_damage(amount: float, attacker_pos: Vector3) -> Dictionary
 	return CombatLoop.intercept_eldar_damage(self, amount, attacker_pos)
 func _on_player_eldar_swing_tick(blade_base: Vector3, blade_tip: Vector3, _attack_dir: int, dmg: float) -> void:
 	CombatLoop.handle_eldar_swing(self, blade_base, blade_tip, dmg)
+	var tree: SceneTree = get_tree()
+	if tree != null:
+		tree.call_group("cinematic_post_fx", "trigger_melee_blur", 0.58, Vector2(1.0, 0.0))
 func _on_player_eldar_bash(origin: Vector3, fwd: Vector3) -> void:
 	CombatLoop.handle_eldar_bash(self, origin, fwd)
 func _step_active_bolts(delta: float) -> void:
@@ -641,6 +662,11 @@ func _physics_process(delta: float) -> void:
 	_volley_timer += delta
 	if _volley_timer >= (2.8 if _rally_buff_timer > 0.0 else 3.8): _volley_timer = 0.0; _trigger_manual_volley()
 	if _hitstop_timer > 0.0: _hitstop_timer = maxf(0.0, _hitstop_timer - delta); return
+	if _hero_direct_mode and player_eldar != null:
+		var spd_mps: float = mortuus.current_speed if (mortuus != null and mortuus.is_mounted()) else Vector2(player_eldar.velocity.x, player_eldar.velocity.z).length()
+		var tree_fx: SceneTree = get_tree()
+		if tree_fx != null:
+			tree_fx.call_group("cinematic_post_fx", "set_velocity_mps", spd_mps)
 	if _hero_direct_mode and player_eldar != null and track_pool != null and (mortuus == null or not mortuus.is_mounted()):
 		_boot_stamp_cd = maxf(0.0, _boot_stamp_cd - delta)
 		if Vector2(player_eldar.velocity.x, player_eldar.velocity.z).length() > 1.4 and _boot_stamp_cd <= 0.0:
