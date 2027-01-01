@@ -13,6 +13,10 @@ const _ParleyOffline := preload("res://src/core/campaign_modules/parley_offline.
 const _ParleyArchive := preload("res://src/core/campaign_modules/parley_archive_replies.gd")
 const _ParleyJurisdiction := preload("res://src/core/campaign_modules/parley_jurisdictions.gd")
 const _ArmyCohesion := preload("res://src/world_sim/army_cohesion_sim.gd")
+const _ModifierStack := preload("res://src/sim_kernel/modifier_stack.gd")
+const _TriggerEffectEngine := preload("res://src/sim_kernel/trigger_effect_engine.gd")
+const _OnActionBus := preload("res://src/sim_kernel/on_action_bus.gd")
+const _SimulationClock := preload("res://src/sim_kernel/simulation_clock.gd")
 
 const _StoryEighth := preload("res://src/core/campaign_modules/story_eighth_measure.gd")
 const _StoryAliya := preload("res://src/core/campaign_modules/story_aliya_salt_mire.gd")
@@ -170,6 +174,11 @@ var kingdom_sim: KingdomSim = KingdomSim.new()
 var dynasty_mgr: DynastyManager = DynastyManager.new()
 var siege_sim: SiegeEngineSim = SiegeEngineSim.new()
 var army_cohesion_sim: RefCounted = _ArmyCohesion.new()
+var grand_sim_state: Dictionary = {}
+var modifier_stack: RefCounted = _ModifierStack.new()
+var trigger_engine: RefCounted = _TriggerEffectEngine.new()
+var on_action_bus: RefCounted = _OnActionBus.new()
+var sim_clock: RefCounted = _SimulationClock.new()
 var player_culture_id: String = "garam"
 var active_march_path: Array[String] = []
 var party_fatigue: float = 0.0
@@ -207,6 +216,15 @@ func _ready() -> void:
 func _init_strategy_state() -> void:
 	if strategy_engine == null:
 		strategy_engine = GrandStrategyEngine.new()
+	if modifier_stack == null:
+		modifier_stack = _ModifierStack.new()
+	if trigger_engine == null:
+		trigger_engine = _TriggerEffectEngine.new()
+	if on_action_bus == null:
+		on_action_bus = _OnActionBus.new()
+	on_action_bus.set("trigger_engine", trigger_engine)
+	if sim_clock == null:
+		sim_clock = _SimulationClock.new()
 	if economy_sim != null and economy_sim.markets.is_empty():
 		economy_sim.initialize_markets(Vault.settlements)
 	if kingdom_sim != null and kingdom_sim.fief_ledgers.is_empty():

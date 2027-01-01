@@ -77,7 +77,13 @@ static func build_snapshot(cs: Node) -> Dictionary:
 		"dynasty_mgr": cs.dynasty_mgr.serialize() if cs.dynasty_mgr != null else {},
 		"army_cohesion_sim": cs.army_cohesion_sim.call("serialize") if cs.army_cohesion_sim != null else {},
 		"world_parties_state": (cs.world_parties_state as Array).duplicate(true),
-		"world_parties": cs.party_manager.serialize() if cs.party_manager != null else {}
+		"world_parties": cs.party_manager.serialize() if cs.party_manager != null else {},
+		"grand_sim": {
+			"schema_rev": 1,
+			"state": (cs.grand_sim_state as Dictionary).duplicate(true) if cs.get("grand_sim_state") is Dictionary else {},
+			"modifier_stack": cs.modifier_stack.call("serialize") if cs.get("modifier_stack") != null else {},
+			"sim_clock": cs.sim_clock.call("serialize") if cs.get("sim_clock") != null else {}
+		}
 	}
 
 static func _capture_settlement_garrisons() -> Dictionary:
@@ -274,6 +280,18 @@ static func _apply_subsystems_and_parties(cs: Node, parsed: Dictionary) -> void:
 	var saved_halvar_rec: Dictionary = extract_halvar_party_record(wp_dict)
 	cs.party_manager.deserialize(wp_dict, Vault.settlements_by_id, Vault.routes)
 	restore_halvar_party_fields(cs.party_manager.parties, saved_halvar_rec)
+	if typeof(parsed.get("grand_sim")) == TYPE_DICTIONARY:
+		var gs_dict: Dictionary = parsed["grand_sim"] as Dictionary
+		if typeof(gs_dict.get("state")) == TYPE_DICTIONARY:
+			cs.grand_sim_state = (gs_dict["state"] as Dictionary).duplicate(true)
+		else:
+			cs.grand_sim_state = {}
+		if cs.get("modifier_stack") != null and typeof(gs_dict.get("modifier_stack")) == TYPE_DICTIONARY:
+			cs.modifier_stack.call("deserialize", gs_dict["modifier_stack"] as Dictionary)
+		if cs.get("sim_clock") != null and typeof(gs_dict.get("sim_clock")) == TYPE_DICTIONARY:
+			cs.sim_clock.call("deserialize", gs_dict["sim_clock"] as Dictionary)
+	else:
+		cs.grand_sim_state = {}
 
 static func _apply_settlement_garrisons(parsed: Dictionary) -> void:
 	# Start from the authored location ledger so older/partial v7 saves cannot
