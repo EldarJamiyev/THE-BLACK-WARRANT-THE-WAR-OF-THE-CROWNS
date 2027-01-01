@@ -1,0 +1,114 @@
+{
+  "schema_rev": 1,
+  "version": "1.0.0",
+  "holding_types": {
+    "castle": {
+      "name": "Stone Castle",
+      "description": "Fortified stone seat anchoring noble garrisons, armories, and local command.",
+      "tiers": [
+        { "tier": 1, "name": "Timber Keep", "tax": 0.4, "levy": 140, "defense": 3, "control": 0.15, "dev_growth": 0.05, "cost_sm": 150, "build_days": 180 },
+        { "tier": 2, "name": "Ashlar Donjon", "tax": 0.7, "levy": 240, "defense": 5, "control": 0.25, "dev_growth": 0.10, "cost_sm": 320, "build_days": 270 },
+        { "tier": 3, "name": "Curtain Citadel", "tax": 1.1, "levy": 380, "defense": 8, "control": 0.35, "dev_growth": 0.15, "cost_sm": 580, "build_days": 365 },
+        { "tier": 4, "name": "Sovereign Bastion", "tax": 1.6, "levy": 560, "defense": 12, "control": 0.50, "dev_growth": 0.22, "cost_sm": 920, "build_days": 540 }
+      ]
+    },
+    "city": {
+      "name": "Chartered City",
+      "description": "Walled trade hub generating silver duties, artisan wares, and guild revenues.",
+      "tiers": [
+        { "tier": 1, "name": "Market Borough", "tax": 1.1, "levy": 70, "defense": 1, "control": 0.10, "dev_growth": 0.20, "cost_sm": 160, "build_days": 180 },
+        { "tier": 2, "name": "Merchant Guildtown", "tax": 1.9, "levy": 120, "defense": 2, "control": 0.15, "dev_growth": 0.32, "cost_sm": 340, "build_days": 270 },
+        { "tier": 3, "name": "Grand Counting-House", "tax": 2.9, "levy": 190, "defense": 4, "control": 0.22, "dev_growth": 0.45, "cost_sm": 600, "build_days": 365 },
+        { "tier": 4, "name": "High Staple Port", "tax": 4.2, "levy": 280, "defense": 6, "control": 0.30, "dev_growth": 0.65, "cost_sm": 980, "build_days": 540 }
+      ]
+    },
+    "sanctuary": {
+      "name": "Sanctuary Precinct",
+      "description": "Consecrated stone house of learning, vows, and chroniclers bolstering piety and order.",
+      "tiers": [
+        { "tier": 1, "name": "Hearth Chapel", "tax": 0.5, "levy": 60, "defense": 1, "control": 0.20, "dev_growth": 0.12, "cost_sm": 140, "build_days": 150 },
+        { "tier": 2, "name": "Stone Priory", "tax": 0.9, "levy": 100, "defense": 2, "control": 0.30, "dev_growth": 0.22, "cost_sm": 300, "build_days": 240 },
+        { "tier": 3, "name": "Cloistered Abbey", "tax": 1.4, "levy": 160, "defense": 3, "control": 0.42, "dev_growth": 0.35, "cost_sm": 540, "build_days": 365 },
+        { "tier": 4, "name": "Great Scriptorium", "tax": 2.1, "levy": 230, "defense": 5, "control": 0.55, "dev_growth": 0.50, "cost_sm": 860, "build_days": 500 }
+      ]
+    },
+    "frontier_watch": {
+      "name": "Frontier Watch Station",
+      "description": "Northern cairn-and-beacon outstation maintaining sightlines, patrols, and winter stores.",
+      "tiers": [
+        { "tier": 1, "name": "Beacon Tower", "tax": 0.2, "levy": 120, "defense": 2, "control": 0.25, "dev_growth": 0.04, "cost_sm": 120, "build_days": 120 },
+        { "tier": 2, "name": "Palisade Outstation", "tax": 0.4, "levy": 200, "defense": 4, "control": 0.38, "dev_growth": 0.08, "cost_sm": 260, "build_days": 210 },
+        { "tier": 3, "name": "Iron-Shod Redoubt", "tax": 0.6, "levy": 320, "defense": 7, "control": 0.52, "dev_growth": 0.12, "cost_sm": 480, "build_days": 320 },
+        { "tier": 4, "name": "Marcher Watchfort", "tax": 0.9, "levy": 460, "defense": 10, "control": 0.68, "dev_growth": 0.18, "cost_sm": 780, "build_days": 450 }
+      ]
+    }
+  },
+  "special_monuments": [
+    {
+      "id": "blackthorne_keep_monument",
+      "name": "Blackthorne Keep",
+      "settlement_id": "blackthorne_keep",
+      "polity_id": "garamov_domain",
+      "category": "ancestral_fortress",
+      "description": "Ancestral seat of House Garamov built of Graveglass Quarry stone and slate, anchoring the central Black Banner cadre.",
+      "modifiers": { "tax": 1.8, "levy": 420, "defense": 10, "control": 0.50, "dev_growth": 0.30, "legitimacy_monthly": 0.10, "dread_gain": 0.10 },
+      "build_cost_sm": 1200,
+      "build_days": 730
+    },
+    {
+      "id": "greybridge_causeway",
+      "name": "Greybridge Causeway",
+      "settlement_id": "greybridge",
+      "polity_id": "garamov_domain",
+      "category": "strategic_crossing",
+      "description": "Fortified stone bridge and bastion controlling Crowglass Forest timber routes and western river tolls.",
+      "modifiers": { "tax": 2.4, "levy": 210, "defense": 7, "control": 0.35, "dev_growth": 0.40, "trade_toll_mult": 0.25 },
+      "build_cost_sm": 850,
+      "build_days": 540
+    },
+    {
+      "id": "blackthorne_academy",
+      "name": "Blackthorne Academy",
+      "settlement_id": "blackthorne_keep",
+      "polity_id": "garamov_domain",
+      "category": "seat_of_learning",
+      "description": "Disciplined northern academy under Master Edran Thalen training officers, clerks, and surveyors in cold-weather statecraft.",
+      "modifiers": { "tax": 0.6, "levy": 160, "defense": 2, "control": 0.25, "dev_growth": 0.55, "learning_bonus": 2, "education_quality": 0.25 },
+      "build_cost_sm": 900,
+      "build_days": 600
+    },
+    {
+      "id": "ice_monolith",
+      "name": "The Ice Monolith",
+      "settlement_id": "the_monolith",
+      "polity_id": "garam",
+      "category": "frontier_rampart",
+      "description": "The Great Northern Rampart: a 1,000-foot escarpment of solid glacial ice guarding the far frontier.",
+      "modifiers": { "tax": 0.3, "levy": 600, "defense": 16, "control": 0.40, "dev_growth": 0.05, "attrition_resist": 0.30, "prestige_monthly": 0.50 },
+      "build_cost_sm": 1800,
+      "build_days": 1095
+    },
+    {
+      "id": "deep_reach_strata",
+      "name": "Deep Reach Strata",
+      "settlement_id": "blackthorne_keep",
+      "polity_id": "garamov_domain",
+      "category": "lawful_charter",
+      "description": "Lawful 5-stratum Deep Reach charter administered under Eldar Garamov and Korvin Varga; zero entrances lie inside Domain borders.",
+      "modifiers": { "tax": 1.5, "levy": 90, "defense": 1, "control": 0.20, "dev_growth": 0.35, "intrigue_bonus": 1, "survey_yield_mult": 0.20 },
+      "build_cost_sm": 1100,
+      "build_days": 730
+    },
+    {
+      "id": "frostgate_outer_hall_monument",
+      "name": "Frostgate Outer Hall",
+      "settlement_id": "frostgate_outer_hall",
+      "polity_id": "garamov_domain",
+      "category": "threshold_bastion",
+      "description": "The uncrossed outer threshold of the northern passes, regulating cold-season parleys, caravans, and watch rotation.",
+      "modifiers": { "tax": 1.0, "levy": 280, "defense": 9, "control": 0.45, "dev_growth": 0.15, "diplomacy_bonus": 1, "frontier_readiness": 0.20 },
+      "build_cost_sm": 950,
+      "build_days": 600
+    }
+  ]
+}

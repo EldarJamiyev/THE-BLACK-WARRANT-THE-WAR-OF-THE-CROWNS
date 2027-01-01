@@ -1,0 +1,351 @@
+{
+  "schema_rev": 1,
+  "version": "1.0.0",
+  "events": [
+    {
+      "id": "ev_daily_frost_patrol_report",
+      "pulse": "on_daily",
+      "title": "Dawn Watch Cairn Report",
+      "description": "Outriders from the northern cairns bring tally-sticks marking wolf tracks and timber-sled traffic along the frontier.",
+      "chance": 0.15,
+      "weight": 10,
+      "trigger": { "not": { "at_war": true } },
+      "options": [
+        { "id": "double_watch", "label": "Double the ridge patrols", "effects": [{ "type": "add_prestige", "value": 15 }, { "type": "add_stress", "value": 5 }] },
+        { "id": "record_and_rest", "label": "Log the marks and rest the riders", "effects": [{ "type": "add_opinion", "value": 4 }, { "type": "add_stress", "value": -5 }] }
+      ]
+    },
+    {
+      "id": "ev_daily_war_courier_fatigue",
+      "pulse": "on_daily",
+      "title": "Exhausted Dispatch Rider",
+      "description": "A blood-spattered courier collapses in the courtyard clutching sealed battle orders from the vanguard.",
+      "chance": 0.25,
+      "weight": 12,
+      "trigger": { "at_war": true },
+      "options": [
+        { "id": "press_forward", "label": "Ride through the night with the reply", "effects": [{ "type": "add_stress", "value": 10 }, { "type": "add_prestige", "value": 25 }] },
+        { "id": "quarter_rider", "label": "Give the rider hot broth and a fresh mount", "effects": [{ "type": "add_opinion", "value": 8 }, { "type": "add_stress", "value": -5 }] }
+      ]
+    },
+    {
+      "id": "ev_daily_academy_survey",
+      "pulse": "on_daily",
+      "title": "Blackthorne Survey Notes",
+      "description": "Master Edran Thalen presents corrected triangulation notes for the Greybridge road and nearby quarry stones.",
+      "chance": 0.12,
+      "weight": 8,
+      "trigger": { "any_of": [{ "has_trait": "diligent" }, { "has_trait": "patient" }] },
+      "options": [
+        { "id": "endorse_charts", "label": "Seal the charts for the archive", "effects": [{ "type": "add_prestige", "value": 20 }, { "type": "add_legitimacy", "value": 1 }] },
+        { "id": "keep_private", "label": "Restrict the notes to sworn officers", "effects": [{ "type": "add_hook", "hook_id": "survey_leverage" }] }
+      ]
+    },
+    {
+      "id": "ev_daily_hearth_gossip",
+      "pulse": "on_daily",
+      "title": "Whispers by the Brazier",
+      "description": "A household clerk overhears two bannermen arguing over overdue salt rations and an old debt in the lower ward.",
+      "chance": 0.18,
+      "weight": 10,
+      "trigger": { "all_of": [{ "not": { "has_trait": "shy" } }] },
+      "options": [
+        { "id": "investigate_debt", "label": "Quietly buy out the ledger debt", "effects": [{ "type": "add_hook", "hook_id": "household_debt" }, { "type": "add_stress", "value": 5 }] },
+        { "id": "dismiss_talk", "label": "Order silence in the hall", "effects": [{ "type": "add_dread", "value": 4 }] }
+      ]
+    },
+
+    {
+      "id": "ev_monthly_granary_audit",
+      "pulse": "on_monthly",
+      "title": "Monthly Granary Tally",
+      "description": "Reeves lay out damp barley tallies and winter beef barrels before the high table to measure remaining stores.",
+      "chance": 0.40,
+      "weight": 15,
+      "trigger": {},
+      "options": [
+        { "id": "strict_measure", "label": "Enforce strict iron-weight measures", "effects": [{ "type": "add_opinion", "value": -5 }, { "type": "add_dread", "value": 5 }, { "type": "add_prestige", "value": 20 }] },
+        { "id": "generous_dole", "label": "Share surplus grain with the ward", "effects": [{ "type": "add_opinion", "value": 10 }, { "type": "add_piety", "value": 15 }] }
+      ]
+    },
+    {
+      "id": "ev_monthly_greybridge_toll",
+      "pulse": "on_monthly",
+      "title": "Dispute at Greybridge Tollgate",
+      "description": "Crowglass timber merchants claim double duty was levied on their oak barges during the early sleet.",
+      "chance": 0.35,
+      "weight": 12,
+      "trigger": { "not": { "has_trait": "lazy" } },
+      "options": [
+        { "id": "uphold_charter", "label": "Honor the written bridge charter", "effects": [{ "type": "add_opinion", "value": 8 }, { "type": "add_legitimacy", "value": 1 }] },
+        { "id": "keep_silver", "label": "Retain the extra silver for repairs", "effects": [{ "type": "add_dread", "value": 6 }, { "type": "add_tyranny", "value": 4 }] }
+      ]
+    },
+    {
+      "id": "ev_monthly_black_banner_drill",
+      "pulse": "on_monthly",
+      "title": "Black Banner Field Drill",
+      "description": "The central cadre marches out at first light for shieldwall wheeling and cold-iron crossbow volley drills.",
+      "chance": 0.35,
+      "weight": 14,
+      "trigger": { "any_of": [{ "has_trait": "brave" }, { "has_trait": "diligent" }] },
+      "options": [
+        { "id": "lead_front", "label": "Drill in full harness with the men", "effects": [{ "type": "add_prestige", "value": 30 }, { "type": "add_stress", "value": -8 }] },
+        { "id": "observe_wall", "label": "Evaluate discipline from the rampart", "effects": [{ "type": "add_dread", "value": 4 }, { "type": "add_opinion", "value": 4 }] }
+      ]
+    },
+    {
+      "id": "ev_monthly_elector_missives",
+      "pulse": "on_monthly",
+      "title": "Sealed Letters from the Electors",
+      "description": "Black-wax missives arrive hinting at shifting loyalties among the seven seats ahead of the next High Throne moot.",
+      "chance": 0.30,
+      "weight": 10,
+      "trigger": { "gte": ["legitimacy", 1] },
+      "options": [
+        { "id": "promise_favor", "label": "Extend discreet assurances to a wavering lord", "effects": [{ "type": "add_hook", "hook_id": "elector_accord" }, { "type": "add_renown", "value": 15 }] },
+        { "id": "stand_aloof", "label": "Keep silent and let deeds speak", "effects": [{ "type": "add_prestige", "value": 25 }, { "type": "add_piety", "value": 10 }] }
+      ]
+    },
+
+    {
+      "id": "ev_yearly_winter_hearth_moot",
+      "pulse": "on_yearly",
+      "title": "Annual Hearth Moot",
+      "description": "House elders, reeves, and watch-captains assemble beneath the rafters to renew oaths and settle boundary grievances.",
+      "chance": 0.85,
+      "weight": 20,
+      "trigger": {},
+      "options": [
+        { "id": "renew_oaths", "label": "Renew every sworn oath with salt and bread", "effects": [{ "type": "add_legitimacy", "value": 1 }, { "type": "add_opinion", "value": 12 }, { "type": "add_renown", "value": 25 }] },
+        { "id": "press_fines", "label": "Demand arrears before granting hearings", "effects": [{ "type": "add_dread", "value": 10 }, { "type": "add_tyranny", "value": 6 }] }
+      ]
+    },
+    {
+      "id": "ev_yearly_monolith_resupply",
+      "pulse": "on_yearly",
+      "title": "The Monolith Supply Train",
+      "description": "Sleds heavy with dried cod, tallow, and wool prepare for the bitter trek north toward the Great Rampart.",
+      "chance": 0.70,
+      "weight": 15,
+      "trigger": {},
+      "options": [
+        { "id": "tithe_extra", "label": "Contribute extra stores to the frontier", "effects": [{ "type": "add_prestige", "value": 50 }, { "type": "add_piety", "value": 30 }, { "type": "add_renown", "value": 20 }] },
+        { "id": "send_minimum", "label": "Send only what the charter requires", "effects": [{ "type": "add_opinion", "value": -6 }, { "type": "add_stress", "value": -10 }] }
+      ]
+    },
+    {
+      "id": "ev_yearly_archive_reckoning",
+      "pulse": "on_yearly",
+      "title": "Yearly Chronicle Reckoning",
+      "description": "The scribes seal the past 365 days into calfskin bindings and present the ledger of deeds for the family archive.",
+      "chance": 0.65,
+      "weight": 12,
+      "trigger": { "not": { "has_trait": "illiterate" } },
+      "options": [
+        { "id": "commission_copy", "label": "Copy the chronicle for Blackthorne Academy", "effects": [{ "type": "add_renown", "value": 30 }, { "type": "add_piety", "value": 15 }] },
+        { "id": "seal_vault", "label": "Lock the volume inside the deep vault", "effects": [{ "type": "add_prestige", "value": 20 }, { "type": "add_dread", "value": 3 }] }
+      ]
+    },
+
+    {
+      "id": "ev_stress_cold_isolation",
+      "pulse": "on_stress_break",
+      "title": "Weight of the Iron Hall",
+      "description": "Sleepless nights beneath howling sleet leave your hands trembling over unsigned warrants and cold embers.",
+      "chance": 1.0,
+      "weight": 15,
+      "trigger": { "stress_gte": 100 },
+      "options": [
+        { "id": "retreat_study", "label": "Bar the doors and shut out the court", "effects": [{ "type": "add_trait", "trait_id": "reclusive" }, { "type": "add_stress", "value": -50 }] },
+        { "id": "pour_spirits", "label": "Drink spiced rye until the shaking stops", "effects": [{ "type": "add_trait", "trait_id": "drunkard" }, { "type": "add_stress", "value": -60 }] }
+      ]
+    },
+    {
+      "id": "ev_stress_scribe_solace",
+      "pulse": "on_stress_break",
+      "title": "Refuge in Ink and Vellum",
+      "description": "Rather than break before the vassals, you pour every grievance into a private winter ledger by tallow light.",
+      "chance": 1.0,
+      "weight": 14,
+      "trigger": { "stress_gte": 100 },
+      "options": [
+        { "id": "keep_journal", "label": "Commit every burden to parchment", "effects": [{ "type": "add_trait", "trait_id": "journaling" }, { "type": "add_stress", "value": -45 }] },
+        { "id": "lash_out", "label": "Snap at the nearest steward instead", "effects": [{ "type": "add_trait", "trait_id": "irritable" }, { "type": "add_dread", "value": 6 }, { "type": "add_stress", "value": -40 }] }
+      ]
+    },
+    {
+      "id": "ev_stress_penitent_vigil",
+      "pulse": "on_stress_break",
+      "title": "Vigil on the Cold Flagstones",
+      "description": "Guilt and fatigue drive you to the unheated sanctuary stones to seek clarity before the dawn bell.",
+      "chance": 1.0,
+      "weight": 10,
+      "trigger": { "all_of": [{ "stress_gte": 100 }, { "not": { "has_trait": "cynical" } }] },
+      "options": [
+        { "id": "endure_scourge", "label": "Accept harsh penance for absolution", "effects": [{ "type": "add_trait", "trait_id": "flagellant" }, { "type": "add_piety", "value": 40 }, { "type": "add_stress", "value": -65 }] },
+        { "id": "alms_only", "label": "Leave silver at the altar and rise", "effects": [{ "type": "add_piety", "value": 20 }, { "type": "add_stress", "value": -30 }] }
+      ]
+    },
+
+    {
+      "id": "ev_birth_hearth_blessing",
+      "pulse": "on_birth",
+      "title": "A New Voice in the Keep",
+      "description": "Midwives wrap the newborn in unbleached lamb's wool as the watch captain hangs a sprig of iron-pine above the door.",
+      "chance": 1.0,
+      "weight": 15,
+      "trigger": {},
+      "options": [
+        { "id": "ring_bell", "label": "Ring the keep bell and toast the line", "effects": [{ "type": "add_renown", "value": 25 }, { "type": "add_opinion", "value": 10 }] },
+        { "id": "quiet_record", "label": "Enter the birth quietly in the ledger", "effects": [{ "type": "add_piety", "value": 15 }, { "type": "add_prestige", "value": 10 }] }
+      ]
+    },
+    {
+      "id": "ev_birth_omen_frost",
+      "pulse": "on_birth",
+      "title": "Clear Frost at Dawn",
+      "description": "Old women remark that the sky cleared to pale steel the hour the child first drew breath.",
+      "chance": 0.60,
+      "weight": 10,
+      "trigger": {},
+      "options": [
+        { "id": "accept_omen", "label": "Name the child after an honored ancestor", "effects": [{ "type": "add_prestige", "value": 30 }, { "type": "add_legitimacy", "value": 1 }] },
+        { "id": "scoff_superstition", "label": "Dismiss omens in favor of good steel", "effects": [{ "type": "add_dread", "value": 4 }] }
+      ]
+    },
+    {
+      "id": "ev_birth_wetnurse_pledge",
+      "pulse": "on_birth",
+      "title": "Sworn Household Pledge",
+      "description": "Retainers from a loyal manor offer a favored wetnurse and warm woven cloaks for the nursery.",
+      "chance": 0.50,
+      "weight": 8,
+      "trigger": {},
+      "options": [
+        { "id": "accept_pledge", "label": "Accept the gift and honor the manor", "effects": [{ "type": "add_opinion", "value": 12 }, { "type": "add_hook", "hook_id": "nursery_favor" }] },
+        { "id": "rely_own", "label": "Keep the nursery solely within the keep", "effects": [{ "type": "add_stress", "value": -5 }] }
+      ]
+    },
+
+    {
+      "id": "ev_coming_of_age_blade",
+      "pulse": "on_coming_of_age",
+      "title": "First Harness and Oath",
+      "description": "Having passed sixteen winters, the youth stands before the hearth-table to receive a plain iron belt and sworn duty.",
+      "chance": 1.0,
+      "weight": 16,
+      "trigger": {},
+      "options": [
+        { "id": "praise_readiness", "label": "Publicly commend their discipline", "effects": [{ "type": "add_prestige", "value": 40 }, { "type": "add_opinion", "value": 10 }] },
+        { "id": "assign_watch", "label": "Post them immediately to a border watch", "effects": [{ "type": "add_dread", "value": 5 }, { "type": "add_renown", "value": 15 }] }
+      ]
+    },
+    {
+      "id": "ev_coming_of_age_academy",
+      "pulse": "on_coming_of_age",
+      "title": "Examination Before the Masters",
+      "description": "At Blackthorne Academy, examiners test the young noble's command of cold-weather logistics and law.",
+      "chance": 0.80,
+      "weight": 12,
+      "trigger": {},
+      "options": [
+        { "id": "grant_fellowship", "label": "Endow a permanent seat in their name", "effects": [{ "type": "add_renown", "value": 30 }, { "type": "add_piety", "value": 15 }] },
+        { "id": "demand_practical", "label": "Put them to work auditing real stores", "effects": [{ "type": "add_prestige", "value": 25 }] }
+      ]
+    },
+    {
+      "id": "ev_coming_of_age_counsel",
+      "pulse": "on_coming_of_age",
+      "title": "A Seat at the Lower Table",
+      "description": "Elders debate whether to grant the new adult a voice in monthly council disputes.",
+      "chance": 0.65,
+      "weight": 10,
+      "trigger": {},
+      "options": [
+        { "id": "seat_them", "label": "Grant them a listening chair at council", "effects": [{ "type": "add_opinion", "value": 8 }, { "type": "add_legitimacy", "value": 1 }] },
+        { "id": "wait_year", "label": "Hold them back another winter", "effects": [{ "type": "add_opinion", "value": -6 }, { "type": "add_stress", "value": -5 }] }
+      ]
+    },
+
+    {
+      "id": "ev_succession_crown_weight",
+      "pulse": "on_succession",
+      "title": "Weight of the Inherited Seal",
+      "description": "The heavy iron signet still holds the chill of the previous ruler's table as vassals wait for your first decree.",
+      "chance": 1.0,
+      "weight": 20,
+      "trigger": {},
+      "options": [
+        { "id": "confirm_charters", "label": "Confirm every existing vassal charter", "effects": [{ "type": "add_legitimacy", "value": 1 }, { "type": "add_opinion", "value": 12 }] },
+        { "id": "demand_fealty", "label": "Require kneeling oaths within the month", "effects": [{ "type": "add_dread", "value": 15 }, { "type": "add_prestige", "value": 35 }] }
+      ]
+    },
+    {
+      "id": "ev_succession_open_coffers",
+      "pulse": "on_succession",
+      "title": "Opening the Dead Lord's Chests",
+      "description": "Executors unseal oak strongboxes containing old promissory notes, half-paid stipends, and a forgotten debt.",
+      "chance": 0.90,
+      "weight": 14,
+      "trigger": {},
+      "options": [
+        { "id": "settle_debts", "label": "Honor every honest promissory note", "effects": [{ "type": "add_piety", "value": 25 }, { "type": "add_opinion", "value": 10 }] },
+        { "id": "leverage_notes", "label": "Hold the unpaid bonds as quiet leverage", "effects": [{ "type": "add_hook", "hook_id": "inherited_bond" }, { "type": "add_dread", "value": 5 }] }
+      ]
+    },
+    {
+      "id": "ev_succession_garamov_banner",
+      "pulse": "on_succession",
+      "title": "Oath of the Black Banner",
+      "description": "Two hundred sworn blades line the outer ward awaiting the new heir's first watch-word.",
+      "chance": 0.85,
+      "weight": 12,
+      "trigger": {},
+      "options": [
+        { "id": "speak_plainly", "label": "Promise fair salt, firm law, and no waste", "effects": [{ "type": "add_prestige", "value": 45 }, { "type": "add_renown", "value": 20 }] },
+        { "id": "raise_tension", "label": "Remind them that treason buys the rope", "effects": [{ "type": "add_dread", "value": 12 }, { "type": "add_stress", "value": -5 }] }
+      ]
+    },
+
+    {
+      "id": "ev_title_gain_boundary_stones",
+      "pulse": "on_title_gain",
+      "title": "Walking the New Boundary Stones",
+      "description": "Local elders meet your escort beside moss-stained cairns to point out old grazing strips and disputed timber lines.",
+      "chance": 1.0,
+      "weight": 15,
+      "trigger": {},
+      "options": [
+        { "id": "uphold_elders", "label": "Ratify the elders' ancient markers", "effects": [{ "type": "add_opinion", "value": 10 }, { "type": "add_legitimacy", "value": 1 }] },
+        { "id": "redraw_line", "label": "Claim the timber strip for the keep", "effects": [{ "type": "add_dread", "value": 8 }, { "type": "add_tyranny", "value": 5 }] }
+      ]
+    },
+    {
+      "id": "ev_title_gain_local_reeve",
+      "pulse": "on_title_gain",
+      "title": "The Former Reeve's Keys",
+      "description": "The outgoing reeve offers iron keys to the granary and a private warning about smugglers using the lower creek.",
+      "chance": 0.80,
+      "weight": 12,
+      "trigger": {},
+      "options": [
+        { "id": "retain_reeve", "label": "Keep the reeve in post for a year", "effects": [{ "type": "add_opinion", "value": 8 }, { "type": "add_hook", "hook_id": "reeve_loyalty" }] },
+        { "id": "replace_reeve", "label": "Appoint your own sworn clerk", "effects": [{ "type": "add_prestige", "value": 20 }, { "type": "add_dread", "value": 4 }] }
+      ]
+    },
+    {
+      "id": "ev_title_gain_feast_table",
+      "pulse": "on_title_gain",
+      "title": "Salt and Ale at the New Seat",
+      "description": "Minor gentry gather in the hall hoping to read your temperament from the warmth of your first table.",
+      "chance": 0.70,
+      "weight": 10,
+      "trigger": {},
+      "options": [
+        { "id": "keep_warm", "label": "Keep the hall lit late and hear petitions", "effects": [{ "type": "add_opinion", "value": 14 }, { "type": "add_prestige", "value": 25 }] },
+        { "id": "keep_brief", "label": "End the feast early and inspect the walls", "effects": [{ "type": "add_stress", "value": -5 }, { "type": "add_dread", "value": 5 }] }
+      ]
+    }
+  ]
+}
