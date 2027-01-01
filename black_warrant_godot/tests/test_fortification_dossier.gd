@@ -64,11 +64,11 @@ func test_watchworks_and_construction_controls_mutate_and_save_live_state() -> v
 	var saved_garrisons: Dictionary = saved.get("settlement_garrisons", {}) as Dictionary
 	assert_eq(int(saved_garrisons.get(KEEP_ID, -1)), old_garrison + 40, "v7 saves must carry the live Keep garrison value")
 
-	var expanded: bool = false
-	screen.connect("expanded_requested", func(on: bool) -> void: expanded = on)
+	var expanded_result: Dictionary = {"value": false}
+	screen.connect("expanded_requested", func(on: bool) -> void: expanded_result["value"] = on)
 	var expand_button: Button = screen.get("_btn_expand") as Button
 	expand_button.pressed.emit()
-	assert_true(expanded, "Dossier expansion control must request full-screen mode")
+	assert_true(bool(expanded_result["value"]), "Dossier expansion control must request full-screen mode")
 
 	assert_true(CampaignState.deserialize_state(snapshot), "The test must restore its complete campaign snapshot")
 	assert_eq(CampaignState.treasury_sm, old_treasury)
@@ -76,3 +76,19 @@ func test_watchworks_and_construction_controls_mutate_and_save_live_state() -> v
 	screen.queue_free()
 	await get_tree().process_frame
 	assert_no_new_orphans("Fortification dossier actions and save/load must leave zero orphan nodes")
+
+func test_pre_extension_v7_save_restores_authored_garrison_values() -> void:
+	var old_style_save: Dictionary = CampaignState.serialize_state()
+	old_style_save.erase("settlement_garrisons")
+	var authored_garrison: int = int(((Vault.settlements_by_id[KEEP_ID]) as Dictionary).get("garrison", 0))
+	var old_treasury: int = CampaignState.treasury_sm
+	CampaignState.treasury_sm = maxi(old_treasury, 900)
+	CampaignState.fortify_settlement(KEEP_ID)
+	assert_eq(int((Vault.settlements_by_id[KEEP_ID] as Dictionary).get("garrison", 0)), authored_garrison + 40)
+	assert_true(CampaignState.deserialize_state(old_style_save), "Older v7 snapshot must still load")
+	assert_eq(
+		int((Vault.settlements_by_id[KEEP_ID] as Dictionary).get("garrison", 0)),
+		authored_garrison,
+		"Older v7 saves without a garrison field must restore the authored location baseline"
+	)
+	CampaignState.treasury_sm = old_treasury
