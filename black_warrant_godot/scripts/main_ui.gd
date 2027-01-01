@@ -804,6 +804,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif event.keycode == KEY_ESCAPE:
 			if dev_console.visible: Events.dev_console_toggled.emit(false)
 			elif modal_backdrop.visible: _close_modal()
+			elif is_instance_valid(_active_keep_fortification_dossier) and not _keep_fortification_dossier_fullscreen: _release_keep_fortification_dossier()
 			elif duel_3d != null and duel_3d.visible: _exit_duel()
 			elif keep_hud.visible: _set_keep_mode(false)
 			elif battle_hud.visible: _exit_battle()
