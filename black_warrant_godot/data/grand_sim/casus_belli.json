@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "casusBelli": [
+    {"id": "claim", "name": "Press Claim", "costPrestige": 50, "truceDays": 1825},
+    {"id": "de_jure", "name": "De Jure Border", "costPrestige": 75, "truceDays": 1825},
+    {"id": "conquest", "name": "Frontier Conquest", "costPrestige": 100, "truceDays": 1825},
+    {"id": "subjugation", "name": "Subjugation", "costPrestige": 250, "truceDays": 1825},
+    {"id": "independence", "name": "Independence", "costPrestige": 0, "truceDays": 1825},
+    {"id": "liberty", "name": "Liberty Charter", "costPrestige": 0, "truceDays": 1825},
+    {"id": "claimant", "name": "Install Claimant", "costPrestige": 100, "truceDays": 1825},
+    {"id": "holy_war", "name": "Creed War", "costPrestige": 150, "truceDays": 1825},
+    {"id": "excommunication", "name": "Cast-Out War", "costPrestige": 50, "truceDays": 1825},
+    {"id": "vendetta", "name": "House Vendetta", "costPrestige": 100, "truceDays": 1825},
+    {"id": "electoral_supremacy", "name": "Electoral Supremacy", "costPrestige": 300, "truceDays": 1825}
+  ]
+}

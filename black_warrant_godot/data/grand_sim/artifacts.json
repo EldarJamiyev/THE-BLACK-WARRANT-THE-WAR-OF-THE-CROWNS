@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "artifacts": [
+    {"id": "black_warrant_blade", "name": "Blackthorne Longsword", "slot": "weapon", "quality": "masterwork", "durability": 100, "mods": {"prowess": 4}},
+    {"id": "warden_brigandine", "name": "Northern Brigandine", "slot": "armor", "quality": "fine", "durability": 100, "mods": {"prowess": 2}},
+    {"id": "iron_circlet", "name": "Iron Circlet of the March", "slot": "crown", "quality": "fine", "durability": 100, "mods": {"diplomacy": 1, "legitimacy": 1}},
+    {"id": "garamov_seal", "name": "Garamov Signet Ring", "slot": "regalia", "quality": "renowned", "durability": 100, "mods": {"stewardship": 2, "prestige_mult": 0.05}},
+    {"id": "chronicle_of_watches", "name": "Chronicle of the Thirty-One Watches", "slot": "book", "quality": "renowned", "durability": 100, "mods": {"learning": 3}},
+    {"id": "black_banner_standard", "name": "The Black Banner", "slot": "banner", "quality": "illustrious", "durability": 100, "mods": {"martial": 3, "knight_eff": 0.1}}
+  ]
+}

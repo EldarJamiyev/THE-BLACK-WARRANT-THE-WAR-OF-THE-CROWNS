@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "epidemics": [
+    {"id": "winter_cough", "name": "Frost Cough", "spreadRate": 0.35, "severity": 1, "mortality": 0.02},
+    {"id": "marsh_fever", "name": "Greywater Fever", "spreadRate": 0.4, "severity": 2, "mortality": 0.05},
+    {"id": "camp_dysentery", "name": "Camp Flux", "spreadRate": 0.45, "severity": 2, "mortality": 0.06},
+    {"id": "red_rash", "name": "Scarlet Pox", "spreadRate": 0.5, "severity": 3, "mortality": 0.1},
+    {"id": "pale_blight", "name": "The Pale Blight", "spreadRate": 0.65, "severity": 4, "mortality": 0.2}
+  ]
+}
