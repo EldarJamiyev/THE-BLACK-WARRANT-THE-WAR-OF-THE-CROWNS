@@ -1219,7 +1219,7 @@ func _northern_frontier_status(state: Dictionary) -> String:
 		int(state.get("herd_protection", 0)),
 		int(state.get("iron_accountability", 0)),
 		int(state.get("war_pressure", 0))
-	]
+	] + " · Whiteback condition %d/100 · %s" % [int(state.get("whiteback_condition", 70)), str(state.get("migration_phase", "unreported"))]
 
 
 func _format_landmark_campaign_context(entry: Dictionary) -> String:
