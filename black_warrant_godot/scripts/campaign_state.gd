@@ -230,8 +230,8 @@ func _init_strategy_state() -> void:
 	if party_manager.parties.is_empty():
 		party_manager.initialize_default_parties(Vault.settlements_by_id, Vault.routes)
 	if party_troops.is_empty():
-		party_troops = TroopTreeData.create_default_black_banner_roster()
-		black_banner_active = TroopTreeData.get_total_troop_count(party_troops)
+		party_troops = TroopTreeDB.create_default_black_banner_roster()
+		black_banner_active = TroopTreeDB.get_total_troop_count(party_troops)
 	if party_prisoners.is_empty():
 		party_prisoners = [{ "id": "ashen_conscript", "name": "Ashen Border Raider", "count": 3, "ransom_sm": 75 }]
 	_apply_four_ledgers_route_flow()

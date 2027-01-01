@@ -55,7 +55,7 @@ func test_tactical_formation_slot_geometry() -> void:
 	assert_lt(s0.distance_to(s1), l0.distance_to(l1), "Shieldwall spacing must be tighter than Loose formation")
 
 func test_party_troop_promotion_prisoners_and_save_v4() -> void:
-	CampaignState.party_troops = TroopTreeData.create_default_black_banner_roster()
+	CampaignState.party_troops = TroopTreeDB.create_default_black_banner_roster()
 	CampaignState.party_prisoners = [{ "id": "ashen_conscript", "name": "Ashen Raider", "count": 4, "ransom_sm": 75 }]
 	var pre_halbs: int = 0
 	for r: Dictionary in CampaignState.party_troops:

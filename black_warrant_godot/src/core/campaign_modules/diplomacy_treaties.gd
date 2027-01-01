@@ -10,11 +10,11 @@ static func compute_march_grain_cost(distance_km: int, is_winter: bool, academy_
 
 static func compute_daily_party_wages(cs: Node) -> int:
 	if (cs.party_troops as Array).is_empty():
-		cs.party_troops = TroopTreeData.create_default_black_banner_roster()
-	return TroopTreeData.compute_daily_wages(cs.party_troops)
+		cs.party_troops = TroopTreeDB.create_default_black_banner_roster()
+	return TroopTreeDB.compute_daily_wages(cs.party_troops)
 
 static func compute_party_speed_breakdown(cs: Node) -> Dictionary:
-	var cav_r: float = TroopTreeData.compute_cavalry_ratio(cs.party_troops)
+	var cav_r: float = TroopTreeDB.compute_cavalry_ratio(cs.party_troops)
 	var base_kmh: float = 4.8
 	var cav_bonus: float = cav_r * 2.4
 	var winter_pen: float = -1.1 if bool(cs.is_winter) else 0.0

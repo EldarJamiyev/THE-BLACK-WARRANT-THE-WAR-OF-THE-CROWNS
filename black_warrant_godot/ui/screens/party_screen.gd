@@ -26,7 +26,7 @@ func refresh() -> void:
 	# 1. Top 4 Dark-Slate Summary Stat Cards
 	var spd: Dictionary = CampaignState.compute_party_speed_breakdown()
 	var daily_wages: int = CampaignState.compute_daily_party_wages()
-	var total_men: int = TroopTreeData.get_total_troop_count(CampaignState.party_troops)
+	var total_men: int = TroopTreeDB.get_total_troop_count(CampaignState.party_troops)
 	var total_pris: int = 0
 	for p: Variant in CampaignState.party_prisoners:
 		if p is Dictionary:
@@ -107,8 +107,8 @@ func refresh() -> void:
 		if cnt <= 0:
 			continue
 		var ready_up: int = int(row.get("ready_upgrade", 0))
-		var tdef: Dictionary = TroopTreeData.get_def(tid)
-		if not TroopTreeData.TROOP_DEFS.has(tid):
+		var tdef: Dictionary = TroopTreeDB.get_def(tid)
+		if not TroopTreeDB.TROOP_DEFS.has(tid):
 			var db_def: Dictionary = TroopTreeDB.get_troop(tid)
 			if str(db_def.get("id", "")) == tid:
 				tdef = db_def
@@ -154,7 +154,7 @@ func refresh() -> void:
 		if ready_up > 0 and not upgrades.is_empty():
 			for up_v: Variant in upgrades:
 				var up_id: String = str(up_v)
-				var up_def: Dictionary = TroopTreeData.get_def(up_id)
+				var up_def: Dictionary = TroopTreeDB.get_def(up_id)
 				var b_up := Button.new()
 				b_up.text = "Promote → %s" % str(up_def.get("name", up_id)).split(" ")[-1]
 				b_up.custom_minimum_size = Vector2(166, 36)

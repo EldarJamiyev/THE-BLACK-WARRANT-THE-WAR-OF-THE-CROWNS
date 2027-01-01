@@ -106,7 +106,11 @@ func test_hollow_crown_and_local_authorities_keep_their_bounded_status() -> void
 	assert_true(local_ids.has("dragomir_vukovic"))
 
 func test_existing_realm_almanac_exposes_governance_without_campaign_state_or_save_changes() -> void:
-	var panel_source: String = FileAccess.get_file_as_string("res://ui/screens/domain_crowns_panel.gd")
+	var panel_source: String = (
+		FileAccess.get_file_as_string("res://ui/screens/domain_crowns_panel.gd")
+		+ "\n" + FileAccess.get_file_as_string("res://ui/screens/domain_panel_modules/crowns_almanac_builder.gd")
+		+ "\n" + FileAccess.get_file_as_string("res://ui/screens/domain_panel_modules/atlas_registers_builder.gd")
+	)
 	assert_true(panel_source.contains("GOVERNANCE & SOCIAL CONTROL"))
 	assert_true(panel_source.contains("_find_governance_profile"))
 	assert_true(panel_source.contains("CONSTITUENCY LENSES"))

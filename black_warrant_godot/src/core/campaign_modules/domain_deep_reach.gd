@@ -85,7 +85,7 @@ static func fund_deep_reach_survey(cs: Node, stratum_idx: int) -> void:
 
 static func promote_troop(cs: Node, from_id: String, to_id: String, qty: int = 1) -> bool:
 	if (cs.party_troops as Array).is_empty():
-		cs.party_troops = TroopTreeData.create_default_black_banner_roster()
+		cs.party_troops = TroopTreeDB.create_default_black_banner_roster()
 	var n: int = maxi(1, qty)
 	var src_row: Dictionary = {}
 	for r: Dictionary in (cs.party_troops as Array):
@@ -109,8 +109,8 @@ static func promote_troop(cs: Node, from_id: String, to_id: String, qty: int = 1
 			break
 	if not found_dst:
 		cs.party_troops.append({ "id": to_id, "count": actual, "xp": 0, "ready_upgrade": 0 })
-	cs.black_banner_active = TroopTreeData.get_total_troop_count(cs.party_troops)
-	var dst_name: String = str(TroopTreeData.get_def(to_id).get("name", to_id))
+	cs.black_banner_active = TroopTreeDB.get_total_troop_count(cs.party_troops)
+	var dst_name: String = str(TroopTreeDB.get_def(to_id).get("name", to_id))
 	cs.add_chronicle("Promoted %d warrior(s) to %s." % [actual, dst_name])
 	AudioManager.play_sfx("wax-seal")
 	cs.state_changed.emit()
@@ -124,7 +124,7 @@ static func recruit_prisoner(cs: Node, prisoner_id: String) -> bool:
 			pr["count"] = int(pr.get("count", 0)) - 1
 			if int(pr["count"]) <= 0:
 				prisoners.remove_at(i)
-			var dst_id: String = prisoner_id if TroopTreeData.TROOP_DEFS.has(prisoner_id) else "garamov_levy"
+			var dst_id: String = prisoner_id if TroopTreeDB.TROOP_DEFS.has(prisoner_id) else "garamov_levy"
 			var merged: bool = false
 			for r: Dictionary in (cs.party_troops as Array):
 				if str(r.get("id", "")) == dst_id:
@@ -133,7 +133,7 @@ static func recruit_prisoner(cs: Node, prisoner_id: String) -> bool:
 					break
 			if not merged:
 				cs.party_troops.append({ "id": dst_id, "count": 1, "xp": 0, "ready_upgrade": 0 })
-			cs.black_banner_active = TroopTreeData.get_total_troop_count(cs.party_troops)
+			cs.black_banner_active = TroopTreeDB.get_total_troop_count(cs.party_troops)
 			cs.party_morale = maxi(50, int(cs.party_morale) - 1)
 			cs.add_chronicle("Recruited 1 sworn captive into the Black Banner roster.")
 			cs.state_changed.emit()
@@ -157,7 +157,7 @@ static func ransom_prisoner(cs: Node, prisoner_id: String) -> int:
 
 static func apply_battle_outcome(cs: Node, victory: bool, enemy_name: String, friendly_losses: int, enemy_losses: int) -> void:
 	if (cs.party_troops as Array).is_empty():
-		cs.party_troops = TroopTreeData.create_default_black_banner_roster()
+		cs.party_troops = TroopTreeDB.create_default_black_banner_roster()
 	var rem_loss: int = maxi(0, friendly_losses)
 	for r: Dictionary in (cs.party_troops as Array):
 		if rem_loss <= 0:
@@ -168,7 +168,7 @@ static func apply_battle_outcome(cs: Node, victory: bool, enemy_name: String, fr
 			r["count"] = c - take
 			r["ready_upgrade"] = mini(int(r.get("ready_upgrade", 0)), int(r["count"]))
 			rem_loss -= take
-	cs.black_banner_active = maxi(40, TroopTreeData.get_total_troop_count(cs.party_troops))
+	cs.black_banner_active = maxi(40, TroopTreeDB.get_total_troop_count(cs.party_troops))
 	var loot_sm: int = 0
 	var xp_gained: int = 0
 	var pris_cap: int = 0
@@ -180,7 +180,7 @@ static func apply_battle_outcome(cs: Node, victory: bool, enemy_name: String, fr
 		cs.treasury_sm += loot_sm
 		cs.party_morale = mini(100, int(cs.party_morale) + 3)
 		for r2: Dictionary in (cs.party_troops as Array):
-			var tdef: Dictionary = TroopTreeData.get_def(str(r2.get("id", "")))
+			var tdef: Dictionary = TroopTreeDB.get_def(str(r2.get("id", "")))
 			var ups: Array = tdef.get("upgrades", []) as Array
 			if not ups.is_empty() and int(r2.get("count", 0)) > 0:
 				var add_r: int = mini(2, int(r2.get("count", 0)) - int(r2.get("ready_upgrade", 0)))

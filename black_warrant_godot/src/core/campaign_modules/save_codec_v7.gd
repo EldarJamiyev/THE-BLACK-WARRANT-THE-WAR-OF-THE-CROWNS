@@ -218,7 +218,7 @@ static func _apply_v3_and_v4_fields(cs: Node, parsed: Dictionary, ver: int) -> v
 				if pv is Dictionary:
 					cs.party_prisoners.append((pv as Dictionary).duplicate(true))
 	else:
-		cs.party_troops = TroopTreeData.create_default_black_banner_roster()
+		cs.party_troops = TroopTreeDB.create_default_black_banner_roster()
 		cs.party_prisoners.assign([{ "id": "ashen_conscript", "name": "Ashen Border Raider", "count": 3, "ransom_sm": 75 }])
 
 static func _apply_subsystems_and_parties(cs: Node, parsed: Dictionary) -> void:
