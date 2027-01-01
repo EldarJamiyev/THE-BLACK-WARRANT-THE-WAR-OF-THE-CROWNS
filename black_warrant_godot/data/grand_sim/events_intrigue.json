@@ -1,0 +1,209 @@
+{
+  "schema_rev": 1,
+  "events": [
+    {
+      "id": "int_sealed_courier_copy",
+      "pulse": "on_monthly",
+      "title": "The Creased Courier Copy",
+      "body": "A watch clerk brings two wax-sealed reports whose ink marks suggest they passed through the same saddlebag.",
+      "trigger": { "gte": { "key": "campaign_day", "value": 2 } },
+      "weight": 10,
+      "effects": [
+        { "type": "discover_secret", "secret_id": "forbidden_correspondence_copy" },
+        { "type": "add_prestige", "value": 15 }
+      ]
+    },
+    {
+      "id": "int_bribed_steward_account",
+      "pulse": "on_monthly",
+      "title": "The Altered Tally Stick",
+      "body": "A cellar tally shows notches carved by a fresh blade. The steward offers silence for your discretion.",
+      "trigger": { "all_of": [ { "gte": { "key": "campaign_day", "value": 3 } }, { "not": { "at_war": true } } ] },
+      "weight": 8,
+      "effects": [
+        { "type": "add_hook", "hook_id": "steward_blackmail" },
+        { "type": "add_dread", "value": 4 }
+      ]
+    },
+    {
+      "id": "int_double_guards_drill",
+      "pulse": "on_daily",
+      "title": "Night Watch Doubled",
+      "body": "Sentries shift lantern posts around the inner stair, tightening corridor access after dusk.",
+      "trigger": { "gte": { "key": "campaign_day", "value": 1 } },
+      "weight": 6,
+      "effects": [
+        { "type": "add_stress", "value": -4 },
+        { "type": "add_dread", "value": 2 }
+      ]
+    },
+    {
+      "id": "int_intercepted_cipher",
+      "pulse": "on_monthly",
+      "title": "Intercepted Postbag Cipher",
+      "body": "Frontier riders bring a damp leather satchel carrying ciphered notes bound for a rival seat.",
+      "trigger": { "gte": { "key": "campaign_day", "value": 5 } },
+      "weight": 9,
+      "effects": [
+        { "type": "discover_secret", "secret_id": "ciphered_letter" },
+        { "type": "add_opinion", "value": -5 }
+      ]
+    },
+    {
+      "id": "int_fabricate_hook_forged",
+      "pulse": "on_scheme_complete",
+      "title": "A Useful Flaw in the Ledger",
+      "body": "Your clerk isolates a mismatched seal impression that will give pause before any council vote.",
+      "trigger": { "gte": { "key": "campaign_day", "value": 1 } },
+      "weight": 10,
+      "effects": [
+        { "type": "add_hook", "hook_id": "forged_seal_hook" },
+        { "type": "add_stress", "value": 8 }
+      ]
+    },
+    {
+      "id": "int_oathbreaking_rumor",
+      "pulse": "on_monthly",
+      "title": "Whispers of a Broken Truce",
+      "body": "A tavern witness swears a sworn captain met a rival bannerman outside the frontier markers.",
+      "trigger": { "gte": { "key": "campaign_day", "value": 4 } },
+      "weight": 7,
+      "effects": [
+        { "type": "discover_secret", "secret_id": "oathbreaking_witness" },
+        { "type": "add_stress", "value": 6 }
+      ]
+    },
+    {
+      "id": "int_embezzlement_trail",
+      "pulse": "on_monthly",
+      "title": "Missing Toll Silver",
+      "body": "Bridge receipts from the northern ford come up light by two hammered pouches.",
+      "trigger": { "gte": { "key": "campaign_day", "value": 6 } },
+      "weight": 8,
+      "effects": [
+        { "type": "discover_secret", "secret_id": "embezzled_toll_silver" },
+        { "type": "add_tyranny", "value": 0 }
+      ]
+    },
+    {
+      "id": "int_agent_demands_coin",
+      "pulse": "on_daily",
+      "title": "An Accomplice's Price",
+      "body": "An informant demands a quiet favor in return for keeping the postern latch unbolted.",
+      "trigger": { "stress_gte": 0 },
+      "weight": 5,
+      "effects": [
+        { "type": "add_stress", "value": 10 },
+        { "type": "add_opinion", "value": -4 }
+      ]
+    },
+    {
+      "id": "int_redoubled_watch_success",
+      "pulse": "on_monthly",
+      "title": "Watchmen Spot a Shadow",
+      "body": "Alert wardens turn back an unannounced courier carrying false seal wax beneath the gatehouse.",
+      "trigger": { "gte": { "key": "campaign_day", "value": 2 } },
+      "weight": 8,
+      "effects": [
+        { "type": "add_dread", "value": 3 },
+        { "type": "add_prestige", "value": 10 }
+      ]
+    },
+    {
+      "id": "int_blackmail_leveraged",
+      "pulse": "on_scheme_complete",
+      "title": "Quiet Compliance",
+      "body": "Faced with the dated parchment, the target concedes the requested council delay without a raised voice.",
+      "trigger": { "has_hook": "steward_blackmail" },
+      "weight": 9,
+      "effects": [
+        { "type": "add_opinion", "value": -12 },
+        { "type": "add_prestige", "value": 25 }
+      ]
+    },
+    {
+      "id": "int_elector_whispered_pact",
+      "pulse": "on_monthly",
+      "title": "Fireside Bargaining",
+      "body": "An Elector's envoy invites a private conversation away from the scribe's table.",
+      "trigger": { "gte": { "key": "campaign_day", "value": 7 } },
+      "weight": 9,
+      "effects": [
+        { "type": "add_opinion", "value": 8 },
+        { "type": "add_prestige", "value": 20 }
+      ]
+    },
+    {
+      "id": "int_slander_backlash",
+      "pulse": "on_scheme_complete",
+      "title": "Ink Turns Bitter",
+      "body": "A circulated lampoon draws scorn toward the hall that penned it rather than the rival it mocked.",
+      "trigger": { "gte": { "key": "campaign_day", "value": 3 } },
+      "weight": 6,
+      "effects": [
+        { "type": "add_stress", "value": 12 },
+        { "type": "add_legitimacy", "value": 0 }
+      ]
+    },
+    {
+      "id": "int_disputed_heritage_scroll",
+      "pulse": "on_yearly",
+      "title": "The Torn Parish Roll",
+      "body": "A yellowed baptismal leaf surfaces in an abbey chest, missing its final witness mark.",
+      "trigger": { "gte": { "key": "campaign_day", "value": 30 } },
+      "weight": 7,
+      "effects": [
+        { "type": "discover_secret", "secret_id": "disputed_heritage_leaf" },
+        { "type": "add_piety", "value": -5 }
+      ]
+    },
+    {
+      "id": "int_sabotage_grain_store",
+      "pulse": "on_scheme_complete",
+      "title": "Dampness in the Cellar",
+      "body": "Water seeped through an uncaulked flagstone near a garrison storehouse, spoiling dry rations.",
+      "trigger": { "gte": { "key": "campaign_day", "value": 4 } },
+      "weight": 6,
+      "effects": [
+        { "type": "add_dread", "value": 5 },
+        { "type": "add_stress", "value": 9 }
+      ]
+    },
+    {
+      "id": "int_sway_tea_parley",
+      "pulse": "on_monthly",
+      "title": "A Measured Parley",
+      "body": "Shared spiced wine and careful praise soften an old grievance over toll rights.",
+      "trigger": { "not": { "at_war": true } },
+      "weight": 10,
+      "effects": [
+        { "type": "add_opinion", "value": 12 },
+        { "type": "add_stress", "value": -6 }
+      ]
+    },
+    {
+      "id": "int_release_hook_favor",
+      "pulse": "on_scheme_complete",
+      "title": "Debt of Mercy",
+      "body": "A pardoned courier swears a quiet debt of gratitude to repay when the winter roads reopen.",
+      "trigger": { "gte": { "key": "campaign_day", "value": 2 } },
+      "weight": 7,
+      "effects": [
+        { "type": "add_hook", "hook_id": "release_favor_hook" },
+        { "type": "add_piety", "value": 10 }
+      ]
+    },
+    {
+      "id": "int_heresy_pamphlet",
+      "pulse": "on_monthly",
+      "title": "Unstamped Sanctuary Tract",
+      "body": "An anonymous pamphlet questioning a northern tithe circulates inside the outer market yard.",
+      "trigger": { "gte": { "key": "campaign_day", "value": 8 } },
+      "weight": 6,
+      "effects": [
+        { "type": "discover_secret", "secret_id": "heresy_tract" },
+        { "type": "add_tyranny", "value": 2 }
+      ]
+    }
+  ]
+}

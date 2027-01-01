@@ -1,0 +1,149 @@
+{
+  "schema_rev": 1,
+  "schemes": [
+    {
+      "id": "murder",
+      "category": "hostile",
+      "base_power": 22,
+      "base_secrecy": 58,
+      "duration_phases": 8,
+      "hostile": true,
+      "outcomes": { "success": "target_slain", "failure": "attempt_foiled", "discovered": "murder_plot_exposed" }
+    },
+    {
+      "id": "abduct",
+      "category": "hostile",
+      "base_power": 20,
+      "base_secrecy": 54,
+      "duration_phases": 7,
+      "hostile": true,
+      "outcomes": { "success": "target_captured", "failure": "abduction_foiled", "discovered": "abduction_plot_exposed" }
+    },
+    {
+      "id": "fabricate_hook",
+      "category": "hostile",
+      "base_power": 28,
+      "base_secrecy": 64,
+      "duration_phases": 5,
+      "hostile": true,
+      "outcomes": { "success": "hook_forged", "failure": "forgery_exposed", "discovered": "fabricator_caught" }
+    },
+    {
+      "id": "claim_throne",
+      "category": "hostile",
+      "base_power": 18,
+      "base_secrecy": 50,
+      "duration_phases": 10,
+      "hostile": true,
+      "outcomes": { "success": "claim_pressed", "failure": "petition_rejected", "discovered": "usurpation_revealed" }
+    },
+    {
+      "id": "steal_artifact",
+      "category": "hostile",
+      "base_power": 24,
+      "base_secrecy": 62,
+      "duration_phases": 6,
+      "hostile": true,
+      "outcomes": { "success": "artifact_stolen", "failure": "vault_held", "discovered": "burglar_caught" }
+    },
+    {
+      "id": "sabotage_garrison",
+      "category": "hostile",
+      "base_power": 26,
+      "base_secrecy": 56,
+      "duration_phases": 5,
+      "hostile": true,
+      "outcomes": { "success": "garrison_weakened", "failure": "stores_secured", "discovered": "saboteur_caught" }
+    },
+    {
+      "id": "sow_dissent",
+      "category": "hostile",
+      "base_power": 30,
+      "base_secrecy": 66,
+      "duration_phases": 6,
+      "hostile": true,
+      "outcomes": { "success": "vassals_estranged", "failure": "whispers_dismissed", "discovered": "agitator_exposed" }
+    },
+    {
+      "id": "sway",
+      "category": "personal",
+      "base_power": 42,
+      "base_secrecy": 90,
+      "duration_phases": 4,
+      "hostile": false,
+      "outcomes": { "success": "opinion_improved", "failure": "courtesy_declined", "discovered": "sway_noticed" }
+    },
+    {
+      "id": "befriend",
+      "category": "personal",
+      "base_power": 34,
+      "base_secrecy": 88,
+      "duration_phases": 5,
+      "hostile": false,
+      "outcomes": { "success": "bond_friend_formed", "failure": "bond_deferred", "discovered": "overture_noted" }
+    },
+    {
+      "id": "romance",
+      "category": "personal",
+      "base_power": 30,
+      "base_secrecy": 82,
+      "duration_phases": 6,
+      "hostile": false,
+      "outcomes": { "success": "bond_soulmate_formed", "failure": "courtship_cooled", "discovered": "courtship_rumored" }
+    },
+    {
+      "id": "seduce",
+      "category": "personal",
+      "base_power": 32,
+      "base_secrecy": 72,
+      "duration_phases": 5,
+      "hostile": false,
+      "outcomes": { "success": "bond_lover_formed", "failure": "advances_rebuffed", "discovered": "affair_whispered" }
+    },
+    {
+      "id": "learn_language",
+      "category": "personal",
+      "base_power": 38,
+      "base_secrecy": 95,
+      "duration_phases": 6,
+      "hostile": false,
+      "outcomes": { "success": "tongue_mastered", "failure": "study_delayed", "discovered": "tutor_noted" }
+    },
+    {
+      "id": "elope",
+      "category": "personal",
+      "base_power": 24,
+      "base_secrecy": 60,
+      "duration_phases": 5,
+      "hostile": false,
+      "outcomes": { "success": "elopement_completed", "failure": "flight_halted", "discovered": "flight_exposed" }
+    },
+    {
+      "id": "influence_elector",
+      "category": "political",
+      "base_power": 28,
+      "base_secrecy": 68,
+      "duration_phases": 6,
+      "hostile": false,
+      "outcomes": { "success": "elector_swayed", "failure": "elector_unmoved", "discovered": "lobbying_exposed" }
+    },
+    {
+      "id": "slander_rival",
+      "category": "political",
+      "base_power": 27,
+      "base_secrecy": 60,
+      "duration_phases": 5,
+      "hostile": true,
+      "outcomes": { "success": "rival_discredited", "failure": "rumor_backfired", "discovered": "slanderer_named" }
+    },
+    {
+      "id": "promote_candidate",
+      "category": "political",
+      "base_power": 32,
+      "base_secrecy": 76,
+      "duration_phases": 5,
+      "hostile": false,
+      "outcomes": { "success": "candidate_elevated", "failure": "nomination_stalled", "discovered": "patronage_noted" }
+    }
+  ]
+}
