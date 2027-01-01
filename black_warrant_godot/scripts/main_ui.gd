@@ -698,6 +698,10 @@ func _on_nav_selected(tab_id: String) -> void:
 func _open_modal(title_text: String, sub_text: String, content: Control, compact: bool = false) -> void:
 	if is_instance_valid(_active_keep_fortification_dossier) and content != _active_keep_fortification_dossier:
 		_release_keep_fortification_dossier()
+	if is_instance_valid(_active_council_drawer):
+		_release_council_drawer()
+	if is_instance_valid(_active_docked_workspace) and content != _active_docked_content:
+		_release_docked_workspace()
 	if toast != null: toast.dismiss_immediately()
 	if campaign_hud != null: campaign_hud.clear_all_rail_tooltips()
 	if keep_3d != null and keep_3d.eldar != null: keep_3d.eldar.set_keep_mouse_captured(false)
@@ -728,6 +732,12 @@ func _open_modal(title_text: String, sub_text: String, content: Control, compact
 	_sync_world_labels_visibility()
 
 func _close_modal() -> void:
+	if ui_state_machine != null:
+		match ui_state_machine.current_state:
+			"event": ui_state_machine.resolve_event()
+			"confirm": ui_state_machine.cancel_confirmation()
+			"loading": return
+			_: ui_state_machine.reset()
 	if _keep_fortification_dossier_fullscreen:
 		_release_keep_fortification_dossier()
 	modal_backdrop.visible = false
@@ -739,9 +749,13 @@ func _close_modal() -> void:
 	_sync_world_labels_visibility()
 
 func _open_party_screen() -> void:
+	_set_ui_state("realm", "party_retinue", {}, true)
 	_open_modal("THE BLACK BANNER · PARTY & PRISONERS", "8-CULTURE TROOP TREES · XP PROMOTIONS · WAGES · CAPTIVES [P]", PartyScreen.new())
 
 func _open_court_screen(focus_char_id: String) -> void:
+	_release_council_drawer()
+	var target_state: String = "character" if not focus_char_id.is_empty() else "council"
+	_set_ui_state(target_state, "royal_court", {"character_id": focus_char_id}, true)
 	var scr: RoyalCourtScreen = COURT_SCN.instantiate() as RoyalCourtScreen
 	scr.initial_focus_id = focus_char_id
 	scr.dossier_book_requested.connect(_open_dossier_book_screen)
@@ -749,6 +763,7 @@ func _open_court_screen(focus_char_id: String) -> void:
 	_active_court_screen = scr
 
 func _open_dossier_book_screen(ch: Dictionary, back_context: Dictionary = {}) -> void:
+	_set_ui_state("character", "illuminated_character_dossier", {"character_id": str(ch.get("id", ""))}, true)
 	if bool(ch.get("hiddenUntilEvidence", false)) and not bool(CampaignState.six_character_cycle.get("warden_identity_known", false)):
 		return
 	var context_copy: Dictionary = back_context.duplicate(true)
@@ -797,12 +812,14 @@ func _open_elector_character_dossier_by_id(character_id: String) -> void:
 	if not ch.is_empty(): _open_dossier_book_screen(ch, {"kind": "domain", "show_crowns": true})
 
 func _open_archive_screen() -> void:
+	_set_ui_state("realm", "sovereign_archive", {}, true)
 	var scr: SovereignArchiveScreen = ARCHIVE_SCN.instantiate() as SovereignArchiveScreen
 	scr.locate_settlement_requested.connect(_focus_settlement_from_modal)
 	scr.open_character_requested.connect(_open_archive_character_dossier_by_id)
 	_open_modal("THE GRAND ARCHIVE", "%d CANONICAL RECORDS · BLACKTHORNE ROYAL ARCHIVE & CHRONICLE" % Vault.story_cards.size(), scr)
 
 func _open_domain_screen(show_crowns: bool) -> void:
+	_set_ui_state("realm", "foreign_crowns" if show_crowns else "domain_deep_reach", {}, true)
 	var scr: DomainCrownsPanel = DOMAIN_SCN.instantiate() as DomainCrownsPanel
 	scr.open_character_requested.connect(_open_elector_character_dossier_by_id)
 	scr.locate_settlement_requested.connect(_focus_settlement_from_modal)
@@ -817,6 +834,10 @@ func _open_domain_screen(show_crowns: bool) -> void:
 func _open_keep_fortification_dossier(expanded: bool) -> void:
 	if not Vault.settlements_by_id.has("blackthorne_keep"):
 		return
+	if get_viewport_rect().size.x < 1440.0:
+		_release_council_drawer()
+	_release_docked_workspace()
+	_set_ui_state("realm", "fortification_dossier", {}, false, true)
 	if _keep_fortification_dossier_fullscreen:
 		_close_modal()
 	else:
@@ -842,8 +863,8 @@ func _open_keep_fortification_dossier(expanded: bool) -> void:
 		dossier.anchor_right = 0.0
 		dossier.anchor_top = 0.0
 		dossier.anchor_bottom = 1.0
-		dossier.offset_left = 18.0
-		dossier.offset_right = 518.0
+		dossier.offset_left = 106.0
+		dossier.offset_right = 606.0
 		dossier.offset_top = 82.0
 		dossier.offset_bottom = -18.0
 		dossier.z_index = 220
@@ -861,6 +882,7 @@ func _on_keep_dossier_close_requested() -> void:
 		_close_modal()
 	else:
 		_release_keep_fortification_dossier()
+		if ui_state_machine != null: ui_state_machine.reset()
 
 func _on_keep_dossier_expansion_requested(expanded: bool) -> void:
 	if _keep_fortification_dossier_fullscreen:
@@ -870,6 +892,7 @@ func _on_keep_dossier_expansion_requested(expanded: bool) -> void:
 	_open_keep_fortification_dossier(expanded)
 
 func _open_settings_screen() -> void:
+	_set_ui_state("realm", "settings", {}, true)
 	var scr: SettingsScreen = SETTINGS_SCN.instantiate() as SettingsScreen
 	scr.saved_and_closed.connect(_close_modal)
 	_open_modal("GAME & ACCESSIBILITY", "GODOT 4.8 VULKAN FORWARD+ · AUDIO BUSES · CONTROLS", scr)
@@ -1161,34 +1184,68 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and campaign_hud != null and campaign_hud.visible:
 		campaign_hud.clear_all_rail_tooltips()
 	if event is InputEventKey and event.pressed:
-		if event.keycode == KEY_QUOTELEFT: Events.dev_console_toggled.emit(not dev_console.visible)
-		elif event.keycode == KEY_F12: Events.telemetry_toggled.emit(not telemetry_overlay.visible)
+		if event.keycode == KEY_QUOTELEFT:
+			Events.dev_console_toggled.emit(not dev_console.visible)
+		elif event.keycode == KEY_F12:
+			Events.telemetry_toggled.emit(not telemetry_overlay.visible)
+		elif event.keycode == KEY_F9 and campaign_hud.visible:
+			ui_state_tester.visible = not ui_state_tester.visible
+			if ui_state_tester.visible: ui_state_tester.grab_focus()
 		elif event.keycode == KEY_ESCAPE:
-			if dev_console.visible: Events.dev_console_toggled.emit(false)
-			elif modal_backdrop.visible: _close_modal()
-			elif is_instance_valid(_active_keep_fortification_dossier) and not _keep_fortification_dossier_fullscreen: _release_keep_fortification_dossier()
-			elif duel_3d != null and duel_3d.visible: _exit_duel()
-			elif keep_hud.visible: _set_keep_mode(false)
-			elif battle_hud.visible: _exit_battle()
-			elif settlement_inspector.visible: settlement_inspector.visible = false
-		elif event.keycode == KEY_K and (campaign_hud.visible or keep_hud.visible) and not modal_backdrop.visible: _set_keep_mode(not keep_hud.visible)
-		elif event.keycode == KEY_C and campaign_hud.visible and not modal_backdrop.visible: _open_court_screen("")
-		elif event.keycode == KEY_P and campaign_hud.visible and not modal_backdrop.visible: _open_party_screen()
-		elif event.keycode == KEY_M and campaign_hud.visible and not modal_backdrop.visible: _open_archive_screen()
-		elif event.keycode == KEY_HOME and campaign_hud.visible: world_3d.focus_settlement("blackthorne_keep", false)
+			if dev_console.visible:
+				Events.dev_console_toggled.emit(false)
+			elif ui_state_tester.visible:
+				ui_state_tester.visible = false
+			elif ui_state_machine != null and not ui_state_machine.can_escape():
+				get_viewport().set_input_as_handled()
+			elif modal_backdrop.visible:
+				_close_modal()
+			elif is_instance_valid(_active_keep_fortification_dossier) and not _keep_fortification_dossier_fullscreen:
+				_release_keep_fortification_dossier()
+				if ui_state_machine != null: ui_state_machine.reset()
+			elif is_instance_valid(_active_council_drawer):
+				_close_council_drawer()
+			elif is_instance_valid(_active_docked_workspace):
+				_close_docked_workspace()
+			elif duel_3d != null and duel_3d.visible:
+				_exit_duel()
+			elif keep_hud.visible:
+				_set_keep_mode(false)
+			elif battle_hud.visible:
+				_exit_battle()
+			elif settlement_inspector.visible:
+				settlement_inspector.visible = false
+		elif event.keycode == KEY_K and (campaign_hud.visible or keep_hud.visible) and not modal_backdrop.visible:
+			_set_keep_mode(not keep_hud.visible)
+		elif event.keycode == KEY_C and campaign_hud.visible and not modal_backdrop.visible:
+			_open_council_drawer()
+		elif event.keycode == KEY_P and campaign_hud.visible and not modal_backdrop.visible:
+			_open_party_screen()
+		elif event.keycode == KEY_M and campaign_hud.visible and not modal_backdrop.visible:
+			_open_archive_screen()
+		elif event.keycode == KEY_HOME and campaign_hud.visible:
+			world_3d.focus_settlement("blackthorne_keep", false)
 		elif event.keycode == KEY_F5 and campaign_hud.visible:
 			if CampaignState.save_campaign(): toast.show_message("Sovereign Chronicle sealed and saved.")
-		elif event.keycode == KEY_SPACE and campaign_hud.visible:
+		elif event.keycode == KEY_SPACE and campaign_hud.visible and not modal_backdrop.visible:
 			CampaignState.set_speed(0 if CampaignState.speed > 0 else 1)
+		elif event.keycode == KEY_1 and campaign_hud.visible and not modal_backdrop.visible:
+			CampaignState.set_speed(1)
+		elif event.keycode == KEY_2 and campaign_hud.visible and not modal_backdrop.visible:
+			CampaignState.set_speed(2)
+		elif event.keycode == KEY_3 and campaign_hud.visible and not modal_backdrop.visible:
+			CampaignState.set_speed(3)
 
 # --- Delegated Modals, Outcomes & Automated Harnesses ---
 func _open_party_encounter_modal(party: Dictionary, force_open: bool = false) -> void:
 	_UIModals.open_party_encounter_modal(self, party, force_open)
 
 func _open_dispatch_modal(dispatch: Dictionary) -> void:
+	_set_ui_state("event", "campaign_dispatch", {"allow_defer": false, "dispatch_id": str(dispatch.get("id", ""))}, true)
 	_UIModals.open_dispatch_modal(self, dispatch)
 
 func _open_halvar_reckoning_screen() -> void:
+	_set_ui_state("realm", "epistemic_reckoning", {}, true)
 	_UIModals.open_halvar_reckoning_screen(self)
 
 func _open_cedric_choice_modal() -> void:
