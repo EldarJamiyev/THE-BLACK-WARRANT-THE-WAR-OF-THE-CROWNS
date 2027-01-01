@@ -62,6 +62,7 @@ var _confirm_modal: Control = null
 var _system_state_views: Control = null
 var _scheme_workspace: Control = null
 var _reckoning_ledger: Control = null
+var _military_war_drawer: Control = null
 var _wave13_coord: RefCounted = null
 var _wave13_quick_bar: PanelContainer = null
 var _council_user_hidden: bool = false
@@ -986,6 +987,15 @@ func _instantiate_wave13_ui() -> void:
 		_system_state_views.connect("retry_requested", Callable(self, "_on_system_view_reset"))
 		_system_state_views.connect("return_safe_requested", Callable(self, "_on_system_view_reset"))
 		add_child(_system_state_views)
+	var mil_scr: GDScript = _try_load_script("res://ui/screens/military_war_drawer.gd")
+	if mil_scr != null:
+		_military_war_drawer = mil_scr.new() as Control
+		_military_war_drawer.visible = false
+		_anchor_panel(_military_war_drawer, 1.0, 1.0, 0.0, 1.0, -476.0, -12.0, 138.0, -108.0)
+		_military_war_drawer.connect("close_requested", Callable(self, "_hide_wave13_panel").bind(_military_war_drawer))
+		_military_war_drawer.connect("declare_war_requested", Callable(self, "_on_military_declare_war"))
+		_military_war_drawer.connect("recruit_maa_requested", Callable(self, "_on_military_recruit_maa"))
+		add_child(_military_war_drawer)
 	if not CampaignState.state_changed.is_connected(Callable(self, "_refresh_wave13_live_data")):
 		CampaignState.state_changed.connect(Callable(self, "_refresh_wave13_live_data"))
 	var vp: Viewport = get_viewport()
@@ -1012,7 +1022,7 @@ func _build_wave13_quick_bar() -> void:
 	row.add_theme_constant_override("separation", 5)
 	bar.add_child(row)
 	for spec: Array in [
-		["Council", "council"], ["Schemes", "scheme"], ["Reckoning", "reckoning"],
+		["Council", "council"], ["Military", "war"], ["Schemes", "scheme"], ["Reckoning", "reckoning"],
 		["Dynasty 16", "dynasty"], ["Chronicle", "chronicle"], ["F9 States", "f9"]
 	]:
 		var b: Button = Button.new()
@@ -1086,7 +1096,7 @@ func _sync_wave13_chrome_visibility() -> void:
 				p.visible = false
 
 func _is_any_side_wave13_open() -> bool:
-	return (_scheme_workspace != null and _scheme_workspace.visible) or (_chronicle_drawer != null and _chronicle_drawer.visible) or (_grand_sim_drawer != null and _grand_sim_drawer.visible) or (_reckoning_ledger != null and _reckoning_ledger.visible)
+	return (_scheme_workspace != null and _scheme_workspace.visible) or (_chronicle_drawer != null and _chronicle_drawer.visible) or (_grand_sim_drawer != null and _grand_sim_drawer.visible) or (_reckoning_ledger != null and _reckoning_ledger.visible) or (_military_war_drawer != null and _military_war_drawer.visible)
 
 func _on_council_drawer_closed() -> void:
 	_council_user_hidden = true
@@ -1152,12 +1162,20 @@ func _on_wave13_quick_pressed(action_id: String) -> void:
 				_chronicle_drawer.visible = want_c
 				if want_c and _chronicle_drawer.has_method("set_entries"):
 					_chronicle_drawer.call("set_entries", CampaignState.chronicle)
+		"war":
+			if _military_war_drawer != null:
+				var want_w: bool = not _military_war_drawer.visible
+				_hide_secondary_wave13_drawers()
+				if _council_drawer != null: _council_drawer.visible = false
+				_military_war_drawer.visible = want_w
+				if want_w and _military_war_drawer.has_method("refresh"):
+					_military_war_drawer.call("refresh")
 		"f9":
 			if _ui_state_tester != null and _ui_state_tester.has_method("toggle_bar"):
 				_ui_state_tester.call("toggle_bar")
 
 func _hide_secondary_wave13_drawers() -> void:
-	for p: Control in [_chronicle_drawer, _reckoning_ledger, _scheme_workspace, _grand_sim_drawer]:
+	for p: Control in [_chronicle_drawer, _reckoning_ledger, _scheme_workspace, _grand_sim_drawer, _military_war_drawer]:
 		if p != null:
 			p.visible = false
 	if _system_state_views != null and _system_state_views.has_method("hide_all"):
@@ -1182,7 +1200,7 @@ func _on_wave13_state_requested(state_id: String) -> void:
 		"scheme": _on_wave13_quick_pressed("scheme")
 		"dynasty": _on_wave13_quick_pressed("dynasty")
 		"event": _open_domain_screen(false)
-		"war": _open_keep_fortification_dossier(false)
+		"war": _on_wave13_quick_pressed("war")
 		"confirm":
 			if _confirm_modal != null and _confirm_modal.has_method("open_confirm"):
 				_confirm_modal.visible = true
@@ -1219,6 +1237,15 @@ func _on_grand_sim_map_mode(mode_id: String) -> void:
 		world_3d.set_lens(str(lens_map.get(mode_id, "terrain")))
 	if toast != null:
 		toast.show_toast("MAP MODE", "Active overlay: %s" % mode_id.replace("_", " ").capitalize())
+
+func _on_military_declare_war(target_polity: String, cb_id: String) -> void:
+	if _confirm_modal != null and _confirm_modal.has_method("open_confirm"):
+		_confirm_modal.visible = true
+		_confirm_modal.call("open_confirm", {"action_id": "declare_war", "title": "DECLARE WAR · %s" % target_polity.to_upper(), "summary": "Casus Belli: %s. Commit the Black Banner against %s? Cancel is focused first." % [cb_id, target_polity], "deltas": {"SM": -450, "Grain": -80, "Prestige": 25}})
+
+func _on_military_recruit_maa(regiment_type: String) -> void:
+	if toast != null:
+		toast.show_toast("REGIMENT MUSTERED", "%s added to Black Banner reserves." % regiment_type.replace("_", " ").capitalize())
 
 func _hide_wave13_panel(panel: Control) -> void:
 	if panel != null:
