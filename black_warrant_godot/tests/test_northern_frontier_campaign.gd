@@ -30,6 +30,10 @@ func test_northern_archipelago_supplement_joins_live_vault_without_new_map_or_po
 		assert_false(bool(authored.get("atBlackthorneDay1", true)), "Aeskar figures are not present in the Day-1 Blackthorne court.")
 		assert_true(str(authored.get("locationId", "")).is_empty(), "Unsurveyed northern people must not be placed on an existing map node.")
 		assert_true(str(authored.get("primaryArchiveRecordId", "")).begins_with("ext_"))
+		assert_eq(int(authored.get("dossierStatsReassessmentVersion", 0)), 3)
+		assert_false((authored.get("stats", {}) as Dictionary).has("intelligence"))
+		assert_eq((authored.get("dossierStats", {}) as Dictionary).size(), 8)
+		assert_eq((authored.get("dossierStatsRationales", {}) as Dictionary).size(), 8)
 		var archive_found: bool = false
 		for card_v: Variant in Vault.story_cards:
 			var card: Dictionary = card_v as Dictionary
@@ -109,7 +113,8 @@ func test_five_stage_northern_frontier_arc_changes_campaign_and_survives_save_lo
 
 	assert_true(bool(CampaignState.northern_frontier.get("contact_authenticated", false)))
 	assert_eq(str(CampaignState.northern_frontier.get("ending", "")), "three_harbours_treaty")
-	assert_eq(CampaignState.northern_frontier.get("choice_history", []).size(), 5)
+	assert_eq((CampaignState.northern_frontier.get("choice_history", []) as Array).size(), 5)
+	assert_eq(int(CampaignState.northern_frontier.get("next_offer_day", -1)), 0, "Completed arc must retain its terminal no-more-offers state.")
 	assert_eq(CampaignState.winter_grain_t, original_grain - 90, "Provision gift and treaty must use real existing stores.")
 	assert_eq(CampaignState.treasury_sm, original_silver - 300, "Audit and compact costs must use the existing treasury.")
 	assert_eq(int(CampaignState.northern_frontier.get("herd_protection", 0)), 2)
