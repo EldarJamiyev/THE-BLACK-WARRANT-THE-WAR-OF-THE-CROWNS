@@ -25,6 +25,9 @@ static func default_state() -> Dictionary:
 		"ending": "",
 		"grain_aid_t": 0,
 		"silver_spent": 0,
+		"whiteback_condition": 70,
+		"migration_phase": "unreported",
+		"last_ecology_day": 0,
 		"choice_history": []
 	}
 
@@ -49,6 +52,10 @@ static func sanitize_state(raw: Variant) -> Dictionary:
 	clean["ending"] = ending if VALID_ENDINGS.has(ending) else ""
 	clean["grain_aid_t"] = clampi(int(src.get("grain_aid_t", 0)), 0, 10000)
 	clean["silver_spent"] = clampi(int(src.get("silver_spent", 0)), 0, 100000000)
+	clean["whiteback_condition"] = clampi(int(src.get("whiteback_condition", 70)), 0, 100)
+	var migration_phase: String = str(src.get("migration_phase", "unreported"))
+	clean["migration_phase"] = migration_phase if migration_phase in ["unreported", "Long Fells summer grazing", "southbound autumn movement", "sheltered winter valleys", "northbound spring passage"] else "unreported"
+	clean["last_ecology_day"] = maxi(0, int(src.get("last_ecology_day", 0)))
 	var history: Array = []
 	for item: Variant in src.get("choice_history", []) as Array:
 		var clean_item: String = str(item).strip_edges()
@@ -58,6 +65,40 @@ static func sanitize_state(raw: Variant) -> Dictionary:
 		history = history.slice(history.size() - 12)
 	clean["choice_history"] = history
 	return clean
+
+
+static func advance_ecology(cs: Node) -> void:
+	var state: Dictionary = cs.northern_frontier as Dictionary
+	if not bool(state.get("contact_authenticated", false)):
+		return
+	var day: int = int(cs.campaign_day)
+	if day <= int(state.get("last_ecology_day", 0)):
+		return
+	var season: String = str(cs.season).to_lower()
+	var phase: String = "southbound autumn movement"
+	if season.contains("winter"):
+		phase = "sheltered winter valleys"
+	elif season.contains("spring"):
+		phase = "northbound spring passage"
+	elif season.contains("summer"):
+		phase = "Long Fells summer grazing"
+	var old_phase: String = str(state.get("migration_phase", "unreported"))
+	var condition: int = int(state.get("whiteback_condition", 70))
+	if phase == "sheltered winter valleys":
+		if int(state.get("herd_protection", 0)) < 2:
+			condition -= 1
+	else:
+		if int(state.get("herd_protection", 0)) > 0:
+			condition += 1
+	if int(state.get("ivory_pressure", 0)) > 0:
+		condition -= 1
+	state["whiteback_condition"] = clampi(condition, 0, 100)
+	state["migration_phase"] = phase
+	state["last_ecology_day"] = day
+	if old_phase != "unreported" and old_phase != phase:
+		cs.add_chronicle("Northern field reports place the Whiteback herds in %s. Recorded herd condition: %d/100; this is a witnessed regional estimate, not a headcount." % [phase, int(state["whiteback_condition"])])
+	if day % 15 == 0 and int(state["whiteback_condition"]) <= 35:
+		cs.add_chronicle("The Whiteback herd condition is deteriorating (%d/100). The Aeskar keepers report pressure on winter forage and migration access; no exact population total is claimed." % int(state["whiteback_condition"]))
 
 
 static func offer_next_dispatch(cs: Node) -> void:
@@ -178,17 +219,20 @@ static func resolve_choice(cs: Node, choice: Dictionary) -> bool:
 			state["moot_standing"] = clampi(int(state["moot_standing"]) + 2, -5, 10)
 		"protect_corridor":
 			state["herd_protection"] = clampi(int(state["herd_protection"]) + 2, -5, 10)
+			state["whiteback_condition"] = clampi(int(state["whiteback_condition"]) + 8, 0, 100)
 			state["moot_standing"] = clampi(int(state["moot_standing"]) + 1, -5, 10)
 			cs.watch_station_readiness = clampi(int(cs.watch_station_readiness) + 1, 0, 100)
 		"field_inquiry":
 			state["field_evidence"] = clampi(int(state["field_evidence"]) + 2, -5, 10)
 			state["herd_protection"] = clampi(int(state["herd_protection"]) + 1, -5, 10)
+			state["whiteback_condition"] = clampi(int(state["whiteback_condition"]) + 3, 0, 100)
 			var inquiry_cost: int = mini(120, maxi(0, int(cs.treasury_sm)))
 			cs.treasury_sm = maxi(0, int(cs.treasury_sm) - inquiry_cost)
 			state["silver_spent"] = int(state["silver_spent"]) + inquiry_cost
 		"buy_ivory":
 			state["ivory_pressure"] = clampi(int(state["ivory_pressure"]) + 2, -5, 10)
 			state["herd_protection"] = clampi(int(state["herd_protection"]) - 2, -5, 10)
+			state["whiteback_condition"] = clampi(int(state["whiteback_condition"]) - 12, 0, 100)
 			state["moot_standing"] = clampi(int(state["moot_standing"]) - 2, -5, 10)
 			cs.treasury_sm = maxi(0, int(cs.treasury_sm) + 180)
 		"publish_audit":
@@ -272,4 +316,4 @@ static func get_status_text(state: Dictionary) -> String:
 				return "The Great Moot remains divided; separate harbour arrangements and future negotiations are unresolved."
 	var names: Array[String] = ["First contact", "The Broken Tusk", "The Iron Ledger", "The Nine Fires Moot", "The Last Passage"]
 	var contact: String = "authenticated contact" if bool(state.get("contact_authenticated", false)) else "contact not yet authenticated"
-	return "%s · %s · next dispatch Day %d" % [names[stage], contact, int(state.get("next_offer_day", FIRST_OFFER_DAY))]
+	return "%s · %s · next dispatch Day %d · Whiteback condition %d/100 · %s" % [names[stage], contact, int(state.get("next_offer_day", FIRST_OFFER_DAY)), int(state.get("whiteback_condition", 70)), str(state.get("migration_phase", "unreported"))]
