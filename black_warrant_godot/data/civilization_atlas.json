@@ -439,6 +439,14 @@
       "realmId": "marcher",
       "status": "dialect family",
       "note": "Member communities retain different speech and scripts."
+    },
+    {
+      "id": "aeskar_speech",
+      "name": "Aeskar Speech",
+      "realmId": "",
+      "regionId": "northern_archipelago",
+      "status": "regional language seed; post-contact discovery",
+      "note": "Distinct northern language with dialects, kinship terms, maritime vocabulary and legal recitation. Oral law is supported by carved witness-staves and public testimony; translators must mark uncertainty. Not a Skeldic dialect and not an eighth imperial language."
     }
   ],
   "geographicFeatures": [
@@ -752,8 +760,8 @@
   "frontierScenario": {
     "id": "northern_displacement",
     "title": "The Northern Displacement",
-    "status": "sandbox scenario seed; not a pre-Day-1 historical event and not automatically active",
-    "premise": "An isolated northern population may move south after a sequence of crop failures, local conflict, trade interruption and severe winter. Refugees include families, traders, veterans, local guides and potentially armed groups; they are not a single uniform faction.",
+    "status": "sandbox scenario seed; post-opening Aeskar displacement scenario; not a pre-Day-1 historical event and not automatically active",
+    "premise": "After first authenticated contact, a named Aeskar community may move toward the Monolith following fisheries failure, local conflict, interrupted iron-and-grain trade and a severe winter. Refugees may include households, traders, keepers, veterans and local guides; they do not constitute a single uniform faction and the Great Moot cannot consent for every household.",
     "possiblePressures": [
       "sanctuary and admission policy",
       "grain and fuel allocation",
@@ -765,7 +773,7 @@
       "rumours, false testimony and genuine security threats"
     ],
     "supernaturalRule": "Corpse-walking and similar claims remain rumour, mistaken identification, staged intimidation or deliberate deception. No undead or supernatural threat exists.",
-    "activationRule": "Requires a player- or world-simulation trigger with named source evidence, origin, scale, route and affected settlements. No historical fact, population total, battle or leader is preselected."
+    "activationRule": "Requires a player- or world-simulation trigger with named source evidence, origin, scale, route, consent status and affected existing settlements. The Northern Archipelago coastline remains unmapped until a separate survey; no historical fact, population total, battle or leader is preselected."
   },
   "smallfolkAndCivicLife": {
     "occupations": [
@@ -2983,23 +2991,43 @@
           ],
           "implementationBoundary": "This programme is displayed in the existing in-game Architecture & Landmarks folio as design intent. Proposed additions are not represented as already constructed. It does not create a construction queue, settlement, population, route, troop, resource pool, CampaignState field or save migration. This design-only folio requires no save migration.",
           "frontierResearch": {
-            "status": "UNVERIFIED_RESEARCH_DOSSIER",
-            "geographicBoundary": "The Northern Archipelago is a proposed research horizon beyond the existing known frontier. No coordinates, surveyed coastline, settlement or route are added.",
-            "contactStatus": "Contact status is not established as a confirmed Day-1 fact. No northern community is authenticated in the current record; any future report must retain its source, confidence, cultural interpretation and consent boundaries.",
-            "ecologicalStatus": "No prehistoric species is established as a confirmed living population. The reference bank is a design inspiration, not an in-world species register.",
+            "status": "DAY_1_UNVERIFIED_CAMPAIGN_DISCOVERY_ENABLED",
+            "geographicBoundary": "The Northern Archipelago lies beyond the existing Monolith and its 300-mile defensive line. It is separate from Skeld's known 35-island Western Archipelago. The northern coastline, islands, routes and settlement sites remain unsurveyed; no coordinates or map nodes are asserted.",
+            "contactStatus": "No authenticated Aeskar contact is held in the Day-1 court record. The post-opening campaign may authenticate named witnesses through the frontier dispatch beginning on Campaign Day 24; the Storm-Speaker's mandate, translations and clan consent remain limited and reviewable.",
+            "ecologicalStatus": "The regional supplement defines a conservative relict-fauna register: rare Whiteback mammoths, very rare wild Whitehorn woolly rhinoceroses, Ridge-Ox working animals and a cold-coast food web. Their campaign status is established through witnessed sightings and physical traces, not retroactively known to Day-1 characters.",
             "inspirationGroups": [
-              "Large herbivores: sauropod-scale and horned/armoured grazer inspirations, redesigned for a coherent biome.",
-              "Large terrestrial predators: theropod-scale ecological roles, redesigned as original species only if evidence and food-web constraints support them.",
-              "Cold-region megafauna: mammoth, giant-rhinoceros and giant-ground-sloth inspirations, adapted to distinct habitats rather than one shared climate.",
-              "Marine predators: large extinct-shark and predatory-whale inspirations for rare, evidence-led offshore sightings.",
-              "Marine reptiles and giant pterosaurs remain fossil/visual research references, not confirmed living northern animals."
+              "Human societies: Aeskar confederacy, five cultural groupings, Great Moot, temporary Storm-Speaker mandate and Aeskar Speech; the Korr are human communities, not a separate species.",
+              "Cold-region megafauna: Whiteback mammoths in limited grazing refuges and rare wild Whitehorn woolly rhinoceroses; no battlefield cavalry or casual hunting supply.",
+              "Grounded cold-coast food web: polar bears, musk oxen, wolves, walrus, seals, bowhead whales, orcas, Greenland sharks and cold-water fish.",
+              "No living dinosaurs, pterosaurs, prehistoric marine reptiles, megalodon, giant tropical reptiles or surviving Neanderthal population is established in this setting."
             ],
             "evidenceGates": [
               "Separate oral report, second-hand report, physical trace, verified specimen and repeatable field observation.",
-              "Record date, observer, location confidence, environmental conditions and chain of custody.",
-              "Require habitat, food web, breeding range, population pressure and seasonal ecology before any living species is established.",
-              "Keep contradictory accounts and failed expeditions unresolved until further evidence arrives."
-            ]
+              "Record date, observer, exact observation, location confidence, environmental conditions and chain of custody.",
+              "Require habitat, food web, breeding range, population pressure and seasonal ecology before changing the species register.",
+              "Preserve contradictory accounts and failed expeditions; no animal is domesticated or used as a war mount merely because a witness describes it.",
+              "Aeskar testimony is translated with disclosed uncertainty; consent, clan mandate and individual witness limits remain visible."
+            ],
+            "campaignDiscovery": {
+              "module": "res://src/core/campaign_modules/story_northern_frontier.gd",
+              "data": "res://data/northern_archipelago.json",
+              "firstOfferDay": 24,
+              "intervalDays": 3,
+              "stages": [
+                "The Winter of Empty Nets",
+                "The Broken Tusk",
+                "The Iron Ledger",
+                "The Nine Fires Moot",
+                "The Last Passage"
+              ],
+              "saveField": "northern_frontier",
+              "outcomes": [
+                "three_harbours_treaty",
+                "broken_chain",
+                "divided_hearths"
+              ],
+              "rule": "Post-opening authored campaign only; no new settlement, route, polity or pre-Day-1 character knowledge."
+            }
           }
         }
       },
