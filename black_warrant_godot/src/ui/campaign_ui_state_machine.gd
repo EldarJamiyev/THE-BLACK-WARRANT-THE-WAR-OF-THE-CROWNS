@@ -72,12 +72,42 @@ func complete_loading(next_state: String = "") -> bool:
 	if current_state != "loading":
 		return false
 	var target: String = next_state
+	if target.is_empty() and not _history.is_empty():
+		target = str((_history.back() as Dictionary).get("state", "realm"))
 	if target.is_empty():
+		target = "realm"
+	return _restore_previous_state(target, "loading_complete")
+
+func resolve_event() -> bool:
+	if current_state != "event":
+		return false
+	return _restore_previous_state("", "event_resolved")
+
+func finish_confirmation() -> bool:
+	if current_state != "confirm":
+		return false
+	return _restore_previous_state("", "confirmation_finished")
+
+func _restore_previous_state(forced_state: String = "", owner_override: String = "") -> bool:
+	var previous: String = current_state
+	if not forced_state.is_empty():
+		current_state = forced_state
+		current_owner = owner_override if not owner_override.is_empty() else forced_state
+		current_payload.clear()
+		if not _history.is_empty() and str((_history.back() as Dictionary).get("state", "")) == forced_state:
+			_history.pop_back()
+	else:
 		if not _history.is_empty():
-			target = str((_history.back() as Dictionary).get("state", "realm"))
+			var prior: Dictionary = _history.pop_back()
+			current_state = str(prior.get("state", "realm"))
+			current_owner = str(prior.get("owner", current_state))
+			current_payload = (prior.get("payload", {}) as Dictionary).duplicate(true)
 		else:
-			target = "realm"
-	return transition(target, "loading_complete", {}, false, true)
+			current_state = "realm"
+			current_owner = "realm"
+			current_payload.clear()
+	state_changed.emit(previous, current_state, current_owner, current_payload.duplicate(true))
+	return true
 
 func can_escape() -> bool:
 	if current_state == "event":
