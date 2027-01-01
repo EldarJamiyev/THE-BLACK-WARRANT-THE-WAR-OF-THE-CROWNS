@@ -30,11 +30,56 @@ const almanacDoc = readJson('realm_almanac.json');
 const civilizationDoc = readJson('civilization_atlas.json');
 const companionsDoc = readJson('family_companions.json');
 const historicalBiographiesDoc = readJson('historical_biographies.json');
+const northernArchipelagoDoc = readJson('northern_archipelago.json');
 
 const chars = Array.isArray(charsDoc.characters) ? charsDoc.characters : [];
 const settlements = Array.isArray(locsDoc.settlements) ? locsDoc.settlements : [];
 const polities = Array.isArray(locsDoc.polities) ? locsDoc.polities : [];
 const cards = Array.isArray(cardsDoc.cards) ? cardsDoc.cards : [];
+
+const northernCharacters = Array.isArray(northernArchipelagoDoc.characters) ? northernArchipelagoDoc.characters : [];
+const northernCards = Array.isArray(northernArchipelagoDoc.cards) ? northernArchipelagoDoc.cards : [];
+if (northernArchipelagoDoc.schemaVersion !== 1) fail('Northern Archipelago supplement must use schema v1.');
+if (northernCharacters.length !== 5) fail(`Expected five authored Aeskar characters, found ${northernCharacters.length}`);
+if (northernCards.length !== 6) fail(`Expected one regional and five character Archive records, found ${northernCards.length}`);
+const northernIds = new Set(chars.map((character) => character.id));
+for (const character of northernCharacters) {
+  if (!character?.id || northernIds.has(character.id)) fail(`Northern Archipelago character ID is missing or collides: ${character?.id}`);
+  northernIds.add(character.id);
+  if (!character.name || !character.summary || !character.biography || !character.primaryArchiveRecordId
+    || !Array.isArray(character.specialisms) || !character.dossierStats || !character.dossierStatsRationales) {
+    fail(`Northern Archipelago dossier is incomplete: ${character.id}`);
+  }
+  if (character.atBlackthorneDay1 !== false || character.locationId || character.polityId) {
+    fail(`Northern contact character must not be placed in a Day-1 settlement or polity: ${character.id}`);
+  }
+  if (!northernCards.some((card) => card.id === character.primaryArchiveRecordId && (card.entityIds || []).includes(character.id))) {
+    fail(`Northern character has no matching public Archive record: ${character.id}`);
+  }
+}
+const cardIds = new Set(cards.map((card) => card.id));
+for (const card of northernCards) {
+  if (!card?.id || cardIds.has(card.id)) fail(`Northern Archive record ID is missing or collides: ${card?.id}`);
+  cardIds.add(card.id);
+  if (card.visibility !== 'public' || !card.recordKind || card.stages || card.choices || card.dispatch) {
+    fail(`Northern Archive record must remain public/read-only: ${card.id}`);
+  }
+  for (const entityId of card.entityIds || []) if (!northernIds.has(entityId)) fail(`Northern Archive record ${card.id} references unknown character ${entityId}`);
+  for (const locationId of card.locationIds || []) if (!settlements.some((settlement) => settlement.id === locationId)) fail(`Northern Archive record ${card.id} references unknown location ${locationId}`);
+}
+const northernArc = northernArchipelagoDoc.storyArc || {};
+if (northernArc.id !== 'the_iron_debt' || Number(northernArc.firstOfferDay) !== 24 || (northernArc.stages || []).length !== 5) {
+  fail('Northern Frontier campaign arc must retain its five post-opening stages beginning Day 24.');
+}
+const northernRegion = northernArchipelagoDoc.region || {};
+if (northernRegion.id !== 'northern_archipelago' || !String(northernRegion.mapPolicy || '').includes('No coordinates')) {
+  fail('Northern Archipelago must remain unmapped until surveyed.');
+}
+for (const forbiddenCollection of ['settlements', 'routes', 'polities']) {
+  if (Array.isArray(northernArchipelagoDoc[forbiddenCollection]) && northernArchipelagoDoc[forbiddenCollection].length > 0) {
+    fail(`Northern Archipelago supplement must not silently create ${forbiddenCollection}.`);
+  }
+}
 const tracks = Array.isArray(songsDoc.songs) ? songsDoc.songs : (Array.isArray(songsDoc.tracks) ? songsDoc.tracks : []);
 const realms = Array.isArray(almanacDoc.realms) ? almanacDoc.realms : [];
 const cultureRealms = Array.isArray(civilizationDoc.realms) ? civilizationDoc.realms : [];
