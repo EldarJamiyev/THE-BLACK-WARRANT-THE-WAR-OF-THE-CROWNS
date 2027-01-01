@@ -94,7 +94,9 @@ func _restore_previous_state(forced_state: String = "", owner_override: String =
 		current_state = forced_state
 		current_owner = owner_override if not owner_override.is_empty() else forced_state
 		current_payload.clear()
-		if not _history.is_empty():
+		if forced_state == "realm":
+			_history.clear()
+		elif not _history.is_empty():
 			_history.pop_back()
 	else:
 		if not _history.is_empty():
