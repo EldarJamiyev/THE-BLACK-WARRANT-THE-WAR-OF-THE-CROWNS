@@ -43,7 +43,7 @@ func _build_header(parent: VBoxContainer) -> void:
 	panel.add_child(row)
 	var title := Label.new()
 	title.text = "INTRIGUE & POLITICAL SCHEMES"
-	 title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	UITokens.style_display_label(title, 17, UITokens.BRASS_BRIGHT)
 	row.add_child(title)
 	var close := Button.new()
