@@ -50,6 +50,23 @@ for (const character of northernCharacters) {
     || !Array.isArray(character.specialisms) || !character.dossierStats || !character.dossierStatsRationales) {
     fail(`Northern Archipelago dossier is incomplete: ${character.id}`);
   }
+  const northernAptitudeKeys = ['honour', 'command', 'martial', 'intelligence', 'diplomacy', 'intrigue', 'stewardship', 'resolve'];
+  if (character.dossierStatsReassessmentVersion !== 3
+    || Object.keys(character.dossierStats).length !== northernAptitudeKeys.length
+    || Object.keys(character.dossierStatsRationales).length !== northernAptitudeKeys.length
+    || (character.stats && Object.prototype.hasOwnProperty.call(character.stats, 'intelligence'))) {
+    fail(`Northern character ${character.id} must follow the current eight-aptitude dossier schema; Intelligence stays outside runtime stats.`);
+  }
+  for (const key of northernAptitudeKeys) {
+    const value = Number(character.dossierStats[key]);
+    const rationale = String(character.dossierStatsRationales[key] || '');
+    if (!Number.isInteger(value) || value < 0 || value > 99) fail(`Northern character ${character.id} has an invalid ${key} aptitude score.`);
+    if (rationale.length < 150 || !rationale.startsWith(`${value}/100`)) fail(`Northern character ${character.id} needs a score-matched ${key} rationale.`);
+    for (const marker of ['Subject:', 'Measure:', 'Evidence:', 'Why:', 'Confidence:']) {
+      if (!rationale.includes(marker)) fail(`Northern character ${character.id} has an incomplete ${key} rationale (missing ${marker}).`);
+    }
+    if (!rationale.includes(`Subject: ${character.name}.`)) fail(`Northern character ${character.id} has a non-specific ${key} rationale.`);
+  }
   if (character.atBlackthorneDay1 !== false || character.locationId || character.polityId) {
     fail(`Northern contact character must not be placed in a Day-1 settlement or polity: ${character.id}`);
   }
