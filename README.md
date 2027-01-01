@@ -33,8 +33,8 @@
 
 <table>
 <tr>
-<td align="center" width="16.66%"><h2>134</h2><strong>Character records</strong><br /><sub>Godot data vault</sub></td>
-<td align="center" width="16.66%"><h2>1,138</h2><strong>Story cards</strong><br /><sub>Archive data</sub></td>
+<td align="center" width="16.66%"><h2>139</h2><strong>Runtime character records</strong><br /><sub>134 base + 5 northern</sub></td>
+<td align="center" width="16.66%"><h2>1,144</h2><strong>Runtime Archive records</strong><br /><sub>1,138 base + 6 northern</sub></td>
 <td align="center" width="16.66%"><h2>120</h2><strong>Settlements</strong><br /><sub>Registered nodes</sub></td>
 <td align="center" width="16.66%"><h2>190</h2><strong>Routes</strong><br /><sub>Mapped connections</sub></td>
 <td align="center" width="16.66%"><h2>13</h2><strong>Political entities</strong><br /><sub>Continental register</sub></td>
@@ -464,9 +464,9 @@ The JSON vault is the runtime data source. Counts below reflect the committed fi
 
 | Source file | Current contents | Purpose |
 |---|---:|---|
-| <code>characters.json</code> — [open](./black_warrant_godot/data/characters.json) | **134 records** | Character identities, biographies, roles and structured attributes |
+| <code>characters.json</code> — [open](./black_warrant_godot/data/characters.json) | **134 base records** | Established character identities, biographies, roles and structured attributes; five post-opening Aeskar dossiers load from [`northern_archipelago.json`](./black_warrant_godot/data/northern_archipelago.json), bringing the runtime total to 139 |
 | <code>locations.json</code> — [open](./black_warrant_godot/data/locations.json) | **13 polities · 120 settlements · 190 routes · 5 strata** | Political geography, settlement links, Domain survey and Deep Reach |
-| <code>story_cards.json</code> — [open](./black_warrant_godot/data/story_cards.json) | **1,084 cards** | Structured archive, world canon, characters, institutions and story material |
+| <code>story_cards.json</code> — [open](./black_warrant_godot/data/story_cards.json) | **1,138 base cards** | Structured Archive, world canon and historical reference. Six additional Northern Archipelago entries load from [`northern_archipelago.json`](./black_warrant_godot/data/northern_archipelago.json), bringing the runtime Archive to 1,144 |
 
 The reader-facing Markdown guides are editorial views of the world and its history. When an exact runtime field, current record count or structured relationship is required, use the corresponding JSON source file.
 
