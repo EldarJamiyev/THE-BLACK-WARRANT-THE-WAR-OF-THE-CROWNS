@@ -94,7 +94,7 @@ func _restore_previous_state(forced_state: String = "", owner_override: String =
 		current_state = forced_state
 		current_owner = owner_override if not owner_override.is_empty() else forced_state
 		current_payload.clear()
-		if not _history.is_empty() and str((_history.back() as Dictionary).get("state", "")) == forced_state:
+		if not _history.is_empty():
 			_history.pop_back()
 	else:
 		if not _history.is_empty():
