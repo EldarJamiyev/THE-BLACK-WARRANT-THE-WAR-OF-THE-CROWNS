@@ -4,6 +4,15 @@ extends GutTest
 const DOSSIER_SCRIPT: Script = preload("res://ui/screens/fortification_dossier.gd")
 const KEEP_ID: String = "blackthorne_keep"
 
+var _backup_state: Dictionary = {}
+
+func before_each() -> void:
+	_backup_state = CampaignState.serialize_state()
+
+func after_each() -> void:
+	if not _backup_state.is_empty():
+		CampaignState.deserialize_state(_backup_state)
+
 func test_dossier_shows_live_separate_force_and_store_ledgers() -> void:
 	var screen: Control = DOSSIER_SCRIPT.new() as Control
 	add_child(screen)
