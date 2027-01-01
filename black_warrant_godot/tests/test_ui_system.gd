@@ -122,6 +122,8 @@ func test_settings_screen_bidirectional_preset_sync_and_live_fps_footer() -> voi
 	assert_string_contains(footer_txt, "FPS", "Settings footer must display live FPS preview")
 	assert_string_contains(footer_txt, "VRAM", "Settings footer must display live VRAM metric")
 
+	# Restore Auto (0) defaults cleanly so subsequent in-process tests never inherit Ultra/custom state
+	GameSettings.apply_preset(0)
 	screen.free()
 	AdaptiveGraphics.detected_tier = prev_tier
 	GameSettings.graphics_preset = prev_preset

@@ -46,8 +46,18 @@ static var telemetry_enabled: bool = false:
 static func _is_automated_cli() -> bool:
 	if DisplayServer.get_name() == "headless":
 		return true
-	var args: PackedStringArray = OS.get_cmdline_user_args()
-	return args.has("--smoke-test") or args.has("--capture-qa") or args.has("--qa-isolation")
+	var uargs: PackedStringArray = OS.get_cmdline_user_args()
+	if (
+		uargs.has("--smoke-test")
+		or uargs.has("--capture-qa")
+		or uargs.has("--qa-isolation")
+		or uargs.has("--benchmark-vulkan")
+	):
+		return true
+	for a: String in OS.get_cmdline_args():
+		if a.contains("gut_cmdln.gd"):
+			return true
+	return false
 
 static func apply_preset(preset_idx: int) -> Dictionary:
 	## Bidirectionally syncs graphics preset, upscaler, shadows, fog, VSync, and DRS scale.
