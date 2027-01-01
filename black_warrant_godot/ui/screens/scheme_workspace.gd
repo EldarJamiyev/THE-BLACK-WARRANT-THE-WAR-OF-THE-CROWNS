@@ -55,6 +55,7 @@ func _build_header(parent: VBoxContainer) -> void:
 
 func _build_operation_selector(parent: VBoxContainer) -> void:
 	var panel := _section("OPERATIONS")
+	var body: VBoxContainer = _section_body(panel)
 	parent.add_child(panel)
 	_operation_picker = OptionButton.new()
 	_operation_picker.name = "SchemeOperationPicker"
@@ -65,20 +66,21 @@ func _build_operation_selector(parent: VBoxContainer) -> void:
 	_operation_picker.add_item("Counter-Intrigue · inspect source exposure")
 	_operation_picker.set_item_metadata(2, "counter_intrigue")
 	_operation_picker.item_selected.connect(func(_i: int) -> void: _refresh())
-	panel.add_child(_operation_picker)
+	body.add_child(_operation_picker)
 	var note := Label.new()
 	note.text = "This workspace routes to implemented campaign systems. Electoral envoys use the formal standing ledger; evidence review reads recorded Facts, Beliefs and Rumours without promoting an unverified claim; counter-intrigue reads the live reckoning exposure ledger."
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD
 	UITokens.style_serif_label(note, 11, UITokens.INK_DARK)
-	panel.add_child(note)
+	body.add_child(note)
 
 func _build_target_selectors(parent: VBoxContainer) -> void:
 	var panel := _section("TARGET & AGENT")
+	var body: VBoxContainer = _section_body(panel)
 	parent.add_child(panel)
 	var elector_label := Label.new()
 	elector_label.text = "ELECTORAL OFFICE"
 	UITokens.style_ui_label(elector_label, 9, UITokens.INK_DARK)
-	panel.add_child(elector_label)
+	body.add_child(elector_label)
 	_elector_picker = OptionButton.new()
 	_elector_picker.name = "SchemeElectorPicker"
 	for id_v: Variant in CampaignState.elector_standings.keys():
@@ -91,11 +93,11 @@ func _build_target_selectors(parent: VBoxContainer) -> void:
 		])
 		_elector_picker.set_item_metadata(_elector_picker.item_count - 1, id)
 	_elector_picker.item_selected.connect(func(_i: int) -> void: _refresh())
-	panel.add_child(_elector_picker)
+	body.add_child(_elector_picker)
 	var char_label := Label.new()
 	char_label.text = "CHARACTER / INTELLIGENCE TARGET"
 	UITokens.style_ui_label(char_label, 9, UITokens.INK_DARK)
-	panel.add_child(char_label)
+	body.add_child(char_label)
 	_character_picker = OptionButton.new()
 	_character_picker.name = "SchemeCharacterPicker"
 	for c: Dictionary in Vault.characters:
@@ -105,10 +107,11 @@ func _build_target_selectors(parent: VBoxContainer) -> void:
 		_character_picker.add_item(str(c.get("name", id)))
 		_character_picker.set_item_metadata(_character_picker.item_count - 1, id)
 	_character_picker.item_selected.connect(func(_i: int) -> void: _refresh())
-	panel.add_child(_character_picker)
+	body.add_child(_character_picker)
 
 func _build_evidence_panel(parent: VBoxContainer) -> void:
 	var panel := _section("INTELLIGENCE & EPISTEMIC LEDGER")
+	var body: VBoxContainer = _section_body(panel)
 	parent.add_child(panel)
 	_evidence_view = RichTextLabel.new()
 	_evidence_view.name = "SchemeEvidenceLedger"
@@ -116,19 +119,20 @@ func _build_evidence_panel(parent: VBoxContainer) -> void:
 	_evidence_view.fit_content = true
 	_evidence_view.scroll_active = false
 	_evidence_view.custom_minimum_size = Vector2(0, 150)
-	panel.add_child(_evidence_view)
+	body.add_child(_evidence_view)
 
 func _build_actions(parent: VBoxContainer) -> void:
 	var panel := _section("EXECUTE / INSPECT")
+	var body: VBoxContainer = _section_body(panel)
 	parent.add_child(panel)
 	_btn_execute = Button.new()
 	_btn_execute.name = "ExecuteSchemeAction"
 	_btn_execute.custom_minimum_size = Vector2(0, 42)
 	UITokens.apply_dilemma_button_style(_btn_execute, true)
 	_btn_execute.pressed.connect(_on_execute_pressed)
-	panel.add_child(_btn_execute)
+	body.add_child(_btn_execute)
 	var actions := HBoxContainer.new()
-	panel.add_child(actions)
+	body.add_child(actions)
 	var inspect := Button.new()
 	inspect.text = "OPEN TARGET CHARACTER"
 	inspect.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -150,7 +154,10 @@ func _build_actions(parent: VBoxContainer) -> void:
 	_result = Label.new()
 	_result.autowrap_mode = TextServer.AUTOWRAP_WORD
 	UITokens.style_ui_label(_result, 10, UITokens.IVORY_MUTED)
-	panel.add_child(_result)
+	body.add_child(_result)
+
+func _section_body(panel: PanelContainer) -> VBoxContainer:
+	return panel.get_child(0) as VBoxContainer
 
 func _section(title_text: String) -> PanelContainer:
 	var panel := PanelContainer.new()
