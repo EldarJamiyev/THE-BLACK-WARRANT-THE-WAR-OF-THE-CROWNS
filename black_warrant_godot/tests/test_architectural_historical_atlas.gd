@@ -79,7 +79,8 @@ func test_landmark_blueprints_cover_flagship_sites_without_creating_world_state(
 	var discovery: Dictionary = frontier.get("campaignDiscovery", {}) as Dictionary
 	assert_eq(int(discovery.get("firstOfferDay", 0)), 24)
 	assert_eq((discovery.get("stages", []) as Array).size(), 5)
-	assert_eq(str(Vault.northern_archipelago.get("people", {}).get("selfName", "")), "Aeskar")
+	var northern_people: Dictionary = Vault.northern_archipelago.get("people", {}) as Dictionary
+	assert_eq(str(northern_people.get("selfName", "")), "Aeskar")
 
 	assert_eq(Vault.settlements.size(), 120, "Landmark blueprints must not add settlements.")
 	assert_eq(Vault.routes.size(), 190, "Landmark blueprints must not add route edges.")
