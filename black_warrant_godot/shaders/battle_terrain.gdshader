@@ -59,13 +59,13 @@ void fragment() {
 	float rut_r = exp(-pow((v_wpos.x - 0.82) * 3.8, 2.0));
 	float ruts = clamp((rut_l + rut_r) * road_m, 0.0, 1.0);
 	float hoof_dimple = exp(-pow(v_wpos.x * 2.6, 2.0)) * smoothstep(0.58, 0.84, vnoise(vec2(v_wpos.x * 1.8, v_wpos.z * 2.2))) * road_m;
-	vec2 rut_nrm_off = vec2(((v_wpos.x + 0.82) * rut_l + (v_wpos.x - 0.82) * rut_r) * road_m * 0.34, (hoof_dimple - 0.5) * 0.10);
+	vec2 rut_nrm_off = vec2(((v_wpos.x + 0.82) * rut_l + (v_wpos.x - 0.82) * rut_r) * road_m * 0.44, (hoof_dimple - 0.5) * 0.14);
 
 	vec3 c_grass = texture(grass_alb, uv).rgb * mix(vec3(0.42, 0.49, 0.34), vec3(0.32, 0.38, 0.25), macro);
 	vec3 c_mud = texture(mud_alb, uv * 1.2).rgb * vec3(0.46, 0.42, 0.36);
 	vec3 c_cobble = texture(cobble_alb, uv * 1.8).rgb * vec3(0.56, 0.54, 0.50);
 	vec3 c_rock = texture(rock_alb, uv * 0.85).rgb * vec3(0.44, 0.47, 0.52);
-	vec3 c_snow = texture(snow_alb, uv * 0.7).rgb * mix(vec3(0.76, 0.84, 0.94), vec3(0.92, 0.95, 0.99), smoothstep(0.22, 0.78, sastrugi));
+	vec3 c_snow = texture(snow_alb, uv * 0.7).rgb * mix(vec3(0.68, 0.80, 0.94), vec3(0.84, 0.91, 0.99), smoothstep(0.22, 0.78, sastrugi));
 
 	vec3 n_grass = texture(grass_nrm, uv).rgb;
 	vec3 n_mud = texture(mud_nrm, uv * 1.2).rgb;
@@ -100,15 +100,15 @@ void fragment() {
 	float final_r = mix(mix(dry_r, 0.18, wet_edge * (1.0 - ice_mask)), mix(0.06, 0.12, detail), ice_mask);
 
 	// Dual-layer analytic contact AO (rut cavities, hoof dimples, cliff bases)
-	float cavity_ao = 1.0 - clamp(ruts * 0.36 + hoof_dimple * 0.28 + cliff_m * 0.22 * (1.0 - detail) + (1.0 - sastrugi) * 0.16 * snow_m, 0.0, 0.54);
+	float cavity_ao = 1.0 - clamp(ruts * 0.46 + hoof_dimple * 0.32 + cliff_m * 0.22 * (1.0 - detail) + (1.0 - sastrugi) * 0.16 * snow_m, 0.0, 0.56);
 	ALBEDO = col * (0.88 + detail * 0.20);
 	NORMAL_MAP = nrm;
-	NORMAL_MAP_DEPTH = 1.05;
+	NORMAL_MAP_DEPTH = 1.08;
 	ROUGHNESS = final_r;
-	METALLIC = mix(0.02, 0.08, ice_mask);
-	SPECULAR = mix(0.42, 0.82, ice_mask);
+	METALLIC = mix(0.02, 0.06, ice_mask);
+	SPECULAR = mix(0.38, 0.68, ice_mask);
 	AO = clamp(cavity_ao, 0.42, 1.0);
-	SSS_STRENGTH = 0.52 * snow_m;
+	SSS_STRENGTH = 0.48 * snow_m;
 	SSS_TRANSMITTANCE_COLOR = vec4(0.32, 0.56, 0.88, 1.0);
-	BACKLIGHT = vec3(0.24, 0.40, 0.62) * snow_m;
+	BACKLIGHT = vec3(0.16, 0.32, 0.54) * snow_m;
 }
