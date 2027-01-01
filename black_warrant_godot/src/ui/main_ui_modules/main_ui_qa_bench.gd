@@ -35,6 +35,17 @@ static func run_qa_captures(ui: Control) -> void:
 	ui.get_viewport().get_texture().get_image().save_png(out_dir.path_join("03_parchment_settlement_3d.png"))
 	print("[QA] Saved 03_parchment_settlement_3d.png")
 
+	ui.settlement_inspector.select_tab_for_qa("infra")
+	ui._open_keep_fortification_dossier(false)
+	await tree.create_timer(0.4).timeout
+	ui.get_viewport().get_texture().get_image().save_png(out_dir.path_join("03b_keep_fortification_dossier_docked.png"))
+	print("[QA] Saved 03b_keep_fortification_dossier_docked.png")
+	ui._on_keep_dossier_expansion_requested(true)
+	await tree.create_timer(0.4).timeout
+	ui.get_viewport().get_texture().get_image().save_png(out_dir.path_join("03c_keep_fortification_dossier_fullscreen.png"))
+	print("[QA] Saved 03c_keep_fortification_dossier_fullscreen.png")
+	ui._close_modal()
+
 	ui.world_3d.set_lens("terrain")
 	ui.campaign_hud.set_active_lens("terrain")
 	ui.settlement_inspector.visible = false
