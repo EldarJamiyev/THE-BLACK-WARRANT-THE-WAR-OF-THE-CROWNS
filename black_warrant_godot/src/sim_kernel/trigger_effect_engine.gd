@@ -83,12 +83,19 @@ func _eval_comparison(op: String, spec: Variant, scope: Dictionary) -> bool:
 	else:
 		return false
 	match op:
+		"eq": return lhs == rhs
+		"neq": return lhs != rhs
+	if lhs == null or rhs == null:
+		return false
+	if typeof(lhs) != TYPE_INT and typeof(lhs) != TYPE_FLOAT:
+		return false
+	if typeof(rhs) != TYPE_INT and typeof(rhs) != TYPE_FLOAT:
+		return false
+	match op:
 		"gt": return float(lhs) > float(rhs)
 		"gte": return float(lhs) >= float(rhs)
 		"lt": return float(lhs) < float(rhs)
 		"lte": return float(lhs) <= float(rhs)
-		"eq": return lhs == rhs
-		"neq": return lhs != rhs
 	return false
 
 func _resolve_value(scope: Dictionary, key: String) -> Variant:
