@@ -336,6 +336,8 @@ func _on_nav_selected(tab_id: String) -> void:
 		"settings": _open_settings_screen()
 
 func _open_modal(title_text: String, sub_text: String, content: Control, compact: bool = false) -> void:
+	if is_instance_valid(_active_keep_fortification_dossier) and content != _active_keep_fortification_dossier:
+		_release_keep_fortification_dossier()
 	if toast != null: toast.dismiss_immediately()
 	if campaign_hud != null: campaign_hud.clear_all_rail_tooltips()
 	if keep_3d != null and keep_3d.eldar != null: keep_3d.eldar.set_keep_mouse_captured(false)
