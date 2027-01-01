@@ -4,6 +4,8 @@ extends Node3D
 ## Hosts live EldarController, solid palisade/ground collision, sculpted tents/campfire,
 ## rigged outlaw captain NPCs, [E] raid/exit interactables, and forest_canopy ambience.
 
+const _VolumetricBeamsScript := preload("res://src/visuals/volumetric_beam_director.gd")
+
 signal scene_completed(result: Dictionary)
 signal exit_requested(reason: String)
 signal raid_phase_changed(phase: String, squad_alive: int, enemies_alive: int)
@@ -197,6 +199,8 @@ func _build_camp_geometry() -> void:
 		fire_prop.position = Vector3(0.0, 0.02, -6.5); fire_prop.scale = Vector3.ONE * 0.9; add_child(fire_prop)
 	var camp_light := OmniLight3D.new(); camp_light.light_color = Color(1.0, 0.54, 0.18); camp_light.light_energy = 3.4
 	camp_light.omni_range = 16.0; camp_light.position = Vector3(0.0, 1.4, -6.5); add_child(camp_light)
+	var beams: Node3D = _VolumetricBeamsScript.new(); add_child(beams)
+	beams.call("add_lantern_cone", Transform3D(Basis.IDENTITY, Vector3(0.0, 3.6, -6.5)), Color(1.0, 0.60, 0.24), 4.0, 2.15)
 	_fire_particles = GPUParticles3D.new(); _fire_particles.name = "HideoutCampfireFX"
 	_fire_particles.position = Vector3(0.0, 0.35, -6.5); _fire_particles.amount = 20; _fire_particles.lifetime = 0.85; _fire_particles.emitting = false
 	var pm := ParticleProcessMaterial.new(); pm.direction = Vector3.UP; pm.spread = 18.0

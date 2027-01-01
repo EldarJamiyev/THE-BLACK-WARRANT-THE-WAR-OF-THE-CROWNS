@@ -4,6 +4,8 @@ extends Node3D
 ## Hosts live EldarController, solid collision walls, rigged rival thug NPCs, sculpted crates/barrels,
 ## [E] brawl/exit interactables, alley_night ambience, and boss installation API.
 
+const _VolumetricBeamsScript := preload("res://src/visuals/volumetric_beam_director.gd")
+
 signal scene_completed(result: Dictionary)
 signal exit_requested(reason: String)
 signal brawl_round_resolved(round_num: int, player_hp: float, enemy_hp: float)
@@ -183,6 +185,8 @@ func _build_alley_geometry() -> void:
 
 	var lantern := OmniLight3D.new(); lantern.light_color = Color(1.0, 0.70, 0.34); lantern.light_energy = 2.6
 	lantern.omni_range = 12.0; lantern.position = Vector3(-2.4, 2.6, -4.0); add_child(lantern)
+	var beams: Node3D = _VolumetricBeamsScript.new(); add_child(beams)
+	beams.call("add_lantern_cone", Transform3D(Basis.from_euler(Vector3(0.0, 0.0, deg_to_rad(-18.0))), Vector3(-2.3, 2.9, -4.0)), Color(1.0, 0.72, 0.36), 3.6, 1.45)
 
 	eldar = EldarController.new(); eldar.name = "AlleyEldar3D"; eldar.position = Vector3(0.0, 0.02, 2.2); eldar.active_control = false; add_child(eldar)
 	var thug_ids: Array[String] = ["harlan_wycliffe", "garrick_morn", "tavian_rusk"]

@@ -4,6 +4,8 @@ extends Node3D
 ## Vaulted stone ArrayMesh hall, carved dais, snow-lit arched windows, diplomatic envoy NPCs,
 ## walkable EldarController, KeepReverb routing, and [E] Inspect Record / Parley / Exit.
 
+const _VolumetricBeamsScript := preload("res://src/visuals/volumetric_beam_director.gd")
+
 signal scene_completed(result: Dictionary)
 signal exit_requested(reason: String)
 signal record_inspected(settlement_id: String)
@@ -161,6 +163,11 @@ func _build_hall_geometry() -> void:
 	brazier_lt.omni_range = 14.0
 	brazier_lt.position = Vector3(2.8, 1.8, -5.2)
 	add_child(brazier_lt)
+	var beams: Node3D = _VolumetricBeamsScript.new()
+	add_child(beams)
+	for wz: float in [-5.2, -0.4, 4.2]:
+		beams.call("add_window_beam", Transform3D(Basis.from_euler(Vector3(0.0, 0.0, deg_to_rad(52.0))), Vector3(-6.2, 5.2, wz)), Color(0.76, 0.86, 0.99), 8.5, 1.45)
+	beams.call("add_lantern_cone", Transform3D(Basis.IDENTITY, Vector3(2.8, 3.6, -5.2)), Color(1.0, 0.68, 0.32), 4.0, 1.65)
 
 	eldar = EldarController.new()
 	eldar.name = "FrostgateEldar3D"

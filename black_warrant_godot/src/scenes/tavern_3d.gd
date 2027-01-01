@@ -4,6 +4,8 @@ extends Node3D
 ## Hosts live EldarController, solid collision, rigged patron/keeper NPCs, sculpted props,
 ## [E] interactables (hire/merc/ransom/board game/exit), tavern_crowd ambience & KeepReverb.
 
+const _VolumetricBeamsScript := preload("res://src/visuals/volumetric_beam_director.gd")
+
 signal scene_completed(result: Dictionary)
 signal exit_requested(reason: String)
 signal companion_hired(companion_id: String, cost_sm: int)
@@ -255,6 +257,9 @@ func _build_tavern_geometry() -> void:
 
 	_hearth_light = OmniLight3D.new(); _hearth_light.light_color = Color(1.0, 0.62, 0.28)
 	_hearth_light.light_energy = 3.2; _hearth_light.omni_range = 14.0; _hearth_light.position = Vector3(3.4, 1.5, -4.6); add_child(_hearth_light)
+	var beams: Node3D = _VolumetricBeamsScript.new(); add_child(beams)
+	beams.call("add_lantern_cone", Transform3D(Basis.IDENTITY, Vector3(3.4, 3.4, -4.6)), Color(1.0, 0.66, 0.30), 3.8, 1.85)
+	beams.call("add_lantern_cone", Transform3D(Basis.IDENTITY, Vector3(-3.2, 4.1, -3.5)), Color(1.0, 0.78, 0.44), 4.2, 1.55)
 	_fire_particles = GPUParticles3D.new(); _fire_particles.name = "TavernHearthFireFX"
 	_fire_particles.position = Vector3(3.4, 0.65, -4.9); _fire_particles.amount = 18; _fire_particles.lifetime = 0.7; _fire_particles.emitting = false
 	var pm := ParticleProcessMaterial.new(); pm.direction = Vector3.UP; pm.spread = 14.0

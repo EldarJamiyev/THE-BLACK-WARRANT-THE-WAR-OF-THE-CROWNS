@@ -62,14 +62,17 @@ func _ensure_viewport() -> void:
 	_viewport = SubViewport.new()
 	_viewport.name = "PlanarReflSubViewport"
 	_viewport.transparent_bg = false
+	_viewport.use_hdr_2d = false
 	_viewport.handle_input_locally = false
 	_viewport.gui_disable_input = true
 	_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	_viewport.positional_shadow_atlas_size = 0
 	_viewport.msaa_3d = Viewport.MSAA_DISABLED
+	_viewport.mesh_lod_threshold = 6.0
 	_mirror_cam = Camera3D.new()
 	_mirror_cam.name = "PlanarMirrorCamera3D"
 	_mirror_cam.cull_mask = 0xFFFFF
+	_mirror_cam.far = 220.0
 	_viewport.add_child(_mirror_cam)
 	add_child(_viewport)
 	if _water_mat != null:
@@ -83,10 +86,19 @@ func set_quality_mode(mode: int) -> void:
 			_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 		else:
 			var sc: float = 0.50 if quality_mode >= MODE_HIGH else 0.35
+			_viewport.use_hdr_2d = false
+			_viewport.msaa_3d = Viewport.MSAA_DISABLED
+			_viewport.positional_shadow_atlas_size = 0
+			_viewport.mesh_lod_threshold = 2.0 if quality_mode >= MODE_HIGH else 6.0
 			if not is_equal_approx(sc, _last_scale):
 				_last_scale = sc
 				var base_sz: Vector2 = get_viewport().get_visible_rect().size if is_inside_tree() else Vector2(1280.0, 720.0)
-				_viewport.size = Vector2i(maxi(160, int(base_sz.x * sc)), maxi(90, int(base_sz.y * sc)))
+				var tw: int = maxi(160, int(base_sz.x * sc))
+				var th: int = maxi(90, int(base_sz.y * sc))
+				if quality_mode == MODE_LOW:
+					tw = mini(tw, 448)
+					th = mini(th, 280)
+				_viewport.size = Vector2i(tw, th)
 	if _water_mat != null:
 		_water_mat.set_shader_parameter("use_planar_reflection", enabled and (_viewport != null))
 
@@ -101,7 +113,7 @@ func update_reflection(main_cam: Camera3D) -> void:
 		_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 		return
 	_frame_counter += 1
-	if quality_mode == MODE_LOW and (_frame_counter % 2) != 0:
+	if quality_mode == MODE_LOW and (_frame_counter % 3) != 0:
 		return
 	_mirror_cam.fov = main_cam.fov
 	_mirror_cam.near = main_cam.near

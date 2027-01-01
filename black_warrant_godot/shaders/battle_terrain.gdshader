@@ -108,7 +108,6 @@ void fragment() {
 	METALLIC = mix(0.02, 0.06, ice_mask);
 	SPECULAR = mix(0.38, 0.68, ice_mask);
 	AO = clamp(cavity_ao, 0.42, 1.0);
-	SSS_STRENGTH = 0.48 * snow_m;
-	SSS_TRANSMITTANCE_COLOR = vec4(0.32, 0.56, 0.88, 1.0);
-	BACKLIGHT = vec3(0.16, 0.32, 0.54) * snow_m;
+	// Zero-pass analytic backlit snow translucency (eliminates screen-space SSS pass cost!)
+	BACKLIGHT = vec3(0.24, 0.42, 0.68) * snow_m;
 }

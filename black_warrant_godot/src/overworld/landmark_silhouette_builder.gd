@@ -103,8 +103,8 @@ static func _material(key: String) -> StandardMaterial3D:
 			material.metallic = 0.62
 			material.roughness = 0.48
 		"ice":
-			material.albedo_color = Color(0.56, 0.76, 0.88)
-			material.roughness = 0.56
+			material.albedo_color = Color(0.30, 0.39, 0.48)
+			material.roughness = 0.86
 		"copper":
 			material.albedo_color = Color(0.48, 0.27, 0.13)
 			material.metallic = 0.52

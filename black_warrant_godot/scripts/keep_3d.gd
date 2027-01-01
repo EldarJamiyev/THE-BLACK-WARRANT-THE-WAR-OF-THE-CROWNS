@@ -8,11 +8,13 @@ const _WeatherDirectorScript := preload("res://src/visuals/weather_season_direct
 const _LivingCourtScript := preload("res://src/keep/keep_living_court.gd")
 const _KeepArch := preload("res://src/keep/keep_architecture_builder.gd")
 const _PhantomCamScript := preload("res://src/visuals/phantom_camera_director.gd")
+const _VolumetricBeamsScript := preload("res://src/visuals/volumetric_beam_director.gd")
 
 var eldar: EldarController
 var active: bool = false
 var living_court: Node = null
 var phantom_cam: Node3D = null
+var volumetric_beams: Node3D = null
 
 var _keep_env: Environment = null
 var _hearth_light: OmniLight3D = null
@@ -65,6 +67,14 @@ func _ready() -> void:
 	)
 	living_court.call("configure_court_routines", _court_npcs, _brazier_positions)
 	living_court.call("bind_vargan", _vargan_node, _vargan_solid, _vargan_interact, Vector3(-3.95, 0.0, -4.45))
+	volumetric_beams = _VolumetricBeamsScript.new()
+	add_child(volumetric_beams)
+	for wz: float in [-6.8, 0.0, 6.8]:
+		var wb_basis := Basis.from_euler(Vector3(0.0, 0.0, deg_to_rad(50.0)))
+		volumetric_beams.call("add_window_beam", Transform3D(wb_basis, Vector3(-10.8, 7.6, wz)), Color(0.84, 0.89, 0.98), 11.5, 1.85)
+	volumetric_beams.call("add_lantern_cone", Transform3D(Basis.IDENTITY, Vector3(0.0, 4.4, -13.6)), Color(1.0, 0.68, 0.34), 4.6, 2.2)
+	for bp: Vector3 in _brazier_positions:
+		volumetric_beams.call("add_lantern_cone", Transform3D(Basis.IDENTITY, bp + Vector3(0.0, 3.2, 0.0)), Color(1.0, 0.72, 0.38), 3.6, 1.55)
 	_collect_keep_particles(self)
 	_set_keep_particles_emitting(false)
 	_set_keep_collision_enabled(false)
@@ -140,6 +150,8 @@ func apply_graphics_profile(prof: Dictionary) -> void:
 	for cl: OmniLight3D in _candle_lights:
 		if is_instance_valid(cl):
 			cl.shadow_enabled = false
+	if volumetric_beams != null and is_instance_valid(volumetric_beams):
+		volumetric_beams.call("apply_from_settings")
 
 func _build_great_hall() -> void:
 	var stone_mat: StandardMaterial3D = Vault.make_pbr_material("castle_stone", Color(0.56, 0.57, 0.60), Vector3(0.28, 0.28, 0.28), true, 0.88, 0.02, 1.10)
