@@ -13,6 +13,7 @@ const ARCHIVE_SCN: PackedScene = preload("res://ui/screens/sovereign_archive.tsc
 const DOMAIN_SCN: PackedScene = preload("res://ui/screens/domain_crowns_panel.tscn")
 const SETTINGS_SCN: PackedScene = preload("res://ui/screens/settings_screen.tscn")
 const DOSSIER_BOOK_SCN: PackedScene = preload("res://ui/screens/character_dossier_book.tscn")
+const FORTIFICATION_DOSSIER_SCRIPT: Script = preload("res://ui/screens/fortification_dossier.gd")
 
 const _UIModals := preload("res://src/ui/main_ui_modules/main_ui_modals.gd")
 const _UIOutcomes := preload("res://src/ui/main_ui_modules/main_ui_outcomes.gd")
@@ -45,6 +46,8 @@ var modal_sub: Label
 var modal_body: Control
 var _active_court_screen: RoyalCourtScreen
 var _active_domain_screen: DomainCrownsPanel
+var _active_keep_fortification_dossier: Control
+var _keep_fortification_dossier_fullscreen: bool = false
 var _active_encounter_fight_btn: Button = null
 var _active_overlay_scene_3d: Node3D = null
 var _fade_veil: ColorRect
@@ -248,6 +251,7 @@ func _connect_signals() -> void:
 	settlement_inspector.battle_requested.connect(_launch_battle)
 	settlement_inspector.court_requested.connect(func() -> void: _open_court_screen(""))
 	settlement_inspector.parley_character_requested.connect(func(cid: String) -> void: _open_court_screen(cid))
+	settlement_inspector.fortification_dossier_requested.connect(func() -> void: _open_keep_fortification_dossier(false))
 	settlement_inspector.settlement_hub_action_requested.connect(func(sid: String, act_id: String) -> void:
 		settlement_inspector.visible = false
 		var sheet: Control = SettlementHubModals.build_hub_sheet(sid, act_id, _close_modal, _launch_duel, _launch_siege, func() -> void: _set_keep_mode(true), _on_hub_scene_launch_requested)
@@ -332,6 +336,8 @@ func _on_nav_selected(tab_id: String) -> void:
 		"settings": _open_settings_screen()
 
 func _open_modal(title_text: String, sub_text: String, content: Control, compact: bool = false) -> void:
+	if is_instance_valid(_active_keep_fortification_dossier) and content != _active_keep_fortification_dossier:
+		_release_keep_fortification_dossier()
 	if toast != null: toast.dismiss_immediately()
 	if campaign_hud != null: campaign_hud.clear_all_rail_tooltips()
 	if keep_3d != null and keep_3d.eldar != null: keep_3d.eldar.set_keep_mouse_captured(false)
@@ -362,6 +368,8 @@ func _open_modal(title_text: String, sub_text: String, content: Control, compact
 	_sync_world_labels_visibility()
 
 func _close_modal() -> void:
+	if _keep_fortification_dossier_fullscreen:
+		_release_keep_fortification_dossier()
 	modal_backdrop.visible = false
 	_active_court_screen = null
 	_active_domain_screen = null
@@ -445,6 +453,61 @@ func _open_domain_screen(show_crowns: bool) -> void:
 	else:
 		_open_modal("THE DOMAIN", "GARAMOV DOMAIN · 18,240 KM² CLOSED FRONTIER & FIVE-STRATUM DEEP REACH", scr)
 		scr.show_domain()
+
+func _open_keep_fortification_dossier(expanded: bool) -> void:
+	if not Vault.settlements_by_id.has("blackthorne_keep"):
+		return
+	if _keep_fortification_dossier_fullscreen:
+		_close_modal()
+	else:
+		_release_keep_fortification_dossier()
+	settlement_inspector.visible = false
+	var dossier: Control = FORTIFICATION_DOSSIER_SCRIPT.new() as Control
+	_active_keep_fortification_dossier = dossier
+	_keep_fortification_dossier_fullscreen = expanded
+	dossier.call("configure", expanded)
+	dossier.connect("expanded_requested", Callable(self, "_on_keep_dossier_expansion_requested"))
+	dossier.connect("close_requested", Callable(self, "_on_keep_dossier_close_requested"))
+	if expanded:
+		_open_modal(
+			"BLACKTHORNE KEEP · FORTIFICATION DOSSIER",
+			"LIVE KEEP GARRISON · DOMAIN DEFENCE · WINTER STORES · CONSTRUCTION",
+			dossier,
+			false
+		)
+	else:
+		# A true left task drawer keeps the 3D map mounted and clickable outside
+		# its bounds; it does not raise the modal click-shield over the world.
+		dossier.anchor_left = 0.0
+		dossier.anchor_right = 0.0
+		dossier.anchor_top = 0.0
+		dossier.anchor_bottom = 1.0
+		dossier.offset_left = 18.0
+		dossier.offset_right = 518.0
+		dossier.offset_top = 82.0
+		dossier.offset_bottom = -18.0
+		dossier.z_index = 220
+		dossier.mouse_filter = Control.MOUSE_FILTER_STOP
+		add_child(dossier)
+
+func _release_keep_fortification_dossier() -> void:
+	if is_instance_valid(_active_keep_fortification_dossier):
+		_active_keep_fortification_dossier.queue_free()
+	_active_keep_fortification_dossier = null
+	_keep_fortification_dossier_fullscreen = false
+
+func _on_keep_dossier_close_requested() -> void:
+	if _keep_fortification_dossier_fullscreen:
+		_close_modal()
+	else:
+		_release_keep_fortification_dossier()
+
+func _on_keep_dossier_expansion_requested(expanded: bool) -> void:
+	if _keep_fortification_dossier_fullscreen:
+		_close_modal()
+	else:
+		_release_keep_fortification_dossier()
+	_open_keep_fortification_dossier(expanded)
 
 func _open_settings_screen() -> void:
 	var scr: SettingsScreen = SETTINGS_SCN.instantiate() as SettingsScreen
@@ -743,6 +806,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif event.keycode == KEY_ESCAPE:
 			if dev_console.visible: Events.dev_console_toggled.emit(false)
 			elif modal_backdrop.visible: _close_modal()
+			elif is_instance_valid(_active_keep_fortification_dossier) and not _keep_fortification_dossier_fullscreen: _release_keep_fortification_dossier()
 			elif duel_3d != null and duel_3d.visible: _exit_duel()
 			elif keep_hud.visible: _set_keep_mode(false)
 			elif battle_hud.visible: _exit_battle()

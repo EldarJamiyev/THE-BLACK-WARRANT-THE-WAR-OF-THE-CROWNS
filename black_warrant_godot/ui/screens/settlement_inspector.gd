@@ -10,6 +10,7 @@ signal court_requested()
 signal parley_character_requested(character_id: String)
 signal settlement_hub_action_requested(settlement_id: String, action_id: String)
 signal closed()
+signal fortification_dossier_requested()
 
 var _current_id: String = ""
 var _current_rec: Dictionary = {}
@@ -258,8 +259,11 @@ func _on_primary_action_pressed() -> void:
 			CampaignState.procure_winter_grain()
 			_select_tab("economy")
 		"infra":
-			CampaignState.fortify_settlement(_current_id)
-			_select_tab("infra")
+			if _current_id == "blackthorne_keep":
+				fortification_dossier_requested.emit()
+			else:
+				CampaignState.fortify_settlement(_current_id)
+				_select_tab("infra")
 
 func _select_tab(tab_id: String) -> void:
 	_active_tab = tab_id
@@ -304,7 +308,7 @@ func _select_tab(tab_id: String) -> void:
 			_stat_c.configure("atlas", "CORRIDOR", "Surveyed" if is_dom else "Open", true)
 			_lbl_summary.text = "Toll ledgers, timber yards, and winter granaries supply regional convoys. Procure Goldmere grain before Blackfrost seals the passes."
 		"infra":
-			_btn_march.text = "Fortify (900 SM)"
+			_btn_march.text = "Open Fortification Dossier" if _current_id == "blackthorne_keep" else "Fortify (900 SM)"
 			_stat_a.configure("keep", "CITADEL", "Tier III" if _current_id == "blackthorne_keep" else "Tier I", true)
 			_stat_b.configure("chronicle", "GARRISON", "%d Men" % gar, true)
 			_stat_c.configure("war_table", "ROADS", "Paved Pass" if is_dom else "Dirt Track", true)

@@ -73,11 +73,22 @@ static func build_snapshot(cs: Node) -> Dictionary:
 		"smithing_sys": cs.smithing_sys.serialize() if cs.smithing_sys != null else {},
 		"activities_sim": cs.activities_sim.serialize() if cs.activities_sim != null else {},
 		"kingdom_sim": cs.kingdom_sim.serialize() if cs.kingdom_sim != null else {},
+		"settlement_garrisons": _capture_settlement_garrisons(),
 		"dynasty_mgr": cs.dynasty_mgr.serialize() if cs.dynasty_mgr != null else {},
 		"army_cohesion_sim": cs.army_cohesion_sim.call("serialize") if cs.army_cohesion_sim != null else {},
 		"world_parties_state": (cs.world_parties_state as Array).duplicate(true),
 		"world_parties": cs.party_manager.serialize() if cs.party_manager != null else {}
 	}
+
+static func _capture_settlement_garrisons() -> Dictionary:
+	var saved: Dictionary = {}
+	for settlement_id_v: Variant in Vault.settlements_by_id.keys():
+		var settlement_id: String = str(settlement_id_v)
+		var record_v: Variant = Vault.settlements_by_id.get(settlement_id, {})
+		if record_v is Dictionary:
+			var record: Dictionary = record_v as Dictionary
+			saved[settlement_id] = maxi(0, int(record.get("garrison", 0)))
+	return saved
 
 static func extract_halvar_party_record(wp_dict: Dictionary) -> Dictionary:
 	for sp_v: Variant in (wp_dict.get("parties", []) as Array):
@@ -170,6 +181,7 @@ static func apply_snapshot(cs: Node, parsed: Dictionary) -> bool:
 		cs.chronicle = (parsed["chronicle"] as Array).duplicate()
 	_apply_v3_and_v4_fields(cs, parsed, ver)
 	_apply_subsystems_and_parties(cs, parsed)
+	_apply_settlement_garrisons(parsed)
 	cs._apply_four_ledgers_route_flow()
 	cs._sync_halvar_reckoning_party_state()
 	cs.state_changed.emit()
@@ -262,6 +274,35 @@ static func _apply_subsystems_and_parties(cs: Node, parsed: Dictionary) -> void:
 	var saved_halvar_rec: Dictionary = extract_halvar_party_record(wp_dict)
 	cs.party_manager.deserialize(wp_dict, Vault.settlements_by_id, Vault.routes)
 	restore_halvar_party_fields(cs.party_manager.parties, saved_halvar_rec)
+
+static func _apply_settlement_garrisons(parsed: Dictionary) -> void:
+	# Start from the authored location ledger so older/partial v7 saves cannot
+	# inherit stale in-memory values for settlements absent from their snapshot.
+	var saved: Dictionary = {}
+	var base_text: String = FileAccess.get_file_as_string("res://data/locations.json")
+	var base_data: Variant = JSON.parse_string(base_text)
+	if typeof(base_data) == TYPE_DICTIONARY:
+		var base_settlements: Array = (base_data as Dictionary).get("settlements", []) as Array
+		for settlement_v: Variant in base_settlements:
+			if settlement_v is Dictionary:
+				var base_record: Dictionary = settlement_v as Dictionary
+				var base_id: String = str(base_record.get("id", ""))
+				if not base_id.is_empty():
+					saved[base_id] = maxi(0, int(base_record.get("garrison", 0)))
+
+	var raw: Variant = parsed.get("settlement_garrisons", {})
+	if typeof(raw) == TYPE_DICTIONARY:
+		for settlement_id_v: Variant in (raw as Dictionary).keys():
+			var settlement_id: String = str(settlement_id_v)
+			saved[settlement_id] = clampi(int((raw as Dictionary)[settlement_id_v]), 0, 100000)
+
+	for settlement_id_v: Variant in saved.keys():
+		var settlement_id: String = str(settlement_id_v)
+		if not Vault.settlements_by_id.has(settlement_id):
+			continue
+		var record: Dictionary = Vault.settlements_by_id[settlement_id] as Dictionary
+		record["garrison"] = clampi(int(saved[settlement_id]), 0, 100000)
+		Vault.settlements_by_id[settlement_id] = record
 
 static func write_save_file(payload: Dictionary) -> bool:
 	var f: FileAccess = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
