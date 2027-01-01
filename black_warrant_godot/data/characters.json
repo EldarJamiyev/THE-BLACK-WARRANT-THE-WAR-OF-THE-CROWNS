@@ -9183,7 +9183,7 @@
       "age": null,
       "atBlackthorneDay1": false,
       "isEldar": false,
-      "artPath": "",
+      "artPath": "assets/art/characters/Zarek Shivergaol — The Man Who Signed Twice.jpg",
       "hiddenUntilEvidence": true,
       "summary": "Zarek Shivergaol is the former senior Warden of Bitterglass custody, concealed inside Bastian Harrow's Rimegard retinue on Campaign Day 1. He signed an irregular custody transfer concerning Elira Garamov and later certified a corrected register that obscured a gap in the custody sequence. He did not carry out or witness the killing. His identity is withheld from the player until an independently held Rimegard duty return is matched against at least two existing evidence fragments.",
       "quote": "I signed what I knew was irregular. I will not tell you I saw what I did not see.",
@@ -9610,7 +9610,8 @@
           "targetId": "nargiz_garamov",
           "description": "Younger sister · relief and evacuation coordination"
         }
-      ]
+      ],
+      "artPath": "assets/art/characters/Banu Garamov — The Snow Shield.jpg"
     },
     {
       "id": "gunay_garamov",
@@ -9709,7 +9710,8 @@
           "targetId": "shabnam_garamov",
           "description": "Younger sister · access, medicine and contingency planning"
         }
-      ]
+      ],
+      "artPath": "assets/art/characters/Gunay Garamov — The Iron Abacus.jpg"
     },
     {
       "id": "damir_garamov",
@@ -9804,7 +9806,8 @@
           "targetId": "eldar_garamov",
           "description": "Older brother · readiness inspection without borrowed authority"
         }
-      ]
+      ],
+      "artPath": "assets/art/characters/Damir Garamov — The Iron Fist.jpg"
     },
     {
       "id": "zarifa_garamov",
@@ -9895,7 +9898,8 @@
           "targetId": "ysabet_marlowe",
           "description": "Treasury auditor · advice is not treasury authority"
         }
-      ]
+      ],
+      "artPath": "assets/art/characters/Zarifa Garamov — The Silver Viper.jpg"
     },
     {
       "id": "rashad_garamov",
@@ -9990,7 +9994,8 @@
           "targetId": "zarifa_garamov",
           "description": "Older sister · commercial and street intermediaries"
         }
-      ]
+      ],
+      "artPath": "assets/art/characters/Rashad Garamov — Mad Rashad.jpg"
     },
     {
       "id": "nargiz_garamov",
@@ -10085,7 +10090,8 @@
           "targetId": "mistress_elowen",
           "description": "Chief Physician · clinical boundaries"
         }
-      ]
+      ],
+      "artPath": "assets/art/characters/Nargiz Garamov — The Winter Mother.jpg"
     },
     {
       "id": "shabnam_garamov",
@@ -10176,7 +10182,8 @@
           "targetId": "mistress_elowen",
           "description": "Chief Physician · clinical decisions remain with the physician"
         }
-      ]
+      ],
+      "artPath": "assets/art/characters/Shabnam Garamov — The White Glove.jpg"
     },
     {
       "id": "farid_garamov",
@@ -10271,7 +10278,8 @@
           "targetId": "eveline_rosenthal",
           "description": "Principal envoy · introductions do not displace her office"
         }
-      ]
+      ],
+      "artPath": "assets/art/characters/Farid Garamov — The Northern Wind.jpg"
     },
     {
       "id": "gamar_garamov",
@@ -10366,7 +10374,8 @@
           "targetId": "torren_reed",
           "description": "Master of Scouts · field work remains within the established office"
         }
-      ]
+      ],
+      "artPath": "assets/art/characters/Gamar Garamov — The Frontier Shadow.jpg"
     }
   ],
   "dossierStatMethodology": {
