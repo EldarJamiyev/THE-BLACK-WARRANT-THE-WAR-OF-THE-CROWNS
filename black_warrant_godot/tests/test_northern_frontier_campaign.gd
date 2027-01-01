@@ -148,7 +148,7 @@ func test_northern_frontier_state_sanitizer_rejects_invalid_progress_and_endings
 	})
 	assert_eq(int(clean.get("stage", -1)), 5)
 	assert_eq(int(clean.get("pending_stage", 0)), -1)
-	assert_eq(int(clean.get("next_offer_day", 0)), 24)
+	assert_eq(int(clean.get("next_offer_day", -1)), 0, "A completed arc cannot be rescheduled by save sanitization.")
 	assert_eq(str(clean.get("ending", "")), "")
 	assert_eq(int(clean.get("moot_standing", 0)), 10)
 	assert_eq((clean.get("choice_history", []) as Array).size(), 2)
