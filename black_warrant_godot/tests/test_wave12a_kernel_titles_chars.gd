@@ -185,8 +185,10 @@ func test_simulation_clock_controls_and_roundtrip() -> void:
 	var saved: Dictionary = clk.call("serialize") as Dictionary
 	clk.call("set_speed", 1)
 	clk.call("deserialize", saved)
-	assert_eq(int(clk.call("get_speed")), 3)
+	assert_eq(int(clk.call("get_speed")), 0)
 	assert_true(bool(clk.call("is_paused")))
+	clk.call("toggle_pause")
+	assert_eq(int(clk.call("get_speed")), 3)
 
 func test_title_hierarchy_and_succession_sim() -> void:
 	var ts: RefCounted = _load_script_instance(P_TITLES)
@@ -200,10 +202,10 @@ func test_title_hierarchy_and_succession_sim() -> void:
 	assert_true(int(ts.call("get_domain_limit", "eldar_garamov", 14, 4)) >= 3)
 	var held: Array = ts.call("get_titles_held_by", str(county.get("holder_id", ""))) as Array
 	assert_true(held.size() >= 1)
-	ts.call("add_claim", "darian_garamov", "c_blackthorne_keep", "unpressed")
-	var granted: bool = bool(ts.call("grant_title", "c_blackthorne_keep", str(county.get("holder_id", "")), "serella_garamov"))
+	ts.call("add_claim", "darian_garamov", "county_blackthorne_keep", "unpressed")
+	var granted: bool = bool(ts.call("grant_title", "county_blackthorne_keep", str(county.get("holder_id", "")), "serella_garamov"))
 	assert_true(granted, "grant_title should transfer county")
-	var rev_res: Dictionary = ts.call("revoke_title", "c_blackthorne_keep", "serella_garamov", true) as Dictionary
+	var rev_res: Dictionary = ts.call("revoke_title", "county_blackthorne_keep", "serella_garamov", true) as Dictionary
 	assert_true(bool(rev_res.get("ok", true)))
 	var _cr: Dictionary = ts.call("create_title", "d_custom_test", "eldar_garamov", 1000) as Dictionary
 	ts.call("step_monthly", 30)
@@ -212,17 +214,18 @@ func test_title_hierarchy_and_succession_sim() -> void:
 
 	assert_true(bool(ss.call("set_realm_law", "garamov_domain", "partition")))
 	assert_true(bool(ss.call("set_gender_law", "garamov_domain", "equal")))
-	assert_true(bool(ss.call("set_title_elective", "e_high_throne", "seven_elector_high_throne")))
+	assert_true(bool(ss.call("set_title_elective", "high_throne", "seven_elector_high_throne")))
 	var children: Array = [
 		{"id": "serella_garamov", "gender": "female", "age": 18, "legitimate": true},
 		{"id": "darian_garamov", "gender": "male", "age": 20, "legitimate": false}
 	]
-	var prev_part: Dictionary = ss.call("get_succession_preview", "eldar_garamov", "garamov_domain", children, ["c_blackthorne_keep", "c_greybridge"]) as Dictionary
+	var held_sample: Array[String] = ["county_blackthorne_keep", "county_greybridge"]
+	var prev_part: Dictionary = ss.call("get_succession_preview", "eldar_garamov", "garamov_domain", children, held_sample) as Dictionary
 	assert_eq(str(prev_part.get("primary_heir", "")), "serella_garamov", "Serella must be Day-1 canon heir")
 	assert_true(bool(ss.call("set_realm_law", "garamov_domain", "primogeniture")))
-	var prev_primo: Dictionary = ss.call("get_succession_preview", "eldar_garamov", "garamov_domain", children, ["c_blackthorne_keep", "c_greybridge"]) as Dictionary
+	var prev_primo: Dictionary = ss.call("get_succession_preview", "eldar_garamov", "garamov_domain", children, held_sample) as Dictionary
 	assert_eq(str(prev_primo.get("primary_heir", "")), "serella_garamov")
-	var vote: Dictionary = ss.call("cast_elector_vote", "e_high_throne", "elector_1", "eldar_garamov", true) as Dictionary
+	var vote: Dictionary = ss.call("cast_elector_vote", "high_throne", "elector_1", "eldar_garamov", true) as Dictionary
 	assert_true(bool(vote.get("hook_forced", false)) or bool(vote.get("ok", true)))
 	var exec_res: Dictionary = ss.call("execute_succession", "eldar_garamov", "garamov_domain", children, ts) as Dictionary
 	assert_eq(str(exec_res.get("primary_heir", "")), "serella_garamov")
