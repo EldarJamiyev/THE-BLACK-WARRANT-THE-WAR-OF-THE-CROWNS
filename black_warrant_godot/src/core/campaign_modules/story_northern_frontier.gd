@@ -40,7 +40,7 @@ static func sanitize_state(raw: Variant) -> Dictionary:
 	clean["pending_stage"] = clampi(int(src.get("pending_stage", -1)), -1, LAST_STAGE - 1)
 	if int(clean["pending_stage"]) != int(clean["stage"]):
 		clean["pending_stage"] = -1
-	clean["next_offer_day"] = maxi(FIRST_OFFER_DAY, int(src.get("next_offer_day", FIRST_OFFER_DAY)))
+	clean["next_offer_day"] = 0 if int(clean["stage"]) >= LAST_STAGE else maxi(FIRST_OFFER_DAY, int(src.get("next_offer_day", FIRST_OFFER_DAY)))
 	clean["last_offer_day"] = maxi(0, int(src.get("last_offer_day", 0)))
 	clean["last_resolved_day"] = maxi(0, int(src.get("last_resolved_day", 0)))
 	clean["contact_authenticated"] = bool(src.get("contact_authenticated", false))
@@ -132,7 +132,7 @@ static func _build_dispatch(stage: int, campaign_day: int) -> Dictionary:
 				"body": "A small delegation arrives at the Monolith under a declared guest token and asks for a witnessed hearing. Its speaker names herself Runa Aeskar and describes a human confederacy beyond the ice frontier: the Whale Houses, White-Ridge, Stoneback, Salt-Coast and Farwake. She speaks a language no posted interpreter can yet render reliably, then offers a short Skeldic trade greeting. The first-contact report is corroborated by the gate watch and a second interpreter, but the coastline, population and political reach remain unsurveyed. Runa's authority is limited to a temporary mandate from a gathering she calls the Great Moot. Her people face poor fisheries and a hard winter; she requests a lawful channel for grain, iron and safe passage. The known Skeld Western Archipelago is not involved.",
 				"choices": [
 					{"label": "Receive the Delegation Under Witnessed Guest Right", "northern_frontier_stage": 0, "northern_frontier_choice": "welcome_envoy", "note": "The Monolith received Runa Aeskar's delegation under witnessed guest terms. The first human contact beyond the frontier is authenticated; no territorial claim or permanent treaty was accepted."},
-					{"label": "Require a Second Interpreter and Separate Clan Testimony", "northern_frontier_stage": 0, "northern_frontier_choice": "require_witnesses", "note": "The first contact was entered provisionally pending independent interpretation and separate clan testimony. The Aeskar remain guests, not subjects or an enemy muster."},
+					{"label": "Require a Second Interpreter and Separate Clan Testimony", "northern_frontier_stage": 0, "northern_frontier_choice": "require_witnesses", "note": "Contact itself is authenticated by the gate watch; the reach of Runa's mandate remains provisional pending independent interpretation and separate clan testimony. The Aeskar remain guests, not subjects or an enemy muster."},
 					{"label": "Send a Modest Winter Provision Gift", "northern_frontier_stage": 0, "northern_frontier_choice": "send_provisions", "note": "A limited grain gift was dispatched to the delegation's receiving party. The quantity actually released is recorded from the existing stores; no new supply was created."}
 				]
 			}
