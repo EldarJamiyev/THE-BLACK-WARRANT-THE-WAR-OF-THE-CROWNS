@@ -189,7 +189,7 @@ func _build_left_rail() -> void:
 		["court", "court", "Court [C]", "[C] The Royal Court & Parley (128 Persons)"],
 		["party", "host", "Party [P]", "[P] Party Roster, Troop Upgrades & Prisoners"],
 		["domain", "realm", "Domain", "Garamov Domain, Academy & Deep Reach"],
-		["host", "host", "Battle", "The Black Banner — 3D Tactical Drill"],
+		["host", "host", "Military", "Military & War · Black Banner, Domain Security and Field Army"],
 		["crowns", "diplomacy", "Crowns", "Foreign Crowns & 13-Polity Treaties"],
 		["reckoning", "chronicle", "Reckoning", "Halvar Garamov · The Ice-and-Blood Reckoning"],
 		["archive", "chronicle", "Archive", "[M] The Grand Archive"],
