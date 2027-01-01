@@ -13,6 +13,7 @@ const ARCHIVE_SCN: PackedScene = preload("res://ui/screens/sovereign_archive.tsc
 const DOMAIN_SCN: PackedScene = preload("res://ui/screens/domain_crowns_panel.tscn")
 const SETTINGS_SCN: PackedScene = preload("res://ui/screens/settings_screen.tscn")
 const DOSSIER_BOOK_SCN: PackedScene = preload("res://ui/screens/character_dossier_book.tscn")
+const FORTIFICATION_DOSSIER_SCRIPT: Script = preload("res://ui/screens/fortification_dossier.gd")
 
 const _UIModals := preload("res://src/ui/main_ui_modules/main_ui_modals.gd")
 const _UIOutcomes := preload("res://src/ui/main_ui_modules/main_ui_outcomes.gd")
@@ -248,6 +249,7 @@ func _connect_signals() -> void:
 	settlement_inspector.battle_requested.connect(_launch_battle)
 	settlement_inspector.court_requested.connect(func() -> void: _open_court_screen(""))
 	settlement_inspector.parley_character_requested.connect(func(cid: String) -> void: _open_court_screen(cid))
+	settlement_inspector.fortification_dossier_requested.connect(func() -> void: _open_keep_fortification_dossier(false))
 	settlement_inspector.settlement_hub_action_requested.connect(func(sid: String, act_id: String) -> void:
 		settlement_inspector.visible = false
 		var sheet: Control = SettlementHubModals.build_hub_sheet(sid, act_id, _close_modal, _launch_duel, _launch_siege, func() -> void: _set_keep_mode(true), _on_hub_scene_launch_requested)
@@ -445,6 +447,22 @@ func _open_domain_screen(show_crowns: bool) -> void:
 	else:
 		_open_modal("THE DOMAIN", "GARAMOV DOMAIN · 18,240 KM² CLOSED FRONTIER & FIVE-STRATUM DEEP REACH", scr)
 		scr.show_domain()
+
+func _open_keep_fortification_dossier(expanded: bool) -> void:
+	if not Vault.settlements_by_id.has("blackthorne_keep"):
+		return
+	var dossier: Control = FORTIFICATION_DOSSIER_SCRIPT.new() as Control
+	dossier.call("configure", expanded)
+	dossier.connect("expanded_requested", Callable(self, "_on_keep_dossier_expansion_requested"))
+	_open_modal(
+		"BLACKTHORNE KEEP · FORTIFICATION DOSSIER",
+		"LIVE KEEP GARRISON · DOMAIN DEFENCE · WINTER STORES · CONSTRUCTION",
+		dossier,
+		not expanded
+	)
+
+func _on_keep_dossier_expansion_requested(expanded: bool) -> void:
+	_open_keep_fortification_dossier(expanded)
 
 func _open_settings_screen() -> void:
 	var scr: SettingsScreen = SETTINGS_SCN.instantiate() as SettingsScreen
