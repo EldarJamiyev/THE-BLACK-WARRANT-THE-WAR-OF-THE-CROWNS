@@ -107,7 +107,13 @@ func test_living_civilization_atlas_calendar_geography_and_family_companions() -
 		month_day_total += int(length_v)
 	assert_eq(month_day_total, 364, "Four 91-day seasons are followed by one intercalary Crownrest day.")
 	assert_eq(str(calendar.get("intercalaryDay", "")), "Crownrest")
-	assert_eq((atlas.get("languages", []) as Array).size(), 11)
+	var languages: Array = atlas.get("languages", []) as Array
+	assert_eq(languages.size(), 12, "Aeskar Speech is an additive post-contact regional language.")
+	var aeskar_language_registered: bool = false
+	for language_v: Variant in languages:
+		if language_v is Dictionary and str((language_v as Dictionary).get("id", "")) == "aeskar_speech":
+			aeskar_language_registered = str((language_v as Dictionary).get("regionId", "")) == "northern_archipelago"
+	assert_true(aeskar_language_registered, "Aeskar Speech must remain region-scoped and distinct from the eleven existing language registers.")
 	assert_true((atlas.get("smallfolkAndCivicLife", {}) as Dictionary).has("pressureChannels"))
 	assert_eq(((atlas.get("maritimeDoctrine", {}) as Dictionary).get("vesselTypes", []) as Array).size(), 4)
 	assert_true((atlas.get("bankingAndCredit", {}) as Dictionary).has("gameplayRules"))
