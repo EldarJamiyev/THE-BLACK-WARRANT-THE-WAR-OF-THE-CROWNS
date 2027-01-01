@@ -1,0 +1,51 @@
+{
+  "schema_rev": 1,
+  "traditions": [
+    { "id": "frontier_watch", "name": "Frontier Watch" },
+    { "id": "winter_granaries", "name": "Winter Granaries" },
+    { "id": "iron_discipline", "name": "Iron Discipline" },
+    { "id": "law_of_seals", "name": "Law of Seals" },
+    { "id": "river_barges", "name": "River Barges" },
+    { "id": "coastal_raiders", "name": "Coastal Mariners" },
+    { "id": "steppe_riders", "name": "Steppe Outriders" },
+    { "id": "deep_mining", "name": "Deep Seam Craft" },
+    { "id": "stone_masons", "name": "Stone Masons" },
+    { "id": "oral_sagas", "name": "Oral Sagas" },
+    { "id": "sanctuary_learning", "name": "Sanctuary Learning" },
+    { "id": "guild_ledgers", "name": "Guild Ledgers" }
+  ],
+  "innovations": [
+    { "id": "cairn_beacons", "era": "tribal", "name": "Cairn Beacons" },
+    { "id": "timber_palisades", "era": "tribal", "name": "Timber Palisades" },
+    { "id": "sled_logistics", "era": "tribal", "name": "Winter Sled Logistics" },
+    { "id": "hearth_moot", "era": "tribal", "name": "Hearth Moot" },
+    { "id": "stone_keeps", "era": "early_medieval", "name": "Stone Keeps" },
+    { "id": "wax_ledger_audits", "era": "early_medieval", "name": "Wax Ledger Audits" },
+    { "id": "heavy_crossbows", "era": "early_medieval", "name": "Windlass Crossbows" },
+    { "id": "relay_posts", "era": "early_medieval", "name": "Courier Relay Posts" },
+    { "id": "concentric_walls", "era": "high_medieval", "name": "Concentric Curtain Walls" },
+    { "id": "iron_plate_smithing", "era": "high_medieval", "name": "Plate Forging" },
+    { "id": "chartered_fairs", "era": "high_medieval", "name": "Chartered Toll Fairs" },
+    { "id": "academy_doctrine", "era": "high_medieval", "name": "Academy Officer Doctrine" },
+    { "id": "counterweight_engines", "era": "late_medieval", "name": "Counterweight Siegecraft" },
+    { "id": "sovereign_mint", "era": "late_medieval", "name": "Sovereign Silver Mint" },
+    { "id": "permanent_wardens", "era": "late_medieval", "name": "Permanent Frontier Wardens" },
+    { "id": "electoral_chancery", "era": "late_medieval", "name": "Electoral Chancery" }
+  ],
+  "cultures": [
+    { "id": "garamov_domain", "name": "Blackthorne North", "ethos": "stoic", "heritage": "northern", "language": "old_garamic", "martial_custom": "shield_wall", "traditions": ["frontier_watch", "winter_granaries", "iron_discipline", "deep_mining"], "unlocked_innovations": ["cairn_beacons", "sled_logistics", "stone_keeps"] },
+    { "id": "valedorn", "name": "Valedorn", "ethos": "courtly", "heritage": "central", "language": "high_valedorn", "martial_custom": "heavy_lance", "traditions": ["law_of_seals", "guild_ledgers", "stone_masons"], "unlocked_innovations": ["wax_ledger_audits", "stone_keeps"] },
+    { "id": "garam", "name": "Garam", "ethos": "stoic", "heritage": "northern", "language": "old_garamic", "martial_custom": "winter_infantry", "traditions": ["winter_granaries", "frontier_watch", "stone_masons"], "unlocked_innovations": ["cairn_beacons", "timber_palisades"] },
+    { "id": "ashen", "name": "Ashen Imperial", "ethos": "bellicose", "heritage": "southern", "language": "ashen_tongue", "martial_custom": "imperial_cohort", "traditions": ["iron_discipline", "law_of_seals", "stone_masons"], "unlocked_innovations": ["stone_keeps", "heavy_crossbows"] },
+    { "id": "steppe", "name": "Eastern Steppe", "ethos": "bellicose", "heritage": "steppe", "language": "tengir_speech", "martial_custom": "horse_archers", "traditions": ["steppe_riders", "oral_sagas", "frontier_watch"], "unlocked_innovations": ["relay_posts", "cairn_beacons"] },
+    { "id": "avarran", "name": "Avarran", "ethos": "bureaucratic", "heritage": "central", "language": "high_valedorn", "martial_custom": "heavy_lance", "traditions": ["law_of_seals", "sanctuary_learning", "guild_ledgers"], "unlocked_innovations": ["wax_ledger_audits", "chartered_fairs"] },
+    { "id": "ordel", "name": "Ordel River", "ethos": "mercantile", "heritage": "riverland", "language": "ordel_cant", "martial_custom": "pike_and_barge", "traditions": ["river_barges", "guild_ledgers", "winter_granaries"], "unlocked_innovations": ["chartered_fairs", "wax_ledger_audits"] },
+    { "id": "skeld", "name": "Skeld Maritime", "ethos": "seafaring", "heritage": "maritime", "language": "skeld_norse", "martial_custom": "longship_levy", "traditions": ["coastal_raiders", "oral_sagas", "river_barges"], "unlocked_innovations": ["timber_palisades", "sled_logistics"] },
+    { "id": "thornwald", "name": "Thornwald", "ethos": "stoic", "heritage": "northern", "language": "old_garamic", "martial_custom": "forest_wardens", "traditions": ["frontier_watch", "stone_masons", "winter_granaries"], "unlocked_innovations": ["timber_palisades", "stone_keeps"] },
+    { "id": "veyrmark", "name": "Veyrmark", "ethos": "courtly", "heritage": "central", "language": "high_valedorn", "martial_custom": "heavy_lance", "traditions": ["guild_ledgers", "law_of_seals", "river_barges"], "unlocked_innovations": ["wax_ledger_audits", "heavy_crossbows"] },
+    { "id": "lumenhold", "name": "Lumenhold", "ethos": "spiritual", "heritage": "central", "language": "sanctuary_latin", "martial_custom": "order_knights", "traditions": ["sanctuary_learning", "stone_masons", "law_of_seals"], "unlocked_innovations": ["stone_keeps", "academy_doctrine"] },
+    { "id": "marcher", "name": "Marcher", "ethos": "stoic", "heritage": "frontier", "language": "old_garamic", "martial_custom": "frontier_levy", "traditions": ["frontier_watch", "iron_discipline", "stone_masons"], "unlocked_innovations": ["cairn_beacons", "stone_keeps"] },
+    { "id": "hollow_crown", "name": "Hollow Crown", "ethos": "bellicose", "heritage": "frontier", "language": "ashen_tongue", "martial_custom": "reaver_band", "traditions": ["frontier_watch", "iron_discipline", "deep_mining"], "unlocked_innovations": ["timber_palisades", "heavy_crossbows"] },
+    { "id": "aeskar", "name": "Aeskar", "ethos": "communal", "heritage": "archipelago", "language": "aeskar_old", "martial_custom": "sea_wardens", "traditions": ["oral_sagas", "coastal_raiders", "winter_granaries"], "unlocked_innovations": ["hearth_moot", "cairn_beacons"] }
+  ]
+}

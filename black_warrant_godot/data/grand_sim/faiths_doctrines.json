@@ -1,0 +1,75 @@
+{
+  "schema_rev": 1,
+  "faiths": [
+    {
+      "id": "lumenhold_orthodoxy",
+      "name": "Lumenhold Orthodoxy",
+      "group": "crown_church",
+      "stance_to_outsiders": "hostile",
+      "fervor": 72,
+      "tenets": ["sacred_oaths", "sanctuary_alms", "high_chancery"],
+      "doctrines": {
+        "marriage": "monogamous",
+        "clerical": "temporal_appoint",
+        "crimes": ["heresy", "oathbreaking", "murder"]
+      },
+      "holy_sites": ["lumenhold", "valedorn_city", "silvercross", "snowveil_abbey", "falcrest"]
+    },
+    {
+      "id": "northern_hearth_ways",
+      "name": "Northern Hearth Ways",
+      "group": "northern_rite",
+      "stance_to_outsiders": "hostile",
+      "fervor": 78,
+      "tenets": ["winter_hospitality", "ancestral_cairns", "iron_duty"],
+      "doctrines": {
+        "marriage": "monogamous",
+        "clerical": "lay_elders",
+        "crimes": ["oathbreaking", "murder", "embezzlement"]
+      },
+      "holy_sites": ["blackthorne_keep", "rimegard", "the_monolith", "frostgate", "greybridge"]
+    },
+    {
+      "id": "ashen_imperial_rite",
+      "name": "Ashen Imperial Rite",
+      "group": "imperial_rite",
+      "stance_to_outsiders": "evil",
+      "fervor": 68,
+      "tenets": ["imperial_order", "martial_penance", "civic_tribute"],
+      "doctrines": {
+        "marriage": "monogamous",
+        "clerical": "state_prefect",
+        "crimes": ["heresy", "oathbreaking", "murder"]
+      },
+      "holy_sites": ["aurevannis", "ashen_stair", "ironvale", "thornhall", "elyrath_ruins"]
+    },
+    {
+      "id": "steppe_sky_oath",
+      "name": "Steppe Sky-Oath",
+      "group": "steppe_tradition",
+      "stance_to_outsiders": "hostile",
+      "fervor": 74,
+      "tenets": ["open_horizon", "blood_oath", "rider_hospitality"],
+      "doctrines": {
+        "marriage": "consorts",
+        "clerical": "shaman_elders",
+        "crimes": ["oathbreaking", "murder"]
+      },
+      "holy_sites": ["ordu_tengir", "wolfhaven", "ironcrag_hold", "palehorn_crossing", "direwatch_city"]
+    },
+    {
+      "id": "aeskar_oral_law",
+      "name": "Aeskar Oral Law",
+      "group": "northern_rite",
+      "stance_to_outsiders": "hostile",
+      "fervor": 80,
+      "tenets": ["spoken_memory", "tidal_reckoning", "shared_oar"],
+      "doctrines": {
+        "marriage": "monogamous",
+        "clerical": "law_speakers",
+        "crimes": ["oathbreaking", "embezzlement"]
+      },
+      "holy_sites": ["krakens_reach", "greysea_rampart", "frostspire_bastion", "the_monolith", "rimewatch_fort"]
+    }
+  ]
+}
