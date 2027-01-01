@@ -7,6 +7,8 @@ var _lbl_head: Label = null
 var _lbl_spouse: Label = null
 var _children_box: VBoxContainer = null
 var _ancestors_box: VBoxContainer = null
+var _siblings_grid: GridContainer = null
+const HOUSE_GARAMOV_SIBLING_IDS: Array[String] = ["serella_garamov","eldar_garamov","banu_garamov","gunay_garamov","damir_garamov","togrul_garamov","zarifa_garamov","rashad_garamov","nargiz_garamov","shabnam_garamov","farid_garamov","gamar_garamov"]
 var _tog_perm: SovereignToggle = null
 
 func _ready() -> void:
@@ -58,6 +60,22 @@ func _ready() -> void:
 	UITokens.style_serif_label(_lbl_spouse, 13, UITokens.INK_DARK)
 	lvb.add_child(_lbl_spouse)
 
+	var family_header := SectionHeader.new()
+	lvb.add_child(family_header)
+	family_header.configure("THE TWELVE OF HOUSE GARAMOV", "RODERAN & ELIRA'S CHILDREN · HISTORICAL HOUSEHOLD, NOT PLAYER HEIRS", true)
+	var family_scroll := ScrollContainer.new()
+	family_scroll.custom_minimum_size = Vector2(0, 196)
+	family_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	family_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	lvb.add_child(family_scroll)
+	_siblings_grid = GridContainer.new()
+	_siblings_grid.columns = 3
+	_siblings_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_siblings_grid.add_theme_constant_override("h_separation", 6)
+	_siblings_grid.add_theme_constant_override("v_separation", 6)
+	family_scroll.add_child(_siblings_grid)
+	_build_household_sibling_roll()
+
 	var act_hb := HBoxContainer.new()
 	act_hb.add_theme_constant_override("separation", 8)
 	var b_marry := Button.new()
@@ -107,6 +125,7 @@ func _ready() -> void:
 
 func refresh() -> void:
 	var dyn: DynastyManager = CampaignState.dynasty_mgr
+	_build_household_sibling_roll()
 	_lbl_head.text = "%s · Age %d · Generation %d · %s" % [
 		dyn.clan_head_name.to_upper(), dyn.clan_head_age, dyn.generation_number,
 		"LIVING" if dyn.clan_head_alive else "FALLEN"
@@ -170,6 +189,41 @@ func refresh() -> void:
 		al.text = "Gen %d · %s (Aged %d)" % [int(anc.get("generation", 1)), str(anc.get("name", "")), int(anc.get("age_at_passing", 0))]
 		UITokens.style_serif_label(al, 12, UITokens.INK_DARK)
 		_ancestors_box.add_child(al)
+
+
+func _build_household_sibling_roll() -> void:
+	if _siblings_grid == null:
+		return
+	for child: Node in _siblings_grid.get_children():
+		child.queue_free()
+	for sibling_id: String in HOUSE_GARAMOV_SIBLING_IDS:
+		var character: Dictionary = Vault.characters_by_id.get(sibling_id, {}) as Dictionary
+		if character.is_empty():
+			continue
+		var item := PanelContainer.new()
+		item.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		item.add_theme_stylebox_override("panel", UITokens.make_vellum_well_style())
+		_siblings_grid.add_child(item)
+		var body := HBoxContainer.new()
+		body.add_theme_constant_override("separation", 5)
+		item.add_child(body)
+		body.add_child(_make_portrait_medallion(sibling_id, str(character.get("name", "??")).substr(0, 2).to_upper(), 34))
+		var details := VBoxContainer.new()
+		details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		details.add_theme_constant_override("separation", 1)
+		body.add_child(details)
+		var name_label := Label.new()
+		name_label.text = "%02d · %s" % [int(character.get("familyOrder", 0)), str(character.get("name", "Unknown"))]
+		name_label.autowrap_mode = TextServer.AUTOWRAP_WORD
+		UITokens.style_ui_label(name_label, 11, UITokens.INK_DARK)
+		details.add_child(name_label)
+		var age_label := Label.new()
+		var location: Dictionary = Vault.settlements_by_id.get(str(character.get("locationId", "")), {}) as Dictionary
+		var location_name: String = str(location.get("name", "Location not recorded"))
+		age_label.text = "Age %d · %s" % [int(character.get("age", 0)), "At Keep" if bool(character.get("atBlackthorneDay1", false)) else location_name]
+		age_label.autowrap_mode = TextServer.AUTOWRAP_WORD
+		UITokens.style_ui_label(age_label, 9, UITokens.INK_MUTED)
+		details.add_child(age_label)
 
 func _make_portrait_medallion(char_id: String, fallback_initials: String, px_size: int) -> PanelContainer:
 	var frame := PanelContainer.new()

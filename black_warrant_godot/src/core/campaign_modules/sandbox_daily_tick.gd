@@ -134,6 +134,7 @@ static func on_new_day(cs: Node) -> void:
 	step_daily_ledgers(cs)
 	check_frontier_dispatches(cs)
 	cs._offer_pre_campaign_story_dispatches()
+	cs._offer_garamov_family_dispatch()
 
 static func check_frontier_dispatches(cs: Node) -> void:
 	match int(cs.campaign_day):

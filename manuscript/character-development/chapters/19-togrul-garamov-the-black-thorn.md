@@ -4,7 +4,7 @@
 
 ### Chronology: From childhood in Blackthorne Keep through Campaign Day 1 · Late Autumn · 06:00; exact birth date and calendar year remain unestablished
 
-### Continuity: Toğrul is the youngest full sibling of Serella and Eldar, four years younger than Eldar, and twenty-eight at Campaign Day 1. His parents are Roderan and Elira Garamov. He is a House Garamov household champion, not a sworn Black Banner member, commander, sovereign or claimant by ambition. His directed personal loyalty to Eldar remains immutable at 100/100. He has no knowledge of Valedorn events until credible information reaches Blackthorne by an actual route.
+### Continuity: Toğrul is the sixth-born sibling of Serella and Eldar, four years younger than Eldar, and twenty-eight at Campaign Day 1. His parents are Roderan and Elira Garamov. He is a House Garamov household champion, not a sworn Black Banner member, commander, sovereign or claimant by ambition. His directed personal loyalty to Eldar remains immutable at 100/100. He has no knowledge of Valedorn events until credible information reaches Blackthorne by an actual route.
 
 **Manuscript status:** Canon-bounded third-person-limited viewpoint chapter. All childhood, family-loss, training, household and opening-campaign scenes remain within established chronology and authority limits. No battle, casualty, secret, office, troop strength or succession outcome is added.
 
@@ -136,9 +136,7 @@ Years later, Toğrul would remember the Watershed not as a place he had been den
 
 ## III. The shape of a household
 
-The three children were not raised as a single purpose.
-
-Serella was the eldest. Eldar followed her. Toğrul was the youngest. The difference between them changed with age. When he was small, the space between his own understanding and theirs felt enormous. When he grew, the distance became less obvious to him and more visible to other people.
+The twelve children were not raised as a single purpose. Serella was eldest and Eldar second-born; Banu, Gunay, Damir and Toğrul followed, then Zarifa, Rashad, Nargiz, Shabnam, Farid and Gamar. Toğrul was sixth-born, not the youngest. Their age differences meant no two siblings understood the household in exactly the same way. The difference between them changed with age. When he was small, the space between his own understanding and theirs felt enormous. When he grew, the distance became less obvious to him and more visible to other people.
 
 Serella could tell when he was trying to win an argument by repeating the same sentence with a harder voice. She did not become frightened simply because he became larger. That irritated him at times. He wanted his size to change the conversation. Serella often continued as though she had not noticed it.
 
@@ -628,7 +626,7 @@ He could feel the impatience. He could feel the wish to stand closer to his brot
 
 He remained where he was.
 
-The Black Thorn did not need to be moving every moment to be useful. He did not need to be in every room to prove his loyalty. He was twenty-eight years old, the youngest of the Garamov children, a man whose body could frighten people and whose temper could hurt them if he did not control it.
+The Black Thorn did not need to be moving every moment to be useful. He did not need to be in every room to prove his loyalty. He was twenty-eight years old, the sixth-born of the Garamov children, a man whose body could frighten people and whose temper could hurt them if he did not control it.
 
 He had lost his father and mother. He had grown from a child who wanted to follow Eldar to a man trusted with the narrow work of standing beside him. He had learned how to use his strength and, more slowly, how to stop using it.
 

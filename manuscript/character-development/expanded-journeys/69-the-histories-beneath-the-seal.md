@@ -2,7 +2,7 @@
 ## Four interlocking past-history cycles and the obligations they leave behind
 
 **Manuscript type:** Supplementary historical biographies, retrospective character studies and connected past-history synthesis for existing characters.
-**Scope:** Roderan Garamov, Elira Garamov, Vane Garamov, Eldar Garamov, Serella Garamov, Toğrul Garamov, Master Odran Voss, Master Severic Nhal, Cassian Garamov, Queen Isolde Valemont, Lady Maerwynn Solmere, Soren Halvek, Master Othren Malrec, Captain-Major Dacien Rhyve, Emperor Darius Varkhan, Duke Roderic Vael, Veyra Sorn, Jarl Haldor Skarn and Ilyan Serat.
+**Scope:** Roderan Garamov, Elira Garamov, Vane Garamov, Eldar Garamov, Serella Garamov, Banu Garamov, Gunay Garamov, Damir Garamov, Toğrul Garamov, Zarifa Garamov, Rashad Garamov, Nargiz Garamov, Shabnam Garamov, Farid Garamov, Gamar Garamov, Master Odran Voss, Master Severic Nhal, Cassian Garamov, Queen Isolde Valemont, Lady Maerwynn Solmere, Soren Halvek, Master Othren Malrec, Captain-Major Dacien Rhyve, Emperor Darius Varkhan, Duke Roderic Vael, Veyra Sorn, Jarl Haldor Skarn and Ilyan Serat.
 **Chronology:** Retrospective and relative to already-established biographies. Exact dates, birthdays, ages, meetings and event durations remain unassigned unless already fixed by an authoritative source.
 **Narrative form:** Biographical synthesis, historical interpretation, inherited memory and cross-character causality. This is not a sequence of staged scenes or dialogue.
 **Status:** New authorial historical expansion. Existing events remain anchored to their authoritative records; explicitly marked interpretive additions deepen motivation without changing established outcomes. One narrow, pre-campaign Isolde–Maerwynn archival cooperation is added as a past relationship; it is not a treaty, charter, legal precedent, Elector promise or current alliance.
@@ -31,7 +31,7 @@ No new present-day encounter, quest, mission, standalone campaign event, formal 
 # PART I — FOUR INTERLOCKING PAST-HISTORY CYCLES
 
 ## CYCLE I — THE LEDGER OF THE MISSING
-### Roderan, Elira, Vane, the three children and Odran Voss
+### Roderan, Elira, Vane, the twelve children and Odran Voss
 
 **Opening historical proposition:** The first thing lost in a damaged record is not always a name. Sometimes it is the distinction between what happened to a person and what an institution later found convenient to say about them.
 
@@ -79,7 +79,7 @@ His most important place in the family is the distinction between three forms of
 
 **Inherited debt:** Vane can help the House remember what it owes; he cannot make a missing source reappear or decide what a later generation must do.
 
-### 04. The three children — One loss, three different forms of memory
+### 04. The twelve children — One rupture, twelve different forms of memory
 
 **Serella Garamov** inherits the tension between a family's private truth and the public record that must survive examination. Her archival vocation should not be mistaken for emotional coldness. She can preserve a relative's genuine affection and later misconduct in the same account without allowing either to erase the other. Her interests in architecture, gardening, historical reading and music are part of the life the Register cannot contain.
 
@@ -410,6 +410,6 @@ No character should explain their entire psychology aloud. Their vocabulary, omi
 
 The Archive entry is a reading record, not a campaign chain. It has no stage, choice, location gate, dispatch, parley, Chronicle side effect, save-state field or relationship effect. The linked dossier references expose only this public historical account. They do not disclose the protected Cassian inquiry or any other private information that an existing character has not legitimately received.
 
-Roderan, Elira and Vane remain historical family figures rather than new living cognitive NPCs. Soren Halvek, Othren Malrec and Dacien Rhyve remain identities in the existing named-adversary register, not new roster members. No character is added to the 134-person Godot registry.
+Roderan, Elira and Vane remain historical family figures rather than new living cognitive NPCs. Soren Halvek, Othren Malrec and Dacien Rhyve remain identities in the existing named-adversary register, not new roster members. The nine additional Roderan–Elira children are registered in the 143-person base Godot roster and are linked from this public historical reference. This volume itself remains read-only and creates no campaign stages or present-day encounters.
 
 **Editorial completion standard:** The new material is complete as a retrospective biography layer. Any future dramatization, runtime dialogue, campaign consequence or legal interpretation must be separately authored and checked against the relevant source and player-agency boundaries; none is implied by this volume.

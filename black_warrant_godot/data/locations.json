@@ -541,7 +541,11 @@
         "ysoria_vale",
         "togrul_garamov",
         "tavian_rusk",
-        "halric_sorne"
+        "halric_sorne",
+        "banu_garamov",
+        "gunay_garamov",
+        "nargiz_garamov",
+        "shabnam_garamov"
       ],
       "architecturalProfileId": "blackthorne_keep"
     },
@@ -751,7 +755,9 @@
         "edrin_vale",
         "severic_nhal",
         "evelia_rosethorne",
-        "kerran_vale"
+        "kerran_vale",
+        "zarifa_garamov",
+        "farid_garamov"
       ],
       "architecturalProfileId": "valedorn_city"
     },
@@ -1091,7 +1097,9 @@
       "isCrossing": false,
       "artPath": "assets/art/locations/Blackthorne Ward — The Seat-Town Below.jpeg",
       "summary": "Blackthorne Ward (The Seat-Town Below) — Town in Blackthorn Vale. Pop 4,400, Garrison 180. Garamov Mint, Hall of Petitions, Infirmary, Winter Granaries. Peak presence — BLACKTHORNE WARD: Peak Prosperous • Peak Orderly • Peak Fortified • Peak Bustling • Peak Picturesque. The prosperous seat-town below the Keep, with courts, mint, workshops, infirmary, granaries, guarded approaches, busy markets and a lived-in civic order.",
-      "presentCharacters": []
+      "presentCharacters": [
+        "rashad_garamov"
+      ]
     },
     {
       "id": "frostgate_outer_hall",
@@ -1189,7 +1197,8 @@
       "artPath": "assets/art/locations/Whitebarrow — Terrace of Seed.jpeg",
       "summary": "Whitebarrow — The Scarred Granary. The existing Frostgate Reach village was scarred when Arveth II’s Red Thaw vanguard burned its communal winter granary and massacred villagers. Reeve Aldous Barrowman survived and helped rebuild the stone grain terraces; Elspeth of Gatewatch leads the seamstresses and maintains winter signal-flags. Each harvest’s First-Sack Tithe seals the first barley sack before the village. One scorched foundation stone, the Ash-Grain Cellar, remains at the rebuilt granary threshold. Gatewatch is an existing watch-post landmark, not a new settlement. In the Whitebarrow Restitution Envoy dilemma a defeated Lesser Crown offers discounted silver for quiet settlement; Eldar may take the money or require full public grain restitution for the families. Population and garrison baselines remain unchanged.",
       "presentCharacters": [
-        "aldous_barrowman"
+        "aldous_barrowman",
+        "damir_garamov"
       ]
     },
     {
@@ -1210,7 +1219,8 @@
       "artPath": "assets/art/locations/Wolfcross — Trackers' Oath.jpeg",
       "summary": "Wolfcross — Trackers’ Oath. The existing Crowglass Forest village houses guides whose authority depends on knowledge, consent and reliable route marks. Brenna Wolfwalker keeps a carved tally of scouts who did not return from the fog; the record does not establish how they died. The Longdark is a forest locality and trail, not an additional settlement, garrison or map marker. In Smugglers’ Blaze, Eldar may suppress unlicensed blazes and risk losing local reconnaissance trust, or enroll Brenna’s trackers as Domain Warden auxiliaries without creating a new military formation.",
       "presentCharacters": [
-        "brenna_wolfwalker"
+        "brenna_wolfwalker",
+        "gamar_garamov"
       ]
     },
     {

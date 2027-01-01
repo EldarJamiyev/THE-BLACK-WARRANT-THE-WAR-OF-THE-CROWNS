@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "description": "Public-safe character bearings for existing canonical Godot dossier entries. These are descriptive summaries, not new history, secrets, relationship values, campaign events or predicted outcomes.",
-  "profileCount": 77,
+  "description": "Public-safe character bearings for canonical Godot dossier entries, including the nine newly integrated House Garamov siblings. These are descriptive summaries, not private secrets, fixed relationship scores or campaign outcomes.",
+  "profileCount": 86,
   "profiles": [
     {
       "characterId": "eldar_garamov",
@@ -541,6 +541,69 @@
       "independentPriority": "Protect accuracy when different records use similar words for different obligations.",
       "visiblePressure": "A translation, copy, interpretation and authenticated original carry different weight.",
       "decisionApproach": "Sets competing texts beside one another and identifies exactly where certainty ends."
+    },
+    {
+      "characterId": "banu_garamov",
+      "publicMandate": "Civilian protection, evacuation and battlefield recovery.",
+      "independentPriority": "Maintain independent judgement beyond the family role of civilian protection, evacuation and battlefield recovery.",
+      "visiblePressure": "Family loyalty, lawful institutional boundaries and the practical limits of civilian protection, evacuation and battlefield recovery must be reconciled.",
+      "decisionApproach": "Works within a defined remit, states uncertainty and accepts that another office may hold the final decision."
+    },
+    {
+      "characterId": "gunay_garamov",
+      "publicMandate": "Operational mathematics, logistics and contingency analysis.",
+      "independentPriority": "Keep work and mobility choices self-directed; gratitude or pity never substitutes for respect.",
+      "visiblePressure": "A model can be efficient and still distribute danger unfairly; missing data remains decisive.",
+      "decisionApproach": "Tests assumptions, models constraints, publishes uncertainty and asks who bears the cost."
+    },
+    {
+      "characterId": "damir_garamov",
+      "publicMandate": "Fortification inspection, readiness standards and lawful security review.",
+      "independentPriority": "Maintain independent judgement beyond the family role of fortification inspection, readiness standards and lawful security review.",
+      "visiblePressure": "Family loyalty, lawful institutional boundaries and the practical limits of fortification inspection, readiness standards and lawful security review must be reconciled.",
+      "decisionApproach": "Works within a defined remit, states uncertainty and accepts that another office may hold the final decision."
+    },
+    {
+      "characterId": "zarifa_garamov",
+      "publicMandate": "Foreign credit, market intelligence and commercial negotiation.",
+      "independentPriority": "Maintain independent judgement beyond the family role of foreign credit, market intelligence and commercial negotiation.",
+      "visiblePressure": "Contracts, delivery risk, credit exposure and household needs compete for finite stores and time.",
+      "decisionApproach": "Works within a defined remit, states uncertainty and accepts that another office may hold the final decision."
+    },
+    {
+      "characterId": "rashad_garamov",
+      "publicMandate": "Street intelligence, informal networks and underworld access.",
+      "independentPriority": "Maintain independent judgement beyond the family role of street intelligence, informal networks and underworld access.",
+      "visiblePressure": "Useful information comes through people with their own debts, risks and motives.",
+      "decisionApproach": "Works within a defined remit, states uncertainty and accepts that another office may hold the final decision."
+    },
+    {
+      "characterId": "nargiz_garamov",
+      "publicMandate": "Civil relief, household welfare, shelter and sanitation advocacy.",
+      "independentPriority": "Maintain independent judgement beyond the family role of civil relief, household welfare, shelter and sanitation advocacy.",
+      "visiblePressure": "Family loyalty, lawful institutional boundaries and the practical limits of civil relief, household welfare, shelter and sanitation advocacy must be reconciled.",
+      "decisionApproach": "Works within a defined remit, states uncertainty and accepts that another office may hold the final decision."
+    },
+    {
+      "characterId": "shabnam_garamov",
+      "publicMandate": "Medicine quality, toxicology screening and evidence-preserving countermeasures.",
+      "independentPriority": "Maintain independent judgement beyond the family role of medicine quality, toxicology screening and evidence-preserving countermeasures.",
+      "visiblePressure": "Family loyalty, lawful institutional boundaries and the practical limits of medicine quality, toxicology screening and evidence-preserving countermeasures must be reconciled.",
+      "decisionApproach": "Preserves samples and custody, separates suspicion from evidence, and refers clinical decisions to the physician."
+    },
+    {
+      "characterId": "farid_garamov",
+      "publicMandate": "Informal diplomacy, maritime commerce and foreign-court access.",
+      "independentPriority": "Maintain independent judgement beyond the family role of informal diplomacy, maritime commerce and foreign-court access.",
+      "visiblePressure": "Family loyalty, lawful institutional boundaries and the practical limits of informal diplomacy, maritime commerce and foreign-court access must be reconciled.",
+      "decisionApproach": "Tests personal assurances against written terms, witnesses, routes and counterpart incentives."
+    },
+    {
+      "characterId": "gamar_garamov",
+      "publicMandate": "Frontier reconnaissance, rescue, route verification and counter-raider warning.",
+      "independentPriority": "Maintain independent judgement beyond the family role of frontier reconnaissance, rescue, route verification and counter-raider warning.",
+      "visiblePressure": "Family loyalty, lawful institutional boundaries and the practical limits of frontier reconnaissance, rescue, route verification and counter-raider warning must be reconciled.",
+      "decisionApproach": "Works within a defined remit, states uncertainty and accepts that another office may hold the final decision."
     }
   ]
 }

@@ -1,5 +1,5 @@
 extends Node
-## Vault — Clean Crown-Jewels Loader for 139 runtime characters, 1,144 Archive records, 120 locations, 40 songs & 240+ artworks.
+## Vault — Canonical loader for 148 runtime characters, 1,154 Archive records, 120 locations, 40 songs & 240+ artworks.
 
 var repo_root: String = ""
 var characters: Array = []

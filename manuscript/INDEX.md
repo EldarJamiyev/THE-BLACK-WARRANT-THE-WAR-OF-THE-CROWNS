@@ -14,7 +14,7 @@ The historical story ends at Campaign Day 1 · Late Autumn · 06:00, when King A
 ## Character development
 
 - **[Character Excellence Programme](./character-development/README.md):** the cast-wide literary quality standard, canon guardrails and evidence-based comparison rubric.
-- **[Garamov family and Black Banner](./character-development/garamov-circle.md):** individual development mandates for Eldar, Toğrul, Aliya, Serella, Cassian, Roderan, Elira and the recurring brotherhood.
+- **[Garamov family and Black Banner](./character-development/garamov-circle.md):** individual development mandates for all twelve Roderan–Elira siblings, Aliya, Cassian, Roderan, Elira and the recurring brotherhood.
 - **[Crowns and claimants](./character-development/crowns-and-claimants.md):** distinct narrative foundations for the five claimants, imperial rulers, Electors and political operators.
 - **[Ensemble arc map](./character-development/ensemble-arcs.md):** connected story arcs, relationship threads, scene functions and chronology controls.
 - **[Dialogue and runtime integration](./character-development/dialogue-and-integration.md):** voice, psychology, NPC memory, dialogue context and comparative evaluation requirements.

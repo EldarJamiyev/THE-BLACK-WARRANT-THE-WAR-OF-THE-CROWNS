@@ -2,10 +2,10 @@ extends GutTest
 ## Verifies Eldar Garamov 99/100 Peak-Human Canon & Standalone Vault Integrity.
 
 func test_eldar_garamov_99_peak_human_canon() -> void:
-	assert_eq(Vault.characters.size(), 139, "Exactly 139 registered characters required, including five post-opening Aeskar campaign dossiers added to the existing roster")
+	assert_eq(Vault.characters.size(), 148, "Exactly 148 runtime character dossiers required, including five post-opening Aeskar campaign dossiers added to the existing roster")
 	assert_eq(Vault.settlements.size(), 120, "Exactly 120 canonical settlements required")
 	assert_eq(Vault.polities.size(), 13, "Exactly 13 canonical polities required")
-	assert_eq(Vault.story_cards.size(), 1144, "Exactly 1,144 Archive records required, including the six additive Northern Archipelago campaign records")
+	assert_eq(Vault.story_cards.size(), 1154, "Exactly 1,154 runtime Archive records required, including the six additive Northern Archipelago campaign records")
 	assert_eq(Vault.songs.size(), 40, "Exactly 40 canonical MP3 songs required")
 	var volume_lxv_found: bool = false
 	for card_v: Variant in Vault.story_cards:

@@ -25,6 +25,17 @@ The Garamov Domain has two distinct founding moments. **Maelor Garamov**, a bond
 
 The full genealogy from Maelor to Vane Garamov remains unproven. The Garamov name survived as a family name and memory of the old compact, not as a continuous hereditary sovereign title. Vane’s two established sons are Roderan (elder) and Halvar (younger); the ancestry from Maelor to Vane remains unresolved. Roderan and Elira were common-born. Roderan rose through military service to Lord Marshal of the Frost-Vanguard; he never held the Grand Dukedom. Elira was a field medical and supply-records worker known as **The Keeper of the Field Names**; she was never a Duchess.
 
+
+### Roderan and Elira's twelve children — binding family register
+
+The former three-child model is superseded. Roderan and Elira Garamov had twelve children; all are full siblings, all are common-born and none receives a hereditary ducal claim from their parents. Campaign Day 1 birth order and ages are binding: **1. Serella (36); 2. Eldar (32); 3. Banu (31); 4. Gunay (30); 5. Damir (29); 6. Toğrul (28); 7. Zarifa (27); 8. Rashad (26); 9. Nargiz (25); 10. Shabnam (24); 11. Farid (23); 12. Gamar (22).** No exact birthdays or absolute calendar years are added.
+
+When Roderan was executed at Frostgate and Elira seized as Eldar turned fifteen, the siblings were nineteen, fifteen, fourteen, thirteen, twelve, eleven, ten, nine, eight, seven, six and five. Every sibling survived the rupture; their memories are distinct, incomplete and never interchangeable. Banu tried to keep the younger children together. Gunay, thirteen, protected Toğrul, eleven, and sustained a permanent spinal injury that left her unable to walk. Her mobility equipment, access needs and decisions remain self-directed and grounded in material constraints.
+
+Their adult remits are distinct and bounded: Serella keeps the Dynastic Register and remains the established House heir; Eldar is the second-born sovereign and sole commander of the Black Banner; Banu organizes civilian protection and evacuation; Gunay provides operational mathematics and logistics analysis; Damir inspects readiness but commands no garrison; Toğrul is Eldar's sixth-born younger brother and household champion, never a Banner officer; Zarifa brokers foreign credit and commercial intelligence; Rashad works street intelligence and informal networks; Nargiz advocates relief and welfare; Shabnam protects medicine integrity; Farid brokers unofficial foreign-court and maritime commercial access; Gamar verifies frontier routes and undertakes rescue scouting. None replaces Aliya, Cedric, Ysabet, Elowen, Malcolm, Torren, Korvin or any other established office-holder.
+
+Sibling disagreements are important; affection is not uniform obedience. No sibling receives Eldar's singular 99/100 peak-human canon. Specialist aptitude, social reach and independent agency are not omniscience, force command or automatic player success. See [The Twelve of House Garamov](./docs/GARAMOV_TWELVE_SIBLINGS.md) for the full register.
+
 ### Eldar’s age-15 family rupture
 
 King **Arveth II** and **Lord Marshal Bastian Harrow** jointly betrayed safe conduct under a truce flag and ordered Roderan’s public execution on the flagstones of **Frostgate Outer Hall** when Eldar was fifteen. Eldar witnessed the execution. Harrow later commanded the Bitterglass custody apparatus; Arveth’s custody command, directed by Harrow, seized Elira as a hostage. She was held at **Bitterglass House of Custody**, including a walled-off upper stone gallery within the existing, flooded **Bitterglass Mine**, until remaining Arveth loyalists killed her during a custody transfer ordered by Bastian Harrow at Eldar’s age twenty-seven. This is historical custody geography, not a separate settlement, map pin, registered surface entrance or Deep Reach entrance. Through a bribed or sympathetic salt-and-provision wagoner she smuggled copies of erased Compact clauses and stolen garrison-payroll material to Master Odran Voss; the wagoner’s identity and exact route remain unresolved. During captivity she secretly compiled the **Field Names Ledger**, recording names, custody transfers, missing soldiers and confiscated holdings. The surviving material is fragmentary and must be authenticated; Bitterglass is also the name of a custody network, not a mapped settlement.
@@ -48,7 +59,7 @@ No absolute year or exact birthday is supplied. The present Domain’s geography
 
 ## Toğrul Garamov — binding family and character canon
 
-**Toğrul Garamov, The Black Thorn, is Eldar’s younger full brother and the youngest of the three Garamov siblings.** Serella is four years older than Eldar; Toğrul is four years younger. The sibling order is Serella, Eldar, Toğrul. Roderan Garamov and Elira Garamov are the parents of all three; neither held an inherited ducal title. Cassian remains their cousin, not Toğrul’s brother.
+**Toğrul Garamov, The Black Thorn, is the sixth-born of Roderan and Elira’s twelve children, Eldar’s younger full brother and four years younger than Eldar.** The sibling order is Serella, Eldar, Banu, Gunay, Damir, Toğrul, Zarifa, Rashad, Nargiz, Shabnam, Farid and Gamar. Cassian remains their cousin, not Toğrul’s brother. Neither parent held an inherited ducal title.
 
 ### Identity and chronology
 
