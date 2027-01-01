@@ -15,10 +15,14 @@ func test_family_arc_begins_after_campaign_opening_and_persists_player_choice() 
 	CampaignState._offer_garamov_family_dispatch()
 	assert_eq(offers.size(), 1, "The first sibling council should become available on Day 30.")
 	assert_eq(str(offers[0].get("id", "")), "garamov_iron_abacus")
-	assert_eq(int(offers[0].get("garamov_family_stage", -1)), 0)
+	var offered_choices: Array = offers[0].get("choices", []) as Array
+	assert_eq(offered_choices.size(), 3, "Each family dispatch must expose three real player choices.")
+	var selected_choice: Dictionary = offered_choices[0] as Dictionary
+	assert_eq(int(selected_choice.get("garamov_family_stage", -1)), 0)
+	assert_eq(str(selected_choice.get("garamov_family_choice", "")), "pilot_with_review")
 	var opening_treasury: int = CampaignState.treasury_sm
 	var opening_readiness: int = CampaignState.watch_station_readiness
-	CampaignState.resolve_dispatch_choice({"garamov_family_stage": 0, "garamov_family_choice": "pilot_with_review"})
+	CampaignState.resolve_dispatch_choice(selected_choice)
 	assert_eq(int(CampaignState.garamov_family_campaign.get("stage", -1)), 1)
 	assert_eq(int(CampaignState.garamov_family_campaign.get("pending_stage", 0)), -1)
 	assert_eq(CampaignState.treasury_sm, maxi(0, opening_treasury - 350))
