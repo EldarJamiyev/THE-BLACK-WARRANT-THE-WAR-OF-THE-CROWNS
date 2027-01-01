@@ -10,9 +10,9 @@
 
 ---
 
-## 1. The youngest Garamov
+## 1. The Sixth-Born Garamov
 
-Toğrul Garamov is the youngest of Roderan and Elira Garamov’s three children. Serella is four years older than Eldar. Toğrul is four years younger than Eldar. The family order is therefore Serella, Eldar, Toğrul. Cassian is their cousin; he is not Toğrul’s brother.
+Toğrul Garamov is the sixth-born of Roderan and Elira Garamov’s twelve children. Serella is four years older than Eldar; Toğrul is four years younger. The order is Serella, Eldar, Banu, Gunay, Damir, Toğrul, Zarifa, Rashad, Nargiz, Shabnam, Farid and Gamar. Cassian is their cousin, not Toğrul’s brother.
 
 At Campaign Day 1, Eldar is thirty-two and Toğrul is twenty-eight. Toğrul’s exact birth date and calendar year have not been established and must remain open. No special birth emergency, unexplained survival, supernatural sign or medical anomaly is part of his origin. He is a human child born into a powerful and demanding family, and his later size is an unusual natural physical development rather than a miracle.
 
@@ -141,7 +141,7 @@ The player should be able to experience the contradiction rather than merely rea
 ## 11. Continuity rules for all future writing
 
 1. Toğrul is four years younger than Eldar, twenty-eight at Campaign Day 1.
-2. Serella is four years older than Eldar; the sibling order is Serella, Eldar, Toğrul.
+2. Serella is four years older than Eldar; the twelve-child order is Serella, Eldar, Banu, Gunay, Damir, Toğrul, Zarifa, Rashad, Nargiz, Shabnam, Farid and Gamar.
 3. Roderan is executed when Eldar is fifteen; Toğrul is eleven. Blackthorne Keep is recovered when Eldar is twenty; Toğrul is sixteen. Elira is killed in captivity when Eldar is twenty-seven; Toğrul is twenty-three.
 4. No exact birth date, calendar year or unsupported birth emergency is established.
 5. The official supplied JPG is the individual portrait wherever an individual Toğrul portrait is displayed.
@@ -153,3 +153,6 @@ The player should be able to experience the contradiction rather than merely rea
 11. The world remains human and non-supernatural. No impossible strength, invulnerability, immortality or guaranteed victory.
 12. No unsupported battle, casualty count, hidden conspiracy, betrayal by a protected character or legal succession change may be added.
 13. His conduct must carry consequences. The narrative must allow disagreement, restraint, ordinary affection, mistakes, injury, exhaustion and recovery.
+
+
+The former three-child household model is superseded by the twelve-sibling register. Toğrul's rank is sixth, not youngest. He remains Eldar's household champion, outside the Banner and without command authority. Gunay's Frostgate injury does not create a debt she must accept or a life she owes him.

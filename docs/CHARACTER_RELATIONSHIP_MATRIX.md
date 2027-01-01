@@ -15,6 +15,21 @@ A change needs a traceable event, the affected character’s interpretation and 
 
 ## Core edges
 
+### Twelve-sibling House Garamov register
+
+The following edges are familial, not command links. Each sibling has independent agency; household affection does not transfer authority.
+
+| Relationship | Established foundation | Dramatic pressure | Boundary |
+|---|---|---|---|
+| Banu ↔ Damir | Civilian evacuation and household safety versus frontier-readiness procedure. | Dispute when an improvised rescue route conflicts with a gate or watch protocol. | Neither commands the other; Malcolm retains Domain security command. |
+| Gunay ↔ Toğrul | Gunay protected Toğrul at Frostgate and sustained a permanent spinal injury. | Toğrul carries guilt as an unpayable debt; Gunay rejects pity and ownership. | Her mobility is self-directed; his loyalty and care do not give him authority over her. |
+| Gunay ↔ Eldar | Logistics analysis and sovereign duty. | Mathematical efficiency may distribute risk unfairly; honour must account for finite stores and time. | Gunay does not command the Banner or replace Korvin's engineering authority. |
+| Damir ↔ Rashad | Formal readiness oversight versus informal street and supply networks. | A route gap can be evidence of system failure without proving a crime. | Suspicion is not guilt; investigations require lawful evidence. |
+| Zarifa ↔ Nargiz | Foreign credit and mercantile negotiation versus household welfare and relief access. | Profitable delivery terms may shift risk to households with little bargaining power. | Zarifa does not control the treasury; Nargiz does not authorize expenditure. |
+| Nargiz ↔ Shabnam | Welfare access and clinical medicine integrity. | A quarantined batch can be safer while leaving a district short of care. | Elowen remains Chief Physician; Shabnam is an apothecary, not an assassin. |
+| Serella ↔ Farid | Dynastic evidence and written obligations versus social access and improvisation. | A promising introduction is not an authenticated agreement. | Farid cannot sign a treaty; Serella's Register does not confer omniscience. |
+| Farid ↔ Gamar | Foreign-court promises and maritime access versus frontier route verification. | A welcoming court may offer a convoy route that weather or terrain makes unusable. | Eveline remains principal envoy; Torren remains Master of Scouts. |
+
 | Relationship | Established foundation | Dramatic pressure | Evidence required in scenes |
 |---|---|---|---|
 | Eldar ↔ Aliya | Marriage at 31; Aliya Garamov (born Jamiyeva); genuinely and deeply loving, independent partnership; Regency Writ; shared household/civil duties. | Enduring affection and desire alongside separate judgement; public duty versus private time; protection without control. | A reasoned disagreement; private warmth and humour; freely chosen intimacy; mutual acknowledgement of consequences. |
@@ -57,7 +72,7 @@ A change needs a traceable event, the affected character’s interpretation and 
 | Toğrul → Eldar | Younger full brother; Toğrul is four years younger and his directed personal loyalty to Eldar is an immutable 100/100. | Intense protective attachment, aggression under threat and the difficult obligation to obey a direct order to stand down. | The fixed loyalty edge remains 100/100; other axes may change through witnessed interaction. No other person inherits Eldar’s inherent authority over Toğrul. |
 | Everyone else → Toğrul | Toğrul’s reputation for sadistic violence and volatile front-line aggression. | First-contact fear begins at 82/100; fear remains a separate, evidence-responsive axis and can soften or intensify after direct contact. | Eldar alone begins at 0 fear. Existing evidence-driven relationships are not overwritten; first-contact edges use the fear baseline. |
 | Eldar → Toğrul | Eldar’s younger full brother and household front-line champion. | Affection and responsibility alongside the need to set boundaries and give him meaningful duties. | Eldar’s orders, witnessed family conduct and actual consequences; do not assume either brother’s unspoken thoughts.
-| Toğrul ↔ Serella | Younger brother and elder sister; family order is Serella, Eldar, Toğrul. | Shared quiet, ordinary domestic familiarity and affection beyond their very different public roles. | Serella is not Toğrul's commander; his authority and personal loyalty boundaries remain unchanged.
+| Toğrul ↔ Serella | Sixth-born younger brother and eldest sister in a twelve-child household; the order is Serella, Eldar, Banu, Gunay, Damir, Toğrul, Zarifa, Rashad, Nargiz, Shabnam, Farid and Gamar. | Shared quiet, ordinary domestic familiarity and affection beyond their very different public roles. | Serella is not Toğrul's commander; his authority and personal loyalty boundaries remain unchanged.
 | Toğrul ↔ Aliya | Brother-in-law; recognizes Aliya as Eldar’s independent wife and Grand Duchess. | Protectiveness around Eldar must coexist with respect for Aliya’s independent judgement and civil authority. | Do not make Toğrul her subordinate by default or invent hostility between them.
 | Toğrul ↔ Cassian | Cousins within the same Garamov family circle through Eldar and Serella. | Family familiarity, political caution and Cassian’s established concealed compromise. | Do not invent an early feud or give Toğrul knowledge of Cassian’s private dealings without evidence.
 | Toğrul ↔ Cedric | Household champion and Black Banner Captain-General/second-in-command are distinct roles. | Cedric must preserve command cohesion while Toğrul remains outside Banner command. | Cedric can direct Toğrul only within a specific task explicitly delegated by Eldar; no general command transfer.

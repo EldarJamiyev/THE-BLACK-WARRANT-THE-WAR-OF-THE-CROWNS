@@ -33,8 +33,8 @@
 
 <table>
 <tr>
-<td align="center" width="16.66%"><h2>134</h2><strong>Character records</strong><br /><sub>Godot data vault</sub></td>
-<td align="center" width="16.66%"><h2>1,138</h2><strong>Story cards</strong><br /><sub>Archive data</sub></td>
+<td align="center" width="16.66%"><h2>148</h2><strong>Runtime character records</strong><br /><sub>143 base + 5 northern</sub></td>
+<td align="center" width="16.66%"><h2>1,154</h2><strong>Runtime Archive records</strong><br /><sub>1,148 base + 6 northern</sub></td>
 <td align="center" width="16.66%"><h2>120</h2><strong>Settlements</strong><br /><sub>Registered nodes</sub></td>
 <td align="center" width="16.66%"><h2>190</h2><strong>Routes</strong><br /><sub>Mapped connections</sub></td>
 <td align="center" width="16.66%"><h2>13</h2><strong>Political entities</strong><br /><sub>Continental register</sub></td>
@@ -43,6 +43,8 @@
 </table>
 
 **The project in one sentence:** the death of a king opens a lawful succession crisis across seven empires, while the player governs the compact-protected Garamov Domain through diplomacy, evidence, logistics, travel, court politics and military action.
+
+**Official naming:** **The Black Warrant** is the game's primary name; **The Black Warrant: The War of the Crowns** is its full title; **B.W.** is the official shortcut for *The Black Warrant*. The abbreviation is used as compact branding, while the primary and full titles remain unchanged.
 
 The game is a native **Godot 4.8** project in **GDScript 2.0**, using **Vulkan Forward+** and **Jolt Physics**. The committed runtime data is stored under <code>black_warrant_godot/data/</code>. Record totals above are read from those JSON datasets; they are not claims that every record has a unique 3D model, bespoke animation or standalone playable scene.
 
@@ -85,7 +87,7 @@ The thirteen political entities, seven living empires, settlement network, route
 
 The **[Imperial Historical Ledger](./docs/The_Black_Warrant_Imperial_Historical_Ledger_Pre_Day1.md)** is a core historical and continuity reference for *The Black Warrant: The War of the Crowns*. It consolidates the sourced history of the world strictly before Campaign Day 1 into **nine volumes and 1,141 pages**. It should be read alongside the binding canon and consulted before making changes to lore, chronology, characters, families, relationships, political institutions, wars, geography, settlements, routes, the Garamov Domain or the Deep Reach.
 
-Its coverage includes the constitutional foundations and fall of Elyrath; the thirteen political entities and seven living empires; the surveyed settlements and corridors; the five Deep Reach strata; House Garamov and the Second Founding; pre-Day-1 wars and military records; 134 biographical dossiers; twenty witness testimonies with provenance and evidence adjudication; 1,111 archival story-card dockets; and the pre-campaign historical chronicles and crisis registers.
+Its coverage includes the constitutional foundations and fall of Elyrath; the thirteen political entities and seven living empires; the surveyed settlements and corridors; the five Deep Reach strata; House Garamov and the Second Founding; pre-Day-1 wars and military records; 148 runtime biographical dossiers; twenty witness testimonies with provenance and evidence adjudication; 1,154 runtime Archive records; and the pre-campaign historical chronicles and crisis registers.
 
 **Treat it as an important required research stop before editing historical or worldbuilding material.** Preserve its evidence labels: canon-verified records, archival records, attributed testimony, provisional estimates, disputed entries and sealed records are not interchangeable. Do not silently convert a disputed claim, estimate, rumour or a witness's interpretation into established canon. The ledger's historical cutoff is **Campaign Day 1 · Late Autumn · 06:00**, when King Aldric III dies; the playable campaign begins at that boundary.
 
@@ -204,10 +206,10 @@ The opening is deliberately asymmetric: people in different places possess diffe
 | Black Banner active central cadre | 200 |
 | Black Banner sworn establishment | 1,000 |
 | Domain security establishment | 700 |
-| Elector pledges recorded by CampaignState | 1 of 7 |
+| Formal Elector recognitions recorded by CampaignState | 0 of 7 |
 | Recognitions required for the High Throne | 4 of 7 |
 
-The 200 active Black Banner members are part of the 1,000 sworn establishment. The separate 700-person Domain security establishment is not part of the Black Banner. These are distinct institutions and must not be added together as one force or treated as interchangeable manpower.
+The 200 active Black Banner members are part of the 1,000 sworn establishment. The separate 700-person Domain security establishment is not part of the Black Banner. These are distinct institutions and must not be added together as one force or treated as interchangeable manpower. The opening Electoral register contains exactly seven offices—Church of First Light, Western Houses, Northern Marches, Goldmere, Veyrmark, Ironvale and Chartered Cities. No formal recognition is recorded at the opening; a delivered petition or diplomatic-standing score is not a vote.
 
 ## Seven empires. One High Throne.
 
@@ -400,7 +402,7 @@ The dossier interface distinguishes recorded information from beliefs, rumours a
 
 The in-game archive exposes the structured canon vault through searchable and semantic collections. Its records include characters, places, institutions, political and legal material, historical events, military information and campaign-related entries. Individual records retain their provenance and links to Chronicle material where supplied.
 
-The archive's current source dataset contains **1,138 story cards**. That is a record count, not a claim that 1,084 separate quests are available.
+The archive's current source dataset contains **1,148 base story cards**. That is a record count, not a claim that 1,084 separate quests are available.
 
 ### 07 · Domain, infrastructure and the Deep Reach
 
@@ -462,9 +464,9 @@ The JSON vault is the runtime data source. Counts below reflect the committed fi
 
 | Source file | Current contents | Purpose |
 |---|---:|---|
-| <code>characters.json</code> — [open](./black_warrant_godot/data/characters.json) | **134 records** | Character identities, biographies, roles and structured attributes |
+| <code>characters.json</code> — [open](./black_warrant_godot/data/characters.json) | **143 base records** | Established character identities, biographies, roles and structured attributes; five post-opening Aeskar dossiers load from [`northern_archipelago.json`](./black_warrant_godot/data/northern_archipelago.json), bringing the runtime total to 148 |
 | <code>locations.json</code> — [open](./black_warrant_godot/data/locations.json) | **13 polities · 120 settlements · 190 routes · 5 strata** | Political geography, settlement links, Domain survey and Deep Reach |
-| <code>story_cards.json</code> — [open](./black_warrant_godot/data/story_cards.json) | **1,084 cards** | Structured archive, world canon, characters, institutions and story material |
+| <code>story_cards.json</code> — [open](./black_warrant_godot/data/story_cards.json) | **1,148 base cards** | Structured Archive, world canon and historical reference. Six additional Northern Archipelago entries load from [`northern_archipelago.json`](./black_warrant_godot/data/northern_archipelago.json), bringing the runtime Archive to 1,154 |
 
 The reader-facing Markdown guides are editorial views of the world and its history. When an exact runtime field, current record count or structured relationship is required, use the corresponding JSON source file.
 

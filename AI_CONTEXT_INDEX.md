@@ -1,5 +1,25 @@
 # AI Context Index — *The Black Warrant* (Godot 4.8-Only Edition)
 
+## Northern Archipelago — playable frontier integration (2027-01-01)
+- **Runtime supplement:** `black_warrant_godot/data/northern_archipelago.json` — four unmapped ecological zones, the human Aeskar confederacy, Aeskar Speech, five clan groupings, the Great Moot, oral law, the Korr communities, Whiteback mammoths, Whitehorn woolly rhinoceroses, a grounded cold-coast food web, five new dossiers and six public Archive records.
+- **Campaign implementation:** `black_warrant_godot/src/core/campaign_modules/story_northern_frontier.gd`, `scripts/campaign_state.gd`, `sandbox_daily_tick.gd`, `story_dispatch_router.gd` and `save_codec_v7.gd`. Five live dispatches begin on Campaign Day 24; outcomes affect existing grain, treasury and watch readiness plus saved contact, herd protection, evidence, iron-accountability, Moot and war-pressure state.
+- **In-game presentation:** `black_warrant_godot/ui/screens/domain_crowns_panel.gd` adds the people/ecology/region dossier and live campaign summary to the Architecture & Landmarks folio; `black_warrant_godot/ui/screens/character_dossier_book.gd` correctly presents unmapped Aeskar location labels and the dynamic 148-character runtime roster.
+- **Geographic and constitutional boundary:** the Archipelago remains unsurveyed and has no map pins, settlement nodes or route edges. It is distinct from Skeld's 35-island Western Archipelago. The Aeskar are not an eighth empire or an extra polity; the Korr are human communities. The Monolith retains its existing 300-mile line and 1,000-foot principal solid-ice escarpment.
+- **Day-1 boundary:** the historical record remains unchanged. First authenticated contact is a post-opening event; named Aeskar figures are not present in the Day-1 Blackthorne court. The five supplemental dossiers and six Archive cards join the runtime Vault (148 characters / 1,154 Archive records) while the canonical base JSON registries are 143 / 1,148.
+- **Save and validation:** the new `northern_frontier` field is optional in existing v7 saves; `SAVE_VERSION` stays 7. Run `npm run verify:canon` and `black_warrant_godot/tests/test_northern_frontier_campaign.gd`; the canonical GitHub Actions workflow includes the new GUT suite.
+
+## Official game naming
+- **Primary official name:** *The Black Warrant* (`config/name` and dominant title-screen heading).
+- **Full title:** *The Black Warrant: The War of the Crowns* (the expanded game/story title, with the subtitle retained on the title screen).
+- **Official shortcut:** **B.W.**, an abbreviation of *The Black Warrant* used as a compact title-screen and campaign-HUD brand mark; it is not a replacement title, faction or separate product.
+
+## Valedorn court, evidence and northern-sea integration
+- **Narrative authority:** `manuscript/eldar-garamov/continental-court-character-arcs.md` — adaptation guide for the existing five Valedorn claimants, Aldric III's unresolved final-watch evidence, the compartmentalized Veiled Court, Hollow Crown's unconfirmed status, Garran Holt's household role, and the distinction between Skeld's known Western Archipelago and the unverified Northern Archipelago.
+- **Aldric's testamentary instrument:** `manuscript/king-aldric-iii/the-last-testament-and-four-schedules.md` — four schedules, no automatic successor, and separate custody for the general papers and the private crimson letter.
+- **In-game presentation:** `black_warrant_godot/ui/screens/domain_crowns_panel.gd` — the existing Domain & Crowns Story & Evidence docket; dossier links and guarded Locate actions target verified map nodes only. The Northern Archipelago action focuses the Monolith frontier reference, never an invented island pin.
+- **Political mechanism:** the existing five-claimant docket and seven Electoral offices remain distinct. Four of seven formal recognitions trigger the High Throne acclamation; the player may accept, defer or refuse personal investiture. Refusal preserves the recorded office decisions and leaves the next lawful disposition unresolved.
+- **Regression:** `black_warrant_godot/tests/test_dossier_archive_integrity.gd` and `test_seven_elector_council.gd` cover evidence links, the Testament/High Throne distinction, the unresolved cause of Aldric's death, the separate archipelagos, refusal persistence and the read-only evidence view.
+- **Boundary:** this Valedorn claimant docket does not alter the five existing candidates, seven Electoral offices, evidence limits or their pre-Day-1 histories. The separately scoped Northern Archipelago campaign is documented above; it adds no settlement, route or polity.
 
 ## Volume LXXXIV — The Measure of Rule
 - **Authoritative retrospective manuscript:** `manuscript/character-development/expanded-journeys/84-the-measure-of-rule.md`
@@ -24,7 +44,7 @@ Six biographies and four past-history cycles examine representation/consent, jud
 ## Volume LXIX — The Histories Beneath the Seal
 - **Authoritative retrospective biography:** `manuscript/character-development/expanded-journeys/69-the-histories-beneath-the-seal.md`
 - **Royal Archive record:** `black_warrant_godot/data/story_cards.json` (`ext_1093`)
-- **Existing dossier links:** `black_warrant_godot/data/characters.json` (`archiveRecordIds` on sixteen existing characters)
+- **Existing dossier links:** `black_warrant_godot/data/characters.json` (`archiveRecordIds` on twenty-five dossier entries)
 - **Regression coverage:** `black_warrant_godot/tests/test_dossier_archive_integrity.gd`
 
 Four past-history cycles cover the Ledger of the Missing; Odran, Severic and Cassian's different relationships to information and leverage; a limited pre-campaign Isolde–Maerwynn archival comparison concerning a register unrelated to the elder-branch charter; and the independent betrayals by Soren Halvek, Othren Malrec and Dacien Rhyve. A comparative coda covers Darius, Roderic, Veyra, Haldor and Ilyan. This is read-only historical biography, not a campaign chain: no CampaignState field, dispatch, choice, Chronicle event, relationship delta, player outcome, or save migration is added. Keep Cassian's protected inquiry, Vane's two-lesson limit, all family chronology, offices, forces, legal boundaries and player agency intact. Roderan, Elira, Vane, Soren, Othren and Dacien do not become new active NPCs.
@@ -343,6 +363,15 @@ Volume LXXIII is retrospective biography and pre-campaign past-history only. It 
 - **Regression:** `black_warrant_godot/tests/test_relationship_axes_and_realm_almanac.gd`; included in `.github/workflows/validate-world-canon.yml`. `scripts/validate-godot-vault.mjs` validates almanac schema, identity and provenance.
 
 
+## Seven Electoral Offices — canonical runtime contract
+
+- The Seven Electors are offices, not the seven living imperial rulers, Valedorn's incumbent claimant, the Garamov Domain or the Marcher League. The exact office/holder pairs are: Church of First Light — Pontiff-King Aurelian IX; Western Houses — Lord Paramount Cedric Ashbourne; Northern Marches — Marquess Valric Thornwall; Goldmere — Countess Elsbeth of Goldmere; Veyrmark — Grand Duke Othmar; Ironvale — Lord Oswin Ironholt; Chartered Cities — Magister Lysa Quill.
+- Runtime ownership: `black_warrant_godot/src/core/campaign_modules/electoral_council.gd` owns the canonical office registry, opening records, save sanitization, petition delivery, formal recognition and four-of-seven threshold. `CampaignState` exposes the action API; `save_codec_v7.gd` migrates legacy v7 elector records without treating the former Garamov Domain entry as an Electoral office.
+- The opening state records **0 of 7** formal recognitions. The former `garamov_domain` pseudo-Elector is discarded. Only directly identity-matched legacy standing for Countess Elsbeth and Grand Duke Othmar is retained; unsupported identity/office pairings return to the neutral 50 baseline. Legacy vote counts are never carried forward.
+- Sending a sealed petition costs 800 SM and increases diplomatic standing by 14; follow-up envoys have the same cost. Neither action grants a vote. At 75 standing the player may request a formal decision; only the explicit formal-recognition action records an Electoral seal. The office holder and each office's public concern remain visible in the existing Domain & Crowns screen and link to the existing character dossier.
+- Four formal recognitions trigger the existing acclamation dispatch. Its accept/defer/refuse choice is persisted as `high_throne_status` without teleporting Eldar, changing jurisdiction, commanding another polity or pretending that a coronation has already occurred. Refusal preserves the recorded office decisions and leaves the next lawful disposition unresolved. The office records and status are additive to SAVE_VERSION 7.
+- Regression: `black_warrant_godot/tests/test_seven_elector_council.gd`; included in `.github/workflows/validate-world-canon.yml`.
+
 ## Living Civilization Atlas — Campaign Reckoning, Culture and Family Companions
 - Runtime supplement: `black_warrant_godot/data/civilization_atlas.json` (13 realm profiles, Campaign Reckoning display calendar, 18 named river-system references and six coastal/island entries, languages, religious traditions, institutions, legal customs, minor heraldry, maritime doctrine, smallfolk pressures, ballads and a non-canonical northern displacement scenario seed).
 - Animal register: `black_warrant_godot/data/family_companions.json`; loaded by `black_warrant_godot/scripts/vault.gd` and surfaced in `black_warrant_godot/ui/screens/character_dossier_book.gd`. Vargan and Mortuus remain Eldar's established companions; Cinder, Brann and Rowan are selected family companions with care/behaviour boundaries, not combat buffs.
@@ -373,6 +402,7 @@ Volume LXXIII is retrospective biography and pre-campaign past-history only. It 
 - **Public retrospective character summaries:** `black_warrant_godot/data/historical_biographies.json` (44 existing dossier characters across 11 past-history collections).
 - **Public read-only Royal Archive record:** `black_warrant_godot/data/story_cards.json` → `ext_1137`; linked through existing `archiveRecordIds`.
 - **In-game location folios:** `black_warrant_godot/ui/screens/domain_crowns_panel.gd` → Architecture & Landmarks tab with location-art previews, ten-axis landmark charters, ADD/DEEPEN/ADAPT/REJECT decisions, existing gameplay hooks and settlement Locate actions connected in `black_warrant_godot/scripts/main_ui.gd`.
+- **Live landmark context:** the same folio reads existing route edges, polity standing/stances/treaties, active march destination and progress, the five-stratum Deep Reach survey and Monolith watch readiness without state mutation, a new story engine or save fields.
 - **Native strategic-map landmark silhouettes:** `black_warrant_godot/src/overworld/landmark_silhouette_builder.gd`, mounted by `black_warrant_godot/scripts/world_3d.gd`; 37 existing settlement IDs receive grouped MultiMesh visual signatures, covered by `black_warrant_godot/tests/test_architectural_historical_atlas.gd`. These are map-scale visual identifiers, not new settlements or full walkable city scenes.
 
 - **Landmark programme:** `docs/SOVEREIGN_LANDMARK_DEVELOPMENT_CHARTER.md` records the GoT benchmark comparisons and the original B.W. architecture decisions. Proposed features are read-only design blueprints, not completed construction.

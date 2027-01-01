@@ -7,7 +7,18 @@ signal locate_settlement_requested(settlement_id: String)
 
 const _DomainOverview := preload("res://ui/screens/domain_panel_modules/domain_overview_builder.gd")
 const _CrownsAlmanac := preload("res://ui/screens/domain_panel_modules/crowns_almanac_builder.gd")
+const _CrownsDockets := preload("res://ui/screens/domain_panel_modules/crowns_dockets_builder.gd")
 const _ArchAtlas := preload("res://ui/screens/domain_panel_modules/architectural_atlas_builder.gd")
+const _LandmarkCtx := preload("res://ui/screens/domain_panel_modules/landmark_context_helper.gd")
+
+const VALEDORN_CLAIM_DOCKET: Array[Dictionary] = _CrownsDockets.VALEDORN_CLAIM_DOCKET
+const STORY_EVIDENCE_DOCKET: Array[Dictionary] = _CrownsDockets.STORY_EVIDENCE_DOCKET
+
+static func get_valedorn_claim_docket() -> Array[Dictionary]:
+	return VALEDORN_CLAIM_DOCKET.duplicate(true)
+
+static func get_story_evidence_docket() -> Array[Dictionary]:
+	return STORY_EVIDENCE_DOCKET.duplicate(true)
 
 var _content_box: VBoxContainer
 var _crowns_tab: String = "electors"
@@ -29,6 +40,7 @@ func _ready() -> void:
 	_content_box.add_theme_constant_override("separation", 14)
 	add_child(_content_box)
 
+
 func show_domain() -> void:
 	_clear()
 	_DomainOverview.build(self, _content_box)
@@ -44,18 +56,21 @@ func show_crowns() -> void:
 	vb.add_theme_constant_override("separation", 10)
 	vellum.add_child(vb)
 
+	# Top Sub-Tab Strip: Seven Electors vs All 13 Polities & Treaties
 	var tab_hb := HBoxContainer.new()
 	tab_hb.add_theme_constant_override("separation", 8)
 	vb.add_child(tab_hb)
 	for spec: Array in [
-		["Seven Electors (%d / %d Pledged)" % [CampaignState.electors_pledged, CampaignState.electors_total], "electors"],
-		["All 13 Polities & Treaties", "polities"],
+		["Electors (%d / %d)" % [CampaignState.electors_pledged, CampaignState.electors_total], "electors"],
+		["13 Polities & Treaties", "polities"],
+		["Valedorn Claims", "valedorn"],
+		["Story & Evidence", "evidence"],
 		["Cultures & Faiths", "almanac"],
 		["Architecture & Landmarks", "architecture"]
 	]:
 		var tb := Button.new()
 		tb.text = str(spec[0])
-		tb.custom_minimum_size = Vector2(260, 34)
+		tb.custom_minimum_size = Vector2(176, 34)
 		var tid: String = str(spec[1])
 		if tid == _crowns_tab:
 			tb.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
@@ -73,15 +88,27 @@ func show_crowns() -> void:
 		_build_electors_view(vb)
 	elif _crowns_tab == "polities":
 		_CrownsAlmanac.build_polities_treaties_view(self, vb)
+	elif _crowns_tab == "valedorn":
+		_CrownsDockets.build_valedorn_claims_view(vb, open_character_requested)
+	elif _crowns_tab == "evidence":
+		_CrownsDockets.build_story_evidence_view(vb, open_character_requested, locate_settlement_requested)
 	elif _crowns_tab == "architecture":
 		_ArchAtlas.build(vb, locate_settlement_requested)
 	else:
 		_CrownsAlmanac.build_realm_almanac_view(vb)
 
+
 func _build_electors_view(vb: VBoxContainer) -> void:
 	var hdr := SectionHeader.new()
 	vb.add_child(hdr)
-	hdr.configure("THE SEVEN ELECTORS OF VALEDORN", "PLEDGED: %d / %d  ·  4 REQUIRED FOR LAWFUL HIGH THRONE ASCENSION" % [CampaignState.electors_pledged, CampaignState.electors_total], true)
+	hdr.configure(
+		"THE SEVEN ELECTORAL OFFICES",
+		"FORMAL RECOGNITIONS: %d / 7  ·  FOUR REQUIRED  ·  THRONE: %s" % [
+			CampaignState.electors_pledged,
+			str(CampaignState.high_throne_status).replace("_", " ").to_upper()
+		],
+		true
+	)
 
 	_elector_row_buttons.clear()
 	var keys: Array = CampaignState.elector_standings.keys()
@@ -101,6 +128,7 @@ func _build_electors_view(vb: VBoxContainer) -> void:
 		var eid: String = str(eid_v)
 		var rec: Dictionary = CampaignState.elector_standings[eid] as Dictionary
 		var pledged: bool = bool(rec.get("pledged", false))
+		var petitioned: bool = bool(rec.get("petitioned", false))
 		var standing: int = int(rec.get("standing", 50))
 		var card := PanelContainer.new()
 		card.add_theme_stylebox_override("panel", UITokens.make_vellum_well_style())
@@ -110,7 +138,7 @@ func _build_electors_view(vb: VBoxContainer) -> void:
 		card.add_child(row)
 
 		var sel_btn := Button.new()
-		sel_btn.text = str(rec.get("name", eid))
+		sel_btn.text = str(rec.get("office_name", eid))
 		sel_btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		sel_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		sel_btn.add_theme_font_override("font", UITokens.font_serif())
@@ -121,30 +149,45 @@ func _build_electors_view(vb: VBoxContainer) -> void:
 		_elector_row_buttons[eid] = sel_btn
 
 		var bar: ProgressBar = UITokens.make_brass_progress_bar(float(standing))
-		bar.custom_minimum_size = Vector2(150, 10)
+		bar.custom_minimum_size = Vector2(120, 10)
 		bar.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(bar)
 
 		var st_lbl := Label.new()
-		st_lbl.text = "%d/100 · %s" % [standing, "PLEDGED" if pledged else "UNDECIDED"]
-		st_lbl.custom_minimum_size = Vector2(162, 0)
-		UITokens.style_mono_label(st_lbl, 13, UITokens.STATUS_READY_VELLUM if pledged else UITokens.WAX_CRIMSON)
+		var status_text: String = "RECOGNIZED" if pledged else ("PETITION RECEIVED · NOT A VOTE" if petitioned else "UNAPPROACHED")
+		st_lbl.text = "%d/100 · %s" % [standing, status_text]
+		st_lbl.custom_minimum_size = Vector2(210, 0)
+		UITokens.style_mono_label(st_lbl, 12, UITokens.STATUS_READY_VELLUM if pledged else UITokens.WAX_CRIMSON)
 		row.add_child(st_lbl)
 
 		if not pledged:
-			var b := Button.new()
-			b.text = "Dispatch Envoy (800 SM)"
-			b.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
-			b.pressed.connect(func() -> void:
+			var envoy_btn := Button.new()
+			envoy_btn.text = "Send Follow-up Envoy (800 SM)" if petitioned else "Send Sealed Petition (800 SM)"
+			envoy_btn.disabled = standing >= 100 and petitioned
+			envoy_btn.add_theme_stylebox_override("normal", UITokens.make_crimson_button_style())
+			envoy_btn.pressed.connect(func() -> void:
 				_selected_elector_id = eid_cap
 				CampaignState.dispatch_elector_envoy(eid_cap)
 				show_crowns()
 			)
-			row.add_child(b)
+			row.add_child(envoy_btn)
+
+			if petitioned:
+				var decision_btn := Button.new()
+				decision_btn.text = "Request Formal Decision"
+				decision_btn.disabled = standing < 75
+				decision_btn.add_theme_stylebox_override("normal", UITokens.make_vellum_well_style())
+				decision_btn.add_theme_color_override("font_color", UITokens.INK_DARK)
+				decision_btn.pressed.connect(func() -> void:
+					_selected_elector_id = eid_cap
+					CampaignState.request_elector_recognition(eid_cap)
+					show_crowns()
+				)
+				row.add_child(decision_btn)
 
 	var detail := PanelContainer.new()
-	detail.custom_minimum_size = Vector2(0, 162)
+	detail.custom_minimum_size = Vector2(0, 170)
 	detail.size_flags_vertical = Control.SIZE_SHRINK_END
 	detail.add_theme_stylebox_override("panel", UITokens.make_oak_bar_style(false))
 	vb.add_child(detail)
@@ -158,7 +201,6 @@ func _build_electors_view(vb: VBoxContainer) -> void:
 	crest.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	crest.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	dhb.add_child(crest)
-
 	var dvb := VBoxContainer.new()
 	dvb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	dvb.add_theme_constant_override("separation", 5)
@@ -183,17 +225,9 @@ func _build_electors_view(vb: VBoxContainer) -> void:
 	_elector_profile_button.custom_minimum_size = Vector2(0, 28)
 	_elector_profile_button.pressed.connect(_open_selected_elector_profile)
 	dvb.add_child(_elector_profile_button)
-
 	select_elector(_selected_elector_id)
 
 func select_elector(eid: String) -> void:
-	if not CampaignState.elector_standings.has(eid):
-		for k_v: Variant in CampaignState.elector_standings.keys():
-			var k: String = str(k_v)
-			var r: Dictionary = CampaignState.elector_standings[k] as Dictionary
-			if str(r.get("name", "")).to_lower().contains(eid.to_lower()):
-				eid = k
-				break
 	if not CampaignState.elector_standings.has(eid):
 		return
 	_selected_elector_id = eid
@@ -211,35 +245,33 @@ func select_elector(eid: String) -> void:
 			sb.add_theme_stylebox_override("hover", UITokens.make_button_style(Color(0.24, 0.18, 0.14, 0.94), UITokens.BRASS_BRIGHT, 1))
 			sb.add_theme_color_override("font_color", UITokens.INK_DARK)
 			sb.add_theme_color_override("font_hover_color", Color("#FFF8E8"))
-	var srec: Dictionary = CampaignState.elector_standings[eid] as Dictionary
-	var sname: String = str(srec.get("name", eid))
-	var sstand: int = int(srec.get("standing", 50))
-	var spledged: bool = bool(srec.get("pledged", false))
+	var rec: Dictionary = CampaignState.elector_standings[eid] as Dictionary
+	var office_name: String = str(rec.get("office_name", eid))
+	var holder_name: String = str(rec.get("holder_name", ""))
+	var standing: int = int(rec.get("standing", 50))
+	var recognized: bool = bool(rec.get("pledged", false))
+	var petitioned: bool = bool(rec.get("petitioned", false))
+	var petition_day: int = int(rec.get("last_petition_day", 0))
+	var recognition_day: int = int(rec.get("recognition_day", 0))
 	if _elector_detail_title != null:
-		_elector_detail_title.text = "ELECTOR DOSSIER · %s (%d/100)" % [sname.to_upper(), sstand]
+		_elector_detail_title.text = "ELECTOR DOSSIER · %s" % office_name.to_upper()
 	if _elector_detail_mods != null:
-		var recorded_positions: Dictionary = {
-			"garamov_domain": "House Garamov holds the Domain's sovereign seat and one recorded Elector pledge.",
-			"valedorn": "Queen Isolde is the incumbent claimant; the High Throne remains contested after King Aldric III's death.",
-			"garam": "King Rovan III rules from Rimegard and holds an Elector voice. His recorded concern is keeping winter trade passages open for Garam's furs and timber.",
-			"veyrmark": "Veyrmark is an autonomous principality with its own seat at Silvercross and an Elector's role under the old compact.",
-			"lumenhold": "Arch-Prelate Solon Vane represents Lumenhold's religious authority. A separate personal voting condition is not established in this dossier.",
-			"marcher": "Voivode Dragomir governs the flood-prone River Marches, where crossings and contested routes affect regional security.",
-			"goldmere": "Countess Elsbeth holds an Elector seat and oversees critical winter river-grain barges."
-		}
-		_elector_detail_mods.text = "RECORDED POSITION & INTERESTS\n%s\n\nThe displayed standing is the live campaign value. Where a personal condition is not documented, none is inferred." % str(recorded_positions.get(eid, "No separate public position is indexed for this Elector."))
-	if _elector_detail_preview != null:
-		var next_stand: int = mini(100, sstand + 14)
-		_elector_detail_preview.text = "Diplomatic Envoy Preview (800 SM): Raises standing to %d/100%s" % [
-			next_stand,
-			" — SEALS ELECTOR PLEDGE (75+ threshold reached!)" if (not spledged and next_stand >= 75) else (" — Pledge already sealed." if spledged else " (requires 75/100 for formal High Throne pledge).")
+		_elector_detail_mods.text = "OFFICE HOLDER: %s\n\nPUBLIC CONSIDERATION\n%s\n\nDiplomatic standing measures regard; it is not a vote. Only a separately recorded formal recognition counts toward the four-of-seven requirement." % [
+			holder_name,
+			str(rec.get("public_concern", "No separate public consideration is indexed for this office."))
 		]
-	var character_ids: Dictionary = {
-		"garamov_domain": "eldar_garamov", "valedorn": "isolde_valemont", "garam": "rovan_iii",
-		"veyrmark": "othmar_veyrmark", "lumenhold": "arch_prelate_solon", "marcher": "dragomir_vukovic", "goldmere": "elsbeth_goldmere"
-	}
-	_elector_profile_character_id = str(character_ids.get(eid, ""))
-	var person: Dictionary = Vault.characters_by_id.get(_elector_profile_character_id, {}) as Dictionary
+	if _elector_detail_preview != null:
+		if recognized:
+			_elector_detail_preview.text = "FORMAL RECOGNITION RECORDED · Campaign Day %d." % recognition_day
+		elif not petitioned:
+			_elector_detail_preview.text = "No petition has been delivered. A sealed envoy costs 800 SM and raises diplomatic standing by 14; it does not create a vote."
+		elif standing >= 75:
+			_elector_detail_preview.text = "PETITION RECEIVED · Campaign Day %d. The office may now be asked for a formal decision; recognition remains separate from standing." % petition_day
+		else:
+			_elector_detail_preview.text = "PETITION RECEIVED · Campaign Day %d. Standing is %d/100; reach 75/100 before requesting a formal decision. Follow-up envoys cost 800 SM each." % [petition_day, standing]
+	var holder_id: String = str(rec.get("holder_id", ""))
+	_elector_profile_character_id = holder_id
+	var person: Dictionary = Vault.characters_by_id.get(holder_id, {}) as Dictionary
 	if _elector_detail_profile != null:
 		_elector_detail_profile.text = str(person.get("summary", "No linked character biography is indexed for this Elector.")) if not person.is_empty() else "No linked character profile is indexed for this Elector."
 	if _elector_profile_button != null:
@@ -252,8 +284,18 @@ func _open_selected_elector_profile() -> void:
 func get_active_elector_dossier_title() -> String:
 	return _elector_detail_title.text if _elector_detail_title != null else ""
 
+
+func _build_valedorn_claims_view(vb: VBoxContainer) -> void:
+	_CrownsDockets.build_valedorn_claims_view(vb, open_character_requested)
+
+func _build_story_evidence_view(vb: VBoxContainer) -> void:
+	_CrownsDockets.build_story_evidence_view(vb, open_character_requested, locate_settlement_requested)
+
 func _format_landmark_campaign_context(entry: Dictionary) -> String:
-	return _ArchAtlas._format_landmark_campaign_context(entry)
+	return _LandmarkCtx.format_landmark_campaign_context(entry)
+
+func _format_greybridge_campaign_context(crossing: Dictionary) -> String:
+	return _LandmarkCtx._format_greybridge_campaign_context(crossing)
 
 func _find_governance_profile(polity_id: String) -> Dictionary:
 	return _CrownsAlmanac.find_governance_profile(polity_id)

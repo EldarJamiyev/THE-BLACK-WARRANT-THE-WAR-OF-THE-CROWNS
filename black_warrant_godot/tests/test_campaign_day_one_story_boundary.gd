@@ -41,7 +41,7 @@ func test_authored_story_dispatches_and_stale_choices_stop_at_campaign_opening()
 	CampaignState.treasury_sm = 1000
 	CampaignState.winter_grain_t = 100
 	var story_choice_keys: Array[String] = [
-		"halvar_stage", "eighth_measure_stage", "valedorn_rivalry_stage",
+		"halvar_stage", "garamov_family_stage", "eighth_measure_stage", "valedorn_rivalry_stage",
 		"four_ledgers_stage", "black_stair_rivalry_stage", "sanctuary_cold_war_stage",
 		"weir_ford_stage", "three_seal_crisis_stage", "silver_thaw_stage",
 		"six_character_cycle_stage", "winter_broken_measures_stage",

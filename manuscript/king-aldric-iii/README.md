@@ -5,7 +5,8 @@
 **Status:** User-authorized creative expansion, attached to the existing historical character.  
 **Proposed reign:** Thirty years, from accession at age 25 to death at age 55.  
 **Chronology:** Relative ages and regnal years only; no calendar year or birth date is assigned.  
-**Endpoint:** Campaign Day 1 · Late Autumn · 06:00 (Dawn Watch), the established moment of Aldric's death.  
+**Endpoint:** Campaign Day 1 · Late Autumn · 06:00 (Dawn Watch), the established moment of Aldric's death.
+**Testament source:** [The King's Last Testament — Four Schedules, No Automatic Successor](./the-last-testament-and-four-schedules.md).  
 **Manuscript boundary:** This supplement develops Aldric's life before death. It does not extend, replace or rewrite the existing eighteen-chapter pre-game novel, and creates no posthumous point of view.
 
 ---

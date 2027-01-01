@@ -68,3 +68,29 @@ The counters are institutional activity records, not personal attributes, relati
 The authored-event expansion baseline changes from 586 authored expansions / 54 arcs / 162 stages to 631 expansions / 69 arcs / 207 stages. The full dilemma deck changes from 617 events / 1,851 options to 662 events / 1,986 options. The 45 new choices add exactly 15 arcs × 3 stages × 3 choices. Existing legacy chains remain unchanged.
 
 CI must confirm event deck counts, stage prerequisites, engine command resolution, save/load parity and all prior canon tests before this branch is treated as fully validated. Structural tests establish integration and continuity assertions, not literary superiority; scene-level editorial review and campaign play remain necessary.
+
+
+
+## Current Godot runtime — canonical seven-office council
+
+The historical chapter and its fifteen character/office stories remain pre-Campaign Day 1 reference material. Their former post-opening day schedules are retired; this contract does not reactivate those authored dispatches or alter the Day-1 boundary.
+
+The live succession system is owned by `black_warrant_godot/src/core/campaign_modules/electoral_council.gd` and exposes exactly these seven offices and existing holders:
+
+| Electoral office | Holder | Public question carried into play |
+|---|---|---|
+| Church of First Light | Pontiff-King Aurelian IX | Lawful succession, the Coronation Charter, sanctuary and the evidentiary status of the Last Testament |
+| Western Houses | Lord Paramount Cedric Ashbourne | Enforceable security guarantees and the limits of the houses he can speak for |
+| Northern Marches | Marquess Valric Thornwall | Frontier defence, regional autonomy and respect for the Garamov Compact |
+| Goldmere | Countess Elsbeth of Goldmere | Grain routes, stores, credit and verifiable delivery obligations |
+| Veyrmark | Grand Duke Othmar | Neutrality and guarantees with a credible scope and enforcer |
+| Ironvale | Lord Oswin Ironholt | Foundry fuel, labour, contracts and military supply commitments |
+| Chartered Cities | Magister Lysa Quill | Charter rights, municipal courts, civic autonomy and predictable trade |
+
+The office registry, not the seven-empire list, defines the electoral denominator. Valedorn's incumbent Queen Isolde, King Rovan III, the seven imperial rulers, the Garamov Domain and the Marcher League do not occupy a substitute Elector seat.
+
+The Day-1 runtime opens at **0/7 formal recognitions**. Sending a sealed petition costs 800 SM and improves diplomatic standing by 14; subsequent envoys cost the same. Petition delivery and standing are recorded independently from the vote. At 75/100 standing, the player may request a formal decision; only the explicit recognition action increments the seven-office tally. Four formal recognitions—not a private assurance, a petition, a relationship score or a standing threshold—trigger the acclamation dispatch.
+
+The existing Domain & Crowns screen presents the correct office holder, distinct public consideration, standing, petition status, formal-recognition status and dossier link. The Story & Evidence docket includes guarded Locate actions for verified existing map nodes; the Northern Archipelago action focuses the Monolith frontier reference without creating an island or route. The acclamation choice records player-directed acceptance, deferral or refusal of personal investiture. Refusal preserves the four office records and does not crown Eldar, choose a successor, teleport him, change jurisdiction or settle Valedorn's separate Lion Crown. The status persists through the existing SAVE_VERSION 7 codec without a migration or version bump. The additional `high_throne_status` and canonical office records are additive to SAVE_VERSION 7. Legacy saves discard the former pseudo-Elector entry for House Garamov and do not inherit its invalid vote; only identity-matched Elsbeth and Othmar standing is retained.
+
+Regression coverage is in `black_warrant_godot/tests/test_seven_elector_council.gd`, run by the existing Godot 4.8 canonical validation workflow.

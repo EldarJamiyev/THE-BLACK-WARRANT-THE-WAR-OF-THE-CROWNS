@@ -23,8 +23,8 @@ func _archive_card() -> Dictionary:
 	return {}
 
 func test_volume_lxxii_links_only_six_existing_runtime_dossiers() -> void:
-	assert_eq(Vault.characters.size(), 134, "Volume LXXII must not add a runtime character.")
-	assert_eq(Vault.story_cards.size(), 1138, "The cumulative Archive includes Volume LXXIII and contains 1,138 records.")
+	assert_eq(Vault.characters.size(), 148, "Volume LXXII must not add a runtime character.")
+	assert_eq(Vault.story_cards.size(), 1154, "The cumulative Archive includes Volume LXXIII and contains 1,144 records.")
 	var card: Dictionary = _archive_card()
 	assert_false(card.is_empty(), "Volume LXXII must have a Royal Archive record.")
 	assert_eq(card.get("entityIds", []), EXPECTED_IDS)

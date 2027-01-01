@@ -66,7 +66,7 @@ func _build_columns() -> void:
 	var filt_hb := HBoxContainer.new()
 	filt_hb.add_theme_constant_override("separation", 4)
 	col_l.add_child(filt_hb)
-	for fspec: Array in [["All", "all"], ["Garamov", "garamov_domain"], ["Valedorn", "valedorn"], ["Foreign", "foreign"]]:
+	for fspec: Array in [["All", "all"], ["Family", "garamov_family"], ["Garamov", "garamov_domain"], ["Valedorn", "valedorn"], ["Foreign", "foreign"]]:
 		var fb := Button.new()
 		fb.text = str(fspec[0])
 		fb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -383,7 +383,9 @@ func _populate_list(query: String) -> void:
 		var cname: String = str(ch.get("name", ""))
 		var pid: String = str(ch.get("polityId", ""))
 		var role: String = str(ch.get("role", "")).replace("_", " ").capitalize()
-		if _active_filter == "garamov_domain" and pid != "garamov_domain":
+		if _active_filter == "garamov_family" and str(ch.get("familyId", "")) != "roderan_elira_children":
+			continue
+		elif _active_filter == "garamov_domain" and pid != "garamov_domain":
 			continue
 		elif _active_filter == "valedorn" and pid != "valedorn":
 			continue
@@ -484,7 +486,7 @@ func select_character(ch: Dictionary) -> void:
 	# Populate Lower-Right Traits & Loyalty/Hooks Grid (Zero Dead Whitespace!)
 	if cid == "eldar_garamov":
 		_lbl_traits.text = "Peak-Human Sovereign (99/100) · Oath-Keeper · Master of the 565 km Frontier · Restorer of Blackthorne Keep"
-		_lbl_loyalty.text = "Sworn Loyalty: 100/100 · Companions: Mortuus (Destrier) & Vargan (Wolf) · Active Mandate: %d/7 Electors" % CampaignState.electors_pledged
+		_lbl_loyalty.text = "Sworn Loyalty: 100/100 · Companions: Mortuus (Destrier) & Vargan (Wolf) · Formal Electoral Recognitions: %d/7" % CampaignState.electors_pledged
 	else:
 		var specialisms: Array = ch.get("specialisms", []) as Array
 		_lbl_traits.text = " · ".join(specialisms) if not specialisms.is_empty() else str(ch.get("title", ch.get("role", "Recorded office")))
@@ -500,7 +502,7 @@ func select_character(ch: Dictionary) -> void:
 	_parley_exchange_count = 0
 	var intro: String = CampaignState.generate_offline_parley_reply(ch, "")
 	if is_self:
-		_parley_log.text = "Sovereign Command Ledger — Grand Duke Eldar Garamov\n\n%s\n\n• Active Central Cadre: %d / %d Sworn Black Banner\n• Frontier Readiness: %d%% across 31 Watch Stations (565 km)\n• High Throne Electors Pledged: %d / %d (4 Required by Law)\n• Treasury & Winter Stores: %s SM · %s t Grain\n• Select any councilor, Elector, or envoy in the roster to hold Candlelit Parley." % [
+		_parley_log.text = "Sovereign Command Ledger — Grand Duke Eldar Garamov\n\n%s\n\n• Active Central Cadre: %d / %d Sworn Black Banner\n• Frontier Readiness: %d%% across 31 Watch Stations (565 km)\n• High Throne Formal Recognitions: %d / %d (4 Required by Law)\n• Treasury & Winter Stores: %s SM · %s t Grain\n• Select any councilor, Elector, or envoy in the roster to hold Candlelit Parley." % [
 			intro, CampaignState.black_banner_active, CampaignState.black_banner_sworn,
 			CampaignState.watch_station_readiness, CampaignState.electors_pledged, CampaignState.electors_total,
 			UITokens.format_int(CampaignState.treasury_sm), UITokens.format_int(CampaignState.winter_grain_t)

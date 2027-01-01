@@ -19,7 +19,7 @@ const TREATY_CATALOG: Dictionary = {
 		"daily_sm": 95,
 		"daily_grain": 0,
 		"standing_bonus": 8,
-		"elector_bonus": 4,
+		"elector_standing_bonus": 4,
 		"readiness_bonus": 0,
 		"description": "Customs-sealed caravan passage; +95 SM daily treasury yield."
 	},
@@ -31,7 +31,7 @@ const TREATY_CATALOG: Dictionary = {
 		"daily_sm": -25,
 		"daily_grain": 14,
 		"standing_bonus": 10,
-		"elector_bonus": 5,
+		"elector_standing_bonus": 5,
 		"readiness_bonus": 0,
 		"description": "Guaranteed winter granary barges; +14 t daily grain (-25 SM upkeep)."
 	},
@@ -43,7 +43,7 @@ const TREATY_CATALOG: Dictionary = {
 		"daily_sm": 0,
 		"daily_grain": 0,
 		"standing_bonus": 12,
-		"elector_bonus": 6,
+		"elector_standing_bonus": 6,
 		"readiness_bonus": 2,
 		"description": "Sworn frontier truce easing border strain across the 31 watch stations."
 	},
@@ -55,9 +55,9 @@ const TREATY_CATALOG: Dictionary = {
 		"daily_sm": -30,
 		"daily_grain": 0,
 		"standing_bonus": 18,
-		"elector_bonus": 16,
+		"elector_standing_bonus": 16,
 		"readiness_bonus": 0,
-		"description": "Formal High Throne warrant pact backing House Garamov's 4-of-7 claim."
+		"description": "Succession compact that improves diplomatic standing; it does not itself create a petition or formal Electoral recognition."
 	}
 }
 
@@ -466,7 +466,7 @@ func step_polities_daily(polities: Array, state: Dictionary) -> Array[String]:
 	var day: int = int(state.get("campaign_day", 1))
 	var is_winter: bool = bool(state.get("is_winter", false))
 	var winter_blend: float = float(state.get("winter_blend", 0.25))
-	var electors_pledged: int = int(state.get("electors_pledged", 1))
+	var electors_pledged: int = int(state.get("electors_pledged", 0))
 	var readiness: int = int(state.get("watch_station_readiness", watch_station_readiness))
 
 	var polity_relations: Dictionary = state.get("polity_relations", {}) as Dictionary
@@ -537,7 +537,7 @@ func step_polities_daily(polities: Array, state: Dictionary) -> Array[String]:
 		)
 		var throne_score: float = clampf(
 			float(base.get("throne_focus", 0.50))
-			+ float(electors_pledged - 1) * 0.08
+			+ float(electors_pledged) * 0.08
 			- (0.30 if has_elector else 0.0)
 			+ wave * 0.06,
 			0.0,

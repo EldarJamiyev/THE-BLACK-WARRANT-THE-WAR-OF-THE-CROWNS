@@ -18,8 +18,8 @@ func _archive_card(card_id: String) -> Dictionary:
 	return {}
 
 func test_six_existing_dossiers_have_expanded_biographies_and_correct_archive_links() -> void:
-	assert_eq(Vault.characters.size(), 134)
-	assert_eq(Vault.story_cards.size(), 1138)
+	assert_eq(Vault.characters.size(), 148)
+	assert_eq(Vault.story_cards.size(), 1154)
 	for character_id_v: Variant in EXPECTED.keys():
 		var character_id: String = str(character_id_v)
 		var record_id: String = str(EXPECTED[character_id])

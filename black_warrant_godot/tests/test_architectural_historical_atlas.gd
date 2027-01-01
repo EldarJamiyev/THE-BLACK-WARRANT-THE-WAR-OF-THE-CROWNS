@@ -1,6 +1,7 @@
 extends GutTest
 ## Regression coverage for the architectural atlas, Monolith ice-wall specification and retrospective biography register.
 const _LandmarkSilhouettes := preload("res://src/overworld/landmark_silhouette_builder.gd")
+const _DomainPanelScene: PackedScene = preload("res://ui/screens/domain_crowns_panel.tscn")
 
 func test_architectural_profiles_reference_only_existing_settlements() -> void:
 	var atlas: Dictionary = Vault.civilization_atlas.get("architecturalAtlas", {}) as Dictionary
@@ -20,6 +21,7 @@ func test_architectural_profiles_reference_only_existing_settlements() -> void:
 		assert_gt((entry.get("historicalLayers", []) as Array).size(), 0)
 		assert_gt((entry.get("architecture", []) as Array).size(), 0)
 		assert_gt((entry.get("sourceReferences", []) as Array).size(), 0)
+		assert_gt((entry.get("gameplayConnections", []) as Array).size(), 0, "Every profile must identify its existing gameplay connection(s).")
 
 		var settlement_id: String = str(entry.get("settlementId", ""))
 		if not settlement_id.is_empty():
@@ -70,19 +72,24 @@ func test_landmark_blueprints_cover_flagship_sites_without_creating_world_state(
 	var monolith: Dictionary = _find_architectural_profile(atlas, "the_monolith")
 	var monolith_program: Dictionary = monolith.get("landmarkProgram", {}) as Dictionary
 	var frontier: Dictionary = monolith_program.get("frontierResearch", {}) as Dictionary
-	assert_eq(str(frontier.get("status", "")), "UNVERIFIED_RESEARCH_DOSSIER")
-	assert_true(str(frontier.get("contactStatus", "")).contains("not established"))
-	assert_true(str(frontier.get("ecologicalStatus", "")).contains("No prehistoric species"))
+	assert_eq(str(frontier.get("status", "")), "DAY_1_UNVERIFIED_CAMPAIGN_DISCOVERY_ENABLED")
+	assert_true(str(frontier.get("contactStatus", "")).contains("Day-1 court record"))
+	assert_true(str(frontier.get("ecologicalStatus", "")).contains("Whiteback mammoths"))
 	assert_gt((frontier.get("evidenceGates", []) as Array).size(), 0)
+	var discovery: Dictionary = frontier.get("campaignDiscovery", {}) as Dictionary
+	assert_eq(int(discovery.get("firstOfferDay", 0)), 24)
+	assert_eq((discovery.get("stages", []) as Array).size(), 5)
+	var northern_people: Dictionary = Vault.northern_archipelago.get("people", {}) as Dictionary
+	assert_eq(str(northern_people.get("selfName", "")), "Aeskar")
 
 	assert_eq(Vault.settlements.size(), 120, "Landmark blueprints must not add settlements.")
 	assert_eq(Vault.routes.size(), 190, "Landmark blueprints must not add route edges.")
-	assert_eq(Vault.characters.size(), 134, "Landmark blueprints must not add characters.")
+	assert_eq(Vault.characters.size(), 148, "The regional supplement adds five non-Day-1 dossier characters.")
 	assert_eq(CampaignState.SAVE_VERSION, 7, "The read-only design layer must not require a save migration.")
 
 
 func test_landmark_live_context_reads_current_campaign_state_without_mutation() -> void:
-	var panel: DomainCrownsPanel = DomainCrownsPanel.new()
+	var panel: DomainCrownsPanel = _DomainPanelScene.instantiate() as DomainCrownsPanel
 	var original_day: int = CampaignState.campaign_day
 	var original_treasury: int = CampaignState.treasury_sm
 	var original_grain: int = CampaignState.winter_grain_t
@@ -101,7 +108,7 @@ func test_landmark_live_context_reads_current_campaign_state_without_mutation() 
 	var valedorn: Dictionary = _find_architectural_profile(atlas, "valedorn_city")
 	var valedorn_context: String = panel._format_landmark_campaign_context(valedorn)
 	assert_true(valedorn_context.contains("HIGH THRONE RECOGNITION"))
-	assert_true(valedorn_context.contains("%d / %d Electors pledged" % [original_electors_pledged, CampaignState.electors_total]))
+	assert_true(valedorn_context.contains("%d / %d formal office recognitions" % [original_electors_pledged, CampaignState.electors_total]))
 
 	assert_eq(CampaignState.campaign_day, original_day, "Landmark context must not advance the campaign clock.")
 	assert_eq(CampaignState.treasury_sm, original_treasury, "Landmark context must not spend or mint currency.")
@@ -171,7 +178,7 @@ func test_volume_xci_is_retrospective_and_links_only_existing_characters() -> vo
 			assert_false(card.has("choices"))
 			assert_false(card.has("dispatch"))
 	assert_true(record_found, "Volume XCI must be searchable through the existing Royal Archive.")
-	assert_eq(Vault.characters.size(), 134, "The biography collection must not add runtime characters.")
+	assert_eq(Vault.characters.size(), 148, "The biography collection must not add runtime characters.")
 	assert_eq(CampaignState.SAVE_VERSION, 7, "Retrospective lore must not require a save migration.")
 
 
@@ -217,6 +224,126 @@ func test_native_landmark_silhouettes_use_existing_sites_and_low_draw_call_group
 	assert_eq(Vault.characters.size(), original_characters)
 	assert_eq(CampaignState.campaign_day, original_day)
 	assert_eq(CampaignState.SAVE_VERSION, original_save_version)
+
+
+func test_landmark_context_surfaces_existing_route_politics_and_operational_data() -> void:
+	var panel: DomainCrownsPanel = _DomainPanelScene.instantiate() as DomainCrownsPanel
+	var original_relations: Dictionary = CampaignState.polity_relations.duplicate(true)
+	var original_watch_readiness: int = CampaignState.watch_station_readiness
+	var original_deep_reach_survey: Array = CampaignState.deep_reach_survey_pct.duplicate(true)
+	var original_march_path: Array[String] = CampaignState.active_march_path.duplicate()
+	var original_march_target: String = CampaignState.march_target_id
+	var original_march_progress: float = CampaignState.march_progress
+
+	CampaignState.polity_relations["garam"] = {
+		"standing": -23,
+		"stance": "guarded",
+		"treaties": ["trade_writ", "non_aggression"]
+	}
+	CampaignState.watch_station_readiness = 87
+	CampaignState.deep_reach_survey_pct = [80, 70, 60, 50, 40]
+	CampaignState.active_march_path = ["crownbridge", "valedorn_city"]
+	CampaignState.march_target_id = "crownbridge"
+	CampaignState.march_progress = 0.5
+
+	var atlas: Dictionary = Vault.civilization_atlas.get("architecturalAtlas", {}) as Dictionary
+	var rimegard: Dictionary = _find_architectural_profile(atlas, "rimegard")
+	var rimegard_context: String = panel._format_landmark_campaign_context(rimegard)
+	assert_true(rimegard_context.contains("LIVE POLITY RELATION"))
+	assert_true(rimegard_context.contains("standing -23"))
+	assert_true(rimegard_context.contains("guarded"))
+	assert_true(rimegard_context.contains("2 treaties"))
+
+	var blackthorne: Dictionary = _find_architectural_profile(atlas, "blackthorne_keep")
+	var keep_context: String = panel._format_landmark_campaign_context(blackthorne)
+	assert_true(keep_context.contains("Broken Crown 80%"))
+	assert_true(keep_context.contains("Black Flumes 70%"))
+	assert_true(keep_context.contains("Sunken Veins 60%"))
+	assert_true(keep_context.contains("Iron Veins 50%"))
+	assert_true(keep_context.contains("Crownless Deep 40%"))
+
+	var monolith: Dictionary = _find_architectural_profile(atlas, "the_monolith")
+	var monolith_context: String = panel._format_landmark_campaign_context(monolith)
+	assert_true(monolith_context.contains("NORTHERN WATCH READINESS: 87%"))
+	assert_true(monolith_context.contains("3,200 registered garrison"))
+	assert_true(monolith_context.contains("14,000 residents"))
+
+	var corridor: Dictionary = _find_architectural_profile(atlas, "northern_crown_corridor")
+	var corridor_context: String = panel._format_landmark_campaign_context(corridor)
+	assert_true(corridor_context.contains("REGISTERED ROUTE EDGES:"))
+	assert_true(corridor_context.contains("ACTIVE MARCH: Crownbridge"))
+	assert_true(corridor_context.contains("50% of current leg"))
+	assert_true(corridor_context.contains("route hop(s) queued"))
+
+	assert_eq(CampaignState.polity_relations["garam"], {
+		"standing": -23,
+		"stance": "guarded",
+		"treaties": ["trade_writ", "non_aggression"]
+	}, "Landmark presentation must read, not alter, the live polity ledger.")
+	assert_eq(CampaignState.watch_station_readiness, 87)
+	assert_eq(CampaignState.deep_reach_survey_pct, [80, 70, 60, 50, 40])
+	assert_eq(CampaignState.active_march_path, ["crownbridge", "valedorn_city"])
+	assert_eq(CampaignState.march_target_id, "crownbridge")
+	assert_eq(CampaignState.march_progress, 0.5)
+
+	CampaignState.polity_relations = original_relations
+	CampaignState.watch_station_readiness = original_watch_readiness
+	CampaignState.deep_reach_survey_pct = original_deep_reach_survey
+	CampaignState.active_march_path = original_march_path
+	CampaignState.march_target_id = original_march_target
+	CampaignState.march_progress = original_march_progress
+	panel.free()
+
+
+func test_greybridge_folio_only_surfaces_its_two_black_stair_decisions() -> void:
+	var panel: DomainCrownsPanel = _DomainPanelScene.instantiate() as DomainCrownsPanel
+	var untouched: Dictionary = {"stage": 0, "pending_stage": -1, "choice_history": []}
+	var untouched_context: String = panel._format_greybridge_campaign_context(untouched)
+	assert_true(untouched_context.contains("No Greybridge-specific decision is recorded"))
+	assert_false(untouched_context.contains("HISTORICAL THREAD"))
+
+	var bridge_pending: Dictionary = {"stage": 0, "pending_stage": 0, "choice_history": []}
+	var bridge_pending_context: String = panel._format_greybridge_campaign_context(bridge_pending)
+	assert_true(bridge_pending_context.contains("GREYBRIDGE STRUCTURAL DECISION: Awaiting player resolution."))
+
+	var mid_chain: Dictionary = {
+		"stage": 4,
+		"pending_stage": -1,
+		"choice_history": [
+			{"stage": 0, "choice_id": "bridge_low_load_trial"},
+			{"stage": 1, "choice_id": "access_civilian_relief"},
+			{"stage": 2, "choice_id": "grain_preserve"}
+		]
+	}
+	var mid_chain_context: String = panel._format_greybridge_campaign_context(mid_chain)
+	assert_true(mid_chain_context.contains("GREYBRIDGE STRUCTURAL DECISION: bounded low-load test authorized."))
+	assert_false(mid_chain_context.contains("stage 4"))
+	assert_false(mid_chain_context.contains("OPERATIONAL_FOLLOW_THROUGH"))
+
+	var gate_pending: Dictionary = {
+		"stage": 5,
+		"pending_stage": 5,
+		"choice_history": [{"stage": 0, "choice_id": "bridge_independent_audit"}]
+	}
+	var gate_pending_context: String = panel._format_greybridge_campaign_context(gate_pending)
+	assert_true(gate_pending_context.contains("GREYBRIDGE STRUCTURAL DECISION: independent structural-and-traffic audit funded."))
+	assert_true(gate_pending_context.contains("FROSTGATE / GREYBRIDGE GATE DECISION: Awaiting player resolution."))
+
+	var completed: Dictionary = {
+		"stage": 12,
+		"pending_stage": -1,
+		"choice_history": [
+			{"stage": 0, "choice_id": "bridge_hold"},
+			{"stage": 5, "choice_id": "gate_independent_review"},
+			{"stage": 8, "choice_id": "corin_draining_plan"}
+		]
+	}
+	var completed_context: String = panel._format_greybridge_campaign_context(completed)
+	assert_true(completed_context.contains("GREYBRIDGE STRUCTURAL DECISION: existing crossing restriction retained."))
+	assert_true(completed_context.contains("FROSTGATE / GREYBRIDGE GATE DECISION: independent gate review requested."))
+	assert_false(completed_context.contains("stage 12"))
+	assert_true(completed_context.contains("unrelated stages are not attributed to Greybridge"))
+	panel.free()
 
 
 func _find_architectural_profile(atlas: Dictionary, profile_id: String) -> Dictionary:

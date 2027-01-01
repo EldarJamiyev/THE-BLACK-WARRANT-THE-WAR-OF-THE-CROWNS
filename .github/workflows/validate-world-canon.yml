@@ -102,6 +102,9 @@ jobs:
       - name: Run Campaign Day 1 Story Boundary GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_campaign_day_one_story_boundary.gd -gexit
+      - name: Run Canonical Seven Elector Council GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_seven_elector_council.gd -gexit
       - name: Run Halvar Reckoning GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_halvar_reckoning.gd -gexit
@@ -128,6 +131,9 @@ jobs:
       - name: Run Character Dossier and Public Bearings GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_dossier_archive_integrity.gd -gexit
+      - name: Run House Garamov Twelve-Sibling Campaign GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_garamov_family_campaign.gd -gexit
       - name: Run directed relationships and realm almanac GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_relationship_axes_and_realm_almanac.gd -gexit
@@ -143,3 +149,21 @@ jobs:
       - name: Run Architectural Atlas and Volume XCI GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_architectural_historical_atlas.gd -gexit
+      - name: Run Northern Frontier Campaign GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_northern_frontier_campaign.gd -gexit
+
+  validate_title_branding:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: chickensoft-games/setup-godot@v2
+        with:
+          version: '4.8.0'
+          use-dotnet: false
+      - name: Import Godot project for title-branding regression
+        working-directory: black_warrant_godot
+        run: godot --headless --editor --quit
+      - name: Run official B.W. title-branding GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_title_branding.gd -gexit

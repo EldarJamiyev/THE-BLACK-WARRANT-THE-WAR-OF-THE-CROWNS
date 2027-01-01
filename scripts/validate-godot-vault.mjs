@@ -23,6 +23,7 @@ function readJson(rel) {
 }
 
 const charsDoc = readJson('characters.json');
+const narrativeProfilesDoc = readJson('character_narrative_profiles.json');
 const locsDoc = readJson('locations.json');
 const cardsDoc = readJson('story_cards.json');
 const songsDoc = readJson('songs.json');
@@ -30,21 +31,84 @@ const almanacDoc = readJson('realm_almanac.json');
 const civilizationDoc = readJson('civilization_atlas.json');
 const companionsDoc = readJson('family_companions.json');
 const historicalBiographiesDoc = readJson('historical_biographies.json');
+const northernArchipelagoDoc = readJson('northern_archipelago.json');
 
 const chars = Array.isArray(charsDoc.characters) ? charsDoc.characters : [];
 const settlements = Array.isArray(locsDoc.settlements) ? locsDoc.settlements : [];
 const polities = Array.isArray(locsDoc.polities) ? locsDoc.polities : [];
 const cards = Array.isArray(cardsDoc.cards) ? cardsDoc.cards : [];
+
+const northernCharacters = Array.isArray(northernArchipelagoDoc.characters) ? northernArchipelagoDoc.characters : [];
+const northernCards = Array.isArray(northernArchipelagoDoc.cards) ? northernArchipelagoDoc.cards : [];
+if (northernArchipelagoDoc.schemaVersion !== 1) fail('Northern Archipelago supplement must use schema v1.');
+if (northernCharacters.length !== 5) fail(`Expected five authored Aeskar characters, found ${northernCharacters.length}`);
+if (northernCards.length !== 6) fail(`Expected one regional and five character Archive records, found ${northernCards.length}`);
+const northernIds = new Set(chars.map((character) => character.id));
+for (const character of northernCharacters) {
+  if (!character?.id || northernIds.has(character.id)) fail(`Northern Archipelago character ID is missing or collides: ${character?.id}`);
+  northernIds.add(character.id);
+  if (!character.name || !character.summary || !character.biography || !character.primaryArchiveRecordId
+    || !Array.isArray(character.specialisms) || !character.dossierStats || !character.dossierStatsRationales) {
+    fail(`Northern Archipelago dossier is incomplete: ${character.id}`);
+  }
+  const northernAptitudeKeys = ['honour', 'command', 'martial', 'intelligence', 'diplomacy', 'intrigue', 'stewardship', 'resolve'];
+  if (character.dossierStatsReassessmentVersion !== 3
+    || Object.keys(character.dossierStats).length !== northernAptitudeKeys.length
+    || Object.keys(character.dossierStatsRationales).length !== northernAptitudeKeys.length
+    || (character.stats && Object.prototype.hasOwnProperty.call(character.stats, 'intelligence'))) {
+    fail(`Northern character ${character.id} must follow the current eight-aptitude dossier schema; Intelligence stays outside runtime stats.`);
+  }
+  for (const key of northernAptitudeKeys) {
+    const value = Number(character.dossierStats[key]);
+    const rationale = String(character.dossierStatsRationales[key] || '');
+    if (!Number.isInteger(value) || value < 0 || value > 99) fail(`Northern character ${character.id} has an invalid ${key} aptitude score.`);
+    if (rationale.length < 150 || !rationale.startsWith(`${value}/100`)) fail(`Northern character ${character.id} needs a score-matched ${key} rationale.`);
+    for (const marker of ['Subject:', 'Measure:', 'Evidence:', 'Why:', 'Confidence:']) {
+      if (!rationale.includes(marker)) fail(`Northern character ${character.id} has an incomplete ${key} rationale (missing ${marker}).`);
+    }
+    if (!rationale.includes(`Subject: ${character.name}.`)) fail(`Northern character ${character.id} has a non-specific ${key} rationale.`);
+  }
+  if (character.atBlackthorneDay1 !== false || character.locationId || character.polityId) {
+    fail(`Northern contact character must not be placed in a Day-1 settlement or polity: ${character.id}`);
+  }
+  if (!northernCards.some((card) => card.id === character.primaryArchiveRecordId && (card.entityIds || []).includes(character.id))) {
+    fail(`Northern character has no matching public Archive record: ${character.id}`);
+  }
+}
+const cardIds = new Set(cards.map((card) => card.id));
+for (const card of northernCards) {
+  if (!card?.id || cardIds.has(card.id)) fail(`Northern Archive record ID is missing or collides: ${card?.id}`);
+  cardIds.add(card.id);
+  if (card.visibility !== 'public' || !card.recordKind || card.stages || card.choices || card.dispatch) {
+    fail(`Northern Archive record must remain public/read-only: ${card.id}`);
+  }
+  for (const entityId of card.entityIds || []) if (!northernIds.has(entityId)) fail(`Northern Archive record ${card.id} references unknown character ${entityId}`);
+  for (const locationId of card.locationIds || []) if (!settlements.some((settlement) => settlement.id === locationId)) fail(`Northern Archive record ${card.id} references unknown location ${locationId}`);
+}
+if (!Array.isArray(northernArchipelagoDoc.mootCircles) || northernArchipelagoDoc.mootCircles.length !== 9) fail('The Aeskar Great Moot must define its nine witness circles.');
+const northernArc = northernArchipelagoDoc.storyArc || {};
+if (northernArc.id !== 'the_iron_debt' || Number(northernArc.firstOfferDay) !== 24 || (northernArc.stages || []).length !== 5) {
+  fail('Northern Frontier campaign arc must retain its five post-opening stages beginning Day 24.');
+}
+const northernRegion = northernArchipelagoDoc.region || {};
+if (northernRegion.id !== 'northern_archipelago' || !String(northernRegion.mapPolicy || '').includes('No coordinates')) {
+  fail('Northern Archipelago must remain unmapped until surveyed.');
+}
+for (const forbiddenCollection of ['settlements', 'routes', 'polities']) {
+  if (Array.isArray(northernArchipelagoDoc[forbiddenCollection]) && northernArchipelagoDoc[forbiddenCollection].length > 0) {
+    fail(`Northern Archipelago supplement must not silently create ${forbiddenCollection}.`);
+  }
+}
 const tracks = Array.isArray(songsDoc.songs) ? songsDoc.songs : (Array.isArray(songsDoc.tracks) ? songsDoc.tracks : []);
 const realms = Array.isArray(almanacDoc.realms) ? almanacDoc.realms : [];
 const cultureRealms = Array.isArray(civilizationDoc.realms) ? civilizationDoc.realms : [];
 const geographicFeatures = Array.isArray(civilizationDoc.geographicFeatures) ? civilizationDoc.geographicFeatures : [];
 const familyOwners = Array.isArray(companionsDoc.owners) ? companionsDoc.owners : [];
 
-if (chars.length < 128) fail(`Expected >= 128 characters, found ${chars.length}`);
+if (chars.length !== 143) fail(`Expected exactly 143 base characters after the House Garamov expansion, found ${chars.length}`);
 if (settlements.length < 120) fail(`Expected >= 120 settlements, found ${settlements.length}`);
 if (polities.length < 13) fail(`Expected >= 13 polities, found ${polities.length}`);
-if (cards.length < 1138) fail(`Expected >= 1138 Story Cards, found ${cards.length}`);
+if (cards.length !== 1148) fail(`Expected exactly 1,148 base Story Cards after the House Garamov expansion, found ${cards.length}`);
 if (Number(cardsDoc.total) !== cards.length) fail(`Story Card total ${cardsDoc.total} does not match loaded records ${cards.length}`);
 if (tracks.length < 40) fail(`Expected >= 40 MP3 tracks, found ${tracks.length}`);
 
@@ -302,11 +366,27 @@ if (!greybridgeSettlement || greybridgeSettlement.architecturalProfileId !== 'gr
 }
 const monolithLandmarkProgram = architecturalEntries.find((entry) => entry.id === 'the_monolith')?.landmarkProgram;
 const frontierResearch = monolithLandmarkProgram?.frontierResearch;
-if (!frontierResearch || frontierResearch.status !== 'UNVERIFIED_RESEARCH_DOSSIER'
-  || !/not established/i.test(String(frontierResearch.contactStatus || ''))
-  || !/No prehistoric species/i.test(String(frontierResearch.ecologicalStatus || ''))
-  || !Array.isArray(frontierResearch.evidenceGates) || !frontierResearch.evidenceGates.length) {
-  fail('Monolith northern research must remain explicitly unverified and evidence-gated.');
+const frontierStatus = String(frontierResearch?.status || '');
+const frontierContactStatus = String(frontierResearch?.contactStatus || '');
+const frontierEcologicalStatus = String(frontierResearch?.ecologicalStatus || '');
+const frontierDiscovery = frontierResearch?.campaignDiscovery || {};
+const frontierStatusAllowed = [
+  'UNVERIFIED_RESEARCH_DOSSIER',
+  'DAY_1_UNVERIFIED_CAMPAIGN_DISCOVERY_ENABLED'
+].includes(frontierStatus);
+const frontierContactBounded = /no authenticated Aeskar contact is held in the Day-1 court record/i.test(frontierContactStatus)
+  && /post-opening campaign may authenticate/i.test(frontierContactStatus);
+const frontierEcologyBounded = /witnessed sightings and physical traces/i.test(frontierEcologicalStatus)
+  && /not retroactively known to Day-1 characters/i.test(frontierEcologicalStatus);
+const frontierCampaignBounded = frontierDiscovery.firstOfferDay === 24
+  && frontierDiscovery.module === 'res://src/core/campaign_modules/story_northern_frontier.gd'
+  && frontierDiscovery.data === 'res://data/northern_archipelago.json'
+  && frontierDiscovery.saveField === 'northern_frontier'
+  && /no new settlement, route, polity or pre-Day-1 character knowledge/i.test(String(frontierDiscovery.rule || ''));
+if (!frontierResearch || !frontierStatusAllowed || !frontierContactBounded
+  || !frontierEcologyBounded || !Array.isArray(frontierResearch.evidenceGates)
+  || !frontierResearch.evidenceGates.length || !frontierCampaignBounded) {
+  fail('Monolith northern research must remain Day-1 unverified, evidence-gated and restricted to the post-opening campaign.');
 }
 
 const bitterglassProfile = architecturalEntries.find((entry) => entry.id === 'bitterglass_custody_gallery');
@@ -383,6 +463,59 @@ for (const ownerId of requiredCompanionOwners) {
   if (!companionOwnerIds.has(ownerId)) fail(`Family companion register missing required House Garamov member: ${ownerId}`);
 }
 if (!companionIds.has('vargan') || !companionIds.has('mortuus')) fail('Eldar companion invariants Mortuus and Vargan must remain registered.');
+
+const garamovSiblings = [
+  ['serella_garamov', 1, 36], ['eldar_garamov', 2, 32], ['banu_garamov', 3, 31],
+  ['gunay_garamov', 4, 30], ['damir_garamov', 5, 29], ['togrul_garamov', 6, 28],
+  ['zarifa_garamov', 7, 27], ['rashad_garamov', 8, 26], ['nargiz_garamov', 9, 25],
+  ['shabnam_garamov', 10, 24], ['farid_garamov', 11, 23], ['gamar_garamov', 12, 22]
+];
+const expectedFamilyIds = new Set(garamovSiblings.map(([id]) => id));
+const familyArchive = cards.find((card) => card.id === 'ext_1153');
+if (Number(charsDoc.count) !== 143 || !familyArchive || familyArchive.recordKind !== 'curated-family-record'
+  || familyArchive.visibility !== 'public' || JSON.stringify(familyArchive.entityIds) !== JSON.stringify(garamovSiblings.map(([id]) => id))) {
+  fail('House Garamov must register exactly twelve children and one public family Archive record ext_1153.');
+}
+for (const [id, order, age] of garamovSiblings) {
+  const character = chars.find((entry) => entry.id === id);
+  if (!character || character.familyId !== 'roderan_elira_children' || Number(character.familyOrder) !== order
+    || Number(character.age) !== age || JSON.stringify(character.familyParents) !== JSON.stringify(['Roderan Garamov', 'Elira Garamov'])) {
+    fail(`House Garamov sibling order, age or parent register is inconsistent: ${id}`);
+  }
+  if (!character.name || typeof character.biography !== 'string' || !character.biography.trim()) {
+    fail(`House Garamov sibling dossier identity is incomplete: ${id}`);
+  }
+  if (!['serella_garamov', 'eldar_garamov', 'togrul_garamov'].includes(id) && (typeof character.summary !== 'string' || !character.summary.trim()
+    || !Array.isArray(character.traits) || !character.traits.length)) {
+    fail(`New House Garamov sibling dossier summary or traits are incomplete: ${id}`);
+  }
+  const location = settlements.find((entry) => entry.id === character.locationId);
+  if (!location || !(location.presentCharacters || []).includes(id)) {
+    fail(`House Garamov sibling ${id} is not present in its Day-1 location register.`);
+  }
+  const personalCard = cards.find((card) => card.id === character.primaryArchiveRecordId);
+  if (!personalCard || !(personalCard.entityIds || []).includes(id) || !(character.archiveRecordIds || []).includes('ext_1153')) {
+    fail(`House Garamov sibling ${id} lacks its individual and family Archive links.`);
+  }
+}
+const profileById = new Map((narrativeProfilesDoc.profiles || []).map((profile) => [profile.characterId, profile]));
+for (const id of expectedFamilyIds) {
+  const profile = profileById.get(id);
+  if (!profile || !profile.publicMandate || !profile.independentPriority || !profile.visiblePressure || !profile.decisionApproach) {
+    fail(`House Garamov sibling ${id} lacks a complete public narrative profile.`);
+  }
+}
+if (Number(narrativeProfilesDoc.profileCount) !== (narrativeProfilesDoc.profiles || []).length
+  || (narrativeProfilesDoc.profiles || []).length !== 86) {
+  fail('Character narrative profile count must be synchronized at 86.');
+}
+const gunay = chars.find((entry) => entry.id === 'gunay_garamov');
+if (!/permanent paralysis/i.test(String(gunay?.biography || '')) || /miracle|supernatural/i.test(String(gunay?.biography || ''))) {
+  fail('Gunay must retain her grounded Frostgate spinal injury and self-directed mobility canon.');
+}
+if (chars.find((entry) => entry.id === 'togrul_garamov')?.stats?.peakHuman === true) {
+  fail("Toğrul cannot inherit Eldar's singular peak-human marker.");
+}
 
 // Verify every Eldar-facing stat uses the 99/100 human ceiling
 const eldar = chars.find((c) => c.id === 'eldar_garamov' || /eldar garamov/i.test(c.name || ''));
@@ -493,5 +626,5 @@ if (jpgCount < 240) {
 }
 
 console.log(
-  `✓ Godot Vault verified: ${chars.length} chars (Eldar 99/100), ${settlements.length} settlements, ${polities.length} polities, ${cards.length} Story Cards, ${tracks.length} MP3s, ${realms.length} realm almanac entries, ${cultureRealms.length} civilization entries, ${riverCount} named river systems, ${companionIds.size} family animals, ${jpgCount} canonical JPGs.`
+  `✓ Godot Vault verified: ${chars.length + northernCharacters.length} runtime chars (${chars.length} base + ${northernCharacters.length} northern), ${settlements.length} settlements, ${polities.length} polities, ${cards.length + northernCards.length} runtime Archive records (${cards.length} base + ${northernCards.length} northern), ${tracks.length} MP3s, ${realms.length} realm almanac entries, ${cultureRealms.length} civilization entries, ${riverCount} named river systems, ${companionIds.size} family animals, ${jpgCount} canonical JPGs.`
 );

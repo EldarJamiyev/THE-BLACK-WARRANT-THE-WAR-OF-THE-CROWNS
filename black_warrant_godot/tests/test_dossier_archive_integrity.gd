@@ -2,8 +2,8 @@ extends GutTest
 ## Regression coverage for player-facing dossier completeness and Archive integrity.
 
 func test_roster_has_minimum_player_facing_identity() -> void:
-	assert_eq(Vault.characters.size(), 134)
-	assert_eq(Vault.story_cards.size(), 1138)
+	assert_eq(Vault.characters.size(), 148)
+	assert_eq(Vault.story_cards.size(), 1154)
 	var seen: Dictionary = {}
 	for ch_v: Variant in Vault.characters:
 		var ch: Dictionary = ch_v as Dictionary
@@ -20,12 +20,62 @@ func test_roster_has_minimum_player_facing_identity() -> void:
 			assert_false(str(ch.get("primaryArchiveRecordId", "")).is_empty(), "Every public roster character needs an Archive record: %s" % cid)
 
 
+func test_house_garamov_has_twelve_distinct_children_and_visible_day_one_placements() -> void:
+	var expected: Array[String] = [
+		"serella_garamov", "eldar_garamov", "banu_garamov", "gunay_garamov",
+		"damir_garamov", "togrul_garamov", "zarifa_garamov", "rashad_garamov",
+		"nargiz_garamov", "shabnam_garamov", "farid_garamov", "gamar_garamov"
+	]
+	var seen: Dictionary = {}
+	for idx: int in range(expected.size()):
+		var cid: String = expected[idx]
+		var character: Dictionary = Vault.characters_by_id.get(cid, {}) as Dictionary
+		assert_false(character.is_empty(), "Canonical sibling missing: %s" % cid)
+		assert_eq(str(character.get("familyId", "")), "roderan_elira_children")
+		assert_eq(int(character.get("familyOrder", 0)), idx + 1)
+		assert_true(character.get("familyParents", []) == ["Roderan Garamov", "Elira Garamov"])
+		assert_true(typeof(character.get("summary", null)) == TYPE_STRING)
+		assert_true(typeof(character.get("traits", null)) == TYPE_ARRAY)
+		if cid not in ["serella_garamov", "eldar_garamov", "togrul_garamov"]:
+			assert_gt((character.get("traits", []) as Array).size(), 0, "New sibling must have individual authored traits: %s" % cid)
+		assert_true(seen.has(cid) == false)
+		seen[cid] = true
+		assert_true((character.get("archiveRecordIds", []) as Array).has("ext_1153"))
+		assert_true((character.get("archiveRecordIds", []) as Array).has("ext_1093"))
+		var profile: Dictionary = Vault.get_character_narrative_profile(cid)
+		assert_false(profile.is_empty(), "Every sibling needs a public dossier bearing: %s" % cid)
+		var location_id: String = str(character.get("locationId", ""))
+		var location: Dictionary = Vault.settlements_by_id.get(location_id, {}) as Dictionary
+		assert_true((location.get("presentCharacters", []) as Array).has(cid), "Day-1 location must expose sibling %s." % cid)
+	var family_archive_found: bool = false
+	for card_v: Variant in Vault.story_cards:
+		var card: Dictionary = card_v as Dictionary
+		if str(card.get("id", "")) == "ext_1153":
+			family_archive_found = true
+			assert_eq(str(card.get("recordKind", "")), "curated-family-record")
+			assert_eq((card.get("entityIds", []) as Array).size(), 12)
+	assert_true(family_archive_found, "The family register must be a public Archive record.")
+	assert_eq(str(Vault.characters_by_id["gunay_garamov"].get("biographyStatus", "")), "authored-development")
+	assert_eq(str(Vault.characters_by_id["gunay_garamov"].get("biography", "")).contains("permanent paralysis"), true)
+	assert_false((Vault.characters_by_id["damir_garamov"].get("specialisms", []) as Array).is_empty())
+	assert_true(str(Vault.characters_by_id["togrul_garamov"].get("title", "")).to_lower().contains("black thorn") or str(Vault.characters_by_id["togrul_garamov"].get("role", "")).to_lower().contains("champion"))
+
+func test_dynasty_ui_shows_historical_sibling_roll_separately_from_player_heirs() -> void:
+	var source: String = FileAccess.get_file_as_string("res://ui/screens/dynasty_tree_ui.gd")
+	assert_true(source.contains("THE TWELVE OF HOUSE GARAMOV"))
+	assert_true(source.contains("HISTORICAL HOUSEHOLD, NOT PLAYER HEIRS"))
+	assert_true(source.contains("_build_household_sibling_roll"))
+	var court_source: String = FileAccess.get_file_as_string("res://ui/screens/royal_court.gd")
+	assert_true(court_source.contains("garamov_family"))
+	assert_true(court_source.contains("familyId"))
+
 func test_histories_beneath_the_seal_archive_record_links_existing_dossiers() -> void:
 	var expected: Array[String] = [
-		"eldar_garamov", "serella_garamov", "togrul_garamov", "aliya_jamiyeva",
-		"cassian_garamov", "odran_voss", "severic_nhal", "isolde_valemont",
-		"maerwynn_solmere", "darius_varkhan", "roderic_vael", "veyra_sorn",
-		"haldor_skarn", "harlan_wycliffe", "ysabet_marlowe", "ilyan_serat"
+		"eldar_garamov", "serella_garamov", "togrul_garamov", "banu_garamov", "gunay_garamov",
+		"damir_garamov", "zarifa_garamov", "rashad_garamov", "nargiz_garamov", "shabnam_garamov",
+		"farid_garamov", "gamar_garamov", "aliya_jamiyeva", "cassian_garamov", "odran_voss",
+		"severic_nhal", "isolde_valemont", "maerwynn_solmere", "darius_varkhan", "roderic_vael",
+		"veyra_sorn", "haldor_skarn", "harlan_wycliffe", "ysabet_marlowe", "ilyan_serat"
 	]
 	var found: bool = false
 	for card_v: Variant in Vault.story_cards:
@@ -210,7 +260,7 @@ func test_all_profiles_are_explicitly_classified_by_biography_depth() -> void:
 			authored_development += 1
 	assert_eq(source_backed, 86)
 	assert_eq(identity_only, 2)
-	assert_eq(authored_development, 46)
+	assert_eq(authored_development, 60, "Nine new House Garamov siblings add to the 51 existing authored-development dossiers.")
 
 func test_dossier_back_navigation_preserves_origin_context() -> void:
 	var main_source: String = FileAccess.get_file_as_string("res://scripts/main_ui.gd")
@@ -830,7 +880,7 @@ func test_ledger_of_borrowed_voices_archive_record_links_six_existing_dossiers()
 		assert_false(entry.to_lower().contains("secret alliance"), "The private Mira–Gideon history must not leak into the public Archive abstract.")
 		assert_true(entry.contains("No new character"))
 	assert_true(found, "Volume LXXII must have one public, read-only Royal Archive record.")
-	assert_eq(Vault.characters.size(), 134, "Volume LXXII must preserve the existing canonical roster.")
+	assert_eq(Vault.characters.size(), 148, "Volume LXXII must preserve the existing canonical roster.")
 	for character_id: String in expected:
 		assert_true(Vault.characters_by_id.has(character_id), "Existing dossier must remain: %s" % character_id)
 		var character: Dictionary = Vault.characters_by_id[character_id] as Dictionary
@@ -884,7 +934,7 @@ func test_all_character_aptitudes_have_eight_explanations_and_a_calibration_clas
 	var aptitude_attributes: Dictionary = methodology.get("attributes", {}) as Dictionary
 	var intelligence_definition: Dictionary = aptitude_attributes.get("intelligence", {}) as Dictionary
 	assert_true(str(intelligence_definition.get("measures", "")).contains("reasoning"), "Intelligence must define cognitive reasoning.")
-	assert_eq(Vault.characters.size(), 134)
+	assert_eq(Vault.characters.size(), 148)
 	for ch_v: Variant in Vault.characters:
 		var ch: Dictionary = ch_v as Dictionary
 		var cid: String = str(ch.get("id", ""))
@@ -982,15 +1032,17 @@ func test_public_character_bearings_are_registered_and_do_not_mutate_campaign_st
 
 
 func test_public_character_bearings_personalize_generic_parley_without_mutating_campaign_state() -> void:
-	var character_ids: Array[String] = ["eldar_garamov", "aliya_jamiyeva", "togrul_garamov", "odran_voss"]
+	var profiles: Dictionary = Vault.character_narrative_profiles_by_character
+	assert_gte(profiles.size(), 65, "The priority cast and institutional leads need public-facing bearings.")
 	var before: Dictionary = CampaignState.serialize_state()
-	for character_id: String in character_ids:
+	for id_v: Variant in profiles.keys():
+		var character_id: String = str(id_v)
 		var character: Dictionary = Vault.characters_by_id.get(character_id, {}) as Dictionary
 		var profile: Dictionary = Vault.get_character_narrative_profile(character_id)
 		assert_false(character.is_empty(), "The public-bearing test character must be registered: %s" % character_id)
 		assert_false(profile.is_empty(), "The public-bearing profile must be present: %s" % character_id)
 		var reply: String = CampaignState.generate_offline_parley_reply(character, "What is the matter you are weighing?", "")
-		for field_name: String in ["publicMandate", "independentPriority", "visiblePressure"]:
+		for field_name: String in ["publicMandate", "independentPriority", "visiblePressure", "decisionApproach"]:
 			var public_value: String = str(profile.get(field_name, "")).strip_edges().trim_suffix(".")
 			assert_false(public_value.is_empty(), "%s needs its approved public field %s." % [character_id, field_name])
 			assert_true(reply.contains(public_value), "%s's ordinary parley must reflect %s." % [character_id, field_name])
@@ -1002,10 +1054,136 @@ func test_public_character_bearings_personalize_generic_parley_without_mutating_
 	var eldar_opening: String = CampaignState.generate_offline_parley_reply(eldar, "", "")
 	assert_true(eldar_opening.contains("Honour without vanity"), "Eldar's established Dawn Watch opening must remain intact.")
 	var eldar_electoral: String = CampaignState.generate_offline_parley_reply(eldar, "What is the Electors' position?", "high_throne")
-	assert_true(eldar_electoral.contains("Four of the Seven Electors"), "Eldar's specific political questions must reach the authored topic response.")
+	assert_true(eldar_electoral.contains("Four of the Seven Elector offices"), "Eldar's specific political questions must reach the authored topic response.")
 
 	var odran: Dictionary = Vault.characters_by_id.get("odran_voss", {}) as Dictionary
 	var authored_reply: String = CampaignState.generate_offline_parley_reply(odran, "What can you say about the Field Names Ledger?", "custody_rivalry")
 	assert_true(authored_reply.to_lower().contains("fragment is incomplete"), "Authored evidence-specific parley must retain priority over generic public bearings.")
 	assert_false(authored_reply.contains("My public mandate:"), "Generic bearings must not replace authored topic responses.")
 	assert_eq(CampaignState.SAVE_VERSION, 7, "Read-only bearings must not require a save migration.")
+
+
+func test_valedorn_claim_docket_links_five_existing_cases_without_resolving_them() -> void:
+	var before: Dictionary = CampaignState.serialize_state()
+	var docket: Array[Dictionary] = DomainCrownsPanel.get_valedorn_claim_docket()
+	assert_eq(docket.size(), 5)
+	var expected_ids: Array[String] = [
+		"isolde_valemont", "edric_aldricson", "roderic_vael", "maerwynn_solmere", "tomas_veyr"
+	]
+	var seen: Dictionary = {}
+	for claim: Dictionary in docket:
+		var character_id: String = str(claim.get("character_id", ""))
+		assert_true(expected_ids.has(character_id), "Only the five established Valedorn claimant cases may appear.")
+		assert_false(seen.has(character_id), "A claimant must appear only once.")
+		seen[character_id] = true
+		assert_true(Vault.characters_by_id.has(character_id), "Every claimant must link to an existing dossier.")
+		for field_name: String in ["basis", "case", "test"]:
+			assert_false(str(claim.get(field_name, "")).is_empty(), "Every claimant needs a distinct evidence test.")
+	assert_eq(seen.size(), 5)
+
+	var panel_source: String = FileAccess.get_file_as_string("res://ui/screens/domain_crowns_panel.gd") + "\n" + FileAccess.get_file_as_string("res://ui/screens/domain_panel_modules/crowns_dockets_builder.gd")
+	assert_true(panel_source.contains("[\"Valedorn Claims\", \"valedorn\"]"))
+	assert_true(panel_source.contains("build_valedorn_claims_view(vb"))
+	assert_true(panel_source.contains("ALDRIC III'S LAST TESTAMENT"))
+	assert_true(panel_source.contains("Four of seven formal recognitions apply to the continental High Throne"))
+	assert_true(panel_source.contains("open_character_requested.emit(target_id)") or (panel_source.contains("open_char_sig.emit(target_id)") and panel_source.contains("open_character_requested")))
+	assert_eq(CampaignState.serialize_state(), before, "Reading claimant docket data must not change campaign state.")
+
+
+func test_story_evidence_docket_preserves_unknowns_and_is_read_only() -> void:
+	var before: Dictionary = CampaignState.serialize_state()
+	var docket: Array[Dictionary] = DomainCrownsPanel.get_story_evidence_docket()
+	assert_eq(docket.size(), 10)
+	for entry: Dictionary in docket:
+		assert_false(str(entry.get("title", "")).is_empty())
+		assert_false(str(entry.get("status", "")).is_empty())
+		assert_false(str(entry.get("detail", "")).is_empty())
+		for character_id_v: Variant in entry.get("character_ids", []) as Array:
+			assert_true(Vault.characters_by_id.has(str(character_id_v)), "Evidence links must resolve to existing characters.")
+		var location_id: String = str(entry.get("location_id", ""))
+		if not location_id.is_empty():
+			assert_true(Vault.settlements_by_id.has(location_id), "Locate links must resolve to existing mapped settlements: " + location_id)
+
+	var panel_source: String = FileAccess.get_file_as_string("res://ui/screens/domain_crowns_panel.gd") + "\n" + FileAccess.get_file_as_string("res://ui/screens/domain_panel_modules/crowns_dockets_builder.gd")
+	assert_true(panel_source.contains("[\"Story & Evidence\", \"evidence\"]"))
+	assert_true(panel_source.contains("build_story_evidence_view(vb"))
+	assert_true(panel_source.contains("Vhalzareth"))
+	assert_true(panel_source.contains("Northern Archipelago"))
+	assert_true(panel_source.contains("Master Garran Holt"))
+	assert_true(panel_source.contains("Campaign Day 1"))
+	assert_true(panel_source.contains("not an eighth empire"))
+	assert_true(panel_source.contains("open_character_requested.emit(target_id)") or (panel_source.contains("open_char_sig.emit(target_id)") and panel_source.contains("open_character_requested")))
+	var by_title: Dictionary = {}
+	for entry: Dictionary in docket:
+		by_title[str(entry.get("title", ""))] = entry
+	var testament: Dictionary = by_title.get("THE LAST TESTAMENT · FIVE CLAIMS, NO AUTO-CORONATION", {}) as Dictionary
+	assert_false(testament.is_empty(), "The in-game evidence view must distinguish the Testament from an automatic succession result.")
+	var testament_detail: String = str(testament.get("detail", "")).to_lower()
+	for required: String in ["edric aldricson", "four formal recognitions", "seven high throne offices", "legal effect"]:
+		assert_true(testament_detail.contains(required), "The Testament docket must preserve the established succession boundary: %s" % required)
+	var death_record: Dictionary = by_title.get("ALDRIC III · THE MISSING HOUR", {}) as Dictionary
+	assert_false(death_record.is_empty())
+	var death_detail: String = str(death_record.get("detail", "")).to_lower()
+	for required: String in ["corvin hale", "cause", "does not prove murder", "named perpetrator"]:
+		assert_true(death_detail.contains(required), "Aldric's final-watch evidence must retain its uncertainty: %s" % required)
+	var western_archipelago: Dictionary = by_title.get("KRAKEN'S REACH · THE KNOWN WESTERN ARCHIPELAGO", {}) as Dictionary
+	assert_false(western_archipelago.is_empty())
+	var western_detail: String = str(western_archipelago.get("detail", "")).to_lower()
+	for required: String in ["ysra hald", "35-island", "iron boom", "not the unverified northern archipelago"]:
+		assert_true(western_detail.contains(required), "Known Skeld geography must remain distinct from the northern research horizon: %s" % required)
+
+	var northern: Dictionary = by_title.get("NORTHERN ARCHIPELAGO · RESEARCH HORIZON", {}) as Dictionary
+	assert_eq(str(northern.get("location_id", "")), "the_monolith", "The unverified northern horizon may only point to the existing Monolith frontier reference.")
+	var western: Dictionary = by_title.get("KRAKEN'S REACH · THE KNOWN WESTERN ARCHIPELAGO", {}) as Dictionary
+	assert_eq(str(western.get("location_id", "")), "krakens_reach", "The known 35-island Western Archipelago must remain a separate mapped geography.")
+	var crimson_record: Dictionary = by_title.get("THE CRIMSON LETTER · SEPARATE FROM THE TESTAMENT", {}) as Dictionary
+	assert_false(crimson_record.is_empty(), "The sealed letter must remain distinct from the Last Testament.")
+	var crimson_detail: String = str(crimson_record.get("detail", "")).to_lower()
+	for required: String in ["distinct from aldric's general testamentary papers", "instructions remain undisclosed", "does not prove a royal mandate", "has not received physical confirmation"]:
+		assert_true(crimson_detail.contains(required), "The crimson letter must preserve its documentary limits: %s" % required)
+	assert_false(Vault.settlements_by_id.has("northern_archipelago"), "Unverified geography must not become a map settlement.")
+	assert_eq(Vault.characters.size(), 148)
+	assert_eq(Vault.settlements.size(), 120)
+	assert_eq(Vault.story_cards.size(), 1154)
+	assert_eq(CampaignState.SAVE_VERSION, 7)
+
+	assert_eq(CampaignState.serialize_state(), before, "Reading evidence docket data must not mutate campaign state.")
+
+
+func test_four_schedule_testament_and_garran_household_dossier_are_integrated() -> void:
+	var before: Dictionary = CampaignState.serialize_state()
+	var testament: Dictionary = {}
+	var court: Dictionary = {}
+	var hollow: Dictionary = {}
+	for card_v: Variant in Vault.story_cards:
+		var card: Dictionary = card_v as Dictionary
+		match str(card.get("id", "")):
+			"ext_535": testament = card
+			"ext_515": court = card
+			"ext_390": hollow = card
+	assert_false(testament.is_empty())
+	var testament_entry: String = str(testament.get("entry", "")).to_lower()
+	for required: String in ["four schedules", "dynastic register", "continuity and recognition", "the crown's obligations", "custody and examination", "does not name an automatic successor", "not a fifth schedule"]:
+		assert_true(testament_entry.contains(required), "The Last Testament must preserve its agreed structure: %s" % required)
+	assert_true(str(court.get("entry", "")).contains("Neither institution is established as the other's master"))
+	assert_true(str(hollow.get("entry", "")).contains("No authenticated chain of command links the Citadel"))
+	var docket: Array[Dictionary] = DomainCrownsPanel.get_story_evidence_docket()
+	var docket_testament: Dictionary = {}
+	for entry: Dictionary in docket:
+		if str(entry.get("title", "")) == "THE LAST TESTAMENT · FIVE CLAIMS, NO AUTO-CORONATION":
+			docket_testament = entry
+	assert_false(docket_testament.is_empty())
+	assert_true(str(docket_testament.get("detail", "")).to_lower().contains("four schedules"))
+	var aldric: Dictionary = Vault.characters_by_id.get("aldric_iii", {}) as Dictionary
+	assert_eq(int(aldric.get("age", 0)), 55)
+	assert_true(str(aldric.get("biography", "")).contains("THE CRIMSON-SEALED LETTER"))
+	assert_true(str(aldric.get("biography", "")).contains("Natural illness remains a possible explanation"))
+	var garran: Dictionary = Vault.characters_by_id.get("garran_holt", {}) as Dictionary
+	assert_true(str(garran.get("summary", "")).contains("trusted, candid household voice"))
+	assert_true(str(garran.get("biography", "")).contains("THE TRUSTED HOUSEHOLD VOICE"))
+	var garran_profile: Dictionary = Vault.get_character_narrative_profile("garran_holt")
+	assert_true(str(garran_profile.get("independentPriority", "")).contains("trusted, candid household voices"))
+	assert_eq(Vault.characters.size(), 148)
+	assert_eq(Vault.story_cards.size(), 1154)
+	assert_eq(CampaignState.SAVE_VERSION, 7)
+	assert_eq(CampaignState.serialize_state(), before, "The story/dossier expansion is read-only and must not mutate a live save.")

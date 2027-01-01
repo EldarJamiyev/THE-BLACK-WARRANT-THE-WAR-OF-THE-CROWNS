@@ -1,4 +1,6 @@
 extends RefCounted
+
+const _ElectoralCouncil := preload("res://src/core/campaign_modules/electoral_council.gd")
 ## SaveCodecV7 — SAVE_VERSION=7 snapshot encoding, legacy v1-v6 migration, and atomic file I/O.
 
 const SAVE_VERSION: int = 7
@@ -16,6 +18,8 @@ static func build_snapshot(cs: Node) -> Dictionary:
 		"schema": SAVE_SCHEMA,
 		"winter_ledger_choice": cs.winter_ledger_choice,
 		"winter_ledger_followup_resolved": cs.winter_ledger_followup_resolved,
+		"northern_frontier": (cs.northern_frontier as Dictionary).duplicate(true),
+		"garamov_family_campaign": (cs.garamov_family_campaign as Dictionary).duplicate(true),
 		"cassian_inquiry": (cs.cassian_inquiry as Dictionary).duplicate(true),
 		"rivalry_state": (cs.rivalry_state as Dictionary).duplicate(true),
 		"valedorn_rivalry": (cs.valedorn_rivalry as Dictionary).duplicate(true),
@@ -41,6 +45,7 @@ static func build_snapshot(cs: Node) -> Dictionary:
 		"winter_grain_t": cs.winter_grain_t,
 		"black_banner_active": cs.black_banner_active,
 		"electors_pledged": cs.electors_pledged,
+		"high_throne_status": cs.high_throne_status,
 		"player_location_id": cs.player_location_id,
 		"march_target_id": cs.march_target_id,
 		"march_progress": cs.march_progress,
@@ -100,6 +105,8 @@ static func apply_snapshot(cs: Node, parsed: Dictionary) -> bool:
 	var saved_ledger_choice: String = str(parsed.get("winter_ledger_choice", ""))
 	cs.winter_ledger_choice = saved_ledger_choice if saved_ledger_choice in ["", "reweigh", "reserve_order", "hold"] else ""
 	cs.winter_ledger_followup_resolved = bool(parsed.get("winter_ledger_followup_resolved", false))
+	cs.northern_frontier = cs._sanitize_northern_frontier_state(parsed.get("northern_frontier", null))
+	cs.garamov_family_campaign = cs._sanitize_garamov_family_campaign_state(parsed.get("garamov_family_campaign", null))
 	if ver >= 6 and typeof(parsed.get("cassian_inquiry")) == TYPE_DICTIONARY:
 		var loaded_inquiry: Dictionary = (parsed.get("cassian_inquiry", {}) as Dictionary).duplicate(true)
 		var loaded_evidence: Variant = loaded_inquiry.get("evidence", [])
@@ -141,7 +148,7 @@ static func apply_snapshot(cs: Node, parsed: Dictionary) -> bool:
 	cs.treasury_sm = int(parsed.get("treasury_sm", 38500))
 	cs.winter_grain_t = int(parsed.get("winter_grain_t", 1900))
 	cs.black_banner_active = int(parsed.get("black_banner_active", 200))
-	cs.electors_pledged = int(parsed.get("electors_pledged", 1))
+	cs.electors_pledged = 0
 	cs.player_location_id = str(parsed.get("player_location_id", "blackthorne_keep"))
 	if ver >= 2:
 		cs.equipped_right_weapon = str(parsed.get("equipped_right_weapon", "wpn_garamov_longsword"))
@@ -149,8 +156,14 @@ static func apply_snapshot(cs: Node, parsed: Dictionary) -> bool:
 	else:
 		cs.equipped_right_weapon = "wpn_garamov_longsword"
 		cs.equipped_left_weapon = "wpn_kite_shield"
-	if typeof(parsed.get("elector_standings")) == TYPE_DICTIONARY:
-		cs.elector_standings = (parsed["elector_standings"] as Dictionary).duplicate(true)
+	_ElectoralCouncil.sanitize_state(cs, parsed.get("elector_standings", {}))
+	var saved_throne_status: String = str(parsed.get("high_throne_status", "contested"))
+	if cs.electors_pledged < cs.electors_required:
+		cs.high_throne_status = "contested"
+	elif saved_throne_status in ["recognition_secured", "investiture_accepted", "investiture_deferred", "investiture_refused"]:
+		cs.high_throne_status = saved_throne_status
+	else:
+		cs.high_throne_status = "recognition_secured"
 	if typeof(parsed.get("deep_reach_survey_pct")) == TYPE_ARRAY:
 		cs.deep_reach_survey_pct = (parsed["deep_reach_survey_pct"] as Array).duplicate()
 	if typeof(parsed.get("chronicle")) == TYPE_ARRAY:

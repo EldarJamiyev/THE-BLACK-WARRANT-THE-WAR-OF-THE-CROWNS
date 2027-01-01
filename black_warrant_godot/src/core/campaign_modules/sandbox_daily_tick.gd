@@ -91,6 +91,7 @@ static func on_new_day(cs: Node) -> void:
 	cs.season = str(clim["season"])
 	cs.is_winter = bool(clim["is_winter"])
 	cs.winter_blend = float(clim["winter_blend"])
+	cs._advance_northern_ecology()
 
 	var yields: Dictionary = cs.strategy_engine.compute_daily_treaty_yields(cs.polity_relations)
 	cs.treasury_sm = maxi(0, int(cs.treasury_sm) + 185 + int(yields.get("daily_sm", 0)))
@@ -133,6 +134,7 @@ static func on_new_day(cs: Node) -> void:
 	step_daily_ledgers(cs)
 	check_frontier_dispatches(cs)
 	cs._offer_pre_campaign_story_dispatches()
+	cs._offer_garamov_family_dispatch()
 
 static func check_frontier_dispatches(cs: Node) -> void:
 	match int(cs.campaign_day):
@@ -227,6 +229,8 @@ static func check_frontier_dispatches(cs: Node) -> void:
 					{ "label": "Keep the 3–2 Result as a Points Exhibition Only", "note": "The recorded 3–2 bout remains a points exhibition under padded protection. It is not a combat-readiness verdict, Academy qualification or proof of adult mastery." }
 				]
 			})
+
+	cs._offer_northern_frontier_dispatch()
 
 static func _emit_winter_ledger_followup(cs: Node) -> void:
 	var wlc: String = str(cs.winter_ledger_choice)

@@ -55,7 +55,7 @@ A lower-level document cannot silently overrule a higher-level source. New mater
 
 ## Completed manuscript work
 
-**Current register as of 24 December 2026:** the authoritative [saved-file register](./chapters/README.md) contains **27/27 completed files**, **21 distinct viewpoint characters** and **355,087 whitespace-delimited words**. Older dated counts later in this document are historical snapshots; they do not override the current register. The 139-character cognitive population has 141 literature/journey entries, not 141 full biographies.
+**Current register as of 24 December 2026:** the authoritative [saved-file register](./chapters/README.md) contains **27/27 completed files**, **21 distinct viewpoint characters** and **355,087 whitespace-delimited words**. Older dated counts later in this document are historical snapshots; they do not override the current register. The expanded 148-character cognitive population has 150 literature/journey entries, not 150 full biographies.
 
 The [character chapter register](./chapters/README.md) is the authoritative file-by-file completion register. It now records **27 of 27 single-viewpoint chapter files at or above 10,001 words**, representing **21 distinct viewpoint characters**. The current register total is **354,539 whitespace-delimited words** across the 27 registered files.
 
@@ -174,7 +174,7 @@ The register review also normalised the second Aliya viewpoint chapter's metadat
 
 ### Toğrul Garamov — completed viewpoint manuscript
 
-[Toğrul Garamov — The Black Thorn](./chapters/19-togrul-garamov-the-black-thorn.md) is now the twentieth registered third-person-limited viewpoint chapter at **12,243 words**. It complements rather than replaces the separate [canon-bound reference biography](../eldar-garamov/togrul-garamov-the-black-thorn.md). The manuscript preserves his age chronology, youngest-sibling position, immutable Toğrul → Eldar loyalty, household-champion role, lack of command authority and exclusion from all troop totals.
+[Toğrul Garamov — The Black Thorn](./chapters/19-togrul-garamov-the-black-thorn.md) is now the twentieth registered third-person-limited viewpoint chapter at **12,243 words**. It complements rather than replaces the separate [canon-bound reference biography](../eldar-garamov/togrul-garamov-the-black-thorn.md). The manuscript preserves his age chronology, sixth-born position, immutable Toğrul → Eldar loyalty, household-champion role, lack of command authority and exclusion from all troop totals.
 
 
 ## Toğrul Garamov — narrative and gameplay integration
@@ -432,3 +432,6 @@ Godot exposes a public-safe, read-only Archive abstract as ext_1099, linked from
 - **XC — The Name Before the Claim:** Edric Aldricson, Tomas Veyr, Roderic Vael, Maerwynn Solmere, Edrin Vale and Kerran Vale. Genealogy, legal recognition, custody, endorsement and competing sources of legitimacy; no succession outcome.
 
 **Godot integration:** Public, read-only Royal Archive records ext_1131–ext_1136 link to 32 existing dossiers through archiveRecordIds. Thirty-two existing biographies receive targeted retrospective addenda, including new source-bounded biographies for Aldric III and Marielle Valemont. Eleven directed descriptive relationship links use the existing dossier Relationships panel. No new character, location, route, office, force, resource, CampaignState field, relationship score, NPC memory, present-day scene, quest, mission, authored campaign event, dispatch, choice, Chronicle mutation or save migration is created. The roster remains 134; the combined Archive contains 1,138 records including Volume LXXXIV's governance record ext_1130; SAVE_VERSION remains 7. All six histories end before Campaign Day 1 · Late Autumn · 06:00.
+
+
+The twelve-sibling House Garamov register adds nine individually differentiated journey mandates and six player-led post-opening family dilemmas. These are authored journey profiles, not newly completed viewpoint chapters; the 27/27 chapter register and recorded word count remain unchanged.

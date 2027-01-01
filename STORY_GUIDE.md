@@ -9,7 +9,7 @@
 
 ## Absolute story boundary
 
-The historical story ends at **Campaign Day 1 · Late Autumn · 06:00**, when King Aldric III dies. The playable game begins at that exact boundary. No authored chapter, companion scene, scripted continuation or prewritten story dispatch continues after it. Existing campaign-scenario drafts whose premises require the vacant throne or other post-opening conditions remain preserved as non-canonical archive/design references only; they are not retimed into contradictory pre-death history and are not activated as post-opening story content. The player-driven game and its general simulation continue.
+The historical story ends at **Campaign Day 1 · Late Autumn · 06:00**, when King Aldric III dies. The playable game begins at that exact boundary. No authored historical chapter, companion scene or retrospective biography continues beyond it. The player-driven campaign may offer state-dependent dispatches after Day 1, including the Aeskar frontier arc and the six-stage House Garamov family council; these are campaign gameplay, not a continuation of the pre-game historical novel. Older fixed-day story drafts remain retired unless rebuilt as separately validated player-driven systems.
 
 
 ## The premise

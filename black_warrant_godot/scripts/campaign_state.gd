@@ -5,6 +5,7 @@ extends Node
 const _SaveCodec := preload("res://src/core/campaign_modules/save_codec_v7.gd")
 const _Chronicle := preload("res://src/core/campaign_modules/chronicle_ledger.gd")
 const _Diplomacy := preload("res://src/core/campaign_modules/diplomacy_treaties.gd")
+const _ElectoralCouncil := preload("res://src/core/campaign_modules/electoral_council.gd")
 const _Domain := preload("res://src/core/campaign_modules/domain_deep_reach.gd")
 const _DailyTick := preload("res://src/core/campaign_modules/sandbox_daily_tick.gd")
 const _DispatchRouter := preload("res://src/core/campaign_modules/story_dispatch_router.gd")
@@ -28,6 +29,8 @@ const _StoryBlackStairA := preload("res://src/core/campaign_modules/story_black_
 const _StoryBlackStairB := preload("res://src/core/campaign_modules/story_black_stair_b.gd")
 const _StoryHalvar := preload("res://src/core/campaign_modules/story_halvar_reckoning.gd")
 const _StoryCassian := preload("res://src/core/campaign_modules/story_cassian_inquiry.gd")
+const _StoryNorthern := preload("res://src/core/campaign_modules/story_northern_frontier.gd")
+const _FamilyStory := preload("res://src/core/campaign_modules/garamov_family_campaign.gd")
 
 const _TenCharMeta := preload("res://src/core/campaign_modules/ten_char_meta.gd")
 const _TenCharCatalogA := preload("res://src/core/campaign_modules/ten_char_catalog_a.gd")
@@ -89,30 +92,25 @@ var winter_grain_t: int = 1900
 var black_banner_active: int = 200
 var black_banner_sworn: int = 1000
 var domain_wardens: int = 700
-var electors_pledged: int = 1
+var electors_pledged: int = 0
 var electors_required: int = 4
 var electors_total: int = 7
+var high_throne_status: String = "contested"
 
 var player_location_id: String = "blackthorne_keep"
 var march_target_id: String = ""
 var march_progress: float = 0.0
 var selected_settlement_id: String = "blackthorne_keep"
 
-var elector_standings: Dictionary = {
-	"garamov_domain": { "name": "House Garamov (Blackthorne)", "standing": 100, "pledged": true },
-	"valedorn": { "name": "Queen Isolde Valemont", "standing": 58, "pledged": false },
-	"garam": { "name": "King Rovan III of Garam", "standing": 52, "pledged": false },
-	"veyrmark": { "name": "Duke Othmar of Veyrmark", "standing": 61, "pledged": false },
-	"lumenhold": { "name": "Arch-Prelate Solon Vane", "standing": 49, "pledged": false },
-	"marcher": { "name": "Voivode Dragomir Vukovic", "standing": 56, "pledged": false },
-	"goldmere": { "name": "Lady Elsbeth Goldmere", "standing": 64, "pledged": false }
-}
+var elector_standings: Dictionary = {}
 
 var deep_reach_survey_pct: Array = [78, 62, 44, 26, 12]
 var winter_ledger_choice: String = ""
 var winter_ledger_followup_resolved: bool = false
 var cassian_inquiry: Dictionary = { "evidence": [], "offered_days": [] }
 var rivalry_state: Dictionary = { "response": "" }
+var northern_frontier: Dictionary = _StoryNorthern.default_state()
+var garamov_family_campaign: Dictionary = _FamilyStory.default_state()
 var valedorn_rivalry: Dictionary = { "stage": 0, "next_offer_day": 36, "pending_stage": -1, "last_offer_day": 0, "last_resolved_day": 0, "choice_history": [], "debt_ledger": [] }
 var eighth_measure: Dictionary = { "stage": 0, "next_offer_day": 33, "pending_stage": -1, "last_offer_day": 0, "last_resolved_day": 0, "opening_choice": "", "final_choice": "", "released_tonnes": 0, "status": "not_started", "choice_history": [] }
 var aliya_salt_mire: Dictionary = { "stage": 0, "next_offer_day": 183, "pending_stage": -1, "last_offer_day": 0, "last_resolved_day": 0, "opening_choice": "", "red_ford_choice": "", "final_choice": "", "source_quality": 0, "tally_quality": 0, "route_assessment": "not_examined", "status": "not_started", "choice_history": [] }
@@ -200,6 +198,8 @@ func _ready() -> void:
 	ai_http = HTTPRequest.new()
 	add_child(ai_http)
 	_load_optional_env_keys()
+	if elector_standings.is_empty():
+		elector_standings = _ElectoralCouncil.default_records()
 	_init_strategy_state()
 	if ten_character_story_state.is_empty():
 		ten_character_story_state = _default_ten_character_story_state()
@@ -238,6 +238,8 @@ func _init_strategy_state() -> void:
 
 func start_new_campaign_mode(mode: String, culture_id: String = "garam") -> void:
 	ten_character_story_state = _default_ten_character_story_state()
+	northern_frontier = _StoryNorthern.default_state()
+	garamov_family_campaign = _FamilyStory.default_state()
 	five_accounts_state = _default_five_accounts_state()
 	var spec: Dictionary = CampaignOriginPresets.build_start_spec(mode, culture_id)
 	campaign_mode = str(spec["mode"])
@@ -247,6 +249,9 @@ func start_new_campaign_mode(mode: String, culture_id: String = "garam") -> void
 	black_banner_active = int(spec["black_banner_active"])
 	black_banner_sworn = int(spec["black_banner_sworn"])
 	electors_pledged = int(spec["electors_pledged"])
+	elector_standings = _ElectoralCouncil.default_records()
+	electors_pledged = _ElectoralCouncil.count_formal_recognitions(elector_standings)
+	high_throne_status = "contested"
 	var start_sid: String = str(spec["start_settlement"])
 	if Vault.settlements_by_id.has(start_sid):
 		player_location_id = start_sid
@@ -388,6 +393,30 @@ func _offer_pre_campaign_story_dispatches() -> void:
 func _check_frontier_dispatches() -> void:
 	_DailyTick.check_frontier_dispatches(self)
 
+func _sanitize_northern_frontier_state(raw: Variant) -> Dictionary:
+	return _StoryNorthern.sanitize_state(raw)
+
+func _sanitize_garamov_family_campaign_state(raw: Variant) -> Dictionary:
+	return _FamilyStory.sanitize_state(raw)
+
+func _offer_northern_frontier_dispatch() -> void:
+	_StoryNorthern.offer_next_dispatch(self)
+
+func _advance_northern_ecology() -> void:
+	_StoryNorthern.advance_ecology(self)
+
+func _resolve_northern_frontier_choice(choice: Dictionary) -> void:
+	_StoryNorthern.resolve_choice(self, choice)
+
+func _offer_garamov_family_dispatch() -> void:
+	_FamilyStory.offer_next_dispatch(self)
+
+func _can_resolve_garamov_family_choice(choice: Dictionary) -> bool:
+	return _FamilyStory.can_resolve_choice(self, choice)
+
+func _resolve_garamov_family_choice(choice: Dictionary) -> void:
+	_FamilyStory.resolve_choice(self, choice)
+
 func _offer_iron_trinity_dispatch() -> void:
 	_DailyTick.offer_iron_trinity_dispatch(self)
 
@@ -451,6 +480,9 @@ func get_character_trust(char_id: String) -> int:
 
 func dispatch_elector_envoy(elector_id: String) -> void:
 	_Diplomacy.dispatch_elector_envoy(self, elector_id)
+
+func request_elector_recognition(elector_id: String) -> void:
+	_Diplomacy.request_elector_recognition(self, elector_id)
 
 func compute_daily_party_wages() -> int:
 	return _Diplomacy.compute_daily_party_wages(self)

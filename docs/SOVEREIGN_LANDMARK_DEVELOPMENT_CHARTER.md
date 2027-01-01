@@ -1,8 +1,8 @@
 # The Sovereign Landmark Development Charter
 
-**Status:** Implemented in the existing Architecture & Landmarks folio as read-only design blueprints.  
-**Scope:** Existing locations, architecture profiles, retrospective story material and their existing in-game presentation.  
-**Canon boundary:** No new settlement, route, polity, named character, office-holder, troop establishment, resource pool, relationship score, NPC memory, present-day campaign event, construction queue or save migration is created.
+**Status:** Existing landmark blueprints remain in the Architecture & Landmarks folio; the Northern Archipelago now has a separate post-opening campaign-discovery implementation.  
+**Scope:** Existing locations, architecture profiles, the Northern Archipelago regional supplement, five campaign-only characters, six Archive records and their in-game presentation.  
+**Canon boundary:** No new settlement, route, polity, mapped coastline, troop establishment or permanent office is created. The five Aeskar characters are absent from the Day-1 court and first become authenticated through the Campaign Day 24 contact event. Save compatibility remains version 7.
 
 ## Objective
 
@@ -71,6 +71,21 @@ The existing Foreign Crowns / Cultures & Faiths screen's Architecture & Landmark
 - Native strategic-map landmark silhouettes built by `black_warrant_godot/src/overworld/landmark_silhouette_builder.gd` and mounted by `black_warrant_godot/scripts/world_3d.gd` for 37 existing settlement IDs. Each location groups repeated primitive geometry into at most five MultiMesh/material draw groups.
 - Existing bespoke Blackthorne Keep, Frostgate, Greybridge and Widow's Notch GLB models remain intact. Cloudbridge and Ironcrag receive correctly scaled city/fortress bases instead of generic hamlet markers.
 
+### Live in-game context
+
+The Architecture & Landmarks folio reads current values from the existing campaign and world registries rather than treating a design blueprint as completed construction. Each mapped profile presents:
+
+- Current campaign clock, player position and selected strategic-map location.
+- The number of existing route edges touching the profile's settlement or linked settlements.
+- Current polity standing, stance and treaty count from the existing diplomacy ledger.
+- Current active-march destination, segment progress and queued route hops for the Northern Crown Corridor.
+- Blackthorne's current treasury, winter grain, Black Banner and Domain Warden counts, plus the existing five-stratum Deep Reach survey percentages.
+- Valedorn's current Electoral recognition and Goldmere's existing Elector standing.
+- The Monolith's current watch-readiness percentage alongside its registered garrison and settlement population.
+- Existing Greybridge crossing and Kraken's Reach harbour-ledger summaries where present in the current save.
+
+These are read-only views of existing data. They do not advance time, move the player, alter a route, issue an order, change a relationship, modify a resource or create a new campaign field. Location actions continue to use the existing Locate signal and strategic-map focus. The eleven Volume XCI collections and 44 public-safe biographies remain retrospective; no authored post-Day-1 story chain is activated.
+
 The detailed programme remains explicitly `DESIGN_BLUEPRINT_READ_ONLY`: the strategic-map silhouettes are location-scale visual identifiers, not claims that full walkable city interiors or every proposed building have been completed. They create no settlement, route, collision-driven gameplay system, construction queue or campaign state.
 
 ## Story integration
@@ -81,18 +96,20 @@ Volume XCI's eleven retrospective collections are retained. A supplemental landm
 
 The Monolith's 300-mile defensive line and principal 1,000-foot solid-glacial-ice escarpment remain unchanged. Its masonry core remains explicitly absent. Ice creep, fractures, thermal exposure, meltwater, avalanche load, supply and maintenance continue to constrain the wall.
 
-The Northern Archipelago is an unverified research horizon, not a new map feature. The possibility of communities that do not share a known continental language is not a confirmed Day-1 fact. Non-contact does not mean speechlessness or lack of culture. Reports must retain source, confidence, consent and information limits.
+The Northern Archipelago remains an unmapped frontier beyond the existing Monolith and is distinct from Skeld's known 35-island Western Archipelago. Its coastline, islands, routes and settlement sites are not assigned coordinates or map nodes. The human Aeskar confederacy is introduced through a five-stage live campaign beginning on Campaign Day 24, not as retroactive Day-1 court knowledge. The Aeskar contain five cultural groupings, use Aeskar Speech, preserve oral law through witness and carved records, and elect a temporary Storm-Speaker through the Great Moot. The Korr are tall-bodied human communities, not a non-human species. They create no eighth empire or additional polity.
 
-The user's supplied prehistoric fauna roster is treated as an inspiration bank only. The programme does not establish living Earth fossil taxa, literal dinosaurs, megalodons, mosasaurs, plesiosaurs or giant pterosaurs. Any future original animal must be supported by a coherent habitat, food web, breeding range, population pressure and evidence chain. Fossils, oral accounts, second-hand reports and repeatable observations remain distinct evidence classes.
+The runtime supplement adds five named people (Runa Aeskar, Hadrun Korr, Ivara Korr, Sella Ashwake and Torr Vask) and six public Archive entries. Their dossiers have no Day-1 location or polity assignment. The campaign's decisions affect saved Moot standing, herd protection, field evidence, iron accountability, war pressure, grain, treasury and existing watch readiness. The optional `northern_frontier` field is included in the existing version-7 save; no version migration is required.
+
+The regional fauna is deliberately selective and ecologically grounded: limited relict Whiteback mammoth herds, rare wild Whitehorn woolly rhinoceroses, Ridge-Ox working animals, polar bears, musk oxen, wolves and a cold-coast marine food web. Mammoths are social animals, not cavalry; woolly rhinoceroses are not domesticated. The setting rejects surviving Neanderthal populations, dinosaurs, pterosaurs, prehistoric marine reptiles, megalodon and unrelated tropical megafauna. Field reports must distinguish witnesses, physical traces, repeatable observations, habitat and population evidence. The Day-1 court has no authenticated northern contact; the campaign records when and how that knowledge changes.
 
 ## Protected invariants and acceptance criteria
 
 - Exactly 120 settlement records and 190 route edges remain.
 - The architecture atlas contains 27 profiles, with 25 links to existing settlement IDs.
-- Existing populations, garrisons, polity identities and the 134-character roster remain unchanged.
+- Existing populations, garrisons, polity identities, 120 settlements and 190 routes remain unchanged; the separate supplement adds five non-Day-1 Aeskar dossiers and six Archive entries to the runtime Vault.
 - Valedorn remains a kingdom and High Capital; Garamov Domain remains inside Garam.
 - The Monolith remains solid glacial ice without a masonry core; its principal escarpment remains 1,000 feet within the 300-mile line.
 - Black Banner and Domain security establishments remain unchanged and separate.
-- The timeline still ends before Campaign Day 1 · Late Autumn · 06:00.
-- No new campaign state, NPC memory, mission engine, construction queue or save migration is added.
+- The historical timeline still ends at Campaign Day 1 · Late Autumn · 06:00; the five-stage Northern Frontier story is a new post-opening playable arc.
+- One optional, validated `northern_frontier` campaign-state field is added to existing v7 saves; no NPC-memory injection, mission engine, construction queue or save-version migration is added.
 - Node validation and Godot GUT coverage check all design decisions, profile links, existing world counts and the northern evidence boundary.
