@@ -10,6 +10,7 @@ signal court_requested()
 signal parley_character_requested(character_id: String)
 signal settlement_hub_action_requested(settlement_id: String, action_id: String)
 signal closed()
+signal fortification_dossier_requested()
 
 var _current_id: String = ""
 var _current_rec: Dictionary = {}
@@ -28,6 +29,7 @@ var _notables_box: VBoxContainer
 var _notables_pills_hb: HBoxContainer
 var _btn_march: Button
 var _btn_close: Button
+var _btn_keep_dossier: Button
 
 func _ready() -> void:
 	visible = false
@@ -228,11 +230,23 @@ func _ready() -> void:
 		)
 		hub_grid.add_child(hb_btn)
 
+	_btn_keep_dossier = Button.new()
+	_btn_keep_dossier.name = "KeepFortificationDossierButton"
+	_btn_keep_dossier.text = "Keep Dossier"
+	_btn_keep_dossier.tooltip_text = "Open the live Blackthorne Keep fortification and construction ledger."
+	_btn_keep_dossier.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_btn_keep_dossier.visible = false
+	UITokens.apply_dilemma_button_style(_btn_keep_dossier, false)
+	_btn_keep_dossier.pressed.connect(func() -> void: fortification_dossier_requested.emit())
+	hub_grid.add_child(_btn_keep_dossier)
+
 func inspect_settlement(settlement_id: String) -> void:
 	if not Vault.settlements_by_id.has(settlement_id):
 		return
 	_current_id = settlement_id
 	_current_rec = Vault.settlements_by_id[settlement_id] as Dictionary
+	if _btn_keep_dossier != null:
+		_btn_keep_dossier.visible = _current_id == "blackthorne_keep"
 	_lbl_name.text = str(_current_rec.get("name", settlement_id)).to_upper()
 	var pol_name: String = Vault.get_polity_name(str(_current_rec.get("polityId", "")))
 	var terr: String = str(_current_rec.get("terrain", "highland")).replace("_", " ").capitalize()
