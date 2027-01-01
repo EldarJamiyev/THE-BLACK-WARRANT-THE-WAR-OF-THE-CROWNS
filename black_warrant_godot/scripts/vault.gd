@@ -10,6 +10,7 @@ var polities: Array = []
 var polities_by_id: Dictionary = {}
 var realm_almanac: Array = []
 var civilization_atlas: Dictionary = {}
+var northern_archipelago: Dictionary = {}
 var historical_biographies: Dictionary = {}
 var character_narrative_profiles_by_character: Dictionary = {}
 var historical_biographies_by_character: Dictionary = {}
@@ -87,6 +88,31 @@ func _load_json_vault() -> void:
 
 	var sdata := _read_json("res://data/story_cards.json")
 	story_cards = sdata.get("cards", [])
+
+	# The Northern Archipelago is an authored campaign-discovery supplement. Its
+	# people and Archive records join the live Vault without inventing map nodes.
+	northern_archipelago = _read_json("res://data/northern_archipelago.json")
+	for character_v: Variant in northern_archipelago.get("characters", []) as Array:
+		if character_v is not Dictionary:
+			continue
+		var northern_character: Dictionary = (character_v as Dictionary).duplicate(true)
+		var northern_character_id: String = str(northern_character.get("id", "")).strip_edges()
+		if northern_character_id.is_empty() or characters_by_id.has(northern_character_id):
+			push_warning("Vault skipped an invalid or duplicate Northern Archipelago character: %s" % northern_character_id)
+			continue
+		characters.append(northern_character)
+		characters_by_id[northern_character_id] = northern_character
+	for card_v: Variant in northern_archipelago.get("cards", []) as Array:
+		if card_v is not Dictionary:
+			continue
+		var northern_card: Dictionary = (card_v as Dictionary).duplicate(true)
+		var duplicate_card: bool = false
+		for existing_card_v: Variant in story_cards:
+			if str((existing_card_v as Dictionary).get("id", "")) == str(northern_card.get("id", "")):
+				duplicate_card = true
+				break
+		if not duplicate_card:
+			story_cards.append(northern_card)
 
 	var adata := _read_json("res://data/songs.json")
 	songs = adata.get("songs", [])
