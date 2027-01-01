@@ -155,6 +155,9 @@ func _exit_tree() -> void:
 		atmospheric_snow.call("shutdown")
 	if track_pool != null and is_instance_valid(track_pool):
 		track_pool.clear_all()
+	var exit_tree: SceneTree = get_tree()
+	if exit_tree != null:
+		exit_tree.call_group("cinematic_post_fx", "set_velocity_mps", 0.0)
 
 func _setup_atmospheric_snow() -> void:
 	if not ResourceLoader.exists(ATMOSPHERIC_SNOW_PATH):
@@ -662,11 +665,10 @@ func _physics_process(delta: float) -> void:
 	_volley_timer += delta
 	if _volley_timer >= (2.8 if _rally_buff_timer > 0.0 else 3.8): _volley_timer = 0.0; _trigger_manual_volley()
 	if _hitstop_timer > 0.0: _hitstop_timer = maxf(0.0, _hitstop_timer - delta); return
-	if _hero_direct_mode and player_eldar != null:
-		var spd_mps: float = mortuus.current_speed if (mortuus != null and mortuus.is_mounted()) else Vector2(player_eldar.velocity.x, player_eldar.velocity.z).length()
-		var tree_fx: SceneTree = get_tree()
-		if tree_fx != null:
-			tree_fx.call_group("cinematic_post_fx", "set_velocity_mps", spd_mps)
+	var tree_fx: SceneTree = get_tree()
+	if tree_fx != null:
+		var spd_mps: float = (mortuus.current_speed if (mortuus != null and mortuus.is_mounted()) else Vector2(player_eldar.velocity.x, player_eldar.velocity.z).length()) if (_hero_direct_mode and player_eldar != null) else 0.0
+		tree_fx.call_group("cinematic_post_fx", "set_velocity_mps", spd_mps)
 	if _hero_direct_mode and player_eldar != null and track_pool != null and (mortuus == null or not mortuus.is_mounted()):
 		_boot_stamp_cd = maxf(0.0, _boot_stamp_cd - delta)
 		if Vector2(player_eldar.velocity.x, player_eldar.velocity.z).length() > 1.4 and _boot_stamp_cd <= 0.0:

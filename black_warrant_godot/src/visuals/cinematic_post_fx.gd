@@ -1,7 +1,7 @@
 class_name CinematicPostFX
 extends CanvasLayer
 ## CinematicPostFX — Single-Pass Fullscreen Filmic Grade, Vignette, Grain, Halation & Combat Blur (Pillars #11 & #12).
-## Runs on CanvasLayer(88) strictly BELOW immune HUD (90+), with 0 ms idle bypass when neutral/off.
+## Runs on CanvasLayer(-1) strictly BELOW default layer-0 UI & HUDs (so minimap/text stay 100% razor-sharp), with 0 ms idle bypass.
 
 const GradeBank := preload("res://src/visuals/filmic_color_grade.gd")
 const SHADER_PATH: String = "res://shaders/cinematic_post_fx.gdshader"
@@ -17,7 +17,7 @@ var _melee_dir: Vector2 = Vector2(1.0, 0.0)
 var _time_sec: float = 0.0
 
 func _init() -> void:
-	layer = 88
+	layer = -1
 
 func _ready() -> void:
 	add_to_group("cinematic_post_fx")
