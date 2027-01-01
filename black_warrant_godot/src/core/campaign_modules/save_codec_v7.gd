@@ -277,16 +277,30 @@ static func _apply_subsystems_and_parties(cs: Node, parsed: Dictionary) -> void:
 
 static func _apply_settlement_garrisons(parsed: Dictionary) -> void:
 	var raw: Variant = parsed.get("settlement_garrisons", {})
-	if typeof(raw) != TYPE_DICTIONARY:
-		return
-	var saved: Dictionary = raw as Dictionary
-	for settlement_id_v: Variant in saved.keys():
-		var settlement_id: String = str(settlement_id_v)
-		if not Vault.settlements_by_id.has(settlement_id):
-			continue
-		var record: Dictionary = Vault.settlements_by_id[settlement_id] as Dictionary
-		record["garrison"] = clampi(int(saved[settlement_id]), 0, 100000)
-		Vault.settlements_by_id[settlement_id] = record
+	var saved: Dictionary = {}
+	if typeof(raw) == TYPE_DICTIONARY and not (raw as Dictionary).is_empty():
+		saved = (raw as Dictionary).duplicate(true)
+	else:
+		# Older v7 saves predate settlement garrison snapshots. Restore authored
+		# location values so a previously played campaign cannot leak into them.
+		var base_text: String = FileAccess.get_file_as_string("res://data/locations.json")
+		var base_data: Variant = JSON.parse_string(base_text)
+		if typeof(base_data) != TYPE_DICTIONARY:
+			return
+		var base_settlements: Array = (base_data as Dictionary).get("settlements", []) as Array
+		for settlement_v: Variant in base_settlements:
+			if settlement_v is Dictionary:
+				var base_record: Dictionary = settlement_v as Dictionary
+				var base_id: String = str(base_record.get("id", ""))
+				if not base_id.is_empty():
+					saved[base_id] = maxi(0, int(base_record.get("garrison", 0)))
+		for settlement_id_v: Variant in saved.keys():
+			var settlement_id: String = str(settlement_id_v)
+			if not Vault.settlements_by_id.has(settlement_id):
+				continue
+			var record: Dictionary = Vault.settlements_by_id[settlement_id] as Dictionary
+			record["garrison"] = clampi(int(saved[settlement_id]), 0, 100000)
+			Vault.settlements_by_id[settlement_id] = record
 
 static func write_save_file(payload: Dictionary) -> bool:
 	var f: FileAccess = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
