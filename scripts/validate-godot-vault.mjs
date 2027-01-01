@@ -365,11 +365,27 @@ if (!greybridgeSettlement || greybridgeSettlement.architecturalProfileId !== 'gr
 }
 const monolithLandmarkProgram = architecturalEntries.find((entry) => entry.id === 'the_monolith')?.landmarkProgram;
 const frontierResearch = monolithLandmarkProgram?.frontierResearch;
-if (!frontierResearch || frontierResearch.status !== 'UNVERIFIED_RESEARCH_DOSSIER'
-  || !/not established/i.test(String(frontierResearch.contactStatus || ''))
-  || !/No prehistoric species/i.test(String(frontierResearch.ecologicalStatus || ''))
-  || !Array.isArray(frontierResearch.evidenceGates) || !frontierResearch.evidenceGates.length) {
-  fail('Monolith northern research must remain explicitly unverified and evidence-gated.');
+const frontierStatus = String(frontierResearch?.status || '');
+const frontierContactStatus = String(frontierResearch?.contactStatus || '');
+const frontierEcologicalStatus = String(frontierResearch?.ecologicalStatus || '');
+const frontierDiscovery = frontierResearch?.campaignDiscovery || {};
+const frontierStatusAllowed = [
+  'UNVERIFIED_RESEARCH_DOSSIER',
+  'DAY_1_UNVERIFIED_CAMPAIGN_DISCOVERY_ENABLED'
+].includes(frontierStatus);
+const frontierContactBounded = /no authenticated Aeskar contact is held in the Day-1 court record/i.test(frontierContactStatus)
+  && /post-opening campaign may authenticate/i.test(frontierContactStatus);
+const frontierEcologyBounded = /witnessed sightings and physical traces/i.test(frontierEcologicalStatus)
+  && /not retroactively known to Day-1 characters/i.test(frontierEcologicalStatus);
+const frontierCampaignBounded = frontierDiscovery.firstOfferDay === 24
+  && frontierDiscovery.module === 'res://src/core/campaign_modules/story_northern_frontier.gd'
+  && frontierDiscovery.data === 'res://data/northern_archipelago.json'
+  && frontierDiscovery.saveField === 'northern_frontier'
+  && /no new settlement, route, polity or pre-Day-1 character knowledge/i.test(String(frontierDiscovery.rule || ''));
+if (!frontierResearch || !frontierStatusAllowed || !frontierContactBounded
+  || !frontierEcologyBounded || !Array.isArray(frontierResearch.evidenceGates)
+  || !frontierResearch.evidenceGates.length || !frontierCampaignBounded) {
+  fail('Monolith northern research must remain Day-1 unverified, evidence-gated and restricted to the post-opening campaign.');
 }
 
 const bitterglassProfile = architecturalEntries.find((entry) => entry.id === 'bitterglass_custody_gallery');

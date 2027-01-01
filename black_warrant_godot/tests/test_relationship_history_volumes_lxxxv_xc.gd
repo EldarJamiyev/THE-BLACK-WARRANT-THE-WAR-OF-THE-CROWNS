@@ -53,8 +53,8 @@ func _card(record_id: String) -> Dictionary:
 	return {}
 
 func test_six_volumes_add_only_read_only_historical_cards_and_existing_dossiers() -> void:
-	assert_eq(Vault.characters.size(), 134, "No new active character is introduced.")
-	assert_eq(Vault.story_cards.size(), 1138, "Six public history records extend the Archive from 1,131 to 1,138.")
+	assert_eq(Vault.characters.size(), 139, "No new active character is introduced.")
+	assert_eq(Vault.story_cards.size(), 1144, "Six public history records extend the Archive from 1,131 to 1,144.")
 	for record_id_v: Variant in EXPECTED_RECORDS.keys():
 		var record_id: String = str(record_id_v)
 		var card: Dictionary = _card(record_id)
@@ -88,7 +88,7 @@ func test_all_six_retrospective_manuscripts_are_complete_and_pre_day_one() -> vo
 		assert_true(manuscript.contains("quest") and manuscript.contains("mission"), "Explicit narrative scope boundary is required.")
 
 func test_targeted_dossier_biographies_and_primary_records_are_preserved() -> void:
-	assert_eq(Vault.characters.size(), 134)
+	assert_eq(Vault.characters.size(), 139)
 	for character_id_v: Variant in PRIMARY_IDS.keys():
 		var character_id: String = str(character_id_v)
 		var character: Dictionary = Vault.characters_by_id[character_id] as Dictionary
@@ -126,5 +126,5 @@ func test_no_campaign_state_or_relationship_score_mutation_and_existing_renderer
 	assert_true(archive_source.contains('declared == "historical-biography"'))
 	assert_true(archive_source.contains("_record_provenance_note"))
 	assert_false(Vault.characters_by_id.has("ilyan_sorell"), "Ilyan Serat must remain a separate identity from Ilyan Sorell.")
-	assert_eq(Vault.characters.size(), 134)
-	assert_eq(Vault.story_cards.size(), 1138)
+	assert_eq(Vault.characters.size(), 139)
+	assert_eq(Vault.story_cards.size(), 1144)

@@ -210,7 +210,7 @@ func test_all_profiles_are_explicitly_classified_by_biography_depth() -> void:
 			authored_development += 1
 	assert_eq(source_backed, 86)
 	assert_eq(identity_only, 2)
-	assert_eq(authored_development, 46)
+	assert_eq(authored_development, 51, "Five post-opening Aeskar campaign dossiers use authored-development biographies.")
 
 func test_dossier_back_navigation_preserves_origin_context() -> void:
 	var main_source: String = FileAccess.get_file_as_string("res://scripts/main_ui.gd")
@@ -830,7 +830,7 @@ func test_ledger_of_borrowed_voices_archive_record_links_six_existing_dossiers()
 		assert_false(entry.to_lower().contains("secret alliance"), "The private Mira–Gideon history must not leak into the public Archive abstract.")
 		assert_true(entry.contains("No new character"))
 	assert_true(found, "Volume LXXII must have one public, read-only Royal Archive record.")
-	assert_eq(Vault.characters.size(), 134, "Volume LXXII must preserve the existing canonical roster.")
+	assert_eq(Vault.characters.size(), 139, "Volume LXXII must preserve the existing canonical roster.")
 	for character_id: String in expected:
 		assert_true(Vault.characters_by_id.has(character_id), "Existing dossier must remain: %s" % character_id)
 		var character: Dictionary = Vault.characters_by_id[character_id] as Dictionary
@@ -884,7 +884,7 @@ func test_all_character_aptitudes_have_eight_explanations_and_a_calibration_clas
 	var aptitude_attributes: Dictionary = methodology.get("attributes", {}) as Dictionary
 	var intelligence_definition: Dictionary = aptitude_attributes.get("intelligence", {}) as Dictionary
 	assert_true(str(intelligence_definition.get("measures", "")).contains("reasoning"), "Intelligence must define cognitive reasoning.")
-	assert_eq(Vault.characters.size(), 134)
+	assert_eq(Vault.characters.size(), 139)
 	for ch_v: Variant in Vault.characters:
 		var ch: Dictionary = ch_v as Dictionary
 		var cid: String = str(ch.get("id", ""))
@@ -1004,7 +1004,7 @@ func test_public_character_bearings_personalize_generic_parley_without_mutating_
 	var eldar_opening: String = CampaignState.generate_offline_parley_reply(eldar, "", "")
 	assert_true(eldar_opening.contains("Honour without vanity"), "Eldar's established Dawn Watch opening must remain intact.")
 	var eldar_electoral: String = CampaignState.generate_offline_parley_reply(eldar, "What is the Electors' position?", "high_throne")
-	assert_true(eldar_electoral.contains("Four of the Seven Electors"), "Eldar's specific political questions must reach the authored topic response.")
+	assert_true(eldar_electoral.contains("Four of the Seven Elector offices"), "Eldar's specific political questions must reach the authored topic response.")
 
 	var odran: Dictionary = Vault.characters_by_id.get("odran_voss", {}) as Dictionary
 	var authored_reply: String = CampaignState.generate_offline_parley_reply(odran, "What can you say about the Field Names Ledger?", "custody_rivalry")
@@ -1092,9 +1092,9 @@ func test_story_evidence_docket_preserves_unknowns_and_is_read_only() -> void:
 	for required: String in ["distinct from aldric's general testamentary papers", "instructions remain undisclosed", "does not prove a royal mandate", "has not received physical confirmation"]:
 		assert_true(crimson_detail.contains(required), "The crimson letter must preserve its documentary limits: %s" % required)
 	assert_false(Vault.settlements_by_id.has("northern_archipelago"), "Unverified geography must not become a map settlement.")
-	assert_eq(Vault.characters.size(), 134)
+	assert_eq(Vault.characters.size(), 139)
 	assert_eq(Vault.settlements.size(), 120)
-	assert_eq(Vault.story_cards.size(), 1138)
+	assert_eq(Vault.story_cards.size(), 1144)
 	assert_eq(CampaignState.SAVE_VERSION, 7)
 
 	assert_eq(CampaignState.serialize_state(), before, "Reading evidence docket data must not mutate campaign state.")
@@ -1133,7 +1133,7 @@ func test_four_schedule_testament_and_garran_household_dossier_are_integrated() 
 	assert_true(str(garran.get("biography", "")).contains("THE TRUSTED HOUSEHOLD VOICE"))
 	var garran_profile: Dictionary = Vault.get_character_narrative_profile("garran_holt")
 	assert_true(str(garran_profile.get("independentPriority", "")).contains("trusted, candid household voices"))
-	assert_eq(Vault.characters.size(), 134)
-	assert_eq(Vault.story_cards.size(), 1138)
+	assert_eq(Vault.characters.size(), 139)
+	assert_eq(Vault.story_cards.size(), 1144)
 	assert_eq(CampaignState.SAVE_VERSION, 7)
 	assert_eq(CampaignState.serialize_state(), before, "The story/dossier expansion is read-only and must not mutate a live save.")
