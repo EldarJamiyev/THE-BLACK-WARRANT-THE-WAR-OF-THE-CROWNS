@@ -1169,6 +1169,14 @@ func _add_northern_archipelago_card(parent: VBoxContainer) -> void:
 			var institution: Dictionary = institution_v as Dictionary
 			institution_lines.append("%s — %s" % [str(institution.get("name", "")), str(institution.get("description", ""))])
 	_add_atlas_detail(body, "THE GREAT MOOT & NORTHERN OFFICES", "\n".join(institution_lines))
+
+	var moot_circles: Array = region.get("mootCircles", []) as Array
+	var moot_lines: PackedStringArray = PackedStringArray()
+	for circle_v: Variant in moot_circles:
+		if circle_v is Dictionary:
+			var circle: Dictionary = circle_v as Dictionary
+			moot_lines.append("%s — %s" % [str(circle.get("name", "")), str(circle.get("mandate", ""))])
+	_add_atlas_detail(body, "THE NINE FIRES · FIVE CULTURAL & FOUR CIVIC CIRCLES", "\n".join(moot_lines))
 	var laws: Array = region.get("law", []) as Array
 	var law_lines: PackedStringArray = PackedStringArray()
 	for law_v: Variant in laws:
