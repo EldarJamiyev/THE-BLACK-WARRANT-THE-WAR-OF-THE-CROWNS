@@ -91,6 +91,7 @@ static func on_new_day(cs: Node) -> void:
 	cs.season = str(clim["season"])
 	cs.is_winter = bool(clim["is_winter"])
 	cs.winter_blend = float(clim["winter_blend"])
+	cs._advance_northern_ecology()
 
 	var yields: Dictionary = cs.strategy_engine.compute_daily_treaty_yields(cs.polity_relations)
 	cs.treasury_sm = maxi(0, int(cs.treasury_sm) + 185 + int(yields.get("daily_sm", 0)))
