@@ -1,9 +1,10 @@
 class_name FortificationDossierScreen
-extends VBoxContainer
+extends PanelContainer
 ## FortificationDossierScreen — Live Blackthorne Keep garrison, watchworks, fief readiness and construction ledger.
 ## Uses the existing campaign systems; it deliberately does not invent wall HP, garrison capacity or untracked stores.
 
 signal expanded_requested(expanded: bool)
+signal close_requested()
 
 const KEEP_ID: String = "blackthorne_keep"
 const WATCHWORKS_COST_SM: int = 900
@@ -16,6 +17,7 @@ var _project_picker: OptionButton
 var _btn_project: Button
 var _btn_fortify: Button
 var _btn_expand: Button
+var _btn_close: Button
 var _project_status: Label
 var _project_progress: ProgressBar
 var _built_label: Label
@@ -29,6 +31,7 @@ func configure(expanded: bool) -> void:
 
 func _ready() -> void:
 	name = "BlackthorneKeepFortificationDossier"
+	add_theme_stylebox_override("panel", UITokens.make_slate_card_style())
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	size_flags_vertical = Control.SIZE_EXPAND_FILL
 
@@ -91,6 +94,14 @@ func _build_header(parent: VBoxContainer) -> void:
 		expanded_requested.emit(not expanded_mode)
 	)
 	row.add_child(_btn_expand)
+
+	_btn_close = Button.new()
+	_btn_close.name = "FortificationCloseButton"
+	_btn_close.text = "CLOSE"
+	_btn_close.custom_minimum_size = Vector2(64, 34)
+	UITokens.apply_dilemma_button_style(_btn_close, false)
+	_btn_close.pressed.connect(func() -> void: close_requested.emit())
+	row.add_child(_btn_close)
 
 func _build_force_ledger(parent: VBoxContainer) -> void:
 	var section := _make_section("SEPARATE FORCE & RESOURCE LEDGERS")
