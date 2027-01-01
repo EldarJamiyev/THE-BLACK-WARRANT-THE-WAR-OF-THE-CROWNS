@@ -17,6 +17,12 @@ static var camera_sensitivity: float = 1.0
 static var fps_cap: int = 120
 static var resolution_scale: float = 0.67
 static var shadow_quality: int = 1 # 0=Low (1024px), 1=Medium (2048px 3-split), 2=High (4096px)
+static var water_reflections: int = 1 # 0=Sky-Only, 1=Planar Low 0.35x 2-frame, 2=Planar High 0.50x 60Hz
+static var soft_shadow_mode: int = 1 # 0=Low, 1=Soft Medium 16-tap PCF, 2=PCSS High, 3=PCSS Ultra
+static var ao_mode: int = 0 # 0=Contact AO Only, 1=Contact + Half-Res SSAO, 2=Contact + Full SSAO
+static var volumetric_mode: int = 1 # 0=Off, 1=Light Shafts, 2=Shafts + FogVolume
+static var motion_blur_mode: int = 1 # 0=Off, 1=Subtle, 2=Cinematic
+static var color_grade_preset: int = 0 # 0=Northern Film, 1=High Contrast, 2=Neutral
 static var master_vol: float = 0.85
 static var music_vol: float = 0.65
 static var sfx_vol: float = 0.85
@@ -51,6 +57,12 @@ static func apply_preset(preset_idx: int) -> Dictionary:
 	upscaler_mode = clampi(int(prof.get("default_upscaler", 1)), 0, 3)
 	shadow_quality = clampi(int(prof.get("shadow_tier", 1)), 0, 2)
 	fog_quality = clampi(int(prof.get("fog_tier", 1)), 0, 2)
+	water_reflections = clampi(int(prof.get("water_reflections", 1)), 0, 2)
+	soft_shadow_mode = clampi(int(prof.get("soft_shadow_mode", 1)), 0, 3)
+	ao_mode = clampi(int(prof.get("ao_mode", 0)), 0, 2)
+	volumetric_mode = clampi(int(prof.get("volumetric_mode", 1)), 0, 2)
+	motion_blur_mode = clampi(int(prof.get("motion_blur_mode", 1)), 0, 2)
+	color_grade_preset = clampi(int(prof.get("color_grade_preset", 0)), 0, 2)
 	resolution_scale = clampf(float(prof.get("base_scale", 0.72)), 0.50, 1.00)
 	adaptive_scaling_enabled = (graphics_preset == 0) or (eff_tier <= AdaptiveGraphics.TIER_HIGH)
 	vsync_enabled = true
@@ -62,6 +74,12 @@ static func apply_preset(preset_idx: int) -> Dictionary:
 		"upscaler_mode": upscaler_mode,
 		"shadow_quality": shadow_quality,
 		"fog_quality": fog_quality,
+		"water_reflections": water_reflections,
+		"soft_shadow_mode": soft_shadow_mode,
+		"ao_mode": ao_mode,
+		"volumetric_mode": volumetric_mode,
+		"motion_blur_mode": motion_blur_mode,
+		"color_grade_preset": color_grade_preset,
 		"vsync_enabled": vsync_enabled,
 		"adaptive_scaling_enabled": adaptive_scaling_enabled,
 		"resolution_scale": resolution_scale
@@ -99,6 +117,12 @@ static func load_settings() -> void:
 		fps_cap = int(cfg.get_value("video", "fps_cap", 120))
 		resolution_scale = clampf(float(cfg.get_value("video", "resolution_scale", 0.67)), 0.5, 1.0)
 		shadow_quality = clampi(int(cfg.get_value("video", "shadow_quality", 1)), 0, 2)
+		water_reflections = clampi(int(cfg.get_value("video", "water_reflections", 1)), 0, 2)
+		soft_shadow_mode = clampi(int(cfg.get_value("video", "soft_shadow_mode", 1)), 0, 3)
+		ao_mode = clampi(int(cfg.get_value("video", "ao_mode", 0)), 0, 2)
+		volumetric_mode = clampi(int(cfg.get_value("video", "volumetric_mode", 1)), 0, 2)
+		motion_blur_mode = clampi(int(cfg.get_value("video", "motion_blur_mode", 1)), 0, 2)
+		color_grade_preset = clampi(int(cfg.get_value("video", "color_grade_preset", 0)), 0, 2)
 		master_vol = clampf(float(cfg.get_value("audio", "master", 0.85)), 0.0, 1.0)
 		music_vol = clampf(float(cfg.get_value("audio", "music", 0.65)), 0.0, 1.0)
 		sfx_vol = clampf(float(cfg.get_value("audio", "sfx", 0.85)), 0.0, 1.0)
@@ -128,6 +152,12 @@ static func save_settings() -> void:
 	cfg.set_value("video", "fps_cap", fps_cap)
 	cfg.set_value("video", "resolution_scale", resolution_scale)
 	cfg.set_value("video", "shadow_quality", shadow_quality)
+	cfg.set_value("video", "water_reflections", water_reflections)
+	cfg.set_value("video", "soft_shadow_mode", soft_shadow_mode)
+	cfg.set_value("video", "ao_mode", ao_mode)
+	cfg.set_value("video", "volumetric_mode", volumetric_mode)
+	cfg.set_value("video", "motion_blur_mode", motion_blur_mode)
+	cfg.set_value("video", "color_grade_preset", color_grade_preset)
 	cfg.set_value("audio", "master", master_vol)
 	cfg.set_value("audio", "music", music_vol)
 	cfg.set_value("audio", "sfx", sfx_vol)
