@@ -36,6 +36,7 @@ var damage_numbers: DamageNumbersLayer
 var telemetry_overlay: TelemetryOverlay
 var dev_console: DevConsole
 var adaptive_graphics: AdaptiveGraphics
+var cinematic_post_fx: Node = null
 
 var modal_backdrop: ColorRect
 var _modal_frame: PanelContainer
@@ -119,6 +120,15 @@ func _instantiate_modular_ui() -> void:
 	tel_layer.add_child(telemetry_overlay)
 	dev_console = DevConsole.new()
 	add_child(dev_console)
+	if ResourceLoader.exists("res://src/visuals/cinematic_post_fx.gd"):
+		var pfx_scr: GDScript = ResourceLoader.load("res://src/visuals/cinematic_post_fx.gd") as GDScript
+		if pfx_scr != null:
+			cinematic_post_fx = pfx_scr.new() as Node
+			if cinematic_post_fx != null:
+				cinematic_post_fx.name = "CinematicPostFX"
+				add_child(cinematic_post_fx)
+				if cinematic_post_fx.has_method("set_scene_preset"):
+					cinematic_post_fx.call("set_scene_preset", "NorthernWinterFilm", true)
 	_fade_veil = ColorRect.new()
 	_fade_veil.z_index = 90
 	_fade_veil.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -292,8 +302,13 @@ func _sync_world_labels_visibility() -> void:
 		var in_duel: bool = (duel_3d != null and duel_3d.visible)
 		labels_layer.visible = campaign_hud.visible and not modal_backdrop.visible and not keep_hud.visible and not battle_hud.visible and not title_screen.visible and not in_duel
 
+func _set_post_fx_preset(preset_name: String) -> void:
+	if cinematic_post_fx != null and is_instance_valid(cinematic_post_fx) and cinematic_post_fx.has_method("set_scene_preset"):
+		cinematic_post_fx.call("set_scene_preset", preset_name, false)
+
 func _enter_campaign() -> void:
 	_pulse_scene_fade()
+	_set_post_fx_preset("NorthernWinterFilm")
 	title_screen.visible = false
 	campaign_hud.visible = true
 	campaign_hud.set_active_nav("war_table")
@@ -442,6 +457,7 @@ func _open_kingdom_council_modal() -> void:
 # --- 3D Scene Transitions (Siege, Walkable Hubs, Battle, Duel, Keep) ---
 func _launch_siege(settlement_id: String) -> void:
 	_pulse_scene_fade()
+	_set_post_fx_preset("SiegeEmber")
 	_close_modal()
 	_exit_overlay_scene_3d()
 	if not ResourceLoader.exists("res://src/battle/siege_3d.gd"): return
@@ -486,6 +502,7 @@ func _launch_overlay_scene_3d(script_path: String, settlement_id: String, setup_
 	var scr: GDScript = ResourceLoader.load(script_path) as GDScript
 	if scr == null: return
 	_pulse_scene_fade()
+	_set_post_fx_preset("SiegeEmber")
 	_close_modal()
 	_exit_overlay_scene_3d()
 	settlement_inspector.visible = false
@@ -532,30 +549,37 @@ func _exit_overlay_scene_3d() -> void:
 		campaign_hud.visible = true
 		campaign_hud.set_active_nav("war_table")
 	AudioManager.play_mood("campaign")
+	_set_post_fx_preset("NorthernWinterFilm")
 	_sync_world_labels_visibility()
 
 func _launch_tavern_3d(settlement_id: String = "") -> void:
+	_set_post_fx_preset("KeepHearthAmber")
 	_launch_overlay_scene_3d("res://src/scenes/tavern_3d.gd", settlement_id, func(n: Node3D, _sid: String) -> void:
 		if n.has_method("enter_scene"): n.call("enter_scene")
 	)
 
 func _launch_alley_skirmish_3d(settlement_id: String = "") -> void:
+	_set_post_fx_preset("GreybridgeStorm")
 	_launch_overlay_scene_3d("res://src/scenes/alley_skirmish_3d.gd", settlement_id, func(n: Node3D, _sid: String) -> void:
 		if n.has_method("start_alley_brawl"): n.call("start_alley_brawl", 1)
 	)
 
 func _launch_hideout_raid_3d(settlement_id: String = "") -> void:
+	_set_post_fx_preset("SiegeEmber")
 	_launch_overlay_scene_3d("res://src/scenes/hideout_raid_3d.gd", settlement_id, func(n: Node3D, _sid: String) -> void:
 		if n.has_method("start_hideout_raid"): n.call("start_hideout_raid", 8)
 	)
 
 func _launch_market_square_3d(settlement_id: String = "") -> void:
+	_set_post_fx_preset("NorthernWinterFilm")
 	_launch_overlay_scene_3d("res://src/scenes/market_square_3d.gd", settlement_id)
 
 func _launch_frostgate_hall_3d(settlement_id: String = "") -> void:
+	_set_post_fx_preset("KeepHearthAmber")
 	_launch_overlay_scene_3d("res://src/scenes/frostgate_outer_hall_3d.gd", settlement_id)
 
 func _launch_siege_defense_3d(settlement_id: String = "") -> void:
+	_set_post_fx_preset("SiegeEmber")
 	_launch_overlay_scene_3d("res://src/battle/siege_3d.gd", settlement_id, func(n: Node3D, sid: String) -> void:
 		if n.has_method("start_siege_defense"):
 			n.call("start_siege_defense", {"settlement_id": sid, "defender_garrison": CampaignState.black_banner_active, "attacker_strength": 180})
@@ -577,6 +601,7 @@ func _launch_battle(enemy_name: String, biome_id: String = "") -> void:
 	world_3d.process_mode = Node.PROCESS_MODE_DISABLED
 	battle_3d.process_mode = Node.PROCESS_MODE_INHERIT
 	var chosen_biome: String = biome_id if not biome_id.is_empty() else battle_3d.resolve_biome_for_encounter(enemy_name, CampaignState.player_location_id, false)
+	_set_post_fx_preset("SteppeGoldenDusk" if chosen_biome.contains("steppe") else "GreybridgeStorm")
 	battle_hud.visible = true
 	battle_hud.reset_hud_state()
 	battle_hud.set_biome_title(battle_3d.get_biome_title(chosen_biome))
@@ -597,10 +622,12 @@ func _exit_battle() -> void:
 	campaign_hud.visible = true
 	campaign_hud.set_active_nav("war_table")
 	AudioManager.play_mood("campaign")
+	_set_post_fx_preset("NorthernWinterFilm")
 	_sync_world_labels_visibility()
 
 func _launch_duel(spec: Dictionary) -> void:
 	_pulse_scene_fade()
+	_set_post_fx_preset("GreybridgeStorm")
 	if toast != null: toast.dismiss_immediately()
 	_close_modal()
 	_last_duel_spec = spec.duplicate(true)
@@ -636,6 +663,7 @@ func _exit_duel() -> void:
 		campaign_hud.visible = true
 		campaign_hud.set_active_nav("war_table")
 		AudioManager.play_mood("campaign")
+		_set_post_fx_preset("NorthernWinterFilm")
 		_sync_world_labels_visibility()
 
 func _set_keep_mode(active_keep: bool) -> void:
@@ -657,6 +685,7 @@ func _set_keep_mode(active_keep: bool) -> void:
 		world_3d.process_mode = Node.PROCESS_MODE_DISABLED
 		keep_3d.process_mode = Node.PROCESS_MODE_INHERIT
 		keep_hud.visible = true
+		_set_post_fx_preset("KeepHearthAmber")
 		keep_3d.enter_keep()
 	else:
 		keep_3d.exit_keep()
@@ -669,6 +698,7 @@ func _set_keep_mode(active_keep: bool) -> void:
 		campaign_hud.visible = true
 		campaign_hud.set_active_nav("war_table")
 		AudioManager.play_mood("campaign")
+		_set_post_fx_preset("NorthernWinterFilm")
 	_sync_world_labels_visibility()
 
 func _process(_delta: float) -> void:

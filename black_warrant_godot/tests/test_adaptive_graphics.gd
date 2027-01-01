@@ -65,7 +65,7 @@ func test_wave11a_12_pillar_settings_tiers_and_persistence() -> void:
 	assert_eq(int(high_p["water_reflections"]), 2, "High tier uses Planar High reflections")
 	assert_eq(int(ultra_p["water_reflections"]), 2, "Ultra tier uses Planar High reflections")
 
-	assert_eq(int(med_p["soft_shadow_q"]), RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM, "Medium tier upgrades to 16-tap SOFT_MEDIUM")
+	assert_eq(int(med_p["soft_shadow_q"]), RenderingServer.SHADOW_QUALITY_SOFT_LOW, "Medium tier uses SOFT_LOW with sun angular distance for 60 FPS Arc")
 	assert_eq(int(med_p["soft_shadow_mode"]), 1, "Medium soft shadow mode defaults to 1")
 	assert_eq(int(med_p["ao_mode"]), 0, "Medium AO defaults to Contact AO only")
 	assert_eq(int(high_p["ao_mode"]), 1, "High AO defaults to Contact + Half-Res SSAO")

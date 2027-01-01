@@ -7,6 +7,12 @@ signal saved_and_closed()
 
 const SHADOW_LABELS: Array[String] = ["Low (1024px)", "Medium (2048px)", "High (4096px)"]
 const VSYNC_LABELS: Array[String] = ["Enabled (Locked)", "Disabled (Uncapped)"]
+const WATER_REFL_LABELS: Array[String] = ["Sky-Only", "Planar Low (0.35x)", "Planar High (0.50x)"]
+const SOFT_SHADOW_LABELS: Array[String] = ["Low PCF", "Soft Medium (PCF)", "PCSS High", "PCSS Ultra"]
+const AO_LABELS: Array[String] = ["Contact AO Only", "Contact + Half SSAO", "Contact + Full SSAO"]
+const VOLUMETRIC_LABELS: Array[String] = ["Off", "Light Shafts", "Shafts + FogVolume"]
+const MOTION_BLUR_LABELS: Array[String] = ["Off", "Subtle", "Cinematic"]
+const COLOR_GRADE_LABELS: Array[String] = ["Northern Film", "High Contrast", "Neutral"]
 
 var _lbl_callout: Label = null
 var _lbl_gpu_cap: Label = null
@@ -14,6 +20,12 @@ var _opt_preset: OptionButton = null
 var _opt_upscaler: OptionButton = null
 var _opt_shadows: OptionButton = null
 var _opt_vsync: OptionButton = null
+var _opt_water_refl: OptionButton = null
+var _opt_soft_shadows: OptionButton = null
+var _opt_ao: OptionButton = null
+var _opt_volumetric: OptionButton = null
+var _opt_motion_blur: OptionButton = null
+var _opt_color_grade: OptionButton = null
 var _tog_drs: SovereignToggle = null
 var _tog_telemetry: SovereignToggle = null
 var _fps_refresh_timer: float = 0.0
@@ -207,6 +219,19 @@ func _ready() -> void:
 	))
 	col_r.add_child(sens_card)
 
+	add_child(_make_ruled_title("ATMOSPHERIC & CINEMATIC RENDERING (12-PILLAR SUITE)"))
+	var p_grid := GridContainer.new()
+	p_grid.columns = 2
+	p_grid.add_theme_constant_override("h_separation", 24)
+	p_grid.add_theme_constant_override("v_separation", 8)
+	add_child(p_grid)
+	_opt_water_refl = _add_pillar_opt(p_grid, "Water Reflections", "Mirror reflection quality on rivers & seas", WATER_REFL_LABELS, GameSettings.water_reflections, "water_reflections", "Water Reflections · Planar mirror reflections on rivers and fjords")
+	_opt_soft_shadows = _add_pillar_opt(p_grid, "Soft Shadows", "Penumbra softness on exterior sun & braziers", SOFT_SHADOW_LABELS, GameSettings.soft_shadow_mode, "soft_shadow_mode", "Soft Shadows · Tuned PCF/PCSS penumbra softness")
+	_opt_ao = _add_pillar_opt(p_grid, "Ambient Occlusion", "Analytic contact AO always stays enabled", AO_LABELS, GameSettings.ao_mode, "ao_mode", "Ambient Occlusion · Contact AO stays on across all tiers")
+	_opt_volumetric = _add_pillar_opt(p_grid, "Volumetric Light", "Gothic sunbeams, lantern cones & haze", VOLUMETRIC_LABELS, GameSettings.volumetric_mode, "volumetric_mode", "Volumetric Light · Window god-rays and hearth cones")
+	_opt_motion_blur = _add_pillar_opt(p_grid, "Motion Blur", "Subtle radial gallop & melee swing trails", MOTION_BLUR_LABELS, GameSettings.motion_blur_mode, "motion_blur_mode", "Motion Blur · Center reticle stays razor sharp")
+	_opt_color_grade = _add_pillar_opt(p_grid, "Color Grade", "3D Filmic LUT mood preset", COLOR_GRADE_LABELS, GameSettings.color_grade_preset, "color_grade_preset", "Color Grade · Northern Film, High Contrast, or Neutral")
+
 	var vellum := PanelContainer.new()
 	vellum.add_theme_stylebox_override("panel", UITokens.make_vellum_sheet_style())
 	add_child(vellum)
@@ -306,6 +331,18 @@ func sync_controls_from_settings(align_runtime_profile: bool = false) -> void:
 		_opt_shadows.selected = clampi(GameSettings.shadow_quality, 0, _opt_shadows.item_count - 1)
 	if _opt_vsync != null and is_instance_valid(_opt_vsync):
 		_opt_vsync.selected = 0 if GameSettings.vsync_enabled else 1
+	if _opt_water_refl != null and is_instance_valid(_opt_water_refl):
+		_opt_water_refl.selected = clampi(GameSettings.water_reflections, 0, _opt_water_refl.item_count - 1)
+	if _opt_soft_shadows != null and is_instance_valid(_opt_soft_shadows):
+		_opt_soft_shadows.selected = clampi(GameSettings.soft_shadow_mode, 0, _opt_soft_shadows.item_count - 1)
+	if _opt_ao != null and is_instance_valid(_opt_ao):
+		_opt_ao.selected = clampi(GameSettings.ao_mode, 0, _opt_ao.item_count - 1)
+	if _opt_volumetric != null and is_instance_valid(_opt_volumetric):
+		_opt_volumetric.selected = clampi(GameSettings.volumetric_mode, 0, _opt_volumetric.item_count - 1)
+	if _opt_motion_blur != null and is_instance_valid(_opt_motion_blur):
+		_opt_motion_blur.selected = clampi(GameSettings.motion_blur_mode, 0, _opt_motion_blur.item_count - 1)
+	if _opt_color_grade != null and is_instance_valid(_opt_color_grade):
+		_opt_color_grade.selected = clampi(GameSettings.color_grade_preset, 0, _opt_color_grade.item_count - 1)
 	if _tog_drs != null and is_instance_valid(_tog_drs):
 		_tog_drs.set_state(GameSettings.adaptive_scaling_enabled)
 	if _tog_telemetry != null and is_instance_valid(_tog_telemetry):
@@ -329,9 +366,39 @@ func get_dropdown_states() -> Dictionary:
 		"upscaler": _opt_upscaler.selected if _opt_upscaler != null else -1,
 		"shadows": _opt_shadows.selected if _opt_shadows != null else -1,
 		"vsync": _opt_vsync.selected if _opt_vsync != null else -1,
+		"water_reflections": _opt_water_refl.selected if _opt_water_refl != null else -1,
+		"soft_shadows": _opt_soft_shadows.selected if _opt_soft_shadows != null else -1,
+		"ambient_occlusion": _opt_ao.selected if _opt_ao != null else -1,
+		"volumetric_light": _opt_volumetric.selected if _opt_volumetric != null else -1,
+		"motion_blur": _opt_motion_blur.selected if _opt_motion_blur != null else -1,
+		"color_grade": _opt_color_grade.selected if _opt_color_grade != null else -1,
 		"drs": _tog_drs.button_pressed if _tog_drs != null else false,
 		"telemetry": _tog_telemetry.button_pressed if _tog_telemetry != null else false
 	}
+
+func _add_pillar_opt(parent: GridContainer, title_text: String, sub_text: String, labels: Array[String], cur_val: int, prop_name: String, hint: String) -> OptionButton:
+	var max_idx: int = maxi(0, labels.size() - 1)
+	var card: PanelContainer = _make_option_card(title_text, sub_text, labels, clampi(cur_val, 0, max_idx), hint, func(idx: int) -> void:
+		if _syncing_ui:
+			return
+		var clamped: int = clampi(idx, 0, max_idx)
+		match prop_name:
+			"water_reflections": GameSettings.water_reflections = clamped
+			"soft_shadow_mode": GameSettings.soft_shadow_mode = clamped
+			"ao_mode": GameSettings.ao_mode = clamped
+			"volumetric_mode": GameSettings.volumetric_mode = clamped
+			"motion_blur_mode": GameSettings.motion_blur_mode = clamped
+			"color_grade_preset": GameSettings.color_grade_preset = clamped
+		GameSettings.apply_settings()
+		GameSettings.save_settings()
+		if Events != null:
+			Events.settings_changed.emit()
+		sync_controls_from_settings(false)
+		_set_callout("%s set to %s" % [title_text, labels[clamped]])
+	)
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	parent.add_child(card)
+	return card.get_meta(&"option_select") as OptionButton
 
 func get_footer_preview_text() -> String:
 	return _lbl_gpu_cap.text if _lbl_gpu_cap != null else ""

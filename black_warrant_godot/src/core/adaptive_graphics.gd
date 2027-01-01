@@ -148,7 +148,7 @@ static func get_profile_for_tier(tier: int) -> Dictionary:
 				"dir_shadow_size": 2048,
 				"dir_shadow_splits": 3, # 3-split 2048px directional shadow atlas
 				"pos_shadow_size": 1024,
-				"soft_shadow_q": RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM,
+				"soft_shadow_q": RenderingServer.SHADOW_QUALITY_SOFT_LOW,
 				"ssao": false,
 				"ssao_q": RenderingServer.ENV_SSAO_QUALITY_VERY_LOW,
 				"ssil": false,
@@ -214,7 +214,7 @@ static func get_profile_for_tier(tier: int) -> Dictionary:
 				"dir_shadow_size": 4096,
 				"dir_shadow_splits": 4,
 				"pos_shadow_size": 4096,
-				"soft_shadow_q": RenderingServer.SHADOW_QUALITY_SOFT_ULTRA,
+				"soft_shadow_q": RenderingServer.SHADOW_QUALITY_SOFT_HIGH,
 				"ssao": true,
 				"ssao_q": RenderingServer.ENV_SSAO_QUALITY_HIGH,
 				"ssil": true,
@@ -464,6 +464,11 @@ func _apply_to_scenes(prof: Dictionary) -> void:
 		_battle_3d.call("apply_graphics_profile", eff_prof)
 	if is_instance_valid(_keep_3d) and _keep_3d.has_method("apply_graphics_profile"):
 		_keep_3d.call("apply_graphics_profile", eff_prof)
+	if get_tree() != null:
+		for grp: String in ["cinematic_post_fx", "volumetric_beam_director"]:
+			for node: Node in get_tree().get_nodes_in_group(grp):
+				if is_instance_valid(node) and node.has_method("apply_from_settings"):
+					node.call("apply_from_settings")
 
 func _physics_process(delta: float) -> void:
 	var vp: Viewport = get_viewport()
