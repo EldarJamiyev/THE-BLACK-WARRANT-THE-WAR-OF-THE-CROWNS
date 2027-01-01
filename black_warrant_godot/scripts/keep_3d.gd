@@ -81,9 +81,9 @@ func _ready() -> void:
 
 func _build_keep_environment() -> Environment:
 	var env := Environment.new()
-	env.background_mode = Environment.BG_COLOR; env.background_color = Color(0.060, 0.072, 0.094)
+	env.background_mode = Environment.BG_COLOR; env.background_color = Color(0.088, 0.102, 0.128)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.24, 0.27, 0.32); env.ambient_light_energy = 0.72
+	env.ambient_light_color = Color(0.29, 0.32, 0.38); env.ambient_light_energy = 0.96
 	_WeatherDirectorScript.configure_agx_environment(env, true)
 	env.ssao_enabled = false; env.ssil_enabled = false; env.glow_enabled = false
 	env.volumetric_fog_enabled = false; env.volumetric_fog_density = 0.0065
@@ -288,8 +288,8 @@ func _build_great_hall() -> void:
 	_keep_probes.clear()
 	var probe := ReflectionProbe.new(); probe.name = "KeepReflectionProbeHall"; probe.update_mode = ReflectionProbe.UPDATE_ONCE
 	probe.interior = true; probe.box_projection = true; probe.position = Vector3(0.0, 5.2, 0.0); probe.size = Vector3(24.0, 11.2, 32.0)
-	probe.ambient_mode = ReflectionProbe.AMBIENT_COLOR; probe.ambient_color = Color(0.28, 0.27, 0.29)
-	probe.ambient_color_energy = 0.98; probe.intensity = 1.15; add_child(probe); _keep_probes.append(probe)
+	probe.ambient_mode = ReflectionProbe.AMBIENT_COLOR; probe.ambient_color = Color(0.32, 0.31, 0.34)
+	probe.ambient_color_energy = 1.18; probe.intensity = 1.22; add_child(probe); _keep_probes.append(probe)
 
 	var rev_area := Area3D.new(); rev_area.audio_bus_override = true; rev_area.audio_bus_name = &"KeepReverb"
 	var rcol := CollisionShape3D.new(); var rbox := BoxShape3D.new(); rbox.size = Vector3(24.0, 11.0, 32.0)
