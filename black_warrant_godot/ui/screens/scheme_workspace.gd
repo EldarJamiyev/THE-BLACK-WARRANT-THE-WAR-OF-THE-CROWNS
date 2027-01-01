@@ -17,6 +17,8 @@ var _btn_execute: Button
 
 func _ready() -> void:
 	name = "SchemeWorkspace"
+	if not CampaignState.state_changed.is_connected(_refresh):
+		CampaignState.state_changed.connect(_refresh)
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var scroll := ScrollContainer.new()
@@ -233,3 +235,7 @@ func _on_execute_pressed() -> void:
 			_result.text = "Epistemic record refreshed. No unverified rumour was promoted."
 		"counter_intrigue":
 			reckoning_requested.emit()
+
+func _exit_tree() -> void:
+	if CampaignState != null and CampaignState.state_changed.is_connected(_refresh):
+		CampaignState.state_changed.disconnect(_refresh)
