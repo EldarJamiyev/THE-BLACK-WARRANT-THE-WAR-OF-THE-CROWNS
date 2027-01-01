@@ -132,9 +132,32 @@ static func on_new_day(cs: Node) -> void:
 		cs.add_chronicle(d_line)
 
 	step_daily_ledgers(cs)
+	_fire_kernel_pulses(cs)
 	check_frontier_dispatches(cs)
 	cs._offer_pre_campaign_story_dispatches()
 	cs._offer_garamov_family_dispatch()
+
+static func _fire_kernel_pulses(cs: Node) -> void:
+	var day: int = int(cs.campaign_day)
+	if cs.get("modifier_stack") != null:
+		cs.modifier_stack.call("expire_for_day", day)
+	var bus: RefCounted = cs.get("on_action_bus") as RefCounted
+	if bus == null:
+		return
+	var scope: Dictionary = {
+		"campaign_day": day,
+		"season": str(cs.season),
+		"is_winter": bool(cs.is_winter),
+		"treasury_sm": int(cs.treasury_sm),
+		"winter_grain_t": int(cs.winter_grain_t),
+		"player_location_id": str(cs.player_location_id),
+		"trigger_engine": cs.get("trigger_engine")
+	}
+	bus.call("fire_pulse", "on_daily", scope)
+	if day > 1 and (day - 1) % 30 == 0:
+		bus.call("fire_pulse", "on_monthly", scope)
+	if day > 1 and (day - 1) % 365 == 0:
+		bus.call("fire_pulse", "on_yearly", scope)
 
 static func check_frontier_dispatches(cs: Node) -> void:
 	match int(cs.campaign_day):
