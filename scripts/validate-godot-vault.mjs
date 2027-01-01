@@ -510,7 +510,7 @@ if (!/permanent paralysis/i.test(String(gunay?.biography || '')) || /miracle|sup
   fail('Gunay must retain her grounded Frostgate spinal injury and self-directed mobility canon.');
 }
 if (chars.find((entry) => entry.id === 'togrul_garamov')?.stats?.peakHuman === true) {
-  fail('Toğrul cannot inherit Eldar's singular peak-human marker.');
+  fail("Toğrul cannot inherit Eldar's singular peak-human marker.");
 }
 
 // Verify every Eldar-facing stat uses the 99/100 human ceiling
