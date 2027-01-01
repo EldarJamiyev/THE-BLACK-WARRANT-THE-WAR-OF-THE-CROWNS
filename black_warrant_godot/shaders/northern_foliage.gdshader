@@ -23,7 +23,6 @@ void fragment() {
 	ALBEDO = tex.rgb * tint_color.rgb * mix(1.0, 0.82, dist_f);
 	ROUGHNESS = clamp(roughness_val, 0.85, 0.96);
 	METALLIC = 0.0;
-	SSS_STRENGTH = 0.42;
-	SSS_TRANSMITTANCE_COLOR = vec4(0.28, 0.48, 0.22, 1.0);
-	BACKLIGHT = vec3(0.20, 0.32, 0.14);
+	// Zero-pass analytic backlit foliage translucency (eliminates screen-space SSS pass cost!)
+	BACKLIGHT = vec3(0.32, 0.48, 0.22);
 }
