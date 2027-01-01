@@ -51,6 +51,9 @@ jobs:
       - name: Run Blackthorne Keep Fortification Dossier GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_fortification_dossier.gd -gexit
+      - name: Run Native Godot UI Blueprint Workspace GUT regression suite
+        working-directory: black_warrant_godot
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_ui_blueprint_workspaces.gd -gexit
       - name: Run Valedorn Title Branding GUT regression suite
         working-directory: black_warrant_godot
         run: godot --headless -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_title_branding.gd -gexit
