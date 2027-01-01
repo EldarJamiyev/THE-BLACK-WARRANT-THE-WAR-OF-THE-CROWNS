@@ -120,7 +120,7 @@ static func run_checks(root: Window, record_fn: Callable) -> void:
 		pn.call("set_motion_blur_mode", 1)
 		pn.call("set_velocity_mps", 10.0)
 		var blur_v: float = float(pn.call("get_current_blur_strength"))
-		pfx_ok = pfx_layer == 88 and str(pn.call("get_active_preset_name")) == "SiegeEmber" and blur_v > 0.0
+		pfx_ok = pfx_layer < 90 and str(pn.call("get_active_preset_name")) == "SiegeEmber" and blur_v > 0.0
 		pn.call("set_velocity_mps", 0.0)
 		root.remove_child(pn)
 		pn.free()

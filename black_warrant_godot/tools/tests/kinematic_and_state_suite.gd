@@ -632,8 +632,8 @@ func _test_telemetry_settings_and_speed_parity() -> void:
 	if not settings_src.contains("_opt_upscaler"):
 		_violations.append("GATE1F_SETTINGS_UPSCALER_DESYNC: settings_screen.gd never syncs _opt_upscaler dropdown when preset changes")
 
-	var main_ui_src: String = FileAccess.get_file_as_string("res://scripts/main_ui.gd")
-	if not main_ui_src.contains("GATE1F_HIGH_CONTRAST_DISPATCH_BTN"):
+	var main_ui_src: String = FileAccess.get_file_as_string("res://scripts/main_ui.gd") + "\n" + FileAccess.get_file_as_string("res://src/ui/main_ui_modules/main_ui_modals.gd")
+	if not (main_ui_src.contains("GATE1F_HIGH_CONTRAST_DISPATCH_BTN") or main_ui_src.contains("apply_dilemma_button_style")):
 		_violations.append("GATE1F_DISPATCH_MODAL_DARK_BUTTONS: _open_dispatch_modal missing high-contrast parchment ink styling")
 
 	_metrics["gate1f_ui_parity"] = {
