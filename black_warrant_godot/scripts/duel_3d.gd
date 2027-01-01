@@ -119,7 +119,9 @@ func _build_duel_arena() -> void:
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 	sun.directional_shadow_max_distance = 46.0
 	sun.shadow_bias = 0.03
-	sun.shadow_normal_bias = 1.5
+	sun.shadow_normal_bias = 1.8
+	sun.shadow_blur = 1.60
+	sun.light_angular_distance = 2.0
 	sun.rotation_degrees = Vector3(-46.0, -35.0, 0.0)
 	add_child(sun)
 

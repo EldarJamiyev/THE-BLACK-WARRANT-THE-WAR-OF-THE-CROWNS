@@ -12,6 +12,7 @@ const LANDMARK_HERO_SEAT_IDS: Array[String] = [
 ]
 const _BiomeScatterScript := preload("res://src/overworld/proton_biome_scatter.gd")
 const _WarIndicatorsScript := preload("res://src/overworld/overworld_war_indicators.gd")
+const _PlanarWaterScript := preload("res://src/visuals/planar_water_reflection.gd")
 
 signal settlement_clicked(settlement_id: String)
 signal settlement_right_clicked(settlement_id: String)
@@ -81,6 +82,7 @@ var party_sim: WorldPartySim = null
 var settlement_markers: SettlementMarkers = null
 var biome_scatter: Node3D = null
 var war_indicators: Node3D = null
+var planar_water: Node3D = null
 var _settlement_cultures: Dictionary = {}
 var _inspector_occluder_rect: Rect2 = Rect2()
 var _last_raven_tick_ms: int = 0
@@ -124,16 +126,15 @@ func _ready() -> void:
 	focus_settlement("blackthorne_keep", true)
 
 func _setup_environment_and_sun() -> void:
-	var env := Environment.new(); env.background_mode = Environment.BG_SKY
-	var sky := Sky.new(); var hdri_tex: Texture2D = Vault.load_hdri_tex("nordic_dawn.hdr")
-	if hdri_tex != null:
-		var pano := PanoramaSkyMaterial.new(); pano.panorama = hdri_tex; pano.energy_multiplier = 0.82; sky.sky_material = pano
-	else:
-		var sm := ProceduralSkyMaterial.new()
+	var env := Environment.new()
+	var pano: PanoramaSkyMaterial = _WeatherDirectorScript.configure_sky_ibl(env, 0, 6.0, 0.84)
+	if pano == null:
+		env.background_mode = Environment.BG_SKY
+		var sky := Sky.new(); var sm := ProceduralSkyMaterial.new()
 		sm.sky_top_color = Color(0.16, 0.25, 0.38); sm.sky_horizon_color = Color(0.64, 0.70, 0.76); sm.sky_curve = 0.14
 		sm.ground_bottom_color = Color(0.08, 0.10, 0.13); sm.ground_horizon_color = Color(0.46, 0.52, 0.58)
-		sm.sun_angle_max = 18.0; sm.sun_curve = 0.08; sky.sky_material = sm; _sky_mat = sm
-	env.sky = sky; env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+		sm.sun_angle_max = 18.0; sm.sun_curve = 0.08; sky.sky_material = sm; _sky_mat = sm; env.sky = sky
+		env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color(0.227, 0.306, 0.424); env.ambient_light_sky_contribution = 0.65; env.ambient_light_energy = 0.52
 	_WeatherDirectorScript.configure_agx_environment(env, false)
 	env.ssao_enabled = false; env.ssao_radius = 1.8; env.ssao_intensity = 1.35; env.ssil_enabled = false; env.ssil_intensity = 0.58
@@ -145,7 +146,8 @@ func _setup_environment_and_sun() -> void:
 	var we := WorldEnvironment.new(); we.environment = env; add_child(we)
 
 	sun_light = DirectionalLight3D.new(); sun_light.light_color = Color(1.0, 0.824, 0.616); sun_light.light_energy = 1.72
-	sun_light.shadow_enabled = true; sun_light.shadow_bias = 0.03; sun_light.shadow_normal_bias = 1.5; sun_light.shadow_blur = 2.0
+	sun_light.shadow_enabled = true; sun_light.shadow_bias = 0.03
+	_WeatherDirectorScript.apply_soft_shadow_settings(sun_light, GameSettings.soft_shadow_mode)
 	sun_light.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS; sun_light.directional_shadow_max_distance = 220.0
 	sun_light.rotation_degrees = Vector3(-20.0, -48.0, 0.0); add_child(sun_light)
 
@@ -558,6 +560,8 @@ func _setup_camera_and_snow() -> void:
 
 	weather_director = _WeatherDirectorScript.new(); weather_director.name = "WeatherSeasonDirector"; add_child(weather_director)
 	weather_director.call("setup", _world_env, sun_light, _sky_mat, camera_rig, terrain_mat, snow_particles)
+	if ocean_mat != null:
+		planar_water = _PlanarWaterScript.attach_to_water(self, ocean_mat, 0.14, camera)
 	var holder_w: Node = get_node_or_null("Settlements3D")
 	if holder_w != null:
 		for child_w: Node in holder_w.get_children():
@@ -799,6 +803,8 @@ func _process(delta: float) -> void:
 		travel_controller.update_travel(delta, title_orbit_mode, cam_dist); army_node = travel_controller.army_node
 	if war_indicators != null:
 		war_indicators.call("update_indicators", delta, army_node, CampaignState.black_banner_active, visible and not title_orbit_mode)
+	if planar_water != null:
+		planar_water.call("update_reflection", camera)
 	if camera != null and camera.attributes is CameraAttributesPractical:
 		(camera.attributes as CameraAttributesPractical).dof_blur_far_enabled = title_orbit_mode and _profile_dof
 		(camera.attributes as CameraAttributesPractical).dof_blur_near_enabled = false
@@ -842,6 +848,11 @@ func set_inspector_occluder_rect(r: Rect2) -> void:
 	_inspector_occluder_rect = r
 	if settlement_markers != null:
 		settlement_markers.set_inspector_occluder_rect(r)
+
+func _exit_tree() -> void:
+	if planar_water != null and is_instance_valid(planar_water) and planar_water.has_method("shutdown"):
+		planar_water.call("shutdown")
+	planar_water = null
 
 func get_spline_sdf_resolution() -> Vector2i:
 	var sdf_abs: String = ProjectSettings.globalize_path("res://assets/textures/world_spline_sdf.png")

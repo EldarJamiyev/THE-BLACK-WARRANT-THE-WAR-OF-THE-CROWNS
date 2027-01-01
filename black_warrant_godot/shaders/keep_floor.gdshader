@@ -33,8 +33,22 @@ void fragment() {
 		r_val = texture(rough_tex, uv).r;
 	}
 
+	// Analytic contact AO darkening along Keep outer walls, colonnade bases & War Table footprint (zero SSAO stall!)
+	float wall_x = smoothstep(8.2, 11.4, abs(v_world_pos.x));
+	float wall_z = smoothstep(12.2, 15.2, abs(v_world_pos.z));
+	float table_ao = exp(-pow(v_world_pos.x * 0.42, 2.0) - pow((v_world_pos.z + 2.2) * 0.72, 2.0)) * 0.38;
+	float col_ao = 0.0;
+	for (int cz = -1; cz <= 1; cz++) {
+		float dz = abs(abs(v_world_pos.z) - (cz == 0 ? 3.5 : 10.0));
+		float dx = abs(abs(v_world_pos.x) - 7.2);
+		col_ao = max(col_ao, exp(-(dx * dx + dz * dz) * 1.15) * 0.48);
+	}
+	float contact_ao = clamp(1.0 - max(max(wall_x, wall_z) * 0.44, max(table_ao, col_ao)), 0.42, 1.0);
+	float hearth_glaze = exp(-pow(v_world_pos.x * 0.28, 2.0) - pow((v_world_pos.z + 13.0) * 0.32, 2.0)) * 0.28;
+
 	ALBEDO = col;
-	ROUGHNESS = clamp(0.76 + r_val * 0.18, 0.76, 0.94);
+	ROUGHNESS = clamp(0.78 + r_val * 0.16 - hearth_glaze * 0.42, 0.36, 0.94);
 	METALLIC = 0.02;
-	SPECULAR = 0.26;
+	SPECULAR = mix(0.28, 0.56, hearth_glaze);
+	AO = contact_ao;
 }

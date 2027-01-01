@@ -99,7 +99,10 @@ void fragment() {
 	col = mix(col, ink_dark, smoothstep(0.040, 0.043, edge) * (1.0 - smoothstep(0.047, 0.050, edge)) * 0.85);
 
 	ALBEDO = col;
-	ROUGHNESS = mix(0.86 - fiber * 0.06, 0.34, gold_mask);
+	ROUGHNESS = mix(clamp(0.86 + (0.5 - fiber) * 0.08, 0.85, 0.94), 0.34, gold_mask);
 	METALLIC = mix(0.0, 0.68, gold_mask);
 	SPECULAR = mix(0.24, 0.62, gold_mask);
+	SSS_STRENGTH = 0.24 * (1.0 - gold_mask);
+	SSS_TRANSMITTANCE_COLOR = vec4(0.86, 0.64, 0.36, 1.0);
+	BACKLIGHT = vec3(0.24, 0.16, 0.08) * (1.0 - gold_mask);
 }

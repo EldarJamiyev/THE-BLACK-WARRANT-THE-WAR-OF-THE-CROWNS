@@ -3,6 +3,9 @@ render_mode blend_mix, depth_draw_opaque, cull_back, specular_schlick_ggx;
 
 uniform sampler2D river_tex : filter_linear, repeat_disable;
 uniform sampler2D heightmap_tex : filter_linear, repeat_disable;
+uniform sampler2D planar_refl_tex : filter_linear, repeat_disable;
+uniform bool use_planar_reflection = false;
+uniform float planar_refl_strength : hint_range(0.0, 1.0) = 0.48;
 uniform float parchment_blend : hint_range(0.0, 1.0) = 0.0;
 
 varying vec3 v_world_pos;
@@ -54,21 +57,25 @@ void fragment() {
 	vec3 sea_col = mix(shallow_sea, mid_sea, smoothstep(0.0, 0.28, depth_raw));
 	sea_col = mix(sea_col, deep_sea, smoothstep(0.24, 0.78, depth_raw));
 
-	// Restrained Fresnel sky reflection (zero blown-out white ACES sun glare across northern sea)
-	float fresnel = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.6);
+	// Hardware screen-space derivative ripples (zero extra noise fetches!)
+	float nx = clamp(dFdx(waves) * 14.0, -0.24, 0.24);
+	float nz = clamp(dFdy(waves) * 14.0, -0.24, 0.24);
+	NORMAL = normalize(NORMAL + vec3(nx, 0.0, nz) * (1.0 - parchment_blend));
+
+	// Schlick Fresnel reflection (real PlanarWaterReflection SubViewport when active; keeps deep fjord absorption straight down)
+	float fresnel = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 4.0);
 	vec3 sky_refl = vec3(0.32, 0.40, 0.48);
-	sea_col = mix(sea_col, sky_refl, fresnel * 0.26);
+	if (use_planar_reflection && parchment_blend < 0.5) {
+		vec2 refl_uv = clamp(vec2(1.0 - SCREEN_UV.x, SCREEN_UV.y) + vec2(nx, nz) * 0.025, vec2(0.01), vec2(0.99));
+		sky_refl = texture(planar_refl_tex, refl_uv).rgb;
+	}
+	sea_col = mix(sea_col, sky_refl, fresnel * (use_planar_reflection ? planar_refl_strength : 0.26));
 
 	// Crisp animated shoreline surf foam strictly gated to real island/continent coastlines (zero open-sea donut rings!)
 	float coast = shore_mask * (0.68 + 0.32 * (1.0 - smoothstep(0.0, 0.09, depth_raw)));
 	float foam_wave = sin(TIME * 2.2 + waves * 8.5 - depth_raw * 24.0) * 0.5 + 0.5;
 	float foam = clamp(coast * (0.36 + 0.58 * foam_wave) * smoothstep(0.34, 0.70, w2), 0.0, 0.72);
 	sea_col = mix(sea_col, vec3(0.72, 0.80, 0.85), foam * 0.50);
-
-	// Hardware screen-space derivative ripples (zero extra noise fetches!)
-	float nx = clamp(dFdx(waves) * 14.0, -0.24, 0.24);
-	float nz = clamp(dFdy(waves) * 14.0, -0.24, 0.24);
-	NORMAL = normalize(NORMAL + vec3(nx, 0.0, nz) * (1.0 - parchment_blend));
 
 	if (parchment_blend > 0.01) {
 		vec3 chart_sea = mix(vec3(0.68, 0.64, 0.54), vec3(0.56, 0.53, 0.45), depth_raw);

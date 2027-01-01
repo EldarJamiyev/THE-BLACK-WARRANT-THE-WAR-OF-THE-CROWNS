@@ -268,7 +268,8 @@ func _build_great_hall() -> void:
 	var dawn_fill := DirectionalLight3D.new()
 	dawn_fill.light_color = Color(0.76, 0.84, 0.96); dawn_fill.light_energy = 0.64; dawn_fill.shadow_enabled = true
 	dawn_fill.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL; dawn_fill.directional_shadow_max_distance = 36.0
-	dawn_fill.shadow_bias = 0.03; dawn_fill.shadow_normal_bias = 1.5; dawn_fill.shadow_blur = 2.0
+	dawn_fill.shadow_bias = 0.03
+	_WeatherDirectorScript.apply_soft_shadow_settings(dawn_fill, GameSettings.soft_shadow_mode)
 	dawn_fill.rotation_degrees = Vector3(-34.0, -68.0, 0.0); add_child(dawn_fill); _dawn_fill = dawn_fill
 	_flush_decor_batches()
 

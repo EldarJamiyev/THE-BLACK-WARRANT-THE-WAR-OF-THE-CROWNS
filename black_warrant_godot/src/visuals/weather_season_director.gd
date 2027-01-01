@@ -6,6 +6,53 @@ extends Node
 
 enum SeasonId { LATE_AUTUMN, WINTER, SPRING, SUMMER }
 
+const HDRI_PATHS: Dictionary = {
+	"nordic_dawn": "res://assets/hdri/nordic_dawn.hdr",
+	"nordic_overcast_winter": "res://assets/hdri/nordic_overcast_winter.hdr",
+	"northern_dusk_amber": "res://assets/hdri/northern_dusk_amber.hdr",
+	"clear_highland_noon": "res://assets/hdri/clear_highland_noon.hdr",
+}
+
+static func get_hdri_paths() -> Dictionary:
+	return HDRI_PATHS.duplicate()
+
+static func get_hdri_path_for_state(season_id: int, hour_of_day: float) -> String:
+	if season_id == SeasonId.WINTER:
+		return str(HDRI_PATHS["nordic_overcast_winter"])
+	if hour_of_day >= 16.5 and hour_of_day <= 20.5:
+		return str(HDRI_PATHS["northern_dusk_amber"])
+	if hour_of_day >= 9.5 and hour_of_day < 16.5:
+		return str(HDRI_PATHS["clear_highland_noon"])
+	return str(HDRI_PATHS["nordic_dawn"])
+
+static func configure_sky_ibl(env: Environment, season_id: int = SeasonId.LATE_AUTUMN, hour_of_day: float = 6.0, energy: float = 0.85) -> PanoramaSkyMaterial:
+	if env == null:
+		return null
+	var hdri_path: String = get_hdri_path_for_state(season_id, hour_of_day)
+	var tex: Texture2D = ResourceLoader.load(hdri_path) as Texture2D if ResourceLoader.exists(hdri_path) else null
+	if tex == null:
+		return null
+	var pano := PanoramaSkyMaterial.new()
+	pano.panorama = tex
+	pano.energy_multiplier = energy
+	var sky := Sky.new()
+	sky.sky_material = pano
+	env.background_mode = Environment.BG_SKY
+	env.sky = sky
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+	return pano
+
+static func apply_soft_shadow_settings(light: DirectionalLight3D, soft_shadow_mode: int = 1) -> void:
+	if light == null:
+		return
+	var m: int = clampi(soft_shadow_mode, 0, 3)
+	var angular_deg: float = 1.6 if m == 0 else (2.0 if m == 1 else (2.2 if m == 2 else 2.4))
+	var blur_val: float = 1.45 if m == 0 else (1.60 if m == 1 else (1.72 if m == 2 else 1.80))
+	light.light_angular_distance = angular_deg
+	light.shadow_blur = blur_val
+	light.shadow_normal_bias = 1.8
+
 var current_season: SeasonId = SeasonId.LATE_AUTUMN
 var snow_accumulation: float = 0.08
 var wetness_amount: float = 0.16
@@ -359,42 +406,22 @@ func _build_weather_emitter(
 	s_min: float, s_max: float, quad_sz: Vector2, tint: Color,
 	bb_mode: BaseMaterial3D.BillboardMode, fade_ramp: bool
 ) -> GPUParticles3D:
-	var gp := GPUParticles3D.new()
-	gp.name = node_name
-	gp.position = pos
-	gp.amount = amt
-	gp.lifetime = life
-	gp.emitting = false
-	var pm := ParticleProcessMaterial.new()
-	pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
-	pm.emission_box_extents = box_ext
-	pm.direction = dir
-	pm.spread = spread_deg
-	pm.initial_velocity_min = v_min
-	pm.initial_velocity_max = v_max
-	pm.gravity = grav
-	pm.scale_min = s_min
-	pm.scale_max = s_max
+	var gp := GPUParticles3D.new(); gp.name = node_name; gp.position = pos
+	gp.amount = amt; gp.lifetime = life; gp.emitting = false
+	var pm := ParticleProcessMaterial.new(); pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	pm.emission_box_extents = box_ext; pm.direction = dir; pm.spread = spread_deg
+	pm.initial_velocity_min = v_min; pm.initial_velocity_max = v_max; pm.gravity = grav
+	pm.scale_min = s_min; pm.scale_max = s_max
 	if fade_ramp:
-		var cgrad := Gradient.new()
-		cgrad.offsets = PackedFloat32Array([0.0, 0.30, 0.72, 1.0])
+		var cgrad := Gradient.new(); cgrad.offsets = PackedFloat32Array([0.0, 0.30, 0.72, 1.0])
 		cgrad.colors = PackedColorArray([Color(tint.r, tint.g, tint.b, 0.0), tint, Color(tint.r, tint.g, tint.b, tint.a * 0.75), Color(tint.r, tint.g, tint.b, 0.0)])
-		var cramp := GradientTexture1D.new()
-		cramp.gradient = cgrad
-		pm.color_ramp = cramp
+		var cramp := GradientTexture1D.new(); cramp.gradient = cgrad; pm.color_ramp = cramp
 	gp.process_material = pm
-
-	var q := QuadMesh.new()
-	q.size = quad_sz
-	var qmat := StandardMaterial3D.new()
-	qmat.albedo_texture = _get_soft_radial_tex()
-	qmat.vertex_color_use_as_albedo = fade_ramp
+	var q := QuadMesh.new(); q.size = quad_sz; var qmat := StandardMaterial3D.new()
+	qmat.albedo_texture = _get_soft_radial_tex(); qmat.vertex_color_use_as_albedo = fade_ramp
 	if not fade_ramp:
 		qmat.albedo_color = tint
-	qmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	qmat.billboard_mode = bb_mode
-	qmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	qmat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
-	q.material = qmat
-	gp.draw_pass_1 = q
+	qmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; qmat.billboard_mode = bb_mode
+	qmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; qmat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+	q.material = qmat; gp.draw_pass_1 = q
 	return gp

@@ -6,7 +6,7 @@ uniform vec4 tint_color : source_color = vec4(0.76, 0.86, 0.72, 1.0);
 uniform float near_scissor : hint_range(0.05, 0.8) = 0.40;
 uniform float far_scissor : hint_range(0.02, 0.35) = 0.08;
 uniform float fade_distance : hint_range(30.0, 300.0) = 135.0;
-uniform float roughness_val : hint_range(0.5, 1.0) = 0.88;
+uniform float roughness_val : hint_range(0.5, 1.0) = 0.90;
 
 varying float v_cam_dist;
 
@@ -18,12 +18,12 @@ void vertex() {
 void fragment() {
 	vec4 tex = texture(albedo_tex, UV);
 	float dist_f = clamp(v_cam_dist / fade_distance, 0.0, 1.0);
-	// Mipmap alpha-coverage compensation: prevents box-filtered mipmaps from eroding conifer needles into bare sticks!
-	float alpha_boost = mix(1.0, 2.35, dist_f);
-	ALPHA = clamp(tex.a * alpha_boost, 0.0, 1.0);
+	ALPHA = clamp(tex.a * mix(1.0, 2.35, dist_f), 0.0, 1.0);
 	ALPHA_SCISSOR_THRESHOLD = mix(near_scissor, far_scissor, dist_f);
 	ALBEDO = tex.rgb * tint_color.rgb * mix(1.0, 0.82, dist_f);
-	ROUGHNESS = roughness_val;
+	ROUGHNESS = clamp(roughness_val, 0.85, 0.96);
 	METALLIC = 0.0;
-	BACKLIGHT = vec3(0.16, 0.24, 0.12);
+	SSS_STRENGTH = 0.42;
+	SSS_TRANSMITTANCE_COLOR = vec4(0.28, 0.48, 0.22, 1.0);
+	BACKLIGHT = vec3(0.20, 0.32, 0.14);
 }

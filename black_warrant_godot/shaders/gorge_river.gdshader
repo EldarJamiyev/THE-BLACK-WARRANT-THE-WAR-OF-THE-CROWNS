@@ -4,6 +4,9 @@ render_mode blend_mix, depth_draw_never, cull_back, specular_schlick_ggx;
 uniform sampler2D normal_a : hint_normal, filter_linear_mipmap, repeat_enable;
 uniform sampler2D normal_b : hint_normal, filter_linear_mipmap, repeat_enable;
 uniform bool use_normal_maps = false;
+uniform sampler2D planar_refl_tex : filter_linear, repeat_disable;
+uniform bool use_planar_reflection = false;
+uniform float planar_refl_strength : hint_range(0.0, 1.0) = 0.58;
 uniform float channel_max_depth = 2.45;
 
 float hash21(vec2 p) {
@@ -32,7 +35,7 @@ float fbm(vec2 p) {
 }
 
 void fragment() {
-	// Analytic riverbed depth profile (eliminates full-screen Vulkan hint_depth_texture copy stall!)
+	// Analytic riverbed depth profile (eliminates full-screen Vulkan depth copy stall!)
 	float bank_dist = clamp(1.0 - abs(UV.y - 0.5) * 2.0, 0.0, 1.0);
 	float bank_noise = vnoise(vec2(UV.x * 22.0, UV.y * 5.0)) * 0.14;
 	float water_depth = clamp(pow(bank_dist, 1.35) * channel_max_depth + bank_noise * bank_dist, 0.0, channel_max_depth);
@@ -80,9 +83,14 @@ void fragment() {
 		NORMAL = normalize(NORMAL + vec3(rx, 0.0, rz));
 	}
 
-	// Restrained cool Nordic sky Fresnel reflection (preserves dark riverbed depth)
-	float fresnel = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.8);
-	water_col = mix(water_col, vec3(0.22, 0.30, 0.36), fresnel * 0.36);
+	// Schlick Fresnel reflection (samples real PlanarWaterReflection SubViewport when active; keeps dark riverbed straight down!)
+	float fresnel = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 4.0);
+	vec3 refl_col = vec3(0.22, 0.30, 0.36);
+	if (use_planar_reflection) {
+		vec2 refl_uv = clamp(vec2(1.0 - SCREEN_UV.x, SCREEN_UV.y) + vec2(rx, rz) * 0.028, vec2(0.01), vec2(0.99));
+		refl_col = texture(planar_refl_tex, refl_uv).rgb;
+	}
+	water_col = mix(water_col, refl_col, clamp(fresnel * (use_planar_reflection ? planar_refl_strength : 0.36), 0.0, 0.78));
 	water_col = mix(water_col, vec3(0.68, 0.74, 0.80), whitewater);
 
 	ALBEDO = water_col;

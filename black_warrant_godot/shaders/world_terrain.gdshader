@@ -64,6 +64,11 @@ float fbm3(vec2 p) {
 	return v * 1.1428;
 }
 
+float sastrugi_drift(vec2 p) {
+	vec2 wp = vec2(p.x * 0.24 + p.y * 0.08, p.y * 0.80 - p.x * 0.14);
+	return vnoise(wp) * 0.55 + vnoise(wp * 2.1 + vec2(3.7, -2.1)) * 0.30 + vnoise(wp * 4.3 + vec2(-1.8, 4.9)) * 0.15;
+}
+
 float ridged_fbm2(vec2 p) {
 	float v = 0.0;
 	float amp = 0.62;
@@ -177,17 +182,21 @@ void fragment() {
 		terrain_col = mix(terrain_col, tri_cliff_col * strata, tri_cliff * 0.88);
 	}
 
-	// Crisp Glacier-White Alpine Snowline with eroded splatmap snowpack + world_normal.y seasonal snow accumulation
+	// Crisp Glacier-White Alpine Snowline with 3-octave sastrugi drifts & Fresnel ice-crystal micro-glint sparkle
+	float sastrugi = sastrugi_drift(v_world_pos.xz * 0.45);
 	float eff_winter = clamp(max(winter_amount, snow_accumulation), 0.0, 1.0);
-	float snow_thresh = mix(0.46, 0.18, eff_winter) - lat_north * 0.14 + (n_fine - 0.5) * 0.13;
+	float snow_thresh = mix(0.46, 0.18, eff_winter) - lat_north * 0.14 + (n_fine - 0.5) * 0.11 + (sastrugi - 0.5) * 0.08;
 	float ridge_snow = smoothstep(snow_thresh - 0.06, snow_thresh + 0.07, elev_land) * (1.0 - smoothstep(0.24, 0.52, slope));
 	float crevice_snow = smoothstep(snow_thresh + 0.06, snow_thresh + 0.18, elev_land) * smoothstep(0.35, 0.75, n_crag) * 0.55;
-	float splat_snow = use_splatmap ? splat.b * mix(0.65, 1.0, eff_winter) * (0.78 + 0.22 * n_fine) : 0.0;
-	float lowland_snow = snow_accumulation * smoothstep(0.55, 0.88, 1.0 - slope) * (0.55 + 0.45 * n_fine) * v_land * 0.78;
+	float splat_snow = use_splatmap ? splat.b * mix(0.65, 1.0, eff_winter) * (0.78 + 0.22 * sastrugi) : 0.0;
+	float lowland_snow = snow_accumulation * smoothstep(0.55, 0.88, 1.0 - slope) * (0.55 + 0.45 * sastrugi) * v_land * 0.78;
 	float snow_mask = clamp(max(max(max(ridge_snow, crevice_snow), splat_snow), lowland_snow), 0.0, 0.94);
 	if (snow_mask > 0.01) {
 		vec3 snow_albedo = texture(tex_snow, tile_uv * 0.75).rgb * vec3(0.92, 0.95, 0.99);
-		vec3 snow_lit = mix(snow_albedo * vec3(0.84, 0.90, 0.98), snow_albedo, smoothstep(0.25, 0.75, n_fine));
+		vec3 snow_lit = mix(snow_albedo * vec3(0.76, 0.85, 0.97), snow_albedo, smoothstep(0.22, 0.78, sastrugi));
+		float glint_cell = hash21(floor(v_world_pos.xz * 12.0));
+		float vf_s = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
+		snow_lit += vec3(0.74, 0.86, 1.0) * smoothstep(0.976, 0.998, glint_cell) * (0.4 + 0.6 * vf_s) * 0.48 * (1.0 - parchment_blend);
 		terrain_col = mix(terrain_col, snow_lit, snow_mask);
 	}
 
@@ -276,15 +285,26 @@ void fragment() {
 	vec3 horizon_fog = vec3(0.46, 0.54, 0.62);
 	terrain_col = mix(terrain_col, horizon_fog, fog_f);
 
-	// Spring rain dynamic puddle & wet terrain modulation (roughness *= 0.62)
+	// High-contrast roughness: black-ice frozen riverbanks (0.06-0.12) vs powder snow (0.78-0.90) vs matte forest/earth (0.85-0.96)
 	float puddle_mask = smoothstep(0.54, 0.78, n_fine) * (1.0 - smoothstep(0.06, 0.20, slope)) * wetness_amount * v_land * (1.0 - snow_mask) * (1.0 - parchment_blend);
+	float black_ice_mask = river_bank * smoothstep(0.30, 0.72, eff_winter) * (1.0 - parchment_blend);
 	terrain_col *= mix(1.0, 0.76, wetness_amount * (1.0 - snow_mask) * (1.0 - parchment_blend) * 0.45 + puddle_mask * 0.35);
 
+	// Dual-layer analytic contact AO darkening under pine canopies, cliff valleys & snowdrifts
+	float under_tree_ao = clamp(forest_w, 0.0, 1.0) * 0.36;
+	float valley_ao = cliff_mask * 0.24 * (1.0 - n_crag) + (1.0 - sastrugi) * 0.14 * snow_mask;
+	float contact_ao = clamp(1.0 - max(under_tree_ao, valley_ao) * (1.0 - parchment_blend), 0.44, 1.0);
+
 	ALBEDO = terrain_col;
-	float base_rough = mix(0.90, 0.65, snow_mask) * mix(1.0, 0.62, wetness_amount * (1.0 - snow_mask));
+	float base_rough = mix(0.91, clamp(0.78 + sastrugi * 0.12, 0.78, 0.90), snow_mask) * mix(1.0, 0.62, wetness_amount * (1.0 - snow_mask));
 	base_rough = mix(base_rough, 0.16, puddle_mask * 0.85);
+	base_rough = mix(base_rough, mix(0.06, 0.12, n_fine), black_ice_mask);
 	float river_rough = mix(0.14, 0.36, dist_fade) + waterfall_m * 0.10;
 	ROUGHNESS = mix(base_rough, river_rough, river_m);
-	METALLIC = mix(0.02, 0.20 * (1.0 - waterfall_m), river_m);
-	SPECULAR = mix(0.45, 0.76 * (1.0 - dist_fade * 0.45), max(max(river_m, snow_mask * 0.45), puddle_mask * 0.85));
+	METALLIC = mix(mix(0.02, 0.08, black_ice_mask), 0.20 * (1.0 - waterfall_m), river_m);
+	SPECULAR = mix(0.42, 0.84 * (1.0 - dist_fade * 0.35), max(max(river_m, black_ice_mask), puddle_mask * 0.85));
+	AO = contact_ao;
+	SSS_STRENGTH = 0.50 * snow_mask * (1.0 - parchment_blend);
+	SSS_TRANSMITTANCE_COLOR = vec4(0.32, 0.56, 0.88, 1.0);
+	BACKLIGHT = vec3(0.24, 0.40, 0.62) * snow_mask * (1.0 - parchment_blend);
 }

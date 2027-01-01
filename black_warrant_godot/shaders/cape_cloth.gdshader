@@ -16,7 +16,6 @@ varying vec2 v_uv;
 
 void vertex() {
 	v_uv = UV;
-	// Multi-octave banner/cape cloth billowing + saddle-height clamp when mounted (zero horse-belly clipping!)
 	float pin = pow(smoothstep(0.06, 0.96, UV.y), 1.45);
 	float idle_grav = (1.0 - smoothstep(0.02, 0.28, move_sway)) * pin;
 	float walk_trail = clamp(pin * (move_sway * 0.14 + mounted_clamp * 0.26), 0.0, 0.32);
@@ -28,7 +27,6 @@ void vertex() {
 	VERTEX.z += disp_z;
 	VERTEX.y += mounted_clamp * pin * 0.38 - idle_grav * 0.02 * (1.0 - mounted_clamp);
 	VERTEX.x += disp_x;
-
 	float pleat_dx = cos(UV.x * 15.7079) * 0.22 * pin;
 	float dz_du = (cos(ph1) * 3.2 * 0.65 + sin(ph2) * 2.1 * 0.35) * amp * pin + pleat_dx;
 	float dz_dv = (cos(ph1) * 3.4 * 0.65 - sin(ph2) * 4.2 * 0.35) * amp * pin;
@@ -43,16 +41,20 @@ void fragment() {
 	float hem_crimson = smoothstep(0.87, 0.905, v_uv.y);
 	float hem_gold = smoothstep(0.855, 0.872, v_uv.y) * (1.0 - smoothstep(0.888, 0.904, v_uv.y));
 	float side_gold = (1.0 - smoothstep(0.02, 0.045, min(v_uv.x, 1.0 - v_uv.x))) * 0.48;
+	float gold_m = max(hem_gold, side_gold * 0.45);
 	col = mix(col, trim_color.rgb, hem_crimson * 0.78);
 	col = mix(col, gold_hem.rgb, max(hem_gold, side_gold * 0.42));
 	col *= (0.94 + weave) * pleat_ao;
-
 	if (use_fabric_maps) {
 		NORMAL_MAP = texture(fabric_normal, f_uv).rgb;
 		NORMAL_MAP_DEPTH = 0.72;
 	}
 	float r_map = use_fabric_maps ? texture(fabric_rough, f_uv).r : 0.90;
 	ALBEDO = col;
-	ROUGHNESS = mix(clamp(0.86 + r_map * 0.10, 0.86, 0.96), 0.42, max(hem_gold, side_gold * 0.45));
-	METALLIC = mix(0.02, 0.52, max(hem_gold, side_gold * 0.45));
+	ROUGHNESS = mix(clamp(0.86 + r_map * 0.10, 0.86, 0.96), 0.38, gold_m);
+	METALLIC = mix(0.02, 0.56, gold_m);
+	SSS_STRENGTH = 0.18 * (1.0 - gold_m);
+	SSS_TRANSMITTANCE_COLOR = vec4(0.45, 0.30, 0.28, 1.0);
+	BACKLIGHT = mix(vec3(0.14, 0.12, 0.11), vec3(0.0), gold_m);
+	AO = clamp(pleat_ao, 0.50, 1.0);
 }
