@@ -15,6 +15,7 @@ const PRISONER_ACTIONS: Array[String] = [
 
 var _cb_defs: Dictionary = {}
 var _maa_defs: Dictionary = {}
+var maa_stacks: Dictionary = {}
 var wars: Dictionary = {}  ## war_id -> war dict
 var truces: Dictionary = {}  ## "a|b" -> expire_day
 var prisoners: Dictionary = {}  ## prisoner_id -> {"jailor_id", "is_ruler", "war_id", "house_arrest"}
@@ -31,6 +32,18 @@ func load_catalogs(cb_doc: Dictionary, maa_doc: Dictionary) -> void:
 		if m_var is Dictionary:
 			var m: Dictionary = m_var as Dictionary
 			_maa_defs[str(m.get("id", ""))] = m.duplicate(true)
+
+func get_cb_definition(cb_id: String) -> Dictionary:
+	return (_cb_defs.get(cb_id, {}) as Dictionary).duplicate(true)
+
+func muster_regiment(unit_id: String) -> Dictionary:
+	if not _maa_defs.has(unit_id):
+		return {"ok": false, "reason": "unknown_regiment"}
+	maa_stacks[unit_id] = maxi(0, int(maa_stacks.get(unit_id, 0))) + 1
+	return {"ok": true, "unit_id": unit_id, "count": int(maa_stacks[unit_id])}
+
+func get_regiment_count(unit_id: String) -> int:
+	return maxi(0, int(maa_stacks.get(unit_id, 0)))
 
 func _truce_key(a: String, b: String) -> String:
 	return "%s|%s" % [a, b] if a < b else "%s|%s" % [b, a]
@@ -155,7 +168,7 @@ func compute_army_strength(maa_stacks: Dictionary, knights: Array, terrain: Stri
 	return {"attack": snappedf(attack, 0.1), "toughness": snappedf(toughness, 0.1), "knight_power": snappedf(knight_power, 0.1), "terrain": terrain}
 
 func serialize() -> Dictionary:
-	return {"wars": wars.duplicate(true), "truces": truces.duplicate(true), "prisoners": prisoners.duplicate(true), "next_war_seq": _next_war_seq}
+	return {"wars": wars.duplicate(true), "truces": truces.duplicate(true), "prisoners": prisoners.duplicate(true), "maa_stacks": maa_stacks.duplicate(true), "next_war_seq": _next_war_seq}
 
 func deserialize(d: Dictionary) -> void:
 	if typeof(d.get("wars")) == TYPE_DICTIONARY:
@@ -164,4 +177,6 @@ func deserialize(d: Dictionary) -> void:
 		truces = (d["truces"] as Dictionary).duplicate(true)
 	if typeof(d.get("prisoners")) == TYPE_DICTIONARY:
 		prisoners = (d["prisoners"] as Dictionary).duplicate(true)
+	if typeof(d.get("maa_stacks")) == TYPE_DICTIONARY:
+		maa_stacks = (d["maa_stacks"] as Dictionary).duplicate(true)
 	_next_war_seq = maxi(1, int(d.get("next_war_seq", 1)))

@@ -977,6 +977,8 @@ func _instantiate_wave13_ui() -> void:
 		_confirm_modal = conf_scr.new() as Control
 		_confirm_modal.visible = false
 		_confirm_modal.set_anchors_preset(Control.PRESET_FULL_RECT)
+		if _confirm_modal.has_signal("confirmed"):
+			_confirm_modal.connect("confirmed", Callable(self, "_on_wave13_confirmation_confirmed"))
 		add_child(_confirm_modal)
 	var sys_scr: GDScript = _try_load_script("res://ui/screens/system_state_views.gd")
 	if sys_scr != null:
@@ -995,6 +997,8 @@ func _instantiate_wave13_ui() -> void:
 		_military_war_drawer.connect("close_requested", Callable(self, "_hide_wave13_panel").bind(_military_war_drawer))
 		_military_war_drawer.connect("declare_war_requested", Callable(self, "_on_military_declare_war"))
 		_military_war_drawer.connect("recruit_maa_requested", Callable(self, "_on_military_recruit_maa"))
+		_military_war_drawer.connect("raise_armies_requested", Callable(self, "_on_military_raise_armies"))
+		_military_war_drawer.connect("disband_armies_requested", Callable(self, "_on_military_disband_armies"))
 		add_child(_military_war_drawer)
 	if not CampaignState.state_changed.is_connected(Callable(self, "_refresh_wave13_live_data")):
 		CampaignState.state_changed.connect(Callable(self, "_refresh_wave13_live_data"))
@@ -1052,6 +1056,10 @@ func _ensure_wave13_coordinator() -> void:
 	_wave13_coord = coord_scr.new() as RefCounted
 	if _wave13_coord.has_method("initialize_world"):
 		_wave13_coord.call("initialize_world", Vault.polities, Vault.settlements, Vault.characters)
+	var saved_war_state: Variant = CampaignState.grand_sim_state.get("wave13_war_sim", {})
+	var war_sim: Variant = _wave13_coord.get("war_sim")
+	if war_sim is RefCounted and saved_war_state is Dictionary and not (saved_war_state as Dictionary).is_empty():
+		(war_sim as RefCounted).call("deserialize", saved_war_state as Dictionary)
 	if _grand_sim_drawer != null and _grand_sim_drawer.has_method("bind_coordinator"):
 		_grand_sim_drawer.call("bind_coordinator", _wave13_coord)
 	if _scheme_workspace != null and _scheme_workspace.has_method("bind_sim"):
@@ -1060,6 +1068,10 @@ func _ensure_wave13_coordinator() -> void:
 			_scheme_workspace.call("bind_sim", ssim as RefCounted)
 
 func _refresh_wave13_live_data() -> void:
+	if _wave13_coord != null:
+		var war_state: Variant = _wave13_coord.get("war_sim")
+		if war_state is RefCounted:
+			CampaignState.grand_sim_state["wave13_war_sim"] = (war_state as RefCounted).call("serialize")
 	if _alert_medallions != null and _alert_medallions.has_method("set_alerts"):
 		var alerts: Array[Dictionary] = [
 			{"id": "council_tasks", "label": "Council · 6 Seats", "severity": "brass", "target_tab": "council", "target_id": "chancellor"},
@@ -1110,7 +1122,7 @@ func _on_council_task_changed(seat_id: String, task_id: String) -> void:
 		if psim is RefCounted and (psim as RefCounted).has_method("set_council_task"):
 			(psim as RefCounted).call("set_council_task", "garamov_domain", seat_id, task_id, "blackthorne_keep")
 	if toast != null:
-		toast.show_toast("COUNCIL ORDER", "%s assigned: %s" % [seat_id.capitalize(), task_id.replace("_", " ").capitalize()])
+		_show_wave13_toast("COUNCIL ORDER", "%s assigned: %s" % [seat_id.capitalize(), task_id.replace("_", " ").capitalize()])
 
 func _on_wave13_alert_clicked(target_tab: String, _target_id: String) -> void:
 	match target_tab:
@@ -1167,6 +1179,10 @@ func _on_wave13_quick_pressed(action_id: String) -> void:
 				var want_w: bool = not _military_war_drawer.visible
 				_hide_secondary_wave13_drawers()
 				if _council_drawer != null: _council_drawer.visible = false
+				if want_w and _wave13_coord != null and _military_war_drawer.has_method("bind_war_sim"):
+					var war_state: Variant = _wave13_coord.get("war_sim")
+					if war_state is RefCounted:
+						_military_war_drawer.call("bind_war_sim", war_state as RefCounted)
 				_military_war_drawer.visible = want_w
 				if want_w and _military_war_drawer.has_method("refresh"):
 					_military_war_drawer.call("refresh")
@@ -1236,16 +1252,113 @@ func _on_grand_sim_map_mode(mode_id: String) -> void:
 		var lens_map: Dictionary = {"realms": "political", "de_jure": "political", "cultures": "parchment", "faiths": "parchment", "development": "terrain", "control_opinion": "terrain", "wars_diplomacy": "political", "plagues_danger": "winter"}
 		world_3d.set_lens(str(lens_map.get(mode_id, "terrain")))
 	if toast != null:
-		toast.show_toast("MAP MODE", "Active overlay: %s" % mode_id.replace("_", " ").capitalize())
+		_show_wave13_toast("MAP MODE", "Active overlay: %s" % mode_id.replace("_", " ").capitalize())
+
+func _show_wave13_toast(title: String, message: String) -> void:
+	if toast != null and toast.has_method("show_message"):
+		toast.call("show_message", "%s · %s" % [title, message], 3.5)
 
 func _on_military_declare_war(target_polity: String, cb_id: String) -> void:
-	if _confirm_modal != null and _confirm_modal.has_method("open_confirm"):
-		_confirm_modal.visible = true
-		_confirm_modal.call("open_confirm", {"action_id": "declare_war", "title": "DECLARE WAR · %s" % target_polity.to_upper(), "summary": "Casus Belli: %s. Commit the Black Banner against %s? Cancel is focused first." % [cb_id, target_polity], "deltas": {"SM": -450, "Grain": -80, "Prestige": 25}})
+	_ensure_wave13_coordinator()
+	if _confirm_modal == null or not _confirm_modal.has_method("open_confirm") or _wave13_coord == null:
+		return
+	var polity: Dictionary = Vault.polities_by_id.get(target_polity, {}) as Dictionary
+	var ruler_id: String = str(polity.get("rulerId", ""))
+	var war_sim: Variant = _wave13_coord.get("war_sim")
+	var char_sim: Variant = _wave13_coord.get("character_sim")
+	if ruler_id.is_empty() or not (war_sim is RefCounted) or not (char_sim is RefCounted):
+		_show_wave13_toast("WAR UNAVAILABLE", "The selected crown has no recognized ruler in the campaign ledger.")
+		return
+	var cb_def: Dictionary = (war_sim as RefCounted).call("get_cb_definition", cb_id) as Dictionary
+	if cb_def.is_empty():
+		_show_wave13_toast("WAR UNAVAILABLE", "That Casus Belli is not in the campaign catalogue.")
+		return
+	var prestige_cost: int = int(cb_def.get("costPrestige", 0))
+	var chars: Dictionary = (char_sim as RefCounted).get("characters") as Dictionary
+	var eldar: Dictionary = chars.get("eldar_garamov", {}) as Dictionary
+	var prestige: int = int(eldar.get("prestige", 0))
+	if CampaignState.treasury_sm < 450 or CampaignState.winter_grain_t < 80 or prestige < prestige_cost:
+		_show_wave13_toast("WAR UNAVAILABLE", "The realm lacks the 450 SM, 80 t grain, or %d prestige required." % prestige_cost)
+		return
+	_confirm_modal.visible = true
+	_confirm_modal.call("open_confirm", {
+		"action_id": "declare_war",
+		"payload": {"target_polity": target_polity, "ruler_id": ruler_id, "cb_id": cb_id, "target_title_id": "crown_%s" % target_polity, "prestige_cost": prestige_cost},
+		"title": "DECLARE WAR · %s" % Vault.get_polity_name(target_polity).to_upper(),
+		"body": "Casus Belli: %s. Confirmation commits 450 SM and 80 tonnes of grain. Cancel leaves the campaign unchanged." % str(cb_def.get("name", cb_id)),
+		"deltas": {"sm": -450, "grain": -80, "prestige": -prestige_cost}
+	})
 
 func _on_military_recruit_maa(regiment_type: String) -> void:
-	if toast != null:
-		toast.show_toast("REGIMENT MUSTERED", "%s added to Black Banner reserves." % regiment_type.replace("_", " ").capitalize())
+	_ensure_wave13_coordinator()
+	if _wave13_coord == null or _military_war_drawer == null:
+		return
+	var spec: Dictionary = _military_war_drawer.call("get_regiment_spec", regiment_type) as Dictionary
+	var war_sim: Variant = _wave13_coord.get("war_sim")
+	if spec.is_empty() or not (war_sim is RefCounted):
+		return
+	var cost: int = int(spec.get("cost_sm", 0))
+	if cost <= 0 or CampaignState.treasury_sm < cost:
+		_show_wave13_toast("MUSTER REFUSED", "Insufficient treasury for this regiment's %d SM muster cost." % cost)
+		return
+	var result: Dictionary = (war_sim as RefCounted).call("muster_regiment", regiment_type) as Dictionary
+	if not bool(result.get("ok", false)):
+		_show_wave13_toast("MUSTER REFUSED", "The regiment is not in the active Men-at-Arms catalogue.")
+		return
+	CampaignState.treasury_sm -= cost
+	CampaignState.add_chronicle("Men-at-Arms regiment mustered: %s (-%d SM)." % [str(spec.get("name", regiment_type)), cost])
+	CampaignState.state_changed.emit()
+	_show_wave13_toast("REGIMENT MUSTERED", "%s added to Black Banner reserves (-%d SM)." % [str(spec.get("name", regiment_type)), cost])
+
+func _on_military_raise_armies() -> void:
+	var sim: Variant = CampaignState.army_cohesion_sim
+	if sim == null or not sim.has_method("form_army"):
+		return
+	var parties: Array[Dictionary] = [{"id": "black_banner_central_cadre", "name": "Black Banner Central Cadre", "strength": CampaignState.black_banner_active, "distance_km": 0.0}]
+	var result: Dictionary = sim.call("form_army", "eldar_garamov", parties) as Dictionary
+	if bool(result.get("ok", false)):
+		CampaignState.add_chronicle("The Black Banner central cadre was raised at Blackthorne Keep.")
+		CampaignState.state_changed.emit()
+
+func _on_military_disband_armies() -> void:
+	var sim: Variant = CampaignState.army_cohesion_sim
+	if sim == null or not sim.has_method("dismiss_army"):
+		return
+	sim.call("dismiss_army")
+	CampaignState.add_chronicle("The Black Banner central cadre returned to garrison at Blackthorne Keep.")
+	CampaignState.state_changed.emit()
+
+func _on_wave13_confirmation_confirmed(action_id: String, payload: Dictionary) -> void:
+	if action_id != "declare_war":
+		return
+	_ensure_wave13_coordinator()
+	if _wave13_coord == null:
+		return
+	var war_sim: Variant = _wave13_coord.get("war_sim")
+	var char_sim: Variant = _wave13_coord.get("character_sim")
+	if not (war_sim is RefCounted) or not (char_sim is RefCounted):
+		return
+	var cb_id: String = str(payload.get("cb_id", ""))
+	var target_id: String = str(payload.get("target_polity", ""))
+	var ruler_id: String = str(payload.get("ruler_id", ""))
+	var prestige_cost: int = int(payload.get("prestige_cost", 0))
+	var chars: Dictionary = (char_sim as RefCounted).get("characters") as Dictionary
+	var eldar: Dictionary = chars.get("eldar_garamov", {}) as Dictionary
+	if CampaignState.treasury_sm < 450 or CampaignState.winter_grain_t < 80 or int(eldar.get("prestige", 0)) < prestige_cost:
+		_show_wave13_toast("WAR CANCELLED", "Campaign resources changed before confirmation; no cost was taken.")
+		return
+	var war_result: Dictionary = (war_sim as RefCounted).call("declare_war", cb_id, "eldar_garamov", ruler_id, str(payload.get("target_title_id", "")), CampaignState.campaign_day) as Dictionary
+	if not bool(war_result.get("ok", false)):
+		_show_wave13_toast("WAR REFUSED", "The campaign ledger rejected the declaration (%s)." % str(war_result.get("reason", "unknown")))
+		return
+	CampaignState.treasury_sm -= 450
+	CampaignState.winter_grain_t -= 80
+	eldar["prestige"] = int(eldar.get("prestige", 0)) - prestige_cost
+	chars["eldar_garamov"] = eldar
+	CampaignState.grand_sim_state["wave13_war_sim"] = (war_sim as RefCounted).call("serialize")
+	CampaignState.add_chronicle("War declared: House Garamov invoked %s against %s." % [cb_id.replace("_", " ").capitalize(), Vault.get_polity_name(target_id)])
+	CampaignState.state_changed.emit()
+	_show_wave13_toast("WAR DECLARED", "%s · %s" % [Vault.get_polity_name(target_id), cb_id.replace("_", " ").capitalize()])
 
 func _hide_wave13_panel(panel: Control) -> void:
 	if panel != null:

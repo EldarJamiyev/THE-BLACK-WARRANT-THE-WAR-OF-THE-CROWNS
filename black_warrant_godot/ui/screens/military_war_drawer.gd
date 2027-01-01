@@ -18,9 +18,22 @@ const MAA_TYPES: Array[Dictionary] = [
 	{"id": "pikemen", "name": "Causeway Pikemen", "cost_sm": 135, "size": 50, "maint": 6},
 	{"id": "siege_engines", "name": "Siege Engines", "cost_sm": 240, "size": 10, "maint": 14}
 ]
+const TARGET_POLITY_IDS: Array[String] = ["ashen", "valedorn", "steppe", "avarran", "ordel", "skeld", "thornwald", "veyrmark", "lumenhold", "marcher", "hollow_crown"]
+const CB_OPTIONS: Array[Dictionary] = [
+	{"id": "claim", "name": "Press Claim"},
+	{"id": "de_jure", "name": "De Jure Border"},
+	{"id": "conquest", "name": "Frontier Conquest"},
+	{"id": "subjugation", "name": "Subjugation"},
+	{"id": "independence", "name": "Independence"},
+	{"id": "liberty", "name": "Liberty Charter"},
+	{"id": "claimant", "name": "Install Claimant"},
+	{"id": "holy_war", "name": "Creed War"},
+	{"id": "excommunication", "name": "Cast-Out War"},
+	{"id": "vendetta", "name": "House Vendetta"},
+	{"id": "electoral_supremacy", "name": "Electoral Supremacy"}
+]
 
-var _raised: bool = false
-var _maa_counts: Dictionary = {"footmen": 1, "crossbowmen": 1, "heavy_lancers": 1, "pikemen": 1}
+var _war_sim: RefCounted = null
 var _banner_lbl: Label
 var _security_lbl: Label
 var _status_lbl: Label
@@ -72,7 +85,6 @@ func _build_ui() -> void:
 	btn_raise.add_theme_stylebox_override("normal", _style(_UITokens.WAX_CRIMSON, _UITokens.BRASS, 1, 6))
 	btn_raise.add_theme_color_override("font_color", _UITokens.DILEMMA_INK)
 	btn_raise.pressed.connect(func() -> void:
-		_raised = true
 		raise_armies_requested.emit()
 		refresh()
 	)
@@ -82,7 +94,6 @@ func _build_ui() -> void:
 	btn_disband.add_theme_stylebox_override("normal", _style(_UITokens.NORTHERN_SLATE, _UITokens.BRASS_MUTED, 1, 6))
 	btn_disband.add_theme_color_override("font_color", _UITokens.IVORY)
 	btn_disband.pressed.connect(func() -> void:
-		_raised = false
 		disband_armies_requested.emit()
 		refresh()
 	)
@@ -139,12 +150,17 @@ func _build_ui() -> void:
 	goal_row.add_theme_constant_override("separation", 6)
 	_target_opt = OptionButton.new()
 	_target_opt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	for tname: String in ["Ashen Border March", "Greybridge Crossing", "Valedorn Claim", "Frontier Raiders"]:
-		_target_opt.add_item(tname)
+	for polity_id: String in TARGET_POLITY_IDS:
+		var polity_name: String = Vault.get_polity_name(polity_id)
+		if polity_name.is_empty():
+			continue
+		_target_opt.add_item(polity_name)
+		_target_opt.set_item_metadata(_target_opt.item_count - 1, polity_id)
 	_cb_opt = OptionButton.new()
 	_cb_opt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	for cbname: String in ["Conquest", "Pressed Claim", "De Jure", "Subjugation"]:
-		_cb_opt.add_item(cbname)
+	for cb_spec: Dictionary in CB_OPTIONS:
+		_cb_opt.add_item(str(cb_spec["name"]))
+		_cb_opt.set_item_metadata(_cb_opt.item_count - 1, str(cb_spec["id"]))
 	goal_row.add_child(_target_opt)
 	goal_row.add_child(_cb_opt)
 	root.add_child(goal_row)
@@ -160,7 +176,8 @@ func _build_ui() -> void:
 	btn_war.add_theme_stylebox_override("normal", _style(_UITokens.WAX_CRIMSON, _UITokens.BRASS_BRIGHT, 1, 6))
 	btn_war.add_theme_color_override("font_color", _UITokens.DILEMMA_INK)
 	btn_war.pressed.connect(func() -> void:
-		declare_war_requested.emit(_target_opt.get_item_text(_target_opt.selected), _cb_opt.get_item_text(_cb_opt.selected))
+		if _target_opt.selected >= 0 and _cb_opt.selected >= 0:
+			declare_war_requested.emit(str(_target_opt.get_item_metadata(_target_opt.selected)), str(_cb_opt.get_item_metadata(_cb_opt.selected)))
 	)
 	root.add_child(btn_war)
 	refresh()
@@ -175,16 +192,22 @@ func refresh() -> void:
 			active_bb = int(cs.get("black_banner_active"))
 		if cs.get("winter_grain_t") != null:
 			grain = int(cs.get("winter_grain_t"))
+	var raised: bool = false
+	if is_inside_tree() and has_node("/root/CampaignState"):
+		var cs: Node = get_node("/root/CampaignState")
+		var cohesion: Variant = cs.get("army_cohesion_sim")
+		if cohesion is RefCounted:
+			raised = bool((cohesion as RefCounted).get("active"))
 	_banner_lbl.text = "BLACK BANNER\n%d / %d active" % [active_bb, total_bb]
 	_security_lbl.text = "DOMAIN SECURITY\n700 territorial"
-	_status_lbl.text = "Status: %s  ·  Rally: Blackthorne Keep  ·  Grain: %d t" % ["RAISED" if _raised else "GARRISONED", grain]
+	_status_lbl.text = "Status: %s  ·  Rally: Blackthorne Keep  ·  Grain: %d t" % ["RAISED" if raised else "GARRISONED", grain]
 	for c: Node in _maa_grid.get_children():
 		_maa_grid.remove_child(c)
 		c.queue_free()
 	var total_maint: int = 0
 	for spec: Dictionary in MAA_TYPES:
 		var rid: String = str(spec["id"])
-		var cnt: int = int(_maa_counts.get(rid, 0))
+		var cnt: int = _war_sim.call("get_regiment_count", rid) if _war_sim != null and _war_sim.has_method("get_regiment_count") else 0
 		total_maint += cnt * int(spec["maint"])
 		var card: PanelContainer = PanelContainer.new()
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -199,9 +222,7 @@ func refresh() -> void:
 		b.text = "+ Muster (-%d SM)" % int(spec["cost_sm"])
 		b.add_theme_font_size_override("font_size", 10)
 		b.pressed.connect(func() -> void:
-			_maa_counts[rid] = int(_maa_counts.get(rid, 0)) + 1
 			recruit_maa_requested.emit(rid)
-			refresh()
 		)
 		v.add_child(b)
 		card.add_child(v)
@@ -209,7 +230,22 @@ func refresh() -> void:
 	_maint_lbl.text = "Est. Monthly Maintenance: %d SM  ·  Winter Attrition Guard: Active" % total_maint
 
 func is_raised() -> bool:
-	return _raised
+	if is_inside_tree() and has_node("/root/CampaignState"):
+		var cs: Node = get_node("/root/CampaignState")
+		var cohesion: Variant = cs.get("army_cohesion_sim")
+		if cohesion is RefCounted:
+			return bool((cohesion as RefCounted).get("active"))
+	return false
 
 func get_regiment_count(rid: String) -> int:
-	return int(_maa_counts.get(rid, 0))
+	return _war_sim.call("get_regiment_count", rid) if _war_sim != null and _war_sim.has_method("get_regiment_count") else 0
+
+func bind_war_sim(sim: RefCounted) -> void:
+	_war_sim = sim
+	refresh()
+
+func get_regiment_spec(rid: String) -> Dictionary:
+	for spec: Dictionary in MAA_TYPES:
+		if str(spec.get("id", "")) == rid:
+			return spec.duplicate(true)
+	return {}
