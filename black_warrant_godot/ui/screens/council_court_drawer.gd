@@ -74,7 +74,7 @@ func _build_header(parent: VBoxContainer) -> void:
 	UITokens.style_display_label(title, 17, UITokens.BRASS_BRIGHT)
 	titles.add_child(title)
 	var subtitle := Label.new()
-	subtitle.text = "THE GAR​AMOV HOUSEHOLD · SIX OFFICES"
+	subtitle.text = "THE GARAMOV HOUSEHOLD · SIX OFFICES"
 	UITokens.style_ui_label(subtitle, 9, UITokens.IVORY_MUTED)
 	titles.add_child(subtitle)
 	var close := Button.new()
@@ -199,7 +199,7 @@ func _portrait(character_id: String, width: float, height: float) -> Control:
 		frame.add_child(image)
 	else:
 		var fallback := Label.new()
-		fallback.text = character_id.replace("_", " ").split(" ").map(func(s: String) -> String: return s.substr(0, 1).to_upper()).slice(0, 2).reduce(func(a: String, b: String) -> String: return a + b, "")
+		fallback.text = _initials_from_id(character_id)
 		fallback.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		fallback.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		UITokens.style_display_label(fallback, 16, UITokens.INK_DARK)
@@ -230,3 +230,10 @@ func refresh() -> void:
 		var card: Control = _cards[cid] as Control
 		if is_instance_valid(card):
 			card.queue_redraw()
+
+func _initials_from_id(character_id: String) -> String:
+	var initials: String = ""
+	for part: String in character_id.replace("_", " ").split(" "):
+		if not part.is_empty() and initials.length() < 2:
+			initials += part.substr(0, 1).to_upper()
+	return initials if not initials.is_empty() else "?"
