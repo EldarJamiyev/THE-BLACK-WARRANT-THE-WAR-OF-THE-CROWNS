@@ -538,5 +538,5 @@ if (jpgCount < 240) {
 }
 
 console.log(
-  `✓ Godot Vault verified: ${chars.length} chars (Eldar 99/100), ${settlements.length} settlements, ${polities.length} polities, ${cards.length} Story Cards, ${tracks.length} MP3s, ${realms.length} realm almanac entries, ${cultureRealms.length} civilization entries, ${riverCount} named river systems, ${companionIds.size} family animals, ${jpgCount} canonical JPGs.`
+  `✓ Godot Vault verified: ${chars.length + northernCharacters.length} runtime chars (${chars.length} base + ${northernCharacters.length} northern), ${settlements.length} settlements, ${polities.length} polities, ${cards.length + northernCards.length} runtime Archive records (${cards.length} base + ${northernCards.length} northern), ${tracks.length} MP3s, ${realms.length} realm almanac entries, ${cultureRealms.length} civilization entries, ${riverCount} named river systems, ${companionIds.size} family animals, ${jpgCount} canonical JPGs.`
 );
