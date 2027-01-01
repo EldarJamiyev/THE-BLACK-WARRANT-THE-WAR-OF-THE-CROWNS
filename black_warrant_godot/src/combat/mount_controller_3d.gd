@@ -41,6 +41,8 @@ var lance_shatter_cd: float = 0.0
 var saddle_seat: Node3D = null
 var horse_visual: Node3D = null
 var water_physics: WaterFordPhysics = null
+var track_pool: Node3D = null
+var _hoof_stamp_cd: float = 0.0
 
 var _yaw: float = 0.0
 var _stride_phase: float = 0.0
@@ -466,6 +468,11 @@ func _physics_process(delta: float) -> void:
 
 	if is_mounted():
 		_sync_rider_to_saddle()
+		_hoof_stamp_cd = maxf(0.0, _hoof_stamp_cd - delta)
+		if absf(current_speed) > 1.8 and _hoof_stamp_cd <= 0.0 and track_pool != null and track_pool.has_method("stamp_hoof"):
+			_hoof_stamp_cd = lerpf(0.42, 0.16, clampf(absf(current_speed) / 13.8, 0.0, 1.0))
+			var sk: String = "mud" if is_wading else "snow"
+			track_pool.call("stamp_hoof", global_position, fwd, sk)
 		if current_speed >= TRAMPLE_MIN_SPEED and _trample_cd <= 0.0:
 			_trample_cd = 0.28
 			charge_trample_tick.emit(global_position + fwd * 1.15, current_speed)
