@@ -84,6 +84,7 @@ for (const card of northernCards) {
   for (const entityId of card.entityIds || []) if (!northernIds.has(entityId)) fail(`Northern Archive record ${card.id} references unknown character ${entityId}`);
   for (const locationId of card.locationIds || []) if (!settlements.some((settlement) => settlement.id === locationId)) fail(`Northern Archive record ${card.id} references unknown location ${locationId}`);
 }
+if (!Array.isArray(northernArchipelagoDoc.mootCircles) || northernArchipelagoDoc.mootCircles.length !== 9) fail('The Aeskar Great Moot must define its nine witness circles.');
 const northernArc = northernArchipelagoDoc.storyArc || {};
 if (northernArc.id !== 'the_iron_debt' || Number(northernArc.firstOfferDay) !== 24 || (northernArc.stages || []).length !== 5) {
   fail('Northern Frontier campaign arc must retain its five post-opening stages beginning Day 24.');
